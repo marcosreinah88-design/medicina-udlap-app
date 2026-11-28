@@ -111,6 +111,8 @@ import simulador_memoria
 page = simulador_memoria.memoria(page)  # contestados / fallados / dominados y práctica inteligente
 import simulador_analisis
 page = simulador_analisis.analisis(page)  # análisis paso por paso al terminar cada caso
+import simulador_paciente
+page, casos = simulador_paciente.paciente(page, casos)  # el paciente dibujado en lugar del monitor
 
 # ---- página ----
 dstdir = os.path.join(site, "s5", ID)

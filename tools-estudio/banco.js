@@ -33,6 +33,7 @@ const GUIAS=[
   ['quiz-hepatico','s5/quiz-hepatico/index.html','Gastroenterología',5],
   ['examen-bloque-iii','s5/examen-bloque-iii/index.html','Gastroenterología',5],
   ['examenes-por-articulo','s5/examenes-por-articulo/index.html','Gastroenterología',5],
+  ['examen-gastro-dx-tx','s5/examen-gastro-dx-tx/index.html','Gastroenterología',5],
   ['cirugia','s5/cirugia/index.html','Cirugía',5],
   ['oftalmo','s5/oftalmo/index.html','Oftalmología',5],
   ['otorrino','s5/otorrino/index.html','Otorrinolaringología',5],

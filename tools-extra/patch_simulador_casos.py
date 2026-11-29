@@ -113,6 +113,8 @@ import simulador_analisis
 page = simulador_analisis.analisis(page)  # análisis paso por paso al terminar cada caso
 import simulador_paciente
 page, casos = simulador_paciente.paciente(page, casos)  # el paciente dibujado en lugar del monitor
+import simulador_orden
+page = simulador_orden.orden(page)  # fallados → sin contestar → dominados, sin repetir en la sesión
 
 # ---- página ----
 dstdir = os.path.join(site, "s5", ID)

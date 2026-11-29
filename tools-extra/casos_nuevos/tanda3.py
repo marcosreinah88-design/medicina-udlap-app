@@ -3,28 +3,6 @@ from base import C, P
 
 D = "†"
 CASOS = [
-C("n061", "ee", "Hernia hiatal", 3, "Quiere vomitar y no puede", "Mujer de 74 años",
-  "Dolor epigástrico intenso de 5 horas", ("150/88", 112, 22, 36.8, 95),
-  "Sabe que tiene una «hernia grande del estómago». Dolor epigástrico intenso, arcadas sin poder vomitar. En urgencias no logran pasar la sonda nasogástrica.",
-  [P("est", "¿Qué pides?", [
-      ("TC de tórax y abdomen con contraste", 1, "Muestra la hernia, la torsión del estómago y si hay isquemia."),
-      ("Endoscopía urgente como primer estudio", 0, "Primero imagen; la endoscopía puede servir después para descomprimir." + D),
-      ("Ultrasonido de vesícula", 0, "No orienta." + D),
-      ("Manometría", 0, "No en una urgencia." + D)],
-     r="Hernia paraesofágica con el estómago en el tórax, girado sobre su eje organoaxial; pared que todavía realza."),
-   P("dx", "¿Qué tiene?", [
-      ("Vólvulo gástrico agudo en una hernia paraesofágica", 1, "Tríada de Borchardt: dolor epigástrico, arcadas sin vómito e imposibilidad de pasar la sonda."),
-      ("Síndrome coronario agudo", 0, "No explica la tríada ni la imagen." + D),
-      ("Úlcera péptica perforada", 0, "No hay aire libre." + D),
-      ("Gastroparesia", 0, "No da este cuadro agudo." + D)]),
-   P("tx", "¿Qué haces?", [
-      ("Cirugía urgente: reducir el estómago, reparar la hernia y fijar el estómago", 1, "El vólvulo agudo puede necrosar el estómago."),
-      ("IBP y alta", 0, "Riesgo de necrosis." + D),
-      ("Procinéticos", 0, "No resuelven la torsión." + D),
-      ("Observar 48 h", 0, "Retrasa una cirugía urgente." + D)])],
-  "Tríada de Borchardt (dolor epigástrico + arcadas sin vómito + no pasa la sonda) = vólvulo gástrico. TC y cirugía urgente.",
-  "Guía SAGES de hernia hiatal †"),
-
 C("n062", "ee", "Dispepsia funcional", 1, "Se llena rápido desde hace meses", "Mujer de 26 años",
   "Plenitud posprandial de 6 meses", ("110/70", 70, 14, 36.5, 99),
   "Plenitud después de comer y saciedad temprana varios días por semana. Sin pérdida de peso, sin vómito, sin anemia ni sangrado, sin disfagia. No toma AINE.",
@@ -69,51 +47,6 @@ C("n063", "ee", "Gastroparesia", 2, "Vomita lo que comió ayer", "Mujer de 41 a�
       ("Gastrectomía", 0, "No es tratamiento de primera línea." + D)])],
   "Gastroparesia: descartar obstrucción con endoscopía → gammagrafía 4 h (>10 %). Glucosa, comidas pequeñas, metoclopramida ≤12 sem.",
   "Guía ACG de gastroparesia (2022) †"),
-
-C("n064", "ee", "Lesión por cáusticos", 3, "Se tomó el destapacaños", "Mujer de 20 años",
-  "Ingesta intencional de sosa cáustica hace 3 horas", ("122/76", 104, 20, 36.8, 98),
-  "Tomó un trago de destapacaños líquido tras una discusión. Sialorrea, odinofagia y dolor retroesternal. Quemaduras en labios y orofaringe. Sin disnea, sin estridor, sin enfisema subcutáneo ni datos de peritonitis.",
-  [P("tx", "¿Qué haces de inmediato?", [
-      ("Vía aérea segura, ayuno y analgesia; no inducir vómito, no neutralizar, no carbón activado", 1, "El vómito vuelve a quemar; neutralizar libera calor."),
-      ("Darle leche o vinagre para neutralizar", 0, "Produce calor y más daño." + D),
-      ("Inducir el vómito", 0, "Re-expone la mucosa." + D),
-      ("Carbón activado", 0, "No adsorbe cáusticos y tapa la endoscopía." + D)]),
-   P("est", "Sin datos de perforación, ¿qué estudio sigue?", [
-      ("Endoscopía en las primeras 24 h (o TC si hay duda de perforación)", 1, "Clasifica la lesión (Zargar) y define pronóstico y alimentación."),
-      ("Endoscopía a los 15 días", 0, "Ahí hay más riesgo de perforar." + D),
-      ("Serie con bario", 0, "No en fase aguda." + D),
-      ("Ningún estudio", 0, "Hay que graduar la lesión." + D)],
-     r="Úlceras circunferenciales profundas en esófago medio y distal (Zargar IIb)."),
-   P("evo", "¿Qué complicación vigilas a las semanas?", [
-      ("Estenosis esofágica (y a largo plazo, cáncer epidermoide)", 1, "Zargar IIb tiene alto riesgo de estenosis."),
-      ("Acalasia", 0, "No es la complicación típica." + D),
-      ("Varices", 0, "No se relacionan." + D),
-      ("Ninguna", 0, "La estenosis es muy frecuente." + D)],
-     add="Valoración por psiquiatría por el intento de suicidio.")],
-  "Cáusticos: no vomitar, no neutralizar. Endoscopía en <24 h (Zargar). IIb/III → estenosis; cáncer décadas después.",
-  "Guía WSES/ESGE de ingesta de cáusticos †"),
-
-C("n065", "ee", "Cuerpo extraño", 2, "Se tragó algo brillante", "Niño de 3 años",
-  "Ingesta de un objeto hace 1 hora", ("98/60", 110, 24, 36.7, 99),
-  "La mamá lo vio con un control remoto abierto. Babea un poco y no quiere comer. Radiografía: objeto redondo de 20 mm en el esófago con doble contorno (halo).",
-  [P("dx", "¿Qué es?", [
-      ("Pila de botón en el esófago", 1, "El doble contorno distingue la pila de una moneda."),
-      ("Moneda", 0, "No tiene doble contorno." + D),
-      ("Imán", 0, "No se ve así." + D),
-      ("Bolo de comida", 0, "No es radiopaco." + D)]),
-   P("tx", "¿Qué haces?", [
-      ("Retiro endoscópico inmediato (en <2 h); mientras llega, miel cada 10 min si es mayor de 1 año", 1, "La pila causa necrosis en horas; la miel protege la mucosa."),
-      ("Esperar a que la evacúe", 0, "En el esófago es una urgencia." + D),
-      ("Inducir el vómito", 0, "Riesgo de aspiración y más lesión." + D),
-      ("Radiografía de control en 24 h", 0, "Demasiado tarde." + D)],
-     r="Se retira; hay una quemadura en la mucosa."),
-   P("evo", "¿Qué vigilas después?", [
-      ("Fístula traqueoesofágica o aortoesofágica y estenosis (semanas)", 1, "Las complicaciones pueden aparecer días o semanas después."),
-      ("Nada más", 0, "Las lesiones por pila pueden complicarse tarde." + D),
-      ("Apendicitis", 0, "No se relaciona." + D),
-      ("Insuficiencia renal", 0, "No se relaciona." + D)])],
-  "Pila de botón en esófago (doble contorno) = endoscopía en <2 h; miel mientras tanto si >1 año.",
-  "Guía NASPGHAN/ESPGHAN de cuerpos extraños †"),
 
 C("n066", "hbp", "Cirrosis e hipertensión portal", 2, "Rigidez alta sin síntomas", "Hombre de 57 años con cirrosis por VHC curada",
   "Revisión de cirrosis compensada", ("122/76", 72, 14, 36.5, 97),
@@ -257,24 +190,6 @@ C("n072", "hbp", "Colestasis intrahepática del embarazo", 2, "Le pican las palm
   "Prurito palmoplantar nocturno del 3.er trimestre + ácidos biliares altos = colestasis del embarazo. UDCA; parto 36–39 sem según ácidos biliares.",
   "Guía RCOG/SMFM de colestasis del embarazo †"),
 
-C("n073", "hbp", "Lesiones hepáticas benignas", 2, "Una bola en el hígado por casualidad", "Mujer de 30 años",
-  "Lesión hepática en ultrasonido", ("116/72", 72, 14, 36.5, 99),
-  "Toma anticonceptivos orales desde hace 10 años. Asintomática; le hicieron ultrasonido por dolor de colon. Lesión sólida de 6 cm en el lóbulo derecho. Hígado sin cirrosis. Alfafetoproteína normal.",
-  [P("est", "¿Qué pides?", [
-      ("Resonancia con contraste hepatobiliar", 1, "Distingue adenoma, hiperplasia nodular focal y hemangioma."),
-      ("Biopsia percutánea de inmediato", 0, "Riesgo de sangrado; la RM suele bastar." + D),
-      ("Repetir ultrasonido en un año", 0, "Una lesión sólida de 6 cm se caracteriza ya." + D),
-      ("PET-CT", 0, "No es el estudio indicado." + D)],
-     r="Lesión de 6 cm con grasa intralesional, hipointensa en fase hepatobiliar: adenoma hepatocelular."),
-   P("tx", "¿Qué haces?", [
-      ("Suspender anticonceptivos hormonales y bajar de peso; si a los 6 meses sigue ≥5 cm, resecar", 1, "Los adenomas ≥5 cm tienen riesgo de sangrado y de transformación maligna."),
-      ("Seguir con anticonceptivos y vigilar", 0, "Los estrógenos hacen crecer el adenoma." + D),
-      ("Quimioembolización", 0, "No es el tratamiento estándar." + D),
-      ("Trasplante", 0, "Excesivo." + D)],
-     add="En hombres, todo adenoma se reseca por su mayor riesgo de malignidad.")],
-  "Mujer con anticonceptivos + lesión sólida = adenoma (RM hepatobiliar). Suspender estrógenos; ≥5 cm a los 6 meses → resección.",
-  "Guía EASL de tumores hepáticos benignos †"),
-
 C("n074", "hbp", "Pancreatitis aguda", 1, "Dolor en cinturón después del pozole", "Mujer de 40 años",
   "Dolor epigástrico irradiado a la espalda de 8 horas", ("130/80", 96, 18, 37.2, 98),
   "Dolor epigástrico en cinturón con vómito. Lipasa 5× LSN. Ultrasonido: colelitiasis, colédoco 4 mm. BUN y creatinina normales, sin SIRS, sin derrame pleural.",
@@ -295,71 +210,6 @@ C("n074", "hbp", "Pancreatitis aguda", 1, "Dolor en cinturón después del pozol
       ("Nada", 0, "Recurre." + D)])],
   "Pancreatitis leve: sin TC inicial, Ringer moderado, comer pronto, sin antibiótico. Biliar → colecistectomía en el mismo internamiento.",
   "Guía ACG de pancreatitis aguda (2024) †"),
-
-C("n075", "hbp", "Pancreatitis autoinmune", 3, "Amarillo con el páncreas inflamado", "Hombre de 64 años",
-  "Ictericia indolora de 3 semanas", ("126/78", 76, 14, 36.5, 98),
-  "Ictericia sin dolor y pérdida de 3 kg. Sequedad de boca y aumento de glándulas submandibulares. TC: páncreas difusamente aumentado «en salchicha» con un halo hipodenso, sin masa focal; estenosis del colédoco distal.",
-  [P("est", "¿Qué pides?", [
-      ("IgG4 sérica y ultrasonido endoscópico con biopsia para descartar cáncer", 1, "Siempre hay que descartar cáncer; IgG4 alta apoya el diagnóstico."),
-      ("Whipple de inmediato", 0, "Sin descartar enfermedad benigna, sería una cirugía innecesaria." + D),
-      ("Solo CA 19-9", 0, "No distingue bien." + D),
-      ("Colonoscopia", 0, "No orienta." + D)],
-     r="IgG4 4× LSN; biopsia con infiltrado linfoplasmocitario rico en IgG4, fibrosis estoriforme, sin células malignas."),
-   P("dx", "¿Qué tiene?", [
-      ("Pancreatitis autoinmune tipo 1 (enfermedad relacionada con IgG4)", 1, "Páncreas en salchicha + IgG4 alta + afección de glándulas salivales."),
-      ("Adenocarcinoma de páncreas", 0, "La biopsia lo descartó." + D),
-      ("Pancreatitis crónica alcohólica", 0, "No hay calcificaciones ni alcohol." + D),
-      ("Linfoma", 0, "La histología no lo apoya." + D)]),
-   P("tx", "¿Tratamiento?", [
-      ("Prednisona 0.6 mg/kg/día y reducir en semanas (stent biliar si hace falta)", 1, "Responde rápido; la falta de respuesta hace dudar del diagnóstico."),
-      ("Cirugía", 0, "No está indicada." + D),
-      ("Antibiótico", 0, "No es infecciosa." + D),
-      ("Quimioterapia", 0, "No es cáncer." + D)])],
-  "Páncreas en salchicha + IgG4 alta = pancreatitis autoinmune; descartar cáncer siempre. Prednisona con respuesta rápida.",
-  "Consenso internacional de pancreatitis autoinmune †"),
-
-C("n076", "hbp", "Quistes de páncreas", 2, "Un quiste que nadie buscaba", "Mujer de 70 años",
-  "Quiste pancreático en TC por otra razón", ("132/80", 74, 14, 36.5, 98),
-  "Le hicieron TC por un cólico renal. Asintomática, sin pancreatitis previa, sin diabetes nueva. Resonancia: quiste de 2.2 cm en la cabeza del páncreas que comunica con el Wirsung; Wirsung de 4 mm; sin nódulos murales ni paredes engrosadas.",
-  [P("dx", "¿Qué es más probable?", [
-      ("Neoplasia mucinosa papilar intraductal (IPMN) de rama secundaria", 1, "Quiste que comunica con el conducto pancreático, en mujer mayor."),
-      ("Pseudoquiste", 0, "Sin antecedente de pancreatitis es poco probable." + D),
-      ("Cistadenoma seroso", 0, "No comunica con el Wirsung." + D),
-      ("Adenocarcinoma", 0, "No hay masa sólida." + D)]),
-   P("tx", "Sin datos de preocupación ni de alto riesgo. ¿Qué haces?", [
-      ("Vigilancia periódica con resonancia (o ultrasonido endoscópico)", 1, "Sin estigmas de alto riesgo, se vigila."),
-      ("Pancreatoduodenectomía", 0, "La cirugía es para estigmas de alto riesgo." + D),
-      ("Alta sin vigilancia", 0, "Tiene riesgo de malignizar." + D),
-      ("Drenaje del quiste", 0, "No se drenan." + D)]),
-   P("evo", "¿Qué te haría indicar cirugía?", [
-      ("Ictericia, nódulo mural que realza ≥5 mm o Wirsung ≥10 mm", 1, "Son estigmas de alto riesgo (Fukuoka)."),
-      ("Que tenga 70 años", 0, "La edad no es indicación." + D),
-      ("Que sea asintomático", 0, "No es indicación." + D),
-      ("Que esté en la cabeza", 0, "La localización no es indicación." + D)])],
-  "IPMN de rama secundaria sin datos de alarma = vigilancia. Cirugía si ictericia, nódulo mural que realza o Wirsung ≥10 mm.",
-  "Guía de Fukuoka (2017) e IAP (2024) †"),
-
-C("n077", "ee", "Tumor del estroma gastrointestinal", 3, "Sangrado de algo bajo la mucosa", "Hombre de 58 años",
-  "Melena y anemia", ("112/70", 98, 16, 36.6, 98),
-  "Dos días con evacuaciones negras. Hb 8.6 g/dL. Endoscopía: lesión submucosa de 5 cm en el cuerpo gástrico, con una úlcera central sin sangrado activo.",
-  [P("est", "¿Cómo obtienes el diagnóstico?", [
-      ("Ultrasonido endoscópico con biopsia por aguja", 1, "Las biopsias superficiales no alcanzan la lesión submucosa."),
-      ("Biopsias superficiales con pinza", 0, "Suelen salir normales." + D),
-      ("Solo CEA", 0, "No diagnostica." + D),
-      ("Colonoscopia", 0, "No ve la lesión." + D)],
-     r="Células fusiformes, CD117 (KIT) y DOG1 positivos."),
-   P("dx", "¿Qué es?", [
-      ("Tumor del estroma gastrointestinal (GIST)", 1, "Lesión submucosa con células fusiformes KIT y DOG1 positivas."),
-      ("Adenocarcinoma gástrico", 0, "Es epitelial, no submucoso." + D),
-      ("Linfoma MALT", 0, "No tiene células fusiformes KIT positivas." + D),
-      ("Leiomioma", 0, "Es KIT negativo." + D)]),
-   P("tx", "Sin metástasis en la TC. ¿Qué haces?", [
-      ("Resección con márgenes negativos sin linfadenectomía; imatinib adyuvante si es de alto riesgo", 1, "Los GIST casi no dan metástasis ganglionares."),
-      ("Gastrectomía total con D2 de rutina", 0, "No es necesaria." + D),
-      ("Quimioterapia convencional", 0, "Los GIST no responden." + D),
-      ("Solo vigilancia", 0, "Uno de 5 cm que sangra se reseca." + D)])],
-  "Lesión submucosa gástrica que sangra: USE + biopsia (KIT/DOG1) = GIST. Resección sin linfadenectomía; imatinib si alto riesgo.",
-  "Guía NCCN/ESMO de GIST †"),
 
 C("n078", "int", "Oncología digestiva (AMG)", 2, "Anemia en un señor mayor", "Hombre de 70 años",
   "Cansancio de 3 meses", ("118/72", 94, 16, 36.5, 98),
@@ -405,87 +255,6 @@ C("n079", "int", "Oncología digestiva (AMG)", 3, "Sangre y pujo", "Hombre de 55
       ("Más radioterapia", 0, "No está indicada." + D)])],
   "Cáncer de recto: RM pélvica. Localmente avanzado → terapia neoadyuvante total + TME; respuesta completa → vigilar y esperar.",
   "Guía NCCN de cáncer de recto †"),
-
-C("n080", "int", "Poliposis adenomatosa familiar", 3, "Cientos de pólipos a los 21", "Hombre de 21 años",
-  "Sangrado rectal y diarrea", ("120/74", 78, 14, 36.5, 99),
-  "Su padre murió de cáncer de colon a los 40. Sangrado rectal ocasional. Colonoscopia: más de 300 pólipos adenomatosos en todo el colon.",
-  [P("est", "¿Qué pides?", [
-      ("Prueba genética germinal de APC (con asesoría genética)", 1, "Confirma la poliposis adenomatosa familiar y permite estudiar a la familia."),
-      ("BRCA2", 0, "No se relaciona." + D),
-      ("Inmunohistoquímica MMR de los pólipos", 0, "Es para Lynch." + D),
-      ("Nada más", 0, "Hay que confirmar y estudiar a la familia." + D)],
-     r="Mutación patogénica en APC."),
-   P("tx", "¿Qué le ofreces?", [
-      ("Proctocolectomía con reservorio ileoanal (o colectomía con anastomosis ileorrectal si el recto tiene pocos pólipos)", 1, "El riesgo de cáncer es casi 100 % sin cirugía."),
-      ("Polipectomía de todos los pólipos cada año", 0, "Imposible con cientos de pólipos." + D),
-      ("Aspirina como único tratamiento", 0, "No evita el cáncer." + D),
-      ("Vigilancia cada 10 años", 0, "Insuficiente." + D)]),
-   P("evo", "¿Qué otra vigilancia necesita?", [
-      ("Endoscopía superior con visión lateral por adenomas duodenales y de la ampolla; vigilar tumores desmoides y tiroides", 1, "El cáncer duodenal es la principal causa de muerte después de la colectomía."),
-      ("Mamografía", 0, "No se relaciona." + D),
-      ("Ninguna", 0, "Tiene riesgo de otros tumores." + D),
-      ("PSA anual", 0, "No se relaciona." + D)])],
-  "Cientos de adenomas = PAF (APC). Colectomía profiláctica; vigilar duodeno/ampolla, desmoides y tiroides.",
-  "Guía ACG de síndromes hereditarios de cáncer GI †"),
-
-C("n081", "int", "Isquemia mesentérica crónica", 3, "Le da miedo comer", "Mujer de 68 años, fumadora",
-  "Dolor abdominal después de comer y pérdida de peso", ("146/84", 80, 14, 36.5, 96),
-  "Dolor periumbilical que empieza 30 minutos después de comer y dura 1–2 horas. Por eso come muy poco; perdió 10 kg en 6 meses. Hipertensa, enfermedad arterial periférica. Endoscopía y colonoscopia normales. Soplo abdominal.",
-  [P("est", "¿Qué pides?", [
-      ("Angiotomografía abdominal", 1, "Muestra las estenosis de las arterias mesentéricas."),
-      ("Gammagrafía de vaciamiento", 0, "No orienta." + D),
-      ("Repetir endoscopía", 0, "Ya fue normal." + D),
-      ("Ultrasonido de vesícula como único estudio", 0, "No explica el cuadro." + D)],
-     r="Estenosis >70 % del tronco celíaco y de la arteria mesentérica superior por ateroesclerosis."),
-   P("dx", "¿Qué tiene?", [
-      ("Isquemia mesentérica crónica («angina intestinal»)", 1, "Dolor posprandial + miedo a comer + pérdida de peso + ateroesclerosis."),
-      ("Cáncer gástrico", 0, "La endoscopía fue normal." + D),
-      ("Dispepsia funcional", 0, "No explica la pérdida de peso ni las estenosis." + D),
-      ("Pancreatitis crónica", 0, "No hay datos." + D)]),
-   P("tx", "¿Qué haces?", [
-      ("Revascularización, de preferencia endovascular (stent) de la mesentérica superior, y dejar de fumar", 1, "Alivia los síntomas y evita que progrese a isquemia aguda."),
-      ("Dieta alta en grasa", 0, "Empeora el dolor." + D),
-      ("Solo analgésicos", 0, "No trata la causa." + D),
-      ("Observar", 0, "Riesgo de isquemia aguda." + D)])],
-  "Dolor posprandial + miedo a comer + pérdida de peso + ateroesclerosis = isquemia mesentérica crónica. Angio-TC; stent.",
-  "Guía ESVS de isquemia mesentérica †"),
-
-C("n082", "int", "Hernias de pared abdominal", 2, "La bolita ya no se mete", "Hombre de 72 años",
-  "Bulto inguinal doloroso de 8 horas", ("138/82", 108, 20, 37.8, 97),
-  "Tiene una hernia inguinal derecha desde hace años que se metía sola. Hoy no se mete, es dura, muy dolorosa, con la piel roja. Vómito y distensión. Leucocitos 15 500, lactato 3.1 mmol/L.",
-  [P("dx", "¿Qué tiene?", [
-      ("Hernia inguinal estrangulada", 1, "Irreductible + dolor + eritema + obstrucción + datos sistémicos."),
-      ("Hernia inguinal reductible", 0, "No se reduce." + D),
-      ("Linfadenitis inguinal", 0, "No explica la obstrucción." + D),
-      ("Hidrocele", 0, "No duele así ni obstruye." + D)]),
-   P("tx", "¿Qué haces?", [
-      ("Cirugía urgente: reducir, valorar viabilidad del intestino, resecar si no es viable y reparar", 1, "La estrangulación es una urgencia quirúrgica."),
-      ("Reducirla a la fuerza y dar de alta", 0, "Puede meter intestino necrótico al abdomen." + D),
-      ("Cita para cirugía programada", 0, "Hay riesgo de necrosis y perforación." + D),
-      ("Antibiótico y observar", 0, "No resuelve." + D)])],
-  "Hernia irreductible con dolor, eritema, fiebre u obstrucción = estrangulada: cirugía urgente; no reducir a la fuerza.",
-  "Guía HerniaSurge (2018) †"),
-
-C("n083", "int", "Absceso perianal", 1, "No se puede sentar", "Hombre de 34 años",
-  "Dolor perianal y fiebre de 3 días", ("126/78", 98, 16, 38.2, 99),
-  "Dolor perianal continuo que no lo deja sentarse. A la exploración: tumefacción roja, caliente y fluctuante a 2 cm del ano. Sin diabetes, sin inmunosupresión.",
-  [P("dx", "¿Qué tiene?", [
-      ("Absceso perianal", 1, "Tumefacción fluctuante, dolorosa, con fiebre."),
-      ("Hemorroide externa trombosada", 0, "Sería un nódulo azulado sin fiebre." + D),
-      ("Fisura anal", 0, "Sería una úlcera lineal." + D),
-      ("Quiste pilonidal", 0, "Está en el surco interglúteo, no junto al ano." + D)]),
-   P("tx", "¿Qué haces?", [
-      ("Incisión y drenaje", 1, "Es el tratamiento; el antibiótico solo si hay celulitis extensa, inmunosupresión o sepsis."),
-      ("Solo antibiótico oral", 0, "No cura un absceso sin drenarlo." + D),
-      ("Esperar a que drene solo", 0, "Se extiende y empeora." + D),
-      ("Fistulotomía de entrada sin drenar", 0, "Primero se drena." + D)]),
-   P("evo", "A los 3 meses sigue saliendo pus por un orificio junto al ano. ¿Qué pasó?", [
-      ("Se formó una fístula anal (ocurre en un tercio de los casos)", 1, "Se estudia y trata según su trayecto."),
-      ("Es normal y nunca se trata", 0, "Una fístula persistente se trata." + D),
-      ("Es cáncer seguro", 0, "Lo más común es una fístula." + D),
-      ("Es una hemorroide", 0, "No supura." + D)])],
-  "Absceso perianal = incisión y drenaje (antibiótico solo en casos especiales). Un tercio deja fístula.",
-  "Guía ASCRS de abscesos y fístulas anorrectales †"),
 
 C("n084", "int", "Diarrea crónica", 1, "Se infla con el café con leche", "Mujer de 25 años",
   "Distensión y diarrea después de lácteos", ("112/70", 72, 14, 36.5, 99),
@@ -542,28 +311,6 @@ C("n086", "int", "Diarrea aguda", 1, "Diarrea en las vacaciones", "Mujer de 22 a
      add="Si fuera grave o con fiebre y sangre: azitromicina.")],
   "Diarrea del viajero leve: suero + loperamida. Moderada a grave o disentérica: azitromicina.",
   "Guía ISTM/ACG de diarrea del viajero †"),
-
-C("n087", "int", "Amibiasis intestinal", 2, "Diarrea con sangre de dos semanas", "Hombre de 30 años",
-  "Diarrea con moco y sangre de 2 semanas", ("118/74", 92, 16, 37.6, 99),
-  "Vive en la periferia de Puebla. Evacuaciones con moco y sangre, cólico y pujo, febrícula. En otra clínica le dijeron que podía ser CUCI y le ofrecieron esteroides.",
-  [P("est", "Antes de pensar en CUCI, ¿qué pides?", [
-      ("Examen de heces para trofozoítos o antígeno/PCR de E. histolytica", 1, "Siempre descartar infección antes de diagnosticar EII."),
-      ("Iniciar prednisona", 0, "Con amibiasis el esteroide causa colitis fulminante." + D),
-      ("Colonoscopia sin estudiar heces", 0, "Primero heces." + D),
-      ("Serología celíaca", 0, "No orienta." + D)],
-     r="Trofozoítos de E. histolytica con eritrocitos fagocitados."),
-   P("dx", "¿Qué tiene?", [
-      ("Colitis amebiana", 1, "Disentería subaguda en zona endémica con trofozoítos hematófagos."),
-      ("CUCI", 0, "La causa infecciosa está demostrada." + D),
-      ("Shigelosis", 0, "Lo demostrado es E. histolytica." + D),
-      ("Cáncer de colon", 0, "Muy joven y con causa clara." + D)]),
-   P("tx", "¿Tratamiento?", [
-      ("Metronidazol y después un amebicida luminal (paromomicina)", 1, "El metronidazol trata la invasión; el luminal elimina quistes."),
-      ("Solo paromomicina", 0, "No trata la invasión." + D),
-      ("Esteroides", 0, "Contraindicados." + D),
-      ("Ciprofloxacino", 0, "No trata amibas." + D)])],
-  "Disentería subaguda en zona endémica: descartar amibiasis ANTES de esteroides por posible EII. Metronidazol + luminal.",
-  "Revisión de amebiasis (CDC) †"),
 
 C("n088", "ee", "Esófago de Barrett", 3, "La biopsia salió con cambios", "Hombre de 60 años con ERGE",
   "Resultado de biopsias de vigilancia", ("130/82", 74, 14, 36.5, 97),

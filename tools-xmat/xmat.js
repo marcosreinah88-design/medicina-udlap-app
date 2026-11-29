@@ -20,7 +20,7 @@ const T={
 /* tipo de cada material que vive dentro de la página (ids de 5º y de Otros materiales) */
 const ID={
   "esofago":"repaso","hepatobiliar":"repaso","duelo":"juego","quiz-hepatico":"quiz",
-  "examen-bloque-iii":"examen","examenes-por-articulo":"articulos","simulacros-bloque-iii":"simulacro",
+  "examen-gastro-dx-tx":"examen","examen-bloque-iii":"examen","examenes-por-articulo":"articulos","simulacros-bloque-iii":"simulacro",
   "simulador-casos-gastro":"simulador",
   "bioetica":"tarjetas","campos-clinicos-i":"tarjetas","casos-clinicos-i":"tarjetas",
   "anki-ecosofia":"tarjetas","anki-examen-basicos":"tarjetas","anki-bioetica":"tarjetas","anki-campos-clinicos-i":"tarjetas",
@@ -36,9 +36,9 @@ function tipo(it,strict){if(ID[it.id])return ID[it.id];if(strict)return null;con
 function info(it,strict){const k=tipo(it,strict);return k?{k,...T[k]}:null}
 /* materiales parecidos que se muestran juntos en una sola tarjeta (el orden de ids = orden adentro) */
 const GR=[
-  {id:"g-examenes-b3",l:"Exámenes",t:"examen",subject:"Gastroenterología",title:"Exámenes y simulacros del Bloque III",
-   desc:"Todo para practicar el 3er parcial de Gastro: examen de práctica, un examen por cada artículo y simulacros revueltos como el parcial.",
-   ids:["examen-bloque-iii","examenes-por-articulo","simulacros-bloque-iii"]},
+  {id:"g-examenes-b3",l:"Exámenes",t:"examen",subject:"Gastroenterología",title:"Exámenes y simulacros de Gastro",
+   desc:"Para practicar Gastro: diagnóstico, clasificación y tratamiento de todo el curso, y para el 3er parcial el examen de práctica, un examen por cada artículo y simulacros revueltos.",
+   ids:["examen-gastro-dx-tx","examen-bloque-iii","examenes-por-articulo","simulacros-bloque-iii"]},
   {id:"g-repasos-gastro",l:"Repasos",t:"repaso",subject:"Gastroenterología",title:"Repasos de Gastro",
    desc:"Los artículos de clase resumidos, con tarjetas, preguntas y algoritmos.",ids:["esofago","hepatobiliar"]},
   {id:"g-juegos-gastro",l:"Juegos",t:"juego",subject:"Gastroenterología",title:"Juego y quiz de Gastro",
@@ -49,7 +49,7 @@ const GR=[
   {id:"g-triage",l:"Urgencias",t:"interactivo",subject:"Urgencias",title:"Triage",
    desc:"La guía interactiva y la clase en diapositivas.",ids:["triage","triage-clase"]},
 ];
-const SHORT={"esofago":"Esófago y Estómago","hepatobiliar":"Hepatobiliar · Bloque III","examen-bloque-iii":"Examen de práctica",
+const SHORT={"esofago":"Esófago y Estómago","hepatobiliar":"Hepatobiliar · Bloque III","examen-gastro-dx-tx":"Dx, clasificación y tratamiento","examen-bloque-iii":"Examen de práctica B3",
   "examenes-por-articulo":"Exámenes por artículo","simulacros-bloque-iii":"Simulacros","duelo":"Duelo Gastro","quiz-hepatico":"Quiz de pruebas hepáticas",
   "triage":"Triage en urgencias","triage-clase":"Clase: qué es y cómo se realiza","anking":"AnKing en español","enarm":"ENARM"};
 const short=it=>SHORT[it.id]||String(it.title).replace(/\s*·\s*(tus\s+)?tarjetas(\s+de\s+anki)?\s*$/i,"");

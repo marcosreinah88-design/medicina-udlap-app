@@ -1,0 +1,915 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Examen de Gastro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../../fonts/gaa65f3420f.css">
+<style>
+/* Layout: hoja de laboratorio. Cabecera tipo reporte, una tarjeta de pregunta, banda de resultado al final. */
+:root {
+  --bg: #f3f5f2;
+  --paper: #ffffff;
+  --ink: #1b2620;
+  --muted: #5d6b63;
+  --line: #d8ded9;
+  --accent: #2c6a4c;       /* verde biliar */
+  --accent-soft: #e2efe7;
+  --bili: #b9800c;         /* ámbar bilirrubina */
+  --bili-soft: #fbf1db;
+  --ok: #1f7a4a;
+  --ok-soft: #e1f3e8;
+  --bad: #b23a2e;
+  --bad-soft: #fbe6e2;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121815; --paper: #1a221e; --ink: #e5ece7; --muted: #9aaba1; --line: #2c3832;
+  --accent: #6cc196; --accent-soft: #1f3329; --bili: #e2b04a; --bili-soft: #352a12;
+  --ok: #6fd39d; --ok-soft: #173325; --bad: #f08a7c; --bad-soft: #3a1f1b; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #121815; --paper: #1a221e; --ink: #e5ece7; --muted: #9aaba1; --line: #2c3832;
+  --accent: #6cc196; --accent-soft: #1f3329; --bili: #e2b04a; --bili-soft: #352a12;
+  --ok: #6fd39d; --ok-soft: #173325; --bad: #f08a7c; --bad-soft: #3a1f1b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.5; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 20px; }
+h1, h2 { font-family: var(--f-display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.1; letter-spacing: -0.01em; }
+h2 { font-size: 22px; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ref { color: var(--muted); font-size: 15px; margin: 6px 0 0; }
+.ref em { font-style: italic; }
+
+/* Cabecera de reporte */
+.report { border-top: 3px solid var(--accent); padding-top: 14px; display: grid; gap: 10px; }
+.panel { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--f-mono); font-size: 12px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); background: var(--paper); }
+
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 22px; display: grid; gap: 16px; min-width: 0; }
+
+/* Inicio */
+.start p { margin: 0; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+button { font: inherit; cursor: pointer; }
+.btn { font-family: var(--f-body); font-weight: 600; font-size: 16px; padding: 11px 18px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--paper); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn:focus-visible, .opt:focus-visible { outline: 3px solid var(--bili); outline-offset: 2px; }
+
+/* Barra de progreso */
+.progress { display: grid; gap: 6px; }
+.progress-top { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+.bar { display: grid; grid-template-columns: repeat(50, 1fr); gap: 2px; height: 8px; }
+.bar i { background: var(--line); border-radius: 1px; }
+.bar i.ok { background: var(--ok); }
+.bar i.bad { background: var(--bad); }
+.bar i.cur { background: var(--bili); }
+
+/* Pregunta */
+.qhead { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.topic { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.qtext { font-size: 19px; font-weight: 600; margin: 0; }
+.opts { display: grid; gap: 10px; }
+.opt { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; text-align: left; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); line-height: 1.4; }
+.opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.opt .k { font-family: var(--f-mono); font-size: 13px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); }
+.opt:disabled { cursor: default; }
+.opt.correct { border-color: var(--ok); background: var(--ok-soft); }
+.opt.correct .k { background: var(--ok); color: var(--paper); border-color: var(--ok); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt.wrong .k { background: var(--bad); color: var(--paper); border-color: var(--bad); }
+.opt.dim { opacity: .6; }
+
+.explain { border-left: 3px solid var(--bili); background: var(--bili-soft); padding: 12px 14px; border-radius: 0 8px 8px 0; display: grid; gap: 6px; }
+.explain .verdict { font-weight: 600; }
+.explain .verdict.ok { color: var(--ok); }
+.explain .verdict.bad { color: var(--bad); }
+.explain p { margin: 0; }
+.explain .src { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.navrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hint { font-size: 13px; color: var(--muted); }
+
+/* Resultados */
+.score { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.score .big { font-family: var(--f-display); font-size: 64px; font-weight: 700; line-height: 1; }
+.score .of { font-family: var(--f-mono); color: var(--muted); }
+.grade { font-weight: 600; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+td.n { font-family: var(--f-mono); text-align: right; white-space: nowrap; }
+.meter { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; min-width: 60px; }
+.meter b { display: block; height: 100%; background: var(--accent); }
+.meter b.low { background: var(--bad); }
+.meter b.mid { background: var(--bili); }
+.tablewrap { overflow-x: auto; }
+.review { display: grid; gap: 14px; }
+.ritem { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 6px; }
+.ritem p { margin: 0; }
+.ritem .yours { color: var(--bad); }
+.ritem .right { color: var(--ok); font-weight: 600; }
+.ritem .why { color: var(--muted); font-size: 15px; }
+footer { font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) { .card.enter { animation: rise .22s ease-out; } }
+@keyframes rise { from { transform: translateY(6px); opacity: .6; } to { transform: none; opacity: 1; } }
+@media (max-width: 480px) { .card { padding: 16px; } .qtext { font-size: 18px; } }
+
+/* Barra de herramientas: sonido + Pomodoro (fija arriba al hacer scroll) */
+.tools { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.tool { font-family: var(--f-body); font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); min-height: 34px; }
+.tool:hover { border-color: var(--accent); }
+.tool.icon { padding: 6px 10px; }
+.tool:focus-visible { outline: 3px solid var(--bili); outline-offset: 2px; }
+.pomo { --p: 0; position: relative; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 3px 4px 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); overflow: hidden; }
+.pomo::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--p) * 100%); background: var(--bad); transition: width .5s linear; }
+.pomo[data-mode="short"]::after, .pomo[data-mode="long"]::after { background: var(--ok); }
+.pomo-label { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pomo[data-mode="focus"] .pomo-label { color: var(--bad); }
+.pomo[data-mode="short"] .pomo-label, .pomo[data-mode="long"] .pomo-label { color: var(--ok); }
+.pomo-time { font-size: 20px; min-width: 62px; }
+.pomo-count { font-size: 13px; color: var(--muted); padding-right: 6px; }
+.pomo-aviso { flex-basis: 100%; font-size: 14px; font-weight: 600; color: var(--accent); }
+
+/* Juego */
+.btn.bili { background: var(--bili); border-color: var(--bili); color: var(--paper); }
+.game-promo { border-color: var(--bili); background: linear-gradient(135deg, var(--bili-soft), var(--paper) 70%); }
+.game-promo p { margin: 0; }
+.hud { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.hud > div { display: grid; gap: 2px; }
+.hud-t { text-align: right; }
+.hud-n { font-size: 28px; font-weight: 500; line-height: 1.1; }
+.mult { font-style: normal; font-size: 16px; color: var(--paper); background: var(--bili); padding: 1px 6px; border-radius: 4px; vertical-align: middle; }
+.tbar-wrap { position: relative; }
+.flash { position: absolute; left: 50%; top: -12px; transform: translateX(-50%); font-size: 24px; font-weight: 500; pointer-events: none; padding: 0 8px; border-radius: 6px; background: var(--paper); }
+.flash.ok { color: var(--ok); } .flash.bad { color: var(--bad); }
+.tbar { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
+.tbar b { display: block; height: 100%; background: var(--accent); border-radius: 5px; }
+.tbar b.hot { background: var(--bad); }
+@media (prefers-reduced-motion: no-preference) {
+  .flash { animation: floatup .65s ease-out forwards; }
+  .card.pulse-ok { animation: pulse .35s ease-out; }
+  .card.shake { animation: shake .35s ease-in-out; }
+  .tbar b.hot { animation: blink .6s ease-in-out infinite alternate; }
+}
+@keyframes floatup { from { opacity: 1; transform: translate(-50%, 6px); } to { opacity: 0; transform: translate(-50%, -18px); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--ok); } 100% { box-shadow: 0 0 0 10px transparent; } }
+@keyframes shake { 0%,100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes blink { to { opacity: .55; } }
+@media (max-width: 480px) { .hud-n { font-size: 22px; } }
+
+/* Modos de estudio */
+.modes { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.mode { display: grid; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.mode b { font-family: var(--f-display); font-size: 18px; }
+.mode span { font-size: 14px; color: var(--muted); }
+.mode:hover { border-color: var(--accent); background: var(--accent-soft); }
+.mode.main { border-color: var(--accent); background: var(--accent-soft); }
+.mode:focus-visible, .btn.sm:focus-visible { outline: 3px solid var(--bili); outline-offset: 2px; }
+.btn.sm { font-size: 14px; padding: 5px 12px; }
+.tag { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--bili); border: 1px solid var(--bili); border-radius: 4px; padding: 1px 6px; }
+</style>
+
+<div class="wrap">
+  <header class="report">
+    <div class="eyebrow">Gastro LMR3053 · Todo el curso · Examen de práctica</div>
+    <h1>Examen de Gastro: diagnóstico, clasificación y tratamiento</h1>
+    <p class="ref">Los 28 temas del Repaso Gastro Completo (esófago y estómago, intestino, hígado, vía biliar y páncreas), con preguntas enfocadas en lo que más preguntan: cómo se diagnostica, cómo se clasifica y cómo se trata. Casos clínicos cortos; el tema no aparece hasta que respondes, para no regalar el diagnóstico.</p>
+    <div class="panel" aria-label="Bloques">
+      <span class="chip">Esófago y estómago</span><span class="chip">Intestino</span><span class="chip">Hígado, vía biliar y páncreas</span><span class="chip">Diagnóstico</span><span class="chip">Clasificación</span><span class="chip">Tratamiento</span>
+    </div>
+    <div class="tools" id="tools" aria-label="Sonido y temporizador"></div>
+  </header>
+  <main id="app"></main>
+  <footer>Cada explicación cita el tema y el apartado del Repaso Gastro Completo de donde sale; † marca lo que no viene de las guías. Tu avance, tu récord y el Pomodoro se guardan en este navegador.</footer>
+</div>
+
+<script>
+// Sonido (WebAudio, sin archivos), música del juego y temporizador Pomodoro.
+const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+
+const Snd = (() => {
+  let ctx = null, master = null, noise = null;
+  let muted = lsGet("qph-mute") === "1";
+  function ac() {
+    if (!ctx) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      ctx = new C();
+      master = ctx.createGain();
+      master.gain.value = muted ? 0 : 0.6;
+      master.connect(ctx.destination);
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+  // Nota simple con envolvente corta; `at` es tiempo absoluto del contexto.
+  function tone(f, dur, o = {}) {
+    const c = ac(); if (!c) return;
+    const t = o.at || c.currentTime, vol = o.vol ?? 0.2;
+    const osc = c.createOscillator(), g = c.createGain();
+    osc.type = o.type || "sine";
+    osc.frequency.setValueAtTime(f, t);
+    if (o.slide) osc.frequency.exponentialRampToValueAtTime(o.slide, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g); g.connect(o.dest || master);
+    osc.start(t); osc.stop(t + dur + 0.02);
+  }
+  function hat(at, dest, vol = 0.05) {
+    const c = ac(); if (!c) return;
+    if (!noise) {
+      noise = c.createBuffer(1, c.sampleRate * 0.1, c.sampleRate);
+      const d = noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = noise; f.type = "highpass"; f.frequency.value = 7000;
+    g.gain.setValueAtTime(vol, at); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.05);
+    s.connect(f); f.connect(g); g.connect(dest || master);
+    s.start(at); s.stop(at + 0.06);
+  }
+  const seq = (notas, paso, o) => { const c = ac(); if (!c) return; notas.forEach((f, i) => tone(f, o.dur || paso * 1.6, { ...o, at: c.currentTime + i * paso })); };
+  return {
+    ac, tone, hat,
+    get master() { ac(); return master; },
+    click() { if (muted) return; tone(1250, 0.045, { type: "triangle", vol: 0.16, slide: 820 }); },
+    ok() { if (!muted) seq([660, 990], 0.07, { type: "sine", vol: 0.18 }); },
+    bad() { if (!muted) tone(220, 0.22, { type: "sawtooth", vol: 0.07, slide: 140 }); },
+    chime() { if (!muted) seq([784, 988, 1175, 1568], 0.16, { type: "sine", vol: 0.2, dur: 0.6 }); },
+    fin() { if (!muted) seq([523, 659, 784, 1047, 784, 1047], 0.11, { type: "square", vol: 0.06 }); },
+    get muted() { return muted; },
+    toggle() {
+      muted = !muted; lsSet("qph-mute", muted ? "1" : "0");
+      if (master) master.gain.setTargetAtTime(muted ? 0 : 0.6, ctx.currentTime, 0.02);
+      return muted;
+    },
+  };
+})();
+
+// Clic en cualquier botón de la página (también los que se crean después).
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button");
+  if (b && !b.disabled && !b.hasAttribute("data-mudo")) Snd.click();
+}, true);
+
+// Música de 8 bits para el juego: Lam–Fa–Do–Sol con arpegio, bajo y hi-hat.
+const Musica = (() => {
+  const PROG = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];
+  const ARP = [0, 1, 2, 1, 0, 2, 1, 2];
+  const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  let timer = null, step = 0, next = 0, bpm = 120, bus = null;
+  let on = lsGet("qph-musica") !== "0";
+  function sched() {
+    const c = Snd.ac();
+    while (next < c.currentTime + 0.12) {
+      const dur = 60 / bpm / 2, ch = PROG[Math.floor(step / 8) % 4];
+      Snd.tone(mtof(ch[ARP[step % 8]] + 12), dur * 0.9, { type: "square", vol: 0.035, at: next, dest: bus });
+      if (step % 4 === 0) Snd.tone(mtof(ch[0] - 12), dur * 3, { type: "triangle", vol: 0.16, at: next, dest: bus });
+      if (step % 2 === 1) Snd.hat(next, bus, 0.03);
+      if (step % 8 === 4) Snd.tone(110, 0.12, { type: "sine", vol: 0.18, slide: 50, at: next, dest: bus });
+      step++; next += dur;
+    }
+  }
+  return {
+    get on() { return on; },
+    start() {
+      if (!on || timer) return;
+      const c = Snd.ac(); if (!c) return;
+      bus = c.createGain(); bus.gain.value = 1; bus.connect(Snd.master);
+      step = 0; next = c.currentTime + 0.05; bpm = 120;
+      timer = setInterval(sched, 25);
+    },
+    stop() {
+      if (!timer) return;
+      clearInterval(timer); timer = null;
+      const b = bus, c = Snd.ac();
+      b.gain.setTargetAtTime(0, c.currentTime, 0.05);
+      setTimeout(() => b.disconnect(), 400);
+    },
+    tempo(b) { bpm = b; },
+    toggle() { on = !on; lsSet("qph-musica", on ? "1" : "0"); if (!on) this.stop(); return on; },
+  };
+})();
+
+// Pomodoro: 25 min enfoque, 5 de descanso, 15 de descanso largo cada 4.
+const Pomodoro = (() => {
+  const KEY = "qph-pomodoro";
+  const MIN = { focus: 25, short: 5, long: 15 };
+  const NOMBRE = { focus: "Enfoque", short: "Descanso", long: "Descanso largo" };
+  const TITULO = document.title;
+  let P = null;
+  try { P = JSON.parse(lsGet(KEY)); } catch (e) {}
+  if (!P || !MIN[P.mode]) P = { mode: "focus", running: false, remain: MIN.focus * 60000, endAt: 0, count: 0 };
+  let el = null, aviso = "";
+
+  const save = () => lsSet(KEY, JSON.stringify(P));
+  const restante = () => (P.running ? Math.max(0, P.endAt - Date.now()) : P.remain);
+  const fmt = (ms) => { const s = Math.ceil(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+
+  function cambiar(mode) { P.mode = mode; P.running = false; P.remain = MIN[mode] * 60000; save(); }
+  function terminar() {
+    if (P.mode === "focus") {
+      P.count++;
+      cambiar(P.count % 4 === 0 ? "long" : "short");
+      aviso = "¡Pomodoro terminado! Toca descansar.";
+    } else {
+      cambiar("focus");
+      aviso = "Descanso terminado. A estudiar.";
+    }
+    Snd.chime();
+    pintar();
+  }
+  function tick() {
+    if (!el) return;
+    if (P.running && restante() <= 0) return terminar();
+    el.querySelector(".pomo-time").textContent = fmt(restante());
+    const total = MIN[P.mode] * 60000;
+    el.style.setProperty("--p", (1 - restante() / total).toFixed(4));
+    document.title = P.running ? `${fmt(restante())} ${NOMBRE[P.mode]} · ${TITULO}` : TITULO;
+  }
+  function pintar() {
+    el.dataset.mode = P.mode;
+    el.innerHTML = `
+      <span class="pomo-label">${NOMBRE[P.mode]}</span>
+      <span class="pomo-time mono" aria-live="off"></span>
+      <button class="tool" id="pomo-go">${P.running ? "Pausa" : "Iniciar"}</button>
+      <button class="tool icon" id="pomo-reset" title="Reiniciar" aria-label="Reiniciar">↺</button>
+      <button class="tool icon" id="pomo-skip" title="Saltar a la siguiente fase" aria-label="Saltar fase">⏭</button>
+      <span class="pomo-count mono" title="Pomodoros completados">🍅 ${P.count}</span>
+      ${aviso ? `<span class="pomo-aviso" role="status">${aviso}</span>` : ""}`;
+    el.querySelector("#pomo-go").onclick = () => {
+      aviso = "";
+      if (P.running) { P.remain = restante(); P.running = false; }
+      else { P.endAt = Date.now() + P.remain; P.running = true; }
+      save(); pintar();
+    };
+    el.querySelector("#pomo-reset").onclick = () => { aviso = ""; cambiar(P.mode); pintar(); };
+    el.querySelector("#pomo-skip").onclick = () => { aviso = ""; cambiar(P.mode === "focus" ? "short" : "focus"); pintar(); };
+    tick();
+  }
+  return {
+    montar(nodo) {
+      el = nodo;
+      if (P.running && restante() <= 0) terminar(); else pintar();
+      setInterval(tick, 500);
+    },
+  };
+})();
+
+</script>
+<script>
+// Examen de Gastro: diagnóstico, clasificación y tratamiento de los 28 temas del Repaso Gastro Completo.
+// Fuente: tools-extra/examen_gastro/ (patch_examen_gastro.py). La opción correcta es o[0]; la página las baraja.
+// k: dx = diagnóstico, cl = clasificación, tx = tratamiento. c: caso clínico. † = no viene de las guías.
+const TEMAS = {"erge": "ERGE y trastornos motores del esófago", "acalasia": "Acalasia", "barrett": "Esófago de Barrett", "ulcera": "Enfermedad ácido-péptica (úlcera péptica)", "dispepsia": "Dispepsia funcional", "gastroparesia": "Gastroparesia", "hpylori": "Infección por Helicobacter pylori", "stda": "Sangrado de tubo digestivo alto", "aguda": "Diarrea aguda", "cronica": "Diarrea crónica", "cyclospora": "Ciclosporiasis", "celiaquia": "Enfermedad celiaca", "crohn": "Enfermedad de Crohn", "cuci": "Colitis ulcerosa (CUCI)", "sii": "SII y trastornos intestinales", "estrenimiento": "Estreñimiento crónico", "hemorragia": "Hemorragia digestiva baja", "pruebas": "Pruebas de función hepática alteradas", "virales": "Hepatitis virales de la A a la E", "hai": "Hepatitis autoinmune", "cbp": "Colangitis biliar primaria", "masld": "Enfermedad hepática esteatósica asociada a disfunción metabólica (MASLD)", "cirrosis": "Cirrosis: prevenir la descompensación y la muerte", "baveno": "Hipertensión portal y cirrosis descompensada: Baveno VIII", "litiasis": "Litiasis biliar", "colangitis": "Colangitis aguda: guías de Tokio 2018", "pancreas": "Pancreatitis aguda", "onco": "Detección y referencia oportuna del cáncer gastrointestinal (AMG)"};
+const FUENTES = {"erge": "Repaso Gastro Completo · Mittal 2020", "acalasia": "Repaso Gastro Completo · Savarino 2022", "barrett": "Repaso Gastro Completo · Fitzgerald 2026", "ulcera": "Repaso Gastro Completo · Almadi 2024", "dispepsia": "Repaso Gastro Completo · Pasricha 2026", "gastroparesia": "Repaso Gastro Completo · Camilleri 2026", "hpylori": "Repaso Gastro Completo · Malfertheiner 2023", "stda": "Repaso Gastro Completo · Orpen-Palmer 2022", "aguda": "Repaso Gastro Completo · Meisenheimer 2022", "cronica": "Repaso Gastro Completo · Gómez-Escudero 2021", "cyclospora": "Repaso Gastro Completo · Giangaspero 2019", "celiaquia": "Repaso Gastro Completo · Murray 2026", "crohn": "Repaso Gastro Completo · Dolinger 2024", "cuci": "Repaso Gastro Completo · Le Berre 2023", "sii": "Repaso Gastro Completo · Corsetti 2026", "estrenimiento": "Repaso Gastro Completo · Scott 2021", "hemorragia": "Repaso Gastro Completo · Sengupta 2023", "pruebas": "Repaso Gastro Completo · Kwo 2026", "virales": "Repaso Gastro Completo · Castaneda 2021", "hai": "Repaso Gastro Completo · Muratori 2023", "cbp": "Repaso Gastro Completo · Lleo 2020", "masld": "Repaso Gastro Completo · Targher 2025", "cirrosis": "Repaso Gastro Completo · Villanueva 2025", "baveno": "Repaso Gastro Completo · Baveno VIII 2026", "litiasis": "Repaso Gastro Completo · Lammert 2016", "colangitis": "Repaso Gastro Completo · Kiriyama 2018", "pancreas": "Repaso Gastro Completo · Mittal 2025", "onco": "Repaso Gastro Completo · Remes-Troche (AMG) 2026"};
+const BLOQUES = [{"id": "ee", "n": "Esófago y estómago", "t": ["erge", "acalasia", "barrett", "ulcera", "dispepsia", "gastroparesia", "hpylori", "stda"]}, {"id": "in", "n": "Intestino", "t": ["aguda", "cronica", "cyclospora", "celiaquia", "crohn", "cuci", "sii", "estrenimiento", "hemorragia"]}, {"id": "b3", "n": "Hígado, vía biliar y páncreas", "t": ["pruebas", "virales", "hai", "cbp", "masld", "cirrosis", "baveno", "litiasis", "colangitis", "pancreas", "onco"]}];
+const TIPOS = {"dx":"Diagnóstico","cl":"Clasificación","tx":"Tratamiento"};
+const PREGUNTAS = [
+{"t": "erge", "k": "dx", "c": true, "q": "Hombre de 38 años con pirosis y regurgitación después de comidas abundantes desde hace 4 meses. Sin disfagia, sin pérdida de peso, sin anemia ni sangrado. ¿Cuál es la conducta inicial?", "o": ["Prueba con IBP una vez al día por 6 semanas", "Endoscopía antes de cualquier tratamiento", "pH-metría de 24 h sin IBP", "Manometría de alta resolución"], "e": "Sin datos de alarma, el diagnóstico de ERGE es clínico: pirosis y regurgitación más respuesta a IBP una vez al día por 6 semanas; si responde, bajar a la dosis mínima eficaz. La endoscopía va primero solo con disfagia, pérdida de peso, anemia ferropénica o sangrado.", "s": "Diagnóstico de la ERGE"},
+{"t": "erge", "k": "dx", "c": true, "q": "Mujer de 57 años con pirosis de 2 años que ahora refiere disfagia a sólidos y bajó 6 kg sin dieta. ¿Qué sigue?", "o": ["Endoscopía para descartar Barrett, estenosis y cáncer", "Duplicar la dosis de IBP por 8 semanas", "Prueba empírica con IBP por 6 semanas", "Funduplicatura de Nissen"], "e": "Disfagia, pérdida de peso, anemia por deficiencia de hierro o sangrado son datos de alarma: la conducta es endoscopía primero, no prueba empírica.", "s": "Datos de alarma"},
+{"t": "erge", "k": "cl", "c": true, "q": "Paciente con pirosis que no responde a IBP dos veces al día. La endoscopía es normal y la pH-impedancia sin IBP muestra exposición ácida normal con asociación síntoma-reflujo positiva. ¿En qué grupo lo clasificas?", "o": ["Esófago hipersensible", "ERGE no erosiva (ERNE)", "Pirosis funcional", "Esofagitis por reflujo"], "e": "pH sin IBP separa tres grupos: ERNE (exposición anormal, pH <4 >6% de 24 h; mejor respuesta a IBP), esófago hipersensible (exposición normal con asociación positiva; respuesta intermedia) y pirosis funcional (exposición normal sin asociación; la peor respuesta).", "s": "ERGE resistente a IBP"},
+{"t": "erge", "k": "cl", "c": false, "q": "En la manometría de alta resolución, un paciente tiene relajación normal del EEI y latencia distal acortada. Según la clasificación de los trastornos motores, ¿qué trastorno es?", "o": ["Espasmo esofágico distal", "Esófago hipercontráctil (jackhammer)", "Obstrucción al flujo de la UEG", "Motilidad esofágica inefectiva"], "e": "Relajación del EEI alterada sin peristalsis = acalasia; alterada con peristalsis normal = obstrucción al flujo de la UEG; relajación normal con latencia distal corta = espasmo distal; relajación normal con contracciones de gran amplitud = jackhammer; contracciones débiles o fragmentadas = motilidad inefectiva (menor).", "s": "Clasificación de los trastornos motores"},
+{"t": "erge", "k": "dx", "c": true, "q": "Mujer de 45 años con fenómeno de Raynaud, esclerodactilia y pirosis grave con estenosis péptica. ¿Qué patrón manométrico esperas?", "o": ["EEI hipotenso o ausente con aperistalsis del músculo liso", "EEI que no se relaja con presurización panesofágica", "Latencia distal acortada con relajación normal", "Contracciones de gran amplitud con EEI normal"], "e": "En la esclerodermia (70% con afección esofágica) la fibrosis deja EEI hipotenso o ausente y sin peristalsis en el músculo liso: reflujo grave y estenosis. La acalasia también tiene aperistalsis, pero con un EEI que no se relaja.", "s": "Trastornos motores secundarios"},
+{"t": "erge", "k": "tx", "c": true, "q": "Hombre de 50 años con ERGE confirmada por pH-metría, hernia hiatal grande y regurgitación que persiste pese a IBP dos veces al día. La manometría es normal. ¿Cuál es la mejor opción?", "o": ["Funduplicatura de Nissen", "POEM", "Dilatación neumática", "Toxina botulínica en el EEI"], "e": "Candidatos a Nissen: ERGE confirmada refractaria (sobre todo con hernia hiatal), regurgitación refractaria con motilidad normal, ERGE con aspiración, asma, neumonía recurrente o trasplante pulmonar. Avisar de 10–20% de disfagia, distensión por gas o no poder eructar. POEM, dilatación y toxina son para acalasia.", "s": "Funduplicatura de Nissen"},
+{"t": "acalasia", "k": "dx", "c": true, "q": "Hombre de 42 años con disfagia a sólidos y líquidos de 3 años, regurgitación de comida sin digerir al acostarse y baja de 4 kg. La endoscopía muestra residuo de comida y una UEG apretada que cede al pasar el endoscopio. ¿Qué estudio confirma el diagnóstico?", "o": ["Manometría de alta resolución", "Serie esofagogastroduodenal", "pH-metría de 24 h", "TC de tórax y abdomen"], "e": "Disfagia a sólidos y líquidos con regurgitación de alimento no digerido sugiere acalasia. La endoscopía descarta causas estructurales y pseudoacalasia, pero el estándar de oro es la manometría de alta resolución, que además define el subtipo.", "s": "Cuadro clínico y diagnóstico"},
+{"t": "acalasia", "k": "cl", "c": false, "q": "En la manometría de alta resolución: IRP elevado, 100% de degluciones sin peristalsis y presurización panesofágica en ≥20% de ellas. ¿Qué subtipo es según Chicago 4.0?", "o": ["Acalasia tipo 2", "Acalasia tipo 1", "Acalasia tipo 3", "Obstrucción al flujo de la UEG"], "e": "Chicago 4.0: tipo 1 sin presurización; tipo 2 con presurización panesofágica ≥20% (el de mejor pronóstico); tipo 3 con contracciones prematuras ≥20% (latencia distal <4.5 s; el peor, salvo POEM). La obstrucción al flujo de la UEG conserva la peristalsis.", "s": "Subtipos por manometría (Chicago 4.0)"},
+{"t": "acalasia", "k": "tx", "c": true, "q": "Mujer de 48 años con dolor torácico y disfagia. La manometría muestra IRP alto con contracciones prematuras en 30% de las degluciones (latencia distal 3.8 s). ¿Qué tratamiento tiene mejor resultado?", "o": ["POEM con miotomía larga", "Dilatación neumática empezando con 35 mm", "Bloqueadores de calcio orales", "Toxina botulínica cada 6 meses"], "e": "Es acalasia tipo 3. El POEM permite una miotomía larga a la medida: éxito 98% contra 81% con Heller. Es el de elección en el tipo 3. Los fármacos orales casi no sirven y la toxina es puente o para no candidatos.", "s": "Tratamiento"},
+{"t": "acalasia", "k": "dx", "c": true, "q": "Hombre de 68 años con disfagia progresiva de 5 meses y pérdida de 12 kg. La manometría tiene patrón de acalasia. ¿Qué debes hacer antes de tratarlo?", "o": ["Descartar pseudoacalasia con TC o ultrasonido endoscópico", "Iniciar POEM de inmediato", "Dilatación neumática con balón de 30 mm", "Medir la escala de Eckardt y tratar si es >3"], "e": "Datos de pseudoacalasia: >55 años, síntomas de <1 año y pérdida de peso >10 kg (también un endoscopio que pasa con dificultad, anti-Hu positivos o cirugía previa del hiato). Hay que buscar cáncer de esófago distal, de estómago proximal o a distancia con TC o USE.", "s": "Pseudoacalasia y otros imitadores"},
+{"t": "acalasia", "k": "tx", "c": false, "q": "Se decide dilatación neumática para una acalasia tipo 2. ¿Con qué diámetro de balón se debe empezar y por qué?", "o": ["30 mm, porque la perforación es 1% contra 9% si se empieza con 35 mm", "35 mm, porque tiene mayor éxito a 1 año", "40 mm, para no tener que repetirla", "Da igual el diámetro; lo importante es repetirla cada año"], "e": "Los balones son de 30-35-40 mm y siempre se empieza con 30 mm: perforación 1% contra 9% si se empieza con 35. El éxito es de 83% y es útil en tipos 2 y 1; hay que repetirla cada pocos años.", "s": "Tratamiento"},
+{"t": "acalasia", "k": "cl", "c": false, "q": "Un paciente tratado por acalasia refiere disfagia ocasional, nunca regurgitación, dolor torácico ocasional y bajó menos de 5 kg. ¿Cuál es su puntuación de Eckardt y cómo se interpreta?", "o": ["3 puntos: tratamiento exitoso", "3 puntos: falla del tratamiento", "6 puntos: falla del tratamiento", "4 puntos: éxito parcial"], "e": "Eckardt puntúa 0–3 cada uno de disfagia, regurgitación, dolor torácico y pérdida de peso (0–12). Ocasional = 1, nunca = 0 y <5 kg = 1: total 3. Una puntuación ≤3 se considera éxito.", "s": "Escala de Eckardt"},
+{"t": "barrett", "k": "dx", "c": false, "q": "¿Qué se necesita para diagnosticar esófago de Barrett?", "o": ["Epitelio columnar ≥1 cm visible en la endoscopía y metaplasia intestinal con células caliciformes en la biopsia", "Mucosa rojiza en la UEG con esofagitis grado C de Los Ángeles", "Cualquier longitud de epitelio columnar, aunque la biopsia solo muestre mucosa del cardias", "Displasia de bajo grado confirmada por un patólogo"], "e": "Barrett = segmento de epitelio columnar ≥1 cm visible por endoscopía más metaplasia intestinal con células caliciformes (obligatorias) en la biopsia.", "s": "Definición"},
+{"t": "barrett", "k": "cl", "c": false, "q": "En la endoscopía se ven lengüetas de epitelio columnar de hasta 4 cm por arriba de la UEG, sin segmento circunferencial. ¿Cómo se reporta con la clasificación de Praga?", "o": ["C0M4", "C4M0", "C4M4", "C0M0, porque no hay segmento circunferencial"], "e": "Praga: C = extensión circunferencial y M = longitud máxima (lenguas). Lengüetas de 4 cm sin segmento circunferencial se reportan C0M4.", "s": "Diagnóstico endoscópico e histológico"},
+{"t": "barrett", "k": "tx", "c": true, "q": "Hombre de 61 años con Barrett de 5 cm (C4M5). Las biopsias por protocolo de Seattle no muestran displasia. ¿Cuál es la conducta?", "o": ["IBP para síntomas y vigilancia endoscópica cada 3 años, sin ablación", "Ablación por radiofrecuencia de todo el segmento", "Vigilancia cada 5 años", "Resección endoscópica de la mucosa"], "e": "Sin displasia: vigilancia cada 3 años si el segmento mide ≥3 cm y cada 5 años si mide 1 a <3 cm. No se hace ablación (estenosis ~5%). El control del reflujo no hace regresar el Barrett.", "s": "Vigilancia y pronóstico"},
+{"t": "barrett", "k": "tx", "c": true, "q": "Mujer de 66 años con Barrett. Dos patólogos confirman displasia de alto grado y hay un nódulo de 12 mm. ¿Cuál es el manejo?", "o": ["Resección endoscópica del nódulo y ablación por radiofrecuencia del resto", "Esofagectomía", "IBP a dosis alta y repetir biopsias en 6 meses", "Vigilancia cada 3 años"], "e": "Displasia de bajo o alto grado o T1: resección endoscópica (EMR o ESD) de lo visible más ablación por radiofrecuencia del resto; luego antisecretor y vigilancia. EMR con capuchón para lesiones mucosas <20 mm.", "s": "Tratamiento"},
+{"t": "barrett", "k": "tx", "c": true, "q": "La biopsia de un paciente con Barrett y esofagitis activa se reporta como «indefinida para displasia». ¿Qué sigue?", "o": ["IBP a dosis alta y repetir biopsias", "Ablación por radiofrecuencia", "Resección endoscópica", "Vigilancia en 5 años"], "e": "«Indefinida para displasia» (epitelio inflamado) se maneja con IBP a dosis alta y rebiopsia para no perder una displasia de alto grado; p53 ayuda a separar displasia de cambios reactivos.", "s": "Histología"},
+{"t": "barrett", "k": "dx", "c": false, "q": "¿Qué protocolo de biopsias se usa en el esófago de Barrett?", "o": ["Seattle: 4 cuadrantes cada 2 cm más toda lesión visible", "Sídney: 5 biopsias de antro y cuerpo", "Una biopsia de la lesión más roja", "Cuatro cuadrantes cada 5 cm"], "e": "Protocolo de Seattle: biopsias de 4 cuadrantes cada 2 cm más biopsia de toda lesión visible; 8 biopsias para el diagnóstico inicial e inspección de 1 minuto por cada cm de Barrett.", "s": "Indicadores de calidad"},
+{"t": "ulcera", "k": "dx", "c": true, "q": "Hombre de 32 años con dolor epigástrico y dolor nocturno de 2 meses. Sin sangrado, anemia, disfagia, pérdida de peso, vómito ni masa. ¿Cuál es la estrategia inicial?", "o": ["Probar y tratar H. pylori y dar IBP por 8 semanas", "Endoscopía con biopsia en todos los casos", "Serología IgG para H. pylori y tratar si sale positiva", "Antiácidos a demanda y revalorar en 6 meses"], "e": "Menores de 50 años sin datos de alarma: la endoscopía no es obligatoria; se hace «probar y tratar» H. pylori (aliento con urea o antígeno fecal) más 8 semanas de IBP. La serología no distingue infección activa de pasada.", "s": "Cuadro clínico y diagnóstico"},
+{"t": "ulcera", "k": "cl", "c": true, "q": "En la endoscopía de un paciente con melena se encuentra una úlcera duodenal con un vaso visible que no sangra. ¿Qué clase de Forrest es y qué conducta corresponde?", "o": ["Forrest IIa: terapia endoscópica", "Forrest IIb: solo IBP oral", "Forrest IIc: terapia endoscópica", "Forrest Ib: solo IBP oral"], "e": "Forrest: Ia chorro, Ib rezumante, IIa vaso visible, IIb coágulo adherido (todas con terapia endoscópica); IIc mancha pigmentada y III base limpia (sin terapia, IBP oral).", "s": "Forrest"},
+{"t": "ulcera", "k": "tx", "c": true, "q": "Tras terapia endoscópica exitosa de una úlcera Forrest Ib, ¿qué esquema de IBP corresponde?", "o": ["Bolo IV de 80 mg y luego 8 mg/h por 72 h", "Omeprazol 20 mg VO al día por 14 días", "Bolo IV de 40 mg y suspender a las 24 h", "Ranitidina IV cada 12 h por 72 h"], "e": "Tras terapia endoscópica en alto riesgo: IBP 80 mg IV en bolo más 8 mg/h por 72 h (o 2–4 veces al día IV u oral). Luego IBP oral una vez al día; dos veces al día por 10 días si el riesgo de resangrado es alto.", "s": "Sangrado por úlcera"},
+{"t": "ulcera", "k": "tx", "c": false, "q": "Paciente con úlcera duodenal y H. pylori en una región donde no se conoce la resistencia a claritromicina. ¿Qué esquema de primera línea usas?", "o": ["Cuádruple con bismuto (IBP + bismuto + tetraciclina + metronidazol) por 14 días", "Triple con claritromicina por 7 días", "Triple con levofloxacino por 10 días", "Rifabutina triple por 14 días"], "e": "Resistencia a claritromicina >15% o desconocida: cuádruple con bismuto o concomitante, 14 días (mejor que 7). La triple con claritromicina queda para resistencia <15%; levofloxacino es segunda línea y rifabutina tercera.", "s": "Erradicación de H. pylori"},
+{"t": "ulcera", "k": "dx", "c": false, "q": "Un paciente terminó la erradicación de H. pylori. ¿Cómo confirmas la curación?", "o": ["Aliento con urea o antígeno fecal, sin IBP 2 semanas y sin antibióticos 4 semanas antes", "Serología IgG a las 4 semanas", "Aliento con urea al terminar los antibióticos, aunque siga con IBP", "No hace falta confirmar si los síntomas desaparecieron"], "e": "Hay que confirmar la erradicación, pero nunca con serología. Para el aliento o el antígeno fecal se suspenden los IBP 2 semanas y los antibióticos 4 semanas antes, porque dan falsos negativos.", "s": "Pruebas para H. pylori"},
+{"t": "ulcera", "k": "tx", "c": true, "q": "Hombre de 72 años con infarto hace 2 años que toma aspirina 100 mg. Ingresó por úlcera sangrante que ya se trató en la endoscopía. ¿Qué haces con la aspirina?", "o": ["No suspenderla; si se suspendió, reiniciarla el día en que se confirma la hemostasia", "Suspenderla 8 semanas hasta que cicatrice la úlcera", "Cambiarla por clopidogrel solo", "Suspenderla de forma definitiva"], "e": "La aspirina de prevención secundaria no se suspende; si se suspendió, se reinicia el día en que se confirma la hemostasia. Aspirina + IBP es mejor que clopidogrel solo para prevenir resangrado.", "s": "Antitrombóticos"},
+{"t": "ulcera", "k": "tx", "c": true, "q": "Mujer de 70 años con artritis que necesita un AINE y tuvo una úlcera previa. ¿Cuál es la profilaxis indicada?", "o": ["Buscar y erradicar H. pylori y dar un inhibidor COX-2 + IBP", "AINE no selectivo + sucralfato", "AINE no selectivo + antagonista H2", "Misoprostol solo"], "e": "AINE con factores de riesgo (úlcera previa, >65 años, antiagregantes, anticoagulantes, esteroides, ISRS): erradicar H. pylori y dar COX-2 selectivo + IBP. La profilaxis con IBP es mejor que con anti-H2 y misoprostol.", "s": "Profilaxis y seguridad de los IBP"},
+{"t": "ulcera", "k": "cl", "c": true, "q": "Hombre de 40 años con melena. FC 88, TAS 128 mmHg, Hb 14.5 g/dL, BUN normal, sin síncope, hepatopatía ni insuficiencia cardiaca. ¿Cuántos puntos tiene en Glasgow-Blatchford y qué haces?", "o": ["1 punto: alta desde urgencias y endoscopía electiva", "1 punto: hospitalizar y endoscopía en <12 h", "3 puntos: hospitalizar y endoscopía en <24 h", "0 puntos: no necesita endoscopía"], "e": "La melena da 1 punto y el resto de las variables son normales: Glasgow-Blatchford = 1. Un puntaje ≤1 es riesgo muy bajo: alta y endoscopía electiva (ambulatoria).", "s": "Escala de Glasgow-Blatchford"},
+{"t": "dispepsia", "k": "dx", "c": true, "q": "Mujer de 29 años con plenitud posprandial y saciedad temprana que limita la comida desde hace 8 meses. Sin datos de alarma. ¿Qué estudio inicial se recomienda para todos estos pacientes?", "o": ["Probar y tratar H. pylori", "Endoscopía con biopsias duodenales", "Gammagrafía de vaciamiento gástrico", "Serología IgG contra alimentos"], "e": "En la dispepsia los síntomas solos no bastan, pero sin alarma no hace falta endoscopía: se prueba y trata H. pylori a todos (una minoría importante se resuelve). La EGD es para datos de alarma y el vaciamiento para náusea, vómito y pérdida de peso prominentes. No se buscan IgG contra alimentos.", "s": "Diagnóstico y diferencial"},
+{"t": "dispepsia", "k": "dx", "c": true, "q": "Hombre de 64 años con dolor epigástrico que inició hace 2 meses. Nunca había tenido síntomas digestivos. ¿Qué sigue?", "o": ["Endoscopía, porque los síntomas nuevos en ≥60 años son dato de alarma", "Prueba con IBP por 8 semanas", "Amitriptilina 10 mg en la noche", "Probar y tratar H. pylori, sin endoscopía"], "e": "Datos que obligan a EGD en dispepsia: sangrado, síntomas nuevos en ≥60 años, anemia ferropénica, pérdida de peso >10%, disfagia u odinofagia, vómito persistente, AINE o aspirina crónicos, familiar con cáncer GI, cáncer GI alto previo, adenopatías o masa.", "s": "Datos que obligan a EGD"},
+{"t": "dispepsia", "k": "tx", "c": true, "q": "Mujer de 35 años con dispepsia funcional de predominio doloroso. Ya se trató H. pylori y tomó IBP 8 semanas sin mejorar. ¿Cuál es el siguiente paso?", "o": ["Amitriptilina a dosis baja (10 mg en la noche, subir a 25–50 mg)", "Escitalopram 10 mg al día", "Metoclopramida por 12 semanas", "Venlafaxina 75 mg al día"], "e": "Primera línea: antisecretor y tricíclicos a dosis baja (NNT 6; mejor con dolor epigástrico). Los ISRS (escitalopram) y la venlafaxina no sirven; los procinéticos tienen evidencia pobre. Si persiste el dolor: pregabalina o duloxetina.", "s": "Tratamiento"},
+{"t": "dispepsia", "k": "tx", "c": true, "q": "Paciente con dispepsia funcional con náusea prominente y pérdida de peso, con vaciamiento gástrico normal. ¿Qué neuromodulador conviene?", "o": ["Mirtazapina, empezando con 3.75–7.5 mg en la noche", "Pregabalina 50 mg 3 veces al día", "Nortriptilina 75 mg", "Escitalopram 20 mg"], "e": "La mirtazapina (antagonista H1 y 5-HT3) se usa con náusea y pérdida de peso: 3.75–7.5 mg en la noche hasta 30–45 mg, avisando que sube el peso. La pregabalina es para cuando domina el dolor.", "s": "Tratamiento"},
+{"t": "gastroparesia", "k": "dx", "c": true, "q": "Mujer de 52 años con DM2 de 15 años, náusea, vómito posprandial y saciedad temprana. La endoscopía no muestra obstrucción. ¿Cuál es el estudio de elección para confirmar el diagnóstico?", "o": ["Gammagrafía de vaciamiento gástrico de 4 h con comida sólida", "Gammagrafía de 2 h con líquidos", "Serie esofagogastroduodenal", "Manometría antroduodenal"], "e": "Diagnóstico: síntomas compatibles, descartar obstrucción con endoscopía o TC y medir el vaciamiento con gammagrafía de 4 h con comida sólida (retención >10%) o aliento con 13C-espirulina. Los estudios de 2 h sobrediagnostican: solo 15.5% se confirmó con 4 h.", "s": "Diagnóstico"},
+{"t": "gastroparesia", "k": "cl", "c": false, "q": "En la gammagrafía de 4 h un paciente retiene 28% de la comida. ¿Qué gravedad tiene y qué se agrega a la dieta y antieméticos?", "o": ["Moderada: agregar un procinético (metoclopramida o eritromicina)", "Leve: solo antieméticos a demanda", "Grave: alimentación yeyunal", "Grave: G-POEM de inmediato"], "e": "Gravedad por retención a 4 h (AGA 2022): leve 10–15%, moderada 16–35%, grave >35%. Moderada = dieta + antieméticos + procinéticos (metoclopramida 5–10 mg antes de comer o eritromicina).", "s": "Retención a 4 h"},
+{"t": "gastroparesia", "k": "tx", "c": true, "q": "Hombre de 45 años con gastroparesia que usa cannabis a diario, toma tramadol y empezó semaglutida. ¿Cuál es el primer paso del tratamiento?", "o": ["Suspender cannabis, opioides y el agonista GLP-1, y optimizar la glucemia", "Iniciar metoclopramida por tiempo indefinido", "Toxina botulínica en el píloro", "Colocar un estimulador eléctrico gástrico"], "e": "Lo primero es suspender lo que retrasa el vaciamiento (opioides, cannabis, anticolinérgicos, GLP-1) y optimizar la glucemia, con dieta de partícula pequeña. La metoclopramida se usa máximo 12 semanas y la toxina pilórica no se usa de rutina.", "s": "Tratamiento escalonado"},
+{"t": "gastroparesia", "k": "tx", "c": false, "q": "¿Por qué la metoclopramida se limita a 12 semanas en la gastroparesia?", "o": ["Por riesgo de discinesia tardía", "Por taquifilaxia en pocas semanas", "Por prolongación grave del QT", "Por mielotoxicidad"], "e": "La metoclopramida (antagonista D2 y agonista 5-HT4 débil) es el único fármaco aprobado por la FDA; se limita a 12 semanas por discinesia tardía (~1:1000). La taquifilaxia es de la eritromicina.", "s": "Fármacos clave"},
+{"t": "gastroparesia", "k": "tx", "c": true, "q": "Paciente con gastroparesia diabética que sigue con síntomas pese a dieta y metoclopramida. ¿Qué procedimiento está indicado?", "o": ["G-POEM (piloromiotomía endoscópica) o estimulación eléctrica gástrica", "Toxina botulínica pilórica cada 3 meses", "Gastrectomía total", "Nortriptilina"], "e": "Refractaria = síntomas pese a dieta y metoclopramida. Opciones: G-POEM (éxito 89% en la diabética) o estimulador eléctrico gástrico. La toxina en el píloro no va de rutina (solo para predecir respuesta) y los tricíclicos se evitan.", "s": "Gastroparesia refractaria"},
+{"t": "hpylori", "k": "dx", "c": false, "q": "¿Cuál es el estándar no invasivo para diagnosticar infección activa por H. pylori y para controlar la erradicación?", "o": ["Prueba de aliento con urea 13C", "Serología IgG", "Prueba rápida de ureasa", "Cultivo con antibiograma"], "e": "El aliento con urea 13C (S y E 95–100%) es el estándar no invasivo; la histología (Sydney) es el estándar invasivo. La serología no distingue infección activa de pasada.", "s": "Diagnóstico"},
+{"t": "hpylori", "k": "dx", "c": true, "q": "Hombre con úlcera duodenal sangrante. La ureasa rápida de la endoscopía índice salió negativa. ¿Qué haces?", "o": ["Repetir la prueba en 4 semanas y erradicar si sale positiva", "Descartar H. pylori: la ureasa es muy específica", "Pedir serología y, si es negativa, no tratar", "Dar tratamiento empírico de erradicación sin más pruebas"], "e": "Durante el sangrado agudo la sensibilidad de las pruebas baja (~0.67–0.70; 25–55% de falsos negativos): si sale negativa, se repite a las 4 semanas y se erradica si es positiva.", "s": "Después de la endoscopía"},
+{"t": "hpylori", "k": "tx", "c": true, "q": "Mujer de 40 años con H. pylori y alergia a la penicilina. ¿Qué esquema de primera línea le das?", "o": ["Cuádruple con bismuto por 14 días", "Triple con claritromicina y amoxicilina", "Dual con amoxicilina a dosis alta", "IBP + rifabutina + amoxicilina"], "e": "Con alergia a la penicilina se usa la cuádruple con bismuto (IBP + bismuto + tetraciclina + metronidazol); el rescate es rifabutina + claritromicina. Los esquemas con amoxicilina quedan fuera.", "s": "Tratamiento"},
+{"t": "hpylori", "k": "tx", "c": false, "q": "¿Por qué el IBP se da a doble dosis en la erradicación de H. pylori?", "o": ["Para llevar el pH intragástrico a ≥6: la bacteria se replica y es más susceptible, sobre todo a la amoxicilina", "Para cicatrizar la úlcera más rápido", "Porque el IBP es bactericida por sí solo", "Para evitar la diarrea por antibióticos"], "e": "La supresión ácida fuerte (pH ≥6) estabiliza los antibióticos y deja a la bacteria replicándose y más susceptible; es crucial para la amoxicilina. Los metabolizadores rápidos de CYP2C19 tienen menos eficacia.", "s": "Principios"},
+{"t": "hpylori", "k": "tx", "c": true, "q": "Paciente con linfoma MALT gástrico estadio I y H. pylori positivo. ¿Cuál es el tratamiento inicial?", "o": ["Erradicar H. pylori", "Gastrectomía subtotal", "Quimioterapia con R-CHOP", "Radioterapia antes de erradicar"], "e": "En el linfoma MALT se erradica H. pylori en todos los estadios: remisión de 70–80% en estadio I (incluso cura 30% de los H. pylori negativos).", "s": "Úlcera y MALT"},
+{"t": "stda", "k": "tx", "c": true, "q": "Hombre de 58 años sin cardiopatía con melena y Hb de 7.5 g/dL, ya estable hemodinámicamente. ¿Cuál es la estrategia de transfusión?", "o": ["Restrictiva: transfundir con Hb <7–8 g/dL", "Liberal: transfundir para llevar la Hb a >10 g/dL", "Transfundir 2 paquetes a todo paciente con melena", "Transfundir plasma fresco antes de la endoscopía"], "e": "La transfusión restrictiva (Hb 7–8 g/dL) tiene menos mortalidad y resangrado que la liberal. No aplica al sangrado exanguinante. En cardiopatía activa la meta es mayor.", "s": "Reanimación inicial"},
+{"t": "stda", "k": "tx", "c": true, "q": "Hombre de 55 años con cirrosis por alcohol llega con hematemesis abundante, FC 118 y TAS 92 mmHg. ¿Qué das antes de la endoscopía?", "o": ["Un vasoactivo (terlipresina, octreótido o somatostatina) y antibiótico profiláctico", "Ácido tranexámico IV", "Plasma fresco congelado para corregir el INR", "Betabloqueador IV"], "e": "Con sospecha de várices: antibiótico (hasta 7 días; reduce mortalidad y resangrado) y vasoactivo (2–5 días) desde el ingreso, antes de la endoscopía. El ácido tranexámico no se usa (HALT-IT) y el plasma no tiene beneficio claro en cirrosis.", "s": "Sospecha de sangrado variceal"},
+{"t": "stda", "k": "tx", "c": false, "q": "En la endoscopía de un STDA se trata una úlcera con sangrado en chorro. ¿Qué afirmación sobre la terapia endoscópica es correcta?", "o": ["La epinefrina nunca se usa sola: se combina con clips o terapia térmica", "La epinefrina sola basta si se detiene el sangrado", "Los clips son claramente superiores a la terapia térmica", "Las lesiones IIc deben tratarse con clips"], "e": "Inyección, terapia térmica y clips tienen eficacia similar, pero la epinefrina tiene efecto temporal: sirve para ver mejor y se combina con otra modalidad. Se tratan Ia, Ib y IIa; IIc y III no.", "s": "Tratamiento endoscópico"},
+{"t": "stda", "k": "tx", "c": true, "q": "Paciente cirrótico Child-Pugh B con sangrado activo por várices esofágicas en la endoscopía; se controló con ligadura y vasoactivo. ¿Qué medida reduce el resangrado y mejora la supervivencia?", "o": ["TIPS preventivo en las primeras 72 h", "Balón de taponamiento por 24 h", "Escleroterapia de repetición en 48 h", "Suspender el vasoactivo al controlar el sangrado"], "e": "TIPS preventivo (<72 h) en Child-Pugh C <14 o B con sangrado activo en la endoscopía: resangrado 3% contra 50% y supervivencia a 1 año 86% contra 61%. El balón es solo puente en el sangrado no controlado.", "s": "Variceal"},
+{"t": "stda", "k": "tx", "c": true, "q": "Paciente con úlcera gástrica que resangra después de una primera terapia endoscópica exitosa. ¿Qué sigue?", "o": ["Repetir la endoscopía; si no se controla, embolización transarterial o cirugía", "Cirugía de inmediato", "Embolización sin repetir endoscopía", "Solo aumentar la dosis de IBP"], "e": "Ante resangrado siempre se repite la endoscopía (control en 73%, menos complicaciones que la cirugía), con OTSC o polvo como puente. Si no se controla: embolización por radiología intervencionista o cirugía.", "s": "Resangrado o sangrado persistente"},
+{"t": "stda", "k": "cl", "c": false, "q": "¿Qué escala pre-endoscópica es la más sensible para identificar al paciente con STDA que puede manejarse de forma ambulatoria?", "o": ["Glasgow-Blatchford, con 0–1 punto", "AIMS65, con 0 puntos", "Rockall completo, con ≤2 puntos", "Child-Pugh A"], "e": "Glasgow-Blatchford es la mejor escala pre-endoscópica (sensibilidad 0.98 para eventos adversos; AUROC 0.86); con 0–1 punto se maneja ambulatoriamente. El Rockall completo es post-endoscópico.", "s": "Estratificación"},
+{"t": "stda", "k": "tx", "c": true, "q": "Hombre con fibrilación auricular que toma warfarina y tiene un STDA grave. ¿Cómo se revierte la anticoagulación?", "o": ["Suspender la warfarina y dar vitamina K + complejo protrombínico de 4 factores", "Solo suspender la warfarina y esperar", "Plasma fresco congelado como primera opción", "Idarucizumab"], "e": "Warfarina en sangrado grave: suspender y revertir con vitamina K + complejo protrombínico de 4 factores (menor volumen que el plasma); la endoterapia es posible con INR <2.5. En los anticoagulantes directos basta suspender, salvo sangrado que amenace la vida. (El repaso de úlcera péptica prefiere solo el complejo protrombínico, sin vitamina K.)", "s": "Antitrombóticos"},
+{"t": "aguda", "k": "dx", "c": true, "q": "Mujer de 30 años con 2 días de diarrea acuosa y vómito, sin fiebre, sin sangre, tolera la vía oral. Sin viajes ni antibióticos recientes. ¿Qué estudios pides?", "o": ["Ninguno: hidratación oral y sintomáticos", "PCR multiplex en heces", "Coproparasitoscópico seriado", "Leucocitos fecales y coprocultivo"], "e": "El inmunocompetente con diarrea aguda no sanguinolenta y sin síntomas sistémicos no necesita estudios. Se piden con sangre, fiebre, dolor intenso, sepsis, duración ≥7 días o riesgo de brote. No se recomiendan leucocitos fecales ni coproparasitoscópico si dura <7 días.", "s": "Cuándo y qué estudiar"},
+{"t": "aguda", "k": "tx", "c": true, "q": "Hombre de 26 años con diarrea sanguinolenta de 3 días, sin fiebre y con dolor abdominal leve. Comió una hamburguesa poco cocida. ¿Cuál es la conducta?", "o": ["PCR o cultivo con toxina Shiga, sin antibiótico empírico, y vigilar Hb, plaquetas y función renal", "Ciprofloxacino 500 mg cada 12 h por 3 días", "Loperamida para reducir el número de evacuaciones", "Azitromicina 1 g dosis única"], "e": "Sangre sin fiebre = E. coli productora de toxina Shiga hasta demostrar lo contrario: se busca el patógeno, no se da antibiótico empírico ni loperamida, y se vigilan Hb, plaquetas, electrolitos y creatinina por el riesgo de síndrome urémico hemolítico.", "s": "Algoritmo de manejo"},
+{"t": "aguda", "k": "tx", "c": true, "q": "Estudiante que regresó de un viaje con diarrea de 2 días, fiebre de 38.6 °C y moco con sangre. ¿Qué antibiótico empírico prefieres?", "o": ["Azitromicina 1 g en dosis única", "Rifaximina 200 mg cada 8 h", "Loperamida sola", "Metronidazol 500 mg cada 8 h"], "e": "En la diarrea del viajero moderada a grave con fiebre o disentería, la azitromicina (1 g dosis única o 500 mg/día por 3 días) es la preferida, también donde Campylobacter resiste a quinolonas. La rifaximina se evita si se sospecha un patógeno invasor.", "s": "Antibiótico empírico"},
+{"t": "aguda", "k": "dx", "c": true, "q": "Hombre de 70 años hospitalizado hace 10 días y tratado con clindamicina; ahora tiene diarrea acuosa. ¿Qué prueba pides y con qué se trata si sale positiva?", "o": ["Prueba de C. difficile (NAAT o varios pasos) en heces frescas no formadas; tratar con fidaxomicina", "Coprocultivo; tratar con metronidazol", "Leucocitos fecales; tratar con loperamida", "Colonoscopia; tratar con ciprofloxacino"], "e": "Se busca C. difficile si hubo hospitalización >3 días o antibióticos en las últimas 12 semanas, con NAAT o prueba en varios pasos en muestra fresca no sólida. Primera elección: fidaxomicina; alternativa: vancomicina oral. La clindamicina es el antibiótico con más riesgo.", "s": "Cuándo y qué estudiar"},
+{"t": "aguda", "k": "cl", "c": false, "q": "Paciente con diarrea de 3 semanas de evolución. ¿Cómo se clasifica por duración?", "o": ["Persistente (14–30 días)", "Aguda (<14 días)", "Crónica (>1 mes)", "Prolongada (7–14 días)"], "e": "Aguda <14 días (algunos llaman prolongada a la de 7–14), persistente 14–30 días y crónica >1 mes.", "s": "Definiciones y clasificación"},
+{"t": "cronica", "k": "dx", "c": true, "q": "Mujer de 46 años con diarrea acuosa de 3 meses, también nocturna, sin sangre. Toma omeprazol, sertralina y naproxeno desde hace más de un año. La colonoscopia se ve normal. ¿Qué haces?", "o": ["Tomar biopsias de todos los segmentos del colon para buscar colitis microscópica", "Terminar el estudio: la colonoscopia normal descarta causa orgánica", "Diagnosticar diarrea funcional por Roma IV", "Pedir coproparasitoscópico seriado"], "e": "IBP, ISRS y AINE se asocian a colitis microscópica. En la colonoscopia se toman biopsias de cada segmento aunque la mucosa se vea normal. La diarrea nocturna es estructural hasta demostrar lo contrario.", "s": "Endoscopia e histología"},
+{"t": "cronica", "k": "dx", "c": true, "q": "Hombre de 55 años con diarrea acuosa desde que le quitaron el íleon terminal por Crohn. No hay SeHCAT. ¿Cómo confirmas la sospecha?", "o": ["Prueba terapéutica con colestiramina", "Elastasa fecal", "Aliento con lactulosa", "Anti-transglutaminasa IgA"], "e": "Resección ileal o colecistectomía con diarrea acuosa: diarrea por ácidos biliares. El estándar es el SeHCAT (retención <15% al día 7); si no hay, la respuesta a colestiramina o colestipol sirve como prueba.", "s": "Algoritmo diagnóstico propuesto"},
+{"t": "cronica", "k": "dx", "c": true, "q": "Hombre de 50 años con pancreatitis por alcohol hace años, con heces voluminosas, grasosas y flotantes, y pérdida de peso. ¿Qué prueba orienta mejor la causa?", "o": ["Elastasa fecal-1", "Calprotectina fecal", "SeHCAT", "p-ANCA"], "e": "Pancreatitis previa, alcohol, tabaco o diabetes tras pancreatitis orientan a insuficiencia pancreática exocrina. La elastasa fecal <200 µg/g la sugiere (con <100 el VPN es de 100%).", "s": "Biomarcadores y pruebas"},
+{"t": "cronica", "k": "cl", "c": false, "q": "Según Roma IV, ¿qué define la diarrea funcional?", "o": ["Evacuaciones sueltas o acuosas en >25% de las deposiciones por 3 meses, con inicio ≥6 meses antes y sin dolor predominante", "Diarrea con dolor abdominal recurrente al menos 1 día por semana", "Diarrea nocturna con calprotectina normal", "Más de 3 evacuaciones de consistencia normal al día"], "e": "Diarrea funcional: heces sueltas o acuosas en >25% de las deposiciones, 3 meses con inicio ≥6 meses antes, sin dolor predominante (si el dolor predomina es SII-D). Más evacuaciones de consistencia normal es pseudodiarrea.", "s": "Diarrea funcional (Roma IV)"},
+{"t": "cronica", "k": "dx", "c": false, "q": "En diarrea crónica sin datos de malabsorción, ¿qué prueba decide si hay que hacer colonoscopia para buscar EII?", "o": ["Calprotectina fecal (corte 50 µg/g) o lactoferrina", "VSG", "Coprocultivo", "Panel PCR en heces"], "e": "Sin malabsorción: calprotectina y/o lactoferrina; si son positivas, colonoscopia. La VSG no discrimina SII de EII, y el coprocultivo, el coproparasitoscópico y el panel PCR rinden poco en diarrea crónica.", "s": "Algoritmo diagnóstico propuesto"},
+{"t": "cyclospora", "k": "dx", "c": true, "q": "Mujer de 33 años con diarrea acuosa que va y viene desde hace 3 semanas, fatiga, anorexia y pérdida de peso. Comió ensalada con cilantro y frambuesas en un brote. En heces concentradas con Ziehl-Neelsen modificado se ven ooquistes de 9 µm rosa-rojos que brillan con luz UV. ¿Cuál es el agente?", "o": ["Cyclospora cayetanensis", "Cryptosporidium", "Giardia lamblia", "Entamoeba histolytica"], "e": "Ooquistes de 8–10 µm ácido-alcohol resistentes variables y autofluorescentes = Cyclospora; los de 4–6 µm son de Cryptosporidium. La excreción es intermitente: se toman varias muestras cada 2–3 días.", "s": "Diagnóstico"},
+{"t": "cyclospora", "k": "tx", "c": true, "q": "¿Cuál es el tratamiento de la ciclosporiasis en un adulto inmunocompetente?", "o": ["TMP-SMX 160/800 mg cada 12 h por 7 días", "Metronidazol 500 mg cada 8 h por 7 días", "Nitazoxanida como primera línea", "Albendazol 400 mg dosis única"], "e": "Primera línea (CDC): TMP-SMX 160/800 mg cada 12 h por 7 días; en VIH, 4 veces al día por 10 días y luego 2 veces al día por 3 semanas. Alérgico a sulfas: ciprofloxacino; rescate con nitazoxanida (no siempre eficaz).", "s": "Tratamiento"},
+{"t": "celiaquia", "k": "dx", "c": true, "q": "Mujer de 24 años con distensión, anemia ferropénica que no responde a hierro oral y aftas recurrentes. Come gluten. ¿Cuál es la prueba inicial?", "o": ["Anti-transglutaminasa IgA más IgA total", "HLA-DQ2/DQ8", "Biopsia duodenal sin serología", "Anticuerpos antigliadina IgG"], "e": "Primer paso: anti-tTG IgA + IgA total con el paciente comiendo gluten. Hay que medir IgA total porque el déficit de IgA da falsos negativos. El HLA sirve para descartar, no para confirmar.", "s": "Diagnóstico"},
+{"t": "celiaquia", "k": "dx", "c": true, "q": "Hombre de 35 años con tTG-IgA de 180 U/mL (LSN 15) e IgA total normal. ¿Qué sigue para confirmar el diagnóstico?", "o": ["Endoscopía con biopsias duodenales (≥2 del bulbo y ≥4 posbulbares)", "Antiendomisio en otra muestra y, si es positivo, diagnóstico sin biopsia", "HLA-DQ2/DQ8", "Dieta sin gluten y repetir la tTG en 6 meses"], "e": "El diagnóstico sin biopsia (tTG ≥10× LSN + EMA positivo) es para niños y adolescentes (ESPGHAN 2020). En adultos la biopsia duodenal es necesaria (ACG 2023) por el diferencial más amplio y el riesgo de cáncer.", "s": "Diagnóstico"},
+{"t": "celiaquia", "k": "cl", "c": false, "q": "Paciente celiaco con síntomas graves y atrofia vellosa que persisten tras más de 1 año de dieta sin gluten estricta. En la biopsia hay linfocitos con CD3 citoplasmático pero sin CD8 de superficie. ¿Cómo se clasifica?", "o": ["Celiaquía refractaria tipo II, con riesgo de linfoma T asociado a enteropatía", "Celiaquía refractaria tipo I, sin potencial maligno", "Celiaquía potencial", "Celiaquía no respondedora por mala adherencia"], "e": "Refractaria = síntomas y atrofia tras 1 año de dieta (1–4% de los adultos). Tipo I sin potencial maligno; tipo II con aberraciones clonales (CD3 citoplasmático sin CD8 de superficie) que puede progresar a linfoma T asociado a enteropatía.", "s": "Celiaquía no respondedora y refractaria"},
+{"t": "celiaquia", "k": "tx", "c": true, "q": "Paciente recién diagnosticado de celiaquía. ¿Qué indicas?", "o": ["Dieta sin gluten de por vida con dietista y vacuna antineumocócica", "Dieta sin gluten por 12 meses y luego reintroducir", "Budesonida oral por 8 semanas", "Dieta sin lactosa y sin avena para siempre"], "e": "Dieta sin gluten de por vida (<20 ppm) con guía de un dietista; vacuna antineumocócica por hiposplenismo. La mayoría tolera la avena sin contaminación cuando se normaliza la tTG. Controles a los 3–6 meses, 6–9 meses, al año y luego anual con densitometría en adultos.", "s": "Tratamiento y seguimiento"},
+{"t": "celiaquia", "k": "dx", "c": true, "q": "Mujer de 40 años que dejó el gluten por su cuenta hace 6 meses y no quiere volver a comerlo. ¿Qué prueba puede descartar la celiaquía?", "o": ["HLA-DQ2/DQ8: si es negativo, la descarta", "tTG-IgA: si es negativa, la descarta", "Biopsia duodenal: si es normal, la descarta", "Antiendomisio: si es negativo, la descarta"], "e": "Sin gluten bajan la sensibilidad de la serología y de la biopsia. El HLA-DQ2/DQ8 está en 98% de los celiacos: si es negativo descarta; si es positivo no confirma (lo tiene 25–45% de la población).", "s": "Diagnóstico"},
+{"t": "crohn", "k": "dx", "c": true, "q": "Hombre de 23 años con 5 meses de diarrea, dolor en fosa iliaca derecha, pérdida de 7 kg y una fístula perianal. ¿Cuál es el estándar de oro para el diagnóstico?", "o": ["Ileocolonoscopia con biopsias", "Entero-TC", "Calprotectina fecal", "ASCA y p-ANCA"], "e": "El estándar de oro de la enfermedad de Crohn es la ileocolonoscopia con histología; la imagen transversal (entero-RM o US intestinal) define extensión y complicaciones. La serología no sirve para diagnosticar.", "s": "Diagnóstico"},
+{"t": "crohn", "k": "dx", "c": false, "q": "Para valorar todo el intestino delgado al diagnóstico de enfermedad de Crohn, ¿qué estudio de imagen se prefiere?", "o": ["Entero-RM, porque da la misma información sin radiación", "Entero-TC", "Tránsito intestinal con bario", "Radiografía simple de abdomen"], "e": "La entero-RM se prefiere sobre la entero-TC (sin radiación). El ultrasonido intestinal tiene sensibilidad de 92% en íleon terminal y sirve para monitorizar la respuesta.", "s": "Imagen"},
+{"t": "crohn", "k": "dx", "c": true, "q": "En la biopsia de un paciente con úlceras ileales hay granulomas caseificantes. Viene de una zona endémica. ¿Qué diagnóstico debes considerar?", "o": ["Tuberculosis intestinal", "Enfermedad de Crohn", "Behçet intestinal", "Fiebre mediterránea familiar"], "e": "En la tuberculosis intestinal los granulomas son caseificantes; en el Crohn son epitelioides no caseificantes (y solo aparecen en <20% de las biopsias). Behçet da úlceras orales y genitales; la fiebre mediterránea, úlcera lineal sin granulomas.", "s": "Diagnóstico diferencial"},
+{"t": "crohn", "k": "tx", "c": true, "q": "Mujer de 28 años con enfermedad de Crohn ileocecal leve. ¿Qué usas para inducir la remisión?", "o": ["Budesonida", "Mesalazina oral", "Metronidazol", "Prednisona 1 mg/kg por 6 meses"], "e": "La budesonida induce en la enfermedad ileal o ileocecal leve con menos efectos sistémicos, pero no mantiene. Los 5-ASA no sirven en el Crohn y los antibióticos son solo para abscesos.", "s": "Fármacos"},
+{"t": "crohn", "k": "tx", "c": true, "q": "Hombre de 30 años con Crohn y fístula perianal compleja con un absceso. ¿Cuál es la secuencia de tratamiento?", "o": ["Drenar el absceso y colocar setón no cortante; luego infliximab", "Infliximab sin drenar", "Solo metronidazol y ciprofloxacino", "Fistulotomía con mesalazina"], "e": "En la enfermedad perianal primero se drena y se coloca setón no cortante, y luego se optimizan los fármacos: el infliximab es el único anti-TNF con ensayo controlado en enfermedad perianal. Los antibióticos no son tratamiento único de fístulas.", "s": "Cirugía, dieta y salud mental"},
+{"t": "crohn", "k": "tx", "c": true, "q": "Mujer de 68 años con Crohn moderado-grave y antecedente de infecciones graves. ¿Qué terapia avanzada conviene primero?", "o": ["Vedolizumab o ustekinumab", "Upadacitinib", "Infliximab + azatioprina", "Esteroides sistémicos de mantenimiento"], "e": "Con ≥60–65 años o riesgo de infección, vedolizumab (selectivo de intestino) o ustekinumab tienen menos infecciones graves que anti-TNF o JAK. Los JAK solo si no hay alternativa a esa edad. Los esteroides no mantienen.", "s": "Posicionamiento según escenario"},
+{"t": "crohn", "k": "cl", "c": false, "q": "Según STRIDE II, ¿cuál es la meta de tratamiento a largo plazo en la enfermedad de Crohn?", "o": ["Curación endoscópica (SES-CD <3)", "Solo la remisión clínica", "Normalizar la PCR", "Curación transmural en todos"], "e": "STRIDE II: corto plazo respuesta clínica; intermedio remisión clínica y normalizar PCR y calprotectina; largo plazo curación endoscópica (SES-CD <3), calidad de vida normal y crecimiento normal. La curación transmural es complementaria (solo 25–42% la logran).", "s": "Metas de tratamiento (STRIDE II)"},
+{"t": "crohn", "k": "tx", "c": false, "q": "Antes de iniciar azatioprina en un paciente con Crohn, ¿qué debes medir?", "o": ["Actividad de TPMT (y NUDT15)", "Niveles de vitamina D", "HLA-B27", "Niveles de infliximab"], "e": "Antes de tiopurinas se mide TPMT (y NUDT15) por el riesgo de mielosupresión. También dan intolerancia GI, pancreatitis, linfoma y cáncer de piel no melanoma.", "s": "Fármacos"},
+{"t": "cuci", "k": "dx", "c": true, "q": "Mujer de 27 años con 2 meses de rectorragia, urgencia, tenesmo y moco. ¿Qué debes descartar antes de confirmar el diagnóstico y en cada brote?", "o": ["Infección: coprocultivo y toxina de C. difficile", "Cáncer colorrectal con CEA", "Celiaquía con tTG", "Insuficiencia pancreática con elastasa"], "e": "En la CUCI se descarta infección al diagnóstico y en cada brote (Campylobacter, Salmonella, Shigella, Yersinia, E. coli y toxina de C. difficile), porque la infección agregada aumenta colectomía y muerte; CMV si empeora.", "s": "Cuadro clínico y diagnóstico diferencial"},
+{"t": "cuci", "k": "dx", "c": false, "q": "¿Qué hallazgo histológico es el más temprano y con mayor valor predictivo para separar la CUCI de una colitis infecciosa?", "o": ["Plasmocitosis basal", "Granuloma epitelioide", "Banda de colágeno subepitelial >7 µm", "Distorsión de criptas"], "e": "La plasmocitosis basal es el dato más temprano y útil; la colitis infecciosa conserva la arquitectura de las criptas, y la distorsión de criptas solo está en 20% en las primeras 2 semanas. El granuloma es del Crohn; la banda de colágeno, de la colitis colagenosa.", "s": "Estudios diagnósticos e histología"},
+{"t": "cuci", "k": "cl", "c": true, "q": "Paciente con CUCI con 8 evacuaciones con sangre al día, FC 104 y temperatura de 38 °C. ¿Cómo se clasifica según Truelove y Witts?", "o": ["Colitis grave aguda: hospitalizar", "Moderada: manejo ambulatorio con mesalazina", "Leve: supositorios de mesalazina", "No se puede clasificar sin colonoscopia"], "e": "Colitis grave aguda (Truelove y Witts): ≥6 evacuaciones con sangre al día más algún dato de toxicidad (pulso >90, temperatura >37.8 °C, Hb <10.5 g/dL, VSG >30 mm/h o PCR >30 mg/L). Se hospitaliza.", "s": "Colitis grave aguda"},
+{"t": "cuci", "k": "tx", "c": true, "q": "Hombre de 35 años con proctitis ulcerosa leve. ¿Cuál es el tratamiento de inducción?", "o": ["Supositorio de mesalazina 1 g/día", "Mesalazina oral 4.8 g/día sola", "Prednisona 40 mg/día", "Infliximab"], "e": "Proctitis: mesalazina rectal, de preferencia supositorio 1 g/día (mejor que la oral para el recto); si no responde, agregar mesalazina oral o esteroide tópico. Se mantiene con supositorio ≥3 g/semana.", "s": "Tratamiento de la enfermedad leve a moderada"},
+{"t": "cuci", "k": "tx", "c": true, "q": "Mujer con colitis ulcerosa izquierda leve a moderada. ¿Qué esquema induce mejor la remisión?", "o": ["Mesalazina oral ≥2 g/día más enema o espuma de mesalazina 1 g/día", "Supositorio de mesalazina solo", "Metotrexato 25 mg/semana", "Budesonida ileal de liberación controlada"], "e": "En colitis izquierda o extensa: mesalazina oral + enema (mejor que cualquiera sola), idealmente 4 semanas. Si no responde: esteroide oral. El metotrexato no sirve en CUCI.", "s": "Tratamiento de la enfermedad leve a moderada"},
+{"t": "cuci", "k": "tx", "c": true, "q": "Paciente hospitalizado por colitis ulcerosa grave aguda con metilprednisolona IV. Al día 3 sigue con 9 evacuaciones con sangre. No hay megacolon ni perforación. ¿Qué sigue?", "o": ["Rescate con infliximab o ciclosporina", "Seguir esteroides IV 2 semanas más", "Agregar azatioprina para inducir", "Colectomía urgente sin intentar rescate"], "e": "Se evalúa la respuesta al día 3; sin respuesta, rescate con infliximab o ciclosporina (igual de eficaces). Si no mejora en 4–7 días: colectomía. Las tiopurinas no sirven para inducir. Megacolon, perforación o sangrado incontrolable sí son colectomía urgente.", "s": "Colitis grave aguda"},
+{"t": "cuci", "k": "tx", "c": false, "q": "Un paciente con CUCI perdió la respuesta a infliximab. El nivel valle es bajo y los anticuerpos contra el fármaco son altos. ¿Qué haces?", "o": ["Cambiar a otro anti-TNF (con inmunomodulador) o agregar tiopurina", "Subir la dosis de infliximab", "Cambiar de clase porque el mecanismo falló", "Suspender todo y dar mesalazina"], "e": "Nivel bajo sin anticuerpos → optimizar dosis; anticuerpos altos (inmunogenicidad) → otro anti-TNF o agregar tiopurina; nivel adecuado sin respuesta → falla del mecanismo: cambiar de clase. Meta de infliximab en brote ≥5 µg/mL.", "s": "Monitoreo de fármacos"},
+{"t": "cuci", "k": "tx", "c": true, "q": "Paciente con CUCI extensa y colangitis esclerosante primaria. ¿Cuándo empieza la vigilancia colonoscópica de cáncer?", "o": ["Desde el diagnóstico y cada año", "A los 8 años del inicio de síntomas y cada 5 años", "A los 50 años, como la población general", "Solo si aparece sangrado"], "e": "La primera colonoscopia de vigilancia es 8 años tras el inicio de síntomas, salvo con colangitis esclerosante: desde el diagnóstico y cada año. La proctitis sola se tamiza como la población general.", "s": "Vigilancia de cáncer colorrectal"},
+{"t": "cuci", "k": "tx", "c": false, "q": "¿Cuál es la cirugía de elección en CUCI para evitar un estoma permanente?", "o": ["Proctocolectomía restauradora con reservorio ileal y anastomosis ileoanal (IPAA)", "Colectomía subtotal con anastomosis ileorrectal definitiva", "Hemicolectomía izquierda", "Resección del segmento más inflamado"], "e": "La proctocolectomía restauradora con reservorio ileal (IPAA), por etapas (2 etapas modificada) y en centros de alto volumen, es la de elección; la proctocolectomía con ileostomía terminal es igual de válida en calidad de vida. La complicación tardía típica es la pouchitis.", "s": "Cirugía y pouchitis"},
+{"t": "sii", "k": "dx", "c": true, "q": "Mujer de 31 años con dolor abdominal recurrente, no continuo, unos 5 días al mes desde hace 8 meses, que mejora al evacuar y se acompaña de cambios en la forma de las heces. Sin datos de alarma. ¿Qué estudios pides según Roma V?", "o": ["BH, PCR y serología celiaca (tTG-IgA + IgA total)", "Colonoscopia con biopsias", "Coprocultivo y coproparasitoscópico", "Sangre oculta en heces y elastasa fecal"], "e": "El SII es un diagnóstico positivo: con criterios de Roma V y sin alarma se piden a todos biometría, PCR y serología celiaca; los estudios de heces y la colonoscopia son selectivos (sin alarma la colonoscopia rinde 2%). La sangre oculta y el FIT son para tamizaje de cáncer.", "s": "Qué pruebas pedir"},
+{"t": "sii", "k": "cl", "c": false, "q": "Un paciente con SII, sin laxantes ni antidiarreicos, tiene en sus días anormales 40% de heces Bristol 6–7 y 10% Bristol 1–2. ¿Qué subtipo es?", "o": ["SII-D", "SII-M", "SII-E", "SII-NC"], "e": "Regla del 25% en los días anormales: SII-D = >25% Bristol 6–7 y <25% Bristol 1–2; SII-E al revés; SII-M >25% de ambas; SII-NC si cumple SII pero no encaja.", "s": "Subtipos (escala de Bristol)"},
+{"t": "sii", "k": "cl", "c": false, "q": "¿Qué cambio introdujo Roma V en la frecuencia del dolor para diagnosticar SII?", "o": ["Dolor o molestia en promedio ≥3 días al mes en los últimos 3 meses", "Dolor al menos 1 día por semana", "Dolor diario por 6 meses", "Dolor continuo de cualquier frecuencia"], "e": "Roma V pide dolor o molestia recurrente, no continuo, ≥3 días al mes en los últimos 3 meses (Roma IV pedía ≥1 día/semana), con ≥2 de: relación con la defecación, cambio de frecuencia y cambio de forma; inicio ≥6 meses antes y no solo con la menstruación.", "s": "Criterios Roma V"},
+{"t": "sii", "k": "tx", "c": true, "q": "Hombre de 40 años con SII-D al que se le quitó la vesícula hace 2 años. ¿Qué fármaco está contraindicado?", "o": ["Eluxadolina", "Loperamida", "Rifaximina", "Colestipol"], "e": "La eluxadolina está contraindicada con pancreatitis previa, alcoholismo, colecistectomía, disfunción del esfínter de Oddi o insuficiencia hepática grave. En SII-D también se usan loperamida, secuestrantes de ácidos biliares, rifaximina 550 mg c/8 h por 14 días y antagonistas 5-HT3.", "s": "Predomina diarrea (SII-D)"},
+{"t": "sii", "k": "tx", "c": true, "q": "Mujer de 26 años con SII-E. Ya usa psyllium y PEG, pero el dolor y la distensión no mejoran. ¿Qué agregas?", "o": ["Linaclotida 290 µg al día", "Salvado de trigo", "Loperamida", "Alosetrón"], "e": "El PEG mejora heces y esfuerzo pero no el dolor ni la distensión. En SII-E se usan secretagogos: linaclotida 290 µg/día (diarrea 18–20%; el dolor mejora a las 6–8 semanas), plecanatida, lubiprostona o tenapanor. El salvado (fibra insoluble) no ayuda.", "s": "Predomina estreñimiento (SII-E)"},
+{"t": "estrenimiento", "k": "tx", "c": true, "q": "Mujer de 45 años con estreñimiento funcional sin datos de alarma, que no mejoró con fibra soluble ni con más actividad. ¿Cuál es el siguiente escalón?", "o": ["PEG 1–2 sobres al día", "Prucaloprida", "Colectomía", "Biofeedback antes de cualquier fármaco"], "e": "Escalera: estilo de vida y fibra → PEG 1–2 sobres/día → agregar bisacodilo o picosulfato 5 mg → prucaloprida → secretagogo (linaclotida 145 µg), con 4–8 semanas en cada paso. El PEG supera a la lactulosa.", "s": "Algoritmo de manejo"},
+{"t": "estrenimiento", "k": "dx", "c": true, "q": "Paciente con estreñimiento refractario tras 4 semanas con cada fármaco. ¿Qué se estudia primero?", "o": ["La evacuación: pruebas anorrectales (manometría y expulsión con balón)", "El tránsito colónico con gammagrafía", "Colonoscopia con biopsias", "TC de abdomen"], "e": "Si fallan los fármacos se estudia primero la evacuación (pruebas anorrectales) y después el tránsito. Para etiquetar disinergia deben coincidir una prueba indirecta (manometría) y una directa (balón o defecografía).", "s": "Pruebas diagnósticas"},
+{"t": "estrenimiento", "k": "tx", "c": true, "q": "La manometría anorrectal y la expulsión con balón de una paciente son compatibles con disinergia. ¿Cuál es el tratamiento?", "o": ["Biofeedback", "Colectomía con anastomosis ileorrectal", "Prucaloprida a dosis alta", "Rectopexia ventral"], "e": "La disinergia se trata con biofeedback, superior a placebo, diazepam y laxantes osmóticos (mejora a >70%). La colectomía es solo para tránsito lento generalizado y con el trastorno de evacuación ya tratado.", "s": "Medidas conservadoras y conductuales"},
+{"t": "estrenimiento", "k": "dx", "c": false, "q": "En el estudio con marcadores radiopacos, ¿qué resultado indica tránsito colónico lento?", "o": ["Más de 20% de los marcadores retenidos en la placa a las 120 h", "Más de 5% retenidos a las 24 h", "Cualquier marcador visible a las 72 h", "Más de 50% retenidos a los 7 días"], "e": "Tránsito lento: >20% de los marcadores retenidos a las 120 h. La gammagrafía es el estándar de oro del tránsito colónico, pero con disponibilidad limitada.", "s": "Pruebas diagnósticas"},
+{"t": "estrenimiento", "k": "tx", "c": false, "q": "Paciente con estreñimiento por opioides que no respondió a laxantes. ¿Qué grupo de fármacos agregas?", "o": ["PAMORA: metilnaltrexona, naloxegol o naldemedina", "Antagonistas 5-HT3", "Antiespasmódicos", "Loperamida a dosis baja"], "e": "El estreñimiento inducido por opioides se trata como el crónico y, si fallan los laxantes, con antagonistas periféricos de opioides (PAMORA): metilnaltrexona, naloxegol 25 mg o naldemedina 0.2 mg. La lubiprostona es el único secretagogo aprobado para esta indicación.", "s": "Estreñimiento inducido por opioides"},
+{"t": "hemorragia", "k": "cl", "c": true, "q": "Mujer de 35 años con un episodio de sangre roja por recto, sin ingresos previos por HDB. FC 72, TAS 132 mmHg, Hb 13.5 g/dL y tacto rectal con sangre. ¿Cuál es su puntaje de Oakland y qué haces?", "o": ["8 puntos: candidata a alta temprana con colonoscopia ambulatoria", "8 puntos: hospitalizar y colonoscopia urgente", "4 puntos: angio-TC urgente", "12 puntos: hospitalizar y transfundir"], "e": "Edad <40 = 0, mujer = 0, sin ingreso previo = 0, tacto con sangre = 1, FC 70–89 = 1, TAS 130–159 = 2 y Hb 13.0–15.9 = 4: total 8. Oakland ≤8 = 95% de probabilidad de alta segura; complementa, no reemplaza, el juicio clínico.", "s": "Escala de Oakland"},
+{"t": "hemorragia", "k": "dx", "c": true, "q": "Hombre de 72 años con hematoquecia abundante, FC 120 y TAS 88 mmHg que persiste tras reanimarlo. BUN/creatinina 18, sin datos de hepatopatía ni úlcera. ¿Cuál es el primer estudio?", "o": ["Angio-TC", "Colonoscopia urgente sin preparación", "Gammagrafía con eritrocitos marcados", "Sigmoidoscopia flexible"], "e": "Hematoquecia activa con repercusión hemodinámica: angio-TC primero (S 90%, E 92%, sin preparación). Si hay extravasación, arteriografía y embolización pronto (idealmente en <90 min). La gammagrafía casi ya no se usa.", "s": "Diagnóstico: colonoscopia y angio-TC"},
+{"t": "hemorragia", "k": "dx", "c": true, "q": "Paciente con hematoquecia e inestabilidad hemodinámica, antecedente de úlcera péptica y BUN/creatinina de 36. ¿Qué haces primero?", "o": ["Endoscopia superior, porque puede ser una fuente alta", "Colonoscopia en <24 h", "Angio-TC de abdomen", "Arteriografía mesentérica"], "e": "En hematoquecia de alto riesgo, 15% tiene fuente alta. BUN/creatinina >30 (LR 7.5), úlcera previa o hepatopatía la sugieren: endoscopia superior urgente si la sospecha es alta. El aspirado nasogástrico no se recomienda (sensibilidad 28%).", "s": "Reanimación y descartar fuente alta"},
+{"t": "hemorragia", "k": "tx", "c": false, "q": "En un paciente hospitalizado y estable por hemorragia digestiva baja, ¿cuándo se hace la colonoscopia?", "o": ["No urgente, en la siguiente oportunidad disponible, con preparación", "Urgente en <24 h, porque reduce el resangrado", "Urgente en <6 h sin preparar", "Solo si vuelve a sangrar"], "e": "Recomendación fuerte: colonoscopia no urgente. Hacerla en <24 h no reduce resangrado ni mortalidad. No se recomienda colonoscopia sin preparar; la electiva usa preparación en dosis dividida.", "s": "Momento de la colonoscopia"},
+{"t": "hemorragia", "k": "tx", "c": true, "q": "En la colonoscopia se encuentra un divertículo con vaso visible. ¿Qué tratamiento endoscópico resangra menos según la guía?", "o": ["Ligadura con banda", "Clips en cremallera", "Inyección de epinefrina sola", "Argón plasma"], "e": "Se trata siempre que haya sangrado activo o estigmas. En la hemorragia diverticular clips, banda o coagulación logran hemostasia inicial de 99–100%, pero la ligadura con banda resangra menos que los clips (temprano 8% vs 19%). El argón plasma es para angioectasias.", "s": "Tratamiento endoscópico"},
+{"t": "hemorragia", "k": "tx", "c": true, "q": "Hombre de 68 años con stent coronario hace 3 años que toma aspirina; tuvo hemorragia diverticular. También tomaba naproxeno. ¿Qué haces con estos fármacos?", "o": ["Continuar la aspirina y suspender el AINE", "Suspender ambos de forma definitiva", "Continuar ambos", "Cambiar la aspirina por clopidogrel y seguir el AINE"], "e": "Después de una hemorragia diverticular: suspender AINE (fuerte); la aspirina por enfermedad cardiovascular establecida se continúa (resangra más, pero reduce eventos cardiovasculares y muerte); la de prevención primaria se suspende. Los anticoagulantes se reanudan en ≤7 días.", "s": "Resangrado, cirugía y reinicio de antitrombóticos"},
+{"t": "hemorragia", "k": "tx", "c": false, "q": "¿Qué recomienda la guía sobre el ácido tranexámico en la hemorragia digestiva baja?", "o": ["No usarlo: no redujo muerte ni resangrado y aumentó la trombosis venosa", "Usarlo en todos los pacientes inestables", "Usarlo solo si toma anticoagulantes", "Usarlo antes de la colonoscopia"], "e": "Recomendación fuerte en contra: en HALT-IT (>12 000 pacientes) no redujo muerte ni resangrado y aumentó la trombosis venosa y las convulsiones.", "s": "Anticoagulantes, antiplaquetarios y ácido tranexámico"},
+{"t": "pruebas", "k": "cl", "c": true, "q": "Hombre de 45 años con ALT 300 U/L (LSN 33) y FA 130 U/L (LSN 120). ¿Qué patrón de lesión tiene?", "o": ["Hepatocelular: factor R ≈8", "Mixto: factor R entre 2 y 5", "Colestásico: factor R <2", "Hepatocelular: factor R ≈2.3"], "e": "Factor R = (ALT/LSN) ÷ (FA/LSN) = (300/33) ÷ (130/120) = 9.1 ÷ 1.1 ≈ 8.4. R >5 hepatocelular, 2–5 mixto, <2 colestásico. Se calcula siempre con múltiplos del LSN, no con valores absolutos.", "s": "Fosfatasa alcalina, colestasis y factor R"},
+{"t": "pruebas", "k": "dx", "c": true, "q": "Mujer de 50 años asintomática con FA de 2.5× LSN; ALT, AST y bilirrubina normales. La GGT es normal. ¿Qué origen es más probable?", "o": ["Óseo (osteomalacia, fractura, Paget), no hepático", "Colangitis biliar primaria", "Obstrucción de la vía biliar extrahepática", "DILI colestásica"], "e": "Una FA aislada se confirma como hepática con GGT o 5′-nucleotidasa elevadas; si son normales, piensa en hueso (déficit de vitamina D, osteoporosis, fractura, Paget) o placenta. Se confirma con la isoenzima ósea.", "s": "Causas extrahepáticas"},
+{"t": "pruebas", "k": "dx", "c": true, "q": "Hombre de 52 años bebedor con AST 180 U/L y ALT 75 U/L. ¿Qué diagnóstico sugiere el patrón?", "o": ["Enfermedad hepática asociada al alcohol", "Hepatitis viral aguda", "Hepatitis isquémica", "Enfermedad de Wilson"], "e": "Un cociente AST/ALT >2 con AST <400 U/L sugiere enfermedad hepática asociada al alcohol (déficit de piridoxina). AST >400 es improbable en EHA. AST > ALT con FA baja en un joven con hemólisis sugiere Wilson.", "s": "Aminotransferasas"},
+{"t": "pruebas", "k": "dx", "c": true, "q": "Paciente asintomático con ALT 2.5× LSN encontrada en un chequeo, confirmada al repetirla. Ya suspendió el alcohol. ¿Qué estudios iniciales pides?", "o": ["Antígeno de superficie de VHB, anti-VHC, ferritina con saturación de transferrina y ultrasonido", "Biopsia hepática", "Ceruloplasmina, α1-antitripsina y ANA como primer paso", "TC trifásica de abdomen"], "e": "El primer paso no es la biopsia: repetir el panel, suspender alcohol y hepatotóxicos y pedir VHB, VHC, perfil de hierro y US (± elastografía). ANA, ASMA, ceruloplasmina y α1-antitripsina pueden diferirse si la elevación es leve.", "s": "Abordaje del paciente con PFH alteradas"},
+{"t": "pruebas", "k": "cl", "c": false, "q": "Paciente con MASLD de 55 años con FIB-4 de 1.1. ¿Cómo se interpreta?", "o": ["Descarta fibrosis avanzada (corte <1.3)", "Indeterminado: necesita elastografía", "Sugiere fibrosis avanzada", "Sugiere cirrosis (F4)"], "e": "En MASLD, FIB-4 <1.3 descarta fibrosis avanzada (en >65 años el corte es 2.0); >2.67 la sugiere; los indeterminados van a elastografía o ELF. El FIB-4 descarta mejor de lo que confirma (VPN ~90%).", "s": "Pruebas no invasivas de fibrosis"},
+{"t": "pruebas", "k": "cl", "c": true, "q": "Paciente con hepatitis alcohólica. ¿Qué corte de Maddrey indica enfermedad grave y qué corte de Lille indica no respuesta a esteroides?", "o": ["Maddrey >32 y Lille >0.45", "Maddrey >20 y Lille >0.16", "Maddrey >45 y Lille >0.32", "Maddrey >11 y Lille >0.7"], "e": "Maddrey >32 = hepatitis alcohólica grave (mortalidad a 30 días >50%); Lille >0.45 = no respuesta a esteroides.", "s": "Las PFH en el pronóstico"},
+{"t": "pruebas", "k": "dx", "c": true, "q": "Mujer que hace 4 semanas tomó amoxicilina-clavulanato y ahora tiene ictericia y prurito, FA muy alta y ALT poco elevada. ¿Qué diagnóstico es más probable?", "o": ["DILI colestásica idiosincrásica", "Hepatitis autoinmune", "Hepatitis A aguda", "Coledocolitiasis"], "e": "La amoxicilina-clavulanato da el patrón colestásico típico de DILI (semanas a meses, FA muy alta, ALT poco alta, prurito); los antimicrobianos son la primera causa de DILI idiosincrásica.", "s": "Lesión hepática inducida por fármacos (DILI)"},
+{"t": "pruebas", "k": "dx", "c": true, "q": "Embarazada de 32 semanas con hipertensión, ALT 210 U/L, DHL elevada y plaquetas de 70 000. ¿Qué entidad es y cuál es el manejo?", "o": ["HELLP: corregir coagulopatía, magnesio y parto pronto", "Colestasis intrahepática del embarazo: ácido ursodesoxicólico y esperar a término", "Hiperémesis gravídica: piridoxina", "Hepatitis E: tratamiento de sostén"], "e": "HELLP (>20 semanas, más en 28–36): ALT/AST >70 U/L, DHL alta y plaquetas bajas, con o sin hipertensión. Manejo: corregir coagulopatía, magnesio y parto pronto; las PFH se normalizan en 48–72 h.", "s": "Embarazo"},
+{"t": "virales", "k": "dx", "c": true, "q": "Paciente con hepatitis aguda: HBsAg negativo, anti-HBs negativo, anti-HBc IgM positivo. ¿Cómo interpretas el panel?", "o": ["Periodo de ventana de una hepatitis B aguda", "Infección resuelta", "Falso positivo: no hay infección", "Hepatitis B crónica"], "e": "En el periodo de ventana el HBsAg ya se eliminó y aún no aparece el anti-HBs: el único marcador es la IgM anti-HBc. Leer en orden: HBsAg (¿infección ahora?), anti-HBc (¿contacto?, IgM = reciente), anti-HBs (¿protegido?).", "s": "Serología del VHB"},
+{"t": "virales", "k": "dx", "c": false, "q": "Estudiante de medicina con HBsAg negativo, anti-HBc total negativo y anti-HBs positivo. ¿Qué significa?", "o": ["Vacunado sin exposición al virus", "Infección resuelta con inmunidad natural", "Hepatitis B crónica en control inmune", "Periodo de ventana"], "e": "La vacuna es HBsAg recombinante: deja solo anti-HBs, nunca anti-HBc. Anti-HBs + anti-HBc IgG = infección resuelta. Un anti-HBc positivo siempre significa contacto con el virus.", "s": "Serología del VHB"},
+{"t": "virales", "k": "cl", "c": true, "q": "Hombre de 28 años con hepatitis B crónica: HBeAg positivo, DNA-VHB muy alto, ALT normal y sin inflamación. ¿En qué fase está?", "o": ["Inmunotolerante", "Inmunoeliminación", "Control inmune", "Inmune activa (reactivación)"], "e": "Fases: 1) inmunotolerante (HBeAg +, DNA altísimo, ALT normal); 2) inmunoeliminación (HBeAg +, ALT ≥5× LSN, DNA en descenso); 3) control inmune (HBeAg −, anti-HBe +, DNA bajo); 4) inmune activa (HBeAg −, DNA y ALT en ascenso).", "s": "Hepatitis B: aguda y fases de la crónica"},
+{"t": "virales", "k": "tx", "c": false, "q": "¿Cuáles son los antivirales de primera línea para la hepatitis B crónica?", "o": ["Entecavir, tenofovir disoproxil o tenofovir alafenamida", "Lamivudina o adefovir", "Sofosbuvir/velpatasvir", "Ribavirina con PEG-interferón"], "e": "Primera línea del VHB: entecavir, tenofovir disoproxil o tenofovir alafenamida por su alta barrera genética; la lamivudina ya no. Embarazo y profilaxis antes de inmunosupresión son indicaciones aun sin cumplir criterios de ALT.", "s": "Hepatitis B: tratamiento"},
+{"t": "virales", "k": "dx", "c": true, "q": "Paciente en hemodiálisis con aminotransferasas elevadas y anti-VHC negativo. ¿Qué haces?", "o": ["Pedir ARN-VHC, porque el anticuerpo puede ser falso negativo", "Descartar hepatitis C", "Repetir el anti-VHC en 1 año", "Pedir antígeno core para vigilar la respuesta"], "e": "El EIA de tercera generación tiene S y E de 99%, pero da falsos negativos en hemodiálisis e inmunocomprometidos: se pide ARN-VHC. El anti-VHC positivo con ARN positivo confirma, pero no distingue aguda de crónica.", "s": "Hepatitis C: diagnóstico"},
+{"t": "virales", "k": "tx", "c": true, "q": "Paciente con hepatitis C y cirrosis Child-Pugh B. ¿Qué esquema de AAD es apropiado?", "o": ["Sofosbuvir/velpatasvir, porque los inhibidores de proteasa están contraindicados en Child B y C", "Glecaprevir/pibrentasvir", "Grazoprevir/elbasvir", "Ribavirina sola"], "e": "Los inhibidores de proteasa (-previr) son de excreción hepática y se contraindican en Child-Pugh B y C; se usa sofosbuvir/velpatasvir (el sofosbuvir se evita con TFGe <30). La meta es RVS: ARN indetectable 12 semanas tras terminar.", "s": "Hepatitis C: tratamiento"},
+{"t": "virales", "k": "dx", "c": true, "q": "Portador crónico de VHB que estaba estable y ahora tiene una hepatitis que empeora, sin cambios en sus fármacos. ¿Qué debes pedir?", "o": ["Anti-VHD total", "Anti-VHA IgM", "Anti-VHE IgG", "Anticuerpos antimitocondriales"], "e": "Todo HBsAg positivo con hepatopatía que empeora: pide anti-VHD. La sobreinfección por VHD en un portador crónico se cronifica y puede detonar la fase inmune activa; la coinfección casi siempre se resuelve.", "s": "Hepatitis D (delta)"},
+{"t": "virales", "k": "dx", "c": true, "q": "Embarazada de 30 semanas con hepatitis aguda grave al regresar de un viaje a la India. ¿Qué virus sospechas primero?", "o": ["Hepatitis E", "Hepatitis A", "Hepatitis C", "Hepatitis D"], "e": "El VHE es la causa más común de hepatitis viral aguda y de falla hepática aguda en India y Bangladesh; la falla hepática es más probable en embarazadas. Se diagnostica con IgM anti-VHE (→ ARN-VHE) y se trata con sostén.", "s": "Hepatitis E"},
+{"t": "hai", "k": "dx", "c": true, "q": "Mujer de 44 años con ALT 12× LSN e ictericia. Virus, Wilson y fármacos descartados. IgG elevada y ANA 1:160 positivos. ¿Qué paso es obligatorio para confirmar el diagnóstico?", "o": ["Biopsia hepática", "Colangiorresonancia", "Elastografía transitoria", "Iniciar esteroides y confirmar por la respuesta, sin biopsia"], "e": "En la hepatitis autoinmune la biopsia hepática es obligatoria: hepatitis de interfase con infiltrado rico en células plasmáticas; típica = 2 de 3 entre interfase, emperipolesis y rosetas. Con cualquier autoanticuerpo positivo, el siguiente paso es la biopsia.", "s": "Diagnóstico: abordaje y autoanticuerpos"},
+{"t": "hai", "k": "cl", "c": true, "q": "Paciente con ANA 1:160, IgG 1.5× LSN, histología típica de HAI y serología viral negativa. ¿Cuántos puntos suma en el score simplificado del IAIHG y cómo se interpreta?", "o": ["8 puntos: HAI definitiva", "6 puntos: HAI probable", "7 puntos: HAI probable", "5 puntos: no cumple criterios"], "e": "Score simplificado: autoanticuerpos (ANA ≥1:80 = 2), IgG (>1.1× LSN = 2), histología (típica = 2) y ausencia de hepatitis viral (2): total 8, el máximo. ≥6 = probable; ≥7 = definitiva.", "s": "Criterios simplificados del IAIHG"},
+{"t": "hai", "k": "cl", "c": false, "q": "¿Qué autoanticuerpos son marcadores de la hepatitis autoinmune tipo 2?", "o": ["Anti-LKM1 y anti-LC1", "ANA y antimúsculo liso (actina F)", "Antimitocondriales", "Anti-SLA/LP"], "e": "Tipo 1: ANA y SMA (antiactina F). Tipo 2: anti-LKM1 y anti-LC1, casi exclusiva de niños. Anti-SLA/LP es muy específico (0.99) pero poco sensible. La subclasificación tiene poco valor clínico: se tratan igual.", "s": "Autoanticuerpos"},
+{"t": "hai", "k": "tx", "c": true, "q": "Mujer de 38 años con HAI confirmada, sin falla hepática. ¿Cuál es la inducción?", "o": ["Prednisolona 0.5 mg/kg/día y azatioprina a las 2 semanas (50 mg/día, luego 1–2 mg/kg)", "Azatioprina sola desde el inicio", "Micofenolato 2 g/día como primera línea", "Prednisolona 100 mg IV por 3 días y alta sin mantenimiento"], "e": "Inducción: prednisolona 0.5 mg/kg/día (1 mg/kg o 100 mg IV solo en la forma grave) y azatioprina a los 7–14 días, empezando con 50 mg/día y subiendo a 1–2 mg/kg. Meta: ALT e IgG normales (respuesta bioquímica completa).", "s": "Tratamiento de inducción"},
+{"t": "hai", "k": "tx", "c": true, "q": "Paciente con HAI en tratamiento cuya ALT bajó menos de 50% a las 4 semanas de prednisolona. ¿Qué debes pensar primero?", "o": ["Diagnóstico equivocado o mala adherencia", "Que necesita micofenolato", "Que es HAI tipo 2", "Que debe suspender los esteroides"], "e": "La respuesta a esteroides en HAI es casi universal: la falta de respuesta (ALT ≤50% a las 4 semanas) obliga a cuestionar el diagnóstico y la adherencia. El micofenolato sirve ante intolerancia a la azatioprina, no ante respuesta insuficiente.", "s": "Tratamiento de inducción"},
+{"t": "hai", "k": "tx", "c": true, "q": "Mujer con HAI en remisión con azatioprina que desea embarazarse. ¿Qué haces con el tratamiento?", "o": ["Continuar la azatioprina", "Suspender la azatioprina antes de embarazarse", "Cambiar a micofenolato", "Cambiar a esteroides solos a dosis altas"], "e": "En el embarazo no se suspende la azatioprina; el micofenolato es teratógeno y debe suspenderse si lo tomaba.", "s": "Cuadro clínico y poblaciones especiales"},
+{"t": "cbp", "k": "dx", "c": true, "q": "Mujer de 52 años con prurito y fatiga; FA 3× LSN con GGT alta, transaminasas poco elevadas y US sin dilatación de la vía biliar. ¿Cuál es el siguiente paso?", "o": ["Anticuerpos antimitocondriales (AMA)", "Biopsia hepática", "CPRE", "Anti-LKM1"], "e": "Colestasis con US sin obstrucción: siguiente paso AMA. AMA >1:40 + FA elevada sin otra explicación = colangitis biliar primaria sin biopsia. El US no ve la enfermedad (conductos pequeños); solo descarta obstrucción.", "s": "Diagnóstico"},
+{"t": "cbp", "k": "dx", "c": true, "q": "Paciente con colestasis bioquímica, US normal y AMA negativos. ¿Qué anticuerpos buscas para apoyar el diagnóstico de CBP?", "o": ["Anti-sp100 y anti-gp210", "Anti-LKM1 y anti-LC1", "p-ANCA y ASCA", "Anti-tTG IgA"], "e": "En la CBP AMA negativa se buscan ANA específicos: anti-sp100 (puntos nucleares múltiples) y anti-gp210 (anillo perinuclear, ligado a mayor gravedad). Si son negativos, entonces biopsia.", "s": "Diagnóstico"},
+{"t": "cbp", "k": "tx", "c": false, "q": "¿Cuál es el tratamiento de primera línea de la colangitis biliar primaria?", "o": ["Ácido ursodesoxicólico 13–15 mg/kg/día, a todos y de por vida", "Ácido obeticólico 10 mg/día", "Prednisolona y azatioprina", "Colestiramina 4 g/día"], "e": "AUDC 13–15 mg/kg/día a todos, de por vida (incluso después del trasplante). La respuesta se evalúa al año. El ácido obeticólico es segunda línea y la colestiramina es para el prurito.", "s": "Tratamiento modificador de la enfermedad"},
+{"t": "cbp", "k": "cl", "c": true, "q": "Mujer con CBP tras 1 año de AUDC: FA 2.3× LSN y bilirrubina normal; sin cirrosis. ¿Cómo se clasifica la respuesta y qué haces?", "o": ["Respuesta insuficiente: agregar ácido obeticólico (o bezafibrato fuera de indicación)", "Respuesta suficiente: seguir solo con AUDC", "Respuesta insuficiente: suspender el AUDC", "Respuesta insuficiente: trasplante hepático"], "e": "Respuesta insuficiente = FA >1.5× LSN o bilirrubina >LSN al año. Sin cirrosis o Child A se agrega ácido obeticólico 5 mg/día titulado a 10 mg (agonista FXR, empeora el prurito); alternativa: bezafibrato 400 mg/día. El AUDC no se suspende.", "s": "Estadificación y respuesta al tratamiento"},
+{"t": "cbp", "k": "tx", "c": true, "q": "Mujer con CBP y prurito que le impide dormir. ¿Cuál es el fármaco de primera línea para el prurito?", "o": ["Colestiramina 4–12 g/día", "Rifampicina 300 mg/día", "Ácido obeticólico", "Naltrexona 50 mg/día"], "e": "Escalera del prurito: colestiramina (separada de otros fármacos) → rifampicina (vigilar hepatotoxicidad) → naltrexona, sertralina o gabapentina. El ácido obeticólico empeora el prurito.", "s": "Manejo de síntomas"},
+{"t": "cbp", "k": "dx", "c": true, "q": "Paciente con CBP con AMA positivos que ahora tiene ALT >5× LSN e IgG >2× LSN. ¿Qué sospechas?", "o": ["Sobreposición con hepatitis autoinmune: biopsia", "Respuesta insuficiente al AUDC", "Colangitis esclerosante primaria", "Hepatitis viral agregada"], "e": "Sobreposición CBP-HAI = 2 de 3: ALT >5× LSN, IgG >2× LSN o antimúsculo liso, y hepatitis de interfase moderada o grave en la biopsia. Es rara (<2%).", "s": "Sobreposición con hepatitis autoinmune"},
+{"t": "masld", "k": "dx", "c": true, "q": "Hombre de 48 años con esteatosis en el US, cintura de 102 cm y triglicéridos de 190 mg/dL; bebe 1–2 copas por semana. ¿Qué diagnóstico tiene?", "o": ["MASLD", "NAFLD, porque es un diagnóstico de exclusión", "Enfermedad hepática asociada al alcohol", "MASH"], "e": "MASLD = esteatosis + ≥1 de 5 rasgos cardiometabólicos (aquí cintura y triglicéridos), sin alcohol clínicamente significativo ni otra causa secundaria. Ya no es un diagnóstico de exclusión. MASH requiere inflamación (histología).", "s": "Nomenclatura y criterios diagnósticos"},
+{"t": "masld", "k": "cl", "c": true, "q": "Mujer de 55 años con MASLD y diabetes; su FIB-4 es 1.9. ¿Qué sigue?", "o": ["Elastografía transitoria (VCTE) u otra prueba como ELF", "Enviarla directo al hepatólogo", "Repetir FIB-4 en 3 años", "Biopsia hepática de inmediato"], "e": "FIB-4 <1.30 bajo riesgo (repetir cada 1–3 años); 1.30–2.67 indeterminado → VCTE o ELF; >2.67 alto → hepatólogo. En la VCTE, ≥8.0 kPa también va al hepatólogo.", "s": "Cómo encontrar la MASH en riesgo"},
+{"t": "masld", "k": "tx", "c": false, "q": "En MASLD, ¿qué pérdida de peso sostenida se necesita para mejorar la fibrosis?", "o": ["≥10%", "≥5%", "7%", "3%"], "e": "Escalera 5 → 7–10 → 10: ≥5% mejora la esteatosis, 7–10% la inflamación (MASH) y ≥10% la fibrosis.", "s": "Estilo de vida y pérdida de peso"},
+{"t": "masld", "k": "tx", "c": true, "q": "Paciente con MASH comprobada y fibrosis F3, sin cirrosis. ¿Qué fármaco dirigido al hígado está aprobado para este caso?", "o": ["Resmetirom, agonista THR-β oral", "Pioglitazona", "Ácido ursodesoxicólico", "Vitamina E como único tratamiento aprobado"], "e": "El resmetirom fue el primer fármaco aprobado (FDA, marzo 2024) para MASH no cirrótica con fibrosis moderada a avanzada (F2–F3); no baja de peso y no está aprobado en cirrosis. Se combina con estilo de vida e incretinas como semaglutida 2.4 mg/semana.", "s": "Resmetirom"},
+{"t": "masld", "k": "dx", "c": false, "q": "¿Cuál es la principal causa de muerte en pacientes con MASLD?", "o": ["Enfermedad cardiovascular", "Carcinoma hepatocelular", "Cirrosis descompensada", "Cánceres extrahepáticos"], "e": "La primera causa de muerte en MASLD es la enfermedad cardiovascular. Lo que predice la mortalidad hepática es el estadio de fibrosis (≥F2).", "s": "Enfermedad multisistémica"},
+{"t": "pruebas", "k": "cl", "c": false, "q": "Un paciente con cirrosis suma 8 puntos en la escala de Child-Turcotte-Pugh. ¿Qué clase es y qué variables la componen?", "o": ["Clase B; bilirrubina, albúmina, TP/INR, ascitis y encefalopatía", "Clase A; bilirrubina, creatinina e INR", "Clase C; bilirrubina, albúmina, sodio y creatinina", "Clase B; bilirrubina, creatinina, INR y sodio"], "e": "Child-Turcotte-Pugh: A 5–6, B 7–9, C 10–15 puntos; usa bilirrubina, albúmina, TP, ascitis y encefalopatía. El MELD usa bilirrubina, creatinina e INR (y sodio, sexo y albúmina en versiones nuevas).", "s": "Las PFH en el pronóstico"},
+{"t": "cirrosis", "k": "cl", "c": false, "q": "¿A partir de qué gradiente de presión venosa hepática (GPVH) se habla de hipertensión portal clínicamente significativa (HPCS)?", "o": ["≥10 mmHg", "≥5 mmHg", "≥12 mmHg", "≥16 mmHg"], "e": "GPVH normal <5 mmHg; hipertensión portal leve 5 a <10; HPCS ≥10 mmHg (aparecen colaterales, várices y riesgo de descompensar); ≥16 mmHg marca mayor riesgo de muerte.", "s": "Historia natural y estadios"},
+{"t": "cirrosis", "k": "dx", "c": true, "q": "Paciente con cirrosis compensada por VHC con rigidez hepática de 12 kPa y plaquetas de 180 × 10⁹/L. ¿Qué concluyes sobre la HPCS?", "o": ["Está descartada (regla de los cinco: ≤15 kPa y plaquetas ≥150)", "Está confirmada", "Es probable (~60%)", "Solo se sabe con endoscopia"], "e": "Regla de los cinco (Baveno VII): rigidez ≤15 kPa con plaquetas ≥150 × 10⁹/L descarta HPCS; ≥25 kPa la confirma; en la zona gris ayudan la rigidez esplénica (>40 kPa) o la endoscopia.", "s": "Pruebas no invasivas y estratificación"},
+{"t": "cirrosis", "k": "tx", "c": true, "q": "Hombre de 60 años con cirrosis compensada por alcohol y HPCS confirmada (rigidez de 28 kPa), sin contraindicaciones. ¿Qué tratamiento previene la descompensación?", "o": ["Carvedilol hasta 12.5 mg/día, más abstinencia y tratar la etiología", "Ligadura endoscópica de várices como primera opción", "Propranolol solo si tiene várices grandes", "Ningún fármaco hasta que se descompense"], "e": "BBNS en todo paciente compensado con HPCS sin contraindicación (PREDESCI redujo descompensación o muerte a la mitad, sobre todo por menos ascitis). El carvedilol es el preferido (más potente, mejor tolerado, reduce la mortalidad ~60%); hasta 12.5 mg/día, 25 mg solo si hay hipertensión arterial.", "s": "Carvedilol: el BBNS preferido"},
+{"t": "cirrosis", "k": "cl", "c": true, "q": "Paciente con cirrosis compensada que presenta encefalopatía grado I y ascitis que solo se ve en el ultrasonido. ¿Se considera descompensada?", "o": ["No: solo cuentan ascitis manifiesta, hemorragia variceal o encefalopatía West Haven ≥II", "Sí, porque tiene ascitis", "Sí, porque tiene encefalopatía", "Sí, si además tiene plaquetas bajas"], "e": "Descompensación = ascitis manifiesta, hemorragia variceal o encefalopatía manifiesta (West Haven ≥II). La ascitis mínima por imagen, la EH grado I o encubierta y el sangrado oculto por gastropatía no cuentan. La ascitis es la primera descompensación más frecuente.", "s": "Descompensación: definición y pronóstico"},
+{"t": "cirrosis", "k": "tx", "c": false, "q": "En cirrosis compensada con várices de alto riesgo, ¿qué se prefiere para prevenir la descompensación y por qué?", "o": ["BBNS, porque la ligadura sola dio más ascitis y peor supervivencia", "Ligadura, porque previene mejor el sangrado", "Ligadura + BBNS siempre, porque suman beneficio", "Ninguno: solo vigilancia endoscópica"], "e": "Con várices de alto riesgo compensadas, BBNS es mejor que ligadura: igual hemorragia, pero con ligadura más ascitis (SHR 2.66) y peor supervivencia (SHR 1.76); agregar ligadura al BBNS no mejoró resultados. La ligadura queda para contraindicación o intolerancia.", "s": "Betabloqueadores no selectivos (BBNS)"},
+{"t": "cirrosis", "k": "tx", "c": true, "q": "Paciente con cirrosis compensada. ¿Qué medidas de TESLA corresponden?", "o": ["Abstinencia total de alcohol, vacunas contra VHA, VHB, neumococo e influenza, y paracetamol ≤2 g/día", "Restricción proteica estricta y evitar todo analgésico", "AINE para el dolor y abstinencia solo si la cirrosis es alcohólica", "Plasma fresco profiláctico antes de procedimientos"], "e": "TESLA: tratar la etiología, estilo de vida seguro y evitar riesgos. Abstinencia total sea cual sea la causa, dieta hipocalórica normoproteica y ejercicio si hay sobrepeso, vacunas (VHA, VHB, neumococo, influenza) y paracetamol hasta 2 g/día.", "s": "Tratamiento etiológico y TESLA"},
+{"t": "baveno", "k": "cl", "c": false, "q": "Según Baveno VIII, ¿qué rigidez hepática (LSM) descarta enfermedad hepática crónica avanzada compensada (cACLD)?", "o": ["<10 kPa", "<15 kPa", "<20 kPa", "<25 kPa"], "e": "LSM <10 kPa descarta cACLD; 10–15 kPa la sugiere y >15 kPa la sugiere mucho. La regla de 5 (10–15–20–25 kPa) marca riesgo creciente. La LSM se hace en ayuno.", "s": "Diagnóstico no invasivo"},
+{"t": "baveno", "k": "dx", "c": true, "q": "Paciente con cACLD por MASLD e IMC de 34 con LSM de 27 kPa. ¿Confirma HPCS el corte de 25 kPa?", "o": ["No: ese corte no aplica en MASLD con obesidad; se usa ANTICIPATE-NASH", "Sí: LSM ≥25 kPa confirma en cualquier paciente", "Sí, pero solo si las plaquetas son <150", "No: hay que medir el GPVH siempre"], "e": "LSM ≥25 kPa confirma HPCS en virus, alcohol y MASLD sin obesidad. Con MASLD e IMC ≥30 se usa ANTICIPATE-NASH (o NICER ≥75%). La rigidez esplénica >55 kPa también confirma.", "s": "Diagnóstico no invasivo"},
+{"t": "baveno", "k": "tx", "c": true, "q": "Paciente con cirrosis y hematemesis por sospecha de várices. ¿Qué combinación corresponde al manejo inicial de Baveno VIII?", "o": ["Vasoactivo lo antes posible por 2–5 días, cefalosporina de 3.ª generación, Hb meta 7–8 g/dL y endoscopia ≤12 h", "Plasma fresco, ácido tranexámico y endoscopia en 48 h", "Transfusión liberal a Hb >10 g/dL y octreótido solo si no se controla", "Omeprazol IV y endoscopia ≤24 h, sin antibiótico"], "e": "Hemorragia variceal aguda: vasoactivo 2–5 días, cefalosporina de 3.ª generación (ceftriaxona), transfusión restrictiva (Hb 7–8 g/dL), lactulosa, eritromicina 250 mg IV antes y endoscopia ≤12 h con ligadura. Tres «no»: plasma, ácido tranexámico y transfusión liberal.", "s": "Hemorragia variceal aguda"},
+{"t": "baveno", "k": "tx", "c": true, "q": "Paciente cirrótico Child-Pugh C 15 con hemorragia variceal controlada con ligadura. ¿Es candidato a TIPS preventivo?", "o": ["No: el TIPS preventivo es para Child-Pugh C 10–13 (o B >7 con sangrado activo o GPVH ≥20)", "Sí: todo Child-Pugh C lo es", "Sí, si es en las primeras 72 h", "Solo si además tiene ascitis refractaria"], "e": "p-TIPS en ≤72 h (ideal <24 h): Child-Pugh C 10–13, Child-Pugh B >7 con sangrado activo o GPVH ≥20 mmHg (edad <75 años, creatinina <3 mg/dL, sin insuficiencia cardiaca). Con C14–15 ya no es candidato.", "s": "TIPS preventivo"},
+{"t": "baveno", "k": "tx", "c": true, "q": "Paciente con cirrosis y hemorragia variceal que no se controla con la ligadura. ¿Qué haces?", "o": ["Stent esofágico metálico cubierto como puente (mejor que el balón) y TIPS de rescate", "Repetir ligadura cada 2 horas", "Escleroterapia con etanolamina", "Ácido tranexámico y plasma"], "e": "Falla en el control: stent esofágico metálico cubierto como puente (mejor que el balón) y TIPS de rescate, evaluando trasplante.", "s": "TIPS preventivo, rescate"},
+{"t": "baveno", "k": "tx", "c": true, "q": "Paciente con cirrosis y síndrome hepatorrenal con lesión renal aguda (SHR-LRA). ¿Qué tratamiento recomienda Baveno VIII?", "o": ["Terlipresina en infusión continua (2–3 mg/24 h) más albúmina; norepinefrina si no hay terlipresina", "Furosemida a dosis altas", "Hemodiálisis como primera línea", "Aumentar el carvedilol"], "e": "SHR-LRA: terlipresina + albúmina, con terlipresina en infusión continua 2–3 mg/24 h; alternativa norepinefrina. Los betabloqueadores se bajan o suspenden con PAS <90, PAM <65 o SHR-LRA.", "s": "Encefalopatía, SHR-LRA, PBE e infecciones"},
+{"t": "baveno", "k": "dx", "c": true, "q": "Paciente con várices esofágicas, esplenomegalia y plaquetas bajas, pero LSM de 7 kPa. ¿Qué debes sospechar?", "o": ["Enfermedad vascular porto-sinusoidal (PSVD/NCPF)", "Cirrosis compensada sin HPCS", "Error de la elastografía: repetirla y tratar como cirrosis", "Hígado normal: no hay hipertensión portal"], "e": "LSM <10 kPa con signos de hipertensión portal: sospecha enfermedad vascular hepática (PSVD/NCPF); biopsia adecuada (≥15 mm), rigidez esplénica y referencia a centro experto. Una puntuación ≥5 es diagnóstico definitivo.", "s": "Enfermedad vascular porto-sinusoidal"},
+{"t": "baveno", "k": "tx", "c": true, "q": "Paciente sin cirrosis con trombosis reciente de la vena porta. ¿Qué haces?", "o": ["Anticoagular de inmediato, al menos 6 meses (de por vida si hay un factor permanente mayor)", "Observar y repetir imagen en 3 meses", "TIPS urgente", "Anticoagular solo si la trombosis es completa"], "e": "TVP reciente: anticoagular de inmediato y al menos 6 meses; de por vida si hay un factor protrombótico permanente mayor, como una neoplasia mieloproliferativa.", "s": "Trombosis de la vena porta"},
+{"t": "litiasis", "k": "dx", "c": true, "q": "Mujer de 42 años con dolor intenso en hipocondrio derecho de 40 minutos después de cenar, irradiado al hombro derecho, que cedió con analgésico. ¿Cuál es el estudio de elección?", "o": ["Ultrasonido abdominal", "TC de abdomen con contraste", "CPRM", "Colangiografía por CPRE"], "e": "Es un cólico biliar (≥20–30 min en hipocondrio derecho o epigastrio, irradiado a espalda u hombro derecho, que cede). El US abdominal es el estudio de elección para la vesícula (exactitud >95%); la TC es más sensible para colecistitis pero mucho menos específica.", "s": "Cuadro clínico y diagnóstico en la vesícula"},
+{"t": "litiasis", "k": "tx", "c": true, "q": "Hombre de 55 años con cálculos en la vesícula encontrados en un US de chequeo, sin síntomas ni calcificación de la pared. ¿Qué haces?", "o": ["Observación: no colecistectomía de rutina", "Colecistectomía laparoscópica programada", "Ácido ursodesoxicólico por 6 meses", "Litotricia extracorpórea"], "e": "En el asintomático no se hace colecistectomía de rutina (solo 1–4% por año da síntomas); la única excepción que da el artículo es la vesícula en porcelana. El AUDC y la litotricia ya no se usan para la vesícula.", "s": "Tratamiento de la litiasis vesicular"},
+{"t": "litiasis", "k": "cl", "c": true, "q": "Paciente con litiasis vesicular sintomática, PFH alteradas y colédoco dilatado en el US, sin ictericia ni colangitis y sin cálculo visible en el colédoco. ¿Qué probabilidad de coledocolitiasis tiene y qué sigue?", "o": ["Intermedia: USE o CPRM antes de la colecistectomía", "Alta: CPRE directa", "Baja: colecistectomía sin más estudios", "Alta: drenaje percutáneo"], "e": "Baja (<20%): PFH normales y colédoco normal → nada más. Intermedia (20–50%): pancreatitis, o PFH alteradas y/o colédoco dilatado → USE o CPRM. Alta (>50%): cálculo en el colédoco por US, ictericia o colangitis → CPRE.", "s": "Coledocolitiasis: diagnóstico y estratificación"},
+{"t": "litiasis", "k": "tx", "c": true, "q": "A un paciente se le extrajeron cálculos del colédoco por CPRE con esfinterotomía. ¿Cuándo debe hacerse la colecistectomía?", "o": ["En ≤72 h", "A las 6–8 semanas", "Solo si vuelve a tener síntomas", "Al año, si el US muestra cálculos"], "e": "Tras la CPRE por coledocolitiasis: colecistectomía en ≤72 h; diferirla 6–8 semanas da eventos biliares en 36%. Colecistitis: ≤24 h del ingreso; cólico: ≤2 semanas; pancreatitis biliar leve: en la misma hospitalización.", "s": "Tratamiento de la litiasis vesicular"},
+{"t": "litiasis", "k": "tx", "c": true, "q": "Mujer de 39 años con pancreatitis biliar leve que ya mejoró, sin colangitis. ¿Qué indicas?", "o": ["Colecistectomía en la misma hospitalización, sin CPRE de rutina", "CPRE de rutina y colecistectomía a las 6 semanas", "Alta y colecistectomía electiva en 3 meses", "Solo ácido ursodesoxicólico"], "e": "Pancreatitis biliar leve: colecistectomía en la misma hospitalización (recurrencia 17% → 5%). Sin colangitis no se hace CPRE de rutina; con colangitis, CPRE en ≤24 h.", "s": "Coledocolitiasis: tratamiento y complicaciones"},
+{"t": "litiasis", "k": "tx", "c": true, "q": "Paciente que será sometido a cirugía bariátrica y bajará de peso rápido. No tiene cálculos. ¿Qué prevención corresponde?", "o": ["Ácido ursodesoxicólico ≥500 mg/día hasta que el peso se estabilice", "Colecistectomía profiláctica en la misma cirugía", "Ninguna medida", "Dieta sin grasa absoluta"], "e": "Con pérdida rápida de peso o cirugía bariátrica: AUDC ≥500 mg/día hasta estabilizar el peso (costo-efectivo). No se hace colecistectomía profiláctica de rutina: >90% de los que forman cálculos siguen asintomáticos.", "s": "Prevención"},
+{"t": "litiasis", "k": "dx", "c": true, "q": "Hombre de 32 años con esferocitosis hereditaria y cálculos vesiculares. ¿Qué tipo de cálculo esperas?", "o": ["Pigmento negro", "Colesterol", "Pigmento café", "Oxalato de calcio"], "e": "Hemólisis, cirrosis o enfermedad ileal → pigmento negro (vesícula, bilis estéril). El pigmento café se forma en conductos por estasis e infección (E. coli). Más de 90% de los cálculos son de colesterol.", "s": "Cálculos de pigmento"},
+{"t": "colangitis", "k": "dx", "c": true, "q": "Hombre de 70 años con fiebre de 38.6 °C, bilirrubina total de 3.4 mg/dL y colédoco dilatado con un lito en el US. ¿Cómo queda el diagnóstico según TG18?", "o": ["Diagnóstico definitivo: cumple A + B + C", "Solo sospecha: le falta la imagen", "No cumple: falta el dolor abdominal", "Solo sospecha: le falta la triada de Charcot completa"], "e": "Criterios TG18/TG13: A inflamación sistémica (fiebre >38 °C, leucocitos <4 000 o >10 000, PCR ≥1), B colestasis (BT ≥2 o PFH >1.5× LSN) y C imagen (dilatación o causa). Sospecha = A + (B o C); definitivo = A + B + C. El dolor abdominal no es criterio.", "s": "Criterios diagnósticos TG18/TG13"},
+{"t": "colangitis", "k": "dx", "c": true, "q": "Paciente con ictericia (BT 4 mg/dL) y colédoco dilatado, sin fiebre, con leucocitos de 7 500 y PCR de 0.4 mg/dL. ¿Cumple criterios de colangitis aguda de Tokio?", "o": ["No: falta el criterio A (inflamación sistémica), que siempre es necesario", "Sí, diagnóstico definitivo", "Sí, sospecha (B + C)", "Sí, porque tiene dos de la triada de Charcot"], "e": "La inflamación sistémica (A) siempre es necesaria. Ictericia + dilatación sin fiebre ni leucocitos o PCR alterados no cumple: se estudia la causa de la obstrucción y se reevalúa.", "s": "Criterios diagnósticos TG18/TG13"},
+{"t": "colangitis", "k": "cl", "c": true, "q": "Mujer de 80 años con colangitis aguda, fiebre de 39.2 °C, leucocitos de 9 000, BT 2.5 mg/dL, sin disfunción orgánica. ¿Qué grado tiene según TG18?", "o": ["Grado II: edad ≥75 y fiebre ≥39 °C", "Grado I: los leucocitos son normales", "Grado III: por la edad", "Grado II: por la bilirrubina"], "e": "Grado II = ≥2 de: leucocitos >12 000 o <4 000, fiebre ≥39 °C, edad ≥75 años, BT ≥5 mg/dL, albúmina <LIN × 0.7. Edad + fiebre ya son 2. Grado III requiere una disfunción orgánica.", "s": "Gravedad TG18/TG13"},
+{"t": "colangitis", "k": "cl", "c": true, "q": "Paciente con colangitis aguda que tiene plaquetas de 80 000/mm³ como único dato anormal fuera de la fiebre. ¿Qué grado es?", "o": ["Grado III: basta una disfunción orgánica (plaquetas <100 000)", "Grado II", "Grado I", "No se puede graduar sin el INR"], "e": "Grado III con una sola disfunción: dopamina ≥5 µg/kg/min o cualquier norepinefrina, alteración de la conciencia, PaO2/FiO2 <300, oliguria o creatinina >2.0 mg/dL, INR >1.5 o plaquetas <100 000/mm³.", "s": "Gravedad TG18/TG13"},
+{"t": "colangitis", "k": "tx", "c": true, "q": "Hombre de 60 años con colangitis aguda grado II por coledocolitiasis. ¿Cuál es el manejo según TG18?", "o": ["Antibiótico y drenaje biliar temprano; si es posible, esfinterotomía y extracción del lito en el mismo procedimiento", "Solo antibiótico y drenar si no responde en 72 h", "Colecistectomía y exploración del colédoco de urgencia", "Drenaje urgente sin antibiótico para no retrasarlo"], "e": "Grado II: hemocultivo, antibiótico, soporte y drenaje temprano (endoscópico o percutáneo) con cultivo de bilis. Novedad de TG18: la EST y la extracción del lito pueden hacerse en el mismo tiempo que el drenaje. Solo en grado II el drenaje en <24 h bajó la mortalidad (1.7% vs 3.4%).", "s": "Diagrama de flujo de manejo por grado"},
+{"t": "colangitis", "k": "tx", "c": true, "q": "Paciente con colangitis grado III en choque que requiere norepinefrina. ¿Qué secuencia corresponde?", "o": ["Soporte orgánico y antibiótico; drenaje biliar urgente en cuanto se estabilice, y tratar la causa después", "Extraer el lito por CPRE de inmediato en el mismo tiempo", "Colecistectomía urgente", "Solo antibióticos y drenar a las 72 h"], "e": "Grado III: soporte respiratorio y circulatorio, hemocultivo y antibiótico, y drenaje urgente (endoscópico o percutáneo) en cuanto se estabilice; la causa se trata cuando mejora el estado general. Si el hospital no puede drenar, traslado inmediato.", "s": "Diagrama de flujo de manejo por grado"},
+{"t": "colangitis", "k": "tx", "c": true, "q": "Paciente con colangitis grado I sin lito en el colédoco. ¿Cuándo se drena la vía biliar?", "o": ["Solo si no responde al antibiótico en ≈24 h", "Siempre de urgencia en las primeras 6 h", "Nunca: el grado I no se drena", "A las 2 semanas, de forma electiva"], "e": "Grado I: antibiótico y soporte general; la mayoría no requiere drenaje. Se drena si no responde en 24 h o si hay lito en el colédoco (entonces se maneja como moderada).", "s": "Diagrama de flujo de manejo por grado"},
+{"t": "colangitis", "k": "dx", "c": false, "q": "¿Por qué la triada de Charcot no se usa como criterio diagnóstico de colangitis en TG18?", "o": ["Porque es muy específica pero poco sensible (21–26% en series recientes)", "Porque es poco específica", "Porque incluye la hipotensión", "Porque se reemplazó por la péntada de Reynolds"], "e": "La triada de Charcot (fiebre, dolor abdominal, ictericia) sugiere mucho colangitis cuando está, pero su sensibilidad es baja (26.4% y 21.2% en series multicéntricas recientes). El dolor abdominal se quitó de los criterios porque daba falsos positivos por colecistitis.", "s": "Triada de Charcot y péntada de Reynolds"},
+{"t": "colangitis", "k": "dx", "c": false, "q": "Ante sospecha de infección biliar aguda, ¿cuál es el primer estudio de imagen?", "o": ["Ultrasonido abdominal; si no es concluyente, CPRM", "CPRE diagnóstica", "TC sin contraste", "Gammagrafía HIDA"], "e": "Primer estudio: US abdominal; si no es concluyente, CPRM. La CPRE no es estudio diagnóstico de primera elección: es terapéutica.", "s": "Imagen en la colangitis aguda"},
+{"t": "pancreas", "k": "dx", "c": true, "q": "Mujer de 46 años con dolor epigástrico intenso irradiado a la espalda y vómito. Lipasa 5× LSN. ¿Se necesita TC para confirmar el diagnóstico?", "o": ["No: ya cumple 2 de 3 criterios (dolor típico y lipasa ≥3× LSN)", "Sí: la TC siempre es obligatoria para el diagnóstico", "Sí: la lipasa debe ser ≥10× LSN sin imagen", "No, pero sí un US como tercer criterio"], "e": "Diagnóstico de pancreatitis aguda = 2 de 3: dolor abdominal irradiado a la espalda, lipasa o amilasa ≥3× LSN, hallazgos en TC o RM. El US busca la causa (litos, dilatación), no es criterio. La TC se reserva cuando falta un criterio o para complicaciones.", "s": "Diagnóstico"},
+{"t": "pancreas", "k": "cl", "c": true, "q": "Paciente con pancreatitis aguda que tuvo insuficiencia renal que se resolvió en 36 horas, sin colecciones. ¿Cómo se clasifica según Atlanta revisada?", "o": ["Moderadamente grave", "Leve", "Grave", "Crítica"], "e": "Atlanta revisada: leve = sin complicaciones locales ni falla orgánica; moderadamente grave = falla orgánica transitoria (<48 h) o complicaciones locales; grave = falla orgánica persistente (>48 h). «Crítica» es una categoría de la clasificación basada en determinantes.", "s": "Gravedad: Atlanta revisada"},
+{"t": "pancreas", "k": "cl", "c": true, "q": "Paciente con pancreatitis aguda con falla respiratoria que persiste más de 48 horas. ¿Qué gravedad tiene?", "o": ["Grave", "Moderadamente grave", "Leve", "Moderada (determinantes) porque no hay necrosis"], "e": "Lo que separa moderadamente grave de grave es la duración de la falla orgánica: >48 h = persistente = grave (~10%; cuidados intensivos y estancia >4 semanas).", "s": "Gravedad: Atlanta revisada"},
+{"t": "pancreas", "k": "cl", "c": false, "q": "En una TC a las 6 semanas de una pancreatitis necrosante se ve una colección con pared bien definida que contiene material necrótico. ¿Cómo se llama?", "o": ["Necrosis encapsulada (WON)", "Pseudoquiste", "Colección necrótica aguda (ANC)", "Colección líquida peripancreática aguda (APFC)"], "e": "Colecciones de Atlanta revisada†: intersticial <4 semanas = APFC y >4 semanas = pseudoquiste; necrosante <4 semanas = colección necrótica aguda y >4 semanas (pared definida) = necrosis encapsulada (WON).", "s": "Colecciones (Atlanta revisada)"},
+{"t": "pancreas", "k": "tx", "c": true, "q": "Paciente con pancreatitis aguda en las primeras horas. ¿Cómo se dan los líquidos IV según la guía?", "o": ["Ringer lactato con metas: FC <120 lpm y uresis >0.5 mL/kg/h, evitando la sobrecarga", "Solución salina a 20 mL/kg/h por 48 h", "Coloides como primera opción", "Restringir líquidos para no aumentar el edema pancreático"], "e": "Lo clave son las primeras 24 h (5–10 mL/kg/h en la revisión), de preferencia Ringer lactato, con metas de FC <120 y uresis >0.5 mL/kg/h; la sobrecarga aumenta la muerte. WATERFALL†: la reanimación agresiva no mejoró y dio más sobrecarga.", "s": "Manejo hospitalario"},
+{"t": "pancreas", "k": "tx", "c": true, "q": "Paciente con pancreatitis aguda moderada que ya no vomita y tiene hambre al segundo día. ¿Qué indicas en la nutrición?", "o": ["Vía oral temprana; si no la tolera, sonda enteral en las primeras 48 h", "Ayuno hasta normalizar la lipasa", "Nutrición parenteral total", "Ayuno 7 días y luego dieta líquida"], "e": "Pancreatitis = no ayuno prolongado. Vía oral temprana si se tolera; si no, suplementos o sonda enteral en las primeras 48 h, que previenen la translocación bacteriana. La parenteral no ha demostrado ser mejor.", "s": "Manejo hospitalario"},
+{"t": "pancreas", "k": "tx", "c": true, "q": "Paciente con pancreatitis necrosante con gas en la colección en la TC y fiebre a las 4 semanas. ¿Qué haces?", "o": ["Antibiótico y drenaje endoscópico o percutáneo con abordaje escalonado (step-up)", "Necrosectomía abierta inmediata", "Solo antibiótico de por vida", "Observación sin antibiótico"], "e": "Necrosis infectada → drenaje endoscópico o percutáneo primero y escalar solo si no mejora (step-up de van Santvoort: menos morbilidad, mortalidad y estancia). La necrosectomía abierta temprana es la respuesta incorrecta.", "s": "Necrosis, infección y abordaje escalonado"},
+{"t": "pancreas", "k": "tx", "c": true, "q": "Hombre de 38 años con pancreatitis y triglicéridos de 2 300 mg/dL. Tras el episodio, ¿cuál es la meta y el fármaco de primera línea después del estilo de vida?", "o": ["Triglicéridos <1000 mg/dL (ideal <500), con fibratos", "Triglicéridos <150 mg/dL, con estatina sola", "Colesterol LDL <70 mg/dL, con ezetimiba", "No necesita tratamiento si ya se resolvió"], "e": "Hipertrigliceridemia grave (>1000 mg/dL) es la tercera causa. Prevención: meta <1000 (ideal <500): primero estilo de vida y omega-3, luego fibratos ± estatinas; plasmaféresis si es resistente.", "s": "Prevención de recurrencias"},
+{"t": "pancreas", "k": "dx", "c": true, "q": "Hombre de 74 años con un primer episodio de pancreatitis sin litos, sin alcohol y con triglicéridos normales. ¿Qué debes buscar?", "o": ["Tumor de la cabeza del páncreas, fármacos (polifarmacia) e IgG4 (autoinmune)", "Nada más: en el anciano casi siempre es idiopática", "Solo repetir el US en 1 año", "Páncreas divisum con CPRE diagnóstica"], "e": "En el anciano 30–40% es idiopática, pero hay que descartar tumor que obstruya la cabeza del páncreas, pancreatitis por fármacos que pasa inadvertida y autoinmune (IgG4).", "s": "Poblaciones especiales"},
+{"t": "pancreas", "k": "tx", "c": false, "q": "Paciente con necrosis pancreática >50% que ya come. ¿Qué indicas y a qué dosis inicial?", "o": ["Pancrelipasa 50 000 U con cada comida y 25 000 U con cada colación", "Pancrelipasa 10 000 U al día", "Octreótido", "Insulina basal en todos"], "e": "La necrosis >50% obliga a enzimas. Dosis mínima: 50 000 U de lipasa con cada comida y la mitad con cada colación, subiendo según la esteatorrea, hasta que la elastasa fecal sea normal (>200 µg/g).", "s": "Secuelas: diabetes e insuficiencia exocrina"},
+{"t": "onco", "k": "cl", "c": true, "q": "Hombre de 62 años con disfagia progresiva y pérdida de 11% de su peso en 5 meses, que tolera líquidos. ¿Qué nivel de referencia corresponde según la AMG?", "o": ["Prioritaria (≤2 semanas) para endoscopia con biopsias", "Urgente (<24 h)", "Electiva (≤4–6 semanas)", "Esofagograma primero y referir según el resultado"], "e": "Urgente (<24 h): sangrado con inestabilidad, disfagia con intolerancia a la vía oral, obstrucción, perforación, Hb <8. Prioritaria (≤2 semanas): pérdida de peso >10%, anemia ferropénica, sangrado oculto, vómito recurrente, disfagia progresiva. No se pide bario antes: se refiere a EDA.", "s": "Esófago: endoscopia y referencia"},
+{"t": "onco", "k": "dx", "c": false, "q": "¿Cuál es el estudio de elección ante sospecha de cáncer gástrico en primer nivel?", "o": ["Endoscopia digestiva alta con toma sistemática de biopsias", "TC de abdomen", "CA 19-9 y antígeno carcinoembrionario", "Serie esofagogastroduodenal con bario"], "e": "La EDA con biopsias sistemáticas es el estudio primario. TC y USE son para estadificar; pepsinógenos y gastrina-17 solo estratifican; ACE y CA 19-9 no se recomiendan (sensibilidad <50%).", "s": "Estómago: endoscopia y referencia"},
+{"t": "onco", "k": "cl", "c": true, "q": "Mujer de 56 años con dispepsia cuyo padre tuvo cáncer gástrico a los 45 años. Sin datos de alarma. ¿Qué riesgo tiene según la AMG?", "o": ["Alto: >50 años con familiar de primer grado con cáncer gástrico <50 años", "Moderado", "Bajo, porque la dispepsia sola no es alarma", "Alto solo si tiene H. pylori"], "e": "Riesgo alto (7.1): >50 años + familiar de primer grado con cáncer gástrico <50 años, OLGA/OLGIM III/IV, H. pylori con esas lesiones, anemia perniciosa, Ménétrier, MALT o CDH1/Lynch. Si el familiar se diagnosticó >50 años es riesgo moderado.", "s": "Estómago: estratificación de riesgo"},
+{"t": "onco", "k": "cl", "c": true, "q": "Hombre de 35 años con rectorragia de 2 meses que se atribuyó a hemorroides y anemia ferropénica sin causa. Hemodinámicamente estable. ¿Qué haces según la AMG?", "o": ["Referencia prioritaria (≤2 semanas) para colonoscopia, con BH y perfil férrico", "Tratar hemorroides y revalorar en 6 meses", "Pedir antígeno carcinoembrionario para decidir", "Colon por enema"], "e": "Rectorragia y anemia ferropénica sin causa son datos de alarma de CCR; la edad joven no descarta (oportunidad perdida típica del CCR de inicio temprano). Prioritaria ≤2 semanas para colonoscopia; el ACE no decide la referencia.", "s": "Colon: datos de alarma"},
+{"t": "onco", "k": "cl", "c": true, "q": "Paciente con melena, FC 124, TAS 82 mmHg y Hb de 7 g/dL en el que se sospecha cáncer gástrico. ¿Qué nivel de referencia corresponde?", "o": ["Urgente (<24 h)", "Prioritaria (≤2 semanas)", "Electiva (≤4–6 semanas)", "Ninguno: tratar en primer nivel"], "e": "Urgente (<24 h): hemorragia con inestabilidad hemodinámica, obstrucción con vómito persistente, sospecha de perforación o síndrome anémico severo (Hb <8 g/dL). Los tiempos son iguales para esófago, estómago y colon.", "s": "Estómago: endoscopia y referencia"},
+{"t": "onco", "k": "dx", "c": false, "q": "¿Qué estudio es el estándar de oro para diagnosticar cáncer colorrectal ante sospecha clínica?", "o": ["Colonoscopia", "FIT", "Colonografía por TC", "Antígeno carcinoembrionario"], "e": "La colonoscopia permite ver, biopsiar y resecar pólipos. La FIT es para tamizaje poblacional (la colonoscopia confirma); la colonografía por TC solo si la colonoscopia está contraindicada o incompleta; el ACE es para seguimiento.", "s": "Colon: colonoscopia, calidad y referencia"}
+];
+</script>
+<script>
+(function () {
+  const KEY = "examen-gastro-dxtx-v1";
+  const LETRAS = ["A", "B", "C", "D"];
+  const app = document.getElementById("app");
+  let S = null; // { ids, perms, ans, cur, done }
+  let G = null; // juego Contrarreloj en curso
+
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  const clear = () => { try { localStorage.removeItem(KEY); } catch (e) {} };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // Explicaciones: escapa y convierte *cita textual* en cursiva.
+  const fmt = (s) => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  // Simulacro: reparte n preguntas entre todos los temas (al menos 1 por tema) y llena el resto al azar.
+  function simulacro(n) {
+    const porTema = {};
+    shuffle(PREGUNTAS.map((_, i) => i)).forEach((i) => { (porTema[PREGUNTAS[i].t] = porTema[PREGUNTAS[i].t] || []).push(i); });
+    const elegidas = [];
+    Object.keys(porTema).forEach((t) => elegidas.push(porTema[t].shift()));
+    const resto = shuffle([].concat(...Object.values(porTema)));
+    return elegidas.concat(resto).slice(0, n);
+  }
+
+  function nuevo(ids, aleatorio) {
+    const orden = aleatorio ? shuffle(ids) : ids.slice();
+    S = { ids: orden, perms: orden.map((id) => shuffle(PREGUNTAS[id].o.map((_, i) => i))), ans: orden.map(() => null), cur: 0, done: false };
+    save(); render();
+  }
+
+  function render() {
+    if (G) return renderJuego();
+    if (!S) return renderInicio();
+    if (S.done) return renderResultados();
+    renderPregunta();
+  }
+
+  function renderInicio() {
+    const prev = load();
+    const cuenta = (f) => PREGUNTAS.filter(f).length;
+    const conteo = {};
+    PREGUNTAS.forEach((p) => { conteo[p.t] = (conteo[p.t] || 0) + 1; });
+    const nTipo = (k) => cuenta((p) => p.k === k);
+    app.innerHTML = `
+      <section class="card start enter">
+        <h2>Elige cómo estudiar</h2>
+        <p>${PREGUNTAS.length} preguntas de opción múltiple de los ${Object.keys(TEMAS).length} temas de Gastro: ${nTipo("dx")} de diagnóstico, ${nTipo("cl")} de clasificación y ${nTipo("tx")} de tratamiento, ${cuenta((p) => p.c)} de ellas con un caso clínico corto. Antes de responder solo ves si la pregunta es de diagnóstico, clasificación o tratamiento; el tema aparece al contestar, junto con la explicación y el apartado de la guía de donde sale. Lo marcado con † no viene de las guías.</p>
+        <div class="modes">
+          ${prev && !prev.done && prev.ans.some((a) => a !== null) ? `<button class="mode" id="seguir"><b>Continuar donde me quedé</b><span>${prev.ans.filter((a) => a !== null).length} de ${prev.ids.length} respondidas</span></button>` : ""}
+          <button class="mode main" id="simu"><b>Simulacro</b><span>40 preguntas revueltas de todos los temas (al menos una por tema)</span></button>
+          <button class="mode" data-k="dx"><b>Solo diagnóstico</b><span>Las ${nTipo("dx")} preguntas de cómo se diagnostica, en orden aleatorio</span></button>
+          <button class="mode" data-k="cl"><b>Solo clasificación</b><span>Las ${nTipo("cl")} preguntas de escalas, criterios y gravedad</span></button>
+          <button class="mode" data-k="tx"><b>Solo tratamiento</b><span>Las ${nTipo("tx")} preguntas de qué hacer y con qué</span></button>
+          <button class="mode" id="azar"><b>Examen completo</b><span>Las ${PREGUNTAS.length} preguntas en orden aleatorio</span></button>
+        </div>
+        <h2 style="font-size:18px">O practica un parcial</h2>
+        <div class="modes">
+          ${BLOQUES.map((b) => `<button class="mode" data-b="${b.id}"><b>${esc(b.n)}</b><span>${cuenta((p) => b.t.includes(p.t))} preguntas de ${b.t.length} temas</span></button>`).join("")}
+        </div>
+        <h2 style="font-size:18px">O un tema</h2>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Tema</th><th style="text-align:right">Preguntas</th><th></th></tr></thead>
+          <tbody>${BLOQUES.map((b) => `<tr><td colspan="3"><span class="topic">${esc(b.n)}</span></td></tr>` + b.t.map((k) => `<tr><td>${esc(TEMAS[k])}</td><td class="n">${conteo[k] || 0}</td><td style="text-align:right"><button class="btn ghost sm" data-tema="${k}">Practicar</button></td></tr>`).join("")).join("")}</tbody>
+        </table></div>
+        <p class="hint">Atajos: teclas 1–4 o A–D para responder, Enter para avanzar.</p>
+      </section>
+      <section class="card game-promo enter">
+        <div class="eyebrow">Juego · con música</div>
+        <h2>Contrarreloj de Gastro</h2>
+        <p>60 segundos con las mismas ${PREGUNTAS.length} preguntas. Cada acierto suma puntos y +2 s; las rachas multiplican (×2, ×3, ×4). Cada error resta 4 s y te enseña la respuesta.${mejor() ? ` Tu récord: <strong class="mono">${mejor()}</strong> pts.` : ""}</p>
+        <div class="btns"><button class="btn bili" id="jugar">Jugar Contrarreloj</button></div>
+      </section>`;
+    const todos = PREGUNTAS.map((_, i) => i);
+    document.getElementById("azar").onclick = () => nuevo(todos, true);
+    document.getElementById("simu").onclick = () => nuevo(simulacro(40), true);
+    app.querySelectorAll("[data-k]").forEach((b) => b.onclick = () => nuevo(todos.filter((i) => PREGUNTAS[i].k === b.dataset.k), true));
+    app.querySelectorAll("[data-b]").forEach((b) => b.onclick = () => { const B = BLOQUES.find((x) => x.id === b.dataset.b); nuevo(todos.filter((i) => B.t.includes(PREGUNTAS[i].t)), true); });
+    app.querySelectorAll("[data-tema]").forEach((b) => b.onclick = () => nuevo(todos.filter((i) => PREGUNTAS[i].t === b.dataset.tema), true));
+    document.getElementById("jugar").onclick = iniciarJuego;
+    const s = document.getElementById("seguir");
+    if (s) s.onclick = () => { S = prev; render(); };
+  }
+
+  function renderPregunta() {
+    const i = S.cur, id = S.ids[i], p = PREGUNTAS[id], perm = S.perms[i], elegido = S.ans[i];
+    const n = S.ids.length;
+    const aciertos = S.ans.filter((a, k) => a === 0).length;
+    const respondidas = S.ans.filter((a) => a !== null).length;
+    const bar = S.ids.map((_, k) => {
+      const a = S.ans[k];
+      const c = k === i ? "cur" : a === null ? "" : a === 0 ? "ok" : "bad";
+      return `<i class="${c}"></i>`;
+    }).join("");
+    let html = `
+      <section class="progress" aria-label="Progreso">
+        <div class="progress-top"><span class="mono">Pregunta ${i + 1} / ${n}</span><span class="mono">Aciertos ${aciertos} / ${respondidas}</span></div>
+        <div class="bar" style="grid-template-columns:repeat(${n},1fr)">${bar}</div>
+      </section>
+      <section class="card enter">
+        <div class="qhead">${elegido !== null ? `<span class="topic">${esc(TEMAS[p.t])}</span>` : ""}<span class="tag">${TIPOS[p.k]}</span>${p.c ? `<span class="tag">Caso clínico</span>` : ""}</div>
+        <p class="qtext">${esc(p.q)}</p>
+        <div class="opts" role="group" aria-label="Opciones">
+          ${perm.map((orig, k) => {
+            let cls = "";
+            if (elegido !== null) {
+              if (orig === 0) cls = "correct";
+              else if (orig === elegido) cls = "wrong";
+              else cls = "dim";
+            }
+            return `<button class="opt ${cls}" data-o="${orig}" ${elegido !== null ? "disabled" : ""}><span class="k">${LETRAS[k]}</span><span>${esc(p.o[orig])}</span></button>`;
+          }).join("")}
+        </div>`;
+    if (elegido !== null) {
+      const ok = elegido === 0;
+      const letraOk = LETRAS[perm.indexOf(0)];
+      html += `
+        <div class="explain" aria-live="polite">
+          <p class="verdict ${ok ? "ok" : "bad"}">${ok ? "Correcto." : `Incorrecto. La respuesta es la ${letraOk}.`}</p>
+          <p>${fmt(p.e)}</p>
+          <p class="src">${esc(FUENTES[p.t])} · ${esc(p.s)}</p>
+        </div>`;
+    }
+    html += `
+        <div class="navrow">
+          <button class="btn ghost" id="prev" ${i === 0 ? "disabled" : ""}>Anterior</button>
+          ${elegido !== null ? `<button class="btn" id="next">${i === n - 1 ? "Ver resultados" : "Siguiente"}</button>` : `<span class="hint">Elige una opción</span>`}
+        </div>
+      </section>
+      <div class="btns"><button class="btn ghost" id="salir">Volver al inicio</button></div>`;
+    app.innerHTML = html;
+    app.querySelectorAll(".opt").forEach((b) => b.onclick = () => responder(+b.dataset.o));
+    document.getElementById("prev").onclick = () => { S.cur--; save(); render(); };
+    const nx = document.getElementById("next");
+    if (nx) { nx.onclick = avanzar; nx.focus({ preventScroll: true }); }
+    document.getElementById("salir").onclick = () => { S = null; render(); };
+  }
+
+  function responder(orig) {
+    if (S.ans[S.cur] !== null) return;
+    S.ans[S.cur] = orig; save();
+    orig === 0 ? Snd.ok() : Snd.bad();
+    render();
+  }
+  function avanzar() {
+    if (S.ans[S.cur] === null) return;
+    if (S.cur < S.ids.length - 1) { S.cur++; save(); render(); window.scrollTo({ top: 0 }); }
+    else {
+      const pend = S.ans.findIndex((a) => a === null);
+      if (pend >= 0) { S.cur = pend; save(); render(); return; }
+      S.done = true; save(); Snd.fin(); render(); window.scrollTo({ top: 0 });
+    }
+  }
+
+  function renderResultados() {
+    const n = S.ids.length;
+    const ok = S.ans.filter((a) => a === 0).length;
+    const pct = Math.round((ok / n) * 100);
+    const nota = (ok / n) * 10;
+    const juicio = pct >= 90 ? "Vas listo para el examen." : pct >= 80 ? "Muy bien; repasa los temas en ámbar o rojo." : pct >= 60 ? "Vas bien, pero hay huecos importantes." : "Conviene repasar en la guía los temas en rojo antes del examen.";
+    const porTema = {};
+    S.ids.forEach((id, k) => {
+      const t = PREGUNTAS[id].t;
+      porTema[t] = porTema[t] || { ok: 0, n: 0 };
+      porTema[t].n++; if (S.ans[k] === 0) porTema[t].ok++;
+    });
+    const errores = S.ids.map((id, k) => ({ id, k })).filter((x) => S.ans[x.k] !== 0);
+    app.innerHTML = `
+      <section class="card enter">
+        <div class="eyebrow">Resultado</div>
+        <div class="score"><span class="big mono">${ok}</span><span class="of">/ ${n} · ${pct}% · calificación ${nota.toFixed(1)}</span></div>
+        <p class="grade">${juicio}</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Tema</th><th style="text-align:right">Aciertos</th><th></th></tr></thead>
+          <tbody>${Object.keys(TEMAS).filter((t) => porTema[t]).map((t) => {
+            const r = porTema[t], p = r.ok / r.n;
+            return `<tr><td>${TEMAS[t]}</td><td class="n">${r.ok}/${r.n}</td><td style="width:30%"><div class="meter"><b class="${p < 0.6 ? "low" : p < 0.8 ? "mid" : ""}" style="width:${Math.round(p * 100)}%"></b></div></td></tr>`;
+          }).join("")}</tbody>
+        </table></div>
+        <div class="btns">
+          ${errores.length ? `<button class="btn" id="fallos">Repetir solo las ${errores.length} falladas</button>` : ""}
+          <button class="btn ${errores.length ? "ghost" : ""}" id="otra">Nuevo examen completo (${PREGUNTAS.length})</button>
+          <button class="btn ghost" id="inicio">Volver al inicio</button>
+        </div>
+      </section>
+      ${errores.length ? `<section class="card">
+        <h2>Repaso de errores</h2>
+        <div class="review">${errores.map(({ id, k }) => {
+          const p = PREGUNTAS[id];
+          return `<div class="ritem">
+            <span class="topic">${esc(TEMAS[p.t])}</span>
+            <p><strong>${esc(p.q)}</strong></p>
+            <p class="yours">Elegiste: ${esc(p.o[S.ans[k]])}</p>
+            <p class="right">Correcta: ${esc(p.o[0])}</p>
+            <p class="why">${fmt(p.e)} <span class="mono" style="font-size:12px">(${esc(FUENTES[p.t])} · ${esc(p.s)})</span></p>
+          </div>`;
+        }).join("")}</div>
+      </section>` : ""}`;
+    const f = document.getElementById("fallos");
+    if (f) f.onclick = () => nuevo(errores.map((x) => x.id), true);
+    document.getElementById("otra").onclick = () => nuevo(PREGUNTAS.map((_, i) => i), true);
+    document.getElementById("inicio").onclick = () => { S = null; clear(); render(); };
+  }
+
+  // ---------- Juego Contrarreloj ----------
+  const DURACION = 60000;
+  const mejor = () => +(lsGet("egx-record") || 0);
+  const mult = (racha) => Math.min(4, 1 + Math.floor(racha / 3));
+
+  function iniciarJuego() {
+    G = { pool: shuffle(PREGUNTAS.map((_, i) => i)), k: 0, pts: 0, racha: 0, maxRacha: 0, ok: 0, n: 0,
+          endAt: Date.now() + DURACION, lock: false, over: false, fallos: [], raf: 0, rapido: false };
+    nuevaPreguntaJuego();
+    Musica.start();
+    render(); window.scrollTo({ top: 0 });
+    bucleJuego();
+  }
+  function nuevaPreguntaJuego() {
+    if (G.k >= G.pool.length) { G.pool = shuffle(G.pool); G.k = 0; }
+    const id = G.pool[G.k++];
+    G.cur = { id, perm: shuffle([0, 1, 2, 3]), elegido: null };
+  }
+  function bucleJuego() {
+    cancelAnimationFrame(G.raf);
+    const paso = () => {
+      if (!G || G.over) return;
+      const resta = G.endAt - Date.now();
+      if (resta <= 0) return terminarJuego();
+      const t = document.getElementById("g-time"), b = document.getElementById("g-bar");
+      if (t) t.textContent = (resta / 1000).toFixed(1);
+      if (b) { b.style.width = `${Math.min(100, (resta / DURACION) * 100)}%`; b.classList.toggle("hot", resta < 15000); }
+      if (resta < 15000 && !G.rapido) { G.rapido = true; Musica.tempo(150); }
+      if (resta >= 15000 && G.rapido) { G.rapido = false; Musica.tempo(120); }
+      G.raf = requestAnimationFrame(paso);
+    };
+    G.raf = requestAnimationFrame(paso);
+  }
+  function responderJuego(orig) {
+    if (!G || G.lock || G.over) return;
+    G.lock = true; G.cur.elegido = orig; G.n++;
+    const p = PREGUNTAS[G.cur.id];
+    let delta;
+    if (orig === 0) {
+      G.racha++; G.maxRacha = Math.max(G.maxRacha, G.racha); G.ok++;
+      delta = 10 * mult(G.racha); G.pts += delta; G.endAt += 2000;
+      Snd.ok();
+    } else {
+      G.racha = 0; G.endAt -= 4000; G.fallos.push(G.cur.id);
+      Snd.bad();
+    }
+    renderJuego(orig === 0 ? `+${delta}` : "−4 s");
+    setTimeout(() => {
+      if (!G || G.over) return;
+      if (G.endAt - Date.now() <= 0) return terminarJuego();
+      G.lock = false; nuevaPreguntaJuego(); renderJuego();
+    }, orig === 0 ? 650 : 1700);
+  }
+  function terminarJuego() {
+    G.over = true; cancelAnimationFrame(G.raf);
+    Musica.stop(); Snd.fin();
+    G.record = G.pts > mejor();
+    if (G.record) lsSet("egx-record", String(G.pts));
+    renderJuego();
+  }
+  function salirJuego() { if (G) { cancelAnimationFrame(G.raf); Musica.stop(); } G = null; render(); }
+
+  function renderJuego(flash) {
+    if (G.over) return renderFinJuego();
+    const p = PREGUNTAS[G.cur.id], el = G.cur.elegido, resta = Math.max(0, G.endAt - Date.now());
+    app.innerHTML = `
+      <section class="card game ${flash ? (el === 0 ? "pulse-ok" : "shake") : "enter"}">
+        <div class="hud">
+          <div><span class="eyebrow">Puntos</span><span class="hud-n mono">${G.pts}</span></div>
+          <div><span class="eyebrow">Racha</span><span class="hud-n mono">${G.racha}${mult(G.racha) > 1 ? ` <em class="mult">×${mult(G.racha)}</em>` : ""}</span></div>
+          <div class="hud-t"><span class="eyebrow">Tiempo</span><span class="hud-n mono" id="g-time">${(resta / 1000).toFixed(1)}</span></div>
+        </div>
+        <div class="tbar-wrap">
+          <div class="tbar"><b id="g-bar" class="${resta < 15000 ? "hot" : ""}" style="width:${Math.min(100, (resta / DURACION) * 100)}%"></b></div>
+          ${flash ? `<span class="flash ${el === 0 ? "ok" : "bad"} mono">${flash}</span>` : ""}
+        </div>
+        <div class="qhead">${el !== null ? `<span class="topic">${esc(TEMAS[p.t])}</span>` : ""}<span class="tag">${TIPOS[p.k]}</span></div>
+        <p class="qtext">${esc(p.q)}</p>
+        <div class="opts">
+          ${G.cur.perm.map((orig, k) => {
+            const cls = el === null ? "" : orig === 0 ? "correct" : orig === el ? "wrong" : "dim";
+            return `<button class="opt ${cls}" data-o="${orig}" ${el !== null ? "disabled" : ""}><span class="k">${LETRAS[k]}</span><span>${esc(p.o[orig])}</span></button>`;
+          }).join("")}
+        </div>
+        <div class="navrow">
+          <button class="btn ghost" id="g-salir">Salir del juego</button>
+          <button class="btn ghost" id="g-musica" data-mudo aria-pressed="${Musica.on}">Música: ${Musica.on ? "sí" : "no"}</button>
+        </div>
+      </section>`;
+    app.querySelectorAll(".opt").forEach((b) => b.onclick = () => responderJuego(+b.dataset.o));
+    document.getElementById("g-salir").onclick = salirJuego;
+    document.getElementById("g-musica").onclick = () => { Snd.click(); if (Musica.toggle()) Musica.start(); renderJuego(); };
+  }
+  function renderFinJuego() {
+    const unicos = [...new Set(G.fallos)];
+    app.innerHTML = `
+      <section class="card enter">
+        <div class="eyebrow">Fin del Contrarreloj</div>
+        <div class="score"><span class="big mono">${G.pts}</span><span class="of">pts · ${G.ok}/${G.n} aciertos · mejor racha ${G.maxRacha}</span></div>
+        <p class="grade">${G.record ? "¡Nuevo récord!" : `Récord: ${mejor()} pts.`}</p>
+        <div class="btns">
+          <button class="btn bili" id="g-otra">Jugar otra vez</button>
+          <button class="btn ghost" id="g-inicio">Volver al inicio</button>
+        </div>
+      </section>
+      ${unicos.length ? `<section class="card">
+        <h2>Lo que fallaste</h2>
+        <div class="review">${unicos.map((id) => {
+          const p = PREGUNTAS[id];
+          return `<div class="ritem">
+            <span class="topic">${esc(TEMAS[p.t])}</span>
+            <p><strong>${esc(p.q)}</strong></p>
+            <p class="right">Correcta: ${esc(p.o[0])}</p>
+            <p class="why">${fmt(p.e)} <span class="mono" style="font-size:12px">(${esc(FUENTES[p.t])} · ${esc(p.s)})</span></p>
+          </div>`;
+        }).join("")}</div>
+      </section>` : ""}`;
+    document.getElementById("g-otra").onclick = iniciarJuego;
+    document.getElementById("g-inicio").onclick = salirJuego;
+  }
+
+  // ---------- Barra de herramientas ----------
+  const tools = document.getElementById("tools");
+  tools.innerHTML = `<button class="tool" id="snd" data-mudo aria-pressed="${!Snd.muted}"></button><div class="pomo" id="pomo"></div>`;
+  const sndBtn = document.getElementById("snd");
+  const pintaSnd = () => { sndBtn.textContent = Snd.muted ? "🔇 Sonido: no" : "🔊 Sonido: sí"; sndBtn.setAttribute("aria-pressed", !Snd.muted); };
+  sndBtn.onclick = () => { Snd.toggle(); Snd.click(); pintaSnd(); };
+  pintaSnd();
+  Pomodoro.montar(document.getElementById("pomo"));
+
+  document.addEventListener("keydown", (ev) => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    if (G && !G.over) {
+      const k = ev.key.toUpperCase();
+      let idx = "1234".indexOf(k); if (idx < 0) idx = "ABCD".indexOf(k);
+      if (idx >= 0 && k.length === 1 && !G.lock) responderJuego(G.cur.perm[idx]);
+      return;
+    }
+    if (G || !S || S.done) return;
+    const k = ev.key.toUpperCase();
+    let idx = "1234".indexOf(k); if (idx < 0) idx = "ABCD".indexOf(k);
+    if (idx >= 0 && k.length === 1 && S.ans[S.cur] === null) {
+      const orig = S.perms[S.cur][idx];
+      if (orig !== undefined) responder(orig);
+    } else if (ev.key === "Enter" && S.ans[S.cur] !== null && document.activeElement?.id !== "prev") {
+      ev.preventDefault(); avanzar();
+    }
+  });
+
+  render();
+})();
+
+</script>
+
+</body></html>

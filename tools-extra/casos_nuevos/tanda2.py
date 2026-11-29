@@ -178,28 +178,6 @@ C("n038", "ee", "Sangrado de tubo digestivo alto", 1, "Vomitó y luego salió sa
   "Hematemesis tras vómitos intensos = Mallory-Weiss. Glasgow-Blatchford ≤1 = muy bajo riesgo. Casi siempre cede solo.",
   "Guía ACG de sangrado digestivo alto (2021) †"),
 
-C("n039", "int", "Sangrado de intestino delgado", 3, "Anemia que no se explica", "Mujer de 76 años con estenosis aórtica",
-  "Melena intermitente y anemia", ("110/64", 96, 16, 36.5, 97),
-  "Tres episodios de melena en 6 meses y anemia ferropénica (Hb 8.2) que requirió dos transfusiones. Soplo sistólico expulsivo. Endoscopía superior y colonoscopia de hace un mes: normales.",
-  [P("est", "Endoscopía y colonoscopia normales. ¿Qué sigue?", [
-      ("Cápsula endoscópica", 1, "Primer estudio para sospecha de sangrado del intestino delgado si está estable."),
-      ("Repetir la colonoscopia completa de inmediato", 0, "Ya fue normal hace un mes; se repite solo si hay duda de su calidad." + D),
-      ("Laparotomía exploradora", 0, "No sin localizar la lesión." + D),
-      ("Gammagrafía con eritrocitos marcados como primer estudio", 0, "Es útil con sangrado activo, no aquí." + D)],
-     r="Varias angiodisplasias en el yeyuno proximal, una con restos de sangre."),
-   P("dx", "¿Qué tiene?", [
-      ("Angiodisplasias de intestino delgado (síndrome de Heyde)", 1, "Estenosis aórtica + angiodisplasias + sangrado (por déficit adquirido de factor de von Willebrand)."),
-      ("Divertículo de Meckel", 0, "Es de jóvenes y está en el íleon." + D),
-      ("Enfermedad de Crohn", 0, "No hay úlceras ni inflamación." + D),
-      ("Tumor del estroma gastrointestinal", 0, "No se vio masa." + D)]),
-   P("tx", "¿Cómo lo tratas?", [
-      ("Enteroscopía con coagulación con argón plasma y hierro IV", 1, "Se tratan las lesiones; el reemplazo valvular puede mejorar el sangrado."),
-      ("Resección de todo el yeyuno", 0, "Excesivo." + D),
-      ("Solo IBP", 0, "No son lesiones por ácido." + D),
-      ("Anticoagulación", 0, "Empeora el sangrado." + D)])],
-  "Melena con EGD y colonoscopia normales → cápsula. Estenosis aórtica + angiodisplasias = Heyde.",
-  "Guía ACG de sangrado de intestino delgado †"),
-
 C("n040", "int", "Sangrado de tubo digestivo bajo", 2, "Mucha sangre roja sin dolor", "Hombre de 79 años",
   "Hematoquecia abundante de 3 horas", ("96/58", 112, 20, 36.4, 96),
   "Cuatro evacuaciones con sangre roja y coágulos, sin dolor. Toma ácido acetilsalicílico. Índice de choque >1 a pesar de 1 L de cristaloide. Hb 9.0 g/dL. BUN normal; aspirado y endoscopía alta descartan fuente superior.",
@@ -537,72 +515,6 @@ C("n055", "hbp", "Pancreatitis aguda", 3, "Volvió la fiebre a las tres semanas"
       ("Alta con antibiótico oral", 0, "Está séptico." + D)])],
   "Fiebre en semana 3 de pancreatitis = necrosis infectada (gas en TC). Carbapenémico + abordaje escalonado (drenaje → necrosectomía).",
   "Guía ACG de pancreatitis aguda (2024) e IAP/APA †"),
-
-C("n056", "hbp", "Oncología digestiva (AMG)", 3, "Amarillo con la vesícula vacía", "Hombre de 66 años",
-  "Ictericia indolora y prurito de 1 mes", ("126/78", 78, 14, 36.6, 97),
-  "Ictericia progresiva, prurito y pérdida de 6 kg. Bilirrubina 11 mg/dL, FA 6× LSN. Ultrasonido: vías intrahepáticas dilatadas, vesícula colapsada y colédoco distal de calibre normal.",
-  [P("est", "¿Qué pides?", [
-      ("Colangiorresonancia y TC con contraste (más CA 19-9)", 1, "Localizan la obstrucción en el hilio y evalúan vasos y extensión."),
-      ("CPRE con prótesis inmediata antes de cualquier imagen", 0, "La imagen va primero; el stent altera la estadificación." + D),
-      ("Endoscopía superior", 0, "No ve la vía biliar." + D),
-      ("Colonoscopia", 0, "No orienta." + D)],
-     r="Estenosis en la confluencia de los conductos hepáticos (Bismuth IIIa) sin metástasis. CA 19-9 580 U/mL."),
-   P("dx", "¿Qué tiene?", [
-      ("Colangiocarcinoma perihiliar (tumor de Klatskin)", 1, "Obstrucción hiliar: vías intrahepáticas dilatadas con vesícula colapsada y colédoco normal."),
-      ("Cáncer de cabeza de páncreas", 0, "Dilataría el colédoco y la vesícula." + D),
-      ("Coledocolitiasis", 0, "No explica la estenosis hiliar." + D),
-      ("Colangitis biliar primaria", 0, "No da estenosis focal." + D)]),
-   P("tx", "Es resecable. ¿Qué ofreces?", [
-      ("Hepatectomía con resección de la vía biliar y linfadenectomía (con drenaje del hígado remanente si hace falta)", 1, "Única opción curativa."),
-      ("Whipple", 0, "Es para tumores distales." + D),
-      ("Solo stent", 0, "Es paliativo." + D),
-      ("Trasplante a todos", 0, "Solo en casos muy seleccionados irresecables." + D)])],
-  "Vías intrahepáticas dilatadas con vesícula colapsada = obstrucción hiliar (Klatskin). Colangio-RM + TC; hepatectomía con resección de vía biliar.",
-  "Guía NCCN de cáncer de vías biliares †"),
-
-C("n057", "int", "Apendicitis aguda", 1, "El dolor bajó a la derecha", "Hombre de 19 años",
-  "Dolor abdominal de 18 horas", ("124/78", 98, 18, 37.9, 99),
-  "Empezó con dolor alrededor del ombligo y luego se fue a la fosa iliaca derecha. Sin apetito, una náusea. Dolor en McBurney con rebote. Leucocitos 14 200 con neutrofilia.",
-  [P("dx", "¿Qué tiene?", [
-      ("Apendicitis aguda (Alvarado 8–9)", 1, "Migración del dolor, anorexia, náusea, dolor en FID, rebote, fiebre y leucocitosis."),
-      ("Gastroenteritis", 0, "No explica el dolor localizado con rebote." + D),
-      ("Cólico renoureteral", 0, "Sería un dolor de flanco irradiado a genitales." + D),
-      ("Diverticulitis", 0, "Más típica en mayores y del lado izquierdo." + D)]),
-   P("tx", "¿Qué haces?", [
-      ("Apendicectomía laparoscópica con antibiótico profiláctico", 1, "Tratamiento estándar."),
-      ("Analgésico y alta a casa", 0, "Riesgo de perforación." + D),
-      ("Colonoscopia", 0, "Contraindicada." + D),
-      ("Observar una semana", 0, "Riesgo de perforación." + D)]),
-   P("evo", "En la cirugía el apéndice está gangrenoso pero no perforado. ¿Antibiótico después?", [
-      ("No suele hacer falta más allá de la profilaxis", 1, "Solo la apendicitis complicada (perforada o con absceso) amerita antibiótico posoperatorio corto."),
-      ("Sí, 14 días IV", 0, "Excesivo." + D),
-      ("Sí, 6 semanas oral", 0, "Excesivo." + D),
-      ("Sí, de por vida", 0, "Sin sentido." + D)])],
-  "Migración periumbilical → FID + anorexia + rebote + leucocitosis = apendicitis. Alvarado alto → apendicectomía laparoscópica.",
-  "Guía WSES de apendicitis aguda (2020) †"),
-
-C("n058", "int", "Obstrucción intestinal", 2, "Vomita verde y no saca gases", "Mujer de 58 años",
-  "Vómito y distensión de 1 día", ("128/76", 98, 18, 36.9, 97),
-  "Hace 5 años le hicieron histerectomía abierta. Dolor cólico periumbilical, vómitos biliosos, distensión y no canaliza gases. Abdomen distendido, timpánico, poco doloroso, sin rebote. Lactato normal.",
-  [P("est", "¿Qué estudio pides?", [
-      ("TC de abdomen con contraste", 1, "Confirma la obstrucción, el punto de transición y signos de estrangulación."),
-      ("Colonoscopia", 0, "No en obstrucción del delgado." + D),
-      ("Serie gastroduodenal con bario", 0, "Riesgo de impactación." + D),
-      ("Endoscopía superior", 0, "No orienta." + D)],
-     r="Asas de delgado dilatadas con punto de transición en el íleon, sin asa cerrada, sin neumatosis, pared que realza bien."),
-   P("dx", "¿Qué tiene?", [
-      ("Obstrucción de intestino delgado por adherencias (bridas), sin estrangulación", 1, "Cirugía abdominal previa + punto de transición sin signos de isquemia."),
-      ("Íleo paralítico", 0, "No tendría punto de transición." + D),
-      ("Vólvulo de sigmoides", 0, "Es del colon." + D),
-      ("Gastroenteritis", 0, "No explica la obstrucción." + D)]),
-   P("tx", "¿Cómo la manejas?", [
-      ("Manejo conservador: ayuno, sonda nasogástrica, líquidos y contraste hidrosoluble; cirugía si no pasa a colon en 24 h", 1, "La mayoría resuelve sin cirugía; el contraste predice y ayuda."),
-      ("Laparotomía inmediata", 0, "Solo si hay datos de estrangulación o peritonitis." + D),
-      ("Laxantes orales", 0, "Contraindicados en obstrucción." + D),
-      ("Alta con dieta blanda", 0, "Tiene una obstrucción." + D)],
-     add="Fiebre, taquicardia, dolor continuo, rebote o lactato alto = estrangulación: cirugía urgente.")],
-  "Obstrucción por bridas sin estrangulación: sonda + ayuno + contraste hidrosoluble. Datos de estrangulación → cirugía.",
-  "Guía de Bolonia (WSES) de obstrucción por adherencias †"),
 
 C("n059", "int", "Roma V", 1, "Dolor que mejora al ir al baño", "Mujer de 28 años",
   "Dolor abdominal y diarrea de 8 meses", ("116/72", 74, 14, 36.5, 99),

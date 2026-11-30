@@ -71,6 +71,8 @@
       if(k==="carrera-repaso"&&a&&b&&Array.isArray(a.items)&&Array.isArray(b.items)){const m=new Map();b.items.forEach(e=>e&&e.id!=null&&m.set(e.id,e));a.items.forEach(e=>e&&e.id!=null&&m.set(e.id,newer(e,m.get(e.id))));return JSON.stringify(Object.assign({},b,a,{items:[...m.values()]}))}
       /* simulador de casos: por caso gana el último intento; el mejor puntaje es el más alto; un «reiniciar» borra lo anterior */
       if(k==="sim-gastro-final-v1"&&a&&b&&!Array.isArray(a)&&!Array.isArray(b)){const z=Math.max(a.z||0,b.z||0),p={},best={};for(const id of new Set([...Object.keys(a.p||{}),...Object.keys(b.p||{})])){const e=newer((a.p||{})[id],(b.p||{})[id]);if(e&&(e.u||0)>=z){p[id]=e;const x=[(a.best||{})[id],(b.best||{})[id]].filter(v=>v!=null);best[id]=x.length?Math.max(...x):e.l}}return JSON.stringify(Object.assign({},b,a,{p,best},z?{z}:{}))}
+      /* examen de Gastro dx/cl/tx: por pregunta gana la respuesta más reciente; «borrar mi progreso» (z) descarta lo anterior */
+      if(k==="examen-gastro-dxtx-mem-v1"&&a&&b&&!Array.isArray(a)&&!Array.isArray(b)){const z=Math.max(a.z||0,b.z||0),p={};for(const id of new Set([...Object.keys(a.p||{}),...Object.keys(b.p||{})])){const e=newer((a.p||{})[id],(b.p||{})[id]);if(e&&(e.u||0)>=z)p[id]=e}return JSON.stringify(Object.assign({},b,a,{p},z?{z}:{}))}
       const byId=(x,y)=>{const m=new Map();y.forEach(e=>e&&e.id!=null&&m.set(e.id,e));x.forEach(e=>e&&e.id!=null&&m.set(e.id,e));return [...m.values()]};
       if(Array.isArray(a)&&Array.isArray(b)&&a.concat(b).every(e=>e&&typeof e==="object"&&"id" in e))return JSON.stringify(byId(a,b));
       if(a&&b&&Array.isArray(a.items)&&Array.isArray(b.items))return JSON.stringify(Object.assign({},b,a,{items:byId(a.items,b.items)}));

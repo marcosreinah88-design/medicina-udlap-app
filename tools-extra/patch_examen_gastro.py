@@ -179,6 +179,15 @@ rep('''        <span class="topic">${esc(TEMAS[p.t])}</span>
 rep("Conviene repasar los artículos de los temas en rojo antes del examen.", "Conviene repasar en la guía los temas en rojo antes del examen.")
 rep('const juicio = pct >= 90 ? "Vas listo para el parcial."', 'const juicio = pct >= 90 ? "Vas listo para el examen."')
 
+# memoria de progreso: bien / mal / sin contestar por pregunta, repasar falladas (examen_gastro_memoria.py)
+sys.path.insert(0, AQUI)
+import examen_gastro_memoria
+page = examen_gastro_memoria.memoria(page)
+syncp = os.path.join(site, "sync.js")
+if os.path.exists(syncp):
+    sj = open(syncp, encoding="utf-8").read()
+    open(syncp, "w", encoding="utf-8").write(examen_gastro_memoria.sync(sj))
+
 dst = os.path.join(site, "s5", ID, "index.html")
 os.makedirs(os.path.dirname(dst), exist_ok=True)
 open(dst, "w", encoding="utf-8").write(page)

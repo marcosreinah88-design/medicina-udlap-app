@@ -1,0 +1,32 @@
+<section class="op o6" id="op-metro" hidden>
+  <div class="t-sign gut"><div class="wrap">
+    <div class="t-badge">M</div>
+    <div><h1>Línea Medicina</h1><p><span class="pt-name"></span> · UDLAP · Dirección Servicio social</p></div>
+    <img class="esc" alt="Escudo UDLAP">
+  </div></div>
+  <div class="gut"><div class="wrap">
+    <div class="t-top">
+      <div class="t-board"><h2>PRÓXIMAS SALIDAS <span id="tClock"></span></h2><div id="tBoard"></div></div>
+      <div class="t-side">
+        <div class="t-ticket"><small>BOLETO DE RACHA · 14 DÍAS</small><b id="tStreak">{{STREAK}} días seguidos</b><div class="t-holes" id="tHoles"></div><button type="button" id="tPunch">Picar el boleto de hoy</button></div>
+        <div class="t-poster"><small>CARTEL DEL DÍA</small><p id="tQ"></p><cite id="tQa"></cite></div>
+      </div>
+    </div>
+    <div class="t-q pt-q"><slot name="q-metro"></slot></div>
+    <div class="t-map" style="margin-top:18px">
+      <h2>MAPA DE LA LÍNEA</h2>
+      <div class="t-line" id="tLine"><div class="t-track"><i></i></div></div>
+      <div class="t-panel" id="tPanel"></div>
+    </div>
+  </div></div>
+  <div class="t-ann"><div id="tAnn"></div></div>
+  <div class="gut"><div class="wrap">
+    <div class="t-sec"><h2>Pendientes en el andén </h2><div class="t-pend" id="tPend"></div></div>
+    <div class="t-sec"><h2>Servicios en la estación</h2><div class="t-svc" id="tSvc"></div></div>
+    <div class="t-sec"><h2>Estaciones de honor</h2><div class="t-logros" id="tLogros"></div></div>
+    <div class="t-sec"><h2>Material extra</h2><div class="t-mat">
+      <button type="button" data-open="cto"><i data-ic="book"></i><div><b>Manuales CTO</b><span>34 manuales de tu Drive</span></div></button>
+      <button type="button" data-open="otros"><i data-ic="layers"></i><div><b>Otros materiales</b><span>Exámenes, simuladores, triage y más</span></div></button>
+    </div></div>
+  </div></div>
+</section>

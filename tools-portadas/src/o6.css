@@ -1,0 +1,105 @@
+/* ===== 6 · METRO ===== */
+.o6{font-family:"Overpass",sans-serif;--ln:#00573c;--mb:light-dark(#f4f5f2,#0f1312);--mc:light-dark(#ffffff,#171d1b);background:var(--mb)}
+.t-sign{background:var(--ln);color:#fff;padding-block:18px;position:relative;overflow:hidden}
+.t-sign::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,var(--o) 0 40px,#f7b500 40px 80px)}
+.t-sign .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.t-badge{width:70px;height:70px;border-radius:16px;background:#fff;color:var(--ln);display:grid;place-items:center;font:900 44px/1 "Overpass";flex:none;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.t-sign h1{margin:0;font:900 clamp(30px,4vw,52px)/1 "Overpass";letter-spacing:-.02em}
+.t-sign p{margin:4px 0 0;font-size:16px;color:#cfe8dc;font-weight:600}
+.t-sign p .crw a{color:#ffb27f}
+.t-sign img{width:64px;height:64px;border-radius:50%;margin-left:auto;background:#fff}
+.t-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;padding-block:22px}
+.t-board{align-self:start;background:#111;border-radius:16px;padding:14px;box-shadow:0 20px 40px rgba(0,0,0,.25),inset 0 0 0 2px #2a2a2a}
+.t-board h2{margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;font:800 14px "Overpass";letter-spacing:.2em;color:#f7b500}
+.t-board h2 span{font:700 18px "JetBrains Mono",monospace;color:#fff;letter-spacing:0}
+.t-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid #222}
+.t-cells{display:flex;gap:2px;flex-wrap:nowrap;overflow:hidden}
+.t-c{position:relative;width:clamp(13px,1.35vw,19px);height:clamp(22px,2.2vw,30px);background:linear-gradient(#232323 50%,#1a1a1a 50%);border-radius:3px;color:#ffd54a;font:700 clamp(13px,1.3vw,18px)/clamp(22px,2.2vw,30px) "JetBrains Mono",monospace;text-align:center;flex:none;overflow:hidden}
+.t-c::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
+.t-c.f{animation:flap .12s linear}
+@keyframes flap{0%{transform:rotateX(0)}50%{transform:rotateX(80deg);filter:brightness(.6)}100%{transform:rotateX(0)}}
+.t-row .st{font:800 12px "Overpass";border-radius:6px;padding:4px 8px;white-space:nowrap}
+.t-side{display:grid;gap:14px;align-content:start}
+.t-ticket{position:relative;background:linear-gradient(135deg,#f26b21,#ff9a3c);color:#fff;border-radius:16px;padding:16px 18px;overflow:hidden}
+.t-ticket::before,.t-ticket::after{content:"";position:absolute;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:var(--mb)}
+.t-ticket::before{left:-12px}.t-ticket::after{right:-12px}
+.t-ticket small{font:800 12px "Overpass";letter-spacing:.18em;opacity:.9}
+.t-ticket b{display:block;font:900 26px/1.1 "Overpass"}
+.t-holes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 12px;padding:0 8px}
+.t-holes i{width:26px;height:26px;border-radius:50%;border:2px dashed rgba(255,255,255,.7)}
+.t-holes i.p{background:var(--mb);border:2px solid rgba(0,0,0,.15);animation:punch .4s ease}
+@keyframes punch{0%{transform:scale(1.6)}}
+.t-ticket button{border:0;background:#fff;color:#c4500f;border-radius:999px;padding:8px 14px;font:800 14px "Overpass"}
+.t-ticket button[aria-pressed=true]{background:#0b2a20;color:#fff}
+.t-poster{background:#0b2a20;color:#f3efe6;border-radius:16px;padding:18px;position:relative;overflow:hidden}
+.t-poster small{font:800 12px "Overpass";letter-spacing:.18em;color:#f7b500}
+.t-poster p{margin:8px 0 4px;font:italic 400 21px/1.3 "EB Garamond",serif}
+.t-poster cite{font-style:normal;font-weight:700;font-size:13px;color:#ffb27f}
+.t-q{display:block;}
+.t-map{background:var(--mc);border-radius:20px;padding:46px 20px 20px;position:relative;border:1px solid var(--line)}
+.t-map h2{position:absolute;top:14px;left:20px;margin:0;font:800 13px "Overpass";letter-spacing:.2em;color:var(--mut)}
+.t-line{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;padding-top:30px}
+.t-track{position:absolute;left:5%;right:5%;top:69px;height:14px;background:light-dark(#d5dbd7,#2b3632);border-radius:7px}
+.t-track i{position:absolute;left:0;top:0;bottom:0;width:var(--done);background:var(--ln);border-radius:7px}
+.t-st{position:relative;z-index:2;display:grid;justify-items:center;gap:8px;border:0;background:none;padding:0;text-align:center;color:var(--ink)}
+.t-pic{width:60px;height:60px;border-radius:14px;background:var(--ln);color:#fff;display:grid;place-items:center;border:4px solid var(--mc);box-shadow:0 0 0 2px var(--ln);transition:transform .2s}
+.t-st:hover .t-pic{transform:translateY(-4px) scale(1.05)}
+.t-pic svg{width:30px;height:30px;stroke-width:2}
+.t-st.fut .t-pic{background:var(--mc);color:light-dark(#8a9a92,#7d8f87);box-shadow:0 0 0 2px light-dark(#cdd5d0,#2b3632)}
+.t-st.adv .t-pic{background:#2f7a5c}
+.t-st.now .t-pic{background:var(--o);box-shadow:0 0 0 3px var(--o),0 0 0 10px color-mix(in srgb,var(--o) 22%,transparent);animation:pulse 1.8s ease-in-out infinite}
+.t-st[aria-pressed=true] .t-pic{outline:3px solid var(--ink);outline-offset:5px}
+.t-st b{font:800 14px/1.1 "Overpass"}
+.t-st small{font-size:12px;color:var(--mut);line-height:1.2}
+.t-train{position:absolute;z-index:3;top:46px;left:0;width:86px;height:30px;pointer-events:none;transform:translateX(-50%)}
+.t-panel{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.t-panel h3{margin:0;font:900 clamp(26px,2.8vw,36px)/1.05 "Overpass";letter-spacing:-.02em}
+.t-panel p{color:var(--mut);margin:8px 0 14px}
+.t-go{border:0;background:var(--ln);color:#fff;font:800 15px "Overpass";border-radius:10px;padding:12px 18px}
+.t-corr h4{margin:0 0 10px;font:800 13px "Overpass";letter-spacing:.14em;color:var(--mut)}
+.t-corr ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.t-corr li{display:flex;gap:10px;align-items:center;font-size:15px;line-height:1.2}
+.t-corr li button{display:flex;gap:10px;align-items:center;border:0;background:none;padding:4px;margin:-4px;border-radius:8px;text-align:left;font:inherit;color:inherit;width:100%}.t-corr li button:hover{background:color-mix(in srgb,var(--o) 12%,transparent)}
+.t-corr li i{width:28px;height:28px;border-radius:8px;flex:none;color:#fff;font:normal 900 13px/28px "Overpass";text-align:center}
+.t-ann{background:#f7b500;color:#1d1600;overflow:hidden;white-space:nowrap;font:800 15px "Overpass";padding:10px 0;margin-top:22px}
+.t-ann div{display:inline-block;padding-left:100%;animation:tick 40s linear infinite}
+.t-sec{padding-block:30px 8px}
+.t-sec h2{margin:0 0 14px;font:900 24px "Overpass";display:flex;gap:10px;align-items:center}
+.t-sec h2::before{content:"";width:12px;height:26px;border-radius:3px;background:var(--o)}
+.t-svc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.t-svc button{border:0;background:var(--mc);border-radius:16px;padding:16px 8px;display:grid;justify-items:center;gap:8px;font:800 14px "Overpass";color:var(--ink);box-shadow:0 1px 0 var(--line);transition:transform .2s}
+.t-svc button:hover{transform:translateY(-3px)}
+.t-svc i{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.t-svc i svg{width:28px;height:28px}
+.t-pend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.t-pend button{border:2px solid var(--line);background:var(--mc);border-radius:14px;padding:12px;text-align:left;display:grid;gap:6px;font:700 15px/1.2 "Overpass";color:var(--ink)}
+.t-pend button em{font-style:normal;justify-self:start;color:#fff;border-radius:6px;padding:3px 8px;font-size:12px}
+.t-pend button[aria-pressed=true]{border-color:var(--ln);background:color-mix(in srgb,var(--ln) 10%,var(--mc))}
+.t-pend button[aria-pressed=true] span{text-decoration:line-through;color:var(--mut)}
+.t-logros{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.t-lg{background:var(--mc);border-radius:16px;padding:14px 10px;text-align:center;border:1px solid var(--line)}
+.t-lg i{width:54px;height:54px;margin:0 auto 8px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--ln)}
+.t-lg:nth-child(odd) i{background:var(--o)}
+.t-lg b{display:block;font:800 15px/1.1 "Overpass"}
+.t-lg span{font-size:12px;color:var(--mut)}
+.t-lg.lock{opacity:.45;filter:grayscale(1)}
+.t-mat{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:60px}
+.t-mat button{display:flex;gap:14px;align-items:center;border:0;border-radius:18px;padding:20px;color:#fff;background:var(--ln);text-align:left}
+.t-mat button+button{background:var(--o)}
+.t-mat b{display:block;font:900 22px "Overpass"}
+.t-mat span{font-size:14px;opacity:.9}
+.t-mat i{width:50px;height:50px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+@media(max-width:1000px){.t-svc{grid-template-columns:repeat(4,minmax(0,1fr))}.t-logros{grid-template-columns:repeat(3,minmax(0,1fr))}.t-pend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+.t-top{grid-template-columns:1fr}
+.t-line{grid-template-columns:1fr;gap:0;padding-top:0;padding-left:4px}
+.t-track{left:34px;right:auto;width:14px;top:30px;bottom:30px;height:auto}
+.t-track i{width:auto;right:0;height:var(--doneV)}
+.t-st{grid-template-columns:72px 1fr;justify-items:start;align-items:center;text-align:left;gap:2px 14px;padding:8px 0}
+.t-st b,.t-st small{grid-column:2}
+.t-st .t-pic{grid-row:1/3}
+.t-train{top:0;left:41px;width:30px;height:86px;transform:translateY(-50%)}
+.t-panel{grid-template-columns:1fr}
+.t-mat{grid-template-columns:1fr}
+}
+@media(max-width:560px){.t-corr ul{grid-template-columns:1fr}.t-sign img{display:none}.t-svc{grid-template-columns:repeat(3,minmax(0,1fr))}.t-logros{grid-template-columns:repeat(2,minmax(0,1fr))}.t-row{grid-template-columns:1fr auto}.t-row .tm{display:none}}

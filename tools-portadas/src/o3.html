@@ -1,0 +1,40 @@
+<section class="op o3" id="op-cielo" hidden>
+  <div class="c-sky" id="cSky">
+    <canvas id="cCv" aria-label="Cielo nocturno: cada semestre es una constelación con forma de órgano"></canvas>
+    <div class="c-ov gut">
+      <div class="c-head">
+        <div class="c-tt"><small>Repositorio de estudio</small><h1>Tu cielo de <i>Medicina</i></h1><p><span class="pt-name"></span> · UDLAP</p></div>
+        <div class="c-esc"><img class="esc" alt="Escudo UDLAP"></div>
+      </div>
+      <div class="c-hud">
+        <div class="c-g"><div><small>Estrellas encendidas</small><b><span data-count="{{GUIAS}}">{{GUIAS}}</span> guías · <span data-count="{{TEMAS}}">{{TEMAS}}</span> temas</b></div></div>
+        <div class="c-g"><div><small id="cGoalL">Enciende 3 estrellas hoy</small><div class="c-stars" id="cStars"></div><span class="c-hint" id="cHint">Toca la que falta cuando termines un tema</span></div></div>
+        <div class="c-g"><div><small>Racha</small><b><span data-count="{{STREAK}}">{{STREAK}}</span> noches seguidas</b></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="gut c-sec"><div class="wrap">
+    <div class="c-grid2">
+      <div class="c-glass"><div class="c-h" style="margin-bottom:12px"><h2 id="cDate" style="font-size:30px"></h2></div><div class="c-day" id="cDay"></div><ul class="c-pend" id="cPend"></ul></div>
+      <div class="c-glass c-quote"><p id="cQ"></p><cite id="cQa"></cite><div class="c-cd"><b data-count="0" id="cMip">0</b><span>días, más o menos, para el internado.<br>Cada noche de estudio acerca ese día.</span></div></div>
+    </div>
+  </div></div>
+  <div class="gut c-sec"><div class="wrap">
+    <div class="c-q pt-q dk"><slot name="q-cielo"></slot></div>
+    <div class="c-acts" id="cActs"></div>
+  </div></div>
+  <div class="gut c-sec"><div class="wrap">
+    <div class="c-h"><h2>Tus <i>constelaciones</i></h2><p>Cada semestre dibuja un órgano en tu cielo. Las que aún no empiezas esperan, apagadas.</p></div>
+    <div class="c-sems" id="cSems"></div>
+  </div></div>
+  <div class="gut c-sec"><div class="wrap">
+    <div class="c-h"><h2>Estrellas <i>de honor</i></h2></div>
+    <div class="c-logros" id="cLogros"></div>
+  </div></div>
+  <div class="gut c-sec"><div class="wrap">
+    <div class="c-mat">
+      <button type="button" data-open="cto"><i data-ic="book"></i><div><b>Manuales CTO</b><span>34 manuales de tu Drive</span></div></button>
+      <button type="button" data-open="otros"><i data-ic="layers"></i><div><b>Otros materiales</b><span>Exámenes, simuladores, triage y más</span></div></button>
+    </div>
+  </div></div>
+</section>

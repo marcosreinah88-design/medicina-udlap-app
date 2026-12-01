@@ -1,0 +1,42 @@
+<section class="op o4" id="op-hospital" hidden>
+  <div class="h-hero" id="hHero">
+    <svg class="h-skyl" id="hSky" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"></svg>
+    <div class="gut"><div class="wrap">
+      <div class="h-grid">
+        <div>
+          <div class="h-tt"><img class="esc" alt="Escudo UDLAP"><small>Hospital universitario · UDLAP</small><h1>Torre de <em>Medicina</em></h1><p>De <span class="pt-name"></span>. Cada piso es un semestre: hoy estás en el {{SEM}}.</p></div>
+          <div class="h-dir"><h2><span>DIRECTORIO</span><span id="hClock"></span></h2><ol id="hDir"></ol></div>
+        </div>
+        <div class="h-scene"><svg id="hSvg" aria-label="Hospital isométrico: cada piso es un semestre"></svg></div>
+      </div>
+      <div class="h-hud">
+        <div class="h-g"><span class="ico" data-ic="fire"></span><div><small>Guardias seguidas</small><b><span data-count="{{STREAK}}">{{STREAK}}</span> días</b></div></div>
+        <div class="h-g"><span class="ico" data-ic="study"></span><div><small id="hGoalL">Pase de visita</small><b id="hGoal"></b></div><button type="button" id="hStep">Vi un paciente</button></div>
+        <div class="h-g"><span class="ico" data-ic="mip"></span><div><small>Para el internado</small><b>≈ <span data-count="0" id="hMip">0</span> días</b></div></div>
+      </div>
+    </div></div>
+  </div>
+  <div class="gut h-sec"><div class="wrap">
+    <div class="h-h"><div><small>Pase de visita</small><h2 id="hDate"></h2></div><p>Tus pendientes son pacientes: pásales visita y dales de alta.</p></div>
+    <div class="h-day" id="hDay"></div>
+    <div class="h-two">
+      <div class="h-card"><ul class="h-ronda" id="hRonda"></ul></div>
+      <div class="h-note"><small>INDICACIÓN DEL JEFE DE SERVICIO</small><p id="hQ"></p><cite id="hQa"></cite></div>
+    </div>
+  </div></div>
+  <div class="gut h-sec"><div class="wrap">
+    <div class="h-q pt-q"><slot name="q-hospital"></slot></div>
+    <div class="h-acts" id="hActs"></div>
+  </div></div>
+  <div class="gut h-sec"><div class="wrap">
+    <div class="h-h"><div><small>Pasillo de honor</small><h2>Reconocimientos</h2></div><p>Los diplomas que ya cuelgan en tu pared, y el siguiente.</p></div>
+    <div class="h-dipl" id="hDipl"></div>
+  </div></div>
+  <div class="gut h-sec"><div class="wrap">
+    <div class="h-h"><div><small>Biblioteca del hospital</small><h2>Material extra</h2></div></div>
+    <div class="h-lib">
+      <button type="button" data-open="cto"><i data-ic="book"></i><div><b>Manuales CTO</b><span>34 manuales de tu Drive</span></div></button>
+      <button type="button" data-open="otros"><i data-ic="layers"></i><div><b>Otros materiales</b><span>Exámenes, simuladores, triage y más</span></div></button>
+    </div>
+  </div></div>
+</section>

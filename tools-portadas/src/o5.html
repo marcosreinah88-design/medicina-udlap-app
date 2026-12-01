@@ -1,0 +1,27 @@
+<section class="op o5" id="op-juego" hidden>
+  <div class="j-top gut"><div class="wrap">
+    <img class="esc" alt="Escudo UDLAP">
+    <div class="nm"><span class="pt-name"></span><small>Carrera de Medicina · UDLAP</small></div>
+    <span class="j-pill l">Nivel 5 · Clínico</span>
+    <span class="j-pill f" title="Racha"><svg class="j-fl" viewBox="0 0 40 48"><path d="M20 47c10 0 17-7 17-16 0-11-10-14-10-28-6 4-9 10-9 15-2-2-4-4-4-8-5 5-8 12-8 21 0 9 6 16 14 16z" fill="currentColor"/><path d="M20 47c5 0 9-4 9-9 0-6-5-8-6-15-4 3-5 7-5 10-1-1-2-3-2-5-3 3-4 6-4 10 0 5 3 9 8 9z" fill="#ffd166"/></svg><span id="jStreak">{{STREAK}}</span></span>
+    <span class="j-pill x" title="Experiencia"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><span id="jXp">{{XP}}</span></span>
+  </div></div>
+  <div class="j-shell gut">
+    <nav class="j-nav" id="jNav"></nav>
+    <div class="j-path" id="jPath"></div>
+    <aside class="j-side">
+      <div class="j-q pt-q"><slot name="q-juego"></slot></div>
+      <div class="j-card"><h3 id="jGoalH">Meta diaria</h3><div class="j-goal"><svg viewBox="0 0 110 110"><circle class="r1" cx="55" cy="55" r="44"/><circle class="r2" id="jRing" cx="55" cy="55" r="44" transform="rotate(-90 55 55)" stroke-dasharray="0 277"/><text x="55" y="62" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="24" fill="currentColor" id="jRingT">2/3</text></svg><div><b id="jGoalB"></b><p id="jGoalP"></p><button class="j-btn" type="button" id="jStep">+1 tema</button></div></div></div>
+      <div class="j-card"><h3>Misiones de hoy </h3><div class="j-mis" id="jMis"></div></div>
+      <div class="j-card"><h3>Tu racha <span style="color:#ff8a00">{{STREAK}} días</span></h3><div class="j-week" id="jWeek"></div></div>
+      <div class="j-card j-quote"><h3>Frase del día</h3><p id="jQ"></p><cite id="jQa"></cite></div>
+      <div class="j-card"><h3>Logros</h3><div class="j-badges" id="jBadges"></div></div>
+      <div class="j-card"><h3>Material extra</h3><div class="j-mat">
+        <button type="button" data-open="cto"><i style="background:#00573c" data-ic="book"></i><span>Manuales CTO<small>34 manuales</small></span></button>
+        <button type="button" data-open="otros"><i style="background:#f26b21" data-ic="layers"></i><span>Otros materiales<small>Exámenes, simuladores y más</small></span></button>
+        <button type="button" data-open="ank"><i style="background:#3a8dff" data-ic="cards"></i><span>AnKing<small>35,034 tarjetas</small></span></button>
+      </div></div>
+    </aside>
+  </div>
+  <nav class="j-tab" id="jTab"></nav>
+</section>

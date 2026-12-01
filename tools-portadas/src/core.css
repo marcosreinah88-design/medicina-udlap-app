@@ -1,0 +1,41 @@
+/* VOICE everyday but celebratory: a student's study hub that should make him want to study, even on vacation
+   IDEA six living worlds: volcano climb, ICU monitor, star sky of organs, isometric hospital, game path, CDMX metro
+   PICTURE each option opens on its own animated scene drawn in canvas or SVG
+   COLOUR UDLAP green #00573c and orange #f26b21 lead; each world tunes its ground (night sky, monitor black, metro white)
+   TYPE Archivo (current), JetBrains Mono, EB Garamond, Baloo 2, Overpass
+   LAYOUT sticky switcher; each option = scene on first screen + motivation strip + semesters + tools; phone stacks */
+:host{display:block;color-scheme:light dark;--g:#00573c;--o:#f26b21;--bg:light-dark(#f2f3ef,#0d1311);--ink:light-dark(#14201b,#e6ece8);--mut:light-dark(#566760,#9db0a7);--line:light-dark(#d9ddd6,#26312d);--card:light-dark(#ffffff,#161e1b)}
+:host([data-theme=light]){color-scheme:light}
+:host([data-theme=dark]){color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+.pt-root{background:var(--bg);color:var(--ink);font:16px/1.5 "Archivo",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-align:left}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+canvas{display:block}
+
+.crw{position:relative;display:inline-block}
+.crw a{position:absolute;left:50%;top:-.5em;width:.8em;height:.46em;transform:translateX(-50%);color:var(--o);display:block}
+.crw a svg{width:100%;height:100%;display:block;overflow:visible}
+.ex{font-size:13px;color:var(--mut)}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:95;width:100%;height:100%}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:96;background:#08221a;color:#fff;border:2px solid var(--o);border-radius:14px;padding:12px 18px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100vw - 32px);text-align:center;animation:shUp .35s cubic-bezier(.2,.9,.3,1.2)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* barra de la portada: vacaciones, tema y configuración */
+.pt-bar{position:relative;z-index:5;display:flex;align-items:center;gap:8px;background:#08221a;color:#eaf3ee;padding-top:calc(8px + var(--mv-top,0px));padding-bottom:8px;border-bottom:3px solid var(--o)}
+.pt-bar .pt-bt{font:800 14px/1.2 "Archivo",sans-serif;letter-spacing:.02em;flex:1;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-bar .pt-bt img{width:24px;height:24px;border-radius:50%;background:#fff}
+.pt-bar button{flex:none;border:1px solid #2c5547;background:#123a2d;border-radius:999px;padding:7px 12px;font-size:14px;color:#eaf3ee;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.pt-bar button:hover{border-color:var(--o)}
+.pt-bar button[aria-pressed=true]{background:#f2c14e;color:#3a2a00;border-color:#f2c14e}
+@media(max-width:620px){.pt-bar button span{display:none}.pt-bar button{padding:7px 9px}}
+/* buscador real de la portada (va por <slot>) */
+.pt-q{display:block;position:relative;z-index:6}
+.pt-q ::slotted(.search){margin:0!important}
+.pt-q.dk{--bg:#08130e;--paper:#102019;--ink:#e6efea;--muted:#94ab9f;--line:#21372c;--go:#7fd1a8;--green:#00432f;--orange:#ff8240;color-scheme:dark;color:#e6efea}
+.pt-name[data-fit],.pt-name[data-fit]>span{overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}

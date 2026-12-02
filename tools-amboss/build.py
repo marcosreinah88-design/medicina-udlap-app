@@ -22,7 +22,7 @@ for ln in open(os.path.join(HERE,'terminos.tsv'),encoding='utf-8'):
     elif ' › ' in k: a,b=k.split(' › ',1); key=norm(a)+' › '+norm(b)
     else: key=norm(k)
     tab[key]=v
-src=open(os.path.join(HERE,'amboss.src.js'),encoding='utf-8').read()
+src=open(os.path.join(HERE,'notas.src.js'),encoding='utf-8').read()+open(os.path.join(HERE,'amboss.src.js'),encoding='utf-8').read()  # notas por subtema + vistos, luego AMBOSS
 out=re.sub(r'/\*TABLA\*/.*?/\*FIN\*/','/*TABLA*/'+json.dumps(tab,ensure_ascii=False,separators=(',',':'))+'/*FIN*/',src,flags=re.S)
 open(os.path.join(SITE,'amboss.js'),'w',encoding='utf-8').write(out)
 print('amboss.js:',len(tab),'términos')

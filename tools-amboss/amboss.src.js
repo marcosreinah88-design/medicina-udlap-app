@@ -56,11 +56,12 @@ function query(title,ctx){
   if(v==null){var c2=TAB[nc];return c2&&c2!=="-"?c2:title.trim()}
   return v==="-"?"":v}
 function mk(q){
+  var w=document.createElement("div");w.className="amb-w";if(!q)return w;
   var a=document.createElement("a");a.className="amb-btn"+(cfg.abs?" amb-abs":"");a.href=BASE+encodeURIComponent(q);a.target="_blank";a.rel="noopener";
   a.title="Abre AMBOSS en tu navegador: "+q;a.setAttribute("data-amb","");
   a.innerHTML='<span class="amb-a" aria-hidden="true">A</span><span>Seguir leyendo en AMBOSS</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
   a.addEventListener("click",function(e){e.stopPropagation()});
-  var w=document.createElement("div");w.className="amb-w";w.appendChild(a);return w}
+  w.appendChild(a);return w}
 function place(h,w){
   if(cfg.b){var bx=h.closest(cfg.b);if(bx){bx.appendChild(w);return}}
   if(h.tagName==="SUMMARY"){h.parentElement.appendChild(w);return}
@@ -72,12 +73,16 @@ function run(){
   document.querySelectorAll(cfg.h).forEach(function(h){
     if(h.__amb||h.closest(".amb-w"))return;
     var title=txt(h,cfg.t);if(!norm(title))return;
-    h.__amb=1;var q=query(title,ctxOf(h));if(!q)return;place(h,mk(q))});
+    h.__amb=1;var ctx=ctxOf(h),q=query(title,ctx),w=mk(q);
+    if(window.__mn&&!cfg.abs)window.__mn.hook(w,h,norm(ctx)+" › "+norm(title),title.trim(),ctx.trim());
+    if(w.firstChild)place(h,w)});
   /* temas sin subtemas: un botón al final del tema */
   if(cfg.c)document.querySelectorAll(cfg.c[0][0]).forEach(function(box){
     if(box.__amb||box.querySelector(cfg.h))return;var t=box.querySelector(cfg.c[0][1]);if(!t||!norm(txt(t)))return;
     box.__amb=1;var tt=txt(t),nt=norm(tt),v=TAB[nt];seen[nt+" › "]=[tt.trim(),"",v==null?0:1];
-    if(v==="-")return;box.appendChild(mk(v||tt.trim()))})}
+    var w=mk(v==="-"?"":v||tt.trim());
+    if(window.__mn&&!cfg.abs)window.__mn.hook(w,t,nt+" › ",tt.trim(),"");
+    if(w.firstChild)box.appendChild(w)})}
 var css=document.createElement("style");
 css.textContent='.amb-w{display:flex;justify-content:flex-end;margin:12px 0 4px;clear:both}'+
  '.amb-btn{display:inline-flex;align-items:center;gap:8px;font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0b6b5c;background:rgba(14,138,118,.08);border:1px solid rgba(14,138,118,.35);border-radius:999px;padding:7px 13px 7px 8px;text-decoration:none!important;cursor:pointer;transition:background .15s,border-color .15s}'+

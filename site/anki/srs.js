@@ -287,6 +287,7 @@ display:flex;flex-direction:column;min-height:420px;border-radius:inherit}
       if(/INPUT|SELECT|TEXTAREA/.test((e.target||{}).tagName||"")||e.metaKey||e.ctrlKey&&e.key!=="z"||e.altKey)return;
       if(scr==="ov"&&(e.key===" "||e.key==="Enter")&&counts().n+counts().l+counts().r){e.preventDefault();scr="rv";pick();draw();return}
       if(scr!=="rv"){if((e.key==="z"||e.key==="Z")&&undo.length)doUndo();return}
+      if((e.key===" "||e.key==="Enter")&&e.target&&e.target.closest&&e.target.closest("button,a,summary,[role=button]")&&root.contains(e.target))return;/* Tab + Enter en un botón: que haga lo del botón */
       if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!show){show=true;draw()}else grade(2)}
       else if(show&&/^[1-4]$/.test(e.key))grade(+e.key-1);
       else if(e.key==="z"||e.key==="Z")doUndo();
@@ -296,7 +297,7 @@ display:flex;flex-direction:column;min-height:420px;border-radius:inherit}
     };
     document.addEventListener("keydown",key);
     draw();
-    return {el:root,refresh(){Q=null;if(scr==="rv"&&cur&&!show){pick()}draw()},study(){scr="rv";pick();draw()},destroy(){clearTimeout(timer);document.removeEventListener("keydown",key);root.remove()}};
+    return {el:root,refresh(){if(scr==="rv"&&cur&&show)Q=queues(o.cards(),qo,Date.now());/* con la respuesta a la vista no se cambia de tarjeta */else{Q=null;if(scr==="rv"&&cur)pick()}draw()},study(){scr="rv";pick();draw()},destroy(){clearTimeout(timer);document.removeEventListener("keydown",key);root.remove()}};
   }
 
   /* ===== lista de mazos (como la pantalla principal de Anki) =====

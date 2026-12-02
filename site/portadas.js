@@ -253,8 +253,8 @@ setTimeout(setHud,300);
 onVac(v=>{$$("#op-ascenso [data-vacshow]").forEach(e=>e.hidden=!v);setScene(v?"dawn":auto);climb=Math.min(1,M.done/(v?1:M.goal));const b=$("#aStep");b.removeAttribute("aria-pressed");b.textContent=v?"Hice mis 15 min":"+1 tema estudiado";setHud()});
 /* lower sections */
 $("#aDate").textContent=TODAYC;
-$("#aDay").innerHTML=DAY.map(d=>`<div><i>${ic(d[2])}</i><span><small>${d[0]}</small><b>${d[1]}</b></span></div>`).join("");
-$("#aPend").innerHTML=PEND.map(p=>`<li><button type="button" data-done="¡Pendiente listo!" aria-pressed="false"><span>${p[0]}</span><em style="background:${PCOL[p[1]]}">${p[2]}</em></button></li>`).join("");
+$("#aDay").innerHTML=DAY.map(d=>`<div><i>${ic(d[2])}</i><span><small>${esc(d[0])}</small><b>${esc(d[1])}</b></span></div>`).join("");
+$("#aPend").innerHTML=PEND.map(p=>`<li><button type="button" data-done="¡Pendiente listo!" aria-pressed="false"><span>${esc(p[0])}</span><em style="background:${PCOL[p[1]]}">${esc(p[2])}</em></button></li>`).join("");
 $("#aQ").innerHTML=`${esc(QD[0])}<br><cite>${esc(QD[1])}</cite>`;
 $("#aMip").dataset.count=M.mip;
 $("#aActs").innerHTML=ACTS.map(([k,l,o])=>`<button type="button" data-open="${o}">${ic(k)}${l}</button>`).join("");
@@ -298,7 +298,7 @@ $("#mTick").innerHTML=`<b>NOTA:</b> ${esc(QD[0])} (${esc(QD[1])}) &nbsp;·&nbsp;
 $("#mKeys").innerHTML=ACTS.map(([k,l,o])=>`<button type="button" data-open="${o}">${ic(k)}${l.toUpperCase()}</button>`).join("");
 const ECGP="M0,30 L18,30 L22,27 L26,30 L32,30 L35,8 L38,44 L41,30 L52,30 L57,24 L63,30 L80,30 L84,27 L88,30 L94,30 L97,8 L100,44 L103,30 L114,30 L119,24 L125,30 L142,30 L146,27 L150,30 L156,30 L159,8 L162,44 L165,30 L176,30 L181,24 L187,30 L200,30";
 $("#mBeds").innerHTML=S.map((s,i)=>`<button type="button" class="m-bed rv ${s.st==="now"?"now":s.g.length?"":"fut"}" data-sem="${s.k}" style="transition-delay:${i*40}ms"><span class="hd"><span>CAMA ${String(i+1).padStart(2,"0")}</span><b>${s.st==="done"?"ALTA":s.st==="now"?"EN CURSO":s.g.length?"ADELANTO":"EN ESPERA"}</b></span><svg viewBox="0 0 200 50" preserveAspectRatio="none"><path d="${s.g.length?ECGP:"M0,30 L200,30"}" style="animation-delay:${-i*.37}s"/></svg><h3>${s.name}</h3><p>${s.g.length?`${s.g.length} guías · ${s.temas} temas`:esc(s.short)}</p></button>`).join("");
-$("#mOrd").innerHTML=PEND.map(p=>`<li><button type="button" data-done="Indicación cumplida" aria-pressed="false"><span>${p[0]}</span></button><em style="background:${PCOL[p[1]]}">${p[2].toUpperCase()}</em></li>`).join("");
+$("#mOrd").innerHTML=PEND.map(p=>`<li><button type="button" data-done="Indicación cumplida" aria-pressed="false"><span>${esc(p[0])}</span></button><em style="background:${PCOL[p[1]]}">${esc(p[2].toUpperCase())}</em></li>`).join("");
 $("#mQ").textContent=QD[0];$("#mQa").textContent="— "+QD[1];
 $("#mLabs").innerHTML=LOGROS.map(l=>`<tr><td>${l[0]}</td><td class="${l[3]?"ok":"pd"}">${l[3]?"POSITIVO":"PENDIENTE"} · ${esc(l[1])}</td></tr>`).join("");
 onVac(v=>{HR=v?58:78;$("#mMode").textContent=v?"MODO REPOSO · VACACIONES":"MODO ESTUDIO";mDone=M.done;$("#mStep").removeAttribute("aria-pressed");setGoal()});
@@ -364,9 +364,9 @@ const drawStars=()=>{const n=VAC?1:M.goal;$("#cGoalL").textContent=VAC?"Enciende
 $("#cStars").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.classList.contains("on"))return;metaAdd();lit++;drawStars();const n=VAC?1:M.goal;if(lit>=n)celebrate(b,"¡Encendiste todas tus estrellas de hoy!");else toast("Una estrella más en tu cielo")});
 drawStars();onVac(v=>{lit=M.done;drawStars()});
 $("#cDate").textContent=TODAYC;
-$("#cDay").innerHTML=DAY.map(d=>`<div><small>${d[0]}</small><b>${d[1]}</b></div>`).join("");
+$("#cDay").innerHTML=DAY.map(d=>`<div><small>${esc(d[0])}</small><b>${esc(d[1])}</b></div>`).join("");
 const ST2='<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>';
-$("#cPend").innerHTML=PEND.map(p=>`<li><button type="button" data-done="¡Una estrella más!" aria-pressed="false">${ST2}<span>${p[0]}</span><em style="color:${PCOL[p[1]]}">${p[2]}</em></button></li>`).join("");
+$("#cPend").innerHTML=PEND.map(p=>`<li><button type="button" data-done="¡Una estrella más!" aria-pressed="false">${ST2}<span>${esc(p[0])}</span><em style="color:${PCOL[p[1]]}">${esc(p[2])}</em></button></li>`).join("");
 $("#cQ").textContent="“"+QD[0]+"”";$("#cQa").textContent=QD[1];$("#cMip").dataset.count=M.mip;
 $("#cActs").innerHTML=ACTS.map(([k,l,o])=>`<button type="button" data-open="${o}">${ic(k)}${l}</button>`).join("");
 $("#cSems").innerHTML=S.map((s,i)=>{const sh=SH[i];const st=i<=NOWI?(i===NOWI?"now":""):s.g.length?"":"fut";return `<button type="button" class="c-sem rv ${st}" data-sem="${s.k}" style="transition-delay:${i*40}ms"><svg viewBox="0 0 100 100">${sh.e.map(([a,b])=>`<line x1="${sh.p[a][0].toFixed(1)}" y1="${sh.p[a][1].toFixed(1)}" x2="${sh.p[b][0].toFixed(1)}" y2="${sh.p[b][1].toFixed(1)}"/>`).join("")}${sh.p.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.2"/>`).join("")}</svg><small>${s.o} · ${sh.n}</small><b>${s.name}</b><span>${s.g.length?`${s.g.length} guías · ${s.temas} temas`:esc(s.short)}</span></button>`}).join("");
@@ -465,8 +465,8 @@ let seen=M.done;const setG=()=>{const n=VAC?1:M.goal;$("#hGoalL").textContent=VA
 $("#hStep").addEventListener("click",e=>{const n=VAC?1:M.goal;if(seen>=n)return;metaAdd();seen++;setG();if(seen>=n){e.target.setAttribute("aria-pressed","true");celebrate(e.target,"¡Pase de visita completo! Todos estables.")}else toast("Paciente visto. ¡Uno más!")});
 setG();onVac(v=>{seen=M.done;$("#hStep").removeAttribute("aria-pressed");setG()});
 $("#hMip").dataset.count=M.mip;$("#hDate").textContent=TODAYC;
-$("#hDay").innerHTML=DAY.map(d=>`<div><small>${d[0]}</small><b>${d[1]}</b></div>`).join("");
-$("#hRonda").innerHTML=PEND.map((p,i)=>`<li><button type="button" data-done="¡Paciente dado de alta!" aria-pressed="false"><span class="bed" style="background:${PCOL[p[1]]}">C${i+1}</span><span>${p[0]}</span><em>${p[2]}</em></button></li>`).join("");
+$("#hDay").innerHTML=DAY.map(d=>`<div><small>${esc(d[0])}</small><b>${esc(d[1])}</b></div>`).join("");
+$("#hRonda").innerHTML=PEND.map((p,i)=>`<li><button type="button" data-done="¡Paciente dado de alta!" aria-pressed="false"><span class="bed" style="background:${PCOL[p[1]]}">C${i+1}</span><span>${esc(p[0])}</span><em>${esc(p[2])}</em></button></li>`).join("");
 $("#hQ").textContent="“"+QD[0]+"”";$("#hQa").textContent="— "+QD[1];
 $("#hActs").innerHTML=ACTS.map(([k,l,o])=>`<button type="button" data-open="${o}">${ic(k)}${l}</button>`).join("");
 $("#hDipl").innerHTML=LOGROS.map(l=>`<div class="h-dip rv ${l[3]?"":"lock"}"><div class="seal">${ic(l[3]?l[2]:"lock")}</div><b>${l[0]}</b><span>${l[1]}</span></div>`).join("");
@@ -557,7 +557,7 @@ function tick(t){const tr=$("#tTrain");if(!tr||!PTS.length)return;let s=RM?PER-1
  if(VERT){tr.style.left=(pos[0]-15)+"px";tr.style.top=pos[1]+"px";tr.style.transform="translateY(-50%)";tr.setAttribute("viewBox","0 0 86 30");tr.style.width="86px";tr.style.height="30px";tr.style.transform=`translate(-28px,-50%) rotate(90deg)`}
  else{tr.style.left=pos[0]+"px";tr.style.top=(pos[1]-50)+"px";tr.style.transform="translateX(-50%)"}}
 $("#tAnn").textContent=`Próxima estación: ${S[NOWI+1]?S[NOWI+1].name.toLowerCase():"la meta"}. · ${M.exam?`Examen de ${M.exam} el ${M.examDay}: repasa tus temas de hoy.`:"Sin exámenes cerca: buen momento para adelantar."} · Llevas ${M.streak} días seguidos, no te bajes del tren. · “${QD[0]}” (${QD[1]}) · Faltan unos ${M.mip.toLocaleString("es-MX")} días para el internado.`;
-$("#tPend").innerHTML=PEND.map(p=>`<button type="button" data-done="¡Pendiente listo!" aria-pressed="false"><em style="background:${PCOL[p[1]]}">${p[2]}</em><span>${p[0]}</span></button>`).join("");
+$("#tPend").innerHTML=PEND.map(p=>`<button type="button" data-done="¡Pendiente listo!" aria-pressed="false"><em style="background:${PCOL[p[1]]}">${esc(p[2])}</em><span>${esc(p[0])}</span></button>`).join("");
 const SV=[["cal","Calendario","cal","#00573c"],["chart","Calificaciones","cal2","#3a6fd8"],["study","Estudio","est","#8a3b78"],["cards","AnKing","ank","#e0483a"],["layers","Material extra","otros","#f26b21"],["board","Blackboard","bb","#555"],["gear","Ajustes","aj","#777"]];
 $("#tSvc").innerHTML=SV.map(v=>`<button type="button" data-open="${v[2]}"><i style="background:${v[3]}">${ic(v[0])}</i>${v[1]}</button>`).join("");
 $("#tLogros").innerHTML=LOGROS.map(l=>`<div class="t-lg rv ${l[3]?"":"lock"}"><i>${ic(l[3]?l[2]:"lock")}</i><b>${l[0]}</b><span>${l[1]}</span></div>`).join("");
@@ -674,7 +674,7 @@ function init(){
   if(e.target.closest("#ptTheme")){const tb=document.getElementById("themeBtn");if(tb)tb.click();setTimeout(themeLbl,30)}});
  new MutationObserver(themeLbl).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",themeLbl);themeLbl();
- window.addEventListener("hashchange",()=>{if(location.hash.length<2&&CUR&&builtSig[CUR]!==sig())apply(CUR,true)});
+ {const back=()=>{if(location.hash.length<2&&CUR&&builtSig[CUR]!==sig())apply(CUR,true)};window.addEventListener("hashchange",back);window.addEventListener("popstate",back)}
  window.addEventListener("resize",()=>{const o=OPS.find(x=>x.id===CUR);if(RM&&o&&o.tick)o.tick(0);if(CUR)$$(".pt-name[data-fit]").forEach(e=>fit(e,1));const h=document.querySelector("header.hero h1");if(h&&h.style.overflowWrap)fit(h,1)});
  ajustes();applyName();
  apply(curDesign(),true);

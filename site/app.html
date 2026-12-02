@@ -1612,7 +1612,7 @@ function showResume(){
   b.innerHTML=`Seguir en ${esc(s.name.toLowerCase())} <small>· último abierto</small>${ARROW}`;b.hidden=false;
 }
 function go(h){
-  if(!h){try{history.pushState(null,"",location.pathname+location.search)}catch(e){location.hash=""}route();return}
+  if(!h){try{history.pushState(null,"",location.pathname+location.search);dispatchEvent(new PopStateEvent("popstate"))}catch(e){location.hash=""}return}
   if(location.hash.slice(1)===h)route();else location.hash=h}
 function route(){const h=location.hash.slice(1);
   const W={calendario:window.Cal,calificaciones:window.Grades,estudio:window.Estudio,ajustes:window.Ajustes,cto:window.CtoLib,otros:window.OtrosLib};
@@ -1811,7 +1811,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&current!==null&&!do
   });
   out.addEventListener("keydown",e=>{const p=e.target.closest("[data-goto]");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();p.click()}});
   document.addEventListener("keydown",e=>{
-    if(e.key==="/"&&current===null&&document.activeElement!==q&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.scrollIntoView({block:"center",behavior:"smooth"})}
+    if(e.key==="/"&&current===null&&!location.hash.slice(1)&&document.activeElement!==q&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.scrollIntoView({block:"center",behavior:"smooth"})}
   });
 })();
 /* modo oscuro: botón en la portada, se recuerda en este navegador */
@@ -2572,11 +2572,11 @@ const Cal=(()=>{
       let r;for(const m of ["gemini-flash-latest","gemini-3.8-flash","gemini-2.5-flash"]){r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":key},body});if(r.status!==404)break}
       if(r.status===429)throw new Error("Llegaste al límite gratis de Gemini por ahora; intenta en un rato.");
       if(!r.ok)throw new Error("Gemini respondió con error "+r.status+".");
-      const j=await r.json(),tx=(((j.candidates||[])[0]||{}).content||{}).parts;const x=JSON.parse((tx||[]).map(p=>p.text||"").join("").replace(/^```(json)?|```$/g,"").trim());
+      const j=await r.json(),tx=(((j.candidates||[])[0]||{}).content||{}).parts;const x=JSON.parse((tx||[]).map(p=>p.text||"").join("").replace(/^```(json)?|```$/g,"").trim())||{};
       let n=0;const P=state.plan;
       for(const o of x.temas||[]){const i=+o.i,d=+o.d;if(!(i>=0&&i<e.topics.length)||![1,2,3].includes(d))continue;const k=e.id+"|"+e.topics[i];if(d===2)delete P.dif[k];else P.dif[k]=d;n++}
       msg=n?"Listo: Gemini calificó "+n+" temas. Puedes cambiar cualquiera tocándolo.":"Gemini no regresó temas; intenta otra vez.";
-    }catch(err){msg=err&&err.message&&!/JSON|Unexpected/.test(err.message)?err.message:(navigator.onLine===false?"Sin conexión: esto necesita internet.":"No entendí la respuesta de Gemini; intenta otra vez.")}
+    }catch(err){msg=navigator.onLine===false||err instanceof TypeError?"Sin conexión: esto necesita internet.":err&&err.message&&!/JSON|Unexpected/.test(err.message)?err.message:"No entendí la respuesta de Gemini; intenta otra vez."}/* «Failed to fetch» = sin red */
     plAiMsg[id]=msg;save();
   }
   (()=>{
@@ -2942,6 +2942,7 @@ const Cal=(()=>{
         guide:G.some(g=>g.id===x.guide)?x.guide:"",topics:Array.isArray(x.topics)?x.topics.map(String).filter(Boolean).slice(0,80):[],color:COLORS.find(c=>!used.has(c))||COLORS[state.exams.length%COLORS.length]});n++}
     if(n)save();return n;
   }
+  /*aud:cal-storage*/addEventListener("storage",ev=>{if(ev.key===LS&&mode!=="cloud"){loadLocal();render()}});
   return {open,close,refresh:()=>render(),addFromAI,types:PT,flags:PF};
 })();
 window.Cal=Cal;
@@ -3031,6 +3032,7 @@ const Grades=(()=>{
       $g("#grSum").innerHTML=`<div class="gh-empty"><p class="gh-kick">Médico Cirujano · UDLAP</p><h2>Tu promedio</h2><p class="gh-sub">Todavía no hay calificaciones.</p><p class="empty-msg">Agrégalas una por una o pégalas todas juntas a la derecha (abajo en el cel). Aquí verás tu promedio general, el de cada semestre y qué necesitas para tu meta.</p></div>`;
       $g("#grSems").innerHTML="";$g("#grNeed").innerHTML="";return;
     }
+    if(items.length){/*aud:gr-extra*/
     const pass=items.filter(x=>x.cal>=st.min).length,fail=items.length-pass,cred=items.reduce((a,x)=>a+x.cred,0);
     const sorted=items.slice().sort((a,b)=>b.cal-a.cal),best=sorted[0],worst=sorted[sorted.length-1];
     const bySem=sems.map(n=>({n,a:avg(items.filter(x=>x.sem===n)),k:items.filter(x=>x.sem===n).length})).filter(s=>s.k);
@@ -3062,6 +3064,7 @@ const Grades=(()=>{
           <ul class="gh-leg">${mix.map(([l,n,c])=>`<li style="--c:${c}"><b>${n}</b> ${l}</li>`).join("")}</ul>
           <div class="gh-bw"><div><small>Mejor</small><b>${f1(best.cal)}</b><span>${esc(best.mat)}</span></div><div><small>Más baja</small><b>${f1(worst.cal)}</b><span>${esc(worst.mat)}</span></div></div></div>
       </div>`;
+    }else $g("#grSum").innerHTML=`<div class="gh-empty"><p class="gh-kick">Médico Cirujano · UDLAP</p><h2>Tu promedio</h2><p class="gh-sub">Solo hay materias extra.</p><p class="empty-msg">Las materias extra no cuentan en el promedio. Pulsa «Contar» en una para incluirla.</p></div>`;
     $g("#grSems").innerHTML=sems.slice().reverse().map(n=>{const ord2=x=>{const p=planOf(x.mat);return p&&p.sem===x.sem?p.i:99},list=allItems.filter(x=>x.sem===n).sort((a,b)=>ord2(a)-ord2(b)||a.mat.localeCompare(b.mat,"es")),cnt=list.filter(x=>!isExtra(x)),a=cnt.length?avg(cnt):null;
       return `<details class="gr-sem" data-sem="${n}"${openSems.has(n)?" open":""}><summary><span class="gs-n">${n}</span><span class="gs-t">${SEMN(n)}<small>${cnt.length} materia${cnt.length===1?"":"s"}${list.length>cnt.length?" + "+(list.length-cnt.length)+" extra":""}</small></span><span class="gs-a" style="--c:${a==null?"#8a8f98":color(a)}">${a==null?"—":f1(a)}</span></summary>
         ${list.map(x=>`<div class="gr-row${isExtra(x)?" gx":""}" style="--c:${color(x.cal)}"><span class="gm">${esc(x.mat)}${isExtra(x)?` <em class="gx-tag">Extra · no cuenta</em>`:""}${x.cred?`<small>${x.cred} unidades</small>`:""}</span>
@@ -3072,14 +3075,14 @@ const Grades=(()=>{
   function renderPlan(){
     const cur=typeof CURSO!=="undefined"?CURSO.sem:5,done=new Map();
     for(const x of st.items){const p=planOf(x.mat);if(p)done.set(p,x)}
-    const du=Math.min(PLANU,[...done.keys()].reduce((a,p)=>a+p.u,0)),isNow=p=>!done.has(p)&&ACTUALES.includes(p.n),nowL=PLANALL.filter(isNow),left=PLANALL.filter(p=>!isX(p)&&!done.has(p)).length;
+    const du=Math.min(PLANU,[...done.keys()].filter(p=>!isX(p)).reduce((a,p)=>a+p.u,0)),isNow=p=>!done.has(p)&&ACTUALES.includes(p.n),nowL=PLANALL.filter(isNow),left=PLANALL.filter(p=>!isX(p)&&!done.has(p)).length;
     const gl=$g("#grLeft");if(gl&&!gl.dataset.touched)gl.value=String(left);
     const ICO={done:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M4.8 8.3l2.1 2.1 4.3-4.6"/></svg>',now:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="8" r="2.6" class="f"/></svg>',todo:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg>'};
     $g("#grPlan").innerHTML=`<div class="pl-head"><div><h3>Plan de estudios</h3><p class="pl-sub">Médico Cirujano · UDLAP · 8 semestres + internado y servicio social</p></div>
         <div class="pl-pct"><b>${Math.round(du/PLANU*100)}<small>%</small></b><span>de la carrera</span></div></div>
       <div class="pl-prog"><span><i style="width:${du/PLANU*100}%"></i></span><b>${du} / ${PLANU} unidades</b></div>
       <p class="pl-key"><span class="pl-k done">${ICO.done}Cursada</span><span class="pl-k now">${ICO.now}Cursando ahora</span><span class="pl-k todo">${ICO.todo}Por cursar</span></p>
-      <div class="pl-grid">${PLAN.map((l,i)=>{const n=i+1,lbl=n===9?"Internado de pregrado":n===10?"Servicio social":ord(n)+" semestre",k=l.filter(p=>done.has(p)).length,real=l.filter(p=>!isX(p)).length,
+      <div class="pl-grid">${PLAN.map((l,i)=>{const n=i+1,lbl=n===9?"Internado de pregrado":n===10?"Servicio social":ord(n)+" semestre",k=l.filter(p=>done.has(p)&&!isX(p)).length,real=l.filter(p=>!isX(p)).length,
           gs=l.filter(p=>done.has(p)).map(p=>done.get(p)).filter(x=>!isExtra(x)),sa=gs.length?avg(gs):null,full=k>=real,hasNow=l.some(isNow),
           state=full?"done":hasNow||n===cur?"now":k?"part":"todo",pill=full?"Completo":hasNow||n===cur?"En curso":k?k+" de "+real:"Pendiente";
         return `<article class="pl-sem ${state}"><header><span class="ps-n${n>8?" sm":""}">${n===9?"MIP":n===10?"SS":n}</span><div class="ps-t"><b>${lbl}</b><small>${real} materia${real>1?"s":""}${sa!=null?" · promedio "+f1(sa):""}</small></div><span class="ps-pill">${pill}</span></header>
@@ -3092,7 +3095,7 @@ const Grades=(()=>{
     const items=st.items.filter(x=>!isExtra(x)),box=$g("#grNeed");if(!items.length){box.innerHTML="";return}
     const goal=+$g("#grGoal").value,k=+$g("#grLeft").value;
     if(!(goal>0)||!(k>0)){box.innerHTML=`<p class="empty-msg">Pon cuántas materias te faltan en la carrera y te digo qué promedio necesitas en ellas.</p>`;return}
-    const n=items.length,sum=items.reduce((a,x)=>a+x.cal,0),req=(goal*(n+k)-sum)/k,cur=sum/n;
+    const n=items.length,cur=avg(items),sum=cur*n,req=(goal*(n+k)-sum)/k;/*aud:need-avg*/
     const msg=req>10?`Ni con 10 en todas llegas a ${f1(goal)}: lo máximo posible es ${f1((sum+10*k)/(n+k))}.`:req<=st.min?`Ya lo tienes casi asegurado: con solo aprobar (${st.min}) terminarías en ${f1((sum+st.min*k)/(n+k))}.`:`Necesitas promediar <b>${f1(req)}</b> en las ${k} materias que faltan.`;
     box.innerHTML=`<p class="gr-need">${msg}</p><p class="gr-help">Si mantienes tu promedio actual (${f1(cur)}) terminarías con ${f1(cur)}. Con 9 en todo lo que falta: ${f1((sum+9*k)/(n+k))} · con 10: ${f1((sum+10*k)/(n+k))}.</p>`;
   }
@@ -3284,6 +3287,7 @@ const Ajustes=(()=>{
   return {open,close};
 })();
 window.Ajustes=Ajustes;
+if(location.hash==="#ajustes")Ajustes.open();/*aud:ajustes-open*/
 </script>
 <style id="xmatCss">
 /*xmat*/

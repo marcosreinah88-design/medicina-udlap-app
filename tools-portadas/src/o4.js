@@ -87,8 +87,8 @@ let seen=M.done;const setG=()=>{const n=VAC?1:M.goal;$("#hGoalL").textContent=VA
 $("#hStep").addEventListener("click",e=>{const n=VAC?1:M.goal;if(seen>=n)return;metaAdd();seen++;setG();if(seen>=n){e.target.setAttribute("aria-pressed","true");celebrate(e.target,"¡Pase de visita completo! Todos estables.")}else toast("Paciente visto. ¡Uno más!")});
 setG();onVac(v=>{seen=M.done;$("#hStep").removeAttribute("aria-pressed");setG()});
 $("#hMip").dataset.count=M.mip;$("#hDate").textContent=TODAYC;
-$("#hDay").innerHTML=DAY.map(d=>`<div><small>${d[0]}</small><b>${d[1]}</b></div>`).join("");
-$("#hRonda").innerHTML=PEND.map((p,i)=>`<li><button type="button" data-done="¡Paciente dado de alta!" aria-pressed="false"><span class="bed" style="background:${PCOL[p[1]]}">C${i+1}</span><span>${p[0]}</span><em>${p[2]}</em></button></li>`).join("");
+$("#hDay").innerHTML=DAY.map(d=>`<div><small>${esc(d[0])}</small><b>${esc(d[1])}</b></div>`).join("");
+$("#hRonda").innerHTML=PEND.map((p,i)=>`<li><button type="button" data-done="¡Paciente dado de alta!" aria-pressed="false"><span class="bed" style="background:${PCOL[p[1]]}">C${i+1}</span><span>${esc(p[0])}</span><em>${esc(p[2])}</em></button></li>`).join("");
 $("#hQ").textContent="“"+QD[0]+"”";$("#hQa").textContent="— "+QD[1];
 $("#hActs").innerHTML=ACTS.map(([k,l,o])=>`<button type="button" data-open="${o}">${ic(k)}${l}</button>`).join("");
 $("#hDipl").innerHTML=LOGROS.map(l=>`<div class="h-dip rv ${l[3]?"":"lock"}"><div class="seal">${ic(l[3]?l[2]:"lock")}</div><b>${l[0]}</b><span>${l[1]}</span></div>`).join("");

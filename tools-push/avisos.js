@@ -58,16 +58,16 @@ async function unseal(s) {
   if (okSubs) webpush.setVapidDetails("https://marcosreinah88-design.github.io/medicina-udlap-app/", vapid.publicKey, vapid.privateKey);
   for (const a of due) {
     const title = String(a.title || "").slice(0, 120), body = String(a.body || "").slice(0, 400), route = String(a.route || "calendario").slice(0, 80);
-    let barkOk = false;
+    let barkOk = false, ok = false, transient = false;
     if (BARK) {
       try {
         const r = await fetch(BARK_URL + "/push", { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" },
           body: JSON.stringify({ device_key: BARK, title: title || "Medicina UDLAP", body, sound: SONIDO, group: "Medicina UDLAP", level: "timeSensitive",
             icon: "https://marcosreinah88-design.github.io/medicina-udlap-app/icon-192.png",
             url: "https://marcosreinah88-design.github.io/medicina-udlap-app/app.html#" + encodeURIComponent(route) }) });
-        barkOk = r.ok;
-        if (!r.ok) console.log("Bark no aceptó el aviso:", r.status);
-      } catch (e) { console.log("No se pudo mandar a Bark."); }
+        barkOk = r.ok; ok = ok || r.ok;
+        if (!r.ok) { transient = true; console.log("Bark no aceptó el aviso:", r.status); }
+      } catch (e) { transient = true; console.log("No se pudo mandar a Bark."); }
     }
     for (const s of okSubs ? subs : []) {
       // solo servicios de avisos conocidos (Apple, Google, Mozilla, Microsoft)
@@ -75,10 +75,16 @@ async function unseal(s) {
       if (!/^https:\/\/([a-z0-9.-]+\.)?(push\.apple\.com|fcm\.googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com)\//.test(ep)) continue;
       // si el iPhone ya lo recibió por Bark (con su sonido), no se repite por la app web
       if (barkOk && /push\.apple\.com\//.test(ep)) continue;
-      try { await webpush.sendNotification(s.sub, JSON.stringify({ id: String(a.id).slice(0, 120), title, body, route }), { TTL: 3 * 3600, urgency: "high" }); }
-      catch (e) { console.log("No se pudo mandar a un cel:", e.statusCode || "error"); }
+      try { await webpush.sendNotification(s.sub, JSON.stringify({ id: String(a.id).slice(0, 120), title, body, route }), { TTL: 3 * 3600, urgency: "high" }); ok = true; }
+      catch (e) {
+        if (e.statusCode === 404 || e.statusCode === 410) console.log("Un cel ya no acepta avisos (suscripción vencida): vuelve a activar los avisos en ese cel.");
+        else { transient = true; console.log("No se pudo mandar a un cel:", e.statusCode || "error"); }
+      }
     }
-    sent[a.id] = now;
+    // solo se marca como enviado si llegó a algún lado (o si el fallo no se arregla reintentando);
+    // si fue un fallo pasajero se vuelve a intentar en la siguiente corrida (dentro de la ventana de 3 h)
+    if (ok || !transient) sent[a.id] = now;
+    else console.log("Se reintenta en la siguiente corrida:", String(a.id).slice(0, 40));
   }
   for (const k of Object.keys(sent)) if (now - sent[k] > 60 * 864e5) delete sent[k];
   await gh("/gists/" + id, { method: "PATCH", body: JSON.stringify({ files: { [SENT]: { content: JSON.stringify(sent) } } }) });

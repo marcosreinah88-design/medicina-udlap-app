@@ -40,7 +40,7 @@ Resumen corto del proyecto para no re-explorar el repo en cada pedido. Autor de 
 | `site/assistant.js` | Asistente de exámenes/pendientes con Gemini (gratis). |
 | `site/manifest.json` + `manifest.sig` | Lista sha256 de archivos + firma Ed25519. La app rechaza todo lo que no esté firmado. |
 | `main.js`, `preload.js` | App de Mac (Electron, v1.4). Cambiarlos requiere zip nuevo. |
-| `build_site.py` | `hub/` → `site/`, tipografías locales, manifest y firma. |
+| `build_site.py` | `hub/` → `site/`, tipografías locales y manifest **sin firmar** (borra `site/` antes: luego re-aplicar los parches y firmar con `tools-subrayar/firmar.py`). |
 | `pack.py` | Arma los zips con el instalador `.command`. |
 | `.github/workflows/pages.yml` | Publica `site/` en GitHub Pages (cel) al cambiar `site/**` en `main`. |
 | `.github/workflows/avisos.yml` + `tools-push/` | Avisos push al cel (secreto `MED_SYNC`). Los dispara cron-job.org cada 5 min vía workflow_dispatch; el cron de GitHub (2 veces por hora) es solo respaldo. Guía: `docs/avisos-cron-job.md`. Sonido propio: vibración y campanita en `pwa/sw.js`/`pwa.js`; en iPhone vía Bark (secreto opcional `MED_BARK`, guía `docs/avisos-sonido.md`). |
@@ -48,7 +48,7 @@ Resumen corto del proyecto para no re-explorar el repo en cada pedido. Autor de 
 ## Flujo de un cambio en la página
 1. Editar y republicar el artefacto hub (las fuentes del hub se concatenan: head.html, data.js, ft.js, tail.js, cal.js, grades.js, horario.js, ajustes.js, ctolib.js, otroslib.js, material.js).
 2. Si se rearma desde las fuentes, aplicar los parches de diseño en orden: `patch_calendario_v2.py` → `patch_portada_v2.py` → `patch_botones.py`, y luego los de `tools-estudio`, `tools-anim`, `tools-sky` y `tools-subrayar`.
-3. `build_site.py` (necesita la clave privada de firma, que vive fuera del repo) y subir `site/` a `main` por PR. Mac y cel se actualizan solos.
+3. `build_site.py` → parches → `python3 tools-subrayar/firmar.py <clave.pem>` (la clave privada vive fuera del repo; sin firma la Mac rechaza la actualización sin avisar) y subir `site/` a `main` por PR. Mac y cel se actualizan solos.
 
 ## Reglas que no se rompen
 - Todo el contenido vive dentro de la página (artefactos nuevos se incrustan). Excepciones: CTO (links a Drive) y la corona (solo link al artefacto "Plan de Volumen", nunca se incrusta).
@@ -58,7 +58,11 @@ Resumen corto del proyecto para no re-explorar el repo en cada pedido. Autor de 
 - Nunca subir la clave privada de firma, PDFs de CTO ni `seed-cto.json`.
 - Mínima aprobatoria UDLAP 7.5; la carrera son 8 semestres + Internado + Servicio social (no hay 9º ni 10º).
 
+## Auditoría de bugs (dic 2026)
+- `tools-auditoria/patch_hub.py [html…]` (idempotente) aplica al código del hub (index/app y la copia del artefacto) las correcciones de la auditoría: el calendario relee lo que llega por sync, Calificaciones con solo materias extra, «¿Qué necesito?» ponderado, la Optativa extra fuera del avance del plan, `go("")` avisa con `popstate`, «/» y `#ajustes` al cargar. Re-aplicarlo si se rearma el hub.
+- sync.js: un gist que no se puede leer es ERROR (nunca «vacío», que borraba todo); con base, la mezcla respeta lo borrado en un aparato y suma `carrera-srs-dias`; avisa con un `StorageEvent` sintético las llaves que cambió (el evento real no llega a la misma ventana).
+
 ## Seguridad (resumen)
-- Firma Ed25519 del manifiesto, sync cifrado AES-256-GCM, CSP y fusibles de Electron: ver arriba y `main.js`.
+- Firma Ed25519 del manifiesto, sync cifrado AES-256-GCM, CSP: ver arriba y `main.js`. Los fusibles de Electron (macapp/fuses.js) y el `package-lock` de la app 1.4 NO están en este repo: el `package.json` de aquí (Electron ^33, versión 1.0.0) no sirve para rearmar la 1.4 tal cual.
 - `app.html` e `index.html` se ponen en blanco si otra página los mete en un marco (anti-clickjacking; GitHub Pages no deja mandar `frame-ancestors`).
 - `.github/workflows/revisar-secretos.yml` falla si se sube algo que parece clave (PEM, ghp_/github_pat_, AIza) o archivos `.pem/.key/.env/seed-cto.json`. `.github/dependabot.yml` propone actualizaciones de seguridad de Actions y `tools-push` (se aprueban a mano).

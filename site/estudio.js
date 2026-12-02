@@ -275,7 +275,7 @@
   function onKey(ev){
     if($("#estudio").hidden)return;const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement&&document.activeElement.tagName);
     if(ev.key==="Escape"&&!typing&&!document.querySelector("#estudio .srs-menu")){goHome();return}
-    if(typing)return;
+    if(typing||ev.metaKey||ev.ctrlKey||ev.altKey)return;/* Cmd+C, Cmd+A… no marcan opciones */
     if(tab==="examen"&&exam&&!exam.done&&/^[1-5a-e]$/i.test(ev.key)){const i=/\d/.test(ev.key)?+ev.key-1:ev.key.toLowerCase().charCodeAt(0)-97;pick(i)}
   }
 
@@ -553,7 +553,7 @@ Todo en español de México, con guías mexicanas (GPC, NOM) cuando aplique. ${t
   const pomo=()=>J(POMO,null);
   const setPomo=p=>{if(p)set(POMO,JSON.stringify(p));else{try{localStorage.removeItem(POMO)}catch(e){}}};
   const left=p=>p?(p.paused!=null?p.paused:(p.end-Date.now())/1000):0;
-  function logTime(m,minutes){if(minutes<1)return;const items=list(K.time);items.push({id:uid("m"),mat:m||"Sin materia",d:today(),m:Math.round(minutes)});saveList(K.time,items.slice(-2000))}
+  function logTime(m,minutes,day){if(minutes<1)return;const items=list(K.time);items.push({id:uid("m"),mat:m||"Sin materia",d:day||today(),m:Math.round(minutes)});saveList(K.time,items.slice(-2000))}
   function notify(title,body){
     try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+1.2);o.start();o.stop(a.currentTime+1.2)}catch(e){}
     try{if(window.Notification&&Notification.permission==="granted"){
@@ -568,7 +568,8 @@ Todo en español de México, con guías mexicanas (GPC, NOM) cuando aplique. ${t
   function tickPomo(){
     const p=pomo(),pill=$("#esPill");
     if(p&&p.paused==null&&left(p)<=0){
-      if(p.phase==="foco"){logTime(p.mat,p.len/60);notify("¡Terminaste "+Math.round(p.len/60)+" min de "+(p.mat||"estudio")+"!","Tómate "+cfg().descanso+" minutos de descanso.");startPomo("descanso",cfg().descanso,p.mat);return}
+      /* si terminó con la app cerrada: cuenta para el día en que terminó y, si ya pasó también el descanso, no se arranca uno tarde */
+      if(p.phase==="foco"){logTime(p.mat,p.len/60,ymd(new Date(p.end)));if(Date.now()>p.end+cfg().descanso*60e3){setPomo(null);if(tab==="contador")render();return}notify("¡Terminaste "+Math.round(p.len/60)+" min de "+(p.mat||"estudio")+"!","Tómate "+cfg().descanso+" minutos de descanso.");startPomo("descanso",cfg().descanso,p.mat);return}
       setPomo(null);notify("Se acabó el descanso","Cuando quieras, empieza otro bloque.");if(tab==="contador")render();
     }
     if(pill){const q=pomo();const vis=q&&$("#estudio")&&$("#estudio").hidden;pill.hidden=!vis;

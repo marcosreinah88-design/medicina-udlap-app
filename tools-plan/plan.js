@@ -190,11 +190,11 @@
       let r;for(const m of ["gemini-flash-latest","gemini-3.8-flash","gemini-2.5-flash"]){r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":key},body});if(r.status!==404)break}
       if(r.status===429)throw new Error("Llegaste al límite gratis de Gemini por ahora; intenta en un rato.");
       if(!r.ok)throw new Error("Gemini respondió con error "+r.status+".");
-      const j=await r.json(),tx=(((j.candidates||[])[0]||{}).content||{}).parts;const x=JSON.parse((tx||[]).map(p=>p.text||"").join("").replace(/^```(json)?|```$/g,"").trim());
+      const j=await r.json(),tx=(((j.candidates||[])[0]||{}).content||{}).parts;const x=JSON.parse((tx||[]).map(p=>p.text||"").join("").replace(/^```(json)?|```$/g,"").trim())||{};
       let n=0;const P=state.plan;
       for(const o of x.temas||[]){const i=+o.i,d=+o.d;if(!(i>=0&&i<e.topics.length)||![1,2,3].includes(d))continue;const k=e.id+"|"+e.topics[i];if(d===2)delete P.dif[k];else P.dif[k]=d;n++}
       msg=n?"Listo: Gemini calificó "+n+" temas. Puedes cambiar cualquiera tocándolo.":"Gemini no regresó temas; intenta otra vez.";
-    }catch(err){msg=err&&err.message&&!/JSON|Unexpected/.test(err.message)?err.message:(navigator.onLine===false?"Sin conexión: esto necesita internet.":"No entendí la respuesta de Gemini; intenta otra vez.")}
+    }catch(err){msg=navigator.onLine===false||err instanceof TypeError?"Sin conexión: esto necesita internet.":err&&err.message&&!/JSON|Unexpected/.test(err.message)?err.message:"No entendí la respuesta de Gemini; intenta otra vez."}/* «Failed to fetch» = sin red */
     plAiMsg[id]=msg;save();
   }
   (()=>{

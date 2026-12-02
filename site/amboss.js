@@ -394,6 +394,8 @@ css.textContent='.amb-w{display:flex;justify-content:flex-end;margin:12px 0 4px;
 (document.head||document.documentElement).appendChild(css);
 var tm=0;function sch(){clearTimeout(tm);tm=setTimeout(run,120)}
 window.__amb={seen:seen,run:run,q:query,norm:norm};
+/* Tablas rápidas (site/tablas.js): botón «Tablas» en la guía; solo carga su índice */
+if(!cfg.abs&&me&&me.src&&window.__mn&&!document.querySelector("script[data-tb-p]")){var ts=document.createElement("script");ts.src=me.src.replace(/amboss\.js(\?.*)?$/,"tablas.js");ts.setAttribute("data-tb-p",window.__mn.page);(document.body||document.documentElement).appendChild(ts)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(m[i].addedNodes.length){sch();return}}}).observe(document.documentElement,{childList:true,subtree:true});
 })();

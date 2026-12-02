@@ -274,7 +274,7 @@
         <div class="rp-list">${list||`<p class="rp-msg">Nada vence hoy. ¡Bien!</p>`}</div>
         ${idle.length?`<details class="rp-ok"><summary>Al día (${idle.length} ${pl(idle.length,"mazo","mazos")})</summary><div class="rp-list">${idle.map(row).join("")}</div></details>`:""}</section>
       <section class="ccard"><h3>Próximos 7 días</h3>
-        <div class="rp-fc" role="img" aria-label="Repasos de los próximos 7 días">${fc.map((v,i)=>{const d=new Date(Date.now()+(i+1)*DAY);return `<div><b>${v}</b><i style="height:${Math.round(v/fmx*80)}%"></i>${i===0?"mañ":DIAS[d.getDay()]}</div>`}).join("")}</div>
+        <div class="rp-fc" role="img" aria-label="Repasos de los próximos 7 días">${fc.map((v,i)=>{const d=new Date(SRS.dayStart(Date.now())+(i+1)*DAY+12*36e5);/* mismo día del SRS (cambia a las 4 a. m.) que las cuentas */return `<div><b>${v}</b><i style="height:${Math.round(v/fmx*80)}%"></i>${i===0?"mañ":DIAS[d.getDay()]}</div>`}).join("")}</div>
         <p class="rp-note">Cuántas tarjetas ya vistas te tocan cada día (sin contar las nuevas que agregues). Repasar hoy evita que se junten.</p>
         <p class="rp-note">Es el mismo avance que en cada guía${window.Estudio?" y en Estudio":""}: lo que repases aquí cuenta allá y se sincroniza con tus otros aparatos.${keyed?"":` Para sumar AnKing, abre su mazo una vez y pon la clave.`}</p></section></div>`;
   }

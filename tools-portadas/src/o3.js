@@ -55,9 +55,9 @@ const drawStars=()=>{const n=VAC?1:M.goal;$("#cGoalL").textContent=VAC?"Enciende
 $("#cStars").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.classList.contains("on"))return;metaAdd();lit++;drawStars();const n=VAC?1:M.goal;if(lit>=n)celebrate(b,"¡Encendiste todas tus estrellas de hoy!");else toast("Una estrella más en tu cielo")});
 drawStars();onVac(v=>{lit=M.done;drawStars()});
 $("#cDate").textContent=TODAYC;
-$("#cDay").innerHTML=DAY.map(d=>`<div><small>${d[0]}</small><b>${d[1]}</b></div>`).join("");
+$("#cDay").innerHTML=DAY.map(d=>`<div><small>${esc(d[0])}</small><b>${esc(d[1])}</b></div>`).join("");
 const ST2='<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>';
-$("#cPend").innerHTML=PEND.map(p=>`<li><button type="button" data-done="¡Una estrella más!" aria-pressed="false">${ST2}<span>${p[0]}</span><em style="color:${PCOL[p[1]]}">${p[2]}</em></button></li>`).join("");
+$("#cPend").innerHTML=PEND.map(p=>`<li><button type="button" data-done="¡Una estrella más!" aria-pressed="false">${ST2}<span>${esc(p[0])}</span><em style="color:${PCOL[p[1]]}">${esc(p[2])}</em></button></li>`).join("");
 $("#cQ").textContent="“"+QD[0]+"”";$("#cQa").textContent=QD[1];$("#cMip").dataset.count=M.mip;
 $("#cActs").innerHTML=ACTS.map(([k,l,o])=>`<button type="button" data-open="${o}">${ic(k)}${l}</button>`).join("");
 $("#cSems").innerHTML=S.map((s,i)=>{const sh=SH[i];const st=i<=NOWI?(i===NOWI?"now":""):s.g.length?"":"fut";return `<button type="button" class="c-sem rv ${st}" data-sem="${s.k}" style="transition-delay:${i*40}ms"><svg viewBox="0 0 100 100">${sh.e.map(([a,b])=>`<line x1="${sh.p[a][0].toFixed(1)}" y1="${sh.p[a][1].toFixed(1)}" x2="${sh.p[b][0].toFixed(1)}" y2="${sh.p[b][1].toFixed(1)}"/>`).join("")}${sh.p.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.2"/>`).join("")}</svg><small>${s.o} · ${sh.n}</small><b>${s.name}</b><span>${s.g.length?`${s.g.length} guías · ${s.temas} temas`:esc(s.short)}</span></button>`}).join("");

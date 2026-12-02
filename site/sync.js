@@ -34,8 +34,9 @@
     return JSON.stringify({v:2,alg:"A256GCM",saved:new Date().toISOString(),iv:toB64(iv),ct:toB64(ct)});
   }
   async function unseal(txt){
-    let j;try{j=JSON.parse(txt)}catch(e){return {}}
-    if(!j||j.v!==2)return j&&j.data&&typeof j.data==="object"?j.data:{};
+    /* si no se puede leer, error (NO «vacío»: un {} haría que la mezcla borrara todo en los dos aparatos) */
+    let j;try{j=JSON.parse(txt)}catch(e){throw new Error("gist ilegible")}
+    if(!j||j.v!==2){if(j&&j.data&&typeof j.data==="object")return j.data;throw new Error("gist ilegible")}
     let pt;try{pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:fromB64(j.iv),additionalData:AAD},await aesKey(),fromB64(j.ct))}
     catch(e){throw Object.assign(new Error("llave"),{nokey:true})}
     const d=JSON.parse(td.decode(pt)).data;return d&&typeof d==="object"?d:{};
@@ -55,28 +56,30 @@
     }
     return out;
   }
-  async function fileText(f){if(!f)return null;if(!f.truncated)return f.content;const r=await fetch(f.raw_url,{cache:"no-store"});return r.text()}
+  async function fileText(f){if(!f)return null;if(!f.truncated)return f.content;const r=await fetch(f.raw_url,{cache:"no-store"});if(!r.ok)throw new Error("GitHub raw "+r.status+" (archivo grande)");return r.text()}
   async function readRemote(id){
     const g=await gh("/gists/"+id),txt=await fileText(g.files&&g.files[FILE]);
-    return txt==null?{}:unseal(txt);
+    if(txt==null)throw new Error("gist sin archivo");return unseal(txt);
   }
   /* conflicto (los dos aparatos cambiaron lo mismo): listas con id se juntan; el calendario junta exámenes y palomitas */
-  function both(k,l,r,first){
+  function both(k,l,r,first,bv){
     try{
-      const a=JSON.parse(l),b=JSON.parse(r);
+      const a=JSON.parse(l),b=JSON.parse(r);let o=null;try{o=bv?JSON.parse(bv):null}catch(e){}
       /* tarjetas (anki/srs.js): por tarjeta gana la que se repasó al último; el historial por día se junta */
       const newer=(x,y)=>!y?x:!x?y:(x.u||0)!==(y.u||0)?((x.u||0)>(y.u||0)?x:y):((x.n||0)>=(y.n||0)?x:y);
       if(/^carrera-anki-/.test(k)&&a&&b&&a.c&&b.c&&!Array.isArray(a)&&!Array.isArray(b)){const c=Object.assign({},b.c);for(const h in a.c)c[h]=newer(a.c[h],b.c[h]);return JSON.stringify(Object.assign({},b,a,{c}))}
-      if(k==="carrera-srs-dias"&&a&&b&&a.d&&b.d){const d=JSON.parse(JSON.stringify(b.d));for(const day in a.d){const t=d[day]||(d[day]={});for(const m in a.d[day]){const x=a.d[day][m],y=t[m];t[m]=y?x.map((v,i)=>Math.max(v,y[i]||0)):x}}return JSON.stringify({v:1,d,n:Object.assign({},b.n,a.n)})}
+      if(k==="carrera-srs-dias"&&a&&b&&a.d&&b.d){const d=JSON.parse(JSON.stringify(b.d));for(const day in a.d){const t=d[day]||(d[day]={});for(const m in a.d[day]){const x=a.d[day][m],y=t[m];/* con base: lo de los dos aparatos se suma (x + y − base); sin base, el máximo */const z=o&&o.d?(o.d[day]&&o.d[day][m]||[]):null;t[m]=y?x.map((v,i)=>Math.max(v,y[i]||0,z?v+(y[i]||0)-(z[i]||0):0)):x}}return JSON.stringify({v:1,d,n:Object.assign({},b.n,a.n)})}
       if(k==="carrera-repaso"&&a&&b&&Array.isArray(a.items)&&Array.isArray(b.items)){const m=new Map();b.items.forEach(e=>e&&e.id!=null&&m.set(e.id,e));a.items.forEach(e=>e&&e.id!=null&&m.set(e.id,newer(e,m.get(e.id))));return JSON.stringify(Object.assign({},b,a,{items:[...m.values()]}))}
       /* simulador de casos: por caso gana el último intento; el mejor puntaje es el más alto; un «reiniciar» borra lo anterior */
       if(k==="sim-gastro-final-v1"&&a&&b&&!Array.isArray(a)&&!Array.isArray(b)){const z=Math.max(a.z||0,b.z||0),p={},best={};for(const id of new Set([...Object.keys(a.p||{}),...Object.keys(b.p||{})])){const e=newer((a.p||{})[id],(b.p||{})[id]);if(e&&(e.u||0)>=z){p[id]=e;const x=[(a.best||{})[id],(b.best||{})[id]].filter(v=>v!=null);best[id]=x.length?Math.max(...x):e.l}}return JSON.stringify(Object.assign({},b,a,{p,best},z?{z}:{}))}
       /* examen de Gastro dx/cl/tx: por pregunta gana la respuesta más reciente; «borrar mi progreso» (z) descarta lo anterior */
       if(k==="examen-gastro-dxtx-mem-v1"&&a&&b&&!Array.isArray(a)&&!Array.isArray(b)){const z=Math.max(a.z||0,b.z||0),p={};for(const id of new Set([...Object.keys(a.p||{}),...Object.keys(b.p||{})])){const e=newer((a.p||{})[id],(b.p||{})[id]);if(e&&(e.u||0)>=z)p[id]=e}return JSON.stringify(Object.assign({},b,a,{p},z?{z}:{}))}
-      const byId=(x,y)=>{const m=new Map();y.forEach(e=>e&&e.id!=null&&m.set(e.id,e));x.forEach(e=>e&&e.id!=null&&m.set(e.id,e));return [...m.values()]};
-      if(Array.isArray(a)&&Array.isArray(b)&&a.concat(b).every(e=>e&&typeof e==="object"&&"id" in e))return JSON.stringify(byId(a,b));
-      if(a&&b&&Array.isArray(a.items)&&Array.isArray(b.items))return JSON.stringify(Object.assign({},b,a,{items:byId(a.items,b.items)}));
-      if(a&&b&&Array.isArray(a.exams)&&Array.isArray(b.exams))return JSON.stringify(Object.assign({},b,a,{exams:byId(a.exams,b.exams),done:Object.assign({},b.done,a.done),tasks:byId(a.tasks||[],b.tasks||[])}));
+      /* con base: lo que estaba en la base y uno de los dos aparatos borró, se queda borrado */
+      const ids=v=>new Set((Array.isArray(v)?v:[]).filter(e=>e&&e.id!=null).map(e=>e.id));
+      const byId=(x,y,bl)=>{const m=new Map();y.forEach(e=>e&&e.id!=null&&m.set(e.id,e));x.forEach(e=>e&&e.id!=null&&m.set(e.id,e));if(Array.isArray(bl)){const hx=ids(x),hy=ids(y);for(const id of ids(bl))if(!hx.has(id)||!hy.has(id))m.delete(id)}return [...m.values()]};
+      if(Array.isArray(a)&&Array.isArray(b)&&a.concat(b).every(e=>e&&typeof e==="object"&&"id" in e))return JSON.stringify(byId(a,b,o));
+      if(a&&b&&Array.isArray(a.items)&&Array.isArray(b.items))return JSON.stringify(Object.assign({},b,a,{items:byId(a.items,b.items,o&&o.items)}));
+      if(a&&b&&Array.isArray(a.exams)&&Array.isArray(b.exams))return JSON.stringify(Object.assign({},b,a,{exams:byId(a.exams,b.exams,o&&o.exams),done:(()=>{const d=Object.assign({},b.done,a.done);if(o&&o.done)for(const x in o.done)if(!(a.done&&x in a.done)||!(b.done&&x in b.done))delete d[x];return d})(),tasks:byId(a.tasks||[],b.tasks||[],o&&o.tasks)}));
     }catch(e){}
     return first?r:l;
   }
@@ -85,7 +88,7 @@
     for(const k of keys){
       if(k.startsWith(P)||SKIP.has(k))continue;
       const b=B[k],l=L[k],r=R[k];let v;
-      if(l===r)v=l;else if(l===b)v=r;else if(r===b)v=l;else if(l===undefined||r===undefined)v=l===undefined?r:l;else v=both(k,l,r,first);
+      if(l===r)v=l;else if(l===b)v=r;else if(r===b)v=l;else if(l===undefined||r===undefined)v=l===undefined?r:l;else v=both(k,l,r,first,b);
       if(typeof v==="string")out[k]=v;
     }
     return out;
@@ -93,11 +96,13 @@
   const same=(a,b)=>{const ka=Object.keys(a),kb=Object.keys(b);return ka.length===kb.length&&ka.every(k=>a[k]===b[k])};
   /* copia vieja sin cifrar: se junta con lo de este aparato (sin borrar nada de aquí) */
   async function absorbOld(ids){
-    let changed=false,sent=null;
+    let changed=false,sent=null;const done=[];
     for(const oid of ids){
       const g=await gh("/gists/"+oid),txt=await fileText(g.files&&g.files[FILE]);
+      let R0;try{const j=JSON.parse(txt);R0=j&&j.data&&typeof j.data==="object"?j.data:null}catch(e){R0=null}
+      if(!R0)continue;/* ilegible: no se junta ni se borra */
+      done.push(oid);
       if(g.files&&g.files[SENT])sent=await fileText(g.files[SENT]);
-      let R0={};try{const j=JSON.parse(txt||"{}");R0=j&&j.data&&typeof j.data==="object"?j.data:{}}catch(e){}
       const L=snap();
       for(const k in R0){
         const v=R0[k];if(k.startsWith(P)||SKIP.has(k)||typeof v!=="string")continue;
@@ -105,7 +110,7 @@
         if(m!==L[k]){set(k,m);changed=true}
       }
     }
-    return {changed,sent};
+    return {changed,sent,done};
   }
   async function sync(manual){
     if(!token())return;
@@ -116,7 +121,7 @@
       const now=Date.now();
       if(!id||now-(+get(LCHK)||0)>10*60e3){const f=await findGists();if(!id&&f.enc){id=f.enc;set(GID,id)}old=f.old;set(LCHK,String(now))}
       let sentOld=null;
-      if(old.length){const a=await absorbOld(old);changed=a.changed;sentOld=a.sent}
+      if(old.length){const a=await absorbOld(old);changed=a.changed;sentOld=a.sent;old=a.done}
       const L=snap();
       if(!id){
         const files={[FILE]:{content:await seal(L)}};if(sentOld)files[SENT]={content:sentOld};
@@ -131,8 +136,11 @@
           R=null;warn="Tu otro aparato usa una clave distinta: pon la misma clave en los dos";
         }
         const out=R?merge(base(),L,R,first):L;
-        for(const k of Object.keys(L))if(!(k in out)){del(k);changed=true}
-        for(const k in out)if(L[k]!==out[k]){set(k,out[k]);changed=true}
+        const ch=[];
+        for(const k of Object.keys(L))if(!(k in out)){del(k);ch.push(k)}
+        for(const k in out)if(L[k]!==out[k]){set(k,out[k]);ch.push(k)}
+        /* el evento storage no llega a la ventana que escribe: se avisa a mano para que calendario, Estudio, Repaso… relean */
+        if(ch.length){changed=true;for(const k of ch){try{dispatchEvent(new StorageEvent("storage",{key:k,oldValue:L[k]==null?null:L[k],newValue:out[k]==null?null:out[k],url:location.href}))}catch(e){}}}
         if(!R||!same(out,R))await gh("/gists/"+id,{method:"PATCH",body:JSON.stringify({files:{[FILE]:{content:await seal(out)}}})});
         set(BASE,JSON.stringify(out));
       }
@@ -264,7 +272,7 @@ ${pushHTML()}
     const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
     const b=document.createElement("button");b.id="syncBtn";b.type="button";b.setAttribute("aria-label","Sincronizar Mac y cel");b.innerHTML=ICON+"<i></i>";b.onclick=open;
     document.body.appendChild(b);paint();
-    addEventListener("hashchange",()=>paint());
+    addEventListener("hashchange",()=>paint());addEventListener("popstate",()=>paint());
   }
   if(document.readyState==="loading")addEventListener("DOMContentLoaded",mount);else mount();
   /* cuándo sincroniza: al abrir, al volver a la app, cada minuto, y unos segundos después de cualquier cambio */

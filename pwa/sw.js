@@ -23,6 +23,17 @@ async function fetchOk(url){
   }
   throw err;
 }
+/* baja f y revisa que sea justo la versión del manifiesto (sha256); si el CDN todavía da la vieja, la pide otra vez sin caché */
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function fetchVerified(f,want){
+  for(const u of [urlOf(f),urlOf(f)+"?v="+want.slice(0,12)]){
+    const r=u===urlOf(f)?await fetchOk(u):await fetch(u,{cache:"reload"});
+    if(!r.ok)continue;
+    const body=await r.arrayBuffer();
+    if(hex(await crypto.subtle.digest("SHA-256",body))===want)return new Response(body,{headers:r.headers});
+  }
+  throw new Error("versión vieja: "+f);
+}
 /* copia lo que ya estaba en cachés viejas (versiones anteriores de este sw) para no volver a bajarlo */
 async function adoptOld(cache,man,hashes){
   for(const k of await caches.keys()){
@@ -60,7 +71,7 @@ function sync(onlyBasic){
     await Promise.all(Array.from({length:4},async()=>{
       while(queue.length){
         const f=queue.shift();
-        try{await cache.put(urlOf(f),await fetchOk(urlOf(f)));hashes[f]=man.files[f]}
+        try{await cache.put(urlOf(f),await fetchVerified(f,man.files[f]));hashes[f]=man.files[f]}
         catch(e){failed++;if(onlyBasic)throw e}
         done++;
         if(Date.now()-lastSave>3000){lastSave=Date.now();await save();if(!onlyBasic)tell({type:"med-progress",done,total:todo.length})}
@@ -106,7 +117,8 @@ self.addEventListener("fetch",ev=>{
       if(r.ok&&!r.redirected&&r.type==="basic")cache.put(urlOf(rel),r.clone()).catch(()=>{});
       return r;
     }catch(e){
-      if(ev.request.mode==="navigate"){const a=await cache.match(urlOf("app.html"));if(a)return a}
+      /* sin internet: la portada solo para la ventana principal (en un marco saldría el hub entero adentro) */
+      if(ev.request.mode==="navigate"&&ev.request.destination!=="iframe"&&ev.request.destination!=="frame"){const a=await cache.match(urlOf("app.html"));if(a)return a}
       return new Response("Sin internet",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});
     }
   })());

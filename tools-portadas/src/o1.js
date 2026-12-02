@@ -103,8 +103,8 @@ setTimeout(setHud,300);
 onVac(v=>{$$("#op-ascenso [data-vacshow]").forEach(e=>e.hidden=!v);setScene(v?"dawn":auto);climb=Math.min(1,M.done/(v?1:M.goal));const b=$("#aStep");b.removeAttribute("aria-pressed");b.textContent=v?"Hice mis 15 min":"+1 tema estudiado";setHud()});
 /* lower sections */
 $("#aDate").textContent=TODAYC;
-$("#aDay").innerHTML=DAY.map(d=>`<div><i>${ic(d[2])}</i><span><small>${d[0]}</small><b>${d[1]}</b></span></div>`).join("");
-$("#aPend").innerHTML=PEND.map(p=>`<li><button type="button" data-done="¡Pendiente listo!" aria-pressed="false"><span>${p[0]}</span><em style="background:${PCOL[p[1]]}">${p[2]}</em></button></li>`).join("");
+$("#aDay").innerHTML=DAY.map(d=>`<div><i>${ic(d[2])}</i><span><small>${esc(d[0])}</small><b>${esc(d[1])}</b></span></div>`).join("");
+$("#aPend").innerHTML=PEND.map(p=>`<li><button type="button" data-done="¡Pendiente listo!" aria-pressed="false"><span>${esc(p[0])}</span><em style="background:${PCOL[p[1]]}">${esc(p[2])}</em></button></li>`).join("");
 $("#aQ").innerHTML=`${esc(QD[0])}<br><cite>${esc(QD[1])}</cite>`;
 $("#aMip").dataset.count=M.mip;
 $("#aActs").innerHTML=ACTS.map(([k,l,o])=>`<button type="button" data-open="${o}">${ic(k)}${l}</button>`).join("");

@@ -106,7 +106,7 @@ function init(){
   if(e.target.closest("#ptTheme")){const tb=document.getElementById("themeBtn");if(tb)tb.click();setTimeout(themeLbl,30)}});
  new MutationObserver(themeLbl).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",themeLbl);themeLbl();
- window.addEventListener("hashchange",()=>{if(location.hash.length<2&&CUR&&builtSig[CUR]!==sig())apply(CUR,true)});
+ {const back=()=>{if(location.hash.length<2&&CUR&&builtSig[CUR]!==sig())apply(CUR,true)};window.addEventListener("hashchange",back);window.addEventListener("popstate",back)}
  window.addEventListener("resize",()=>{const o=OPS.find(x=>x.id===CUR);if(RM&&o&&o.tick)o.tick(0);if(CUR)$$(".pt-name[data-fit]").forEach(e=>fit(e,1));const h=document.querySelector("header.hero h1");if(h&&h.style.overflowWrap)fit(h,1)});
  ajustes();applyName();
  apply(curDesign(),true);

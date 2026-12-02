@@ -724,6 +724,8 @@ Todo en español de México, con guías mexicanas (GPC, NOM) cuando aplique. ${t
     tickPomo();
   }
   window.Estudio={open,close,anking,examMat:e=>examMat(e),
+    /* hay algo a medias que se perdería al recargar (examen en curso o texto escrito) */
+    busy:()=>!!(exam&&!exam.done)||[...document.querySelectorAll("#estudio textarea")].some(t=>t.value.trim()),
     /* para «Qué repasar hoy» (repaso.js): los mismos mazos por materia que la pestaña Tarjetas */
     decks:()=>decks(),ready:()=>Promise.all([loadBank(),loadSRS()])};
   if(location.hash==="#mat-anking")anking();

@@ -52,6 +52,12 @@
     setInterval(()=>{reg.update().catch(()=>{});ask()},30*60e3);
   }).catch(()=>{});
   /* cuando entra un service worker nuevo, recarga una vez para que tome el control */
-  const hadController=!!sw.controller;let reloading=false;
-  sw.addEventListener("controllerchange",()=>{if(hadController&&!reloading){reloading=true;location.reload()}else ask()});
+  /* recién abierta se recarga sola; si ya la estás usando, pregunta (no se pierde un examen o caso a medias) */
+  const hadController=!!sw.controller,T0=Date.now();let reloading=false;
+  sw.addEventListener("controllerchange",()=>{
+    if(!hadController||reloading)return ask();
+    const busy=(()=>{try{return !!(window.Estudio&&Estudio.busy&&Estudio.busy())}catch(e){return false}})();
+    if(Date.now()-T0<10000&&!document.hidden&&!busy){reloading=true;location.reload()}
+    else toast("Hay una versión nueva del repositorio","Actualizar",()=>location.reload());
+  });
 })();

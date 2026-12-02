@@ -10,7 +10,7 @@
 (function(){
 if(window.__mn)return;
 var me=document.currentScript||document.querySelector("script[data-amb-g]");
-var PAGE=(me&&me.getAttribute("data-amb-p"))||(function(){var m=/(?:^|\/)((?:s\d|x)\/.+)$/.exec(location.pathname);return m?decodeURIComponent(m[1]):location.pathname})();
+var PAGE=(me&&me.getAttribute("data-amb-p"))||({"s6-infectologia":"s6/artefactos/infectologia.html","s6-salud-publica":"s6/artefactos/salud-publica.html"})[(me&&me.getAttribute("data-amb-g"))||""]||(function(){var m=/(?:^|\/)((?:s\d|x)\/.+)$/.exec(location.pathname);return m?decodeURIComponent(m[1]):location.pathname})();
 /* materia de cada página (para la carpeta de Obsidian) */
 var MAT={"s1/guias/anatomofisiologia.html":"Anatomofisiología","s1/guias/bioquimica.html":"Bioquímica Clínica","s1/guias/embriologia-genetica.html":"Embriología y Genética",
  "s1/guias/histologia.html":"Histología","s1/guias/simulacion-i.html":"Simulación I","s2/guias/anatomia-humana-i.html":"Anatomía Humana I",

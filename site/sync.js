@@ -57,10 +57,12 @@
     return out;
   }
   async function fileText(f){if(!f)return null;if(!f.truncated)return f.content;const r=await fetch(f.raw_url,{cache:"no-store"});if(!r.ok)throw new Error("GitHub raw "+r.status+" (archivo grande)");return r.text()}
-  async function readRemote(id){
-    const g=await gh("/gists/"+id),txt=await fileText(g.files&&g.files[FILE]);
-    if(txt==null)throw new Error("gist sin archivo");return unseal(txt);
+  async function readGist(path){
+    const g=await gh(path),txt=await fileText(g.files&&g.files[FILE]);
+    if(txt==null)throw new Error("gist sin archivo");
+    return {d:await unseal(txt),ver:g.history&&g.history[0]&&g.history[0].version||null};
   }
+  const readRemote=id=>readGist("/gists/"+id);
   /* conflicto (los dos aparatos cambiaron lo mismo): listas con id se juntan; el calendario junta exámenes y palomitas */
   function both(k,l,r,first,bv){
     try{
@@ -80,8 +82,28 @@
       if(Array.isArray(a)&&Array.isArray(b)&&a.concat(b).every(e=>e&&typeof e==="object"&&"id" in e))return JSON.stringify(byId(a,b,o));
       if(a&&b&&Array.isArray(a.items)&&Array.isArray(b.items))return JSON.stringify(Object.assign({},b,a,{items:byId(a.items,b.items,o&&o.items)}));
       if(a&&b&&Array.isArray(a.exams)&&Array.isArray(b.exams))return JSON.stringify(Object.assign({},b,a,{exams:byId(a.exams,b.exams,o&&o.exams),done:(()=>{const d=Object.assign({},b.done,a.done);if(o&&o.done)for(const x in o.done)if(!(a.done&&x in a.done)||!(b.done&&x in b.done))delete d[x];return d})(),tasks:byId(a.tasks||[],b.tasks||[],o&&o.tasks)}));
+      /* lo demás (subrayados, favoritos, casos, datos de la portada…): se junta por partes con la misma regla de tres bandas */
+      const isO=v=>v&&typeof v==="object"&&!Array.isArray(v);
+      if(isO(a)&&isO(b))return JSON.stringify(deep(a,b,isO(o)?o:null,first));
     }catch(e){}
     return first?r:l;
+  }
+  function deep(a,b,o,first){
+    const J=v=>v===undefined?undefined:JSON.stringify(v),isO=v=>v&&typeof v==="object"&&!Array.isArray(v),out={};
+    for(const k of new Set([...Object.keys(a),...Object.keys(b)])){
+      const va=a[k],vb=b[k],vo=o?o[k]:undefined,sa=J(va),sb=J(vb),so=J(vo);let v;
+      if(sa===sb)v=va;else if(o&&sa===so)v=vb;else if(o&&sb===so)v=va;
+      else if(va===undefined||vb===undefined)v=va===undefined?vb:va;
+      else if(isO(va)&&isO(vb))v=deep(va,vb,isO(vo)?vo:null,first);
+      else if(Array.isArray(va)&&Array.isArray(vb)){
+        const all=va.concat(vb),bo=Array.isArray(vo)?vo:null;
+        if(all.every(e=>e&&typeof e==="object"&&"id" in e)){const m=new Map();vb.forEach(e=>m.set(e.id,e));va.forEach(e=>m.set(e.id,e));if(bo){const hx=new Set(va.map(e=>e.id)),hy=new Set(vb.map(e=>e.id));for(const e of bo)if(e&&e.id!=null&&(!hx.has(e.id)||!hy.has(e.id)))m.delete(e.id)}v=[...m.values()]}
+        else if(all.every(e=>e===null||typeof e!=="object")){const ka=new Set(va.map(J)),kb=new Set(vb.map(J)),gone=new Set(bo?bo.map(J).filter(x=>!ka.has(x)||!kb.has(x)):[]),seen=new Set();v=[];for(const e of va.concat(vb)){const x=J(e);if(gone.has(x)||seen.has(x))continue;seen.add(x);v.push(e)}}
+        else v=first?vb:va;
+      }else v=first?vb:va;
+      if(v!==undefined)out[k]=v;
+    }
+    return out;
   }
   function merge(B,L,R,first){
     const out={},keys=new Set([...Object.keys(B),...Object.keys(L),...Object.keys(R)]);
@@ -128,20 +150,30 @@
         const g=await gh("/gists",{method:"POST",body:JSON.stringify({description:DESC,public:false,files})});
         set(GID,g.id);set(BASE,JSON.stringify(L));
       }else{
-        let R;
-        try{R=await readRemote(id)}
+        let R,ver=null;
+        try{const x=await readRemote(id);R=x.d;ver=x.ver}
         catch(e){
           if(/ 404$/.test(e.message)){del(GID);del(BASE);del(LCHK);busy=false;return sync(manual)}
           if(!e.nokey)throw e;
           R=null;warn="Tu otro aparato usa una clave distinta: pon la misma clave en los dos";
         }
-        const out=R?merge(base(),L,R,first):L;
-        const ch=[];
-        for(const k of Object.keys(L))if(!(k in out)){del(k);ch.push(k)}
-        for(const k in out)if(L[k]!==out[k]){set(k,out[k]);ch.push(k)}
-        /* el evento storage no llega a la ventana que escribe: se avisa a mano para que calendario, Estudio, Repaso… relean */
-        if(ch.length){changed=true;for(const k of ch){try{dispatchEvent(new StorageEvent("storage",{key:k,oldValue:L[k]==null?null:L[k],newValue:out[k]==null?null:out[k],url:location.href}))}catch(e){}}}
-        if(!R||!same(out,R))await gh("/gists/"+id,{method:"PATCH",body:JSON.stringify({files:{[FILE]:{content:await seal(out)}}})});
+        let out=R?merge(base(),L,R,first):L,cur=L;
+        for(let t=0;;t++){
+          const ch=[];
+          for(const k of Object.keys(cur))if(!(k in out)){del(k);ch.push(k)}
+          for(const k in out)if(cur[k]!==out[k]){set(k,out[k]);ch.push(k)}
+          /* el evento storage no llega a la ventana que escribe: se avisa a mano para que calendario, Estudio, Repaso… relean */
+          if(ch.length){changed=true;for(const k of ch){try{dispatchEvent(new StorageEvent("storage",{key:k,oldValue:cur[k]==null?null:cur[k],newValue:out[k]==null?null:out[k],url:location.href}))}catch(e){}}}
+          cur=out;
+          if(R&&same(out,R))break;
+          const res=await gh("/gists/"+id,{method:"PATCH",body:JSON.stringify({files:{[FILE]:{content:await seal(out)}}})});
+          /* si el otro aparato escribió entre que leímos y escribimos, lo acabamos de pisar: se recupera su versión y se junta */
+          const h=res&&res.history||[];
+          if(!R||!ver||!h[1]||h[1].version===ver||t>=3)break;
+          const R2=(await readGist("/gists/"+id+"/"+h[1].version)).d;
+          const m=merge(R,out,R2,false);
+          R=out;ver=h[0]&&h[0].version||null;out=m;
+        }
         set(BASE,JSON.stringify(out));
       }
       /* ya quedó la copia cifrada: se borran las copias viejas sin cifrar */
@@ -153,11 +185,16 @@
     busy=false;paint();
     if(again){again=false;sync()}
   }
+  /* lo que llega ya se aplicó (calendario, Estudio, Repaso… se repintan solos); recargar solo si recién abrió la app
+     y no hay nada a medias. En segundo plano no se recarga: el aviso sale al volver (antes se perdía un examen en curso). */
+  let later=false;
+  const midWork=()=>{try{return !!(window.Estudio&&Estudio.busy&&Estudio.busy())}catch(e){return false}};
   function arrived(){
-    const typing=document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-    if(Date.now()-T0<10000||document.hidden){location.reload();return}
-    toast("Llegaron cambios de tu otro aparato","Ver",()=>location.reload(),typing);
+    if(Date.now()-T0<10000&&!document.hidden&&!midWork()){location.reload();return}
+    if(document.hidden){later=true;return}
+    toast(midWork()?"Llegaron cambios de tu otro aparato (termina tu examen antes de verlos)":"Llegaron cambios de tu otro aparato","Ver",()=>location.reload());
   }
+  addEventListener("visibilitychange",()=>{if(!document.hidden&&later){later=false;arrived()}});
   function toast(msg,btn,fn){
     if(document.getElementById("syncToast"))return;
     const d=document.createElement("div");d.id="syncToast";

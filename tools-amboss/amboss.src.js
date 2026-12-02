@@ -75,6 +75,7 @@ function run(){
     var title=txt(h,cfg.t);if(!norm(title))return;
     h.__amb=1;var ctx=ctxOf(h),q=query(title,ctx),w=mk(q);
     if(window.__mn&&!cfg.abs)window.__mn.hook(w,h,norm(ctx)+" › "+norm(title),title.trim(),ctx.trim());
+    if(window.__voz&&!cfg.abs)window.__voz.hook(w,h,title,ctx);
     if(w.firstChild)place(h,w)});
   /* temas sin subtemas: un botón al final del tema */
   if(cfg.c)document.querySelectorAll(cfg.c[0][0]).forEach(function(box){
@@ -82,6 +83,7 @@ function run(){
     box.__amb=1;var tt=txt(t),nt=norm(tt),v=TAB[nt];seen[nt+" › "]=[tt.trim(),"",v==null?0:1];
     var w=mk(v==="-"?"":v||tt.trim());
     if(window.__mn&&!cfg.abs)window.__mn.hook(w,t,nt+" › ",tt.trim(),"");
+    if(window.__voz&&!cfg.abs)window.__voz.hook(w,t,tt,"");
     if(w.firstChild)box.appendChild(w)})}
 var css=document.createElement("style");
 css.textContent='.amb-w{display:flex;justify-content:flex-end;margin:12px 0 4px;clear:both}'+
@@ -98,6 +100,8 @@ css.textContent='.amb-w{display:flex;justify-content:flex-end;margin:12px 0 4px;
 (document.head||document.documentElement).appendChild(css);
 var tm=0;function sch(){clearTimeout(tm);tm=setTimeout(run,120)}
 window.__amb={seen:seen,run:run,q:query,norm:norm};
+/* Tablas rápidas (site/tablas.js): botón «Tablas» en la guía; solo carga su índice */
+if(!cfg.abs&&me&&me.src&&window.__mn&&!document.querySelector("script[data-tb-p]")){var ts=document.createElement("script");ts.src=me.src.replace(/amboss\.js(\?.*)?$/,"tablas.js");ts.setAttribute("data-tb-p",window.__mn.page);(document.body||document.documentElement).appendChild(ts)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(m[i].addedNodes.length){sch();return}}}).observe(document.documentElement,{childList:true,subtree:true});
 })();

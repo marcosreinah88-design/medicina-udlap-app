@@ -478,7 +478,10 @@ Todo en español de México, con guías mexicanas (GPC, NOM) cuando aplique. ${t
     let pool=allQs().filter(q=>sameMat(q.mat,mat)&&(!tema||q.t===tema));const pm=qprog();
     if(who==="ko")pool=pool.filter(q=>{const p=pm.get(q.id);return p&&p.ko>0&&p.last===0});
     pool=shuffle(pool.slice());if(who==="new")pool.sort((a,b)=>(pm.has(a.id)?1:0)-(pm.has(b.id)?1:0));
-    const qs=pool.slice(0,n).map(q=>{const order=shuffle(q.o.map((_,i)=>i));return Object.assign({},q,{order,ans:null})});
+    begin(pool.slice(0,n),per,now,tema);
+  }
+  function begin(list,per,now,tema){
+    const qs=list.map(q=>{const order=shuffle(q.o.map((_,i)=>i));return Object.assign({},q,{order,ans:null})});
     if(!qs.length)return;
     exam={qs,i:0,now,start:Date.now(),limit:per?per*qs.length:0,done:false,mat,tema};
     clearInterval(exTimer);exTimer=setInterval(()=>{if(!exam||exam.done){clearInterval(exTimer);return}
@@ -727,7 +730,13 @@ Todo en español de México, con guías mexicanas (GPC, NOM) cuando aplique. ${t
     /* hay algo a medias que se perdería al recargar (examen en curso o texto escrito) */
     busy:()=>!!(exam&&!exam.done)||[...document.querySelectorAll("#estudio textarea")].some(t=>t.value.trim()),
     /* para «Qué repasar hoy» (repaso.js): los mismos mazos por materia que la pestaña Tarjetas */
-    decks:()=>decks(),ready:()=>Promise.all([loadBank(),loadSRS()])};
+    decks:()=>decks(),ready:()=>Promise.all([loadBank(),loadSRS()]),
+    /* para «Repaso de hoy» y «Mi progreso»: tus preguntas contestadas (con tema) y las que fallaste la última vez */
+    preguntas:()=>loadBank().then(()=>{const pm=qprog();return allQs().filter(q=>pm.has(q.id)).map(q=>{const p=pm.get(q.id);return {id:q.id,mat:q.mat,gid:q.gid||"",t:q.t||"",ok:p.ok||0,ko:p.ko||0,last:p.last,u:p.u||""}})}),
+    /* abre Estudio con un examen corto (modo estudio, sin reloj) de las preguntas que fallaste; mat vacío = todas */
+    repasarFalladas:(m,n)=>{window.__fromHome=null;tab="examen";set(K.tab,tab);exam=null;clearInterval(exTimer);
+      const run=()=>loadBank().then(()=>{mat=m||"";const pm=qprog(),f=allQs().filter(q=>sameMat(q.mat,mat)&&(p=>p&&p.ko>0&&p.last===0)(pm.get(q.id)));begin(shuffle(f).slice(0,n||10),0,true,"");render()});
+      if(location.hash==="#estudio"&&ready&&!$("#estudio").hidden)run();else{location.hash="estudio";setTimeout(run,30)}}};
   if(location.hash==="#mat-anking")anking();
   /* AnKing vive dentro de Estudio: en la app no hace falta su propio botón en la portada (el artefacto, sin Estudio, lo conserva) */
   {const ak=document.getElementById("akBtn");if(ak)ak.remove()}

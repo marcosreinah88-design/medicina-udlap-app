@@ -1,9 +1,12 @@
-/* Medicina UDLAP · «Qué repasar hoy»: junta las tarjetas que te tocan hoy de TODAS las materias
+/* Medicina UDLAP · «Repaso de hoy»: junta lo que te toca hoy de TODAS las materias: tarjetas que vencen,
+   preguntas que fallaste (Estudio y Examen de Gastro) y casos pendientes (casos de las guías y Simulador de Gastro),
+   con una meta diaria corta. Antes «Qué repasar hoy»: las tarjetas
    (tarjetas de tus guías, tus tarjetas de Anki, las que hiciste tú y AnKing si ya pusiste su clave)
    y deja repasarlas seguidas o materia por materia.
    - Usa el mismo programador estilo Anki (anki/srs.js): el avance es el mismo que en cada guía, en su página
      de materia y en Estudio, y viaja Mac ↔ cel con sync.js (carrera-anki-*, carrera-repaso, carrera-srs-*).
-   - Ajustes propios en carrera-repaso-hoy ({nuevas, anking}); también se sincronizan.
+   - Ajustes propios en carrera-repaso-hoy ({nuevas, anking, meta, dia}); días con meta cumplida en carrera-metas
+     ({"aaaa-mm-dd":1}); los dos se sincronizan (se juntan por partes).
    - En la app toma los mazos de Estudio (Estudio.decks); en el artefacto (sin Estudio) arma los mazos
      con anki/<materia>.json (lista ANKI de abajo; la regenera tools-repaso/patch_repaso.py).
    - Ruta #repaso; tarjeta «Repaso de hoy» en «Tu día» de la portada. Respeta modo oscuro y Reducir movimiento. */
@@ -25,7 +28,9 @@
   const DIAS=["dom","lun","mar","mié","jue","vie","sáb"],MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
   const DAY=864e5;
   const CFGK="carrera-repaso-hoy",CK="carrera-anking-clave";
-  const cfg=()=>Object.assign({nuevas:10,anking:true},J(CFGK,{}));
+  const cfg=()=>Object.assign({nuevas:10,anking:true,meta:1},J(CFGK,{}));
+  /* meta diaria corta: cuánto de cada cosa (sin pasarse de lo que de verdad tienes pendiente) */
+  const MK="carrera-metas",METAS={1:{n:"Corta",t:20,p:5,c:1},2:{n:"Normal",t:50,p:10,c:2},3:{n:"Larga",t:100,p:20,c:3}};
   const setCfg=o=>S(CFGK,Object.assign(cfg(),o));
   const hasKey=()=>!!(get(CK)||"").trim();
 
@@ -149,6 +154,70 @@
     return f;
   }
 
+  /* ===== preguntas falladas y casos pendientes ===== */
+  let PQ=null,pqP=null;
+  function loadPQ(){/* en la app: tus preguntas de Estudio (el artefacto no tiene Estudio) */
+    if(!(window.Estudio&&Estudio.preguntas))return Promise.resolve(null);
+    return pqP||(pqP=Estudio.preguntas().then(l=>PQ=l).catch(()=>null).then(x=>{pqP=null;return x}));
+  }
+  const gName=g=>{try{const x=(typeof G!=="undefined"?G:[]).find(y=>y.id===g);if(x)return x.title}catch(e){}return g};
+  const live=(o,r)=>r&&(r.u||0)>=((o&&o.z)||0);
+  function pend(){
+    const preg=[],casos=[];
+    if(PQ){const by=new Map();for(const q of PQ)if(q.last===0&&q.ko>0)by.set(q.mat,(by.get(q.mat)||0)+1);
+      [...by].sort((a,b)=>b[1]-a[1]).forEach(([m,n])=>preg.push({k:"es",mat:m,n,label:m||"Sin materia",sub:"Estudio · modo examen"}))}
+    const ex=J("examen-gastro-dxtx-mem-v1",{})||{};let f=0;for(const id in ex.p||{}){const r=ex.p[id];if(live(ex,r)&&r.l===0)f++}
+    if(f)preg.push({k:"egx",n:f,label:"Examen de Gastro",sub:"Diagnóstico, clasificación y tratamiento"});
+    const cc=J("carrera-casos",{})||{};
+    for(const g in cc){let n=0;for(const id in cc[g]||{}){const x=cc[g][id];if(Array.isArray(x)&&x[1]&&!x[2])n++}if(n)casos.push({k:"cc",g,n,label:gName(g),sub:"Casos clínicos de la guía"})}
+    const sm=J("sim-gastro-final-v1",{})||{};let fs=0;for(const id in sm.p||{}){const r=sm.p[id];if(live(sm,r)&&r.l!=null&&r.l<85)fs++}
+    if(fs)casos.push({k:"sim",n:fs,label:"Simulador de casos de Gastro",sub:"Casos por pasos que fallaste"});
+    return {preg,casos,np:preg.reduce((a,x)=>a+x.n,0),nc:casos.reduce((a,x)=>a+x.n,0)};
+  }
+  /* lo que ya hiciste hoy (cuenta para la meta) */
+  function doneToday(){
+    const D=(J("carrera-srs-dias",{})||{}).d||{},dk=window.SRS?SRS.dayKey(Date.now()):ymd(new Date());let t=0;
+    for(const m in D[dk]||{}){const r=D[dk][m]||[];t+=(r[0]||0)+(r[1]||0)+(r[2]||0)+(r[3]||0)}
+    const td=ymd(new Date()),z=new Date();z.setHours(0,0,0,0);const ms0=+z;let p=0,c=0;
+    const qp=J("carrera-preguntas-prog",{})||{};(Array.isArray(qp.items)?qp.items:[]).forEach(x=>{if(x&&x.u===td)p++});
+    const ex=J("examen-gastro-dxtx-mem-v1",{})||{};for(const id in ex.p||{})if((ex.p[id]&&ex.p[id].u||0)>=ms0)p++;
+    const cc=J("carrera-casos",{})||{};for(const g in cc)for(const id in cc[g]||{}){const x=cc[g][id];if(Array.isArray(x)&&(x[3]||0)>=ms0)c++}
+    const sm=J("sim-gastro-final-v1",{})||{};for(const id in sm.p||{})if((sm.p[id]&&sm.p[id].u||0)>=ms0)c++;
+    return {t,p,c};
+  }
+  /* la meta del día se fija la primera vez que se calcula (con todo cargado) y ya no se mueve aunque vayas avanzando */
+  function goal(P){
+    const c=cfg(),L=METAS[c.meta];if(!L)return null;
+    const td=ymd(new Date()),g=c.dia;
+    if(g&&g.d===td&&g.m===c.meta)return g;
+    const d=doneToday(),T=tot(),x={d:td,m:c.meta,t:Math.min(L.t,d.t+T.r+T.l+Math.min(c.nuevas,T.n)),p:Math.min(L.p,d.p+P.np),c:Math.min(L.c,d.c+P.nc)};
+    if(loaded&&(PQ||!(window.Estudio&&Estudio.preguntas)))setCfg({dia:x});
+    return x;
+  }
+  function metaState(){
+    const P=pend(),g=goal(P),d=doneToday();if(!g)return {P,d,g:null,pct:0};
+    const parts=[["t",g.t],["p",g.p],["c",g.c]].filter(x=>x[1]>0);
+    const pct=parts.length?Math.round(100*parts.reduce((a,[k,v])=>a+Math.min(1,d[k]/v),0)/parts.length):100;
+    if(pct>=100&&parts.length){const m=J(MK,{})||{};if(!m[g.d]){m[g.d]=1;S(MK,m)}}
+    return {P,d,g,pct,parts:parts.length};
+  }
+  function openCasos(g){
+    try{sessionStorage.setItem("carrera-casos-abrir",g+":fallados")}catch(e){}
+    goHome();setTimeout(()=>{if(typeof go==="function")go("guia-"+g)},30);
+    /* si la guía ya estaba abierta (no vuelve a cargar), se le pide directo */
+    let n=0;const t=setInterval(()=>{n++;
+      const f=[...document.querySelectorAll("iframe")].find(x=>{try{return x.contentWindow&&x.contentWindow.Casos&&x.contentWindow.document.querySelector('script[data-cc="'+g+'"]')}catch(e){return false}});
+      if(f&&f.offsetParent!==null){clearInterval(t);try{sessionStorage.removeItem("carrera-casos-abrir")}catch(e){}f.contentWindow.Casos.open("fallados")}
+      else if(n>40)clearInterval(t)},250);
+  }
+  function act(x){
+    if(x.k==="es"&&window.Estudio&&Estudio.repasarFalladas){close();Estudio.repasarFalladas(x.mat,10);return}
+    if(x.k==="egx"){goHome();setTimeout(()=>go("mat-examen-gastro-dx-tx"),30);return}
+    if(x.k==="sim"){goHome();setTimeout(()=>go("mat-simulador-casos-gastro"),30);return}
+    if(x.k==="cc")openCasos(x.g);
+  }
+  const ring=(p,sz)=>{const r=16,c=2*Math.PI*r;return `<svg class="rp-ring" viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="20" cy="20" r="${r}" class="tk"/><circle cx="20" cy="20" r="${r}" class="vl" stroke-dasharray="${(c*Math.min(100,p)/100).toFixed(1)} ${c.toFixed(1)}"/></svg>`};
+
   /* ===== estilos (usa los colores de la portada: verde/naranja UDLAP y su modo oscuro) ===== */
   const CSS=`
 #repaso .rp-hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
@@ -203,25 +272,56 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #repaso .rp-c .n{color:#93b4ff;background:rgba(147,180,255,.12)}:root:not([data-theme="light"]) #repaso .rp-c .l{color:#ffb38a;background:rgba(255,179,138,.12)}:root:not([data-theme="light"]) #repaso .rp-c .r{color:#7cf0b6;background:rgba(124,240,182,.12)}}
 @media (max-width:760px){#repaso .rp-grid{grid-template-columns:minmax(0,1fr)}#repaso .rp-big{font-size:2.8rem}#repaso .rp-go .cbtn{flex:1}}
 @media (max-width:420px){#repaso .rp-c span{min-width:28px;padding:3px 4px;font-size:.74rem}}
+#repaso .rp-meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 20px;align-items:center}
+#repaso .rp-mring{position:relative;width:96px;height:96px}
+#repaso .rp-mring b{position:absolute;inset:0;display:grid;place-items:center;font:900 1.35rem var(--f-display);font-stretch:80%}
+.rp-ring{transform:rotate(-90deg)}.rp-ring circle{fill:none;stroke-width:5;stroke-linecap:round}.rp-ring .tk{stroke:color-mix(in srgb,var(--line) 80%,transparent)}.rp-ring .vl{stroke:var(--orange);transition:stroke-dasharray .5s ease}
+.rp-ring.ok .vl,.rp-done .rp-ring .vl{stroke:var(--green-3,#0a7a55)}
+#repaso .rp-mrows{display:grid;gap:8px}
+#repaso .rp-mr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:.88rem}
+#repaso .rp-mr span{font-weight:700}#repaso .rp-mr em{font-style:normal;font:700 .78rem var(--f-mono);color:var(--muted)}
+#repaso .rp-mr i{grid-column:1/-1;height:6px;border-radius:9px;background:color-mix(in srgb,var(--line) 80%,transparent);overflow:hidden}
+#repaso .rp-mr i u{display:block;height:100%;background:var(--orange);border-radius:9px}#repaso .rp-mr.ok i u{background:var(--green-3,#0a7a55)}
+#repaso .rp-mh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted)}
+#repaso .rp-lv{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+#repaso .rp-lv button{border:0;background:transparent;color:var(--ink);font:700 .76rem var(--f-display);padding:5px 10px;cursor:pointer}
+#repaso .rp-lv button[aria-pressed="true"]{background:var(--green-3,#0a7a55);color:#fff}
+#repaso .rp-wk{display:flex;gap:5px}#repaso .rp-wk span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);font:700 .62rem var(--f-mono);color:var(--muted)}
+#repaso .rp-wk span.y{background:var(--green-3,#0a7a55);border-color:var(--green-3,#0a7a55);color:#fff}#repaso .rp-wk span.td{border-color:var(--orange)}
+#repaso .rp-px{display:grid;gap:6px}
+#repaso .rp-px button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:9px 12px;font:inherit;cursor:pointer}
+#repaso .rp-px button:hover{border-color:color-mix(in srgb,var(--orange) 50%,var(--line))}
+#repaso .rp-px button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+#repaso .rp-px b{flex:none;min-width:34px;text-align:center;border-radius:8px;padding:3px 6px;font:800 .8rem var(--f-mono);color:#b42318;background:rgba(180,35,24,.09)}
+#repaso .rp-px span{flex:1;min-width:0}#repaso .rp-px span strong{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#repaso .rp-px small{display:block;font-size:.74rem;color:var(--muted)}
+#repaso .rp-px i{font-style:normal;font-weight:800;color:var(--orange-2,var(--orange))}
+#repaso .ccard+.ccard{margin-top:18px}
+#repaso .rp-grid{margin-top:18px}
+:root[data-theme="dark"] #repaso .rp-px b{color:#f2988f;background:rgba(242,152,143,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #repaso .rp-px b{color:#f2988f;background:rgba(242,152,143,.12)}}
+@media (max-width:480px){#repaso .rp-meta{grid-template-columns:minmax(0,1fr)}#repaso .rp-mring{margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.rp-ring .vl{transition:none}}
 /* tarjeta en «Tu día» de la portada */
 .rp-strip{display:flex;gap:12px;align-items:center;margin-top:10px;padding:10px 14px;border-radius:16px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--orange) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--orange) 35%,var(--line));transition:background .15s,border-color .15s}
 .rp-strip:hover{background:color-mix(in srgb,var(--orange) 14%,var(--paper));border-color:var(--orange)}
 .rp-strip:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.rp-strip .rp-sr{flex:none;position:relative;width:46px;height:46px}.rp-strip .rp-sr svg{position:absolute;inset:0;width:100%;height:100%}
+.rp-strip .rp-sr b{position:absolute;inset:0;display:grid;place-items:center;font:900 .72rem var(--f-mono);color:var(--ink)}
 .rp-strip>b{flex:none;min-width:46px;height:46px;padding:0 6px;border-radius:12px;display:grid;place-items:center;font:900 1.4rem/1 var(--f-display);font-stretch:80%;background:var(--orange);color:#fff}
 .rp-strip.ok>b{background:linear-gradient(150deg,var(--green-3),var(--green-2))}
-.rp-strip>span{flex:1;min-width:0}
+.rp-strip>span:not(.rp-sr){flex:1;min-width:0}
 .rp-strip small{display:block;font:700 .6rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .rp-strip em{display:block;margin-top:2px;font-style:normal;font-weight:700;font-size:.9rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rp-strip i{flex:none;font-style:normal;font:800 .82rem var(--f-display);color:var(--orange-2,var(--orange));white-space:nowrap}
 .rp-strip.solo{max-width:1100px;margin:14px auto 0}
-@media (max-width:560px){.rp-strip{padding:9px;gap:9px;border-radius:14px}.rp-strip>b{min-width:38px;height:38px;font-size:1.15rem;border-radius:10px}.rp-strip em{font-size:.8rem}.rp-strip i span{display:none}}
+@media (max-width:560px){.rp-strip .rp-sr{width:38px;height:38px}.rp-strip{padding:9px;gap:9px;border-radius:14px}.rp-strip>b{min-width:38px;height:38px;font-size:1.15rem;border-radius:10px}.rp-strip em{font-size:.8rem}.rp-strip i span{display:none}}
 @media (prefers-reduced-motion:no-preference){#repaso:not([hidden]) .cal-body>.in{animation:rpIn .28s ease-out}@keyframes rpIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
 @media (prefers-reduced-motion:reduce){.rp-strip{transition:none}}
 `;
   const ICO=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/><path d="M7 13l2.5 2.5L14 11"/></svg>`;
   const html=`<div class="cal" id="repaso" hidden role="dialog" aria-modal="true" aria-labelledby="rpTtl">
   <div class="vbar gut"><a class="vbtn" href="#" id="rpBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">Inicio</span></a>
-    <div class="ttl" id="rpTtl">${ICO}Qué repasar hoy</div></div>
+    <div class="ttl" id="rpTtl">${ICO}Repaso de hoy</div></div>
   <div class="cal-body gut"><div class="in" id="rpIn"></div></div></div>`;
 
   /* ===== pantalla ===== */
@@ -239,9 +339,9 @@
   function open(){
     mount();if(!$("#repaso").hidden)return;
     lastY=window.scrollY;mode="list";
-    $("#repaso").hidden=false;document.documentElement.style.overflow="hidden";document.title="Qué repasar hoy · Carrera de Medicina";
+    $("#repaso").hidden=false;document.documentElement.style.overflow="hidden";document.title="Repaso de hoy · Carrera de Medicina";
     if(window.SRS)SRS.reloadAll();
-    compute();draw();load().then(draw);
+    compute();draw();load().then(draw);loadPQ().then(draw);
   }
   function close(){
     if(!ready||$("#repaso").hidden)return;
@@ -263,23 +363,43 @@
     let grp=null;const list=act.map(x=>{let h="";const g=x.e?"Con examen pronto":x.d.group;if(g!==grp){grp=g;h=`<p class="rp-g">${esc(g)}</p>`}return h+row(x)}).join("");
     box.innerHTML=`<section class="gr-hero"><div class="rp-hero"><div class="rp-hi">
         <p class="gh-kick">${DIAS[now.getDay()]} ${now.getDate()} de ${MESES[now.getMonth()]} · todas tus materias</p>
-        <div class="rp-big">${nf(due)}</div>
-        <p class="rp-sub">${due?`${pl(due,"tarjeta te toca","tarjetas te tocan")} hoy en <b>${T.m}</b> ${pl(T.m,"materia","materias")}${T.l?` (${nf(T.l)} aprendiendo)`:""}. Con ${nNew?nNew+" nuevas":"0 nuevas"}: ≈ <b>${mins(due+nNew)}</b>.`:"Vas al día: hoy no vence nada."+(T.n?` Puedes adelantar con nuevas.`:"")}</p></div>
+        <div class="rp-big">${nf(due)}<small style="font-size:.4em;font-stretch:100%;letter-spacing:0;margin-left:8px">${pl(due,"tarjeta","tarjetas")}</small></div>
+        <p class="rp-sub">${due?`${pl(due,"tarjeta te toca","tarjetas te tocan")} hoy en <b>${T.m}</b> ${pl(T.m,"materia","materias")}${T.l?` (${nf(T.l)} aprendiendo)`:""}. Con ${nNew?nNew+" nuevas":"0 nuevas"}: ≈ <b>${mins(due+nNew)}</b>.`:"Vas al día: hoy no vence nada."+(T.n?` Puedes adelantar con nuevas.`:"")}${(()=>{const P=pend(),x=[];if(P.np)x.push(`<b>${P.np}</b> ${pl(P.np,"pregunta fallada","preguntas falladas")}`);if(P.nc)x.push(`<b>${P.nc}</b> ${pl(P.nc,"caso pendiente","casos pendientes")}`);return x.length?" Además: "+x.join(" y ")+".":""})()}</p></div>
       <div class="rp-go"><button class="cbtn" type="button" data-rp="all" ${due+nNew?"":"disabled"}>Repasar todo seguido</button></div></div>
       <div class="rp-opts"><span>Nuevas mezcladas<span class="rp-seg" role="group" aria-label="Nuevas mezcladas">${[0,10,20,50].map(v=>`<button type="button" data-rp="new" data-v="${v}" aria-pressed="${v===c.nuevas}">${v}</button>`).join("")}</span></span>
         ${keyed?`<label class="rp-tg"><input type="checkbox" data-rp="ak" ${c.anking?"checked":""}>Incluir AnKing</label>`:""}</div></section>
       ${exR.length?`<p class="rp-ex"><b>Examen pronto:</b> ${exR.slice(0,3).map(x=>`${esc(x.d.name)} (${x.ed===0?"hoy":x.ed===1?"mañana":"en "+x.ed+" días"})`).join(", ")}. Sus tarjetas salen primero en la lista.</p>`:""}
-      <div class="rp-grid"><section class="ccard"><h3>Por materia <small>toca una para repasar solo esa</small></h3>
+      ${metaCard()}
+      <div class="rp-grid"><div><section class="ccard"><h3>Tarjetas por materia <small>toca una para repasar solo esa</small></h3>
         <div class="rp-leg"><span><i style="background:#15803d"></i>Por repasar</span><span><i style="background:#c2410c"></i>Aprendiendo</span><span><i style="background:#2563eb"></i>Nuevas disponibles</span></div>
         <div class="rp-list">${list||`<p class="rp-msg">Nada vence hoy. ¡Bien!</p>`}</div>
-        ${idle.length?`<details class="rp-ok"><summary>Al día (${idle.length} ${pl(idle.length,"mazo","mazos")})</summary><div class="rp-list">${idle.map(row).join("")}</div></details>`:""}</section>
-      <section class="ccard"><h3>Próximos 7 días</h3>
+        ${idle.length?`<details class="rp-ok"><summary>Al día (${idle.length} ${pl(idle.length,"mazo","mazos")})</summary><div class="rp-list">${idle.map(row).join("")}</div></details>`:""}</section></div>
+      <div>${pxCard("Preguntas que fallaste","preg")}${pxCard("Casos pendientes","casos")}<section class="ccard"><h3>Próximos 7 días</h3>
         <div class="rp-fc" role="img" aria-label="Repasos de los próximos 7 días">${fc.map((v,i)=>{const d=new Date(SRS.dayStart(Date.now())+(i+1)*DAY+12*36e5);/* mismo día del SRS (cambia a las 4 a. m.) que las cuentas */return `<div><b>${v}</b><i style="height:${Math.round(v/fmx*80)}%"></i>${i===0?"mañ":DIAS[d.getDay()]}</div>`}).join("")}</div>
         <p class="rp-note">Cuántas tarjetas ya vistas te tocan cada día (sin contar las nuevas que agregues). Repasar hoy evita que se junten.</p>
-        <p class="rp-note">Es el mismo avance que en cada guía${window.Estudio?" y en Estudio":""}: lo que repases aquí cuenta allá y se sincroniza con tus otros aparatos.${keyed?"":` Para sumar AnKing, abre su mazo una vez y pon la clave.`}</p></section></div>`;
+        <p class="rp-note">Es el mismo avance que en cada guía${window.Estudio?" y en Estudio":""}: lo que repases aquí cuenta allá y se sincroniza con tus otros aparatos.${keyed?"":` Para sumar AnKing, abre su mazo una vez y pon la clave.`}</p></section></div></div>`;
+  }
+  function metaCard(){
+    const M=metaState(),c=cfg(),td=ymd(new Date()),mk=J(MK,{})||{};
+    const lv=`<span class="rp-lv" role="group" aria-label="Tamaño de la meta">${[[1,"Corta"],[2,"Normal"],[3,"Larga"],[0,"Sin meta"]].map(([v,l])=>`<button type="button" data-rp="meta" data-v="${v}" aria-pressed="${v===c.meta}">${l}</button>`).join("")}</span>`;
+    const wk=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=ymd(d);return `<span class="${mk[k]?"y":""}${k===td?" td":""}" title="${mk[k]?"Meta cumplida":"Sin meta cumplida"} · ${DIAS[d.getDay()]} ${d.getDate()}">${DIAS[d.getDay()][0].toUpperCase()}</span>`}).join("");
+    if(!M.g)return `<section class="ccard"><h3>Meta de hoy <small>apagada</small></h3><div class="rp-mh" style="margin-top:0;border-top:0;padding-top:0"><span>Una meta corta te ayuda a no dejar que se junte el repaso.</span>${lv}</div></section>`;
+    const g=M.g,d=M.d,rowM=(k,l,u)=>g[k]>0?`<div class="rp-mr${d[k]>=g[k]?" ok":""}"><span>${l}</span><em>${Math.min(d[k],g[k])}/${g[k]} ${u}</em><i><u style="width:${Math.round(100*Math.min(1,d[k]/g[k]))}%"></u></i></div>`:"";
+    const rows=rowM("t","Tarjetas","repasos")+rowM("p","Preguntas que fallaste","contestadas")+rowM("c","Casos pendientes","resueltos");
+    return `<section class="ccard${M.pct>=100?" rp-done":""}"><h3>Meta de hoy <small>${METAS[c.meta].n.toLowerCase()} · ${M.pct>=100?"¡cumplida!":"sin pasarte de lo que tienes pendiente"}</small></h3>
+      <div class="rp-meta"><div class="rp-mring">${ring(M.pct,96)}<b>${M.pct}%</b></div><div class="rp-mrows">${rows||`<p class="rp-note" style="margin:0">Hoy no tienes nada pendiente: la meta ya está cumplida.</p>`}</div></div>
+      <div class="rp-mh"><span>Últimos 7 días</span><span class="rp-wk">${wk}</span>${lv}</div></section>`;
+  }
+  function pxCard(t,k){
+    const P=pend(),l=P[k];
+    if(!l.length)return k==="preg"&&window.Estudio&&!PQ?`<section class="ccard"><h3>${t}</h3><p class="rp-note" style="margin:0">Revisando tus preguntas…</p></section>`:"";
+    return `<section class="ccard"><h3>${t} <small>${nf(k==="preg"?P.np:P.nc)}</small></h3><div class="rp-px">${l.map((x,i)=>`<button type="button" data-px="${k}:${i}"><b>${x.n}</b><span><strong>${esc(x.label)}</strong><small>${esc(x.sub)}</small></span><i>›</i></button>`).join("")}</div>
+      <p class="rp-note">${k==="preg"?"Te pongo de nuevo las que fallaste la última vez (con la respuesta al momento).":"Se abren directo los casos que fallaste."}</p></section>`;
   }
   async function onClick(ev){
+    const px=ev.target.closest("[data-px]");if(px){const [k,i]=px.dataset.px.split(":"),x=pend()[k][+i];if(x)act(x);return}
     const b=ev.target.closest("[data-rp],[data-deck]");if(!b)return;
+    if(b.dataset.rp==="meta"){const v=+b.dataset.v;setCfg({meta:v});draw();paintStrip();return}
     if(b.dataset.rp==="new"){setCfg({nuevas:+b.dataset.v});draw();return}
     if(b.dataset.rp==="all"){startAll();return}
     if(b.dataset.deck){const x=ROWS.find(r=>r.d.id===b.dataset.deck);if(x)startDeck(x.d)}
@@ -297,7 +417,7 @@
     if(d.ak&&!d.cards){if(!await needAK([{d}]))return;d=AKS.find(x=>x.id===d.id);if(!d)return}
     const h=host("");
     rv=SRS.reviewer(h,{title:()=>d.name,cards:d.cards,ids:d.ids,newLim:d.newLim,revLim:d.revLim,setLim:o=>d.setLim&&d.setLim(o),shuffleNew:!!d.ak,
-      onBack:toList,back:"Qué repasar hoy"});
+      onBack:toList,back:"Repaso de hoy"});
     if(SRS.deckCounts(d).r+SRS.deckCounts(d).l+SRS.deckCounts(d).n)rv.study();
   }
   async function startAll(){
@@ -312,7 +432,7 @@
     if(!list.length){toList();return}
     const h=host("");
     rv=SRS.reviewer(h,{title:()=>"Todo lo de hoy",cards:()=>list,ids:[...ids],newLim:()=>99999,revLim:()=>99999,setLim:()=>{},shuffleNew:true,
-      onBack:toList,back:"Qué repasar hoy"});
+      onBack:toList,back:"Repaso de hoy"});
     rv.study();
   }
 
@@ -321,7 +441,7 @@
   function strip(){
     clearTimeout(stripT);
     stripT=setTimeout(()=>{
-      if(!loaded){load().then(paintStrip);return}
+      if(!loaded){load().then(paintStrip);loadPQ().then(paintStrip);return}
       if(window.SRS)SRS.reloadAll();compute();paintStrip();
     },loaded?60:1200);
   }
@@ -334,10 +454,12 @@
       else{const band=document.querySelector("section.band");if(!band)return;a.classList.add("solo");band.insertAdjacentElement("afterend",a)}
     }
     if(!loaded){a.innerHTML=`<b>…</b><span><small>Repaso de hoy</small><em>Juntando tus tarjetas…</em></span>`;return}
-    const T=tot(),due=T.r+T.l,top=ROWS.filter(x=>x.due).slice(0,3).map(x=>x.d.name);
-    a.classList.toggle("ok",!due);
-    a.innerHTML=`<b>${due>999?Math.round(due/100)/10+"k":due}</b><span><small>Repaso de hoy · todas las materias</small><em>${due?`${nf(due)} ${pl(due,"tarjeta","tarjetas")} en ${T.m} ${pl(T.m,"materia","materias")} · ≈ ${mins(due)}${top.length?" · "+esc(top.join(", ")):""}`:`Vas al día${T.n?` · ${nf(T.n)} nuevas disponibles`:""}`}</em></span><i><span>${due?"Repasar":"Ver"} </span>›</i>`;
-    a.setAttribute("aria-label",due?`Repaso de hoy: ${due} tarjetas en ${T.m} materias`:"Repaso de hoy: vas al día");
+    const T=tot(),due=T.r+T.l,top=ROWS.filter(x=>x.due).slice(0,3).map(x=>x.d.name),M=metaState(),P=M.P,all=due+P.np+P.nc;
+    const bits=[];if(due)bits.push(`${nf(due)} ${pl(due,"tarjeta","tarjetas")}`);if(P.np)bits.push(`${P.np} ${pl(P.np,"pregunta fallada","preguntas falladas")}`);if(P.nc)bits.push(`${P.nc} ${pl(P.nc,"caso","casos")}`);
+    a.classList.toggle("ok",!all);
+    a.innerHTML=(M.g?`<span class="rp-sr">${ring(M.pct,46).replace('class="rp-ring"','class="rp-ring'+(M.pct>=100?" ok":"")+'"')}<b>${M.pct>=100?"✓":M.pct+"%"}</b></span>`:`<b>${all>999?Math.round(all/100)/10+"k":all}</b>`)+
+      `<span><small>Repaso de hoy${M.g?" · meta "+METAS[cfg().meta].n.toLowerCase()+(M.pct>=100?" cumplida":""):" · todas las materias"}</small><em>${all?bits.join(" · ")+(due?` · ≈ ${mins(due)}`:"")+(top.length&&!P.np&&!P.nc?" · "+esc(top.join(", ")):""):`Vas al día${T.n?` · ${nf(T.n)} nuevas disponibles`:""}`}</em></span><i><span>${all?"Repasar":"Ver"} </span>›</i>`;
+    a.setAttribute("aria-label",all?`Repaso de hoy: ${bits.join(", ")}`+(M.g?`; meta al ${M.pct}%`:""):"Repaso de hoy: vas al día");
   }
 
   /* ===== ruta y arranque ===== */
@@ -349,10 +471,13 @@
   }
   addEventListener("hashchange",route);addEventListener("popstate",route);
   /* lo que llega de tus otros aparatos (sync.js) o de otra pestaña */
-  addEventListener("storage",ev=>{if(!ev.key||!/^carrera-(anki-|repaso|srs-|calendario|anking-clave|estudio-ajustes)/.test(ev.key))return;
+  addEventListener("storage",ev=>{if(!ev.key||!/^(carrera-(anki-|repaso|srs-|calendario|anking-clave|estudio-ajustes|preguntas-prog|casos|metas)|examen-gastro-dxtx-mem|sim-gastro-final)/.test(ev.key))return;
+    if(ev.key==="carrera-preguntas-prog"){PQ=null;loadPQ().then(()=>{paintStrip();draw()})}
     if(ev.key===CK){AKD=null;akP=null}
     if(window.SRS)SRS.reloadAll();if(loaded){compute();paintStrip();draw()}});
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&loaded){if(window.SRS)SRS.reloadAll();compute();paintStrip();draw()}});
-  window.Repaso={open,close,refresh:()=>{if(window.SRS)SRS.reloadAll();compute();paintStrip();draw()}};
+  window.Repaso={open,close,refresh:()=>{if(window.SRS)SRS.reloadAll();compute();paintStrip();draw()},
+    /* para «Mi progreso» */
+    pend:()=>loadPQ().then(pend),metas:()=>J(MK,{})||{},openCasos,act};
   if(document.readyState==="loading")addEventListener("DOMContentLoaded",boot);else boot();
 })();

@@ -24,8 +24,8 @@ def tag(f,g):
     if f.startswith('s6/artefactos/'):
         # el anaquel de 6º abre sus artefactos como srcdoc (ruta base = s6/), igual que anki.js
         return ('<script data-amb>(function(){var s=document.createElement("script");s.src=(location.protocol==="about:"?"../":"../../")+"amboss.js";'
-                f's.setAttribute("data-amb-g","{g}");document.body.appendChild(s)}})()</script><!--amboss-->')
-    return f'<script src="{"../"*f.count("/")}amboss.js" data-amb-g="{g}" defer></script><!--amboss-->'
+                f's.setAttribute("data-amb-g","{g}");s.setAttribute("data-amb-p","{f}");document.body.appendChild(s)}})()</script><!--amboss-->')
+    return f'<script src="{"../"*f.count("/")}amboss.js" data-amb-g="{g}" data-amb-p="{f}" defer></script><!--amboss-->'
 n=0
 for f,g in PAGES.items():
     p=os.path.join(SITE,f)

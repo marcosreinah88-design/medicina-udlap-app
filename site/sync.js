@@ -3,6 +3,8 @@
    gist privado de la cuenta de GitHub de Marcos. Cada aparato junta sus cambios con los del otro (mezcla a tres bandas). */
 (()=>{
   if(window.__medSync)return;window.__medSync=1;
+  /* para el respaldo manual (respaldo.js): juntar un valor con las mismas reglas, sin base (no borra nada; si chocan, gana lo de aquí) */
+  window.__medMerge=(k,local,inc)=>both(k,local,inc,false,null);
   const okHost=location.protocol==="app:"||/github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   if(!okHost)return;
   const API=window.__MEDSYNC_API||"https://api.github.com",P="__medsync_",FILE="medicina-udlap.json",SENT="avisos-enviados.json";

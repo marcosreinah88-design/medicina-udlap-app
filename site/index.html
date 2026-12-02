@@ -3258,11 +3258,12 @@ const Ajustes=(()=>{
     try{localStorage.removeItem("__medsync_gemkey")}catch(e){}b.classList.remove("warn");b.textContent="Quitar clave";render()});
   $a("#ajSyncOpen").addEventListener("click",()=>{const sb=document.getElementById("syncBtn");if(sb)sb.click()});
   const msg=(t,ok)=>{const m=$a("#ajMsg");m.textContent=t;m.className="aj-msg"+(ok?" ok":" err");m.hidden=false};
-  $a("#ajExport").addEventListener("click",()=>{const data={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!SECRET.test(k)&&/^(carrera-|medicina-)/.test(k)&&!/^medicina-push/.test(k))data[k]=localStorage.getItem(k)}}catch(e){}
+  window.Respaldo&&Respaldo.extras(msg);
+  $a("#ajExport").addEventListener("click",()=>{if(window.Respaldo)return Respaldo.exportar(msg);const data={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!SECRET.test(k)&&/^(carrera-|medicina-)/.test(k)&&!/^medicina-push/.test(k))data[k]=localStorage.getItem(k)}}catch(e){}
     const blob=new Blob([JSON.stringify({app:"carrera-medicina",v:1,saved:new Date().toISOString(),data},null,1)],{type:"application/json"});
     const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="respaldo-medicina-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
     msg("Listo: se descargó tu respaldo ("+Object.keys(data).length+" apartados).",true)});
-  $a("#ajImport").addEventListener("change",ev=>{const f=ev.target.files&&ev.target.files[0];ev.target.value="";if(!f)return;
+  $a("#ajImport").addEventListener("change",ev=>{if(window.Respaldo)return Respaldo.importar(ev,msg);const f=ev.target.files&&ev.target.files[0];ev.target.value="";if(!f)return;
     f.text().then(t=>{const j=JSON.parse(t);if(!j||j.app!=="carrera-medicina"||!j.data)throw 0;let n=0;
       for(const [k,v] of Object.entries(j.data))if(/^(carrera-|medicina-)/.test(k)&&!SECRET.test(k)&&typeof v==="string"){store.set(k,v);n++}
       msg("Restauré "+n+" apartados. Recargando…",true);setTimeout(()=>location.reload(),1200)}).catch(()=>msg("Ese archivo no es un respaldo de esta app.",false))});
@@ -3760,7 +3761,7 @@ if(location.hash.startsWith("#mat-")&&location.hash!=="#mat-anking")OtrosLib.ope
 <script src="repaso.js"></script><script src="progreso.js" defer></script>
 <script src="anim.js"></script>
 <script src="subrayar.js"></script>
-<script src="sync.js"></script>
+<script src="respaldo.js"></script><script src="sync.js"></script>
 <script src="applinks.js"></script>
 <script src="assistant.js"></script>
 <script src="portadas.js"></script>

@@ -1,0 +1,71 @@
+# Mazo «Ankis DR.Leal»: # mazo original del Dr. Leal → especialidad (mazos de Estudio)
+import re,unicodedata
+def n(s):return unicodedata.normalize('NFD',s).encode('ascii','ignore').decode().upper()
+EXACT={'ENARM CIRUGIA':'Cirugía general','ENARM GINECOLOGIA':'Ginecología y obstetricia','ENARM PEDIATRIA':'Pediatría','DEFAULT':'Otros',
+ 'TESIS PAM':'Infectología','BCLS':'Urgencias, geriatría y toxicología','CETOACIDOSIS Y ESTADO HIPER OSMOLAR':'Endocrinología','RENEO':'Pediatría','PATOLOGIA QUIRURGICA':'Cirugía general','HERNIAS GPC':'Cirugía general',
+ 'LUXACION DE CODO Y CADERA':'Traumatología y ortopedia','CANCER DE PANCREAS Y TRANSPLANTE HEPATICO':'Gastroenterología',
+ 'HIGADO GRASO':'Gastroenterología','HEPATITIS':'Gastroenterología','VIRUS DE LA HEPATITIS B':'Gastroenterología',
+ 'ABCESO AMEBIANO Y PIOGENO':'Gastroenterología','INGESTA DE CAUSTICOS':'Pediatría','ULCERAS POR PRESION':'Cirugía general',
+ 'INFECCION DE SITIO QUIRURGICO':'Cirugía general','QUEAMDURAS':'Cirugía general','TRAUMA ABDOMINAL':'Cirugía general',
+ 'OBESIDAD':'Endocrinología','DISLIPIDEMIAS':'Endocrinología','OSTEOPOROSIS':'Reumatología','SINDROMES GERIATRICOS':'Urgencias, geriatría y toxicología',
+ 'EQUILIBRIO ACIDO BASE':'Nefrología y urología','FIEBRE REUMATICA':'Cardiología','ENDOCARDITIS INFECCIOSA':'Cardiología',
+ 'FIBROSIS QUISTICA':'Pediatría','BRONQUIOLITIS':'Pediatría','ASMA':'Neumología','CARDIOPATIAS CONGENITAS':'Pediatría',
+ 'NEUROBLASTOMA + TUMOR DE WILLMS':'Pediatría','SINDROME HEMOLITICO UREMICO':'Pediatría','VACUNAS':'Pediatría',
+ 'SEPSIS Y CHOQUE':'Urgencias, geriatría y toxicología','CANCER DE PULMON Y ENFERMEDADES RESPIRATORIAS POR POLVOS INDUSTRIALES':'Neumología',
+ 'HIPERPLASSIA SUPERA RRENAL CONGENITA':'Endocrinología','DIABETES GESTACIONAL':'Ginecología y obstetricia','PRECLAMPSIA / DIABETES GESTACIONAL':'Ginecología y obstetricia',
+ 'SINDROME DE OVARIO POLIQUISTICO':'Ginecología y obstetricia','AMENORREA PRIMARIA ( SX DE TURNER , ROCKITANSKY , SX DE MORRIS , SX DE KALLMAN , HIMEN IMPERFORADO )':'Ginecología y obstetricia',
+ 'MENOPAUSIA/ CLIMATERIO/ SINDROME DE OVARIO POLIQUISTICO/ OSTEOPOROSIS':'Ginecología y obstetricia','SINDROME DE DOWN Y SINDROME DE TURNER':'Pediatría',
+ 'ESQUIZOFRENIA + AUTISMO':'Psiquiatría','TDHA':'Psiquiatría','AUTISMO':'Psiquiatría','ALCHOLISMO + TABAQUISMO':'Psiquiatría',
+ 'ARTRITIS SEPTICA Y OSTEOMIELITIS':'Traumatología y ortopedia','ARTRITIS SEPTICA / OSTEOMIELITIS II':'Traumatología y ortopedia',
+ 'TUMORES OSEOS MALIGNOS OSTEOSARCOMA Y EWING':'Traumatología y ortopedia','OSTEOSARCOMA Y SARCOMA DE EWING':'Traumatología y ortopedia','TUMORES OSEOS BENIGNOS':'Traumatología y ortopedia',
+ 'MORDEDURA DE ALACRAN , SERPIENTE Y ARANA':'Urgencias, geriatría y toxicología','TOXICOLOGIA':'Urgencias, geriatría y toxicología',
+ 'FIEBRE DE ORIGEN DESCONOCIDO Y ENCEFALOPATIA HIPOXICO ISQUEMICA':'Pediatría','HERPES ZOOSTER':'Dermatología',
+ 'TROMBOCITOPENIA PRIMARIA / HEMOFILIA HEREDITARIA':'Hematología y oncología','CANCER DE PIEL':'Dermatología',
+ 'HIPOACUSIAS , FRACTURAS Y PARALISIS FACIAL':'Otorrinolaringología','TEP Y TVP':'Neumología','DERRAME PLEURAL':'Neumología',
+ 'INSUFICIENCIA VENOSA Y INSUFICIENCIA ARTERIAL':'Cirugía general','PERITONITIS EN DIALISIS PERITONEAL':'Nefrología y urología',
+ 'TAMIZ METABOLICO':'Pediatría','LACTANCIA MATERNA':'Pediatría','CRECIMIENTO Y DESARROLLO':'Pediatría','APGAR / SILVERMAN':'Pediatría',
+ 'PRIMEROS 1000 DIAS DE VIDA PRONAM':'Pediatría','DESNUTRICION Y RAQUITISMO':'Pediatría','ENFERMEDADES EXANTEMICAS':'Pediatría',
+ 'TORCH':'Pediatría','TOS FERINA Y CUERPO EXTRANO EN LA VIA AEREA':'Pediatría','LARINGOTRAQUEITIS , EPIGLOTITIS':'Pediatría',
+ 'OMA + OEA':'Otorrinolaringología','OTITIS MEDIA AGUDA':'Otorrinolaringología','FARINGOAMIGDALITIS':'Otorrinolaringología',
+ 'RINOSINUSITIS Y SINUSITIS':'Otorrinolaringología','DIABETES INSIPIDA':'Endocrinología','SINDROME DE CUSHING':'Endocrinología',
+ 'ABCESOS CEREBRALES':'Neurología','MIELOMA MULTIPLE':'Hematología y oncología','POLICITEMIA VERA':'Hematología y oncología',
+ 'COVID':'Infectología','LEPRA':'Dermatología','TUBERCULOSIS':'Infectología','VASCULITIS':'Reumatología',
+ 'TUMORES TESTICULARES':'Nefrología y urología','HIPERPLASIA PROSTATICA Y CANCER DE PROSTATA':'Nefrología y urología',
+ 'CANCER RENAL / CANCER URINARIO':'Nefrología y urología','INCONTINENCIA URINARIA':'Ginecología y obstetricia','PROLAPSO DE ORGANOS PELVICOS':'Ginecología y obstetricia',
+ 'PATOLOGIA BENIGNA DE MAMA':'Ginecología y obstetricia','CANCER DE MAMA':'Ginecología y obstetricia','TORSION OVARICA':'Ginecología y obstetricia',
+ 'ACNE':'Dermatología','ACNE Y PSORIASIS':'Dermatología','ALOPECIA Y PSORIASIS':'Dermatología',
+ 'URTICARIA / ANGIOEDEMA / SX DE STEVEN JOHNSON / DRESS':'Dermatología','SINDROME DE APNEA OBSTRUCTIVA DEL SUENO':'Otorrinolaringología',
+ 'CANCER HEPATICO / HEPATOBLASTOMA / HEPATO CARCINOMA':'Gastroenterología','ENTEROCOLITIS':'Pediatría','HIPOGLUCEMIA NEONATAL':'Pediatría',
+ 'NAC <18 MESES':'Pediatría','NEUMONIA ASOCIADA A LA COMUNIDAD':'Neumología','EPOC':'Neumología','ASMA EN ADULTOS':'Neumología',
+ 'METABOLISMO Y ENFERMEDADES PEDIATRICAS':'Pediatría','ENFERMEDADES METABOLICAS DEL PAEDIATRICO':'Pediatría','ESQUEMAS DE VACUNACION':'Pediatría',
+ 'SOBREPESO Y OBESIDAD INFANTIL':'Pediatría','PUBERTAD , OBESIDAD INFANTIL , TALLA Y PESO PARA LA EDAD':'Pediatría',
+ 'DIARREA Y DESHIDRATACION':'Pediatría','LEUCEMIA LINFOBLASTICA AGUDA':'Hematología y oncología','BRUCELOSIS':'Infectología',
+ 'TETANOS , BOTULISMO Y RABIA':'Infectología','ETS':'Infectología','PATOLOGIAS MICOTICAS':'Infectología','ENFERMEDADES MICOTICAS':'Infectología',
+}
+RULES=[
+ (r'PEDIATR|NEONAT|RECIEN NACIDO|INFANTIL|BINOMIO|INVAGINACION|ATRESIA|ESTENOSIS HIPERTROFICA|ERGE \+ RGE|RGE Y ERGE|CRISIS FEBRILES|DISPLASIA CONGENITA|ICTERICIA NEONATAL|PATOLOGIA CONGENITA|MENORES DE 18|ALERGIA A LA PROTEINA|ENFERMEDAD CELIACA|MAL DECENSO|ENFERMEDAD HEMORRAGICA DEL RECIEN','Pediatría'),
+ (r'OFTALMO|QUERATOCONO|GLAUCOMA|CATARATA','Oftalmología'),
+ (r'OTOLOG|RINOLOG|FARINGE|LARINGE|HIPOACUSIA|VERTIGO|ESPISTAXIS|INFECCIONES RESPIRATORIAS ALTAS','Otorrinolaringología'),
+ (r'EMBARAZO|PARTO|PUERPERIO|CORIOAMNIO|METRORRAG|PRENATAL|GESTACION|HEMORRAGIAS DEL|HIDRAMNIOS|MOLA|ABORTO|ENDOMETRI|MIOMATOSIS|OVARIO|CERVICO|AMENORREA|MENOPAUSIA|ANTICONCEPTIVOS|ENFERMEDAD PELVICA|CERVICOVAGINITIS|TAMIZAJE|ECTOPICO','Ginecología y obstetricia'),
+ (r'FRACTURA|LUXACION|LESIONES LIGAMENTOSAS|LESIONES TRAUMATICAS|COLUMNA','Traumatología y ortopedia'),
+ (r'ATLS|ACLS|BLS|INTOXICACION','Urgencias, geriatría y toxicología'),
+ (r'ESOFAG|GASTRITIS|PANCREATITIS|CROHN|CUCI|INTESTINO IRRITABLE|DIARREA|CIRROSIS|COLON|DIVERTICULAR','Gastroenterología'),
+ (r'APENDICITIS|HERNIA|BILIAR|COLECISTITIS|PERINAL|OCLUSION INTESTINAL','Cirugía general'),
+ (r'ARRITMIA|INSUFICIENCIA CARDIACA|CORONARIO|VALVULOPATIA|MIOCARDIOPATIA|PERICARDITIS|HIPERTENSION ARTERIAL','Cardiología'),
+ (r'RENAL|NEFRO|GLOMERULO|URINARI|TESTICULAR|TUBULO','Nefrología y urología'),
+ (r'DIABETES|TIROID|PROLACTIN|CETOACIDOSIS','Endocrinología'),
+ (r'EPILEP|MENINGITIS|GUILLAIN|EVC|DEMENCIA|PARKINSON|MOVIMIENTO|CEFALEA|NEURALGIA|ABCESOS CEREBRALES','Neurología'),
+ (r'DEPRESION|ANOREXIA','Psiquiatría'),
+ (r'ANEMIA|LEUCEMIA|LINFOMA|COAGULACION|ESFEROCITOSIS','Hematología y oncología'),
+ (r'ARTRITIS|LUPUS','Reumatología'),
+ (r'DERMATITIS','Dermatología'),
+ (r'VIH|DENGUE|PARASIT|INFECCIOSAS|FIEBRE','Infectología'),
+]
+def esp(d):
+    k=n(d).strip()
+    k2=re.sub(r'\s+',' ',k)
+    for a,b in EXACT.items():
+        if re.sub(r'\s+',' ',n(a))==k2:return b
+    for r,b in RULES:
+        if re.search(r,k2):return b
+    return None

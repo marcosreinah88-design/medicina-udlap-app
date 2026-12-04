@@ -17,7 +17,7 @@ html body #estudio .es-k span{font-size:.78rem;color:#cfe5da;line-height:1.25}
 html body #estudio .es-next{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
 
 /* ---------- Pestañas: barra tipo app, fija arriba al bajar ---------- */
-html body #estudio .es-tabs{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 14px;padding:5px;border-radius:16px;
+html body #estudio .es-tabs{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 0 14px;padding:5px;border-radius:16px;
   background:color-mix(in srgb,var(--paper) 92%,transparent);border:1px solid var(--line);box-shadow:0 10px 24px -18px rgba(0,0,0,.55);
   -webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
 html body #estudio .es-tab{position:relative;justify-content:center;min-height:44px;border:0;background:transparent;border-radius:12px;padding:8px 10px;color:var(--muted);font:800 .88rem var(--f-display);white-space:nowrap}

@@ -33,6 +33,21 @@
   const CUR=()=>typeof CURSO!=="undefined"?CURSO.materias.map(m=>m.n):[];
   const GUIDES=()=>typeof G!=="undefined"?G:[];
   let BANK=null,bankP=null;
+  /*dep1*/ /* depuración de Estudio normal: estudio-depuracion.json retira, corrige y enriquece tarjetas del banco (ids = almacén|llave como en srs.js) */
+  function depurar(D){
+    const R=new Set(D.r||[]),E=D.e||{},A=D.a||{},h=s=>{let x=5381;for(let i=0;i<s.length;i++)x=(x*33^s.charCodeAt(i))>>>0;return x.toString(36)};
+    const seen=new Map(),keep=[];
+    for(const c of BANK.c){
+      const an=c.src==="anki"&&String(c.gid).startsWith("anki-");
+      let id=an?c.gid.slice(5)+"|"+h(c.f+"|"+c.b):"repaso|"+c.id;
+      const n=(seen.get(id)||0)+1;seen.set(id,n);if(n>1)id+="#"+n;
+      if(R.has(id))continue;
+      const e=E[id],a=A[id];
+      if(e||a){if(an)c.k0=h(c.f+"|"+c.b);/* el avance sigue ligado al texto original */
+        if(e&&e[0])c.f=e[0];if(e&&e[1])c.b=e[1];if(a&&a.length)c.b+=" · "+a.join(" · ");c.dep=1}
+      keep.push(c)}
+    BANK.depN=BANK.c.length-keep.length;BANK.c=keep;
+  }
   function loadBank(){
     if(BANK)return Promise.resolve(BANK);
     if(!bankP)bankP=fetch("estudio-banco.json",{cache:"force-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(b=>{
@@ -42,7 +57,7 @@
       /* guías que no traen tarjetas (solo preguntas): sus preguntas también sirven como tarjetas */
       const withCards=new Set(BANK.c.map(c=>c.gid));
       BANK.q.filter(q=>!withCards.has(q.gid)).forEach(q=>BANK.c.push({id:"x"+q.id,mat:q.mat,gid:q.gid,t:q.t,f:q.q,b:q.o[q.a]+(q.e?" · "+q.e:""),src:"guia"}));
-      return BANK});
+      return fetch("estudio-depuracion.json",{cache:"force-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(D=>{if(D)depurar(D);return BANK})});
     return bankP;
   }
   const myCards=()=>list(K.cards).filter(x=>x.f&&x.b);
@@ -78,7 +93,7 @@
     for(const c of mine.concat(BANK.c)){const key=norm(c.mat)||"sin materia";let d=by.get(key);
       if(!d){d={id:"m:"+key,name:c.mat||"Sin materia",list:[],ids:new Set()};by.set(key,d)}
       let x;
-      if(c.src==="anki"&&String(c.gid).startsWith("anki-")){const M=c.gid.slice(5);x={k:SRS.hash(c.f+"|"+c.b),st:SRS.deckStore(M),f:c.f,b:c.b,t:c.t,deck:M,dn:gname.get(c.gid)||c.mat}}
+      if(c.src==="anki"&&String(c.gid).startsWith("anki-")){const M=c.gid.slice(5);x={k:c.k0||SRS.hash(c.f+"|"+c.b),st:SRS.deckStore(M),f:c.f,b:c.b,t:c.t,deck:M,dn:gname.get(c.gid)||c.mat}}
       else{const id=c.gid?"g-"+c.gid:"mia-"+key.replace(/ /g,"-");x={k:c.id,st:R,f:c.f,b:c.b,t:c.t,deck:id,dn:c.gid?(c.mat+" · guía"):(c.mat+" · tuyas")}}
       d.ids.add(x.deck);d.list.push(x)}
     DK=[...by.values()].map(d=>{const sem=semOf.has(norm(d.name))?semOf.get(norm(d.name)):99,ids=[...d.ids];
@@ -186,7 +201,7 @@
     note:'<svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>'};
 
   /* ===== vista ===== */
-  const TABS=[["tarjetas","Tarjetas",ICO.cards],["examen","Modo examen",ICO.exam],["contador","Contador",ICO.timer],["notas","Notas",ICO.note],["stats","Estadísticas",ICO.stats],["repetidas","Repetidas",'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h11"/></svg>']];/*rep1*/
+  const TABS=[["tarjetas","Tarjetas",ICO.cards],["examen","Modo examen",ICO.exam],["contador","Contador",ICO.timer],["notas","Notas",ICO.note],["stats","Estadísticas",ICO.stats],["depuracion","Depuración",'<svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>'],["repetidas","Repetidas",'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h11"/></svg>']];/*rep1*/
   const html=`<div class="cal" id="estudio" hidden role="dialog" aria-modal="true" aria-labelledby="esTtl">
   <div class="vbar gut"><a class="vbtn" href="#" id="esBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">Inicio</span></a>
     <div class="ttl" id="esTtl">${ICO.book}Estudio</div></div>
@@ -223,6 +238,7 @@
           <label>Explicación <span class="h">opcional</span><textarea id="esQE" rows="2" maxlength="1200"></textarea></label>
           <p class="cerr" id="esQErr" hidden></p><div class="btns"><button class="cbtn" type="submit">Guardar pregunta</button></div></form>
         <div class="es-mine" id="esMineQ"></div></details></div></div></div>
+    <div class="es-pane" data-pane="depuracion" hidden><section class="ccard" id="esDep"></section></div>
     <div class="es-pane" data-pane="repetidas" hidden><section class="ccard" id="esRep"></section></div>
     <div class="es-pane" data-pane="stats" hidden><section class="ccard es-srsbox" id="esStats"></section></div>
     <div class="es-pane" data-pane="contador" hidden><div class="cal-grid"><div class="cal-main"><section class="ccard" id="esPomo"></section></div>
@@ -290,10 +306,16 @@
     $$("#estudio .es-matin").forEach(i=>{if(!i.value&&mat)i.value=mat});
     const di=dueInfo("");const badge=$('#estudio .es-tab[data-tab="tarjetas"] b');badge.hidden=!(di.due+di.newLeft);badge.textContent=di.due+di.newLeft;
     if(modo==="leal"&&!lealOn()){modo="normal";llSel=null;if(rv){rv.destroy();rv=null}rvKey=null}
-    renderModo();$("#esMats").hidden=(tab==="tarjetas"&&modo!=="normal")||tab==="repetidas";
+    renderModo();$("#esMats").hidden=(tab==="tarjetas"&&modo!=="normal")||tab==="repetidas"||tab==="depuracion";
     renderHero();
-    if(tab==="repetidas")renderRep();else if(tab==="tarjetas")renderCards();else if(tab==="stats")renderStats();else if(tab==="examen")renderExam();else if(tab==="contador")renderPomo();else renderNotes();
+    if(tab==="depuracion")renderDep();else if(tab==="repetidas")renderRep();else if(tab==="tarjetas")renderCards();else if(tab==="stats")renderStats();else if(tab==="examen")renderExam();else if(tab==="contador")renderPomo();else renderNotes();
   }
+  let depP=null;
+  function renderDep(){const box=$("#esDep");
+    if(window.Depuracion){Depuracion.render(box);return}
+    box.innerHTML='<h3>Depuración de Estudio normal</h3><p class="es-mut">Cargando…</p>';
+    depP=depP||new Promise(ok=>{const s=document.createElement("script");s.src="depuracion.js";s.onload=ok;s.onerror=ok;document.head.appendChild(s)});
+    depP.then(()=>{if(tab==="depuracion"&&window.Depuracion)Depuracion.render(box)})}
   let repP=null;/* «Tarjetas repetidas»: repetidas.js se carga la primera vez que se abre la pestaña */
   function renderRep(){const box=$("#esRep");
     if(window.Repetidas){Repetidas.render(box,{decrypt:akDecrypt});return}

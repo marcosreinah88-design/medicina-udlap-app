@@ -35,9 +35,10 @@ if "/*rep1*/" not in s:
     open(p, "w").write(s); print("srs.js conectado")
 else: print("srs.js ya estaba")
 
-# ---------- estudio.js ----------
-p = os.path.join(site, "estudio.js"); s = open(p).read()
-if "/*rep1*/" not in s:
+# ---------- estudio.js (la copia del artefacto no tiene Estudio: ahí solo se conecta srs.js y se publica mapa.json) ----------
+p = os.path.join(site, "estudio.js"); s = open(p).read() if os.path.exists(p) else "/*rep1*/"
+if not os.path.exists(p): print("sin estudio.js (copia del artefacto): solo srs.js")
+elif "/*rep1*/" not in s:
     s = sub(s, '["stats","Estadísticas",ICO.stats]];', '["stats","Estadísticas",ICO.stats],["repetidas","Tarjetas repetidas",\'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h11"/></svg>\']];/*rep1*/', "estudio.js TABS")
     s = sub(s, '<div class="es-pane" data-pane="stats" hidden>', '<div class="es-pane" data-pane="repetidas" hidden><section class="ccard" id="esRep"></section></div>\n    <div class="es-pane" data-pane="stats" hidden>', "estudio.js pane")
     s = sub(s, 'renderModo();$("#esMats").hidden=tab==="tarjetas"&&modo!=="normal";',
@@ -52,4 +53,4 @@ if "/*rep1*/" not in s:
     Promise.all([repP,loadSRS()]).then(()=>{if(tab==="repetidas"&&window.Repetidas)Repetidas.render(box,{decrypt:akDecrypt})})}
   function renderHero(){""", "estudio.js renderRep")
     open(p, "w").write(s); print("estudio.js conectado")
-else: print("estudio.js ya estaba")
+elif os.path.exists(p): print("estudio.js ya estaba")

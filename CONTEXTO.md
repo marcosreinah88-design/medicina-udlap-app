@@ -63,6 +63,10 @@ Resumen corto del proyecto para no re-explorar el repo en cada pedido. Autor de 
 - Nunca subir la clave privada de firma, PDFs de CTO ni `seed-cto.json`.
 - Mínima aprobatoria UDLAP 7.5; la carrera son 8 semestres + Internado + Servicio social (no hay 9º ni 10º).
 
+## Ponytail (forma de programar)
+- `.claude/skills/ponytail/` = skill [Ponytail](https://github.com/DietrichGebert/ponytail) (MIT, copia de `skills/ponytail/SKILL.md`, commit ebd8654): el cambio más chico que resuelve todo, reusar lo que ya hay, sin dependencias nuevas, una prueba para lógica no trivial. Claude Code la carga sola en este repo.
+- Las reglas de este archivo ganan si chocan (parches idempotentes, firmar si se toca `site/`, solo opciones gratis, etc.).
+
 ## Auditoría de bugs (dic 2026)
 - `tools-auditoria/patch_hub.py [html…]` (idempotente) aplica al código del hub (index/app y la copia del artefacto) las correcciones de la auditoría: el calendario relee lo que llega por sync, Calificaciones con solo materias extra, «¿Qué necesito?» ponderado, la Optativa extra fuera del avance del plan, `go("")` avisa con `popstate`, «/» y `#ajustes` al cargar. Re-aplicarlo si se rearma el hub.
 - sync.js: un gist que no se puede leer es ERROR (nunca «vacío», que borraba todo); con base, la mezcla respeta lo borrado en un aparato y suma `carrera-srs-dias`; avisa con un `StorageEvent` sintético las llaves que cambió (el evento real no llega a la misma ventana).

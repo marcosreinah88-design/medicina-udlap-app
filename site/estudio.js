@@ -367,7 +367,7 @@
       <div style="padding:6px 8px 4px;overflow-x:auto">${SRS.deckList(shown)}</div>
       <p class="srs-k" style="text-align:center;padding:4px 10px 14px">Un mazo por sistema, con repaso estilo Anki (Otra vez, Difícil, Bien, Fácil). Su avance es aparte de tus tarjetas normales. Una tarjeta etiquetada para varios Steps sale en cada uno y su avance es el mismo.</p></div>`;
   }
-  /* ===== Ankis DR.Leal: mazo ENARM del Dr. Leal (11,140 tarjetas), un mazo por especialidad; cada tarjeta trae su tema original.
+  /* ===== Ankis Dr. Leal: mazo ENARM del Dr. Leal (11,140 tarjetas), un mazo por especialidad; cada tarjeta trae su tema original.
      Cifrado con la misma clave que AnKing (anki/leal/<especialidad>.txt + index.json; lo arma tools-anki/leal_build.py).
      Avance en carrera-anki-leal-<especialidad>. Se apaga en Configuración → Estudio (carrera-leal = "0"): sin pestaña ni mazos. ===== */
   const KL="carrera-leal",lealOn=()=>get(KL)!=="0";
@@ -381,11 +381,11 @@
       for(const m of idx){
         const t=await fetch("anki/leal/"+m.id+".txt").then(r=>{if(!r.ok)throw new Error("http");return r.text()});
         const d=await akDecrypt(Uint8Array.from(atob(t.trim()),c=>c.charCodeAt(0)));
-        const id="leal-"+m.id,st=SRS.deckStore(id),P=st.meta(),nm="DR.Leal · "+m.n;
+        const id="leal-"+m.id,st=SRS.deckStore(id),P=st.meta(),nm="Dr. Leal · "+m.n;
         if(P.N!==d.c.length||P.name!==nm)st.set({N:d.c.length,name:nm});
         const all=d.c.map(c=>({k:SRS.hash(c[1]+"|"+c[2]),st,f:c[1],b:c[2],t:c[0],deck:id,dn:nm}));
         const temas=[...new Set(all.map(c=>c.t))].sort((a,b)=>a.localeCompare(b,"es"));
-        out.push({id,slug:m.id,name:m.n,group:"Ankis DR.Leal",ids:[id],all,temas,cards:()=>llTema?all.filter(c=>c.t===llTema):all,total:all.length,
+        out.push({id,slug:m.id,name:m.n,group:"Ankis Dr. Leal",ids:[id],all,temas,cards:()=>llTema?all.filter(c=>c.t===llTema):all,total:all.length,
           newLim:()=>{const l=st.meta().lim;return l!=null?l:20},revLim:()=>st.meta().rlim||200,store:st});
       }
       return LL=out;
@@ -396,23 +396,23 @@
     const box=$("#esCards");
     if(rv&&LL&&llSel&&rvKey==="ll:"+llSel+":"+llTema&&box.contains(rv.el)){rv.refresh();return}
     if(rv){rv.destroy();rv=null}
-    if(!window.SRS){rvKey=null;box.innerHTML=`<h3>Ankis DR.Leal</h3><p class="es-mut">Cargando…</p>`;return}
+    if(!window.SRS){rvKey=null;box.innerHTML=`<h3>Ankis Dr. Leal</h3><p class="es-mut">Cargando…</p>`;return}
     if(!LL){rvKey=null;
       if(llErr==="nokey"||llErr==="badkey"){
-        box.innerHTML=`<div class="es-akkey"><h3>Ankis DR.Leal</h3><p class="es-help">${llErr==="badkey"?"Esa clave no abre el mazo. Revísala.":"Este mazo usa la misma clave que AnKing. Escríbela una vez y se sincroniza con tus otros aparatos."}</p><input type="password" id="esLlKey" autocomplete="off" placeholder="Clave"><div class="btns"><button class="cbtn" type="button" id="esLlGo">Abrir mazo</button></div></div>`;
+        box.innerHTML=`<div class="es-akkey"><h3>Ankis Dr. Leal</h3><p class="es-help">${llErr==="badkey"?"Esa clave no abre el mazo. Revísala.":"Este mazo usa la misma clave que AnKing. Escríbela una vez y se sincroniza con tus otros aparatos."}</p><input type="password" id="esLlKey" autocomplete="off" placeholder="Clave"><div class="btns"><button class="cbtn" type="button" id="esLlGo">Abrir mazo</button></div></div>`;
         const go=()=>{const v=$("#esLlKey").value.trim();if(!v)return;set(CK,v);llErr="";llP=null;akErr="";akP=null;renderLeal()};
         $("#esLlGo").onclick=go;$("#esLlKey").onkeydown=e=>{if(e.key==="Enter")go()};return}
-      if(llErr){box.innerHTML=`<h3>Ankis DR.Leal</h3><p class="es-mut">No pude cargar las Ankis DR.Leal. Revisa tu conexión e inténtalo de nuevo.</p><div class="es-row"><button class="cbtn" type="button" id="esLlRe">Reintentar</button></div>`;$("#esLlRe").onclick=()=>{llErr="";renderLeal()};return}
-      box.innerHTML=`<h3>Ankis DR.Leal</h3><p class="es-mut">Abriendo el mazo (11,140 tarjetas)…</p>`;
+      if(llErr){box.innerHTML=`<h3>Ankis Dr. Leal</h3><p class="es-mut">No pude cargar las Ankis Dr. Leal. Revisa tu conexión e inténtalo de nuevo.</p><div class="es-row"><button class="cbtn" type="button" id="esLlRe">Reintentar</button></div>`;$("#esLlRe").onclick=()=>{llErr="";renderLeal()};return}
+      box.innerHTML=`<h3>Ankis Dr. Leal</h3><p class="es-mut">Abriendo el mazo (11,140 tarjetas)…</p>`;
       loadLeal().then(()=>{if(modo==="leal"&&!$("#estudio").hidden)render()});return}
     if(llTema&&!LL.some(x=>x.temas.includes(llTema)))llTema="";
     const d=llSel&&LL.find(x=>x.id===llSel);
     if(d){rvKey="ll:"+d.id+":"+llTema;box.innerHTML="";
-      rv=SRS.reviewer(box,{title:()=>"DR.Leal · "+(llTema||d.name),cards:d.cards,ids:d.ids,newLim:d.newLim,revLim:d.revLim,setLim:o=>d.store.set(o),
-        onStats:()=>{tab="stats";set(K.tab,tab);render()},onBack:()=>{llSel=null;render()},back:"Mazos DR.Leal"});return}
+      rv=SRS.reviewer(box,{title:()=>"Dr. Leal · "+(llTema||d.name),cards:d.cards,ids:d.ids,newLim:d.newLim,revLim:d.revLim,setLim:o=>d.store.set(o),
+        onStats:()=>{tab="stats";set(K.tab,tab);render()},onBack:()=>{llSel=null;render()},back:"Mazos Dr. Leal"});return}
     rvKey="ll:list:"+llTema;SRS.css();
     const shown=LL.filter(x=>x.cards().length),tot=LL.reduce((a,x)=>a+x.total,0);
-    box.innerHTML=`<div class="srs"${SRS.dark()?" data-dark":""}><div class="srs-top"><b>Ankis DR.Leal</b><button class="srs-tb" type="button" data-es="stats">Estadísticas</button></div>
+    box.innerHTML=`<div class="srs"${SRS.dark()?" data-dark":""}><div class="srs-top"><b>Ankis Dr. Leal</b><button class="srs-tb" type="button" data-es="stats">Estadísticas</button></div>
       <div class="es-steps"><select id="esLlTema" aria-label="Tema" style="flex:1;min-width:0;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 .86rem var(--f-display)">
         <option value="">Todos los temas (${tot.toLocaleString("es-MX")} tarjetas)</option>${LL.map(x=>`<optgroup label="${esc(x.name)}">${x.temas.map(t=>`<option value="${esc(t)}"${t===llTema?" selected":""}>${esc(t)}</option>`).join("")}</optgroup>`).join("")}</select></div>
       <div style="padding:6px 8px 4px;overflow-x:auto">${SRS.deckList(shown)}</div>
@@ -424,7 +424,7 @@
     const grid=document.querySelector("#ajustes .aj-grid");if(!grid||document.getElementById("ajLealSec"))return;
     const sec=document.createElement("section");sec.className="ccard aj";sec.id="ajLealSec";
     sec.innerHTML=`<h3><span class="aj-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="13" height="14" rx="2"/><path d="M7.5 6V4.5A1.5 1.5 0 0 1 9 3h10a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 1-1.5 1.5h-2.5"/></svg></span>Estudio</h3>
-      <label class="aj-sw"><span><b>Ankis DR.Leal</b><small>11,140 tarjetas del ENARM en Estudio. Apagadas no aparecen y quedan solo Estudio normal y Modo AnKing. Tu avance no se borra.</small></span><input type="checkbox" id="ajLeal"><i></i></label>`;
+      <label class="aj-sw"><span><b>Ankis Dr. Leal</b><small>11,140 tarjetas del ENARM en Estudio. Apagadas no aparecen y quedan solo Estudio normal y Modo AnKing. Tu avance no se borra.</small></span><input type="checkbox" id="ajLeal"><i></i></label>`;
     const after=grid.querySelector("#ptAj")||grid.querySelector("section");if(after)after.after(sec);else grid.prepend(sec);
     const cb=sec.querySelector("#ajLeal");cb.checked=lealOn();
     cb.addEventListener("change",()=>{set(KL,cb.checked?"1":"0");if(!cb.checked&&modo==="leal"){modo="normal";set(KM,modo);llSel=null;if(rv){rv.destroy();rv=null}rvKey=null}});
@@ -433,7 +433,7 @@
   addEventListener("storage",ev=>{if(ev.key===KL){const c=document.getElementById("ajLeal");if(c)c.checked=lealOn()}});
   function renderModo(){
     const m=$("#esModo");if(!m)return;
-    m.innerHTML=`<button type="button" data-modo="normal" aria-pressed="${modo==="normal"}">Estudio normal<small>tus guías y tarjetas</small></button><button type="button" data-modo="anking" aria-pressed="${modo==="anking"}">Modo AnKing<small>mazo en español</small></button>${lealOn()?`<button type="button" data-modo="leal" aria-pressed="${modo==="leal"}">Ankis DR.Leal<small>ENARM</small></button>`:""}`;
+    m.innerHTML=`<button type="button" data-modo="normal" aria-pressed="${modo==="normal"}">Estudio normal<small>tus guías y tarjetas</small></button><button type="button" data-modo="anking" aria-pressed="${modo==="anking"}">Modo AnKing<small>mazo en español</small></button>${lealOn()?`<button type="button" data-modo="leal" aria-pressed="${modo==="leal"}">Ankis Dr. Leal<small>ENARM</small></button>`:""}`;
   }
   let rv=null,rvKey=null,stv=null;
   function renderCards(){

@@ -73,7 +73,7 @@ def todas(site, clave):
             if r["id"] in vistos: continue
             r = add(r)
             if r: yield r
-    for carpeta, pref, nom in (("anking", "anking-", "AnKing · "), ("leal", "leal-", "DR.Leal · ")):
+    for carpeta, pref, nom in (("anking", "anking-", "AnKing · "), ("leal", "leal-", "Dr. Leal · ")):
         idx = json.load(open(os.path.join(site, "anki", carpeta, "index.json")))
         for m in idx:
             d = cifra.descifra(open(os.path.join(site, "anki", carpeta, m["id"] + ".txt")).read(), clave)

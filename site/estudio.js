@@ -186,7 +186,7 @@
     note:'<svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>'};
 
   /* ===== vista ===== */
-  const TABS=[["tarjetas","Tarjetas",ICO.cards],["examen","Modo examen",ICO.exam],["contador","Contador",ICO.timer],["notas","Notas",ICO.note],["stats","Estadísticas",ICO.stats]];
+  const TABS=[["tarjetas","Tarjetas",ICO.cards],["examen","Modo examen",ICO.exam],["contador","Contador",ICO.timer],["notas","Notas",ICO.note],["stats","Estadísticas",ICO.stats],["repetidas","Tarjetas repetidas",'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h11"/></svg>']];/*rep1*/
   const html=`<div class="cal" id="estudio" hidden role="dialog" aria-modal="true" aria-labelledby="esTtl">
   <div class="vbar gut"><a class="vbtn" href="#" id="esBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">Inicio</span></a>
     <div class="ttl" id="esTtl">${ICO.book}Estudio</div></div>
@@ -223,6 +223,7 @@
           <label>Explicación <span class="h">opcional</span><textarea id="esQE" rows="2" maxlength="1200"></textarea></label>
           <p class="cerr" id="esQErr" hidden></p><div class="btns"><button class="cbtn" type="submit">Guardar pregunta</button></div></form>
         <div class="es-mine" id="esMineQ"></div></details></div></div></div>
+    <div class="es-pane" data-pane="repetidas" hidden><section class="ccard" id="esRep"></section></div>
     <div class="es-pane" data-pane="stats" hidden><section class="ccard es-srsbox" id="esStats"></section></div>
     <div class="es-pane" data-pane="contador" hidden><div class="cal-grid"><div class="cal-main"><section class="ccard" id="esPomo"></section></div>
       <div class="cal-side"><section class="ccard" id="esTime"></section></div></div></div>
@@ -289,10 +290,16 @@
     $$("#estudio .es-matin").forEach(i=>{if(!i.value&&mat)i.value=mat});
     const di=dueInfo("");const badge=$('#estudio .es-tab[data-tab="tarjetas"] b');badge.hidden=!(di.due+di.newLeft);badge.textContent=di.due+di.newLeft;
     if(modo==="leal"&&!lealOn()){modo="normal";llSel=null;if(rv){rv.destroy();rv=null}rvKey=null}
-    renderModo();$("#esMats").hidden=tab==="tarjetas"&&modo!=="normal";
+    renderModo();$("#esMats").hidden=(tab==="tarjetas"&&modo!=="normal")||tab==="repetidas";
     renderHero();
-    if(tab==="tarjetas")renderCards();else if(tab==="stats")renderStats();else if(tab==="examen")renderExam();else if(tab==="contador")renderPomo();else renderNotes();
+    if(tab==="repetidas")renderRep();else if(tab==="tarjetas")renderCards();else if(tab==="stats")renderStats();else if(tab==="examen")renderExam();else if(tab==="contador")renderPomo();else renderNotes();
   }
+  let repP=null;/* «Tarjetas repetidas»: repetidas.js se carga la primera vez que se abre la pestaña */
+  function renderRep(){const box=$("#esRep");
+    if(window.Repetidas){Repetidas.render(box,{decrypt:akDecrypt});return}
+    box.innerHTML='<h3>Tarjetas repetidas</h3><p class="es-mut">Cargando…</p>';
+    repP=repP||new Promise(ok=>{const s=document.createElement("script");s.src="repetidas.js";s.onload=ok;s.onerror=ok;document.head.appendChild(s)});
+    Promise.all([repP,loadSRS()]).then(()=>{if(tab==="repetidas"&&window.Repetidas)Repetidas.render(box,{decrypt:akDecrypt})})}
   function renderHero(){
     const t=today(),di=dueInfo(mat),sims=list(K.sims).filter(s=>sameMat(s.mat,mat)&&diffD(s.d,t)<=30),ok=sims.reduce((a,s)=>a+s.ok,0),n=sims.reduce((a,s)=>a+s.n,0);
     const tm=list(K.time).filter(s=>sameMat(s.mat,mat)),mToday=tm.filter(s=>s.d===t).reduce((a,s)=>a+s.m,0),mWeek=tm.filter(s=>diffD(s.d,t)<7).reduce((a,s)=>a+s.m,0);

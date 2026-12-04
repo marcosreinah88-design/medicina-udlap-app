@@ -68,6 +68,20 @@
       set(o){load();Object.assign(P,o);S(KEY,P)}};
     stores.set("a:"+M,st);return st;
   }
+  /*rep1*/ /* ===== tarjetas repetidas: contestar una marca igual a las de su grupo (anki/repetidas/mapa.json) ===== */
+  const REP={m:null,g:[],p:null};
+  const repURL=(()=>{try{return new URL("repetidas/mapa.json",document.currentScript&&document.currentScript.src||location.href).href}catch(e){return "anki/repetidas/mapa.json"}})();
+  function repLoad(){if(REP.p)return REP.p;
+    REP.p=fetch(repURL).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{const m=new Map();REP.g=d&&Array.isArray(d.g)?d.g:[];
+      REP.g.forEach((g,i)=>g.forEach(x=>m.set(x[0]+"|"+x[1],i)));REP.m=m;REP.d=d;return REP});return REP.p}
+  const stOf=id=>id==="repaso"?repasoStore():deckStore(id);
+  function repGroup(st,k){if(!REP.m||!st)return null;const i=REP.m.get(st.id+"|"+k);return i==null?null:i}
+  function repSync(st,k,n){/* copia el estado a las demás tarjetas del grupo; regresa lo que había para Deshacer */
+    const i=repGroup(st,k);if(i==null)return [];const out=[],seen=new Set([st.id+"|"+k]);
+    for(const [sid,key] of REP.g[i]){if(seen.has(sid+"|"+key))continue;seen.add(sid+"|"+key);const s2=stOf(sid),prev=s2.get(key);
+      s2.put(key,n?Object.assign({},n):null);out.push({s:s2,key,prev})}
+    return out}
+  repLoad();
   function repasoStore(){
     if(stores.has("r"))return stores.get("r");
     const KEY="carrera-repaso";let M;
@@ -218,7 +232,7 @@ display:flex;flex-direction:column;min-height:420px;border-radius:inherit}
       if(!cur||!show)return;const c=cur,prev=c.st.get(c.k),now=Date.now();
       const n=answer(prev,g,now),m=n.m;delete n.m;
       const rec=record(c.deck,c.dn,g,prev,Object.assign({m},n),Math.min(6e4,now-shown),now);
-      c.st.put(c.k,n);undo.push({c,prev,rec,show:true});if(undo.length>30)undo.shift();
+      c.st.put(c.k,n);const sy=repSync(c.st,c.k,n);undo.push({c,prev,rec,show:true,sy});if(undo.length>30)undo.shift();
       pick();draw();
     }
     function act(a){
@@ -226,7 +240,7 @@ display:flex;flex-direction:column;min-height:420px;border-radius:inherit}
       const n=Object.assign({},prev||{nw:1});if(a==="bury")n.bu=tk;else n.sp=1;
       c.st.put(c.k,n);undo.push({c,prev,rec:null});pick();draw();toast(a==="bury"?"Tarjeta enterrada hasta mañana":"Tarjeta suspendida");
     }
-    function doUndo(){const u=undo.pop();if(!u)return;u.c.st.put(u.c.k,u.prev||null);if(u.rec)unrecord(u.rec);
+    function doUndo(){const u=undo.pop();if(!u)return;u.c.st.put(u.c.k,u.prev||null);if(u.sy)u.sy.slice().reverse().forEach(x=>x.s.put(x.key,x.prev||null));if(u.rec)unrecord(u.rec);
       Q=queues(o.cards(),qo,Date.now());cur=u.c;curQ=isNew(u.prev)?"n":u.prev.q===1?"r":"l";show=!!u.show;shown=Date.now();menu=false;scr="rv";draw();toast("Se deshizo")}
     function top(){
       return `<div class="srs-top">${scr!=="ov"||o.onBack?`<button class="srs-tb" data-a="back" title="Volver">‹ ${esc(scr==="ov"?o.back||"Mazos":"Resumen")}</button>`:""}<b>${esc(o.title())}</b>
@@ -430,5 +444,5 @@ display:flex;flex-direction:column;min-height:420px;border-radius:inherit}
     return out.sort((a,b)=>a.name.localeCompare(b.name,"es"));
   }
 
-  window.SRS={sched,answer,ivTxt,dayStart,dayKey,hash,isNew,deckStore,repasoStore,reloadAll,record,today,queues,reviewer,deckList,deckCounts,stats,knownDecks,css,dark,front,back,isCloze};
+  window.SRS={repLoad,repGroup,repSync,sched,answer,ivTxt,dayStart,dayKey,hash,isNew,deckStore,repasoStore,reloadAll,record,today,queues,reviewer,deckList,deckCounts,stats,knownDecks,css,dark,front,back,isCloze};
 })();

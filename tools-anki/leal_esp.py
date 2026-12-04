@@ -1,4 +1,4 @@
-# Mazo «Ankis DR.Leal»: # mazo original del Dr. Leal → especialidad (mazos de Estudio)
+# Mazo «Ankis Dr. Leal»: # mazo original del Dr. Leal → especialidad (mazos de Estudio)
 import re,unicodedata
 def n(s):return unicodedata.normalize('NFD',s).encode('ascii','ignore').decode().upper()
 EXACT={'ENARM CIRUGIA':'Cirugía general','ENARM GINECOLOGIA':'Ginecología y obstetricia','ENARM PEDIATRIA':'Pediatría','DEFAULT':'Otros',

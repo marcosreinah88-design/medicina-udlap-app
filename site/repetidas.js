@@ -1,5 +1,5 @@
 /* Medicina UDLAP · «Tarjetas repetidas» (pestaña de Estudio).
-   Grupos confirmados de tarjetas duplicadas exactas o equivalentes entre TODOS los mazos (guías, tu Anki, AnKing, DR.Leal)
+   Grupos confirmados de tarjetas duplicadas exactas o equivalentes entre TODOS los mazos (guías, tu Anki, AnKing, Dr. Leal)
    y, aparte, las coincidencias dudosas que quedan para revisión manual. Ninguna tarjeta se quita de su mazo.
    - anki/repetidas/mapa.json  (sin contenido): almacén|llave de cada tarjeta por grupo. srs.js lo usa para que, al contestar
      una tarjeta, las demás de SU grupo queden contestadas igual (pendientes y «mismo tema» siguen independientes).
@@ -10,7 +10,7 @@
   const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const fmt=n=>Number(n).toLocaleString("es-MX");
   const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-  const FU={guia:"Guía",anki:"Tu Anki",anking:"AnKing",leal:"DR.Leal"};
+  const FU={guia:"Guía",anki:"Tu Anki",anking:"AnKing",leal:"Dr. Leal"};
   const TIPO={e:["Duplicada exacta","rp-ex"],q:["Equivalente","rp-eq"]};
   let MAPA=null,DET=null,err="",loading=null,vista="grupos",q="",ft="",fu="",lim=40;
   const css=`
@@ -52,7 +52,7 @@
   const estado=(sid,key)=>{if(!window.SRS)return null;const st=sid==="repaso"?SRS.repasoStore():SRS.deckStore(sid);return st.get(key)};
   function memHTML(x){
     const [sid,key,mazo,fuente,tema,p,r]=x,s=estado(sid,key),ok=s&&!SRS.isNew(s);
-    return `<div class="rp-m"><div class="rp-src"><i>${esc(FU[fuente]||fuente)}</i>${esc(String(mazo).replace(/^(Tu Anki|AnKing|DR\.Leal) · /,"").replace(/ · guía$/,""))}${tema?" · "+esc(tema):""}${ok?' <i class="rp-ok">✓ contestada</i>':s&&s.sp?" <i>suspendida</i>":" <i>nueva</i>"}</div>
+    return `<div class="rp-m"><div class="rp-src"><i>${esc(FU[fuente]||fuente)}</i>${esc(String(mazo).replace(/^(Tu Anki|AnKing|DR\.Leal|Dr\. Leal) · /,"").replace(/ · guía$/,""))}${tema?" · "+esc(tema):""}${ok?' <i class="rp-ok">✓ contestada</i>':s&&s.sp?" <i>suspendida</i>":" <i>nueva</i>"}</div>
       <div class="rp-q">${esc(p)}</div><div class="rp-a">${esc(r)}</div></div>`;
   }
   const hay=(mem)=>{if(fu&&!mem.some(x=>x[3]===fu))return false;if(!q)return true;const n=norm(q);return mem.some(x=>norm(x[2]+" "+x[4]+" "+x[5]+" "+x[6]).includes(n))};
@@ -61,12 +61,12 @@
     if(!document.getElementById("repetidasCss")){const st=document.createElement("style");st.id="repetidasCss";st.textContent=css;document.head.appendChild(st)}
     if(!MAPA||(!DET&&!err)){box.innerHTML='<h3>Tarjetas repetidas</h3><p class="rp-mut">Cargando…</p>';load(o.decrypt).then(()=>render(box,o));return}
     const N=MAPA.n;
-    let h=`<h3>Tarjetas repetidas</h3><p class="rp-mut">Coincidencias entre todos tus mazos de Estudio (guías, tu Anki, AnKing y DR.Leal), dentro de cada mazo y entre mazos. Ninguna se quitó: cada tarjeta sigue en su mazo. Al contestar una, las demás de su grupo quedan contestadas igual.</p>
+    let h=`<h3>Tarjetas repetidas</h3><p class="rp-mut">Coincidencias entre todos tus mazos de Estudio (guías, tu Anki, AnKing y Dr. Leal), dentro de cada mazo y entre mazos. Ninguna se quitó: cada tarjeta sigue en su mazo. Al contestar una, las demás de su grupo quedan contestadas igual.</p>
       <div class="rp-kpis"><div><b>${fmt(N.grupos)}</b><span>grupos confirmados</span></div><div><b>${fmt(N.tarjetas)}</b><span>tarjetas en esos grupos</span></div>
       <div><b>${fmt(N.copias)}</b><span>copias adicionales</span></div><div class="rp-p"><b>${fmt(N.pendientes)}</b><span>para revisión manual</span></div></div>
       <p class="rp-ej">Si una pregunta aparece tres veces cuenta como 1 grupo, 3 tarjetas y 2 copias adicionales.${DET?" Tarjetas por origen: "+Object.entries(porFuente()).map(([k,v])=>esc(FU[k]||k)+" "+fmt(v)).join(" · ")+".":""}</p>`;
     if(!DET){
-      h+=err==="nokey"||err==="badkey"?`<p class="rp-mut">Para ver cuáles son, pega tu clave en Estudio → Tarjetas → Modo AnKing (la lista va cifrada porque trae tarjetas de AnKing y DR.Leal). La sincronización de «contestada» ya funciona sin la clave.</p>`
+      h+=err==="nokey"||err==="badkey"?`<p class="rp-mut">Para ver cuáles son, pega tu clave en Estudio → Tarjetas → Modo AnKing (la lista va cifrada porque trae tarjetas de AnKing y Dr. Leal). La sincronización de «contestada» ya funciona sin la clave.</p>`
         :`<p class="rp-mut">No se pudo cargar la lista. Revisa tu conexión y vuelve a abrir esta pestaña.</p>`;
       box.innerHTML=h;return}
     h+=`<div class="rp-seg" role="group"><button type="button" data-v="grupos" aria-pressed="${vista==="grupos"}">Cuáles son y dónde están</button><button type="button" data-v="pend" aria-pressed="${vista==="pend"}">Requieren revisión (${fmt(N.pendientes)})</button></div>

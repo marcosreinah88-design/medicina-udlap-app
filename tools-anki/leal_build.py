@@ -1,4 +1,4 @@
-# Arma el mazo «Ankis DR.Leal» CIFRADO para Estudio (site/anki/leal/<especialidad>.txt en base64 + index.json).
+# Arma el mazo «Ankis Dr. Leal» CIFRADO para Estudio (site/anki/leal/<especialidad>.txt en base64 + index.json).
 # El .apkg es material de terceros y el repo/página son públicos: va cifrado con la MISMA clave que AnKing
 # (carrera-anking-clave; HKDF-SHA256 salt "medicina-udlap/anking/v1", info "mazo"; archivo = iv(12)+AES-GCM(gzip(json))).
 # Uso: unzip el .apkg en una carpeta nueva →

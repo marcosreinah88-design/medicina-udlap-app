@@ -74,6 +74,12 @@ function adaptIndex(html) {
 const sha = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
 const verified = new Map();
 function resolveFile(rel) {
+  /* manifest.json no viene en su propia lista: si hay una versión descargada (ya verificada por firma), se usa esa
+     (antes Ajustes siempre mostraba la fecha de la versión que trae la app) */
+  if (rel === "manifest.json" && activeMan && activeMan !== bundledMan) {
+    const m = inside(CACHE, "manifest.json");
+    if (m && fs.existsSync(m)) return m;
+  }
   const want = activeMan && activeMan !== bundledMan && activeMan.files[rel];
   const inCache = want && inside(CACHE, rel);
   if (inCache && fs.existsSync(inCache)) {
@@ -112,29 +118,42 @@ async function checkForUpdate(win) {
   updating = true;
   try {
     const t = Date.now();
-    const res = await net.fetch(UPDATE_URL + "/manifest.json?t=" + t, { cache: "no-store" });
-    const sres = await net.fetch(UPDATE_URL + "/manifest.sig?t=" + t, { cache: "no-store" });
+    /* con tope de tiempo: una conexión colgada ya no deja las actualizaciones trabadas hasta reiniciar */
+    const res = await net.fetch(UPDATE_URL + "/manifest.json?t=" + t, { cache: "no-store", signal: AbortSignal.timeout(30000) });
+    const sres = await net.fetch(UPDATE_URL + "/manifest.sig?t=" + t, { cache: "no-store", signal: AbortSignal.timeout(30000) });
     if (!res.ok || !sres.ok) return;
     const raw = Buffer.from(await res.arrayBuffer());
     const sigText = (await sres.text()).trim();
     if (!signatureOk(raw, sigText)) { console.log("Actualización rechazada: la firma no es válida"); return; }
     let remote; try { remote = JSON.parse(raw.toString("utf8")); } catch (e) { return; }
     if (!validManifest(remote) || (activeMan && remote.version <= activeMan.version)) return;
-    let changed = 0;
+    /* En dos fases: 1) todo lo nuevo se baja y verifica aparte (STAGE), sin tocar la copia que se está usando;
+       2) solo si TODO llegó bien, se pasa a la copia activa de golpe. Si se corta a la mitad, la app sigue entera
+       con la versión anterior y lo ya bajado se reutiliza en el siguiente intento. */
+    const STAGE = path.join(CACHE, ".nuevo");
+    const plan = [];
     for (const [rel, h] of Object.entries(remote.files)) {
-      const target = inside(CACHE, rel);
-      if (!target) continue;
-      if (bundledMan.files[rel] === h) { if (fs.existsSync(target)) fs.unlinkSync(target); continue; }
+      const target = inside(CACHE, rel), staged = inside(STAGE, rel);
+      if (!target || !staged) continue;
+      if (bundledMan.files[rel] === h) { plan.push([target, null]); continue; }
       if (fs.existsSync(target) && sha(fs.readFileSync(target)) === h) continue;
-      const r = await net.fetch(UPDATE_URL + "/" + rel.split("/").map(encodeURIComponent).join("/"), { cache: "no-store" });
-      if (!r.ok) throw new Error("descarga " + rel);
-      const buf = Buffer.from(await r.arrayBuffer());
-      if (sha(buf) !== h) throw new Error("archivo alterado o incompleto " + rel);
-      fs.mkdirSync(path.dirname(target), { recursive: true });
-      fs.writeFileSync(target + ".tmp", buf);
-      fs.renameSync(target + ".tmp", target);
-      changed++;
+      if (!(fs.existsSync(staged) && sha(fs.readFileSync(staged)) === h)) {
+        const r = await net.fetch(UPDATE_URL + "/" + rel.split("/").map(encodeURIComponent).join("/"), { cache: "no-store", signal: AbortSignal.timeout(60000) });
+        if (!r.ok) throw new Error("descarga " + rel);
+        const buf = Buffer.from(await r.arrayBuffer());
+        if (sha(buf) !== h) throw new Error("archivo alterado o incompleto " + rel);
+        fs.mkdirSync(path.dirname(staged), { recursive: true });
+        fs.writeFileSync(staged + ".tmp", buf);
+        fs.renameSync(staged + ".tmp", staged);
+      }
+      plan.push([target, staged]);
     }
+    let changed = 0;
+    for (const [target, staged] of plan) {
+      if (staged) { fs.mkdirSync(path.dirname(target), { recursive: true }); fs.renameSync(staged, target); changed++; }
+      else if (fs.existsSync(target)) fs.unlinkSync(target);
+    }
+    try { fs.rmSync(STAGE, { recursive: true, force: true }); } catch (e) {}
     fs.writeFileSync(path.join(CACHE, "manifest.json"), raw);
     fs.writeFileSync(path.join(CACHE, "manifest.sig"), sigText);
     activeMan = remote;

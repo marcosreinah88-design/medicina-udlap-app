@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><rect width="400" height="300" fill="#ffffff"/>
+<rect x="0" y="0" width="400" height="70" fill="#e3f2fd"/>
+<circle cx="70" cy="35" r="5" fill="#bbdefb"/><circle cx="160" cy="22" r="4" fill="#bbdefb"/><circle cx="300" cy="40" r="6" fill="#bbdefb"/>
+<rect x="0" y="70" width="400" height="30" fill="#b3e5fc" stroke="#7b4ea3" stroke-width="1.5"/>
+<rect x="0" y="100" width="400" height="30" fill="#f3e5f5" stroke="#7b4ea3" stroke-width="1.5"/>
+<path d="M0,112 Q50,100 100,112 T200,112 T300,112 T400,112" fill="none" stroke="#7b4ea3" stroke-width="1.5"/>
+<rect x="0" y="130" width="400" height="35" fill="#f8bbd0" stroke="#c2185b" stroke-width="1.5"/>
+<rect x="0" y="165" width="400" height="95" fill="#ffe0b2" stroke="#f26b21" stroke-width="1.5"/>
+<circle cx="60" cy="205" r="9" fill="#ffcc80"/><circle cx="150" cy="225" r="11" fill="#ffcc80"/><circle cx="250" cy="200" r="8" fill="#ffcc80"/><circle cx="340" cy="228" r="10" fill="#ffcc80"/>
+<rect x="0" y="260" width="400" height="40" fill="#fce4ec" stroke="#c2185b" stroke-width="1.5"/>
+</svg>

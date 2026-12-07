@@ -17,7 +17,7 @@ PAGES={
  's5/cirugia/index.html':'s5-cirugia','s5/esofago/index.html':'s5-tp','s5/gastro/index.html':'s5-tp','s5/hepatobiliar/index.html':'s5-tp',
  's5/imagenologia/index.html':'s5-imagenologia','s5/oftalmo/index.html':'s5-oftalmo','s5/otorrino/index.html':'s5-otorrino',
  's5/psiquiatria/index.html':'s5-psiquiatria',
- 's6/dermatologia/index.html':'s6-dermatologia','s6/artefactos/infectologia.html':'s6-infectologia','s6/artefactos/salud-publica.html':'s6-salud-publica',
+ 's6/dermatologia/index.html':'s6-dermatologia','s6/obstetricia/index.html':'s6-obstetricia','s6/artefactos/infectologia.html':'s6-infectologia','s6/artefactos/salud-publica.html':'s6-salud-publica',
  'x/signos/index.html':'x-signos','x/triage/index.html':'x-triage','x/svb/index.html':'x-slides','x/triage-clase/index.html':'x-slides',
 }
 def tag(f,g):

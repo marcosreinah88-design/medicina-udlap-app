@@ -1,0 +1,768 @@
+<!-- Tema visual propio y calculadoras de la guía de Obstetricia (6º). build.py lo mete antes de </head> solo en esta guía
+     (tools-s12/temas/<id>.html; las demás guías no tienen archivo y no cambian). Paleta frambuesa + lila con toques del verde
+     (#00573c) y el naranja (#f26b21) de la UDLAP, portada con útero y bebé en SVG y ondas de ecografía, y la tarjeta
+     «🧪 Pruébalo» que se agrega al final de 10 subtemas (+ un mini juego) cuando la guía los pinta. Todo local: sin internet. -->
+<style>
+:root{--c:#b0336f;--ob-lila:#7b5ea7;--ob-info:#7b5ea7;--ob-warn:#a85a08;--ob-skin:#f6d9c9;--ob-skin2:#efc3ac;
+  --bg:#fbf3f6;--paper:#fffafc;--sunk:#f6e6ed;--ink:#2b1620;--muted:#745462;--line:#ecd5df;
+  --hy:#f26b21;--hy-soft:#fff0e6;--cl:#00573c;--cl-soft:#e5f2ec;--ok:#1d7a4c;--bad:#b3261e;
+  --ob-pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23b0336f' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M-10 150 A90 90 0 0 1 80 60 A90 90 0 0 1 170 150'/%3E%3Cpath d='M20 150 A60 60 0 0 1 80 90 A60 60 0 0 1 140 150'/%3E%3C/g%3E%3Cg fill='%237b5ea7' fill-opacity='.08'%3E%3Ccircle cx='24' cy='28' r='2'/%3E%3Ccircle cx='128' cy='18' r='1.5'/%3E%3Ccircle cx='140' cy='80' r='2'/%3E%3Ccircle cx='60' cy='130' r='1.4'/%3E%3C/g%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150d11;--paper:#1f141a;--sunk:#2a1b23;--ink:#f7e9ef;--muted:#c9aab9;--line:#412837;
+  --ob-lila:#b9a2e6;--ob-info:#b9a2e6;--ob-warn:#f2b14c;--ob-skin:#e9c5b2;--ob-skin2:#d9a98f;
+  --hy:#ff9a66;--hy-soft:#3a2117;--cl:#7fd3a8;--cl-soft:#16302a;--ok:#6fd39c;--bad:#ff8a80;
+  --c-soft:color-mix(in srgb,var(--c) 24%,var(--paper));--c-ink:#f4b4d0}}
+:root[data-theme="dark"]{--bg:#150d11;--paper:#1f141a;--sunk:#2a1b23;--ink:#f7e9ef;--muted:#c9aab9;--line:#412837;
+  --ob-lila:#b9a2e6;--ob-info:#b9a2e6;--ob-warn:#f2b14c;--ob-skin:#e9c5b2;--ob-skin2:#d9a98f;
+  --hy:#ff9a66;--hy-soft:#3a2117;--cl:#7fd3a8;--cl-soft:#16302a;--ok:#6fd39c;--bad:#ff8a80;
+  --c-soft:color-mix(in srgb,var(--c) 24%,var(--paper));--c-ink:#f4b4d0}
+body{background-color:var(--bg);background-image:var(--ob-pat);background-size:160px 160px}
+/* portada: degradado frambuesa con un toque de lila y ondas de ecografía */
+header.hero{background:radial-gradient(110% 130% at 100% 0%,#9b72cf 0%,transparent 56%),radial-gradient(90% 120% at 0% 100%,#6a1b51 0%,transparent 60%),linear-gradient(135deg,#c24882 0%,#b0336f 46%,#8a2760 100%)}
+header.hero::before{opacity:1;background-image:repeating-radial-gradient(circle at 92% -14%,rgba(255,255,255,.16) 0 1.6px,transparent 1.6px 30px),radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.5px);background-size:auto,24px 24px;mask-image:linear-gradient(110deg,rgba(0,0,0,.2) 5%,#000 70%);-webkit-mask-image:linear-gradient(110deg,rgba(0,0,0,.2) 5%,#000 70%)}
+header.hero::after{color:#ffe0ee;opacity:.1}
+header.hero .kick{color:#ffe3ef}
+.hact button.pri{color:#8a2760}
+.ob-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ob-ill{position:relative;margin:0;filter:drop-shadow(0 18px 24px rgba(70,10,50,.38))}
+.ob-ill svg{display:block;width:100%;height:auto;max-height:230px}
+.ob-ill figcaption{font:500 .66rem var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:#ffe3ef;opacity:.88;text-align:center;margin-top:2px}
+.avance{background:rgba(255,236,245,.12);border-color:rgba(255,220,238,.34)}
+/* temas, tarjetas y subtemas */
+.tema{background-image:linear-gradient(var(--paper),var(--paper))}
+.tema::before{background:linear-gradient(180deg,var(--tc),color-mix(in srgb,var(--tc) 45%,#f6b9d3))}
+.thead .bn{border-radius:50% 50% 50% 14%;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--tc) 60%,#fff),var(--tc) 64%)}
+.mc .n{border-radius:50% 50% 50% 14%}
+.mapa h2::before{content:"";display:inline-block;width:.78em;height:.78em;margin-right:.35em;border-radius:50% 50% 50% 12%;background:radial-gradient(circle at 35% 30%,#f7b6d2,#b0336f 70%);vertical-align:-.04em}
+details.sub>summary .sn{border-radius:8px 8px 8px 2px}
+nav.tabs .brand i{background:radial-gradient(circle at 35% 30%,#f7b6d2,#b0336f 70%);border-radius:50%;transform:none}
+.flow{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 6%,var(--paper)),var(--paper))}
+.fig{background:var(--paper)}
+/* separadores de parcial: banda con ondas y un color por parcial (frambuesa, lila, verde UDLAP, naranja UDLAP) */
+.parc{--pt:#b0336f;--pt2:#f6bad3;overflow:hidden;border:1px solid color-mix(in srgb,var(--pt) 35%,var(--line));border-radius:24px;padding:24px 26px 22px;
+  background:radial-gradient(130% 160% at 100% 0%,color-mix(in srgb,var(--pt2) 62%,transparent) 0%,transparent 55%),linear-gradient(120deg,color-mix(in srgb,var(--pt) 13%,var(--paper)),var(--paper) 70%);
+  box-shadow:0 18px 40px -32px var(--pt)}
+.parc[data-p="1"]{--pt:#7b4fa3;--pt2:#d4c0f0}
+.parc[data-p="2"]{--pt:#00573c;--pt2:#a8dcc6}
+.parc[data-p="3"]{--pt:#d95f17;--pt2:#fbc9a6}
+.parc::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:repeating-radial-gradient(circle at 100% -20%,color-mix(in srgb,var(--pt) 38%,transparent) 0 1.4px,transparent 1.4px 22px);mask-image:linear-gradient(100deg,transparent 40%,#000 95%);-webkit-mask-image:linear-gradient(100deg,transparent 40%,#000 95%)}
+.parc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--pt2),var(--pt) 60%,color-mix(in srgb,var(--pt) 60%,#fff))}
+.parc .pn{width:62px;height:62px;font-size:1.5rem;border-radius:50% 50% 50% 14%;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--pt) 50%,#fff),var(--pt) 62%,color-mix(in srgb,var(--pt) 78%,#000));box-shadow:0 12px 24px -12px var(--pt),inset 0 -4px 10px rgba(0,0,0,.14);position:relative;z-index:1}
+.parc .pk{color:color-mix(in srgb,var(--pt) 80%,var(--ink));position:relative}
+.parc h2{position:relative;color:color-mix(in srgb,var(--pt) 50%,var(--ink))}
+.parc .pd,.parc .pa{position:relative}
+.parc .pl-t{background:var(--paper);border-color:color-mix(in srgb,var(--pt) 45%,var(--line));color:color-mix(in srgb,var(--pt) 80%,var(--ink))}
+.mparc{font-size:1.1rem;color:color-mix(in srgb,#b0336f 72%,var(--ink))}
+.mparc::before{content:"";width:.72em;height:.72em;border-radius:50% 50% 50% 12%;background:radial-gradient(circle at 35% 30%,#f7b6d2,#b0336f 70%);align-self:center;flex:none}
+.mparc[data-p="1"]::before{background:radial-gradient(circle at 35% 30%,#d4c0f0,#7b4fa3 70%)}
+.mparc[data-p="2"]::before{background:radial-gradient(circle at 35% 30%,#a8dcc6,#00573c 70%)}
+.mparc[data-p="3"]::before{background:radial-gradient(circle at 35% 30%,#fbc9a6,#d95f17 70%)}
+.toc .tparc{color:color-mix(in srgb,#b0336f 75%,var(--ink));border-top:1px dashed var(--line);padding-top:10px}
+.toc .tparc:first-child{border-top:0;padding-top:0}
+.pver button[aria-pressed="true"]{background:radial-gradient(circle at 30% 25%,#c8508a,#9a2a63)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .parc{--pt:#f08ab8;--pt2:#5a1f41}:root:not([data-theme="light"]) .parc[data-p="1"]{--pt:#bba3e8;--pt2:#3a2a5a}:root:not([data-theme="light"]) .parc[data-p="2"]{--pt:#6fd0a6;--pt2:#12402f}:root:not([data-theme="light"]) .parc[data-p="3"]{--pt:#ff9a66;--pt2:#58300f}:root:not([data-theme="light"]) .toc .tparc,:root:not([data-theme="light"]) .mparc{color:#f4b4d0}}
+:root[data-theme="dark"] .parc{--pt:#f08ab8;--pt2:#5a1f41}:root[data-theme="dark"] .parc[data-p="1"]{--pt:#bba3e8;--pt2:#3a2a5a}:root[data-theme="dark"] .parc[data-p="2"]{--pt:#6fd0a6;--pt2:#12402f}:root[data-theme="dark"] .parc[data-p="3"]{--pt:#ff9a66;--pt2:#58300f}:root[data-theme="dark"] .toc .tparc,:root[data-theme="dark"] .mparc{color:#f4b4d0}
+/* animación de la portada: solo opacidad y movimiento suave, y nada si se pide reducir movimiento */
+.ob-ill .ob-arc{fill:none;stroke:#fff;stroke-linecap:round;stroke-opacity:.5}
+@media (prefers-reduced-motion:no-preference){
+  .ob-ill{animation:obIn .9s cubic-bezier(.2,.8,.2,1) both}
+  .ob-ill .ob-arc{animation:obArc 3.6s ease-in-out infinite}
+  .ob-ill .ob-arc.b{animation-delay:.5s}.ob-ill .ob-arc.c{animation-delay:1s}
+  .ob-ill .ob-baby{animation:obBob 5s ease-in-out infinite alternate}
+  .ob-ill .ob-heart{transform-box:fill-box;transform-origin:50% 50%;animation:obBeat 1.1s ease-in-out infinite}
+  .ob-ill .ob-star{transform-box:fill-box;transform-origin:50% 50%;animation:obTw 3.2s ease-in-out infinite}
+  .ob-ill .ob-star.b{animation-delay:-1.1s}.ob-ill .ob-star.c{animation-delay:-2.1s}
+  .ob-ill .ob-bub{animation:obBub 6s ease-in infinite}
+  .ob-ill .ob-bub.b{animation-delay:-2.4s}.ob-ill .ob-bub.c{animation-delay:-4.1s}}
+@keyframes obIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes obArc{0%,100%{stroke-opacity:.15}50%{stroke-opacity:.7}}
+@keyframes obBob{from{transform:translateY(-2px) rotate(-1.5deg)}to{transform:translateY(3px) rotate(1.5deg)}}
+@keyframes obBeat{0%,100%{transform:scale(1)}18%{transform:scale(1.28)}36%{transform:scale(1)}54%{transform:scale(1.18)}}
+@keyframes obTw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes obBub{0%{opacity:0;transform:translateY(8px)}25%{opacity:.8}100%{opacity:0;transform:translateY(-34px)}}
+@media (max-width:900px){.ob-side{flex-direction:row;align-items:center;gap:12px}.ob-ill{flex:0 0 44%;max-width:260px}.ob-side .avance{flex:1;min-width:0;max-width:none}}
+@media (max-width:560px){.ob-side{flex-direction:column;align-items:stretch}.ob-ill{flex:none;max-width:300px;width:80%;margin:0 auto}.parc{padding:18px 16px}}
+
+/* ============ tarjeta «Pruébalo» ============ */
+.obw{--ob-a:var(--c);margin:20px 0 8px;border:1.5px solid color-mix(in srgb,var(--ob-lila) 38%,var(--line));border-radius:18px;background:linear-gradient(165deg,color-mix(in srgb,var(--ob-lila) 9%,var(--paper)),var(--paper) 60%);overflow:hidden;position:relative;font-size:.94rem;line-height:1.5;color:var(--ink);box-shadow:0 14px 30px -26px var(--ob-a)}
+.obw *{box-sizing:border-box}
+.obw .ob-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:10px 16px;background:linear-gradient(90deg,color-mix(in srgb,var(--ob-a) 15%,var(--paper)),color-mix(in srgb,var(--ob-lila) 10%,var(--paper)));border-bottom:1px dashed color-mix(in srgb,var(--ob-lila) 35%,var(--line))}
+.obw .ob-bd{font:700 .72rem var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,var(--ob-a),color-mix(in srgb,var(--ob-lila) 70%,var(--ob-a)));border-radius:999px;padding:3px 11px}
+.obw .ob-t{font:700 1rem var(--f-d);color:color-mix(in srgb,var(--ob-a) 70%,var(--ink))}
+.obw .ob-b{padding:14px 16px 6px}
+.obw .ob-in{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.obw .ob-ft{margin:8px 16px 12px;font-size:.76rem;color:var(--muted)}
+.ob-dg{color:var(--hy);font-weight:800;cursor:help;margin-left:1px;font-size:.8em}
+.obw b{color:inherit}
+.ob-two{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px 20px;align-items:start}
+.ob-two>*{min-width:0}
+@media (max-width:640px){.ob-two{grid-template-columns:minmax(0,1fr)}}
+.ob-fld{display:block;margin:0 0 12px}
+.ob-fld>label,.ob-lb{display:block;font:600 .8rem var(--f-b);color:var(--muted);margin:0 0 4px}
+.ob-rngw{position:relative}
+.ob-rngw>label{display:inline}
+.ob-rngw output.ob-out{float:right;font:700 1.05rem var(--f-d);color:color-mix(in srgb,var(--ob-a) 75%,var(--ink))}
+.ob-rngw::after{content:"";display:block;clear:both}
+input.ob-rng{display:block;width:100%;height:30px;margin:2px 0 0;background:transparent;accent-color:var(--ob-a);cursor:pointer;-webkit-appearance:none;appearance:none}
+input.ob-rng::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--ob-a) var(--p,0%),color-mix(in srgb,var(--ob-lila) 22%,var(--sunk)) var(--p,0%))}
+input.ob-rng::-moz-range-track{height:8px;border-radius:9px;background:color-mix(in srgb,var(--ob-lila) 22%,var(--sunk))}
+input.ob-rng::-moz-range-progress{height:8px;border-radius:9px;background:var(--ob-a)}
+input.ob-rng::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50% 50% 50% 18%;border:3px solid #fff;background:var(--ob-a);box-shadow:0 3px 10px -2px rgba(0,0,0,.45);transform:rotate(-45deg)}
+input.ob-rng::-moz-range-thumb{width:20px;height:20px;border-radius:50% 50% 50% 18%;border:3px solid #fff;background:var(--ob-a);box-shadow:0 3px 10px -2px rgba(0,0,0,.45);transform:rotate(-45deg)}
+.obw input[type=number],.obw input[type=date],.obw select{width:100%;min-height:42px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;padding:6px 10px}
+.obw input[type=number]:focus,.obw input[type=date]:focus,.obw select:focus{border-color:var(--ob-a)}
+.obw input:invalid{border-color:var(--bad)}
+.ob-row{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0 0 10px}
+.ob-row>.ob-fld{flex:1 1 130px;margin:0}
+.ob-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.ob-chip{border:1.5px solid color-mix(in srgb,var(--ob-a) 32%,var(--line));background:var(--paper);color:color-mix(in srgb,var(--ob-a) 75%,var(--ink));border-radius:999px;padding:5px 12px;min-height:34px;font:600 .8rem var(--f-b);cursor:pointer;transition:background .18s,color .18s,transform .18s,border-color .18s}
+.ob-chip:hover{border-color:var(--ob-a);transform:translateY(-1px)}
+.ob-chip[aria-pressed="true"]{background:var(--ob-a);border-color:var(--ob-a);color:#fff}
+.ob-chip.ghost{border-style:dashed}
+.ob-btn{border:0;border-radius:12px;background:linear-gradient(135deg,var(--ob-a),color-mix(in srgb,var(--ob-lila) 60%,var(--ob-a)));color:#fff;font:700 .9rem var(--f-b);padding:10px 16px;min-height:42px;cursor:pointer;transition:transform .15s,filter .15s}
+.ob-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.ob-btn.alt{background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
+/* interruptores con casilla nativa */
+.ob-sw{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;font-size:.9rem;transition:border-color .2s,background .2s}
+.ob-sw:hover{border-color:color-mix(in srgb,var(--ob-a) 50%,var(--line))}
+.ob-sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ob-tr{flex:none;width:40px;height:23px;border-radius:99px;background:color-mix(in srgb,var(--muted) 38%,var(--sunk));position:relative;transition:background .2s}
+.ob-tr::after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+.ob-sw input:checked~.ob-tr{background:var(--ob-a)}
+.ob-sw input:checked~.ob-tr::after{transform:translateX(17px)}
+.ob-sw input:focus-visible~.ob-tr{outline:2px solid var(--hy);outline-offset:2px}
+.ob-sw:has(input:checked){border-color:color-mix(in srgb,var(--ob-a) 60%,var(--line));background:color-mix(in srgb,var(--ob-a) 8%,var(--paper))}
+.ob-sw .ob-lt{flex:1;min-width:0;line-height:1.3}
+.ob-sw .ob-st{flex:none;font:700 .78rem var(--f-m);color:var(--muted)}
+.ob-sw.bad:has(input:checked){border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--paper))}
+.ob-sw.bad input:checked~.ob-tr{background:var(--bad)}
+.ob-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:0 0 12px}
+.ob-grid.one{grid-template-columns:minmax(0,1fr)}
+.ob-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ob-grid.wide{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+@media (max-width:560px){.ob-grid.two{grid-template-columns:minmax(0,1fr)}}
+.ob-seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:var(--sunk);margin:0 0 12px}
+.ob-seg button{border:0;background:transparent;border-radius:10px;padding:7px 14px;min-height:38px;font:700 .84rem var(--f-b);color:var(--muted);cursor:pointer}
+.ob-seg button[aria-pressed="true"]{background:var(--paper);color:color-mix(in srgb,var(--ob-a) 80%,var(--ink));box-shadow:0 2px 8px -3px rgba(0,0,0,.35)}
+/* resultado */
+.ob-res{--st:var(--ob-info);border:1.5px solid var(--st);border-radius:14px;padding:12px 14px;margin:2px 0 12px;background:color-mix(in srgb,var(--st) 9%,var(--paper));transition:border-color .3s,background .3s}
+.ob-res[data-s="ok"]{--st:var(--ok)}.ob-res[data-s="warn"]{--st:var(--ob-warn)}.ob-res[data-s="bad"]{--st:var(--bad)}
+.ob-res .rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:700 1.12rem/1.25 var(--f-d);color:color-mix(in srgb,var(--st) 78%,var(--ink));margin:0 0 4px}
+.ob-res .rh .big{font:800 1.9rem/1 var(--f-d)}
+.ob-res p{margin:4px 0}
+.ob-res ul{margin:4px 0 2px;padding-left:1.15em}
+.ob-res li{margin:3px 0}
+.ob-res li::marker{color:var(--st)}
+.ob-res .sm{font-size:.84rem;color:var(--muted)}
+.ob-res.pop{animation:obPop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes obPop{0%{transform:scale(.97)}60%{transform:scale(1.015)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.ob-res.pop,.obw *{animation:none!important;transition:none!important}}
+.ob-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font:700 .76rem var(--f-b);background:color-mix(in srgb,var(--st,var(--ob-info)) 15%,var(--paper));color:color-mix(in srgb,var(--st,var(--ob-info)) 80%,var(--ink));border:1px solid color-mix(in srgb,var(--st,var(--ob-info)) 40%,var(--line))}
+.ob-pill.ok{--st:var(--ok)}.ob-pill.warn{--st:var(--ob-warn)}.ob-pill.bad{--st:var(--bad)}
+.ob-box{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 10px;background:var(--paper)}
+.ob-box h5{margin:0 0 3px;font:700 .72rem var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--ob-a) 70%,var(--ink))}
+.ob-box ul{margin:2px 0;padding-left:1.1em}.ob-box li{margin:2px 0}
+.ob-box p{margin:2px 0}
+/* dibujos */
+.ob-fig{border-radius:16px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--ob-lila) 16%,var(--paper)),var(--paper) 70%);border:1px solid var(--line);padding:6px}
+.ob-fig svg{display:block;width:100%;height:auto;max-height:340px;margin:0 auto}
+.ob-torso{fill:var(--ob-skin);stroke:var(--ob-skin2);stroke-width:2}
+.ob-costal{fill:none;stroke:color-mix(in srgb,var(--ob-skin2) 80%,#8a4b33);stroke-width:2.4;stroke-linecap:round;opacity:.7}
+.ob-ut{stroke:#c24882;stroke-width:2.2}
+.ob-lm text{font:600 11px var(--f-b);fill:var(--muted);transition:fill .2s}
+.ob-lm line{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3;opacity:.7}
+.ob-lm .on text{fill:var(--ob-a);font-weight:800}
+.ob-lm .on line{stroke:var(--ob-a);opacity:1}
+.ob-fl{stroke:var(--ob-a);stroke-width:2;stroke-dasharray:5 4}
+.ob-fd{fill:var(--ob-a)}
+.ob-fl-t{font:800 11px var(--f-b);fill:var(--ob-a)}
+.ob-tape{stroke:var(--hy);stroke-width:3;stroke-linecap:round}
+/* meter / barra */
+.ob-meter{position:relative;height:12px;border-radius:9px;background:color-mix(in srgb,var(--ob-lila) 18%,var(--sunk));overflow:hidden}
+.ob-meter>i{display:block;height:100%;width:0;border-radius:9px;background:var(--ok);transition:width .45s cubic-bezier(.2,.8,.2,1),background .3s}
+.ob-meter>i.warn{background:var(--ob-warn)}.ob-meter>i.bad{background:var(--bad)}
+.ob-meter>u{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink);opacity:.75;text-decoration:none}
+.ob-scale{display:flex;justify-content:space-between;font:600 .68rem var(--f-m);color:var(--muted);margin:3px 0 0}
+/* calendario */
+.ob-line{position:relative;height:16px;border-radius:99px;margin:26px 2px 8px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,var(--paper)) 0 26%,color-mix(in srgb,var(--ob-lila) 26%,var(--paper)) 26% 63%,color-mix(in srgb,var(--cl) 22%,var(--paper)) 63% 100%)}
+.ob-line i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--paper);border:2.5px solid var(--ob-a);transition:left .5s cubic-bezier(.2,.8,.2,1)}
+.ob-line i.me{width:22px;height:22px;margin:-11px 0 0 -11px;background:var(--hy);border-color:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--hy) 40%,transparent),0 4px 10px -2px rgba(0,0,0,.4);z-index:2}
+.ob-line i.me::after{content:"hoy";position:absolute;top:-21px;left:50%;transform:translateX(-50%);font:700 .68rem var(--f-m);color:var(--hy)}
+.ob-line .tr{position:absolute;top:19px;font:600 .62rem var(--f-m);color:var(--muted);white-space:nowrap}
+.ob-cons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0 10px}
+@media (max-width:420px){.ob-cons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ob-cons button{border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:6px 4px;min-height:48px;cursor:pointer;font:600 .76rem var(--f-b);color:var(--ink);line-height:1.2;transition:border-color .2s,background .2s,transform .2s}
+.ob-cons button small{display:block;font:600 .66rem var(--f-m);color:var(--muted)}
+.ob-cons button.past{opacity:.6}
+.ob-cons button.now{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--paper));opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}
+.ob-cons button.next{border-color:var(--hy)}
+.ob-cons button[aria-pressed="true"]{outline:2.5px solid var(--ob-a);outline-offset:1px}
+.ob-st-list{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+/* desgarros */
+.obw ul.ob-lay{position:relative;list-style:none;margin:0 0 12px;padding:0 0 0 38px}
+.obw .ob-lay li{position:relative;margin:0 0 6px}
+.ob-lay .ob-tear{position:absolute;left:15px;top:6px;width:6px;height:0;transition:height .5s cubic-bezier(.2,.8,.2,1);background:repeating-linear-gradient(180deg,var(--bad) 0 8px,color-mix(in srgb,var(--bad) 45%,transparent) 8px 12px);border-radius:3px;z-index:1}
+.ob-lay .ob-rail{position:absolute;left:17px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ob-lay .ob-sw{padding-left:12px}
+.ob-lay li.hit .ob-sw{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--paper))}
+.ob-lay li.hit .ob-tr{background:var(--bad)}
+.ob-lay .ob-sub{margin:4px 0 0 8px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.86rem}
+.ob-lay .ob-sub label{display:inline-flex;align-items:center;gap:6px;min-height:34px;cursor:pointer}
+.ob-lay .ob-sub input{accent-color:var(--bad);width:18px;height:18px}
+.ob-grade{display:grid;place-items:center;min-width:58px;height:58px;padding:0 10px;border-radius:50% 50% 50% 14%;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--st) 55%,#fff),var(--st) 65%);color:#fff;font:800 1.45rem var(--f-d);flex:none}
+/* involución */
+.ob-drop{transition:fill .5s}
+.obw ul.ob-ms{list-style:none;margin:0;padding:0}
+.ob-ms li{display:flex;gap:8px;align-items:flex-start;padding:4px 0;color:var(--muted);transition:color .3s}
+.ob-ms li::before{content:"○";flex:none;color:var(--muted)}
+.ob-ms li.on{color:var(--ink)}
+.ob-ms li.on::before{content:"●";color:var(--ob-a)}
+.ob-ms li.now{font-weight:700}
+.ob-ms li.now::before{content:"◉";color:var(--hy)}
+.ob-ms li>b:first-child{font:700 .74rem var(--f-m);flex:none;min-width:3.4em;color:inherit}
+/* oms */
+.ob-fac{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 12px;margin:0 0 12px}
+.ob-fac .ob-fld{margin:0}
+.ob-fac select{font-size:.88rem}
+/* DMG */
+.ob-vals{display:grid;gap:10px;margin:0 0 12px}
+.ob-val{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.ob-val .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ob-val .top label{flex:1 1 140px;font:700 .86rem var(--f-b);color:var(--ink)}
+.ob-val .top input{flex:0 0 112px;width:112px}
+.ob-val .top .ob-pill{flex:none}
+/* juego */
+.ob-q{min-height:96px;border-radius:14px;padding:14px;background:linear-gradient(150deg,color-mix(in srgb,var(--ob-lila) 14%,var(--paper)),var(--paper));border:1.5px solid color-mix(in srgb,var(--ob-lila) 40%,var(--line));font:600 1.02rem/1.4 var(--f-d)}
+.ob-ab{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.ob-ab button{min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--paper);font:800 1rem var(--f-b);cursor:pointer;color:var(--ink);transition:transform .15s,border-color .2s,background .2s}
+.ob-ab button:hover:not(:disabled){transform:translateY(-2px)}
+.ob-ab button.v:hover:not(:disabled){border-color:var(--ok)}
+.ob-ab button.f:hover:not(:disabled){border-color:var(--bad)}
+.ob-ab button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--paper))}
+.ob-ab button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--paper))}
+.ob-ab button:disabled{cursor:default}
+.ob-score{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font:700 .84rem var(--f-m);color:var(--muted);margin:0 0 10px}
+.ob-score b{color:var(--ink)}
+.obw ul.ob-ord{display:grid;gap:8px;margin:0 0 10px;padding:0;list-style:none}
+.ob-ord button{width:100%;text-align:left;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);padding:9px 12px;font:600 .9rem/1.35 var(--f-b);color:var(--ink);cursor:pointer;transition:transform .15s,border-color .2s,opacity .3s}
+.ob-ord button:hover:not(:disabled){border-color:var(--ob-a);transform:translateX(3px)}
+.ob-ord button:disabled{opacity:.35;cursor:default}
+.obw ol.ob-placed{counter-reset:p;list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.ob-placed li{counter-increment:p;display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--paper));border-radius:12px;padding:8px 12px;font-size:.88rem;animation:obPop .4s cubic-bezier(.2,1.4,.4,1)}
+.ob-placed li::before{content:counter(p);flex:none;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;font:700 .78rem/24px var(--f-m);text-align:center}
+.ob-shake{animation:obShake .35s}
+@keyframes obShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ob-tm{height:6px;border-radius:9px;background:color-mix(in srgb,var(--ob-lila) 18%,var(--sunk));overflow:hidden;margin:0 0 8px}
+.ob-tm i{display:block;height:100%;width:100%;background:var(--hy);transform-origin:left}
+.ob-vs{display:inline-block;margin:0 2px;font:800 .8rem var(--f-m);padding:1px 7px;border-radius:7px}
+@media print{.obw{display:none}}
+</style>
+<script>
+(function(){
+"use strict";
+if(window.__obw)return;window.__obw=1;
+var RM=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
+var N=0;function uid(p){return(p||"ob")+"-"+(++N)}
+function el(t,a,k){var e=document.createElement(t);
+ if(a)for(var n in a){var v=a[n];if(v==null||v===false)continue;
+  if(n==="class")e.className=v;else if(n==="html")e.innerHTML=v;else if(n==="text")e.textContent=v;
+  else if(n==="value")e.value=v;else if(n==="checked")e.checked=!!v;
+  else if(n.slice(0,2)==="on")e.addEventListener(n.slice(2),v);else e.setAttribute(n,v===true?"":v)}
+ if(k)(Array.isArray(k)?k:[k]).forEach(function(c){if(c==null)return;e.appendChild(typeof c==="string"?document.createTextNode(c):c)});
+ return e}
+function $$(r,s){return[].slice.call(r.querySelectorAll(s))}
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+function md(s){return s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}
+function fmt(n,d){return(+n).toLocaleString("es-MX",{maximumFractionDigits:d==null?1:d})}
+var DG='<sup class="ob-dg" title="&#8224; Dato agregado para completar la guía (no estaba en las diapositivas)">&#8224;</sup>';
+function dg(s){return s.replace(/†/g,DG)}
+function H(s){return dg(md(s))}
+function list(a){return"<ul>"+a.map(function(x){return"<li>"+H(x)+"</li>"}).join("")+"</ul>"}
+function tween(o,to,ms,fn){if(o.raf)cancelAnimationFrame(o.raf);var from=o.v;
+ if(RM.matches||from===to||!ms){o.v=to;fn(to);return}
+ var t0=performance.now();(function st(t){var k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);o.v=from+(to-from)*e;fn(o.v);o.raf=k<1?requestAnimationFrame(st):0})(t0)}
+function pop(e){if(RM.matches)return;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")}
+function mkRes(){return el("div",{class:"ob-res",role:"status","aria-live":"polite","aria-atomic":"true"})}
+function setRes(r,s,html){var ch=r.dataset.s!==s;r.dataset.s=s;r.innerHTML=html;if(ch)pop(r)}
+function rng(o){var id=uid("rg"),out=el("output",{class:"ob-out","for":id}),inp=el("input",{type:"range",id:id,min:o.min,max:o.max,step:o.step||1,value:o.value,class:"ob-rng"});
+ function upd(){var v=+inp.value,t=o.fmt?o.fmt(v):String(v);out.textContent=t;inp.setAttribute("aria-valuetext",t);inp.style.setProperty("--p",((v-o.min)/(o.max-o.min)*100)+"%");if(o.on)o.on(v)}
+ inp.addEventListener("input",upd);
+ var w=el("div",{class:"ob-fld ob-rngw"},[el("label",{for:id,html:o.label}),out,inp]);
+ return{w:w,inp:inp,get:function(){return+inp.value},set:function(v){inp.value=v;upd()},upd:upd}}
+function num(o){var id=uid("nm"),inp=el("input",{type:"number",id:id,min:o.min,max:o.max,step:o.step||"any",value:o.value==null?"":o.value,inputmode:"decimal",placeholder:o.ph||""});
+ if(o.on)inp.addEventListener("input",o.on);
+ return{w:el("div",{class:"ob-fld"},[el("label",{for:id,html:o.label}),inp]),inp:inp,get:function(){var v=parseFloat(inp.value);return isNaN(v)?null:v}}}
+function sel(o){var id=uid("sl"),s=el("select",{id:id});o.opts.forEach(function(x,i){s.appendChild(el("option",{value:i,text:x.t}))});s.value=o.value||0;if(o.on)s.addEventListener("change",o.on);
+ return{w:el("div",{class:"ob-fld"},[el("label",{for:id,html:o.label}),s]),s:s,get:function(){return+s.value}}}
+function sw(text,o){o=o||{};var id=uid("sw"),i=el("input",{type:"checkbox",id:id,checked:o.on}),st=el("span",{class:"ob-st","aria-hidden":"true"});
+ var l=el("label",{class:"ob-sw"+(o.cls?" "+o.cls:""),for:id},[i,el("span",{class:"ob-tr","aria-hidden":"true"}),el("span",{class:"ob-lt",html:H(text)}),o.st?st:null]);
+ if(o.on_)i.addEventListener("change",o.on_);return{l:l,i:i,st:st}}
+function chips(items,cur,on){var box=el("div",{class:"ob-chips",role:"group"});var bs=items.map(function(it){var b=el("button",{type:"button",class:"ob-chip","aria-pressed":"false",text:it.t,onclick:function(){on(it.v)}});box.appendChild(b);return{b:b,v:it.v}});
+ box.mark=function(v){bs.forEach(function(x){x.b.setAttribute("aria-pressed",x.v===v?"true":"false")})};return box}
+function card(key,title,intro,acc){var root=el("div",{class:"obw","data-obw":key,role:"group","aria-label":"Pruébalo: "+title});
+ if(acc)root.style.setProperty("--ob-a",acc);
+ root.addEventListener("click",function(e){e.stopPropagation()});
+ var b=el("div",{class:"ob-b"});if(intro)b.appendChild(el("p",{class:"ob-in",html:H(intro)}));
+ root.append(el("div",{class:"ob-h"},[el("span",{class:"ob-bd",text:"🧪 Pruébalo"}),el("span",{class:"ob-t",text:title})]),b,
+  el("p",{class:"ob-ft",html:DG+" = dato agregado para completar la guía (no venía en las diapositivas). Es una ayuda para estudiar, no sustituye el juicio clínico."}));
+ return{root:root,b:b}}
+
+/* ============ 1. Útero y altura uterina ============ */
+function wUtero(){
+ var C=card("utero","Sube el fondo uterino","Mueve las semanas y mira dónde se palpa el fondo. Los puntos de referencia (12, 16, 20-22, 24-28, 32, 36 y 40) son los de la tabla de arriba.");
+ var PTS=[[4,-.35],[8,-.15],[10,-.05],[12,.1],[16,.5],[20,.97],[22,1.03],[24,1.12],[28,1.32],[32,1.5],[36,2],[40,1.85]];
+ function hOf(w){for(var i=1;i<PTS.length;i++)if(w<=PTS[i][0]){var a=PTS[i-1],c=PTS[i];return a[1]+(c[1]-a[1])*(w-a[0])/(c[0]-a[0])}return PTS[PTS.length-1][1]}
+ function ref(w){
+  if(w<12)return"Todavía dentro de la pelvis: aún no se palpa por arriba del pubis †";
+  if(w<14)return"Justo por arriba de la sínfisis del pubis";
+  if(w<16)return"Subiendo hacia la mitad entre pubis y ombligo (a las 16)";
+  if(w<18)return"A mitad entre el pubis y el ombligo";
+  if(w<20)return"Casi en el ombligo: a las 20-22 llega a la cicatriz umbilical";
+  if(w<23)return"A nivel de la <b>cicatriz umbilical</b>";
+  if(w<29)return"Por arriba del ombligo (cm de fondo ≈ semanas)";
+  if(w<32)return"Subiendo hacia la mitad entre ombligo y xifoides (a las 32) †";
+  if(w<34)return"A mitad entre el ombligo y el apéndice xifoides";
+  if(w<36)return"Casi en el xifoides (a las 36) †";
+  if(w<38)return"En el borde costal / apéndice xifoides: <b>máxima altura</b>";
+  if(w<40)return"Todavía en la zona del xifoides, a punto de bajar †";
+  return"Desciende un poco por el <b>encajamiento de la cabeza</b>"}
+ var STG=[{to:13,t:"Primer trimestre †",li:["Forma **piriforme** al inicio y **esférica en el tercer mes**.","Crece por **hipertrofia** de las células musculares que ya existen (estrógenos y progesterona); en el **tercer mes** se suma la **distensión mecánica**.","Braxton Hicks: **irregulares e indoloras**."]},
+  {to:27,t:"Segundo trimestre †",li:["Forma **ovoide**.","Los Braxton Hicks se detectan con **exploración bimanual y palpación** (**5 a 25 mmHg**).","Proliferan las **arterias espirales uterinas**; a las 20-22 sem el fondo llega al **ombligo**."]},
+  {to:40,t:"Tercer trimestre †",li:["A término: unos **35 cm** y **800-1200 g** (clase); el fondo mide ~32-36 cm †.","**Flujo uterino** de **500-700 ml/min** al término.","Al final del embarazo y en el trabajo de parto las contracciones **engruesan el segmento superior** al desarrollarse el **segmento uterino inferior**."]}];
+ var cid=uid("cl"),gid=uid("ug"),fig=el("div",{class:"ob-fig"});
+ var TORSO="M117 10 C95 40 88 90 90 150 C92 205 98 250 116 292 L214 292 C232 250 238 205 240 150 C242 90 235 40 213 10Z";
+ fig.innerHTML='<svg viewBox="0 0 330 300" role="img" aria-label="Dibujo del abdomen de una embarazada: el fondo uterino sube con las semanas"><defs><clipPath id="'+cid+'"><path d="'+TORSO+'"/></clipPath>'+
+  '<radialGradient id="'+gid+'" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#ffd3e4"/><stop offset="1" stop-color="#ec86ad"/></radialGradient></defs>'+
+  '<path class="ob-torso" d="'+TORSO+'"/>'+
+  '<g clip-path="url(#'+cid+')"><ellipse class="ob-ut" cx="165" cy="250" rx="30" ry="30" style="fill:url(#'+gid+')"/>'+
+  '<g class="ob-bb"><circle class="bh" r="13" fill="#ffd9c4" stroke="#e9b498"/><ellipse class="bb" rx="17" ry="20" cy="26" fill="#ffd9c4" stroke="#e9b498"/><ellipse cx="13" cy="42" rx="12" ry="7" fill="#f9c6aa" transform="rotate(-20 13 42)"/><circle cx="-4" cy="-1" r="1.6" fill="#8a4b33"/><circle cx="5" cy="-1" r="1.6" fill="#8a4b33"/></g></g>'+
+  '<path class="ob-costal" d="M123 20 C132 66 152 88 165 96 C178 88 198 66 207 20"/>'+
+  '<ellipse cx="165" cy="172" rx="4.5" ry="3" fill="color-mix(in srgb,#8a4b33 70%,#f6d9c9)"/><path d="M137 248 Q165 258 193 248" fill="none" stroke="color-mix(in srgb,#8a4b33 60%,#f6d9c9)" stroke-width="2.4" stroke-linecap="round"/>'+
+  '<g class="ob-lm"><g data-l="2"><line x1="170" y1="96" x2="246" y2="96"/><text x="250" y="100">Xifoides</text></g><g data-l="1"><line x1="170" y1="172" x2="246" y2="172"/><text x="250" y="176">Ombligo</text></g><g data-l="0"><line x1="198" y1="248" x2="246" y2="248"/><text x="250" y="252">Pubis</text></g></g>'+
+  '<line class="ob-fl" x1="82" y1="200" x2="165" y2="200"/><circle class="ob-fd" cx="165" cy="200" r="4.5"/><text class="ob-fl-t" x="4" y="204">Fondo</text>'+
+  '</svg>';
+ var svgE=fig.firstChild,ut=svgE.querySelector(".ob-ut"),bb=svgE.querySelector(".ob-bb"),fl=svgE.querySelector(".ob-fl"),fd=svgE.querySelector(".ob-fd"),ft=svgE.querySelector(".ob-fl-t"),lms=$$(svgE,".ob-lm g");
+ var S={v:20},res=mkRes(),cur=20;
+ function draw(w){var h=hOf(w),yf=Math.min(248-76*h,258),yb=288,Hh=yb-yf,cy=(yf+yb)/2,ry=Hh/2,rx=clamp(10+Hh*.36,12,62);
+  ut.setAttribute("cy",cy);ut.setAttribute("ry",ry);ut.setAttribute("rx",rx);
+  var s=clamp(ry/50,.2,1.45);bb.setAttribute("transform","translate(165 "+(cy-24*s)+") scale("+s+")");
+  fl.setAttribute("y1",yf);fl.setAttribute("y2",yf);fd.setAttribute("cy",yf);ft.setAttribute("y",yf+4);
+  lms.forEach(function(g){g.classList.toggle("on",Math.abs(h-(+g.dataset.l))<.17)})}
+ function info(w){var st=STG.filter(function(x){return w<=x.to})[0]||STG[2];
+  var cm=w>=20&&w<=34?'<p>📏 Altura uterina ≈ <b>'+w+' cm</b> (McDonald, entre las 20 y 34 sem) †</p>':w>34?'<p>📏 A término el fondo mide ~<b>32-36 cm</b> †</p>':"";
+  setRes(res,"info",'<p class="rh">Semana '+w+' · '+st.t.replace(/ †/,"")+(st.t.indexOf("†")>-1?DG:"")+'</p><p>📍 '+H(ref(w))+'</p>'+H(cm)+'<p class="sm" style="margin-top:8px"><b>Cambios clave de esta etapa</b></p>'+list(st.li))}
+ var r=rng({label:"Semanas de gestación",min:4,max:40,value:20,fmt:function(v){return v+" sem"},on:function(v){cur=v;tween(S,v,200,draw);info(v)}});
+ var cs=chips([12,16,20,24,28,32,36,40].map(function(v){return{t:String(v),v:v}}),null,function(v){r.set(v)});
+ var l=el("div",null,[el("p",{class:"ob-lb",text:"Saltos rápidos (las semanas de la clase):"}),cs,r.w,res]);
+ C.b.appendChild(el("div",{class:"ob-two"},[fig,l]));
+ r.inp.addEventListener("input",function(){cs.mark(null)});cs.addEventListener("click",function(){cs.mark(cur)});
+ draw(20);S.v=20;r.upd();return C.root}
+
+/* ============ 2. Calendario de consultas ============ */
+function wCal(){
+ var C=card("cal","FUM, edad gestacional y qué toca hoy","Escribe la fecha de tu última menstruación (o las semanas que llevas) y mira qué consulta, estudio o tamizaje toca ahora y cuál sigue.","#7b4fa3");
+ var CONS=[
+  {n:"Primera",l:"6-8",a:6,b:9,q:["Historia clínica y exploración; **tamizaje de riesgo gestacional**; cartilla de salud de embarazo; revisión odontológica","Laboratorios: BH, grupo y Rh (si Rh negativo, **Coombs indirecto**), CTOG, creatinina, ácido úrico, EGO; **VIH y sífilis**","Promoción de la salud: planificación familiar y lactancia"]},
+  {n:"Segunda",l:"10-13.6",a:10,b:14,q:["**Ultrasonido del primer trimestre** (11-13.6): vitalidad, número de embriones, edad gestacional","**Tamizaje de cromosomopatías** (11-13.6)"]},
+  {n:"Tercera",l:"16-18",a:16,b:19,q:["Seguimiento","**Hierro** desde las 16 SDG","**Longitud cervical** desde las 18"]},
+  {n:"Cuarta",l:"22",a:22,b:23,q:["**Ultrasonido estructural** (ventana de 22 a 28 SDG): anomalías y marcadores de cromosomopatías"]},
+  {n:"Quinta",l:"28",a:28,b:29,q:["**Tamiz de diabetes gestacional** (24-28)","**Tdpa** (idealmente a las 28)","Seguimiento de anemia"]},
+  {n:"Sexta",l:"32",a:32,b:33,q:["**Ultrasonido de crecimiento** (32-36 SDG): crecimiento, estática, placenta, líquido y flujo feto-placentario"]},
+  {n:"Séptima",l:"36",a:36,b:37,q:["**Plan de nacimiento**","**Estreptococo del grupo B** (máximo 5 semanas antes del parto)"]},
+  {n:"Octava",l:"38-41",a:38,b:42,q:["Definir **vía y momento de resolución** del embarazo"]}];
+ var STUD=[{t:"Laboratorios, VIH y sífilis",a:6,b:9},{t:"Ultrasonido 1.er trimestre",a:11,b:14},{t:"Tamizaje de cromosomopatías",a:11,b:14},{t:"Hierro",a:16,b:99,n:"desde las 16"},{t:"Longitud cervical",a:18,b:99,n:"desde las 18"},{t:"Ultrasonido estructural",a:22,b:29},{t:"Tamiz de diabetes gestacional",a:24,b:29},{t:"Tdpa (ideal a las 28)",a:28,b:29},{t:"Ultrasonido de crecimiento",a:32,b:37},{t:"Estreptococo grupo B",a:36,b:37},{t:"Definir vía y momento de resolución",a:38,b:42}];
+ var DAY=864e5;
+ function p2(n){return n<10?"0"+n:""+n}
+ function ymd(ms){var d=new Date(ms);return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate())}
+ function parse(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?Date.UTC(+m[1],+m[2]-1,+m[3]):NaN}
+ function today(){var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())}
+ function fd(ms){return new Date(ms).toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}
+ function naegele(fum){var d=new Date(fum);d.setUTCDate(d.getUTCDate()+7);d.setUTCMonth(d.getUTCMonth()-3);d.setUTCFullYear(d.getUTCFullYear()+1);return d.getTime()}
+ var fumI=el("input",{type:"date",id:uid("fm")}),refI=el("input",{type:"date",id:uid("rf"),value:ymd(today())});
+ var wk=num({label:"…o escribe las semanas",min:0,max:44,step:1,value:20,on:fromWeeks}),dy=num({label:"y los días",min:0,max:6,step:1,value:3,on:fromWeeks});
+ var egd=143,sel_=null;
+ var res=mkRes(),line=el("div",{class:"ob-line","aria-hidden":"true"}),cons=el("div",{class:"ob-cons",role:"group","aria-label":"Las 8 consultas prenatales"}),det=el("div",{class:"ob-box",role:"region","aria-live":"polite"});
+ var dots=CONS.map(function(c){var i=el("i");i.style.left=((c.a+(c.b-c.a)/2-4)/38*100)+"%";line.appendChild(i);return i});
+ [["1.er trim.",0],["2.º trimestre",27],["3.er trimestre",64]].forEach(function(x){var s=el("span",{class:"tr",text:x[0]});s.style.left=x[1]+"%";line.appendChild(s)});
+ var me=el("i",{class:"me"});line.appendChild(me);
+ var btns=CONS.map(function(c,i){var b=el("button",{type:"button","aria-pressed":"false",html:(i+1)+"ª<small>"+c.l+" sem</small>",onclick:function(){sel_=i;render()}});cons.appendChild(b);return b});
+ function setFields(){var w=Math.floor(egd/7);if(egd>=0&&w<=44){wk.inp.value=w;dy.inp.value=egd%7}}
+ function fromDates(){var f=parse(fumI.value),r=parse(refI.value);if(isNaN(f)||isNaN(r))return;egd=Math.round((r-f)/DAY);setFields();sel_=null;render()}
+ function fromWeeks(){var w=wk.get(),d=dy.get()||0;if(w==null)return;egd=w*7+clamp(d,0,6);var r=parse(refI.value);if(isNaN(r))r=today();fumI.value=ymd(r-egd*DAY);sel_=null;render()}
+ fumI.addEventListener("input",fromDates);refI.addEventListener("input",fromDates);
+ function render(){
+  var ref=parse(refI.value);if(isNaN(ref))ref=today();var fum=ref-egd*DAY,w=egd/7,wi=Math.floor(w),di=egd-wi*7;
+  var cur=-1,nx=-1,pv=-1;CONS.forEach(function(c,i){if(w>=c.a&&w<c.b)cur=i;if(c.b<=w)pv=i;if(nx<0&&c.a>w)nx=i});
+  btns.forEach(function(b,i){b.className=i===cur?"now":i===nx?"next":(i<=pv?"past":"");b.setAttribute("aria-pressed",String(sel_===i||(sel_==null&&i===(cur>=0?cur:nx))))});
+  me.style.left=clamp((w-4)/38*100,0,100)+"%";
+  dots.forEach(function(d,i){d.style.borderColor=i===cur?"var(--ok)":i<=pv?"var(--muted)":"var(--ob-a)"});
+  if(egd<0){setRes(res,"bad",'<p class="rh">🤔 La FUM queda después de la fecha de consulta</p><p>Revisa las fechas: la FUM debe ser anterior.</p>');det.innerHTML="";return}
+  var html='<p class="rh">'+(w>=42?"⚠️ ":"🤰 ")+'<span class="big">'+wi+'</span> semanas + '+di+' d</p>';
+  var fpp=naegele(fum),falta=Math.round((fpp-ref)/DAY);
+  html+='<p>📅 <b>FPP:</b> '+fd(fpp)+' <span class="sm">(regla de Naegele'+DG+': FUM + 7 días − 3 meses)</span></p>';
+  html+='<p class="sm">'+(falta>=0?'Faltan <b>'+Math.floor(falta/7)+' sem '+(falta%7)+' d</b> para la FPP.':'Han pasado '+(-falta)+' d de la FPP.')+' Trimestre'+DG+': '+(w<14?"1.º":w<28?"2.º":"3.º")+'</p>';
+  var st="info";
+  if(egd>300){st="warn";html+='<p>⚠️ Más de 42 semanas: revisa la fecha de la FUM.</p>'}
+  else if(cur>=0){st="ok";html+='<p>✅ <b>Toca la '+CONS[cur].n.toLowerCase()+' consulta</b> ('+CONS[cur].l+' sem).</p>'}
+  else if(w<6){st="info";html+='<p>⏳ Todavía no toca la primera consulta: el calendario arranca a las <b>6-8 SDG</b>.</p>'}
+  else if(nx<0){st="warn";html+='<p>🏁 Ya pasó la octava consulta (38-41 SDG): la vía y el momento de resolución deberían estar definidos.</p>'}
+  else html+='<p>🗓️ Estás <b>entre consultas</b> (la última fue la '+CONS[pv].n.toLowerCase()+').</p>';
+  if(nx>=0&&egd<=300){var dd=Math.ceil((CONS[nx].a-w)*7);html+='<p>➡️ <b>Sigue la '+CONS[nx].n.toLowerCase()+' consulta</b> ('+CONS[nx].l+' sem): en <b>'+dd+' días</b>, a partir del '+fd(fum+CONS[nx].a*7*DAY)+'.</p>'}
+  var fr=w<28?"cada 4 semanas":w<36?"cada 2 semanas":"cada semana";
+  html+='<p class="sm">Frecuencia clásica ahora: una visita <b>'+fr+'</b> (4 sem hasta las 28, 2 sem hasta las 36 y semanal hasta el parto).</p>';
+  var on=STUD.filter(function(s){return w>=s.a&&w<s.b}),up=STUD.filter(function(s){return s.a>w}).sort(function(a,b){return a.a-b.a}).slice(0,3);
+  if(egd<=300){html+='<p style="margin-top:8px"><b>Estudios y tamizajes en ventana ahora:</b></p><div class="ob-st-list">'+(on.length?on.map(function(s){return'<span class="ob-pill ok">✓ '+s.t+(s.n?" ("+s.n+")":"")+'</span>'}).join(""):'<span class="sm">Ninguno en esta semana.</span>')+'</div>';
+   if(up.length)html+='<p class="sm"><b>Próximos:</b> '+up.map(function(s){var d=Math.ceil((s.a-w)*7);return s.t+" (en "+(d>=14?Math.round(d/7)+" sem":d+" d")+")"}).join(" · ")+'</p>'}
+  setRes(res,st,html);
+  var si=sel_!=null?sel_:(cur>=0?cur:nx>=0?nx:CONS.length-1),c=CONS[si];
+  det.innerHTML='<h5>'+(si+1)+'.ª consulta · '+c.l+' semanas'+(si===cur?' · ¡es la de ahora!':'')+'</h5>'+list(c.q)}
+ var inp=el("div",{class:"ob-row"},[el("div",{class:"ob-fld"},[el("label",{for:fumI.id,text:"Fecha de la última menstruación (FUM)"}),fumI]),el("div",{class:"ob-fld"},[el("label",{for:refI.id,text:"Calcular para el día (hoy)"}),refI])]);
+ var inp2=el("div",{class:"ob-row"},[wk.w,dy.w]);
+ C.b.append(inp,inp2,res,el("p",{class:"ob-lb",text:"Toca una consulta para ver qué toca en ella:"}),line,cons,det);
+ fromWeeks();return C.root}
+
+/* ============ 3. Perfil biofísico ============ */
+function wPBF(){
+ var C=card("pbf","Califica el perfil biofísico","Cada variable vale 2 (normal) o 0 (anormal). Prende o apaga los interruptores y mira el puntaje, la interpretación y la conducta.","#b0336f");
+ var P=[["Movimientos respiratorios","≥ 30 s sostenidos en 30 min","< 30 s en 30 min"],["Movimientos fetales (corporales)","≥ 3 movimientos en 30 min","≤ 2 en 30 min"],["Tono fetal","≥ 1 extensión con rápido retorno a la flexión","Sin retorno a flexión o sin movimientos"],["Reactividad de la FCF","≥ 2 aceleraciones de ≥ 15 lpm y 15 s en 40 min","Sin aceleraciones o menos de 2 en 40 min"],["Líquido amniótico","Bolsa ≥ 1 cm en 2 planos (pool único &gt; 2 cm)","Bolsa &lt; 1 cm en 2 planos"]];
+ var res=mkRes(),meter=el("div",{class:"ob-meter"},[el("i"),el("u",{style:"left:70%",title:"8 o más = normal"}),el("u",{style:"left:50%"})]);
+ var rows=P.map(function(p,i){var s=sw("<b>"+p[0]+"</b><br><span class=\"sm\">"+p[1]+"</span>",{on:true,st:true,on_:calc});s.i.dataset.k=i;return s});
+ var gw=rng({label:"Semanas de gestación (para la conducta)",min:24,max:42,value:37,fmt:function(v){return v+" sem"},on:function(){calc()}});
+ function calc(){
+  var tot=0;rows.forEach(function(r,i){var on=r.i.checked;tot+=on?2:0;r.st.textContent=on?"Normal · 2":"Anormal · 0";r.l.classList.toggle("bad",!on);r.l.querySelector(".sm").innerHTML=on?P[i][1]:P[i][2]});
+  var bar=meter.firstChild;bar.style.width=(tot*10)+"%";bar.className=tot>=8?"":tot===6?"warn":"bad";
+  var w=gw.get(),s,h,body;
+  if(tot>=8){s="ok";h="🟢 Normal";body="<p>El bienestar fetal es tranquilizador: riesgo de óbito ≈ <b>0.8 por 1000</b> en la semana siguiente tras un PBF normal.</p><p class=\"sm\">Se sigue la vigilancia según la indicación original †.</p>"}
+  else if(tot===6){s="warn";h="🟡 Dudoso";body="<p>No tranquiliza del todo: <b>repetir el PBF</b> (en 24 h †) y vigilar de cerca †.</p>"+(w>=37?"<p>Alrededor de las <b>37 SDG</b>, un PBF <b>menor de 6</b> lleva a considerar el nacimiento; con 6 repite el PBF en 24 h.</p>":"")}
+  else{s="bad";h="🔴 Anormal";body=(w>=36?"<p>Cerca del término (≈ 37 SDG): <b>considerar el nacimiento y repetir el PBF en 24 horas</b> si se difiere.</p>":tot===4&&w<32?"<p>Puntaje de <b>4 con menos de 32 SDG</b>: requiere <b>monitorización</b> estrecha.</p>":"<p>Pretérmino: individualizar entre vigilancia estrecha (monitorización) y nacimiento †.</p>")+"<p><b>La mayoría de los PBF menores de 4 requieren nacimiento.</b></p>"}
+  var li=rows[4].i.checked?"":"<p>💧 <b>Líquido anormal = oligohidramnios</b> (pool único &lt; 2 cm o ILA &lt; 5): nacimiento a las <b>36-37 SDG</b>; antes de las 36, manejo expectante y, sin contraindicaciones, se puede inducir con monitorización continua. Ojo con él aunque el puntaje salga 8.</p>";
+  setRes(res,s,'<p class="rh"><span class="big">'+tot+'</span>/10 · '+h+'</p>'+dg(body)+li)}
+ var btn=el("div",{class:"ob-chips"},[el("button",{type:"button",class:"ob-chip",text:"✨ Todo normal",onclick:function(){rows.forEach(function(r){r.i.checked=true});calc()}}),el("button",{type:"button",class:"ob-chip ghost",text:"🎲 Al azar",onclick:function(){rows.forEach(function(r){r.i.checked=Math.random()>.4});calc()}}),el("button",{type:"button",class:"ob-chip ghost",text:"Ejemplo del examen: reactividad 0",onclick:function(){rows.forEach(function(r,i){r.i.checked=i!==3});calc()}})]);
+ C.b.append(btn,el("div",{class:"ob-grid wide"},rows.map(function(r){return r.l})),gw.w,meter,el("div",{class:"ob-scale","aria-hidden":"true"},["0","2","4","6","8","10"].map(function(x){return el("span",{text:x})})),el("div",{style:"height:10px"}),res,
+  el("p",{class:"sm",style:"margin:0 0 6px",html:H("Mnemotecnia: **RE-MO-TO-RE-LI** † (REspiratorios, MOvimientos, TOno, REactividad y LIquido).")}));
+ gw.upd();calc();return C.root}
+
+/* ============ 4. Desgarros perineales ============ */
+function wDesg(){
+ var C=card("desg","¿Qué grado de desgarro es?","Marca hasta dónde llegó la lesión. Un desgarro avanza de la superficie hacia adentro, así que al marcar una capa profunda se marcan las anteriores.","#b0336f");
+ var L=["Epitelio vaginal y piel","Músculos perineales (sin esfínter anal externo)","Esfínter anal externo (EAE)","Esfínter anal interno (EAI)","Mucosa rectal"];
+ var depth=0,more=false;
+ var ul=el("ul",{class:"ob-lay"}),tear=el("i",{class:"ob-tear","aria-hidden":"true"}),rail=el("i",{class:"ob-rail","aria-hidden":"true"});ul.append(rail,tear);
+ var sub=el("div",{class:"ob-sub",role:"radiogroup","aria-label":"Cuánto del esfínter anal externo está lesionado",hidden:true});
+ var gn=uid("eae"),rA=el("input",{type:"radio",name:gn,checked:true}),rB=el("input",{type:"radio",name:gn});
+ sub.append(el("label",null,[rA," Menos de 50 % del EAE (3a)"]),el("label",null,[rB," Más de 50 % del EAE (3b)"]));
+ rA.addEventListener("change",function(){more=false;calc()});rB.addEventListener("change",function(){more=true;calc()});
+ var items=L.map(function(t,i){var s=sw(t,{on_:function(){depth=s.i.checked?i+1:i;calc()}});var li=el("li",null,[s.l]);if(i===2)li.appendChild(sub);ul.appendChild(li);return{s:s,li:li}});
+ var al=sw("Alergia a la penicilina",{on_:function(){calc()}}),alBox=el("div",{class:"ob-grid one",hidden:true},[al.l]),res=mkRes();
+ var G={
+  0:{g:"–",s:"info",t:"Sin lesión marcada",d:"Marca las estructuras lesionadas."},
+  1:{g:"1.º",s:"ok",t:"1.er grado",d:"Solo **epitelio vaginal y piel**.",x:["Sutura **sintética absorbible** (Vicryl) 2-0 o 3-0, **continua con un solo hilo** †.","**Tacto rectal antes y después** de reparar."]},
+  2:{g:"2.º",s:"ok",t:"2.º grado",d:"**Músculos perineales**, sin esfínter anal externo.",x:["Sutura **sintética absorbible** 2-0 o 3-0 (menos dolor a los 3 días y menos resutura que el catgut; Cochrane 2014), **continua con un solo hilo**.","**Tacto rectal antes y después** para descartar lesión del esfínter o una sutura que lo atraviese."]},
+  "3a":{g:"3a",s:"warn",t:"3.er grado A",d:"**Esfínter anal externo**: lesión de **menos del 50 %** del EAE.",ab:"Cefalosporina de 2.ª o 3.ª generación IV o IM, **dosis única**",aba:"Gentamicina 240 mg IV + metronidazol 500 mg IV, **dosis única**"},
+  "3b":{g:"3b",s:"warn",t:"3.er grado B",d:"**Esfínter anal externo**: lesión de **más del 50 %** del EAE.",ab:"Cefuroxima 250 mg c/12 h + metronidazol 500 mg c/8 h por **5 días**",aba:"Gentamicina 240 mg IV c/24 h + metronidazol 500 mg c/8 h por **5 días**"},
+  "3c":{g:"3c",s:"bad",t:"3.er grado C",d:"**EAE + esfínter anal interno** (mucosa rectal íntegra).",ab:"Cefuroxima 250 mg c/12 h + metronidazol 500 mg c/8 h por **5 días**",aba:"Gentamicina 240 mg IV c/24 h + metronidazol 500 mg c/8 h por **5 días**"},
+  4:{g:"4.º",s:"bad",t:"4.º grado",d:"Llega a la **mucosa rectal**.",ab:"Cefuroxima 250 mg c/12 h + metronidazol 500 mg c/8 h por **10 días**",aba:"Gentamicina 240 mg IV c/24 h + metronidazol 500 mg c/8 h por **10 días**"}};
+ function calc(){
+  items.forEach(function(it,i){it.s.i.checked=i<depth;it.li.classList.toggle("hit",i<depth)});
+  var last=depth?items[depth-1].li:null;
+  tear.style.height=last?Math.max(0,last.offsetTop+last.offsetHeight-6)+"px":"0px";
+  sub.hidden=depth!==3;alBox.hidden=depth<3;
+  var key=depth===0?0:depth===1?1:depth===2?2:depth===3?(more?"3b":"3a"):depth===4?"3c":4,g=G[key];
+  var html='<p class="rh"><span class="ob-grade">'+g.g+'</span><span>'+g.t+'</span></p><p>'+H(g.d)+'</p>';
+  if(depth>=3){
+   html+='<div class="ob-box"><h5>Antes de reparar (NE II, GR B)</h5>'+list(["Consentimiento informado, **sala de parto**, **anestesia general o regional**, **litotomía**, condiciones **asépticas**.","Valoración por el obstetra **con más experiencia**, con **tacto rectal**; el diagnóstico se confirma al localizar el EAE."])+'</div>';
+   html+='<div class="ob-box"><h5>Antibiótico profiláctico</h5><p>'+H(al.i.checked?g.aba:g.ab)+'</p></div>';
+   var tech=["Iniciar **1 cm por arriba del vértice** del desgarro."];
+   if(depth===5)tech.push("**Mucosa anorrectal:** Vicryl o PDS 3-0 o 4-0, **puntos simples separados**.");
+   if(depth>=4)tech.push("**EAI:** puntos en «**U**» con Vicryl 2-0 o PDS 3-0.");
+   tech.push("**EAE:** localizar los bordes con **pinzas Allis**; **término-terminal** o **traslape** (solo si el EAE está desgarrado en todo su espesor y longitud; más disección y denervación), con Vicryl o PDS 2-0.");
+   html+='<div class="ob-box"><h5>Técnica</h5>'+list(tech)+'</div>';
+   html+='<div class="ob-box"><h5>Seguimiento (NE IV, GR C)</h5>'+list(["**Primera semana:** antibióticos, **lactulosa VO**, **no hacer tacto rectal** y valorar dehiscencia †.","**A los 3 meses:** síntomas de incontinencia anal, inspección del periné, examen vaginal y rectal e iniciar **ejercicios del piso pélvico**."])+'</div>'}
+  else if(g.x)html+='<div class="ob-box"><h5>Reparación</h5>'+list(g.x)+'</div>';
+  if(depth)html+='<p class="sm">Truco †: «PIEL, MÚSCULO, ESFÍNTER, RECTO».</p>';
+  setRes(res,g.s,dg(html))}
+ var ch=el("div",{class:"ob-chips"},[["1.º",1],["2.º",2],["3a",3],["3b",3],["3c",4],["4.º",5]].map(function(x){return el("button",{type:"button",class:"ob-chip ghost",text:"Ejemplo: "+x[0],onclick:function(){depth=x[1];more=x[0]==="3b";(more?rB:rA).checked=true;calc()}})}));
+ C.b.append(ch,ul,alBox,res);
+ C.root.__init=calc;calc();
+ return C.root}
+
+/* ============ 5. Involución uterina y loquios ============ */
+function wInvol(){
+ var C=card("invol","Sigue al útero después del parto","Mueve los días posparto: el útero baja y se achica, y los loquios cambian de color.","#b0336f");
+ var W=[[0,1000],[7,500],[14,300],[28,100],[42,70]];
+ function wt(d){for(var i=1;i<W.length;i++)if(d<=W[i][0]){var a=W[i-1],c=W[i];return a[1]+(c[1]-a[1])*(d-a[0])/(c[0]-a[0])}return W[W.length-1][1]}
+ function loq(d){return d<=3?{n:"Lochia rubra",c:"#c0392b",t:"roja: sangre, decidua y células",r:"primeros 3 días"}:d<10?{n:"Lochia serosa",c:"#d5808f",t:"rosada o serosanguinolenta",r:"del 3.°-4.° día (hasta el 10.° †)"}:{n:"Lochia alba",c:"#f1e3b9",t:"blanquecina-amarillenta",r:"del 10.° día hasta las 6 semanas"}}
+ var MS=[[2,"Entuertos (2.°-3.er día a 3.°-4.°) por el estímulo oxitócico de la lactancia",function(d){return d>=2&&d<=4}],[3,"3.er día: infiltrado leucocitario en la exfoliación del lecho placentario"],[4,"4.°-7.° día: regresión epitelial del cérvix y la vagina"],[7,"7.° día: regeneración glandular y el cérvix se cierra"],[14,"2 semanas: útero <b>intrapélvico</b>; lecho placentario de 9 a 3-4 cm"],[28,"4 semanas: el útero pesa ~100 g"],[42,"6 semanas: tamaño <b>pregestacional</b> y se acaban los loquios"]];
+ var fig=el("div",{class:"ob-fig"}),gid=uid("ug");
+ fig.innerHTML='<svg viewBox="0 0 330 260" role="img" aria-label="El útero baja desde el ombligo y se achica; la gota muestra el color de los loquios"><defs><radialGradient id="'+gid+'" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#ffd3e4"/><stop offset="1" stop-color="#ec86ad"/></radialGradient></defs>'+
+  '<path class="ob-torso" d="M92 6 C74 36 68 80 70 130 C72 180 78 220 94 256 L226 256 C242 220 248 180 250 130 C252 80 246 36 228 6Z" transform="translate(-8 0)"/>'+
+  '<g class="ob-lm"><g class="on"><line x1="160" y1="70" x2="262" y2="70"/><text x="266" y="74">Ombligo</text></g><g><line x1="190" y1="196" x2="262" y2="196"/><text x="266" y="200">Pubis</text></g></g>'+
+  '<ellipse class="ob-ut" cx="152" cy="140" rx="40" ry="50" style="fill:url(#'+gid+')"/><path class="ob-pin" d="M130 130 q22 -14 44 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>'+
+  '<path class="ob-drop" d="M290 150 C276 170 270 184 270 196 a20 20 0 0 0 40 0 C310 184 304 170 290 150Z" fill="#c0392b" stroke="#fff" stroke-opacity=".6" stroke-width="2" transform="translate(-30 -40) scale(.9)"/>'+
+  '</svg>';
+ var s=fig.firstChild,ut=s.querySelector(".ob-ut"),pin=s.querySelector(".ob-pin"),drop=s.querySelector(".ob-drop");
+ var S={v:0},res=mkRes(),ms=el("ul",{class:"ob-ms"}),msl=MS.map(function(m){var li=el("li",{html:"<b>"+(m[0]===2?"día 2":m[0]<14?"día "+m[0]:m[0]/7+" sem")+"</b><span>"+H(m[1])+"</span>"});ms.appendChild(li);return li});
+ function draw(d){var k=Math.sqrt(clamp(wt(d),70,1000)/1000),ry=14+36*k,rx=12+28*k,y=70+Math.min(d,14)/14*(196-70+8);
+  ut.setAttribute("cy",y+ry*.1);ut.setAttribute("rx",rx);ut.setAttribute("ry",ry);pin.setAttribute("d","M"+(152-rx*.5)+" "+(y+ry*.1-ry*.2)+" q"+rx*.5+" -"+rx*.35+" "+rx+" 0");pin.style.opacity=d<2?1:.4}
+ var r=rng({label:"Días posparto",min:0,max:42,value:0,fmt:function(v){return v===0?"inmediato":v+(v===1?" día":" días")+(v%7===0?" ("+v/7+" sem)":"")},on:function(d){tween(S,d,220,draw);info(d)}});
+ function info(d){var w=wt(d),L=loq(d),alt;
+  if(d===0)alt="A nivel de la <b>cicatriz umbilical</b> (globo de seguridad de Pinard).";
+  else if(d<14)alt="Desciende <b>0.5-1 cm/día</b>: ≈ <b>"+fmt(d*.5,0)+" a "+fmt(d,0)+" cm</b> por debajo del ombligo †.";
+  else if(d<42)alt="<b>Intrapélvico</b>: ya no se palpa por arriba del pubis.";
+  else alt="<b>Tamaño pregestacional</b>.";
+  drop.setAttribute("fill",L.c);
+  msl.forEach(function(li,i){var m=MS[i];li.classList.toggle("on",d>=m[0]);li.classList.toggle("now",m[2]?m[2](d):d>=m[0]&&(i===MS.length-1||d<MS[i+1][0]))});
+  setRes(res,d<=3?"bad":d<10?"warn":"ok",'<p class="rh">'+(d===0?"Puerperio inmediato":"Día "+d)+' · '+L.n+'</p>'+
+   '<p>⚖️ <b>Peso ≈ '+fmt(w,0)+' g</b> '+([0,7,14,28].indexOf(d)>-1?'<span class="sm">(dato de la clase: 1000, 500, 300 y 100 g a 0, 1, 2 y 4 sem)</span>':'<span class="sm">(entre los datos de la clase †)</span>')+'</p>'+
+   '<p>📍 '+H(alt)+'</p><p>🩸 <b>Loquios:</b> '+L.t+' · '+H(L.r)+'.</p>')}
+ var cs=chips([[0,"Inmediato"],[7,"1 sem"],[14,"2 sem"],[28,"4 sem"],[42,"6 sem"]].map(function(x){return{t:x[1],v:x[0]}}),null,function(v){r.set(v);cs.mark(v)});
+ r.inp.addEventListener("input",function(){cs.mark(null)});
+ /* toalla sanitaria */
+ var TOA=[["Manchado","2.5 cm"],["Escaso","10 cm"],["Moderado","15 cm"],["Abundante","toalla saturada en menos de 1 h"]],tr=el("div",{class:"ob-box"}),tl=el("p",{"aria-live":"polite",class:"sm",text:"Elige cuánto mancha la toalla:"});
+ var tb=el("div",{class:"ob-chips",role:"group","aria-label":"Estimación del sangrado puerperal"},TOA.map(function(t,i){return el("button",{type:"button",class:"ob-chip ghost","aria-pressed":"false",text:t[0],onclick:function(e){$$(tb,"button").forEach(function(x){x.setAttribute("aria-pressed","false")});e.currentTarget.setAttribute("aria-pressed","true");tl.innerHTML="<b>"+t[0]+"</b> = "+t[1]+" en la toalla"+(i===3?" 🚨 (signo de alarma: valora hemorragia †)":"")+"."}})}));
+ tr.append(el("h5",{text:"Estimación del sangrado puerperal"}),tb,tl);
+ C.b.append(el("div",{class:"ob-two"},[fig,el("div",null,[cs,r.w,res])]),el("div",{class:"ob-box"},[el("h5",{text:"Hitos (se encienden con los días)"}),ms]),tr);
+ draw(0);r.upd();cs.mark(0);return C.root}
+
+/* ============ 6. Metotrexato ============ */
+function wMTX(){
+ var C=card("mtx","¿Candidata a metotrexato?","Marca los datos de la paciente con ectópico no roto. El semáforo te dice si cumple y qué esquema toca.","#00573c");
+ var res=mkRes();
+ var sE=sw("Hemodinámicamente <b>estable</b>",{on:true,on_:calc}),sF=sw("<b>Desea fertilidad</b> futura",{on:true,on_:calc}),sS=sw("Puede llevar el <b>seguimiento</b> (paciente confiable)",{on:true,on_:calc}),sR=sw("Masa <b>no rota</b>",{on:true,on_:calc}),sC=sw("Hay <b>actividad cardiaca</b> embrionaria",{cls:"bad",on_:calc});
+ var tam=num({label:"Tamaño de la masa (cm)",min:0,max:15,step:.1,value:1.8,on:calc}),hcg=num({label:"β-hCG (UI/L)",min:0,max:1000000,step:1,value:1800,on:calc});
+ var CI=["Inmunodeficiencia","Alcoholismo o hepatopatía alcohólica","Otra hepatopatía crónica o disfunción hepática","Discrasia sanguínea o disfunción hematológica","Sensibilidad (alergia) al metotrexato","Enfermedad pulmonar activa","Úlcera péptica","Disfunción renal"].map(function(t){return sw(t,{cls:"bad",on_:calc})});
+ var sc=num({label:"Superficie corporal (m²) †",min:.5,max:3,step:.01,ph:"ej. 1.7",on:calc}),kg=num({label:"Peso (kg) †",min:20,max:200,step:.1,ph:"ej. 65",on:calc});
+ function calc(){
+  var bad=[],warn=[],ok=[],t=tam.get(),h=hcg.get();
+  (sE.i.checked?ok:bad).push(sE.i.checked?"Hemodinámicamente estable":"Inestable → no es candidata (cirugía)");
+  (sF.i.checked?ok:bad).push(sF.i.checked?"Desea fertilidad futura":"No desea fertilidad futura (no cumple la indicación)");
+  (sS.i.checked?ok:bad).push(sS.i.checked?"Puede llevar seguimiento":"No puede llevar seguimiento");
+  (sR.i.checked?ok:bad).push(sR.i.checked?"Masa no rota":"Masa rota o con ruptura inminente → cirugía");
+  if(sC.i.checked)bad.push("Actividad cardiaca embrionaria presente (contraindicación absoluta)");else ok.push("Sin actividad cardiaca");
+  if(t==null)warn.push("Falta el tamaño de la masa");else if(t>=3.5)bad.push("Masa de "+fmt(t)+" cm: no es menor de 3.5 cm");else if(t>=2)warn.push("Masa de "+fmt(t)+" cm: cumple ACOG (&lt; 3.5 cm) pero no la norma INPer (&lt; 2 cm)");else ok.push("Masa de "+fmt(t)+" cm (&lt; 2 cm: cumple ACOG e INPer)");
+  if(h==null)warn.push("Falta la β-hCG");else if(h<=3000)ok.push("β-hCG de "+fmt(h,0)+" UI/L (no excede 3000)");else if(h<=5000)warn.push("β-hCG de "+fmt(h,0)+" UI/L: excede el límite de 3000 de la indicación †");else warn.push("β-hCG de "+fmt(h,0)+" UI/L: &gt; 5000, excede el límite; si se usa, esquema de <b>dosis múltiple</b>");
+  CI.forEach(function(c){if(c.i.checked)bad.push("Contraindicación absoluta: "+c.l.querySelector(".ob-lt").textContent)});
+  var s=bad.length?"bad":warn.length?"warn":"ok",html='<p class="rh">'+(s==="ok"?"🟢 Candidata a metotrexato":s==="warn"?"🟡 Candidata con reservas":"🔴 No candidata a metotrexato")+'</p>';
+  html+='<ul>'+bad.map(function(x){return"<li>❌ "+x+"</li>"}).concat(warn.map(function(x){return"<li>⚠️ "+x+"</li>"}),ok.map(function(x){return"<li>✅ "+x+"</li>"})).join("")+'</ul>';
+  if(s==="bad")html+='<div class="ob-box"><h5>Entonces…</h5>'+list(["**Cirugía** (salpingostomía o salpingectomía; laparotomía si está inestable). Indicaciones: inestabilidad, ruptura, contraindicaciones al metotrexato, embarazo intrauterino coexistente, deseo de la paciente o de anticoncepción permanente, FIVTE previsto o falla del tratamiento médico.","Si es **Rh negativo**: gammaglobulina anti-D."])+'</div>';
+  else{
+   var multi=h!=null&&h>5000,A=sc.get(),W=kg.get();
+   if(multi){html+='<div class="ob-box"><h5>Esquema: dosis múltiple (β-hCG &gt; 5000)</h5>'+list(["**Metotrexato 1 mg/kg IM** los días **1, 3, 5 y 7**, alternando con **ácido folínico 0.1 mg/kg IM** los días 2, 4, 6 y 8.","β-hCG en los días de metotrexato (debe bajar 15 % vs. la previa; puede subir al inicio).","Falla de dosis única: **3.7 %** con β-hCG &lt; 5000 vs. **14.3 %** con ≥ 5000."])+(W!=null?'<p class="sm">Con '+fmt(W)+' kg †: metotrexato <b>'+fmt(W,1)+' mg</b> y folínico <b>'+fmt(W*.1,1)+' mg</b> por dosis.</p>':'')+'</div>'}
+   else{html+='<div class="ob-box"><h5>Esquema: dosis única</h5>'+list(["**Día 1: 50 mg/m² IM.**","β-hCG los **días 4 y 7**: debe bajar **al menos 15 %**.","Si bajó: β-hCG **semanal** hasta no embarazo. Si bajó menos: **segunda dosis** y repetir β-hCG 4 a 7 días después.","Alternativa: dos dosis (día 0 y día 4, 50 mg/m² cada una)."])+(A!=null?'<p class="sm">Con '+fmt(A,2)+' m² †: <b>'+fmt(50*A,0)+' mg</b> IM.</p>':'')+'</div>'}
+   html+='<div class="ob-box"><h5>Ojo</h5>'+list(["Efectos adversos: náusea, vómito, estomatitis, gastritis, mareo, neutropenia severa (rara), alopecia reversible y neumonitis.","Si es Rh negativo: gammaglobulina anti-D."])+'</div>'}
+  setRes(res,s,dg(html))}
+ C.b.append(el("div",{class:"ob-grid"},[sE.l,sF.l,sS.l,sR.l,sC.l]),el("div",{class:"ob-row"},[tam.w,hcg.w]),el("p",{class:"ob-lb",text:"Contraindicaciones absolutas (marca las que tenga):"}),el("div",{class:"ob-grid"},CI.map(function(c){return c.l})),el("div",{class:"ob-row"},[sc.w,kg.w]),res);
+ calc();return C.root}
+
+/* ============ 7. OMS + FIGO ============ */
+function wOMS(){
+ var C=card("oms","Calcula el puntaje OMS","Elige una opción por factor (los puntos son los de FIGO 2000 †). Suma, clasifica el riesgo y mira el tratamiento.","#7b4fa3");
+ var F=[["Edad",["Menor de 40","40 o más"],[0,1]],["Embarazo previo",["Mola hidatiforme","Aborto","Embarazo a término"],[0,1,2]],["Intervalo desde el embarazo previo (meses)",["Menor de 4","4 a 6","7 a 12","Más de 12"],[0,1,2,4]],["hCG pretratamiento (UI/L)",["Menor de 1000","1000 a 10 000","10 000 a 100 000","Más de 100 000"],[0,1,2,4]],["Tamaño del tumor (cm)",["Menor de 3","3 a 5","Más de 5"],[0,1,2]],["Sitio de metástasis",["Pulmón o ninguna †","Bazo o riñón","Tracto gastrointestinal","Cerebro o hígado"],[0,1,2,4]],["Número de metástasis",["0","1 a 4","5 a 8","Más de 8"],[0,1,2,4]],["Quimioterapia previa",["Ninguna †","Monodosis","Dos o más fármacos (fallida)"],[0,2,4]]];
+ var ss=F.map(function(f){return sel({label:f[0],opts:f[1].map(function(t,i){return{t:t+" · "+f[2][i]+(f[2][i]===1?" punto":" puntos")}}),on:calc})});
+ var fg=sel({label:"Estadio FIGO",opts:[{t:"I · confinado al útero"},{t:"II · fuera del útero, limitado a estructuras genitales"},{t:"III · se extiende a pulmones, con o sin tracto genital"},{t:"IV · metástasis a otros sitios"}],on:calc});
+ var res=mkRes(),meter=el("div",{class:"ob-meter"},[el("i"),el("u",{style:"left:50%",title:"7 = límite entre bajo y alto riesgo"})]);
+ function calc(){var tot=0;F.forEach(function(f,i){tot+=f[2][ss[i].get()]});var hi=tot>=7,st=fg.get(),R=["I","II","III","IV"][st];
+  var b=meter.firstChild;b.style.width=clamp(tot/14*100,2,100)+"%";b.className=hi?"bad":tot>=5?"warn":"";
+  var html='<p class="rh"><span class="big">'+tot+'</span> puntos · '+(hi?"🔴 Alto riesgo (7 o más)":"🟢 Bajo riesgo (0 a 6)")+'</p><p class="sm">Se anota como estadio '+R+' : '+tot+' †</p>';
+  html+=hi?'<p><b>Poliquimioterapia</b> (esquema clásico EMA-CO): la mayoría es resistente a un solo agente †.</p>':'<p><b>Quimioterapia de un solo fármaco</b> (metotrexato o actinomicina D): el <b>90 %</b> remite.</p>';
+  html+=st===0||st===3?'<p class="sm">⚠️ El índice pronóstico se aplica sobre todo a los estadios <b>II y III</b>; añade poco a la selección del tratamiento en los estadios <b>I y IV</b>.</p>':'<p class="sm">✔️ En los estadios II y III el índice sí ayuda a decidir.</p>';
+  if(tot===7)html+='<p class="sm">El <b>7</b> cuenta como alto riesgo: la diapositiva no lo asignaba, pero la clasificación aceptada es 0-6 bajo y ≥ 7 alto †.</p>';
+  setRes(res,hi?"bad":tot>=5?"warn":"ok",dg(html))}
+ var ex=el("div",{class:"ob-chips"},[el("button",{type:"button",class:"ob-chip",text:"↺ Reiniciar",onclick:function(){ss.forEach(function(x){x.s.selectedIndex=0});fg.s.selectedIndex=0;calc()}}),el("button",{type:"button",class:"ob-chip ghost",text:"Ejemplo de alto riesgo †",onclick:function(){[1,2,3,3,2,2,1,0].forEach(function(v,i){ss[i].s.selectedIndex=v});fg.s.selectedIndex=2;calc()}})]);
+ C.b.append(ex,el("div",{class:"ob-fac"},ss.map(function(x){return x.w}).concat([fg.w])),meter,el("div",{class:"ob-scale","aria-hidden":"true"},["0","7","14+"].map(function(x){return el("span",{text:x})})),el("div",{style:"height:10px"}),res,
+  el("p",{class:"sm",html:H("Mnemotecnia: **E-P-I-h-T-S-N-Q** † (Edad, embarazo Previo, Intervalo, hCG, Tamaño, Sitio, Número, Quimio previa).")}));
+ calc();return C.root}
+
+/* ============ 8. RPM según edad gestacional ============ */
+function wRPM(){
+ var C=card("rpm","¿Qué hago con esta RPM?","Mueve las semanas cumplidas. Recuerda: 24-34-37.","#b0336f");
+ var res=mkRes();
+ var zones=el("div",{style:"display:flex;border-radius:9px;overflow:hidden;height:16px;margin:0 0 3px","aria-hidden":"true"});
+ [[4,"#c0392b"],[10,"#d98a1c"],[3,"#7b5ea7"],[5,"#1d7a4c"]].forEach(function(z){var d=el("i",{style:"flex:"+z[0]+";background:"+z[1]});zones.appendChild(d)});
+ var mk=el("i",{style:"position:absolute;top:-4px;width:4px;height:24px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px var(--paper);transition:left .25s"});
+ var wrap=el("div",{style:"position:relative"},[zones,mk]);
+ var sCo=sw("Sospecha de <b>corioamnionitis</b> (fiebre, taquicardia, útero doloroso)",{cls:"bad",on_:function(){calc()}});
+ var r=rng({label:"Semanas de gestación cumplidas",min:20,max:41,value:30,fmt:function(v){return v+" SDG"},on:function(){calc()}});
+ function calc(){var w=r.get(),co=sCo.i.checked;
+  mk.style.left="calc("+((w-20)/21*100)+"% - 2px)";
+  var s,h,li,lab;
+  if(w<24){s="warn";lab="Previable (&lt; 24 SDG)";h="🟣 Consejería";li=["**Consejería** sobre el pronóstico y las opciones; **luego** manejo conservador o **inducción** del trabajo de parto.","Riesgo en &lt; 24 SDG: **hipoplasia pulmonar (10-20 %)** y deformaciones esqueléticas."]}
+  else if(w<34){s="ok";lab="Pretérmino temprano (24 a 33.6 SDG)";h="🟢 Manejo conservador";li=["**Antibióticos**, **EMP** (maduración pulmonar con esteroides: betametasona 12 mg IM c/24 h × 2 †) y **profilaxis contra EGB**.","**Monitorización periódica** y vigilancia de complicaciones (corioamnionitis).","**Edad óptima de interrupción: 34 SDG.**"]}
+  else if(w<37){s="bad";lab="Pretérmino tardío (34 a 36.6 SDG)";h="🔴 Resolver el embarazo";li=["**Resolución** del embarazo (la edad óptima de interrupción en el manejo conservador es 34 SDG)."]}
+  else{s="bad";lab="Término (≥ 37 SDG)";h="🔴 Resolver el embarazo";li=["**Resolución** del embarazo para disminuir el riesgo de infección.","El manejo conservador **no debe extenderse más allá de las 37 SDG**."]}
+  if(co&&w>=24&&w<34){s="bad";h="🔴 Interrumpir (corioamnionitis)";li=["Con alta sospecha de **corioamnionitis** ya no se continúa el manejo conservador: se **interrumpe** el embarazo †.","Criterios de Gibbs: temperatura axilar ≥ 38 °C sin foco + 2 o más de: taquicardia materna &gt; 100, taquicardia fetal &gt; 160, útero sensible, líquido purulento o fétido, leucocitosis &gt; 15 000 †, mayor contractilidad."]}
+  else if(co)li.push("Con sospecha de **corioamnionitis** se interrumpe el embarazo †.");
+  setRes(res,s,'<p class="rh">'+h+'</p><p class="sm">'+lab+' · '+w+' SDG</p>'+list(li))}
+ var cs=chips([22,30,35,38].map(function(v){return{t:v+" sem",v:v}}),null,function(v){r.set(v)});
+ C.b.append(cs,r.w,wrap,el("div",{class:"ob-scale","aria-hidden":"true"},["20","24","34","37","41"].map(function(x){return el("span",{text:x})})),el("div",{style:"height:10px"}),el("div",{class:"ob-grid one"},[sCo.l]),res);
+ r.upd();calc();return C.root}
+
+/* ============ 9. Tocólisis ============ */
+function wToco(){
+ var C=card("toco","Tocolítico, esteroides y magnesio: ¿qué toca?","Elige las semanas y marca si la paciente tiene alguna contraindicación. Los tocolíticos solo ganan 48 horas: tiempo para esteroides y traslado.","#00573c");
+ var res=mkRes(),out=el("div");
+ var cond=[["hipo","Hipotensión"],["card","Cardiopatía / falla cardiaca"],["taq","Taquicardia materna"],["dm","Diabetes descontrolada"],["asma","Asma"],["trom","Trombocitopenia"],["edema","Edema agudo pulmonar"],["rh","Insuficiencia renal o hepática"],["alerg","Alergia al fármaco"]].map(function(c){var s=sw(c[1],{cls:"bad",on_:calc});s.k=c[0];return s});
+ var r=rng({label:"Semanas de gestación",min:20,max:37,value:30,fmt:function(v){return v+" SDG"},on:function(){calc()}});
+ function has(k){return cond.some(function(c){return c.k===k&&c.i.checked})}
+ function calc(){var w=r.get(),D=[
+   {n:"Nifedipino",c:"Calcioantagonista",d:"30 mg VO, luego 10-20 mg c/4-6 h (máx. 180 mg/día)",e:"RR 0.30 (0.21-0.43)",no:[has("hipo")&&"hipotensión",has("card")&&"falla cardiaca diastólica",has("alerg")&&"alergia"]},
+   {n:"Indometacina",c:"Inhibidor de la COX",d:"50-100 mg VR o VO, luego 25 mg c/4-6 h por 48 h",e:"RR 0.20 (0.03-1.28)",no:[w>32&&"&gt; 32 SDG (cierre del conducto arterioso)",has("asma")&&"asma",has("trom")&&"trombocitopenia",has("edema")&&"edema agudo pulmonar",has("rh")&&"insuficiencia renal o hepática"]},
+   {n:"Terbutalina",c:"Betamimético",d:"0.25 mg SC c/20-30 min hasta efecto; luego c/4 h",e:"RR 0.68 a 48 h (0.53-0.88)",no:[has("taq")&&"taquicardia",has("card")&&"enfermedad cardiaca",has("dm")&&"diabetes descontrolada"]},
+   {n:"Atosibán",c:"Antagonista de oxitocina",d:"6.75 mg en bolo, luego 300 µg/min por 3 h",e:"RR 1.05 (0.15-7.43)",no:[has("alerg")&&"hipersensibilidad"]}];
+  D.forEach(function(x){x.no=x.no.filter(Boolean)});
+  var pick=D[0].no.length?(D[3].no.length?null:D[3]):D[0];
+  var head,s;
+  if(w>=34){s="info";head="⏸️ ≥ 34 SDG: manejo expectante";}
+  else if(w<24){s="warn";head="⚠️ &lt; 24 SDG: individualizar †";}
+  else{s="ok";head="✅ &lt; 34 SDG: valorar intervención (beneficio de prolongar 48 h)"}
+  var html='<p class="rh">'+head+'</p>';
+  if(w>=34)html+='<p>Con más de 34 SDG el manejo es <b>expectante</b>; cerca del <b>30 %</b> se resuelve espontáneamente. Los tocolíticos y los esteroides se reservan para &lt; 34 SDG.</p>';
+  else html+='<p>Las intervenciones se reservan para cuando hay <b>beneficio claro de prolongar el nacimiento 48 horas</b>. Cuatro cosas bajan la morbimortalidad: <b>C</b>orticoides, <b>A</b>ntibióticos, <b>M</b>agnesio y <b>T</b>raslado (CAMT †).</p>';
+  var cards=D.map(function(x){var bad=x.no.length>0,star=pick&&pick.n===x.n;return'<div class="ob-box" style="'+(bad?'border-color:var(--bad);opacity:.8':star?'border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 20%,transparent)':'')+'"><h5>'+(star?"⭐ ":"")+x.n+' <span class="ob-pill '+(bad?"bad":star?"ok":"")+'">'+(bad?"✖ contraindicado":star?"✔ elegido":"✔ posible")+'</span></h5><p class="sm">'+x.c+' · '+x.d+'</p><p class="sm">Retrasar el parto 48 h: '+x.e+(bad?'<br><b style="color:var(--bad)">Evitar por: '+x.no.join(", ")+'</b>':'')+'</p></div>'}).join("");
+  var pk=pick?(pick.n==="Nifedipino"?"El de <b>mejor perfil en la clase</b> (RR 0.30, el IC no cruza 1).":"El nifedipino está contraindicado: el atosibán es el más seguro porque no tiene contraindicaciones absolutas †."):"Ningún tocolítico disponible: avisa y traslada.";
+  var camt='<div class="ob-box"><h5>Corticoides para maduración pulmonar</h5>'+(w>=24&&w<=34?"<p>✅ Un ciclo único (24-34 SDG, parto probable en los próximos 7 días): <b>betametasona 12 mg IM c/24 h × 2</b> o <b>dexametasona 6 mg IM c/12 h × 4</b>.</p>":"<p>❌ Fuera de la ventana de 24 a 34 SDG de la guía"+(w<24?" †.":".")+"</p>")+'</div>'+
+   '<div class="ob-box"><h5>Sulfato de magnesio (neuroprotección)</h5>'+(w>=24&&w<=32?"<p>✅ A las 24-32 SDG reduce la parálisis cerebral (RR 0.71): <b>4 g IV en 15-20 min</b>, luego <b>1 g/h</b> hasta el nacimiento o 24 h. Vigila reflejos osteotendinosos, FR, diuresis (antídoto: gluconato de calcio †).</p>":"<p>"+(w<24||w>32?"❌ La guía reporta el beneficio a las 24-32 SDG; fuera de eso, individualizar †.":"")+"</p>")+'</div>'+
+   '<div class="ob-box"><h5>Antibiótico</h5><p>Profilaxis de <b>EGB</b>, manejo conservador de <b>RPM</b> o patógeno específico: penicilina G <b>5 millones U IV</b>, luego <b>2.5-3 millones U c/4 h</b> hasta el parto.</p></div>'+
+   '<div class="ob-box"><h5>Traslado</h5><p>A un hospital de referencia (cuarta intervención).</p></div>';
+  setRes(res,s,dg(html+(w<34?'<p>'+pk+'</p>':'')));
+  out.innerHTML=dg(w<34?'<div class="ob-grid two">'+cards+'</div><div class="ob-grid two">'+camt+'</div>':'')}
+ C.b.append(r.w,el("p",{class:"ob-lb",text:"¿Tiene alguna de estas condiciones?"}),el("div",{class:"ob-grid"},cond.map(function(c){return c.l})),res,out);
+ r.upd();calc();return C.root}
+
+/* ============ 10. Diabetes gestacional ============ */
+function wDMG(){
+ var C=card("dmg","¿Tiene diabetes gestacional?","Elige el esquema, escribe las glucosas (mg/dL) y mira cuáles pasan el corte.","#7b4fa3");
+ var res=mkRes(),box=el("div"),seg=el("div",{class:"ob-seg",role:"group","aria-label":"Esquema de tamizaje"});
+ var b1=el("button",{type:"button","aria-pressed":"true",text:"1 paso · CTOG 75 g",onclick:function(){set(1)}}),b2=el("button",{type:"button","aria-pressed":"false",text:"2 pasos · 50 g y 100 g †",onclick:function(){set(2)}});seg.append(b1,b2);
+ function row(label,cut,def,onc){var id=uid("gl"),inp=el("input",{type:"number",id:id,min:0,max:600,step:1,inputmode:"numeric",value:def==null?"":def}),pill=el("span",{class:"ob-pill"}),m=el("div",{class:"ob-meter"},[el("i"),el("u",{style:"left:"+(cut/260*100)+"%",title:"corte "+cut})]);
+  function u(){var v=parseFloat(inp.value);if(isNaN(v)){pill.className="ob-pill";pill.textContent="sin dato";m.firstChild.style.width="0";return}
+   var hit=v>=cut;pill.className="ob-pill "+(hit?"bad":"ok");pill.textContent=hit?"≥ "+cut+" · alterado":"< "+cut+" · normal";m.firstChild.style.width=clamp(v/260*100,2,100)+"%";m.firstChild.className=hit?"bad":""}
+  inp.addEventListener("input",function(){u();onc()});u();
+  return{w:el("div",{class:"ob-val"},[el("div",{class:"top"},[el("label",{for:id,text:label+" (corte "+cut+")"}),inp,pill]),m]),get:function(){var v=parseFloat(inp.value);return isNaN(v)?null:v},cut:cut,inp:inp,set:function(v){inp.value=v;u()}}}
+ function set(m){b1.setAttribute("aria-pressed",String(m===1));b2.setAttribute("aria-pressed",String(m===2));box.innerHTML="";m===1?build1():build2()}
+ function build1(){
+  var one=[row("Ayuno",92,88,c1),row("1 hora",180,170,c1),row("2 horas",153,140,c1)];
+  function c1(){var hits=[],miss=false;one.forEach(function(x,i){var v=x.get();if(v==null)miss=true;else if(v>=x.cut)hits.push(["ayuno","1 hora","2 horas"][i])});
+   var dm=one[0].get()!=null&&one[0].get()>=126,s=hits.length?"bad":miss?"info":"ok",h=hits.length?"🔴 Diabetes gestacional":miss?"Completa las 3 glucosas":"🟢 Sin diabetes gestacional por CTOG";
+   setRes(res,s,dg('<p class="rh">'+h+'</p>'+(hits.length?'<p>Alterado en: <b>'+hits.join(", ")+'</b>. <b>Basta un valor</b> igual o mayor al corte.</p>':'<p>'+(miss?"Faltan valores.":"Ningún valor alcanza el corte (92 · 180 · 153).")+'</p>')+(dm?'<p class="sm">⚠️ Una glucosa en ayunas ≥ 126 mg/dL ya es criterio de <b>diabetes</b> (ADA); mira el subtema «Diagnóstico de diabetes y prediabetes».</p>':'')+'<p class="sm">Mnemotecnia †: «ayuno 92, la hora 180, a las 2 horas 153».</p>'))}
+  box.append(el("p",{class:"sm",html:H("A las **24-28 SDG**, con ayuno de 8 h y **75 g** de glucosa (CTOG): se diagnostica si **cualquier valor** alcanza o supera su corte.")}),el("div",{class:"ob-vals"},one.map(function(x){return x.w})),
+   el("div",{class:"ob-chips"},[el("button",{type:"button",class:"ob-chip",text:"Ejemplo normal",onclick:function(){[85,150,130].forEach(function(v,i){one[i].set(v)});c1()}}),el("button",{type:"button",class:"ob-chip ghost",text:"Ejemplo alterado (solo ayuno 94)",onclick:function(){[94,150,130].forEach(function(v,i){one[i].set(v)});c1()}})]));
+  c1()}
+ function build2(){
+  var s1=null,two=[row("Ayuno",95,92,c2),row("1 hora",180,170,c2),row("2 horas",155,150,c2),row("3 horas",140,120,c2)];
+  var hold=el("div",{class:"ob-vals"}),tw=el("div",{class:"ob-vals"},two.map(function(x){return x.w}));
+  var cutSel=sel({label:"Corte del paso 1 †",opts:[{t:"≥ 130 mg/dL"},{t:"≥ 135 mg/dL"},{t:"≥ 140 mg/dL"}],value:2,on:function(){mk()}});
+  function mk(){var prev=s1?s1.get():132;s1=row("Paso 1: 50 g, glucosa a la hora",[130,135,140][cutSel.get()],prev,c2);hold.innerHTML="";hold.appendChild(s1.w);c2()}
+  function c2(){if(!s1)return;var v=s1.get(),pos=v!=null&&v>=s1.cut;
+   two.forEach(function(x){x.w.style.opacity=pos?1:.45;x.inp.disabled=!pos});
+   if(v==null){setRes(res,"info",'<p class="rh">Escribe la glucosa del paso 1</p>');return}
+   if(!pos){setRes(res,"ok",dg('<p class="rh">🟢 Tamiz negativo</p><p>La glucosa a la hora ('+v+') queda por debajo del corte de '+s1.cut+' †. No se hace el paso 2.</p>'));return}
+   var n=0,miss=false;two.forEach(function(x){var y=x.get();if(y==null)miss=true;else if(y>=x.cut)n++});
+   setRes(res,n>=2?"bad":miss?"warn":"ok",dg('<p class="rh">'+(n>=2?"🔴 Diabetes gestacional":miss?"🟡 Tamiz positivo: completa la CTOG de 100 g":"🟢 Sin diabetes gestacional (menos de 2 valores alterados)")+'</p><p>Tamiz positivo ('+v+' ≥ '+s1.cut+') †. Valores alterados en la CTOG de 100 g: <b>'+n+'</b> de 4 (se necesitan <b>2</b>) †.</p>'))}
+  box.append(el("p",{class:"sm",html:H("† La clase solo anota «50-100 g». Paso 1: carga de **50 g** sin ayuno; glucosa a la hora **≥ 130-140 mg/dL** = positivo. Paso 2: carga de **100 g** con ayuno (Carpenter-Coustan: 95, 180, 155 y 140); **2 valores alterados** diagnostican.")}),cutSel.w,hold,el("p",{class:"ob-lb",text:"Paso 2 (solo si el paso 1 salió positivo): CTOG de 100 g"}),tw);
+  mk()}
+ C.b.append(seg,box,res);set(1);return C.root}
+
+/* ============ Juego: aborto (V/F relámpago + ordena los pasos) ============ */
+function wJuego(){
+ var C=card("juego","V o F relámpago y ordena los pasos","Dos retos con datos del subtema: ¿verdadero o falso? y ordena el manejo del aborto séptico.","#d95f17");
+ var VF=[
+  [true,"En el aborto inevitable de **menos de 12 SDG** se puede hacer aborto médico, **AMEU** o **LUI** directamente.","Menos de 12 SDG: evacuar directo."],
+  [false,"A las **14 SDG** el aborto inevitable se evacúa directo con legrado, sin madurar el cuello.","De 12 a 20 SDG se **induce** con prostaglandinas (misoprostol 200 a 800 µg), se espera la expulsión y después AMEU o LUI."],
+  [true,"Entre las **12 y 20 SDG** se induce con **misoprostol de 200 a 800 µg**.","Es la línea de las 12 semanas."],
+  [true,"En el **aborto diferido** se pide **fibrinógeno plasmático**.","Además: menos de 12 SDG evacuar; 12 a 20 SDG inducir con prostaglandinas."],
+  [true,"Si la paciente es **Rh negativo no sensibilizada**, se aplica gammaglobulina **anti-D**.","Con anticuerpos anti-D negativos."],
+  [true,"Un dato de **aborto séptico** es la **leucocitosis mayor de 16 mil**.","También: fiebre y flujo o sangrado purulento y fétido."],
+  [false,"En el aborto séptico los **cultivos** se toman después de iniciar el antibiótico.","Hemocultivo y cultivo de secreción uterina con antibiograma van **antes** del antibiótico."],
+  [true,"En el aborto séptico la **RX de tórax** busca émbolos sépticos.","La RX de abdomen busca perforación uterina."],
+  [false,"En el aborto séptico la **RX de abdomen** busca émbolos sépticos.","Eso lo busca la RX de tórax; la de abdomen busca **perforación uterina**."],
+  [true,"Antibiótico inicial del aborto séptico: **penicilina cristalina 3 millones UI IV c/4 h + gentamicina 80 mg IV c/8 h**.","Alternativa: ceftriaxona + gentamicina (clindamicina + gentamicina si hay alergia)."],
+  [false,"Si el foco séptico no se controla se repite el legrado cada 6 horas.","Se hace **histerectomía total**."],
+  [false,"El manejo **expectante** del aborto se puede usar en cualquier trimestre.","Se limita al **primer trimestre**, en paciente estable (éxito de 80 % a los 2 meses)."],
+  [true,"El **misoprostol 800 µg vaginal** tiene un éxito de **84 %** después de la segunda dosis (ACOG PB 150).","Con ultrasonido a los 7 a 14 días."],
+  [false,"El manejo **quirúrgico** (succión o curetaje) tiene un éxito de **80 %**.","Es de **99 %**; el 80 % es del manejo expectante."],
+  [true,"Antes del manejo quirúrgico se da **doxiciclina 200 mg VO 1 hora antes**.","Profilaxis antibiótica."],
+  [true,"Inmunoglobulina Rh(D) **50 µg** dentro de las primeras **72 horas** del manejo médico o inmediatamente tras el quirúrgico.","En Rh negativo no sensibilizada."]];
+ var ST=[
+  ["Estudios y cultivos","BH, tiempos de coagulación, pruebas cruzadas, hemocultivo y cultivo de secreción uterina con antibiograma (antes del antibiótico); RX de tórax (émbolos sépticos) y de abdomen (perforación); USG."],
+  ["Antibiótico de amplio espectro","Penicilina cristalina 3 millones UI IV c/4 h + gentamicina 80 mg IV c/8 h (o ceftriaxona + gentamicina; clindamicina + gentamicina si hay alergia), 6 h antes del procedimiento."],
+  ["Evacuación uterina (LUI o AMEU)","Para sacar el foco séptico."],
+  ["Si no se controla el foco: histerectomía total","El último recurso."]];
+ var seg=el("div",{class:"ob-seg",role:"group","aria-label":"Elige el juego"}),box=el("div"),mode=0;
+ var bA=el("button",{type:"button","aria-pressed":"true",text:"⚡ V o F relámpago",onclick:function(){go(0)}}),bB=el("button",{type:"button","aria-pressed":"false",text:"🔢 Ordena los pasos",onclick:function(){go(1)}});seg.append(bA,bB);
+ function go(m){mode=m;bA.setAttribute("aria-pressed",m===0);bB.setAttribute("aria-pressed",m===1);m===0?vf():ord()}
+ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+ var best=0;try{best=+localStorage.getItem("obw-best")||0}catch(e){}
+ function vf(){box.innerHTML="";var Q=shuffle(VF).slice(0,8),i=0,ok=0,streak=0,mx=0,tm=null,tl=0;
+  var qE=el("div",{class:"ob-q",role:"group","aria-live":"polite"}),sc=el("div",{class:"ob-score"}),fb=el("div",{class:"ob-res",role:"status","aria-live":"polite",hidden:true}),tbar=el("div",{class:"ob-tm",hidden:true},[el("i")]);
+  var tsw=sw("Cronómetro de 12 s por pregunta ⏱️",{on_:function(){if(!tsw.i.checked){stop();tbar.hidden=true}else if(!ans)start()}});
+  var bV=el("button",{type:"button",class:"v",text:"✔ Verdadero"}),bF=el("button",{type:"button",class:"f",text:"✘ Falso"}),ab=el("div",{class:"ob-ab"},[bV,bF]),nx=el("button",{type:"button",class:"ob-btn",text:"Siguiente →",hidden:true});
+  var ans=false;
+  function stop(){if(tm){clearInterval(tm);tm=null}}
+  function start(){stop();tbar.hidden=false;var t0=Date.now(),bar=tbar.firstChild;bar.style.transform="scaleX(1)";tm=setInterval(function(){if(!qE.isConnected){stop();return}var k=1-(Date.now()-t0)/12000;bar.style.transform="scaleX("+Math.max(0,k)+")";tbar.setAttribute("aria-label","Tiempo restante: "+Math.ceil(k*12)+" s");if(k<=0){stop();answer(null)}},120)}
+  function show(){ans=false;var q=Q[i];qE.innerHTML="<span class=\"sm\">Pregunta "+(i+1)+" de "+Q.length+"</span><br>"+md(q[1]);fb.hidden=true;nx.hidden=true;[bV,bF].forEach(function(b){b.disabled=false;b.className=b.classList.contains("v")?"v":"f"});sc.innerHTML="<span>Aciertos <b>"+ok+"</b></span><span>Racha 🔥 <b>"+streak+"</b></span><span>Mejor racha <b>"+best+"</b></span>";if(tsw.i.checked)start();else tbar.hidden=true}
+  function answer(v){if(ans)return;ans=true;stop();var q=Q[i],good=v===q[0];
+   [bV,bF].forEach(function(b){b.disabled=true});(q[0]?bV:bF).classList.add("right");if(v!=null&&!good)(v?bV:bF).classList.add("wrong");
+   if(good){ok++;streak++;mx=Math.max(mx,streak);if(streak>best){best=streak;try{localStorage.setItem("obw-best",best)}catch(e){}}}else streak=0;
+   fb.hidden=false;setRes(fb,good?"ok":"bad",'<p class="rh">'+(good?(streak>2?"🔥 ¡Racha de "+streak+"!":"✅ ¡Correcto!"):v==null?"⏰ Se acabó el tiempo":"❌ Casi")+'</p><p>Es <b>'+(q[0]?"VERDADERO":"FALSO")+'</b>. '+md(q[2])+'</p>');
+   sc.innerHTML="<span>Aciertos <b>"+ok+"</b></span><span>Racha 🔥 <b>"+streak+"</b></span><span>Mejor racha <b>"+best+"</b></span>";
+   nx.hidden=false;nx.textContent=i===Q.length-1?"Ver resultado":"Siguiente →";nx.focus({preventScroll:true})}
+  bV.onclick=function(){answer(true)};bF.onclick=function(){answer(false)};
+  nx.onclick=function(){if(i<Q.length-1){i++;show();return}
+   stop();var p=ok/Q.length;box.innerHTML="";var r=mkRes();box.append(r,el("button",{type:"button",class:"ob-btn",text:"🔁 Otra ronda",onclick:vf}));
+   setRes(r,p>=.75?"ok":p>=.5?"warn":"bad",'<p class="rh"><span class="big">'+ok+'</span>/'+Q.length+' · '+(p===1?"🏆 ¡Perfecto!":p>=.75?"🎉 ¡Muy bien!":p>=.5?"👍 Vas bien":"📚 A repasar el subtema")+'</p><p>Mejor racha de esta ronda: <b>'+mx+'</b>.</p>')};
+  box.append(sc,el("div",{class:"ob-grid one"},[tsw.l]),tbar,qE,ab,fb,nx);show()}
+ function ord(){box.innerHTML="";var order=shuffle([0,1,2,3]),k=0,errs=0;
+  var info=el("p",{class:"ob-in",text:"Toca los pasos del manejo del aborto séptico en el orden correcto."}),pl=el("ol",{class:"ob-placed","aria-label":"Pasos ya acomodados"}),ul=el("ul",{class:"ob-ord"}),r=mkRes();r.hidden=true;
+  order.forEach(function(idx){var b=el("button",{type:"button",text:ST[idx][0],onclick:function(){
+   if(idx===k){pl.appendChild(el("li",{html:"<span><b>"+ST[idx][0]+"</b><br><span class=\"sm\">"+ST[idx][1]+"</span></span>"}));b.parentNode.remove();k++;
+    if(k===ST.length){r.hidden=false;setRes(r,errs?"warn":"ok",'<p class="rh">'+(errs?"✅ ¡Listo! Con "+errs+(errs===1?" intento fallido":" intentos fallidos"):"🏆 ¡Orden perfecto!")+'</p><p>Cultivos y estudios → antibiótico → evacuación uterina → y, si el foco no se controla, histerectomía total.</p>')}}
+   else{errs++;b.classList.remove("ob-shake");void b.offsetWidth;b.classList.add("ob-shake");r.hidden=false;setRes(r,"bad",'<p class="rh">Todavía no 🤔</p><p class="sm">Ese paso no va ahora. Piensa: ¿qué se hace <b>antes</b> de dar el antibiótico?</p>')}}});
+   ul.appendChild(el("li",null,[b]))});
+  box.append(info,pl,ul,r,el("button",{type:"button",class:"ob-btn alt",text:"↺ Reiniciar",onclick:ord}))}
+ C.b.append(seg,box);go(0);return C.root}
+
+/* ============ registro y pegado en el DOM ============ */
+var W={
+ "Útero y altura uterina":["utero",wUtero],
+ "¿Qué toca en cada consulta? (calendario)":["cal",wCal],
+ "Perfil biofísico":["pbf",wPBF],
+ "Clasificación de desgarros perineales":["desg",wDesg],
+ "Involución uterina y loquios":["invol",wInvol],
+ "Metotrexato: indicaciones, contraindicaciones y esquemas":["mtx",wMTX],
+ "Puntuación pronóstica OMS y estadificación FIGO":["oms",wOMS],
+ "Manejo según edad gestacional":["rpm",wRPM],
+ "Tocólisis":["toco",wToco],
+ "Tamizaje y diagnóstico de diabetes gestacional":["dmg",wDMG],
+ "Manejo del aborto inevitable, en evolución, incompleto, diferido y séptico":["juego",wJuego]};
+var fallo=typeof WeakSet==="function"?new WeakSet():null;
+function scan(){$$(document,"details.sub").forEach(function(d){var h=d.querySelector("summary h3");if(!h)return;var def=W[h.textContent.replace(/\s+/g," ").trim()];if(!def)return;
+  if(d.querySelector('[data-obw="'+def[0]+'"]')||(fallo&&fallo.has(d)))return;
+  try{var c=def[1]();d.appendChild(c);if(c.__init)c.__init()}catch(e){if(fallo)fallo.add(d);console.error("[obstetricia] "+def[0],e)}})}
+function hero(){var av=document.querySelector(".hgrid>.avance");if(!av||document.querySelector(".ob-side"))return;
+ var w=el("div",{class:"ob-side"}),f=el("figure",{class:"ob-ill"});
+ var star='<path d="M0 -6 L1.7 -1.7 L6 0 L1.7 1.7 L0 6 L-1.7 1.7 L-6 0 L-1.7 -1.7Z"/>';
+ f.innerHTML='<svg viewBox="0 0 300 230" role="img" aria-label="Ilustración: un útero con un bebé dormido dentro, las trompas y los ovarios, y ondas de ecografía">'+
+ '<defs><radialGradient id="obU" cx=".5" cy=".3" r=".85"><stop offset="0" stop-color="#ffd6e6"/><stop offset="1" stop-color="#ee8bb2"/></radialGradient><radialGradient id="obO" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e3d4fa"/><stop offset="1" stop-color="#9d7fd0"/></radialGradient><linearGradient id="obF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3f8"/><stop offset="1" stop-color="#ffd9e8"/></linearGradient></defs>'+
+ '<g><path class="ob-arc" d="M106.9 59.2 A70 70 0 0 0 193.1 59.2" stroke-width="2"/><path class="ob-arc b" d="M82.2 90.7 A110 110 0 0 0 217.8 90.7" stroke-width="2"/><path class="ob-arc c" d="M57.6 122.2 A150 150 0 0 0 242.4 122.2" stroke-width="2"/><path d="M150 4 L57.6 122.2 M150 4 L242.4 122.2" stroke="#fff" stroke-opacity=".18" stroke-width="1.2" fill="none"/></g>'+
+ '<path d="M92 80 C70 60 46 62 40 80" fill="none" stroke="#f3a0c1" stroke-width="7" stroke-linecap="round"/><path d="M208 80 C230 60 254 62 260 80" fill="none" stroke="#f3a0c1" stroke-width="7" stroke-linecap="round"/>'+
+ '<circle cx="38" cy="98" r="14" fill="url(#obO)" stroke="#fff" stroke-opacity=".6"/><circle cx="262" cy="98" r="14" fill="url(#obO)" stroke="#fff" stroke-opacity=".6"/><circle cx="33" cy="95" r="3" fill="#fff" fill-opacity=".55"/><circle cx="268" cy="101" r="3" fill="#fff" fill-opacity=".55"/>'+
+ '<path d="M150 50 C102 50 74 86 80 126 C84 154 108 172 128 186 C134 191 135 196 135 204 L135 216 C135 222 165 222 165 216 L165 204 C165 196 166 191 172 186 C192 172 216 154 220 126 C226 86 198 50 150 50Z" fill="url(#obU)" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>'+
+ '<ellipse cx="150" cy="116" rx="55" ry="60" fill="url(#obF)" opacity=".92"/><ellipse cx="206" cy="96" rx="8" ry="25" fill="#e46a93" transform="rotate(8 206 96)" opacity=".9"/>'+
+ '<g class="ob-bub"><circle cx="112" cy="146" r="3" fill="#fff" opacity=".8"/></g><g class="ob-bub b"><circle cx="190" cy="140" r="2.2" fill="#fff" opacity=".8"/></g><g class="ob-bub c"><circle cx="100" cy="110" r="2.6" fill="#fff" opacity=".8"/></g>'+
+ '<g class="ob-baby"><path d="M166 146 C190 150 198 128 196 108" fill="none" stroke="#f08aa8" stroke-width="3" stroke-linecap="round"/>'+
+ '<ellipse cx="146" cy="136" rx="23" ry="26" fill="#ffd9c4" stroke="#eaa98c" stroke-width="1.5"/><ellipse cx="166" cy="160" rx="15" ry="9" fill="#f9c6aa" stroke="#eaa98c" stroke-width="1.5" transform="rotate(-18 166 160)"/><ellipse cx="126" cy="130" rx="7" ry="13" fill="#f9c6aa" stroke="#eaa98c" stroke-width="1.5" transform="rotate(18 126 130)"/>'+
+ '<circle cx="150" cy="96" r="19" fill="#ffd9c4" stroke="#eaa98c" stroke-width="1.5"/><path d="M142 80 q8 -8 16 -1 q-9 -2 -16 1z" fill="#c98558"/>'+
+ '<path d="M142 97 q3.5 3.5 7 0 M153 97 q3.5 3.5 7 0" fill="none" stroke="#8a4b33" stroke-width="1.8" stroke-linecap="round"/><path d="M147 106 q4 3 8 0" fill="none" stroke="#c0605a" stroke-width="1.6" stroke-linecap="round"/><circle cx="139" cy="103" r="3.4" fill="#f3a0a8" opacity=".55"/><circle cx="162" cy="103" r="3.4" fill="#f3a0a8" opacity=".55"/><circle cx="134" cy="112" r="6" fill="#ffd9c4" stroke="#eaa98c" stroke-width="1.3"/>'+
+ '<path class="ob-heart" d="M150 133 c-4 -6 -12 -1 -6 5 l6 5 l6 -5 c6 -6 -2 -11 -6 -5z" fill="#e0508a"/></g>'+
+ '<g fill="#fff"><g transform="translate(28 34)"><g class="ob-star">'+star+'</g></g><g transform="translate(272 46)"><g class="ob-star b">'+star+'</g></g><g transform="translate(262 196) scale(.8)"><g class="ob-star c">'+star+'</g></g><g transform="translate(44 176) scale(.7)"><g class="ob-star b">'+star+'</g></g></g>'+
+ '</svg><figcaption>Útero · embarazo</figcaption>';
+ av.before(w);w.append(f,av)}
+var PAL=[["#b0336f","#f08ab8"],["#7b4fa3","#c3a8ee"],["#00573c","#6fd0a6"],["#c24882","#f5a0c8"],["#d95f17","#ffa070"],["#8e3a8a","#dba0d8"],["#a42c5b","#f28aae"],["#5d4a9c","#b8a8ee"],["#0a6b4b","#7ad9b3"],["#c8407a","#f59cc2"]];
+function paleta(){$$(document,".tema,.mc").forEach(function(a){var i=+a.dataset.i;if(isNaN(i)||a.__ob)return;a.__ob=1;var c=PAL[i%PAL.length];a.style.setProperty("--tc",c[0]);a.style.setProperty("--tcd",c[1])})}
+var q=0;function sched(){if(q)return;q=requestAnimationFrame(function(){q=0;scan()})}
+function init(){hero();paleta();scan();
+ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target,e=t.nodeType===1?t:t.parentElement;if(e&&e.closest&&e.closest(".obw"))continue;sched();break}}).observe(document.body,{childList:true,subtree:true})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+addEventListener("load",function(){hero();paleta();scan()});
+})();
+</script>

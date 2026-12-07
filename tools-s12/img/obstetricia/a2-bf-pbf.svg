@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220" font-family="Arial, sans-serif">
+<rect width="800" height="220" fill="#ffffff"/>
+<rect x="5" y="10" width="150" height="200" rx="12" fill="#faf5fb" stroke="#e0d3ea"/>
+<rect x="165" y="10" width="150" height="200" rx="12" fill="#faf5fb" stroke="#e0d3ea"/>
+<rect x="325" y="10" width="150" height="200" rx="12" fill="#faf5fb" stroke="#e0d3ea"/>
+<rect x="485" y="10" width="150" height="200" rx="12" fill="#faf5fb" stroke="#e0d3ea"/>
+<rect x="645" y="10" width="150" height="200" rx="12" fill="#faf5fb" stroke="#e0d3ea"/>
+<ellipse cx="55" cy="95" rx="22" ry="40" fill="#f8bbd0" stroke="#c2185b" stroke-width="2"/>
+<ellipse cx="105" cy="95" rx="22" ry="40" fill="#f8bbd0" stroke="#c2185b" stroke-width="2"/>
+<path d="M20 165 q15 -15 30 0 t30 0 t30 0 t30 0" fill="none" stroke="#c2185b" stroke-width="3"/>
+<circle cx="240" cy="55" r="14" fill="#d1c4e9" stroke="#7b4ea3" stroke-width="2"/>
+<line x1="240" y1="70" x2="240" y2="120" stroke="#7b4ea3" stroke-width="5"/>
+<line x1="240" y1="85" x2="210" y2="65" stroke="#7b4ea3" stroke-width="5"/>
+<line x1="240" y1="85" x2="270" y2="105" stroke="#7b4ea3" stroke-width="5"/>
+<line x1="240" y1="120" x2="218" y2="150" stroke="#7b4ea3" stroke-width="5"/>
+<line x1="240" y1="120" x2="262" y2="150" stroke="#7b4ea3" stroke-width="5"/>
+<path d="M200 165 q10 -12 20 0 M250 175 q10 -12 20 0" fill="none" stroke="#7b4ea3" stroke-width="2.5"/>
+<polyline points="370,140 400,100 410,60" fill="none" stroke="#00573c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="370,140 400,100 440,135" fill="none" stroke="#7fb59d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 12"/>
+<path d="M365 170 q40 -20 70 0" fill="none" stroke="#00573c" stroke-width="3"/>
+<path d="M560 80 c-25 -30 -45 5 0 35 c45 -30 25 -65 0 -35 z" fill="#f48fb1" stroke="#c2185b" stroke-width="2.5"/>
+<polyline points="495,165 520,165 532,165 542,140 552,165 565,165 578,165 590,138 602,165 625,165" fill="none" stroke="#c2185b" stroke-width="3"/>
+<rect x="670" y="45" width="100" height="105" rx="10" fill="#d6eaf8" stroke="#5b9bd5" stroke-width="2"/>
+<ellipse cx="710" cy="105" rx="22" ry="26" fill="#f8bbd0" stroke="#c2185b" stroke-width="2"/>
+<line x1="752" y1="52" x2="752" y2="95" stroke="#f26b21" stroke-width="3"/>
+<line x1="745" y1="52" x2="759" y2="52" stroke="#f26b21" stroke-width="3"/>
+<line x1="745" y1="95" x2="759" y2="95" stroke="#f26b21" stroke-width="3"/>
+</svg>

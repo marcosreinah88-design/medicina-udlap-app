@@ -20,7 +20,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 var NOM=[[/^carrera-calendario$/,"Exámenes, pendientes y plan de estudio"],[/^carrera-calificaciones$/,"Calificaciones"],[/^carrera-horario$/,"Mi horario"],
  [/^carrera-notas-sub$/,"Notas por subtema"],[/^carrera-notas$/,"Notas de clase"],[/^carrera-subrayados$/,"Subrayados"],[/^carrera-favoritos$/,"Materias favoritas"],
  [/^carrera-vistos$/,"Subtemas vistos"],[/^carrera-anki-anking-/,"Avance de AnKing"],[/^carrera-anki-/,"Avance de tarjetas"],[/^carrera-srs-/,"Historial de repasos"],
- [/^carrera-tarjetas$/,"Tus tarjetas"],[/^carrera-repaso/,"Repaso de tarjetas"],[/^carrera-preguntas/,"Preguntas de Estudio"],[/^carrera-simulacros$/,"Simulacros"],
+ [/^carrera-tarjetas$/,"Tus tarjetas"],[/^carrera-repetidas-dec$/,"Tarjetas repetidas revisadas"],[/^carrera-repaso/,"Repaso de tarjetas"],[/^carrera-preguntas/,"Preguntas de Estudio"],[/^carrera-simulacros$/,"Simulacros"],
  [/^carrera-casos$/,"Casos clínicos de las guías"],[/^sim-gastro/,"Simulador de casos de Gastro"],[/^examen-gastro/,"Examen de Gastro"],
  [/^carrera-estudio-tiempo$/,"Tiempo de estudio"],[/^carrera-parciales$/,"Calculadora de parciales"],[/^carrera-metas$/,"Metas de repaso"],[/^carrera-plan-hist$/,"Historial del plan"],
  [/^carrera-(portada|nombre|corona)/,"Portada"],[/^carrera-material$/,"Material extra"],[/^medicina-avisos$/,"Avisos"],[/^carrera-/,"Ajustes de la página"]];

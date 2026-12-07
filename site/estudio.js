@@ -217,6 +217,7 @@
           <label>Frente (pregunta)<textarea id="esCF" rows="2" maxlength="600" required></textarea></label>
           <label>Reverso (respuesta)<textarea id="esCB" rows="3" maxlength="1200" required></textarea></label>
           <div class="btns"><button class="cbtn" type="submit">Guardar tarjeta</button></div></form>
+        <div class="es-dupbox" id="esDup" aria-live="polite" hidden></div>
         <div class="es-mine" id="esMineC"></div></details>
       <details class="ccard udet fold" data-fold="es-ia"><summary><h3>Crear con IA <small>gratis</small></h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <p class="es-help">Gemini (gratis, con la clave del Asistente del Calendario) te hace tarjetas y preguntas tipo ENARM de un tema. Si pegas tus apuntes o un fragmento del CTO, las saca de ahí.</p>
@@ -224,7 +225,8 @@
           <div class="row2"><label>Materia<input class="es-matin" list="esMatList" maxlength="80" required></label><label>Tema<input id="esIATema" maxlength="120" placeholder="Ej. Esquizofrenia" required></label></div>
           <label>Texto base <span class="h">opcional: apuntes o CTO</span><textarea id="esIATxt" rows="3" maxlength="20000"></textarea></label>
           <div class="row2"><label>Tarjetas<select id="esIANc"><option>0</option><option>10</option><option selected>15</option><option>25</option></select></label><label>Preguntas<select id="esIANq"><option>0</option><option selected>10</option><option>20</option></select></label></div>
-          <p class="cerr" id="esIAErr" hidden></p><div class="btns"><button class="cbtn" type="submit">Crear</button></div></form></details>
+          <p class="cerr" id="esIAErr" hidden></p><div class="btns"><button class="cbtn" type="submit">Crear</button></div></form>
+          <div class="es-dupbox" id="esIADup" aria-live="polite" hidden></div></details>
       <details class="ccard udet fold" data-fold="es-cset"><summary><h3>Ajustes</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <p class="es-help">Nuevas por día, repasos, pasos de aprendizaje, orden y lo demás, como en Anki y con la recomendación debajo de cada ajuste.</p><div class="btns"><button class="cbtn" type="button" data-es-opt>Opciones de estudio</button></div></details>
     </div></div></div>
@@ -500,16 +502,74 @@
       if(b.dataset.es==="stats"){tab="stats";set(K.tab,tab);render()}
     });
     $("#esCForm").addEventListener("submit",ev=>{ev.preventDefault();const f=ev.target;
-      const items=list(K.cards);items.push({id:uid("t"),mat:f.querySelector(".es-matin").value.trim(),t:$("#esCTema").value.trim(),f:$("#esCF").value.trim(),b:$("#esCB").value.trim(),src:"mia"});
-      saveList(K.cards,items);$("#esCF").value="";$("#esCB").value="";$("#esCF").focus();mineCards();render()});
+      const c={id:uid("t"),mat:f.querySelector(".es-matin").value.trim(),t:$("#esCTema").value.trim(),f:$("#esCF").value.trim(),b:$("#esCB").value.trim(),src:"mia"};
+      if(c.f&&c.b)simAgregar(c)});
     $("#esMineC").addEventListener("click",ev=>{const d=ev.target.closest("[data-del]");if(!d)return;
       if(!d.classList.contains("warn")){d.classList.add("warn");d.textContent="¿Seguro?";return}
       saveList(K.cards,list(K.cards).filter(x=>x.id!==d.dataset.del));mineCards();render()});
     if($("#esNew"))$("#esNew").value=String(cfg().nuevas);
     if($("#esNew"))$("#esNew").addEventListener("change",ev=>{setLim({lim:+ev.target.value});if(rv){rv.destroy();rv=null;rvKey=null}render()});
     $("#esIA").addEventListener("submit",ev=>{ev.preventDefault();genIA(ev.target)});
+    /* el índice de comparación se arma en cuanto abres «Agregar tarjeta» o «Crear con IA», para que el aviso salga al instante */
+    document.querySelectorAll('#estudio [data-fold="es-addc"],#estudio [data-fold="es-ia"]').forEach(d=>d.addEventListener("toggle",()=>{if(d.open)setTimeout(simIndex,400)}));
     mineCards();
   }
+  /*sim1*/ /* ===== ¿ya existe? Al agregar tarjetas (a mano o con IA) se comparan con TODAS (similares.js, en el aparato).
+     Si es la misma, se enlaza como las repetidas: contestar una marca igual la otra (SRS.repDecide, llave carrera-repetidas-dec). ===== */
+  let simP=null,SIX=null,SIXsig="",sixP=null;
+  const loadSim=()=>window.Similares?Promise.resolve():simP||(simP=new Promise(ok=>{const s=document.createElement("script");s.src="similares.js";s.onload=ok;s.onerror=ok;document.head.appendChild(s)}));
+  function simPool(){const out=[],seen=new Set(),push=(x,dn)=>{const k=x.st.id+"|"+x.k;if(seen.has(k))return;seen.add(k);out.push({f:x.f,b:x.b,sid:x.st.id,key:x.k,dn})};
+    for(const d of decks())for(const x of d.cards())push(x,x.dn||d.name);
+    (AK||[]).forEach(d=>d.all.forEach(x=>push(x,"AnKing · "+x.dn)));
+    (LL||[]).forEach(d=>d.all.forEach(x=>push(x,x.dn)));
+    return out}
+  const simSig=()=>(BANK?BANK.c.length:0)+":"+(AK?1:0)+":"+(LL?1:0);
+  function simIndex(){
+    if(SIX&&SIXsig===simSig())return Promise.resolve(SIX);
+    if(sixP)return sixP;
+    sixP=Promise.all([loadSim(),loadBank(),loadSRS()])
+      .then(()=>(get(CK)||"").trim()?Promise.all([loadAK(),lealOn()?loadLeal():null]).catch(()=>null):null)
+      .then(()=>window.Similares&&window.SRS?Similares.indexAsync(simPool()).then(I=>{SIX=I;SIXsig=simSig();return I}):null)
+      .catch(()=>null).then(I=>{sixP=null;return I});
+    return sixP}
+  /* compara tarjetas nuevas (y entre sí: cada una entra al índice después de compararse) */
+  function simCheck(cards,yaGuardadas){return simIndex().then(I=>cards.map(c=>{if(!I)return [];
+    const r=Similares.match(I,c.f,c.b,{skip:x=>x.sid==="repaso"&&x.key===c.id});
+    if(yaGuardadas)Similares.add(I,{f:c.f,b:c.b,sid:"repaso",key:c.id,dn:(c.mat||"Sin materia")+" · tuyas"});
+    return r}))}
+  const SIMT={igual:"Igual",muy:"Muy parecida",par:"Parecida",preg:"Misma pregunta, otra respuesta"};
+  function simLink(c,m){if(!window.SRS||!SRS.repDecide)return;
+    SRS.repDecide("n:"+c.id+"~"+m.c.sid+"|"+m.c.key,{s:"si",o:"n",m:[["repaso",c.id],[m.c.sid,m.c.key]],
+      x:[[(c.mat||"Sin materia")+" · tuyas",String(c.f).slice(0,300),String(c.b).slice(0,300)],[m.c.dn||"",String(m.c.f).slice(0,300),String(m.c.b).slice(0,300)]]})}
+  const simM=(m,i,btn)=>`<div class="es-dupm"><div class="es-dupt"><i class="es-dup-${m.tipo}">${SIMT[m.tipo]}</i><span>${Math.round(m.s*100)}% · ${esc(m.c.dn||"")}</span></div>
+    <div class="es-dupf">${esc(m.c.f)}</div><div class="es-dupb">${esc(m.c.b)}</div>${btn?`<button class="cbtn es-dupl" type="button" data-dl="${i}">${btn}</button>`:""}</div>`;
+  const simHead=r=>r[0].tipo==="igual"?"Esta tarjeta ya existe":r[0].tipo==="preg"?"Ya tienes esta pregunta con otra respuesta":"Hay una tarjeta muy parecida";
+  function simGuardar(c){const items=list(K.cards);items.push(c);saveList(K.cards,items);
+    if(SIX)Similares.add(SIX,{f:c.f,b:c.b,sid:"repaso",key:c.id,dn:(c.mat||"Sin materia")+" · tuyas"});
+    $("#esCF").value="";$("#esCB").value="";$("#esCF").focus();mineCards();render()}
+  function simAgregar(c){const box=$("#esDup"),btn=$("#esCForm button[type=submit]");
+    box.hidden=false;box.onclick=null;box.innerHTML='<p class="es-help es-dupw">Comparando con todas tus tarjetas…</p>';btn.disabled=true;
+    simCheck([c]).then(R=>{btn.disabled=false;const r=R[0]||[];
+      if(!r.length){simGuardar(c);box.innerHTML=`<p class="es-dupok">Guardada. ${SIX?"No hay otra igual ni parecida.":"No pude compararla con las demás."}</p>`;return}
+      box.innerHTML=`<div class="es-dup" role="alert"><b class="es-duph">${simHead(r)}</b><p class="es-help">Tu tarjeta todavía no se guarda. Coincide con:</p>${r.map((m,i)=>simM(m,i,"Es la misma: guardar y enlazar")).join("")}
+        <p class="es-help">Si la enlazas, al contestar una la otra queda contestada igual, como en Tarjetas repetidas.</p>
+        <div class="btns"><button class="cbtn es-dupn" type="button" data-dn>Es distinta: guardarla</button><button class="cbtn es-dupx" type="button" data-dx>No guardarla</button></div></div>`;
+      box.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;
+        if(b.dataset.dl!=null){const m=r[+b.dataset.dl];simGuardar(c);simLink(c,m);box.innerHTML=`<p class="es-dupok">Guardada y enlazada con la de ${esc(m.c.dn||"otro mazo")}: al contestar una, la otra queda igual.</p>`}
+        else if(b.dataset.dn!=null){simGuardar(c);box.innerHTML='<p class="es-dupok">Guardada como tarjeta distinta.</p>'}
+        else if(b.dataset.dx!=null){box.innerHTML='<p class="es-dupok">No se guardó.</p>';$("#esCF").value="";$("#esCB").value=""}
+        else return;box.onclick=null}})}
+  function simIA(cards){const box=$("#esIADup");if(!box||!cards.length)return;box.hidden=false;box.onclick=null;
+    box.innerHTML='<p class="es-help es-dupw">Comparando las tarjetas nuevas con las que ya tienes…</p>';
+    simCheck(cards,true).then(R=>{const L=cards.map((c,i)=>({c,r:R[i]||[]})).filter(x=>x.r.length);
+      if(!L.length){box.innerHTML=`<p class="es-dupok">${SIX?"Ninguna de las "+cards.length+" tarjetas nuevas se repite con las que ya tenías.":"No pude comparar las tarjetas nuevas."}</p>`;return}
+      const draw=()=>{box.innerHTML=`<div class="es-dup" role="alert"><b class="es-duph">${L.length===1?"1 tarjeta nueva ya existe o se parece mucho":L.length+" tarjetas nuevas ya existen o se parecen mucho"}</b><p class="es-help">Ya se guardaron. Decide en cada una; si la enlazas, al contestar una la otra queda igual.</p>`+
+        L.map((x,j)=>x.d?`<p class="es-dupok">${esc(x.c.f.slice(0,90))}: ${x.d}.</p>`:`<div class="es-dupi"><div class="es-dupt"><i class="es-dup-tuya">Tu tarjeta nueva</i></div><div class="es-dupf">${esc(x.c.f)}</div><div class="es-dupb">${esc(x.c.b)}</div>${simM(x.r[0],j,"")}
+          <div class="btns"><button class="cbtn es-dupl" type="button" data-a="l" data-j="${j}">Es la misma: enlazar</button><button class="cbtn es-dupn" type="button" data-a="n" data-j="${j}">Es distinta</button><button class="cbtn es-dupx" type="button" data-a="x" data-j="${j}">Borrar la nueva</button></div></div>`).join("")+"</div>"};
+      draw();box.onclick=ev=>{const b=ev.target.closest("button[data-a]");if(!b)return;const x=L[+b.dataset.j];if(!x||x.d)return;
+        if(b.dataset.a==="l"){simLink(x.c,x.r[0]);x.d="enlazada"}else if(b.dataset.a==="n")x.d="se queda como distinta";
+        else{saveList(K.cards,list(K.cards).filter(y=>y.id!==x.c.id));x.d="borrada";mineCards();render()}
+        draw()}})}
   function mineCards(){const l=myCards().slice(-60).reverse();
     $("#esMineC").innerHTML=l.length?`<p class="es-help">Tus tarjetas (${myCards().length}):</p>`+l.map(c=>`<div><span><b>${esc(c.f)}</b><br><small class="es-mut">${esc(c.mat)} · ${esc(c.b.slice(0,90))}</small></span><button class="mini" type="button" data-del="${esc(c.id)}">Borrar</button></div>`).join(""):""}
 
@@ -542,7 +602,7 @@ Todo en español de México, con guías mexicanas (GPC, NOM) cuando aplique. ${t
       const cards=(x.tarjetas||[]).filter(y=>y&&y.frente&&y.reverso).slice(0,40).map(y=>({id:uid("t"),mat:m,t:tema,f:String(y.frente).slice(0,600),b:String(y.reverso).slice(0,1200),src:"ia"}));
       const qs=(x.preguntas||[]).filter(y=>y&&y.pregunta&&Array.isArray(y.opciones)&&y.opciones.length>1&&y.correcta>=0&&y.correcta<y.opciones.length).slice(0,40)
         .map(y=>({id:uid("p"),mat:m,t:tema,q:String(y.pregunta).slice(0,1200),o:y.opciones.slice(0,6).map(o=>String(o).slice(0,300)),a:+y.correcta,e:String(y.explicacion||"").slice(0,1200),src:"ia"}));
-      if(cards.length)saveList(K.cards,list(K.cards).concat(cards));
+      if(cards.length){saveList(K.cards,list(K.cards).concat(cards));simIA(cards)}
       if(qs.length)saveList(K.qs,list(K.qs).concat(qs));
       err.textContent=`Listo: ${cards.length} tarjetas y ${qs.length} preguntas de ${tema}. Revísalas: la IA se puede equivocar.`;err.hidden=false;err.style.color="#1f9d6b";
       $("#esIATxt").value="";mat=m;mineCards();mineQs();render();

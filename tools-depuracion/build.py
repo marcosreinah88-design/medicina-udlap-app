@@ -3,6 +3,7 @@ Uso: python3 -I tools-depuracion/build.py <carpeta con inv.json, e1.json, plan.j
 Escribe site/estudio-depuracion.json (qué tarjetas se retiran/corrigen/enriquecen; lo aplica estudio.js al cargar
 el banco, así que sobrevive a `node tools-estudio/banco.js`) y site/estudio-depuracion-registro.json (la sección
 «Depuración de Estudio normal»: tablas por mazo, registro con motivo y pendientes de revisión manual).
+La «Revisión manual» trae id, texto completo, cambio propuesto y tarjetas citadas para decidir en la página (depuracion.js).
 No toca estudio-banco.json, ni anki/<materia>.json, ni AnKing ni Dr. Leal. Idempotente."""
 import json, sys, os, collections
 d, site = sys.argv[1:3]
@@ -37,6 +38,11 @@ for n in sorted(res, key=lambda n: (by[n]["mazo"], n)):
 for n in sorted(rev, key=lambda n: (by[n]["mazo"], n)):
     if n in res: continue
     o = by[n]; pr = cman.get(n)
-    reg["man"].append([o["mazo"], t(o["p"]), t(o["r"]), t(rev[n], 300), (t((pr["p"] or "") + (" ‖ " if pr["p"] and pr["r"] else "") + (pr["r"] or ""), 300) if pr else "")])
+    # 5..9 (revisión dentro de la página): id de la tarjeta (almacén|llave, el mismo de estudio-depuracion.json), texto completo,
+    # cambio propuesto completo [pregunta|null, respuesta|null] y las tarjetas que menciona el motivo (#n) para verlas lado a lado
+    import re
+    refs = [[by[int(k)]["mazo"], by[int(k)]["p"], by[int(k)]["r"], int(k) in res] for k in dict.fromkeys(re.findall(r"#(\d+)", rev[n])) if int(k) in by and int(k) != n]
+    reg["man"].append([o["mazo"], t(o["p"]), t(o["r"]), t(rev[n], 300), (t((pr["p"] or "") + (" ‖ " if pr["p"] and pr["r"] else "") + (pr["r"] or ""), 300) if pr else ""),
+                       o["id"], o["p"], o["r"], [pr["p"], pr["r"]] if pr else None, refs])
 json.dump(reg, open(os.path.join(site, "estudio-depuracion-registro.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 print("retiradas", len(res), "| correcciones", len(corr), "| enriquecidas", len(adds), "| manual", len(reg["man"]), "| inicial", len(inv), "→", len(inv) - len(res))

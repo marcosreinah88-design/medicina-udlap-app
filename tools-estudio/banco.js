@@ -38,6 +38,7 @@ const GUIAS=[
   ['oftalmo','s5/oftalmo/index.html','Oftalmología',5],
   ['otorrino','s5/otorrino/index.html','Otorrinolaringología',5],
   ['dermatologia','s6/dermatologia/index.html','Dermatología',6],
+  ['obstetricia','s6/obstetricia/index.html','Obstetricia',6],
   ['infectologia','s6/artefactos/infectologia.html','Infectología',6],
   ['salud-publica','s6/artefactos/salud-publica.html','Salud Pública',6],
 ];

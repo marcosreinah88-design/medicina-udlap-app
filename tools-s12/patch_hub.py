@@ -58,6 +58,11 @@ def patch(path):
     new = 'note:"Infectología, Salud Pública y Dermatología: agentes, LCR, tratamientos, bioestadística, epidemiología, APS y lesiones de la piel."'
     if old in s:
         s = s.replace(old, new, 1)
+    # 3d) ahora también con Obstetricia
+    old2 = new
+    new2 = 'note:"Infectología, Salud Pública, Dermatología y Obstetricia: agentes, LCR, tratamientos, bioestadística, epidemiología, APS, lesiones de la piel y embarazo."'
+    if old2 in s:
+        s = s.replace(old2, new2, 1)
     # 4) texto completo para el buscador
     if '/*s12:FT*/' in s:
         s = re.sub(r'/\*s12:FT\*/.*?/\*/s12:FT\*/', lambda m: FT_BLOCK, s, count=1, flags=re.S)

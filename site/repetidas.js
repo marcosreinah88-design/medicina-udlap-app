@@ -4,6 +4,9 @@
    - anki/repetidas/mapa.json  (sin contenido): almacén|llave de cada tarjeta por grupo. srs.js lo usa para que, al contestar
      una tarjeta, las demás de SU grupo queden contestadas igual (pendientes y «mismo tema» siguen independientes).
    - anki/repetidas/grupos.txt (cifrado con la clave de AnKing): pregunta, respuesta, mazo y tema de cada tarjeta.
+   - Revisión de pendientes (rev1): ver lado a lado, «Son repetidas» / «No son repetidas» / «Decidir después», deshacer y cambiar.
+     Las decisiones van en carrera-repetidas-dec (SRS.repDecide; se sincronizan y entran al respaldo). «Son repetidas» las suma
+     a los grupos activos de srs.js; «No son» las saca de los pendientes. También lista las tarjetas que enlazaste al agregarlas.
    Fuente y cómo se rehace: tools-repetidas/ (ver CONTEXTO.md). */
 (function(){
   if(window.Repetidas)return;
@@ -57,40 +60,97 @@
   }
   const hay=(mem)=>{if(fu&&!mem.some(x=>x[3]===fu))return false;if(!q)return true;const n=norm(q);return mem.some(x=>norm(x[2]+" "+x[4]+" "+x[5]+" "+x[6]).includes(n))};
   function porFuente(){const c={};(DET?DET.g:[]).forEach(g=>g.forEach(x=>c[x[3]]=(c[x[3]]||0)+1));return c}
+  /*rev1*/
+  /* ===== revisión de pendientes (las decisiones viven en carrera-repetidas-dec vía SRS.repDecide; se sincronizan y van al respaldo) ===== */
+  let est="rev",cur=0,last=null,PID=null,curBox=null,curO=null,keyOn=false;
+  const DL={si:"Son repetidas",no:"No son repetidas",luego:"Decidir después"};
+  const decs=()=>window.SRS&&SRS.repDec?SRS.repDec():{};
+  const pid=m=>"p:"+SRS.hash(m.map(x=>x[0]+"|"+x[1]).sort().join(","));
+  const decOf=(D,i)=>{const e=D[PID[i]];return e&&e.s&&e.s!=="x"?e.s:""};
+  function decidir(i,s){const id=PID[i],prev=decs()[id]||null;
+    SRS.repDecide(id,s?{s,o:"p",m:DET.p[i][0].map(x=>[x[0],x[1]])}:null);last={id,i,prev,s}}
+  function deshacer(){if(!last)return;const p=last.prev;SRS.repDecide(last.id,p&&p.s&&p.s!=="x"?{s:p.s,o:"p",m:p.m||DET.p[last.i][0].map(x=>[x[0],x[1]])}:null);last=null}
+  function colHTML(x){const [sid,key,mazo,fuente,tema,p,r]=x,s=estado(sid,key),ok=s&&!SRS.isNew(s);
+    return `<div class="rp-col"><div class="rp-src"><i>${esc(FU[fuente]||fuente)}</i>${esc(String(mazo).replace(/^(Tu Anki|AnKing|DR\.Leal|Dr\. Leal) · /,"").replace(/ · guía$/,""))}${tema?" · "+esc(tema):""}${ok?' <i class="rp-ok">✓ contestada</i>':""}</div>
+      <span class="rp-lb">Frente</span><div class="rp-q">${esc(p)}</div><span class="rp-lb">Reverso</span><div class="rp-a2">${esc(r)}</div></div>`}
+  function revHTML(L,D){
+    if(!L.length)return `<div class="rp-done"><b>${est==="rev"?"¡Listo! No quedan pendientes por revisar.":"No dejaste ninguna para después."}</b><p class="rp-mut">${est==="rev"&&L.length===0?"Puedes cambiar cualquier decisión en «Son repetidas» o «No son repetidas».":""}</p></div>`;
+    if(cur>=L.length)cur=L.length-1;if(cur<0)cur=0;
+    const i=L[cur],[m,why]=DET.p[i];
+    return `<div class="rp-rev" data-i="${i}">
+      <div class="rp-revh"><button type="button" class="rp-nav" data-nav="-1" aria-label="Anterior"${cur<=0?" disabled":""}>‹</button>
+        <span><b>${cur+1}</b> de ${fmt(L.length)} ${est==="rev"?"por revisar":"para después"}</span>
+        <button type="button" class="rp-nav" data-nav="1" aria-label="Siguiente"${cur>=L.length-1?" disabled":""}>›</button></div>
+      <div class="rp-cols" style="--n:${Math.min(m.length,3)}">${m.map(colHTML).join("")}</div>
+      <div class="rp-why"><b>Falta para confirmar:</b> ${esc(why)}</div>
+      <p class="rp-rule">Son repetidas solo si una respuesta completa a cualquiera contesta por completo la otra. Si las confirmas, al contestar una las demás quedan contestadas igual.</p>
+      <div class="rp-acts"><button type="button" class="rp-si" data-d="si">Son repetidas</button><button type="button" class="rp-no" data-d="no">No son repetidas</button><button type="button" class="rp-lu" data-d="luego">Decidir después</button></div>
+      <p class="rp-keys">Atajos con teclado: S = son, N = no son, D = después, ← → para moverte.</p></div>`}
+  function enlHTML(D){const L=Object.entries(D).filter(([id,e])=>e&&e.o==="n"&&e.s==="si"&&Array.isArray(e.x));if(!L.length)return "";
+    return `<div class="rp-g rp-enl"><div class="rp-gh"><span class="rp-b rp-tu">Enlazadas por ti</span><span>${L.length} ${L.length===1?"tarjeta enlazada":"tarjetas enlazadas"} al agregarlas</span></div>`+
+      L.map(([id,e])=>`<div class="rp-m">${e.x.map(y=>`<div class="rp-src"><i>${esc(y[0])}</i></div><div class="rp-q">${esc(y[1])}</div><div class="rp-a">${esc(y[2])}</div>`).join("")}
+        <div><button type="button" class="rp-chg" data-unlink="${esc(id)}">Desenlazar</button></div></div>`).join("")+"</div>"}
+  function listaHTML(L,D){if(!L.length)return `<p class="rp-mut">${est==="si"?"Todavía no confirmas ningún grupo.":"Todavía no descartas ningún grupo."}</p>`;
+    return L.slice(0,lim).map(i=>{const [m,why]=DET.p[i],s=decOf(D,i);
+      return `<div class="rp-g"><div class="rp-gh"><span class="rp-b ${s==="si"?"rp-ex":"rp-no2"}">${DL[s]}</span><span>${s==="si"?"Se sincronizan: contestar una marca las demás":"Siguen independientes"}</span></div>${m.map(memHTML).join("")}
+        <div class="rp-why"><b>Falta para confirmar:</b> ${esc(why)}</div>
+        <div class="rp-chgs"><button type="button" class="rp-chg" data-set="${s==="si"?"no":"si"}" data-i="${i}">Cambiar a «${s==="si"?DL.no:DL.si}»</button><button type="button" class="rp-chg" data-set="" data-i="${i}">Volver a revisar</button></div></div>`}).join("")+
+      (L.length>lim?`<button type="button" class="cbtn rp-mas" id="rpMas">Ver más (${fmt(L.length-lim)})</button>`:"")}
   function render(box,o){
     if(!document.getElementById("repetidasCss")){const st=document.createElement("style");st.id="repetidasCss";st.textContent=css;document.head.appendChild(st)}
     if(!MAPA||(!DET&&!err)){box.innerHTML='<h3>Tarjetas repetidas</h3><p class="rp-mut">Cargando…</p>';load(o.decrypt).then(()=>render(box,o));return}
-    const N=MAPA.n;
+    curBox=box;curO=o;
+    const N=MAPA.n,D=decs(),mias=Object.values(D).filter(e=>e&&e.s==="si"&&Array.isArray(e.m)),
+      pSi=Object.values(D).filter(e=>e&&e.o==="p"&&e.s==="si").length,pNo=Object.values(D).filter(e=>e&&e.o==="p"&&e.s==="no").length,
+      nT=mias.reduce((a,e)=>a+e.m.length,0),pend=Math.max(0,N.pendientes-pSi-pNo);
     let h=`<h3>Tarjetas repetidas</h3><p class="rp-mut">Coincidencias entre todos tus mazos de Estudio (guías, tu Anki, AnKing y Dr. Leal), dentro de cada mazo y entre mazos. Ninguna se quitó: cada tarjeta sigue en su mazo. Al contestar una, las demás de su grupo quedan contestadas igual.</p>
-      <div class="rp-kpis"><div><b>${fmt(N.grupos)}</b><span>grupos confirmados</span></div><div><b>${fmt(N.tarjetas)}</b><span>tarjetas en esos grupos</span></div>
-      <div><b>${fmt(N.copias)}</b><span>copias adicionales</span></div><div class="rp-p"><b>${fmt(N.pendientes)}</b><span>para revisión manual</span></div></div>
-      <p class="rp-ej">Si una pregunta aparece tres veces cuenta como 1 grupo, 3 tarjetas y 2 copias adicionales.${DET?" Tarjetas por origen: "+Object.entries(porFuente()).map(([k,v])=>esc(FU[k]||k)+" "+fmt(v)).join(" · ")+".":""}</p>`;
+      <div class="rp-kpis"><div><b>${fmt(N.grupos+mias.length)}</b><span>grupos confirmados</span></div><div><b>${fmt(N.tarjetas+nT)}</b><span>tarjetas en esos grupos</span></div>
+      <div><b>${fmt(N.copias+nT-mias.length)}</b><span>copias adicionales</span></div><div class="rp-p"><b>${fmt(pend)}</b><span>para revisión manual</span></div></div>
+      <p class="rp-ej">Si una pregunta aparece tres veces cuenta como 1 grupo, 3 tarjetas y 2 copias adicionales.${mias.length?" Incluye "+fmt(mias.length)+" "+(mias.length===1?"grupo que confirmaste":"grupos que confirmaste")+" tú.":""}${DET?" Tarjetas por origen: "+Object.entries(porFuente()).map(([k,v])=>esc(FU[k]||k)+" "+fmt(v)).join(" · ")+".":""}</p>`;
     if(!DET){
-      h+=err==="nokey"||err==="badkey"?`<p class="rp-mut">Para ver cuáles son, pega tu clave en Estudio → Tarjetas → Modo AnKing (la lista va cifrada porque trae tarjetas de AnKing y Dr. Leal). La sincronización de «contestada» ya funciona sin la clave.</p>`
+      h+=err==="nokey"||err==="badkey"?`<p class="rp-mut">Para ver cuáles son y revisarlas, pega tu clave en Estudio → Tarjetas → Modo AnKing (la lista va cifrada porque trae tarjetas de AnKing y Dr. Leal). La sincronización de «contestada» ya funciona sin la clave.</p>`
         :`<p class="rp-mut">No se pudo cargar la lista. Revisa tu conexión y vuelve a abrir esta pestaña.</p>`;
       box.innerHTML=h;return}
-    h+=`<div class="rp-seg" role="group"><button type="button" data-v="grupos" aria-pressed="${vista==="grupos"}">Cuáles son y dónde están</button><button type="button" data-v="pend" aria-pressed="${vista==="pend"}">Requieren revisión (${fmt(N.pendientes)})</button></div>
-      <div class="rp-fil"><input type="search" id="rpQ" placeholder="Buscar en preguntas, respuestas o mazos" value="${esc(q)}" aria-label="Buscar">
+    if(!PID)PID=DET.p.map(p=>pid(p[0]));
+    const C={rev:0,luego:0,si:0,no:0};DET.p.forEach((p,i)=>C[decOf(D,i)||"rev"]++);
+    h+=`<div class="rp-seg" role="group"><button type="button" data-v="grupos" aria-pressed="${vista==="grupos"}">Cuáles son y dónde están</button><button type="button" data-v="pend" aria-pressed="${vista==="pend"}">Requieren revisión (${fmt(C.rev+C.luego)})</button></div>`;
+    if(vista==="pend")h+=`<div class="rp-est" role="group" aria-label="Estado">${[["rev","Por revisar"],["luego","Para después"],["si","Son repetidas"],["no","No son"]].map(([k,l])=>`<button type="button" data-est="${k}" aria-pressed="${est===k}">${l}<small>${fmt(C[k])}</small></button>`).join("")}</div>`;
+    if(last&&vista==="pend")h+=`<div class="rp-toast" role="status">Guardado: ${last.s?DL[last.s]:"vuelve a revisión"}. <button type="button" class="rp-chg" id="rpUndo">Deshacer</button></div>`;
+    h+=`<div class="rp-fil"><input type="search" id="rpQ" placeholder="Buscar en preguntas, respuestas o mazos" value="${esc(q)}" aria-label="Buscar">
       ${vista==="grupos"?`<select id="rpT" aria-label="Tipo"><option value="">Exactas y equivalentes</option><option value="e"${ft==="e"?" selected":""}>Solo duplicadas exactas</option><option value="q"${ft==="q"?" selected":""}>Solo equivalentes</option></select>`:""}
       <select id="rpF" aria-label="Mazo de origen"><option value="">Todos los mazos</option>${Object.keys(FU).map(k=>`<option value="${k}"${fu===k?" selected":""}>Con ${esc(FU[k])}</option>`).join("")}</select></div><div id="rpL">`;
     let L=[];
-    if(vista==="grupos")DET.g.forEach((g,i)=>{if(ft&&MAPA.t[i]!==ft)return;if(hay(g))L.push(i)});
-    else DET.p.forEach((p,i)=>{if(hay(p[0]))L.push(i)});
-    if(!L.length)h+=`<p class="rp-mut">Nada coincide con el filtro.</p>`;
-    for(const i of L.slice(0,lim)){
-      if(vista==="grupos"){const g=DET.g[i],[tl,cl]=TIPO[MAPA.t[i]]||TIPO.q;
+    if(vista==="grupos"){DET.g.forEach((g,i)=>{if(ft&&MAPA.t[i]!==ft)return;if(hay(g))L.push(i)});
+      if(!q&&!fu&&!ft)h+=enlHTML(D);
+      if(!L.length)h+=`<p class="rp-mut">Nada coincide con el filtro.</p>`;
+      for(const i of L.slice(0,lim)){const g=DET.g[i],[tl,cl]=TIPO[MAPA.t[i]]||TIPO.q;
         h+=`<div class="rp-g"><div class="rp-gh"><span class="rp-b ${cl}">${tl}</span><span>Grupo ${i+1} · ${g.length} tarjetas · ${g.length-1} ${g.length-1===1?"copia adicional":"copias adicionales"}</span></div>${g.map(memHTML).join("")}</div>`}
-      else{const [m,why]=DET.p[i];
-        h+=`<div class="rp-g"><div class="rp-gh"><span class="rp-b rp-pd">Pendiente</span><span>No se sincronizan hasta confirmarlas</span></div>${m.map(memHTML).join("")}<div class="rp-why"><b>Falta para confirmar:</b> ${esc(why)}</div></div>`}
-    }
-    if(L.length>lim)h+=`<button type="button" class="cbtn rp-mas" id="rpMas">Ver más (${fmt(L.length-lim)})</button>`;
+      if(L.length>lim)h+=`<button type="button" class="cbtn rp-mas" id="rpMas">Ver más (${fmt(L.length-lim)})</button>`}
+    else{DET.p.forEach((p,i)=>{if((decOf(D,i)||"rev")===est&&hay(p[0]))L.push(i)});
+      h+=est==="rev"||est==="luego"?revHTML(L,D):listaHTML(L,D)}
     h+="</div>";
     box.innerHTML=h;
-    box.querySelectorAll(".rp-seg button").forEach(b=>b.onclick=()=>{vista=b.dataset.v;lim=40;render(box,o)});
-    const qi=box.querySelector("#rpQ");let t;qi.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{q=qi.value.trim();lim=40;render(box,o);const n=box.querySelector("#rpQ");n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
-    const ts=box.querySelector("#rpT");if(ts)ts.onchange=()=>{ft=ts.value;lim=40;render(box,o)};
-    const fs=box.querySelector("#rpF");fs.onchange=()=>{fu=fs.value;lim=40;render(box,o)};
-    const mb=box.querySelector("#rpMas");if(mb)mb.onclick=()=>{lim+=40;render(box,o)};
+    const re=()=>render(box,o);
+    box.querySelectorAll(".rp-seg button").forEach(b=>b.onclick=()=>{vista=b.dataset.v;lim=40;last=null;re()});
+    box.querySelectorAll(".rp-est button").forEach(b=>b.onclick=()=>{est=b.dataset.est;cur=0;lim=40;last=null;re()});
+    const qi=box.querySelector("#rpQ");let t;qi.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{q=qi.value.trim();lim=40;cur=0;re();const n=box.querySelector("#rpQ");n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
+    const ts=box.querySelector("#rpT");if(ts)ts.onchange=()=>{ft=ts.value;lim=40;re()};
+    const fs=box.querySelector("#rpF");fs.onchange=()=>{fu=fs.value;lim=40;cur=0;re()};
+    const mb=box.querySelector("#rpMas");if(mb)mb.onclick=()=>{lim+=40;re()};
+    const ub=box.querySelector("#rpUndo");if(ub)ub.onclick=()=>{deshacer();re()};
+    box.querySelector("#rpL").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;
+      if(b.dataset.nav){cur+=+b.dataset.nav;last=null;re();focusRev(box);return}
+      if(b.dataset.d){const r=b.closest(".rp-rev");decidir(+r.dataset.i,b.dataset.d);re();focusRev(box);return}
+      if(b.dataset.set!=null&&b.dataset.i){decidir(+b.dataset.i,b.dataset.set||null);re();return}
+      if(b.dataset.unlink){SRS.repDecide(b.dataset.unlink,null);re()}};
+    if(!keyOn){keyOn=true;document.addEventListener("keydown",ev=>{
+      const bx=curBox;if(!bx||!bx.isConnected||!bx.offsetParent||vista!=="pend"||(est!=="rev"&&est!=="luego"))return;
+      if(ev.metaKey||ev.ctrlKey||ev.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test((ev.target&&ev.target.tagName)||""))return;
+      const r=bx.querySelector(".rp-rev");if(!r)return;const k=ev.key.toLowerCase(),d={s:"si",n:"no",d:"luego"}[k];
+      if(d){ev.preventDefault();decidir(+r.dataset.i,d);render(bx,curO);focusRev(bx)}
+      else if(k==="arrowleft"||k==="arrowright"){ev.preventDefault();cur+=k==="arrowright"?1:-1;last=null;render(bx,curO);focusRev(bx)}})}
   }
+  function focusRev(box){const r=box.querySelector(".rp-rev,.rp-done");if(!r)return;r.classList.add("rp-in");
+    const top=r.getBoundingClientRect().top;if(top<0||top>innerHeight*.6)r.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
   window.Repetidas={render,load:()=>MAPA};
 })();

@@ -215,3 +215,58 @@ html body #estudio .es-mut,html body #estudio .ccard>p.es-help{line-height:1.5}
   html body #estudio details.ccard>summary::before{width:34px;height:34px;border-radius:10px;background-size:18px}
   html body #estudio .es-srsbox .srs-st{padding:12px 10px 22px}
 }
+
+/* ===== Tarjetas repetidas: revisión de pendientes (repetidas.js, marca rev1) ===== */
+html body #estudio #esRep .rp-est{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 10px}
+html body #estudio #esRep .rp-est button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 6px;font:800 .8rem var(--f-display);cursor:pointer;display:grid;gap:2px;justify-items:center}
+html body #estudio #esRep .rp-est button small{font:700 .72rem var(--f-mono);color:var(--muted)}
+html body #estudio #esRep .rp-est button[aria-pressed="true"]{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--bg))}
+html body #estudio #esRep .rp-est button[data-est="rev"][aria-pressed="true"]{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 10%,var(--bg))}
+html body #estudio #esRep .rp-rev{border:1.5px solid var(--line);border-radius:16px;padding:12px;background:var(--bg);scroll-margin-top:120px}
+html body #estudio #esRep .rp-revh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;font-size:.9rem}
+html body #estudio #esRep .rp-nav{width:40px;height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:900 1.3rem/1 var(--f-display);cursor:pointer}
+html body #estudio #esRep .rp-nav:disabled{opacity:.35;cursor:default}
+html body #estudio #esRep .rp-cols{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:10px}
+html body #estudio #esRep .rp-col{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);display:grid;gap:4px;align-content:start;min-width:0}
+html body #estudio #esRep .rp-lb{font:800 .66rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+html body #estudio #esRep .rp-a2{line-height:1.4;border-left:3px solid var(--green);padding-left:8px;overflow-wrap:anywhere}
+html body #estudio #esRep .rp-q{overflow-wrap:anywhere}
+html body #estudio #esRep .rp-rule{font-size:.8rem;color:var(--muted);margin:8px 0}
+html body #estudio #esRep .rp-acts{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+html body #estudio #esRep .rp-acts button{border-radius:12px;padding:12px 10px;font:800 .9rem var(--f-display);cursor:pointer;border:1.5px solid transparent;min-height:46px}
+html body #estudio #esRep .rp-si{background:var(--green);color:#fff}
+html body #estudio #esRep .rp-no{background:var(--paper);color:var(--orange);border-color:var(--orange)!important}
+html body #estudio #esRep .rp-lu{background:transparent;color:var(--ink);border-color:var(--line)!important}
+html body #estudio #esRep .rp-acts button:focus-visible,html body #estudio #esRep .rp-nav:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+html body #estudio #esRep .rp-keys{font-size:.74rem;color:var(--muted);margin:8px 0 0;text-align:center}
+html body #estudio #esRep .rp-done{border:1.5px dashed var(--green);border-radius:16px;padding:18px;text-align:center}
+html body #estudio #esRep .rp-toast{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-radius:12px;padding:8px 12px;margin:0 0 10px;background:color-mix(in srgb,var(--green) 12%,var(--bg));font-size:.86rem}
+html body #estudio #esRep .rp-chg{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 12px;font:700 .78rem var(--f-display);cursor:pointer;width:auto;min-height:0}
+html body #estudio #esRep .rp-chgs{display:flex;gap:8px;flex-wrap:wrap;padding:9px 12px;border-top:1px solid var(--line)}
+html body #estudio #esRep .rp-no2{background:#8a8f87}html body #estudio #esRep .rp-tu{background:var(--orange)}
+html body #estudio #esRep .rp-enl .rp-m{border-top:1px solid var(--line)}
+html body #estudio #esRep .rp-in{animation:rpIn .28s ease-out}
+@keyframes rpIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html body #estudio #esRep .rp-in{animation:none}}
+@media (max-width:640px){html body #estudio #esRep .rp-cols{grid-template-columns:1fr}html body #estudio #esRep .rp-acts{grid-template-columns:1fr 1fr}html body #estudio #esRep .rp-lu{grid-column:1/-1}html body #estudio #esRep .rp-keys{display:none}html body #estudio #esRep .rp-est button{font-size:.72rem;padding:7px 3px}}
+
+/* ===== «Esta tarjeta ya existe» al agregar tarjetas (estudio.js, marca sim1) ===== */
+html body #estudio .es-dupbox{margin-top:10px}
+html body #estudio .es-dup{border:1.5px solid var(--orange);border-radius:14px;padding:12px;background:color-mix(in srgb,var(--orange) 7%,var(--bg));display:grid;gap:8px}
+html body #estudio .es-duph{font:900 1rem var(--f-display);color:var(--orange)}
+html body #estudio .es-dupm,html body #estudio .es-dupi{border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--paper);display:grid;gap:4px}
+html body #estudio .es-dupi .es-dupm{background:var(--bg)}
+html body #estudio .es-dupt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:600 .72rem var(--f-mono);color:var(--muted)}
+html body #estudio .es-dupt i{font-style:normal;font-weight:800;color:#fff;border-radius:999px;padding:2px 8px;background:#3b6f8f;letter-spacing:.03em;text-transform:uppercase}
+html body #estudio .es-dupt .es-dup-igual{background:var(--green)}html body #estudio .es-dupt .es-dup-preg{background:#8a8f87}html body #estudio .es-dupt .es-dup-tuya{background:var(--orange)}
+html body #estudio .es-dupf{font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+html body #estudio .es-dupb{line-height:1.35;overflow-wrap:anywhere}html body #estudio .es-dupb::before{content:"→ ";color:var(--muted)}
+html body #estudio .es-dup .btns{display:flex;gap:8px;flex-wrap:wrap}
+html body #estudio .es-dup .cbtn{width:auto;min-height:40px;font-size:.84rem}
+html body #estudio .es-dup .es-dupl{background:var(--green);border-color:var(--green);color:#fff}
+html body #estudio .es-dup .es-dupn{background:var(--paper);color:var(--ink)}
+html body #estudio .es-dup .es-dupx{background:transparent;color:var(--orange);border-color:var(--orange)}
+html body #estudio .es-dupok{margin:0;font-size:.86rem;color:var(--green);font-weight:700}
+html body #estudio .es-dupw{margin:0}
+html body #estudio #esRep .rp-enl .rp-a+.rp-src{margin-top:8px}
+@media (max-width:640px){html body #estudio #esRep .rp-rev{display:flex;flex-direction:column;gap:8px}html body #estudio #esRep .rp-revh{order:0;margin:0}html body #estudio #esRep .rp-acts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}html body #estudio #esRep .rp-acts button{font-size:.8rem;padding:9px 6px;min-height:44px}html body #estudio #esRep .rp-lu{grid-column:auto}html body #estudio #esRep .rp-cols{order:3}html body #estudio #esRep .rp-why{order:1;border-top:0;padding:4px 2px}html body #estudio #esRep .rp-acts{order:2}html body #estudio #esRep .rp-rule{order:4;margin:0}}

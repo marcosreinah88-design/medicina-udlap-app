@@ -301,12 +301,37 @@
     REP.p=fetch(repURL).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{const m=new Map();REP.g=d&&Array.isArray(d.g)?d.g:[];
       REP.g.forEach((g,i)=>g.forEach(x=>m.set(x[0]+"|"+x[1],i)));REP.m=m;REP.d=d;return REP});return REP.p}
   const stOf=id=>id==="repaso"?repasoStore():deckStore(id);
-  function repGroup(st,k){if(!REP.m||!st)return null;const i=REP.m.get(st.id+"|"+k);return i==null?null:i}
+  function repGroup(st,k){if(!st)return null;const i=repAll().m.get(st.id+"|"+k);return i==null?null:i}
   function repSync(st,k,n){/* copia el estado a las demás tarjetas del grupo; regresa lo que había para Deshacer */
     const i=repGroup(st,k);if(i==null)return [];const out=[],seen=new Set([st.id+"|"+k]);
-    for(const [sid,key] of REP.g[i]){if(seen.has(sid+"|"+key))continue;seen.add(sid+"|"+key);const s2=stOf(sid),prev=s2.get(key);
+    for(const [sid,key] of repAll().g[i]){if(seen.has(sid+"|"+key))continue;seen.add(sid+"|"+key);const s2=stOf(sid),prev=s2.get(key);
       s2.put(key,n?Object.assign({},n):null);out.push({s:s2,key,prev})}
     return out}
+  /*rep2*/ /* grupos que confirmas tú (llave carrera-repetidas-dec): pendientes revisadas y tarjetas nuevas enlazadas */
+  const REPK="carrera-repetidas-dec";let repRaw=null,repBase=null,repX=null;
+  function repDec(){try{const v=JSON.parse(localStorage.getItem(REPK)||"null");return v&&v.d&&typeof v.d==="object"?v.d:{}}catch(e){return {}}}
+  function repAll(){let raw=null;try{raw=localStorage.getItem(REPK)}catch(e){}
+    if(repX&&raw===repRaw&&repBase===REP.m)return repX;repRaw=raw;repBase=REP.m;
+    const g=REP.g.map(x=>x.slice()),m=new Map(REP.m||[]),d=repDec();
+    for(const id in d){const e=d[id];if(!e||e.s!=="si"||!Array.isArray(e.m))continue;
+      const ks=e.m.filter(x=>Array.isArray(x)&&x.length>=2&&x[0]&&x[1]!=null);if(ks.length<2)continue;
+      let gi=null;for(const x of ks){const i=m.get(x[0]+"|"+x[1]);if(i!=null){gi=i;break}}
+      if(gi==null){gi=g.length;g.push([])}
+      for(const x of ks){const kk=x[0]+"|"+x[1],i=m.get(kk);
+        if(i==null){g[gi].push([x[0],x[1]]);m.set(kk,gi)}
+        else if(i!==gi){for(const y of g[i]){g[gi].push(y);m.set(y[0]+"|"+y[1],gi)}g[i]=[]}}}
+    return repX={g,m}}
+  /* guarda una decisión (null = deshacer: deja s:"x" para que la sincronización no la reviva).
+     Al confirmar «son la misma», las que siguen nuevas toman el avance de la que contestaste al último. */
+  function repDecide(id,e){let v=null;try{v=JSON.parse(localStorage.getItem(REPK)||"null")}catch(_){}
+    if(!v||typeof v!=="object"||!v.d||typeof v.d!=="object")v={v:1,d:{}};
+    v.d[id]=e?Object.assign({},e,{t:Date.now()}):{s:"x",t:Date.now()};
+    try{localStorage.setItem(REPK,JSON.stringify(v))}catch(_){}
+    if(e&&e.s==="si"&&Array.isArray(e.m)){let best=null;
+      for(const x of e.m){const p=stOf(x[0]).get(x[1]);if(p&&!isNew(p)&&(!best||(p.u||0)>(best.u||0)))best=p}
+      if(best)for(const x of e.m){const s2=stOf(x[0]),p=s2.get(x[1]);if(!p||isNew(p))s2.put(x[1],Object.assign({},best))}}
+    try{dispatchEvent(new CustomEvent("repetidas-dec"))}catch(_){}
+    return v.d[id]}
   repLoad();
   function repasoStore(){
     if(stores.has("r"))return stores.get("r");
@@ -681,5 +706,5 @@ display:flex;flex-direction:column;min-height:420px;border-radius:inherit}
     return out.sort((a,b)=>a.name.localeCompare(b.name,"es"));
   }
 
-  window.SRS={opts,lim,setHoy,openOptions,closeOptions,oidOf,RECO,FABRICA,GEAR,parseSteps,stepTxt,repLoad,repGroup,repSync,sched,answer,ivTxt,dayStart,dayKey,hash,isNew,deckStore,repasoStore,reloadAll,record,today,queues,reviewer,deckList,deckCounts,stats,knownDecks,css,dark,front,back,isCloze};
+  window.SRS={repAll,repDec,repDecide,opts,lim,setHoy,openOptions,closeOptions,oidOf,RECO,FABRICA,GEAR,parseSteps,stepTxt,repLoad,repGroup,repSync,sched,answer,ivTxt,dayStart,dayKey,hash,isNew,deckStore,repasoStore,reloadAll,record,today,queues,reviewer,deckList,deckCounts,stats,knownDecks,css,dark,front,back,isCloze};
 })();

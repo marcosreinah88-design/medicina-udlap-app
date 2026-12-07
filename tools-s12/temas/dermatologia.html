@@ -1,4 +1,4 @@
-<!-- Tema visual propio de la guía de Dermatología (6º). build.py lo mete antes de </head> solo en esta guía
+<!-- Tema visual propio de la guía de Dermatología (6º). Incluye el estilo de los separadores de parcial y del plegado. build.py lo mete antes de </head> solo en esta guía
      (tools-s12/temas/<id>.html; las demás guías no tienen archivo y no cambian). Paleta cálida tipo piel,
      textura de poros y queratinocitos, portada con corte de piel en SVG, ícono por tema y colores por tema. -->
 <style>
@@ -40,6 +40,30 @@ details.sub>summary .sn{border-radius:8px 8px 8px 2px}
 .flow{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 6%,var(--paper)),var(--paper))}
 .mn{background:color-mix(in srgb,var(--hy) 7%,var(--paper))}
 nav.tabs .brand i{background:radial-gradient(circle at 35% 30%,#f6c6ad,#b4533c 70%);border-radius:50%;transform:none}
+/* separadores de parcial (módulo «parciales»): banda de piel con poros, numeral romano en una «gota» de melanina;
+   el primer parcial en tono durazno claro y el segundo en tono canela más profundo */
+.parc{--pt:#e2856a;--pt2:#f6cdb8;overflow:hidden;border:1px solid color-mix(in srgb,var(--pt) 35%,var(--line));border-radius:24px;padding:24px 26px 22px;
+  background:radial-gradient(130% 160% at 100% 0%,color-mix(in srgb,var(--pt2) 70%,transparent) 0%,transparent 55%),linear-gradient(120deg,color-mix(in srgb,var(--pt) 16%,var(--paper)),var(--paper) 70%);
+  box-shadow:0 18px 40px -32px rgba(90,30,15,.7)}
+.parc[data-p="1"]{--pt:#9b4632;--pt2:#e6a58c}
+.parc::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(color-mix(in srgb,var(--pt) 30%,transparent) 1.3px,transparent 1.9px),radial-gradient(color-mix(in srgb,var(--pt) 18%,transparent) .9px,transparent 1.4px);background-size:24px 24px,13px 15px;background-position:0 0,6px 8px;mask-image:linear-gradient(100deg,transparent 35%,#000 95%);-webkit-mask-image:linear-gradient(100deg,transparent 35%,#000 95%)}
+.parc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#fde6d6,#f1bfa2 25%,#e29a82 55%,#f3d49a 85%)}
+.parc[data-p="1"]::after{background:linear-gradient(90deg,#f0b39b,#c0563f 40%,#8f3b31 70%,#e8c78c)}
+.parc .pn{width:64px;height:64px;font-size:1.55rem;letter-spacing:.02em;border-radius:46% 54% 50% 50%/55% 48% 52% 45%;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--pt) 45%,#fff),var(--pt) 62%,color-mix(in srgb,var(--pt) 75%,#000));box-shadow:0 12px 24px -12px var(--pt),inset 0 -4px 10px rgba(0,0,0,.12);position:relative;z-index:1}
+.parc .pk{color:color-mix(in srgb,var(--pt) 80%,var(--ink));position:relative}
+.parc h2{position:relative;color:color-mix(in srgb,var(--pt) 45%,var(--ink))}
+.parc .pd,.parc .pa{position:relative}
+.parc .pl-t{border-color:color-mix(in srgb,var(--pt) 45%,var(--line));color:color-mix(in srgb,var(--pt) 80%,var(--ink))}
+.mparc{font-size:1.12rem;color:color-mix(in srgb,#b4533c 70%,var(--ink))}
+.mparc::before{content:"";width:.75em;height:.75em;border-radius:46% 54% 50% 50%/55% 48% 52% 45%;background:radial-gradient(circle at 35% 30%,#f6c6ad,#e2856a 70%);align-self:center;flex:none}
+.mparc[data-p="1"]::before{background:radial-gradient(circle at 35% 30%,#e6a58c,#9b4632 70%)}
+.mparc::after{background:linear-gradient(90deg,#ecd9cc,transparent)}
+.toc .tparc{color:#b4533c;border-top:1px dashed var(--line);padding-top:10px}
+.toc .tparc:first-child{border-top:0;padding-top:0}
+.pver button[aria-pressed="true"]{background:radial-gradient(circle at 30% 25%,#d0735a,#a24632)}
+details.sub:not([open])>summary .rs{font-style:italic}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .parc{--pt:#f2a088;--pt2:#5a2a20}:root:not([data-theme="light"]) .parc[data-p="1"]{--pt:#e9988c;--pt2:#4a1f19}:root:not([data-theme="light"]) .toc .tparc,:root:not([data-theme="light"]) .mparc{color:#f2b39f}}
+:root[data-theme="dark"] .parc{--pt:#f2a088;--pt2:#5a2a20}:root[data-theme="dark"] .parc[data-p="1"]{--pt:#e9988c;--pt2:#4a1f19}:root[data-theme="dark"] .toc .tparc,:root[data-theme="dark"] .mparc{color:#f2b39f}
 /* animación: solo opacidad y movimiento, y nada si se pide reducir movimiento */
 @media (prefers-reduced-motion:no-preference){
   .dz-ill{animation:dzIn .9s cubic-bezier(.2,.8,.2,1) both}
@@ -73,9 +97,12 @@ document.addEventListener("DOMContentLoaded",function(){
   anillo:'<circle cx="12" cy="12" r="8" stroke-dasharray="3 2.2"/><circle cx="12" cy="12" r="3.5"/>',
   verruga:'<path d="M3 19h18"/><path d="M6 19c-1-3 1-5 3-5 0-3 4-4 5-2 2-1 5 1 4 4 2 1 1 3 0 3"/>',
   acaro:'<ellipse cx="12" cy="13" rx="5" ry="6"/><circle cx="12" cy="6" r="1.8"/><path d="M7 10 3 8M7 13H2.5M7 16l-4 2M17 10l4-2M17 13h4.5M17 16l4 2"/>',
+  red:'<circle cx="7" cy="8" r="1.6"/><circle cx="13" cy="6" r="1.2"/><circle cx="17" cy="11" r="1.7"/><circle cx="9" cy="14" r="1.3"/><circle cx="14" cy="17" r="1.6"/><circle cx="5" cy="18" r="1.1"/><path d="M3 21h18"/>',
+  rascado:'<path d="M4 20 14 6M8 21 18 7M12 21l8-11"/><circle cx="6" cy="9" r="1.6"/><circle cx="18" cy="17" r="1.4"/>',
+  diana:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2.2"/>',
   lunar:'<path d="M7 7c3-3 7-2 9 0 3 2 3 6 1 9-2 3-6 4-9 2-3-1-5-4-4-7 0-2 1-3 3-4z"/><path d="M10 10c1-1 3-1 4 1" opacity=".6"/>'};
- var K=[["anatom","capas"],["lesiones","lesion"],["describir","lupa"],["reaccion","roncha"],["dermatitis","gotas"],["eritematoesc","escamas"],["psoriasis","placa"],["farmaco","pildora"],["acné","foliculo"],["rosácea","cara"],["micosis","anillo"],["verruga","verruga"],["ectopar","acaro"],["cáncer","lunar"]];
- var PAL=[["#b4533c","#f2a088"],["#c0563f","#f6a98f"],["#9b4a37","#e9a58f"],["#c76b3c","#f5b07f"],["#a8483f","#f0a097"],["#b0603f","#efae8d"],["#8f3b31","#e8988c"],["#a8574a","#eea99c"],["#c05a4f","#f5a59b"],["#b8475e","#f19aae"],["#9a5a35","#e8b182"],["#8a5a44","#ddb29b"],["#a04a2e","#f0a07c"],["#7d3a2f","#e49a8c"]];
+ var K=[["anatom","capas"],["lesiones","lesion"],["describir","lupa"],["reaccion","red"],["urticaria","roncha"],["prurigo","rascado"],["polimorfo","diana"],["dermatitis","gotas"],["eritematoesc","escamas"],["psoriasis","placa"],["farmaco","pildora"],["acné","foliculo"],["rosácea","cara"],["micosis","anillo"],["verruga","verruga"],["ectopar","acaro"],["cáncer","lunar"]];
+ var PAL=[["#b4533c","#f2a088"],["#c0563f","#f6a98f"],["#9b4a37","#e9a58f"],["#c76b3c","#f5b07f"],["#a8483f","#f0a097"],["#b0603f","#efae8d"],["#8f3b31","#e8988c"],["#a8574a","#eea99c"],["#c05a4f","#f5a59b"],["#b8475e","#f19aae"],["#9a5a35","#e8b182"],["#8a5a44","#ddb29b"],["#a04a2e","#f0a07c"],["#7d3a2f","#e49a8c"],["#b2574a","#f2a597"],["#9e5039","#eba98f"],["#c46a4e","#f6ae94"]];
  function ic(t){t=(t||"").toLowerCase();for(var i=0;i<K.length;i++)if(t.indexOf(K[i][0])>=0)return I[K[i][1]];return I.capas}
  function svg(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
  document.querySelectorAll(".tema").forEach(function(a,i){var c=PAL[i%PAL.length];a.style.setProperty("--tc",c[0]);a.style.setProperty("--tcd",c[1]);

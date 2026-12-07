@@ -1,0 +1,83 @@
+<!-- Módulo opcional «parciales» (tools-s12/build.py lo mete solo en las guías con líneas «# Parcial: …» en su .txt).
+     Agrupa los temas por parcial: separadores en el mapa, el temario lateral y el contenido; filtro «Ver» (todo o un
+     parcial; se guarda en s12-parcial-<id>) y tarjetas/examen de un parcial completo. Lo de antes de cuerpo va en <head>. -->
+<style>
+.parc{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 18px;align-items:center;margin:34px 0 18px;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,var(--c-soft),var(--paper) 75%);border:1px solid var(--line)}
+.parc:first-child{margin-top:0}
+.parc .pn{grid-row:span 3;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:700 1.45rem/1 var(--f-d)}
+.parc .pk{font:500 .7rem var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.parc h2{margin:0;font:700 clamp(1.5rem,3.4vw,2rem)/1.1 var(--f-d);letter-spacing:-.01em}
+.parc .pd{margin:0;color:var(--muted);font-size:.9rem;max-width:70ch}
+.parc .pa{grid-column:3;grid-row:1/span 3;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.parc .pc{font:500 .74rem var(--f-m);color:var(--muted);white-space:nowrap}
+.mparc{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:10px 2px 0;font:700 1.05rem var(--f-d)}
+.mparc:first-child{margin-top:0}
+.mparc small{font:500 .72rem var(--f-m);color:var(--muted);letter-spacing:.06em}
+.mparc::after{content:"";flex:1;height:1px;background:var(--line);align-self:center}
+.tparc{grid-column:1/-1;margin:12px 0 4px!important}
+.tparc:first-child{margin-top:0!important}
+.pver{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:.8rem}
+.pver span{font:500 .72rem var(--f-m);color:var(--muted);letter-spacing:.06em;margin-right:2px}
+.pver button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 11px;font-size:.8rem;font-weight:600;cursor:pointer}
+.pver button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.pver button:hover{border-color:var(--c)}
+.pfo{display:none!important}
+#temas.srch .tema.pfo{display:block!important}
+#temas.srch .parc.pfo{display:grid!important}
+.mapa .mh{flex-wrap:wrap}
+@media (max-width:640px){.parc{grid-template-columns:auto minmax(0,1fr);padding:16px}.parc .pn{width:44px;height:44px;font-size:1.1rem;grid-row:span 2}.parc .pd{grid-column:1/-1}.parc .pa{grid-column:1/-1;grid-row:auto;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}}
+</style>
+<script>
+/* tarjetas y examen: «p0», «p1»… = todos los temas de ese parcial (build.py cambia el filtro de guia.html para usar esto) */
+function __enSel(ti,v){v=String(v);return v.charAt(0)==="p"?GUIA.temas[ti].p===+v.slice(1):ti===+v}
+</script>
+<!--cuerpo-->
+<script>
+(function(){
+var P=GUIA.parciales||[],T=GUIA.temas;if(!P.length)return;
+var $=function(s){return document.querySelector(s)},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var ROM=["I","II","III","IV","V","VI"],ORD=["Primer","Segundo","Tercer","Cuarto","Quinto","Sexto"];
+var LS="s12-parcial-"+GUIA.id;
+function first(p){for(var i=0;i<T.length;i++)if(T[i].p===p)return i;return -1}
+function nums(p){var t=0,s=0,q=0;T.forEach(function(x){if(x.p!==p)return;t++;s+=x.subs.filter(function(y){return y.t}).length;q+=(x.quiz||[]).length});return {t:t,s:s,q:q}}
+function corto(p){return P[p].t.replace(/^(\S+)\s+parcial$/i,function(m,a){return a.toLowerCase()+" parcial"})}
+P.forEach(function(x,p){
+ var i=first(p);if(i<0)return;var n=nums(p);
+ /* contenido */
+ var art=document.getElementById("t"+(i+1));
+ if(art){var h=document.createElement("section");h.className="parc";h.id="parcial-"+(p+1);h.dataset.p=p;h.setAttribute("aria-label",x.t);
+  h.innerHTML='<span class="pn" aria-hidden="true">'+(ROM[p]||p+1)+'</span><span class="pk">Parcial '+(p+1)+' de '+P.length+'</span><h2>'+esc(x.t)+'</h2>'+(x.d?'<p class="pd">'+x.d+'</p>':'')+
+   '<div class="pa"><span class="pc">'+n.t+' temas · '+n.s+' subtemas · '+n.q+' preguntas</span></div>';
+  art.before(h)}
+ /* mapa */
+ var mc=document.querySelector('#mgrid .mc[data-i="'+i+'"]');
+ if(mc){var m=document.createElement("div");m.className="mparc";m.dataset.p=p;m.innerHTML=esc(x.t)+' <small>'+n.t+' temas</small>';mc.before(m)}
+ /* temario lateral */
+ var tg=document.querySelector('#toc .tg[data-i="'+i+'"]');
+ if(tg){var tp=document.createElement("p");tp.className="tparc";tp.dataset.p=p;tp.textContent=x.t;tg.before(tp)}
+});
+$("#mapaN").textContent=T.length+" temas en "+P.length+" parciales · toca uno para ir";
+/* filtro «Ver»: todo o un parcial */
+var ver=document.createElement("div");ver.className="pver";ver.setAttribute("role","group");ver.setAttribute("aria-label","Ver por parcial");
+ver.innerHTML='<span>Ver</span><button type="button" data-v="all">Todo</button>'+P.map(function(x,p){return '<button type="button" data-v="'+p+'">'+esc(x.t)+'</button>'}).join("");
+var mh=document.querySelector("#mapa .mh");if(mh)mh.appendChild(ver);
+function aplica(v){
+ ver.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===String(v))});
+ var off=function(p){return v!=="all"&&String(p)!==String(v)};
+ document.querySelectorAll("#temas .tema").forEach(function(a){a.classList.toggle("pfo",off(T[+a.dataset.i].p))});
+ document.querySelectorAll("#temas .parc,#mgrid .mparc,#toc .tparc").forEach(function(e){e.classList.toggle("pfo",off(+e.dataset.p))});
+ document.querySelectorAll("#mgrid .mc,#toc .tg").forEach(function(e){e.classList.toggle("pfo",off(T[+e.dataset.i].p))});
+ try{v==="all"?localStorage.removeItem(LS):localStorage.setItem(LS,v)}catch(e){}}
+ver.addEventListener("click",function(e){var b=e.target.closest("button");if(b)aplica(b.dataset.v)});
+var v0="all";try{v0=localStorage.getItem(LS)||"all"}catch(e){}if(v0!=="all"&&!P[+v0])v0="all";aplica(v0);
+/* al buscar dentro de la guía se ven los resultados de todos los parciales */
+var fi=$("#find");if(fi)fi.addEventListener("input",function(){setTimeout(function(){var on=fi.value.trim().length>=2;$("#temas").classList.toggle("srch",on);
+ document.querySelectorAll("#temas .parc").forEach(function(h){var any=false;document.querySelectorAll("#temas .tema").forEach(function(a){if(T[+a.dataset.i].p===+h.dataset.p&&!a.hidden&&(on||!a.classList.contains("pfo")))any=true});h.hidden=on&&!any})},200)});
+/* un enlace a un tema de un parcial oculto (mapa, avance, #t5) enseña todo */
+addEventListener("click",function(e){var a=e.target.closest('a[href^="#t"]');if(!a)return;var el=document.querySelector(a.getAttribute("href"));if(el&&el.closest(".pfo"))aplica("all")},true);
+/* tarjetas y examen: elegir un parcial completo o un tema agrupado por parcial */
+function opts(){return '<option value="all">Todos los temas</option>'+P.map(function(x,p){return '<option value="p'+p+'">Todo el '+esc(corto(p))+' ('+nums(p).t+' temas)</option>'}).join("")+
+ P.map(function(x,p){return '<optgroup label="'+esc(x.t)+'">'+T.map(function(t,i){return t.p===p?'<option value="'+i+'">'+(i+1)+'. '+esc(t.t)+'</option>':""}).join("")+'</optgroup>'}).join("")}
+["#cSel","#qSel"].forEach(function(s){var el=$(s);if(el){var v=el.value;el.innerHTML=opts();el.value=v}});
+})();
+</script>

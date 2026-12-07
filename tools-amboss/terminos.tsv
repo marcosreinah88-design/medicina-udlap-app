@@ -42,6 +42,8 @@
 * Cómo distinguirlos	differential diagnosis
 * Caso clínico	-
 * Casos para practicar	-
+Esquemas	-
+FV persistente tras 3 descargas y epinefrina. ¿Qué fármaco y dosis?	-
 * Perlas ENARM / MIR	
 * Perlas de examen	
 * Abordaje	diagnostic approach
@@ -2199,23 +2201,51 @@ Cómo estudiar y describir una dermatosis › Descriptivas de forma y de palpaci
 Cómo estudiar y describir una dermatosis › Color a la luz natural y bajo la luz de Wood	Wood lamp fluorescence
 Síndromes reaccionales › Qué son y cuáles hay	cutaneous reaction patterns
 Síndromes reaccionales › Urticaria: concepto y clasificación	urticaria
-Síndromes reaccionales › Urticaria: diagnóstico y tratamiento	urticaria treatment antihistamines omalizumab
+Síndromes reaccionales › Urticaria: diagnóstico y tratamiento escalonado	urticaria treatment antihistamines omalizumab
 Síndromes reaccionales › Prurigo	prurigo papular urticaria
-Síndromes reaccionales › Dermatitis y eccema	eczema dermatitis
-Síndromes reaccionales › Eritema polimorfo (multiforme)	erythema multiforme
+Síndromes reaccionales › Eritema polimorfo (multiforme): causas y clasificación	erythema multiforme
+Síndromes reaccionales › Eritema polimorfo: clínica, diagnóstico y tratamiento	erythema multiforme treatment
 Síndromes reaccionales › Eritema nudoso	erythema nodosum
 Síndromes reaccionales › Púrpura y vasculitis	purpura and cutaneous vasculitis
 Síndromes reaccionales › Patrones morfológicos de las dermatosis	inflammatory skin disease patterns
+Dermatitis y eritrodermia › Eccema agudo y dermatitis crónica	eczema dermatitis
+Dermatitis y eritrodermia › Dermatitis por contacto	contact dermatitis
+Dermatitis y eritrodermia › Dermatitis del pañal (amoniacal)	diaper dermatitis
+Dermatitis y eritrodermia › Dermatitis atópica	atopic dermatitis
+Dermatitis y eritrodermia › Eritrodermia (dermatitis exfoliativa)	erythroderma exfoliative dermatitis
 Enfermedades eritematoescamosas › El patrón papuloescamoso	papulosquamous skin diseases
-Enfermedades eritematoescamosas › Pitiriasis rosada	pityriasis rosea
-Enfermedades eritematoescamosas › Psoriasis	psoriasis
+Enfermedades eritematoescamosas › Pitiriasis rosada de Gibert	pityriasis rosea
+Enfermedades eritematoescamosas › Dermatitis seborreica: causas y formas clínicas	seborrheic dermatitis
+Enfermedades eritematoescamosas › Dermatitis seborreica: diagnóstico y tratamiento	seborrheic dermatitis treatment
 Enfermedades eritematoescamosas › Lupus eritematoso cutáneo	cutaneous lupus erythematosus
 Enfermedades eritematoescamosas › Liquen plano	lichen planus
+Psoriasis › Concepto, epidemiología y etiopatogenia	psoriasis pathogenesis
+Psoriasis › Formas clínicas	psoriasis clinical subtypes guttate pustular inverse
+Psoriasis › Uñas y artritis psoriásica	psoriatic arthritis nail psoriasis
+Psoriasis › Diagnóstico: raspado de Brocq y Köbner	psoriasis diagnosis Auspitz sign Koebner phenomenon
+Psoriasis › Gravedad: PASI	psoriasis area and severity index PASI
+Psoriasis › Tratamiento tópico (leve a moderada)	psoriasis topical treatment corticosteroids calcipotriol
+Psoriasis › Fototerapia y sistémicos (moderada a severa)	psoriasis phototherapy methotrexate acitretin
+Psoriasis › Biológicos	psoriasis biologic therapy
 Farmacodermias › Visión general	cutaneous drug reactions
 Farmacodermias › Eritema fijo pigmentado	fixed drug eruption
-Farmacodermias › Síndrome de Stevens-Johnson y necrólisis epidérmica tóxica	Stevens-Johnson syndrome toxic epidermal necrolysis
+Farmacodermias › SSJ y NET: concepto, causas y patogenia	Stevens-Johnson syndrome toxic epidermal necrolysis
+Farmacodermias › SSJ y NET: clínica	Stevens-Johnson syndrome clinical features
+Farmacodermias › SSJ y NET: diagnóstico y pronóstico	SCORTEN toxic epidermal necrolysis prognosis
+Farmacodermias › SSJ y NET: tratamiento	Stevens-Johnson syndrome toxic epidermal necrolysis treatment
 Farmacodermias › DRESS (síndrome de hipersensibilidad a fármacos con eosinofilia)	DRESS syndrome
 Farmacodermias › PEGA (pustulosis exantemática generalizada aguda)	acute generalized exanthematous pustulosis
+Acné › Epidemiología y etiopatogenia	acne vulgaris pathogenesis
+Acné › Desarrollo de la lesión	acne comedone formation
+Acné › Clasificación por tipo de lesión	acne vulgaris classification
+Acné › Variantes y complicaciones	acne conglobata acne fulminans
+Acné › Diagnóstico y diferencial	acne vulgaris differential diagnosis
+Acné › Tratamiento tópico	acne topical treatment retinoids benzoyl peroxide
+Acné › Tratamiento sistémico	acne isotretinoin oral antibiotics
+Rosácea › Epidemiología, factores y patogénesis	rosacea
+Rosácea › Los 4 subtipos y sus grados	rosacea subtypes
+Rosácea › Diagnóstico (ROSCO) y diferencial	rosacea diagnosis
+Rosácea › Tratamiento	rosacea treatment
 Micosis superficiales › Qué son y por qué dan escama	dermatophytosis tinea
 Micosis superficiales › Tiña de los pies (pie de atleta) y de las manos	tinea pedis
 Micosis superficiales › Onicomicosis (tiña de las uñas)	onychomycosis
@@ -2241,7 +2271,9 @@ Cáncer de piel › Queratosis actínica	actinic keratosis
 Cáncer de piel › Carcinoma basocelular (CBC)	basal cell carcinoma
 Cáncer de piel › Carcinoma espinocelular o epidermoide (CEC)	squamous cell carcinoma of the skin
 Cáncer de piel › Melanoma: concepto y ABCDE	melanoma ABCDE
-Cáncer de piel › Fases de crecimiento e histología	melanoma histology growth phases
-Cáncer de piel › Pronóstico: índice de Breslow	melanoma Breslow thickness prognosis
-Cáncer de piel › Subtipos	melanoma subtypes
+Cáncer de piel › Criterios histológicos del melanoma	melanoma histopathology
+Cáncer de piel › Fases de crecimiento	melanoma growth phases
+Cáncer de piel › Niveles de Clark e índice de Breslow	melanoma Breslow thickness Clark level
+Cáncer de piel › Subtipos principales	melanoma subtypes lentigo maligna acral lentiginous nodular
+Cáncer de piel › Histología de los subtipos y variantes raras	melanoma histologic subtypes
 Cáncer de piel › Diagnóstico y tratamiento	melanoma treatment

@@ -254,8 +254,209 @@ def ciclo():
         b.append(T(cx, 304, t, 11, GRIS))
     svg('ciclo-pelo.svg', 800, 320, ''.join(b))
 
+# ───────────── Niveles de Clark e índice de Breslow ─────────────
+def clark():
+    b = []
+    X0, X1 = 100, 560
+    capas = [(70, 118, '#fbe3cf', 'Epidermis'), (118, 168, DERP, 'Dermis papilar'), (168, 178, '#e9b39a', ''),
+             (178, 290, DER, 'Dermis reticular'), (290, 370, HIP, 'Tejido subcutáneo')]
+    for y0, y1, col, n in capas:
+        b.append(R(X0, y0, X1 - X0, y1 - y0, col))
+    b.append(f'<path d="M{X0} 118 ' + ' '.join(f'Q{X0+15+i*30} {132 if i%2==0 else 104} {X0+30+i*30} 118' for i in range(15)) + '" fill="none" stroke="#c98d6a" stroke-width="1.5"/>')
+    b.append(T(X1 + 14, 98, 'Epidermis', 13, '#5a3a2a', 'start', 'bold'))
+    b.append(T(X1 + 14, 146, 'Dermis papilar', 13, '#5a3a2a', 'start', 'bold'))
+    b.append(T(X1 + 14, 178, 'Unión papilar-reticular', 12, '#5a3a2a', 'start'))
+    b.append(T(X1 + 14, 236, 'Dermis reticular', 13, '#5a3a2a', 'start', 'bold'))
+    b.append(T(X1 + 14, 334, 'Tejido subcutáneo', 13, '#5a3a2a', 'start', 'bold'))
+    # granulosa (línea de referencia para Breslow)
+    b.append(f'<line x1="{X0}" y1="78" x2="{X1}" y2="78" stroke="#8a4b30" stroke-width="1.5" stroke-dasharray="5 4"/>')
+    b.append(T(X0 + 4, 66, 'Capa granulosa (punto de partida del Breslow)', 11, '#8a4b30', 'start'))
+    niveles = [('I', 112, 'Solo epidermis (in situ)'), ('II', 160, 'Invade la dermis papilar'), ('III', 176, 'Llena la papilar hasta la unión'),
+               ('IV', 270, 'Invade la dermis reticular'), ('V', 345, 'Llega al tejido subcutáneo')]
+    for i, (n, y, d) in enumerate(niveles):
+        x = 150 + i * 82
+        b.append(f'<path d="M{x-16} 70 Q{x} 62 {x+16} 70 L{x+10} {y-10} Q{x} {y+6} {x-10} {y-10}Z" fill="#2b1a12" opacity=".88"/>')
+        b.append(f'<circle cx="{x}" cy="40" r="15" fill="{ROJO}"/>' + T(x, 45, n, 14, '#fff', w='bold'))
+        ws = d.split(); ln = ['']
+        for w_ in ws:
+            if len(ln[-1]) + len(w_) > 15: ln.append('')
+            ln[-1] = (ln[-1] + ' ' + w_).strip()
+        b.append(TL(x, 392, ln, 10.5, '#333'))
+    # regla de Breslow
+    bx = 72
+    b.append(f'<line x1="{bx}" y1="78" x2="{bx}" y2="345" stroke="{AZUL}" stroke-width="3"/>')
+    for y, t in ((78, '0'), (160, '1 mm'), (240, '2 mm'), (320, '4 mm')):
+        b.append(f'<line x1="{bx-6}" y1="{y}" x2="{bx+6}" y2="{y}" stroke="{AZUL}" stroke-width="3"/>' + T(bx - 10, y + 4, t, 11, AZUL, 'end', 'bold'))
+    b.append(f'<text x="14" y="215" font-size="13" fill="{AZUL}" font-weight="bold" transform="rotate(-90 14 215)" text-anchor="middle">Breslow: grosor en mm</text>')
+    b.append(T(420, 22, 'Clark = qué capa invade · Breslow = cuántos milímetros mide', 14, '#222', w='bold'))
+    svg('clark-breslow.svg', 760, 436, ''.join(b))
+
+# ───────────── Evolución de la lesión del acné ─────────────
+def acne():
+    b = []
+    pasos = [('Folículo normal', 'Sebo fluye al exterior', 0), ('Microcomedón', 'Tapón de queratina en el infundíbulo', 1),
+             ('Comedón cerrado', '«Punto blanco», <5 mm', 2), ('Comedón abierto', '«Punto negro»: lípidos oxidados y melanina', 3),
+             ('Pápula / pústula', 'C. acnes + inflamación', 4), ('Nódulo / quiste', 'Ruptura del folículo en la dermis, >1 cm', 5)]
+    W = 130
+    for i, (t, d, k) in enumerate(pasos):
+        x = 15 + i * (W + 6)
+        b.append(R(x, 40, W, 40, '#fbe3cf') + R(x, 80, W, 150, DERP))
+        cx = x + W / 2
+        dil = [0, 5, 12, 12, 16, 0][k]
+        # folículo
+        b.append(f'<path d="M{cx-8-dil} 40 Q{cx-10-dil} 120 {cx-9} 190 L{cx+9} 190 Q{cx+10+dil} 120 {cx+8+dil} 40" fill="#f4d6c0" stroke="#a9704c" stroke-width="1.6"/>')
+        b.append(f'<ellipse cx="{cx+22}" cy="150" rx="14" ry="20" fill="{HIP}" stroke="#c9a24a" stroke-width="1.5"/>')  # glándula sebácea
+        b.append(f'<line x1="{cx}" y1="190" x2="{cx}" y2="30" stroke="#5b3a29" stroke-width="2"/>' if k == 0 else '')
+        if k in (1, 2, 3):
+            b.append(f'<path d="M{cx-6-dil*0.6} {70 if k==1 else 46} Q{cx} {130} {cx+6+dil*0.6} {70 if k==1 else 46}Z" fill="#fff6d8" stroke="#c9a24a"/>')
+        if k == 2:
+            b.append(f'<path d="M{cx-14} 40 Q{cx} 30 {cx+14} 40" fill="#fff6d8" stroke="#c9a24a"/>')
+        if k == 3:
+            b.append(f'<ellipse cx="{cx}" cy="42" rx="10" ry="6" fill="#2b1a12"/>')
+        if k == 4:
+            b.append(f'<path d="M{cx-20} 40 Q{cx} 16 {cx+20} 40" fill="#fff1a8" stroke="#d9a400" stroke-width="1.5"/>')
+            b.append(f'<circle cx="{cx}" cy="110" r="30" fill="{ROJO}" opacity=".22"/>')
+        if k == 5:
+            b.append(f'<path d="M{cx-34} 40 Q{cx} 4 {cx+34} 40" fill="#e8a08a" stroke="{ROJO}" stroke-width="1.5"/>')
+            b.append(f'<ellipse cx="{cx}" cy="130" rx="44" ry="52" fill="{ROJO}" opacity=".30"/><ellipse cx="{cx}" cy="130" rx="22" ry="30" fill="#fff1a8" opacity=".9"/>')
+        b.append(f'<circle cx="{x+16}" cy="252" r="11" fill="{NAR}"/>' + T(x + 16, 256, str(i + 1), 12, '#fff', w='bold'))
+        b.append(T(x + 30, 256, t, 12.5, '#222', 'start', 'bold'))
+        words = d.split(); lines = ['']
+        for w_ in words:
+            if len(lines[-1]) + len(w_) > 20: lines.append('')
+            lines[-1] = (lines[-1] + ' ' + w_).strip()
+        b.append(TL(cx, 276, lines, 11, GRIS))
+    b.append(T(415, 22, 'No inflamatorio (1-4)  →  inflamatorio (5-6)', 14, '#222', w='bold'))
+    svg('acne-evolucion.svg', 830, 350, b[-1] + '<g transform="translate(0,22)">' + ''.join(b[:-1]) + '</g>')
+
+# ───────────── Rosácea: subtipos ─────────────
+def cara(cx, cy, extra):
+    return (f'<ellipse cx="{cx}" cy="{cy}" rx="62" ry="80" fill="#f6d2b8" stroke="#a9704c" stroke-width="2"/>'
+            f'<path d="M{cx-30} {cy-18} q10 -6 20 0 M{cx+10} {cy-18} q10 -6 20 0" stroke="#5b3a29" stroke-width="2.5" fill="none"/>'
+            f'<path d="M{cx} {cy-8} q-6 22 -10 30 q10 6 20 0 q-4 -8 -10 -30" stroke="#a9704c" stroke-width="1.8" fill="none"/>'
+            f'<path d="M{cx-16} {cy+42} q16 10 32 0" stroke="#a9704c" stroke-width="2" fill="none"/>' + extra)
+
+def rosacea():
+    b = []
+    sub = [('Eritemato-telangiectásica', ['Eritema centrofacial', 'persistente, rubefacción,', 'telangiectasias'], 'et'),
+           ('Pápulo-pustulosa', ['Eritema + pápulas', 'y pústulas', '(sin comedones)'], 'pp'),
+           ('Fimatosa', ['Piel gruesa, nodular,', 'poros grandes:', 'rinofima'], 'fi'),
+           ('Ocular', ['Blefaritis, conjuntivitis,', 'sensación arenosa,', 'orzuelo, queratitis'], 'oc')]
+    for i, (t, d, k) in enumerate(sub):
+        cx, cy = 100 + i * 200, 130
+        ex = ''
+        if k in ('et', 'pp', 'fi'):
+            ex += f'<ellipse cx="{cx-30}" cy="{cy+12}" rx="22" ry="16" fill="{ROJO}" opacity=".28"/><ellipse cx="{cx+30}" cy="{cy+12}" rx="22" ry="16" fill="{ROJO}" opacity=".28"/><ellipse cx="{cx}" cy="{cy+10}" rx="12" ry="20" fill="{ROJO}" opacity=".25"/><ellipse cx="{cx}" cy="{cy-44}" rx="22" ry="10" fill="{ROJO}" opacity=".18"/>'
+        if k == 'et':
+            for dx in (-38, -30, 26, 34):
+                ex += f'<path d="M{cx+dx} {cy+6} l6 4 l-3 6 l7 3" stroke="{ROJO}" stroke-width="1.2" fill="none"/>'
+        if k == 'pp':
+            for dx, dy in ((-36, 8), (-26, 18), (28, 6), (36, 18), (-6, 46), (8, -44), (-14, -40)):
+                ex += f'<circle cx="{cx+dx}" cy="{cy+dy}" r="3.6" fill="#c0392b"/><circle cx="{cx+dx+1}" cy="{cy+dy-1}" r="1.4" fill="#fff6c8"/>'
+        if k == 'fi':
+            ex += f'<path d="M{cx-14} {cy+4} q-12 24 -2 34 q14 8 30 0 q8 -12 -6 -34Z" fill="#d9786a" stroke="#a9704c" stroke-width="1.5"/>'
+            for dx, dy in ((-6, 16), (4, 24), (10, 12), (-2, 30)):
+                ex += f'<circle cx="{cx+dx}" cy="{cy+dy}" r="1.6" fill="#7a3b2e"/>'
+        if k == 'oc':
+            ex += f'<ellipse cx="{cx-20}" cy="{cy-16}" rx="16" ry="9" fill="{ROJO}" opacity=".35"/><ellipse cx="{cx+20}" cy="{cy-16}" rx="16" ry="9" fill="{ROJO}" opacity=".35"/>'
+        b.append(cara(cx, cy, ex))
+        b.append(T(cx, 240, t, 14, ROJO, w='bold'))
+        b.append(TL(cx, 260, d, 12, '#333'))
+    b.append(T(400, 28, 'Rosácea: los 4 subtipos (pueden coexistir)', 16, '#222', w='bold'))
+    svg('rosacea-subtipos.svg', 800, 310, ''.join(b))
+
+# ───────────── Patrones de distribución ─────────────
+def silueta(cx, top, fill='#f6d2b8', back=False):
+    arms = ''.join(f'<path d="M{cx+s_*30} {top+52} L{cx+s_*56} {top+172} L{cx+s_*46} {top+176} L{cx+s_*26} {top+84}Z" fill="{fill}" stroke="#a9704c" stroke-width="1.6"/>' for s_ in (-1, 1))
+    return (arms + f'<circle cx="{cx}" cy="{top+22}" r="20" fill="{fill}" stroke="#a9704c" stroke-width="1.6"/>'
+            f'<path d="M{cx-34} {top+50} Q{cx} {top+40} {cx+34} {top+50} L{cx+40} {top+150} L{cx+26} {top+150} L{cx+24} {top+230} L{cx+4} {top+230} L{cx} {top+160} L{cx-4} {top+230} L{cx-24} {top+230} L{cx-26} {top+150} L{cx-40} {top+150}Z" fill="{fill}" stroke="#a9704c" stroke-width="1.6"/>')
+
+def patrones():
+    b = []
+    pats = []
+    # 1 árbol de navidad (pitiriasis rosada, dorso)
+    cx = 90; e = silueta(cx, 40)
+    e += f'<line x1="{cx}" y1="92" x2="{cx}" y2="190" stroke="#a9704c" stroke-dasharray="3 3"/>'
+    for j in range(5):
+        y = 102 + j * 18
+        for s in (-1, 1):
+            e += f'<ellipse cx="{cx+s*14}" cy="{y}" rx="8" ry="4" transform="rotate({s*-30} {cx+s*14} {y})" fill="{ROJO}" opacity=".55"/>'
+    e += f'<ellipse cx="{cx-18}" cy="150" rx="11" ry="7" fill="none" stroke="{ROJO}" stroke-width="2"/>'
+    pats.append((e, 'Árbol de Navidad', ['Pitiriasis rosada: placas', 'ovales en las líneas de', 'la piel + medallón']))
+    # 2 extensoras (psoriasis)
+    cx = 250; e = silueta(cx, 40)
+    for x, y in ((cx-44, 158), (cx+44, 158), (cx-14, 232), (cx+14, 232), (cx, 180)):
+        e += f'<ellipse cx="{x}" cy="{y-12}" rx="9" ry="7" fill="#e6e6ef" stroke="{ROJO}" stroke-width="2"/>'
+    e += f'<ellipse cx="{cx}" cy="58" rx="16" ry="8" fill="#e6e6ef" stroke="{ROJO}" stroke-width="2"/>'
+    pats.append((e, 'Extensoras', ['Psoriasis vulgar: codos,', 'rodillas, sacro y', 'piel cabelluda']))
+    # 3 flexural / pliegues (atópica escolar, psoriasis inversa)
+    cx = 410; e = silueta(cx, 40)
+    for x, y in ((cx-40, 140), (cx+40, 140), (cx-14, 220), (cx+14, 220), (cx, 92)):
+        e += f'<ellipse cx="{x}" cy="{y}" rx="8" ry="6" fill="{ROJO}" opacity=".55"/>'
+    e += f'<path d="M{cx-12} 196 q12 10 24 0" stroke="{ROJO}" stroke-width="4" fill="none" opacity=".6"/>'
+    pats.append((e, 'Flexural (pliegues)', ['Atópica del escolar,', 'psoriasis inversa,', 'candidiasis']))
+    # 4 fotoexpuesta
+    cx = 570; e = silueta(cx, 40)
+    e += f'<circle cx="{cx}" cy="62" r="20" fill="{ROJO}" opacity=".35"/><path d="M{cx-14} 92 h28 v10 h-28z" fill="{ROJO}" opacity=".35"/>'
+    e += f'<circle cx="{cx-52}" cy="206" r="9" fill="{ROJO}" opacity=".4"/><circle cx="{cx+52}" cy="206" r="9" fill="{ROJO}" opacity=".4"/>'
+    e += f'<circle cx="{cx+46}" cy="20" r="10" fill="#f2b705"/>' + ''.join(f'<line x1="{cx+46+14*math.cos(a)}" y1="{20+14*math.sin(a)}" x2="{cx+46+20*math.cos(a)}" y2="{20+20*math.sin(a)}" stroke="#f2b705" stroke-width="2"/>' for a in [k*math.pi/4 for k in range(8)])
+    pats.append((e, 'Fotoexpuesta', ['Lupus, queratosis actínica,', 'CBC, CEC, rosácea,', 'lentigo maligno']))
+    # 5 dermatoma
+    cx = 730; e = silueta(cx, 40)
+    e += f'<path d="M{cx} 120 Q{cx+24} 116 {cx+38} 132 L{cx+38} 146 Q{cx+22} 132 {cx} 136Z" fill="{ROJO}" opacity=".55"/>'
+    for k_ in range(5):
+        e += f'<circle cx="{cx+6+k_*7}" cy="{126+k_*2}" r="2.6" fill="#fff" stroke="{ROJO}"/>'
+    pats.append((e, 'Metamérica', ['Herpes zóster: sigue un', 'dermatoma y no cruza', 'la línea media']))
+    # 6 acral
+    cx = 890; e = silueta(cx, 40)
+    for x, y in ((cx-52, 216), (cx+52, 216), (cx-14, 276), (cx+14, 276)):
+        e += f'<circle cx="{x}" cy="{y-4}" r="9" fill="{ROJO}" opacity=".55"/><circle cx="{x}" cy="{y-4}" r="4" fill="#fff" opacity=".8"/>'
+    pats.append((e, 'Acral', ['Eritema polimorfo (dianas),', 'sífilis secundaria,', 'melanoma acral']))
+    for i, (e, t, d) in enumerate(pats):
+        b.append(e)
+        cx = 90 + i * 160
+        b.append(T(cx, 300, t, 14, ROJO, w='bold'))
+        b.append(TL(cx, 318, d, 11, '#333'))
+    svg('patrones-distribucion.svg', 980, 362, ''.join(b))
+
+# ───────────── PASI: regiones del cuerpo ─────────────
+def pasi():
+    b = []
+    cx = 170
+    reg = [('Cabeza', '10 %', '#e7a5a0'), ('Extremidades superiores', '20 %', '#f3c58b'), ('Tronco', '30 %', '#b9d7c0'), ('Extremidades inferiores', '40 %', '#a9c4e6')]
+    b.append(f'<circle cx="{cx}" cy="66" r="30" fill="{reg[0][2]}" stroke="#555" stroke-width="1.5"/>')
+    b.append(f'<path d="M{cx-48} 104 L{cx+48} 104 L{cx+42} 230 L{cx-42} 230Z" fill="{reg[2][2]}" stroke="#555" stroke-width="1.5"/>')
+    for s in (-1, 1):
+        b.append(f'<path d="M{cx+s*50} 106 L{cx+s*84} 214 L{cx+s*68} 220 L{cx+s*44} 140Z" fill="{reg[1][2]}" stroke="#555" stroke-width="1.5"/>')
+        b.append(f'<path d="M{cx+s*6} 232 L{cx+s*40} 232 L{cx+s*36} 380 L{cx+s*12} 380Z" fill="{reg[3][2]}" stroke="#555" stroke-width="1.5"/>')
+    for i, (n, p, c) in enumerate(reg):
+        y = 70 + i * 62
+        b.append(R(330, y - 22, 26, 26, c, '#555', 1, 6) + T(366, y - 4, n, 14, '#222', 'start', 'bold') + T(366, y + 14, f'{p} de la superficie', 12, GRIS, 'start'))
+    b.append(T(330, 330, 'Por región: eritema + induración + escama', 12.5, '#222', 'start', 'bold'))
+    b.append(T(330, 348, '(0-4 cada uno) × área afectada (0-6)', 12.5, '#222', 'start'))
+    b.append(T(330, 366, '× peso de la región → PASI de 0 a 72', 12.5, '#222', 'start'))
+    b.append(T(330, 30, 'PASI: el cuerpo en 4 regiones', 16, '#222', 'start', 'bold'))
+    svg('pasi.svg', 640, 400, ''.join(b))
+
+# ───────────── SSJ / NET: superficie desprendida ─────────────
+def ssjnet():
+    b = []
+    items = [('SSJ', '<10 %', 0.08), ('Superposición', '10-30 %', 0.2), ('NET', '>30 %', 0.45)]
+    for i, (n, p, f) in enumerate(items):
+        cx = 130 + i * 240
+        b.append(silueta(cx, 40))
+        # parches de desprendimiento
+        rnd = __import__('random').Random(i)
+        npatch = int(f * 40)
+        for _ in range(npatch):
+            x = cx + rnd.uniform(-34, 34); y = rnd.uniform(96, 260)
+            b.append(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{rnd.uniform(5,10):.0f}" ry="{rnd.uniform(4,8):.0f}" fill="#b3261e" opacity=".55"/>')
+        b.append(T(cx, 300, n, 16, ROJO, w='bold') + T(cx, 320, p + ' de superficie', 13, '#333'))
+    b.append(T(370, 24, 'Mismo espectro: cambia cuánta piel se desprende', 15, '#222', w='bold'))
+    svg('ssj-net-superficie.svg', 740, 340, ''.join(b))
+
 if __name__ == '__main__':
-    capas(); primarias(); secundarias(); abcde(); diana(); ciclo()
+    capas(); primarias(); secundarias(); abcde(); diana(); ciclo(); clark(); acne(); rosacea(); patrones(); pasi(); ssjnet()
     print('esquemas de Dermatología escritos en tools-s12/img/dermatologia/')
     for k, (x, y) in CAPAS_PINS.items():
         print(f'  pin {k}: {x:.1f},{y:.1f}')

@@ -69,6 +69,17 @@ h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.1rem,5vw,3.
 @media (max-width:520px){.vbtn.solo{display:none}}
 </style>
 
+<style data-s6guias>
+.folder[data-id="dermatologia"] .swatch{background:radial-gradient(120% 150% at 100% 0%,#e7896b 0%,transparent 55%),linear-gradient(135deg,#c4634a 0%,#a24632 50%,#7a3326 100%)}
+.folder[data-id="dermatologia"] .swatch::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,236,224,.32) 1.1px,transparent 1.7px),radial-gradient(rgba(255,236,224,.18) .7px,transparent 1.2px);background-size:15px 15px,7px 9px;background-position:0 0,3px 4px}
+.folder[data-id="dermatologia"] .swatch::after{content:"";position:absolute;right:8px;bottom:0;width:132px;height:72px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 70'%3E%3Cpath d='M8 28 L112 28 L124 16 L20 16Z' fill='%23fbe0cf'/%3E%3Cpath d='M112 28 L124 16 L124 70 L112 70Z' fill='%23d99278'/%3E%3Crect x='8' y='28' width='104' height='14' fill='%23f6cdb4'/%3E%3Cpath d='M8 42 Q16 50 24 42 T40 42 T56 42 T72 42 T88 42 T104 42 T112 42 V56 H8Z' fill='%23eaa88e'/%3E%3Crect x='8' y='56' width='104' height='14' fill='%23f6dc9f'/%3E%3Cg fill='%23fff4dc' stroke='%23e2b873' stroke-width='.8'%3E%3Ccircle cx='22' cy='63' r='5'/%3E%3Ccircle cx='40' cy='65' r='5'/%3E%3Ccircle cx='86' cy='63' r='5'/%3E%3Ccircle cx='102' cy='65' r='4'/%3E%3C/g%3E%3Cpath d='M62 28 C61 40 61 50 62 58 Q66 62 70 58 C71 50 71 40 70 28Z' fill='%23f7d3bd' stroke='%23a9644c' stroke-width='.9'/%3E%3Cpath d='M66 28 C67 16 72 8 80 2' fill='none' stroke='%234a2a1d' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M8 50 C40 46 70 54 112 49' fill='none' stroke='%23c0392b' stroke-width='1.4' opacity='.8'/%3E%3C/svg%3E") no-repeat right bottom/contain;filter:drop-shadow(0 6px 8px rgba(60,16,8,.35))}
+.folder[data-id="dermatologia"] .swatch .mono{left:14px;right:auto;top:-18px;opacity:.13}
+.folder[data-id="dermatologia"] .swatch .code{position:relative;z-index:1}
+.folder[data-id="dermatologia"]:hover{border-color:#b4533c}
+.folder[data-id="dermatologia"] .open{color:#a24632}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .folder[data-id="dermatologia"] .open{color:#f2a088}}
+:root[data-theme="dark"] .folder[data-id="dermatologia"] .open{color:#f2a088}
+</style>
 <header class="hero">
   <div class="wrap">
     <p class="kicker">Medicina · Repositorio de artefactos</p>
@@ -107,7 +118,7 @@ const ARTEFACTOS = [
   /*/anki:items*/
 
   /*s6guias:items*/
-  {id:"dermatologia",titulo:"Dermatología",materia:"Dermatología",codigo:"DER",color:"#b4533c",descripcion:"Tus apuntes de Dermatología: anatomía y fisiología de la piel, lesiones elementales primarias y secundarias, cómo describir una dermatosis (plantilla de 17 pasos), síndromes reaccionales (urticaria, prurigo, dermatitis, eritema polimorfo, eritema nodoso, púrpura), micosis superficiales, verrugas por VPH, ectoparasitosis y melanoma, con esquemas propios, tarjetas y examen. Los temas del temario sin apuntes legibles se completaron y van marcados con †.",temas:["Anatomía y fisiología de la piel", "Lesiones elementales primarias y secundarias", "Cómo estudiar y describir una dermatosis", "Síndromes reaccionales", "Enfermedades eritematoescamosas", "Farmacodermias", "Micosis superficiales", "Verrugas y VPH", "Ectoparasitosis y parasitosis cutáneas", "Cáncer de piel"],modos:["Estudiar", "Tarjetas", "Examen"],src:"dermatologia/index.html"},
+  {id:"dermatologia",titulo:"Dermatología",materia:"Dermatología",codigo:"DER",color:"#b4533c",descripcion:"Tus apuntes de Dermatología: anatomía y fisiología de la piel, lesiones elementales, cómo describir una dermatosis (plantilla de 17 pasos), síndromes reaccionales (urticaria, prurigo, eritema polimorfo, eritema nudoso, púrpura), dermatitis y eritrodermia, pitiriasis rosada y dermatitis seborreica, psoriasis con PASI y biológicos, farmacodermias (eritema fijo, Stevens-Johnson y NET), acné, rosácea, micosis, verrugas, ectoparasitosis y cáncer de piel, con fotos clínicas de licencia libre, esquemas propios, tarjetas y examen. Lo que no venía en tus apuntes va marcado con †.",temas:["Anatomía y fisiología de la piel", "Lesiones elementales primarias y secundarias", "Cómo estudiar y describir una dermatosis", "Síndromes reaccionales", "Dermatitis y eritrodermia", "Enfermedades eritematoescamosas", "Psoriasis", "Farmacodermias", "Acné", "Rosácea", "Micosis superficiales", "Verrugas y VPH", "Ectoparasitosis y parasitosis cutáneas", "Cáncer de piel"],modos:["Estudiar", "Tarjetas", "Examen"],src:"dermatologia/index.html"},
   /*/s6guias:items*/
 
   {

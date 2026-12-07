@@ -64,23 +64,31 @@
   /* ===== revisión de pendientes (las decisiones viven en carrera-repetidas-dec vía SRS.repDecide; se sincronizan y van al respaldo) ===== */
   let est="rev",cur=0,last=null,PID=null,curBox=null,curO=null,keyOn=false;
   const DL={si:"Son repetidas",no:"No son repetidas",luego:"Decidir después"};
-  const decs=()=>window.SRS&&SRS.repDec?SRS.repDec():{};
+  /* si el aparato todavía trae el srs.js anterior en memoria (la app se actualizó con la página abierta), se guarda igual aquí */
+  const REPK="carrera-repetidas-dec";
+  const decRaw=()=>{try{const v=JSON.parse(localStorage.getItem(REPK)||"null");return v&&v.d&&typeof v.d==="object"?v:{v:1,d:{}}}catch(e){return {v:1,d:{}}}};
+  const decs=()=>window.SRS&&SRS.repDec?SRS.repDec():decRaw().d;
+  const viejo=()=>!(window.SRS&&SRS.repAll&&SRS.repDecide);
+  function guardar(id,e){if(!viejo())return SRS.repDecide(id,e);
+    const v=decRaw();v.d[id]=e?Object.assign({},e,{t:Date.now()}):{s:"x",t:Date.now()};try{localStorage.setItem(REPK,JSON.stringify(v))}catch(_){}return v.d[id]}
+  const toastHTML=()=>last?`<div class="rp-toast" role="status">✓ Guardado: ${last.s?DL[last.s]:"vuelve a revisión"}. <button type="button" class="rp-chg" id="rpUndo">Deshacer</button>${viejo()?'<span class="rp-mut">Para que al contestar una se marque la otra, cierra y vuelve a abrir la app.</span>':""}</div>`:"";
   const pid=m=>"p:"+SRS.hash(m.map(x=>x[0]+"|"+x[1]).sort().join(","));
   const decOf=(D,i)=>{const e=D[PID[i]];return e&&e.s&&e.s!=="x"?e.s:""};
   function decidir(i,s){const id=PID[i],prev=decs()[id]||null;
-    SRS.repDecide(id,s?{s,o:"p",m:DET.p[i][0].map(x=>[x[0],x[1]])}:null);last={id,i,prev,s}}
-  function deshacer(){if(!last)return;const p=last.prev;SRS.repDecide(last.id,p&&p.s&&p.s!=="x"?{s:p.s,o:"p",m:p.m||DET.p[last.i][0].map(x=>[x[0],x[1]])}:null);last=null}
+    guardar(id,s?{s,o:"p",m:DET.p[i][0].map(x=>[x[0],x[1]])}:null);last={id,i,prev,s}}
+  function deshacer(){if(!last)return;const p=last.prev;guardar(last.id,p&&p.s&&p.s!=="x"?{s:p.s,o:"p",m:p.m||DET.p[last.i][0].map(x=>[x[0],x[1]])}:null);last=null}
   function colHTML(x){const [sid,key,mazo,fuente,tema,p,r]=x,s=estado(sid,key),ok=s&&!SRS.isNew(s);
     return `<div class="rp-col"><div class="rp-src"><i>${esc(FU[fuente]||fuente)}</i>${esc(String(mazo).replace(/^(Tu Anki|AnKing|DR\.Leal|Dr\. Leal) · /,"").replace(/ · guía$/,""))}${tema?" · "+esc(tema):""}${ok?' <i class="rp-ok">✓ contestada</i>':""}</div>
       <span class="rp-lb">Frente</span><div class="rp-q">${esc(p)}</div><span class="rp-lb">Reverso</span><div class="rp-a2">${esc(r)}</div></div>`}
   function revHTML(L,D){
-    if(!L.length)return `<div class="rp-done"><b>${est==="rev"?"¡Listo! No quedan pendientes por revisar.":"No dejaste ninguna para después."}</b><p class="rp-mut">${est==="rev"&&L.length===0?"Puedes cambiar cualquier decisión en «Son repetidas» o «No son repetidas».":""}</p></div>`;
+    if(!L.length)return toastHTML()+`<div class="rp-done"><b>${est==="rev"?"¡Listo! No quedan pendientes por revisar.":"No dejaste ninguna para después."}</b><p class="rp-mut">${est==="rev"&&L.length===0?"Puedes cambiar cualquier decisión en «Son repetidas» o «No son repetidas».":""}</p></div>`;
     if(cur>=L.length)cur=L.length-1;if(cur<0)cur=0;
     const i=L[cur],[m,why]=DET.p[i];
     return `<div class="rp-rev" data-i="${i}">
       <div class="rp-revh"><button type="button" class="rp-nav" data-nav="-1" aria-label="Anterior"${cur<=0?" disabled":""}>‹</button>
         <span><b>${cur+1}</b> de ${fmt(L.length)} ${est==="rev"?"por revisar":"para después"}</span>
         <button type="button" class="rp-nav" data-nav="1" aria-label="Siguiente"${cur>=L.length-1?" disabled":""}>›</button></div>
+      ${toastHTML()}
       <div class="rp-cols" style="--n:${Math.min(m.length,3)}">${m.map(colHTML).join("")}</div>
       <div class="rp-why"><b>Falta para confirmar:</b> ${esc(why)}</div>
       <p class="rp-rule">Son repetidas solo si una respuesta completa a cualquiera contesta por completo la otra. Si las confirmas, al contestar una las demás quedan contestadas igual.</p>
@@ -115,7 +123,7 @@
     const C={rev:0,luego:0,si:0,no:0};DET.p.forEach((p,i)=>C[decOf(D,i)||"rev"]++);
     h+=`<div class="rp-seg" role="group"><button type="button" data-v="grupos" aria-pressed="${vista==="grupos"}">Cuáles son y dónde están</button><button type="button" data-v="pend" aria-pressed="${vista==="pend"}">Requieren revisión (${fmt(C.rev+C.luego)})</button></div>`;
     if(vista==="pend")h+=`<div class="rp-est" role="group" aria-label="Estado">${[["rev","Por revisar"],["luego","Para después"],["si","Son repetidas"],["no","No son"]].map(([k,l])=>`<button type="button" data-est="${k}" aria-pressed="${est===k}">${l}<small>${fmt(C[k])}</small></button>`).join("")}</div>`;
-    if(last&&vista==="pend")h+=`<div class="rp-toast" role="status">Guardado: ${last.s?DL[last.s]:"vuelve a revisión"}. <button type="button" class="rp-chg" id="rpUndo">Deshacer</button></div>`;
+    if(last&&vista==="pend"&&(est==="si"||est==="no"))h+=toastHTML();
     h+=`<div class="rp-fil"><input type="search" id="rpQ" placeholder="Buscar en preguntas, respuestas o mazos" value="${esc(q)}" aria-label="Buscar">
       ${vista==="grupos"?`<select id="rpT" aria-label="Tipo"><option value="">Exactas y equivalentes</option><option value="e"${ft==="e"?" selected":""}>Solo duplicadas exactas</option><option value="q"${ft==="q"?" selected":""}>Solo equivalentes</option></select>`:""}
       <select id="rpF" aria-label="Mazo de origen"><option value="">Todos los mazos</option>${Object.keys(FU).map(k=>`<option value="${k}"${fu===k?" selected":""}>Con ${esc(FU[k])}</option>`).join("")}</select></div><div id="rpL">`;
@@ -142,7 +150,7 @@
       if(b.dataset.nav){cur+=+b.dataset.nav;last=null;re();focusRev(box);return}
       if(b.dataset.d){const r=b.closest(".rp-rev");decidir(+r.dataset.i,b.dataset.d);re();focusRev(box);return}
       if(b.dataset.set!=null&&b.dataset.i){decidir(+b.dataset.i,b.dataset.set||null);re();return}
-      if(b.dataset.unlink){SRS.repDecide(b.dataset.unlink,null);re()}};
+      if(b.dataset.unlink){guardar(b.dataset.unlink,null);re()}};
     if(!keyOn){keyOn=true;document.addEventListener("keydown",ev=>{
       const bx=curBox;if(!bx||!bx.isConnected||!bx.offsetParent||vista!=="pend"||(est!=="rev"&&est!=="luego"))return;
       if(ev.metaKey||ev.ctrlKey||ev.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test((ev.target&&ev.target.tagName)||""))return;

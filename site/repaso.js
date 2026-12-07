@@ -59,7 +59,7 @@
           x.sem=Math.min(x.sem,sem||98);x.ids.push(id);
           d.c.forEach(c=>x.list.push({k:SRS.hash(c[1]+"|"+c[2]),st,f:c[1],b:c[2],t:c[0],deck:id,dn:d.n||name}))}
         return OWN=[...by.values()].map(x=>({id:x.id,name:x.name,sem:x.sem,group:x.sem<98?x.sem+"º semestre":"Otras",ids:x.ids,cards:()=>x.list,total:x.list.length,
-          states:()=>x.list.map(c=>c.st.get(c.k)),newLim:()=>{const l=x.st.meta().lim;return l!=null?l:20},revLim:()=>x.st.meta().rlim||200,setLim:o=>x.ids.forEach(i=>SRS.deckStore(i).set(o))}))
+          states:()=>x.list.map(c=>c.st.get(c.k)),optId:x.id,newLim:()=>SRS.lim(x.id,"n"),revLim:()=>SRS.lim(x.id,"r"),setLim:o=>x.ids.forEach(i=>SRS.deckStore(i).set(o))}))
           .sort((a,b)=>a.sem-b.sem||a.name.localeCompare(b.name,"es"));
       }));
   }
@@ -99,7 +99,7 @@
   function akDeck(m,extra){
     const id="anking-"+m.id,st=SRS.deckStore(id);
     return Object.assign({id,name:m.n,sem:100,group:"AnKing en español",ids:[id],ak:m.id,store:st,total:m.c||0,
-      states:()=>Object.values(st.all()),newLim:()=>{const l=st.meta().lim;return l!=null?l:20},revLim:()=>st.meta().rlim||200,setLim:o=>st.set(o)},extra||{});
+      states:()=>Object.values(st.all()),newLim:()=>SRS.lim(id,"n"),revLim:()=>SRS.lim(id,"r"),setLim:o=>st.set(o)},extra||{});
   }
   /* cuántas te tocan hoy en un mazo AnKing, solo con tu avance (sin abrir el mazo) */
   function akCounts(d){
@@ -416,7 +416,7 @@
   async function startDeck(d){
     if(d.ak&&!d.cards){if(!await needAK([{d}]))return;d=AKS.find(x=>x.id===d.id);if(!d)return}
     const h=host("");
-    rv=SRS.reviewer(h,{title:()=>d.name,cards:d.cards,ids:d.ids,newLim:d.newLim,revLim:d.revLim,setLim:o=>d.setLim&&d.setLim(o),shuffleNew:!!d.ak,
+    rv=SRS.reviewer(h,{title:()=>d.name,cards:d.cards,ids:d.ids,optId:d.optId||d.id,newLim:d.newLim,revLim:d.revLim,setLim:o=>d.setLim&&d.setLim(o),shuffleNew:!!d.ak,
       onBack:toList,back:"Repaso de hoy"});
     if(SRS.deckCounts(d).r+SRS.deckCounts(d).l+SRS.deckCounts(d).n)rv.study();
   }
@@ -425,7 +425,7 @@
     /* lo que vence en cada materia (respetando sus límites) + nuevas repartidas por turnos, primero las de examen pronto */
     const now=Date.now(),list=[],ids=new Set(),pools=[];
     for(const x of ROWS){const d=x.d;if(!d.cards)continue;d.ids.forEach(i=>ids.add(i));
-      const Q=SRS.queues(d.cards(),{ids:d.ids,newLim:d.newLim,revLim:d.revLim,rnd:()=>0,shuffleNew:!!d.ak},now);
+      const Q=SRS.queues(d.cards(),{ids:d.ids,optId:d.optId||d.id,newLim:d.newLim,revLim:d.revLim,rnd:()=>0,shuffleNew:!!d.ak},now);
       const tag=c=>Object.assign({},c,{t:d.name+(c.t?" · "+c.t:"")});/* en el repaso de todo, la materia va arriba de cada tarjeta */
       list.push(...Q.L.map(tag),...Q.La.map(tag),...Q.R.map(tag));if(Q.N.length)pools.push(Q.N.map(tag))}
     let left=c.nuevas;while(left>0&&pools.some(p=>p.length))for(const p of pools){if(left<=0)break;const x=p.shift();if(x){list.push(x);left--}}

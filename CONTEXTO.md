@@ -58,6 +58,10 @@ Resumen corto del proyecto para no re-explorar el repo en cada pedido. Autor de 
 2. Si se rearma desde las fuentes, aplicar los parches de diseño en orden: `patch_calendario_v2.py` → `patch_portada_v2.py` → `patch_botones.py`, y luego los de `tools-estudio`, `tools-anim`, `tools-sky` y `tools-subrayar`.
 3. `build_site.py` → parches → `python3 tools-subrayar/firmar.py <clave.pem>` (la clave privada vive fuera del repo; sin firma la Mac rechaza la actualización sin avisar) y subir `site/` a `main` por PR. Mac y cel se actualizan solos.
 
+## Migración a otra cuenta de Claude (dic 2026)
+- `docs/migracion/` tiene la guía (`MIGRACION.md`), las reglas para pegar como memoria (`CONTEXTO-MEMORIA.md`), artefactos, archivos del proyecto y nombres de secretos, más una copia exacta del artefacto principal (`artefacto-hub/armar.py`).
+- `tools-dev/` = parches que antes vivían solo en project-files/dev (diseño del hub y contenido de guías de 5º).
+
 ## Reglas que no se rompen
 - Todo el contenido vive dentro de la página (artefactos nuevos se incrustan). Excepciones: CTO (links a Drive) y la corona (solo link al artefacto "Plan de Volumen", nunca se incrusta).
 - Cada semestre y cada guía conserva su diseño original. Colores UDLAP: verde `#00573c`, naranja `#f26b21`.

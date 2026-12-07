@@ -7,7 +7,7 @@ Los artefactos son de la cuenta que los publicó. La cuenta nueva **no puede edi
 | Artefacto | Link | Qué es | Fuente en el repo | ¿Republicar? |
 |---|---|---|---|---|
 | **Carrera de Medicina** (principal) | https://claude.ai/artifact/NLbeBLLrFPje9r4icw665p | El hub con 1º–8º semestre, calendario, calificaciones, material extra. 455 archivos, público. Usa `db` (calendario/pendientes por usuario). | `docs/migracion/artefacto-hub/` (copia exacta del 7 dic 2026) + `site/` | **Sí** (ver abajo) |
-| Plan de Volumen Marcos | https://claude.ai/artifact/Rk2qXH6zwGc8jRwbc142mK | Otra app (gimnasio). Solo es el destino de la corona. **Nunca se incrusta.** | Repo `plan-volumen` (la app real va por GitHub Pages) | Opcional; si cambia de link, actualizar la corona (ver MIGRACION.md §5) |
+| Plan de Volumen Marcos | https://claude.ai/artifact/Rk2qXH6zwGc8jRwbc142mK | Otra app (gimnasio). La corona ya **no** apunta aquí: desde el 6 dic 2026 va a https://marcosreinah88-design.github.io/plan-volumen/. **Nunca se incrusta.** | Repo `plan-volumen` (la app real va por GitHub Pages) | No hace falta para Medicina |
 | Simulador de Casos Gastro (suelto) | https://claude.ai/artifact/Q5L3ZfT9zy8HPm4LF3EaGS | Copia independiente para compartir (158 casos en un JSON incrustado). | Se arma desde `site/s5/simulador-casos-gastro/` | Solo si lo quieres compartir desde la cuenta nueva |
 | Propuestas de portada | https://claude.ai/artifact/WCoZDQKZqAoi5NRJa4oah1 | Vista previa de los 6 diseños de portada (ya están en la página). | `tools-portadas/` | No hace falta |
 
@@ -33,6 +33,9 @@ Su contenido ya vive dentro del artefacto principal y de `site/`; no hay que rep
 python3 docs/migracion/artefacto-hub/armar.py /tmp/artefacto-hub
 # opcional, antes de publicar: correcciones de la auditoría que faltaban en el artefacto
 python3 tools-auditoria/patch_hub.py /tmp/artefacto-hub/index.html
+# corona → app Plan de Volumen en GitHub Pages (la copia exacta todavía apunta al artefacto viejo)
+python3 tools-portadas/patch_portadas.py --artefacto /tmp/artefacto-hub/index.html
+sed -i.bak 's|class="crownA" href="https://claude.ai/artifact/Rk2qXH6zwGc8jRwbc142mK"|class="crownA" href="https://marcosreinah88-design.github.io/plan-volumen/"|' /tmp/artefacto-hub/index.html && rm /tmp/artefacto-hub/index.html.bak
 ```
 
 Luego publicar `/tmp/artefacto-hub/` con la herramienta de artefactos (publish_files): `index.html` es la entrada; título «Carrera de Medicina»; icono genérico (por ejemplo «book»). Como son 455 archivos y el límite es 256 por publicación, van en dos tandas (la segunda como republish en modo patch). Guardar el link nuevo en la memoria del proyecto.

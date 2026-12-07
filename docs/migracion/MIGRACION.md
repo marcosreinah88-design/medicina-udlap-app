@@ -56,9 +56,8 @@ El artefacto viejo (https://claude.ai/artifact/NLbeBLLrFPje9r4icw665p) es de la 
 Si después de esta fecha cambias `site/`, `armar.py` avisa qué archivos cambiaron; para cambios nuevos usa los parches con `--artefacto` (ver [`ARTEFACTOS.md`](ARTEFACTOS.md)).
 
 ### 5. Actualizar los links que dependen de artefactos
-- **Corona** (sobre la R de la portada): apunta a https://claude.ai/artifact/Rk2qXH6zwGc8jRwbc142mK (artefacto «Plan de Volumen», es OTRA app; **nunca se incrusta**). Opciones:
-  - Dejarlo igual: sigue abriendo mientras la cuenta vieja exista y el artefacto esté compartido contigo/público.
-  - Si lo republicas en la cuenta nueva: cambia la URL en `tools-portadas/src/core.js` (`CROWN_URL`), `main.js` (línea con `Rk2qXH6zwGc8jRwbc142mK`, la que abre la app Plan de Volumen en la Mac), corre `tools-portadas/build.py` + `patch_portadas.py`, firma y haz PR. En el artefacto: `patch_portadas.py --artefacto` sobre `index.html`.
+- **Corona** (sobre la R de la portada): desde el 6 dic 2026 apunta a https://marcosreinah88-design.github.io/plan-volumen/ (la app Plan de Volumen en GitHub Pages, es OTRA app; **nunca se incrusta**). Ya no depende del artefacto de Claude, así que **no hay que cambiar nada** al migrar. Si algún día cambia:
+  - Cambia la URL en `tools-portadas/src/core.js` (`CROWN_URL`), `main.js` (la expresión que reconoce el link para abrir la app Plan de Volumen en la Mac; ya reconoce la URL de GitHub Pages), corre `tools-portadas/build.py` + `patch_portadas.py`, firma y haz PR. En el artefacto: `patch_portadas.py --artefacto` sobre `index.html`.
   - Desde la portada también se puede apagar la corona o poner otro link: Configuración → Portada.
 - **Material extra incrustado** (examen de práctica, exámenes por artículo, simulacros, simulador de Gastro): ya están **dentro** del artefacto principal; los IDs de sus originales solo salen como referencia en los parches de `tools-extra/`. No hay que hacer nada.
 - **Simulador de Gastro suelto** (https://claude.ai/artifact/Q5L3ZfT9zy8HPm4LF3EaGS): si lo compartiste con alguien, ese link sigue en la cuenta vieja. Para tener uno en la cuenta nueva, rearmarlo desde `site/s5/simulador-casos-gastro` (ver [`ARTEFACTOS.md`](ARTEFACTOS.md)).
@@ -75,5 +74,5 @@ La bóveda CASA (`~/Desktop/Personal/CASA/`) y las carpetas de la Mac no cambian
 2. Conectar GitHub en la cuenta nueva y agregar el repo `medicina-udlap-app`.
 3. Bajar los archivos del proyecto (sobre todo `anki/`, `apps/firma/`, `apps/anking-clave.txt`, los zips de la app y los PDF) y subirlos al proyecto nuevo.
 4. Pedirle al proyecto nuevo que publique el artefacto con `armar.py` y guardar su link nuevo.
-5. Compartir el artefacto nuevo (si lo quieres público) y decidir qué hacer con el link de la corona.
+5. Compartir el artefacto nuevo (si lo quieres público) (la corona ya apunta a GitHub Pages: no hay que hacer nada con ella).
 6. Volver a aprobar las carpetas de la Mac cuando te lo pidan.

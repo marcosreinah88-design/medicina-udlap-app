@@ -185,8 +185,8 @@
       if(!isAll)h+=`<div class="srs-ps"><b>Este mazo usa</b><div class="srs-seg" role="group" aria-label="Qué ajustes usa este mazo"><button type="button" data-x="pg" aria-pressed="${!mine}">Ajustes globales</button><button type="button" data-x="pm" aria-pressed="${mine}">Ajustes propios</button></div>
         <p class="srs-lg" style="margin-top:8px"><b>Recomendado: ajustes globales.</b> Así cambias todo en un solo lugar (Estudio normal, AnKing, Dr. Leal y las tarjetas de cada guía). Usa ajustes propios solo para un mazo que quieras llevar distinto, por ejemplo más nuevas para la materia de tu próximo examen.</p></div>`;
       else h+=`<p class="srs-lg" style="margin:0 0 10px"><b>Ajustes globales:</b> los usan todos los mazos que no tengan ajustes propios. Para cambiar un solo mazo, toca el engrane junto a su nombre en la lista de mazos.</p>`;
-      h+=`<div class="srs-opbar"><button class="srs-b p" type="button" data-x="reco" ${fab?"disabled":""}>Usar recomendado</button><button class="srs-b" type="button" data-x="fab">Valores de fábrica de Anki</button></div>
-        <p class="srs-lg"><b>${fab?"Estás usando la configuración recomendada.":"Hay ajustes distintos a lo recomendado (marcados en rojo)."}</b> Recomendado = lo de fábrica de Anki con los dos cambios del video de configuración para el ENARM: repasos sin tope y nuevas primero.</p>
+      h+=`<div class="srs-opbar"><button class="srs-b p" type="button" data-x="reco" ${fab?"disabled":""}>Usar recomendado</button><button class="srs-b" type="button" data-x="reset">Restablecer a predeterminadas</button><button class="srs-b" type="button" data-x="fab">Valores de fábrica de Anki</button></div>
+        <p class="srs-lg"><b>${fab?"Estás usando la configuración recomendada.":"Hay ajustes distintos a lo recomendado (marcados en rojo)."}</b> «Restablecer a predeterminadas» borra tus cambios de aquí (también límites propios y de «Solo hoy») y deja lo recomendado. Recomendado = lo de fábrica de Anki con los dos cambios del video de configuración para el ENARM: repasos sin tope y nuevas primero.</p>
         <details class="srs-vid"><summary>Cómo configurarlo (resumen del video)</summary><ul>
           <li>Diferencia las nuevas (azul) de los repasos (verde). Tu trabajo es vaciar la «alberca» cada día: las nuevas son el agua que agregas y los repasos el agua que ya está.</li>
           <li>Pon tus nuevas por día según tu carga (20 para empezar; 30 a 50 si te da el tiempo). Si se te juntaron, ponlas en 0 «Solo hoy» hasta acabar lo pendiente.</li>
@@ -231,6 +231,9 @@
       else if(x==="pg"||x==="pm")edit(o=>{o.m=o.m||{};const e2=o.m[id]||(o.m[id]={});if(x==="pm"){if(!e2.p)e2.p=clean(o.g)}else{delete e2.p;if(!Object.keys(e2).length)delete o.m[id]}});
       else if(x==="reco"||x==="fab")edit(o=>{const P=preset(o),src=x==="reco"?RECO:FABRICA;for(const k in RECO)P[k]=JSON.parse(JSON.stringify(src[k]));
         if(!isAll&&o.m&&o.m[id]){delete o.m[id].n;delete o.m[id].r}});
+      else if(x==="reset"){/* vuelve a lo predeterminado de ahora (RECO): ajustes, límites propios y los de «Solo hoy» */
+        if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="¿Seguro? Toca otra vez";setTimeout(()=>{if(b.isConnected){b.dataset.ok="";b.textContent="Restablecer a predeterminadas"}},4000);return}
+        edit(o=>{if(isAll){delete o.g;if(o.hoy)delete o.hoy.m["*"]}else{if(o.m)delete o.m[id];if(o.hoy&&o.hoy.m)delete o.hoy.m[id]}})}
       else if(x==="r1")edit(o=>{const k=b.dataset.f;preset(o)[k]=JSON.parse(JSON.stringify(RECO[k]))});
     });
     wrap.addEventListener("change",e=>{

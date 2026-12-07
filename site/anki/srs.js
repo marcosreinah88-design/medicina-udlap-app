@@ -24,30 +24,256 @@
   const dark=()=>{const t=document.documentElement.dataset.theme||document.body&&document.body.dataset.theme;
     if(t)return t==="dark";try{return matchMedia("(prefers-color-scheme: dark)").matches}catch(e){return false}};
 
+  /*opc1*/ /* ===== Opciones de mazo como en Anki (tools-opciones; las mete patch_opciones.py) =====
+     carrera-srs-opciones (se sincroniza): {v:1,g:{ajustes globales},m:{mazo:{p:{ajustes propios},n,r}},hoy:{d:"aaaa-mm-dd",m:{mazo|"*":{n,r}}}}
+     g/p = preajuste · m[mazo].n/r = límite «Este mazo» · hoy = límite «Solo hoy» (se borra solo al día siguiente).
+     Lo que falte toma el valor recomendado (RECO). Prioridad de límites: hoy del mazo > hoy de todos > este mazo > preajuste. */
+  const OPK="carrera-srs-opciones";
+  const RECO={nuevas:20,repasos:9999,pasos:[1,10],grad:1,facil:4,ordenN:"orden",rpasos:[10],minIvl:1,nuevoIvl:0,sangui:8,sanguiAcc:"etiquetar",
+    mezcla:"antes",ordenR:"venc",maxResp:60,verIvl:true,verCnt:true,maxIvl:36500,facIni:250,bonoF:130,modIvl:100,difIvl:120,adelanto:20};
+  const FABRICA=Object.assign({},RECO,{repasos:200,mezcla:"mezclar"});/* lo que trae Anki de fábrica */
+  const RANGO={nuevas:[0,9999],repasos:[0,99999],grad:[1,365],facil:[1,3650],minIvl:[1,365],nuevoIvl:[0,100],sangui:[0,99],maxResp:[10,600],
+    maxIvl:[1,36500],facIni:[130,500],bonoF:[100,500],modIvl:[50,200],difIvl:[50,200],adelanto:[0,120]};
+  const ELEG={ordenN:["orden","azar"],sanguiAcc:["etiquetar","suspender"],mezcla:["antes","mezclar","despues"],ordenR:["venc","azar","asc","desc","fac"]};
+  let opTxt=null,opObj=null;
+  function opRaw(){
+    let t=null;try{t=localStorage.getItem(OPK)}catch(e){}
+    if(t===opTxt&&opObj)return opObj;
+    let o=null;try{o=t?JSON.parse(t):null}catch(e){}
+    if(!o||typeof o!=="object"||Array.isArray(o)){o={v:1};
+      /* primera vez: respeta lo que ya habías elegido en «Tarjetas nuevas por día» de Estudio */
+      const a=J("carrera-estudio-ajustes",null);if(a&&typeof a==="object"){const g={};if(typeof a.nuevas==="number")g.nuevas=a.nuevas;if(typeof a.repasos==="number"&&a.repasos!==200)g.repasos=a.repasos;if(Object.keys(g).length)o.g=g}}
+    opTxt=t;opObj=o;return o;
+  }
+  function opSave(o){o.v=1;o.u=Date.now();S(OPK,o);opTxt=null;opObj=null;try{dispatchEvent(new CustomEvent("srs-opciones"))}catch(e){}}
+  const okSteps=v=>Array.isArray(v)&&v.length<=10&&v.every(x=>typeof x==="number"&&x>0&&x<=525600);
+  function clean(p){
+    const o={};p=p&&typeof p==="object"?p:{};
+    for(const k in RECO){const v=p[k],r=RECO[k];
+      if(k==="pasos"||k==="rpasos")o[k]=okSteps(v)?v.slice():r.slice();
+      else if(ELEG[k])o[k]=ELEG[k].includes(v)?v:r;
+      else if(typeof r==="boolean")o[k]=typeof v==="boolean"?v:r;
+      else o[k]=typeof v==="number"&&isFinite(v)&&v>=RANGO[k][0]&&v<=RANGO[k][1]?v:r}
+    if(o.facil<o.grad)o.facil=o.grad;
+    return o;
+  }
+  function own(id){const o=opRaw();return !!(id&&id!=="*"&&o.m&&o.m[id]&&o.m[id].p)}
+  function opts(id){const o=opRaw();return clean(own(id)?o.m[id].p:o.g)}
+  const oidOf=o=>o&&(o.optId||(o.ids&&o.ids.length===1?o.ids[0]:null))||null;
+  function hoyMap(){const o=opRaw();return o.hoy&&o.hoy.d===dayKey(Date.now())&&o.hoy.m&&typeof o.hoy.m==="object"?o.hoy.m:{}}
+  function lim(id,k){/* k: "n" nuevas · "r" repasos */
+    const o=opRaw(),h=hoyMap(),num=x=>x&&typeof x[k]==="number"&&x[k]>=0?x[k]:null;
+    let v=id?num(h[id]):null;if(v==null)v=num(h["*"]);if(v==null&&id&&o.m)v=num(o.m[id]);
+    if(v==null){const O=opts(id);v=k==="n"?O.nuevas:O.repasos}
+    return v;
+  }
+  function setHoy(id,k,v){/* v null = quitar */
+    const o=JSON.parse(JSON.stringify(opRaw())),tk=dayKey(Date.now());
+    if(!o.hoy||o.hoy.d!==tk)o.hoy={d:tk,m:{}};const e=o.hoy.m[id]||(o.hoy.m[id]={});
+    if(v==null)delete e[k];else e[k]=v;if(!Object.keys(e).length)delete o.hoy.m[id];opSave(o);
+  }
+  const stepTxt=a=>a.map(m=>m%1440===0?m/1440+"d":m%60===0&&m>=60?m/60+"h":m+"m").join(" ");
+  function parseSteps(t){
+    const out=[];for(const w of String(t||"").trim().split(/[\s,]+/).filter(Boolean)){
+      const x=w.toLowerCase().replace(",",".").match(/^(\d+(?:\.\d+)?)(s|m|min|h|d)?$/);if(!x)return null;
+      const n=parseFloat(x[1]),u=x[2]||"m",m=u==="s"?n/60:u==="h"?n*60:u==="d"?n*1440:n;if(!(m>0))return null;out.push(Math.max(1,Math.round(m)))}
+    return out.length<=10?out:null;
+  }
+
+  /* ----- pantalla de Opciones (como «Opciones» del mazo en Anki), con la recomendación debajo de cada ajuste ----- */
+  const ESN=v=>Number(v).toLocaleString("es-MX");
+  const CAMPOS=[
+    {s:"Límites diarios",d:"Cuántas tarjetas te tocan al día en cada mazo."},
+    {k:"nuevas",l:"Tarjetas nuevas por día",t:"num",u:"por mazo",r:"20 por mazo",
+      x:"Piensa en una alberca que tienes que vaciar cada día: las nuevas (azul) son el agua que le echas y los repasos (verde) el agua que ya está adentro. Con 20 avanzas sin que se te junten; si preparas el ENARM y te da el tiempo, 30 a 50. Cada nueva trae unos 10 repasos en las semanas siguientes. Si te atrasaste (por ejemplo, no estudiaste el fin de semana), pon 0 en «Solo hoy» hasta terminar lo pendiente; mañana vuelve solo a tu número."},
+    {k:"repasos",l:"Máximo de repasos por día",t:"num",u:"por mazo",r:"9999 (sin tope)",
+      x:"Déjalo en un número alto: la meta es terminar todos los repasos que tocan cada día para que nunca se acumulen. Si lo bajas, los que no alcanzas se pasan a mañana y la pila crece. Anki trae 200."},
+    {s:"Tarjetas nuevas",d:"Cómo se aprende una tarjeta que nunca has visto."},
+    {k:"pasos",l:"Pasos de aprendizaje",t:"steps",r:"1m 10m",
+      x:"Cuándo vuelve a salir una tarjeta nueva antes de pasar a repaso: Otra vez la regresa al primer paso y Bien la avanza al siguiente. Escríbelos separados por espacio (m minutos, h horas, d días). Es lo que trae Anki; agrega 1d (1m 10m 1d) solo si al día siguiente se te olvidan mucho."},
+    {k:"grad",l:"Intervalo de graduación",t:"num",u:"días",r:"1 día",
+      x:"Días hasta volver a verla cuando terminas los pasos con Bien. Un día después es lo que mejor fija lo recién aprendido."},
+    {k:"facil",l:"Intervalo fácil",t:"num",u:"días",r:"4 días",
+      x:"Días hasta volver a verla si desde nueva la marcas Fácil. Úsalo solo cuando ya te la sabías; tiene que ser mayor que el de graduación."},
+    {k:"ordenN",l:"Orden de las nuevas",t:"sel",o:[["orden","Como vienen en el mazo"],["azar","Al azar"]],r:"Como vienen en el mazo",
+      x:"«Como vienen» respeta el orden de la guía o del mazo (los temas juntos y lo básico primero). «Al azar» las revuelve; úsalo solo si el mazo no tiene un orden lógico."},
+    {s:"Fallos",d:"Qué pasa cuando olvidas una tarjeta que ya estaba en repaso."},
+    {k:"rpasos",l:"Pasos de reaprendizaje",t:"steps",r:"10m",
+      x:"Cuando contestas Otra vez a un repaso, la tarjeta vuelve a salir tras estos pasos antes de regresar a repaso. Vacío = regresa directo a repaso."},
+    {k:"minIvl",l:"Intervalo mínimo",t:"num",u:"días",r:"1 día",
+      x:"Lo menos que espera una tarjeta olvidada para su siguiente repaso, al terminar el reaprendizaje."},
+    {k:"nuevoIvl",l:"Nuevo intervalo",t:"num",u:"%",r:"0 %",
+      x:"Qué parte de su intervalo anterior conserva una tarjeta olvidada. 0 % = vuelve a empezar desde el intervalo mínimo (lo de Anki). Súbelo a 10–20 % solo si sientes que las olvidadas te salen demasiado seguido."},
+    {k:"sangui",l:"Umbral de sanguijuela",t:"num",u:"olvidos",r:"8 olvidos",
+      x:"Una sanguijuela es una tarjeta que olvidas una y otra vez y te quita tiempo. Con 8 olvidos se marca y vuelve a avisar cada 4 más. 0 = nunca marcar."},
+    {k:"sanguiAcc",l:"Qué hacer con una sanguijuela",t:"sel",o:[["etiquetar","Solo marcarla"],["suspender","Suspenderla"]],r:"Solo marcarla",
+      x:"«Solo marcarla» la sigue mostrando con la etiqueta Sanguijuela para que la reescribas o la estudies de otra forma (un dibujo, un caso, un truco). «Suspenderla» la saca del repaso hasta que la reactives desde el resumen del mazo."},
+    {s:"Orden de visualización",d:"En qué orden salen las tarjetas de hoy."},
+    {k:"mezcla",l:"Nuevas y repasos",t:"sel",o:[["antes","Nuevas primero"],["mezclar","Mezcladas con los repasos"],["despues","Nuevas al final"]],r:"Nuevas primero",
+      x:"Como recomienda el video de configuración para el ENARM: empiezas el día con la mente fresca con lo nuevo, que es lo que más cuesta porque todavía no está en tu ciclo de repetición. Las que estás aprendiendo siempre salen a su hora. Anki trae «mezcladas»."},
+    {k:"ordenR",l:"Orden de los repasos",t:"sel",o:[["venc","Por fecha (las más atrasadas primero), luego al azar"],["azar","Al azar"],["asc","Intervalos cortos primero"],["desc","Intervalos largos primero"],["fac","Las más difíciles primero"]],r:"Por fecha, luego al azar",
+      x:"Primero las que llevan más tiempo esperando y, dentro del mismo día, revueltas para que no te aprendas el orden. Es lo de Anki."},
+    {s:"Temporizador y pantalla",d:"Cómo se ve el repaso."},
+    {k:"maxResp",l:"Máximo de segundos por respuesta",t:"num",u:"segundos",r:"60 segundos",
+      x:"Si te tardas más, solo se cuenta este tiempo en tus estadísticas (dejar la tarjeta abierta no infla tus minutos). No cambia los intervalos."},
+    {k:"verIvl",l:"Mostrar el siguiente intervalo sobre los botones",t:"chk",r:"Encendido",
+      x:"Ver cuándo regresaría la tarjeta con cada botón te ayuda a elegir bien entre Difícil, Bien y Fácil."},
+    {k:"verCnt",l:"Mostrar cuántas quedan (azul + rojo + verde)",t:"chk",r:"Encendido",
+      x:"Azul = nuevas, rojo = aprendiendo, verde = por repasar. Así ves cuánto falta para vaciar la alberca de hoy."},
+    {s:"Avanzado",d:"Lo que trae Anki de fábrica funciona bien: cámbialo solo con una razón."},
+    {k:"maxIvl",l:"Intervalo máximo",t:"num",u:"días",r:"36500 días (sin tope)",
+      x:"Lo más que puede pasar sin ver una tarjeta. Bájalo a 180–365 si quieres ver todo al menos una vez antes de tu examen o del ENARM."},
+    {k:"facIni",l:"Facilidad inicial",t:"num",u:"%",r:"250 %",
+      x:"Con cuánta facilidad empieza cada tarjeta al graduarse. Luego Difícil le baja 15 %, Otra vez 20 % y Fácil le sube 15 %. 250 % es lo de Anki."},
+    {k:"bonoF",l:"Bono de Fácil",t:"num",u:"%",r:"130 %",
+      x:"Cuánto más largo es el intervalo con Fácil que con Bien."},
+    {k:"modIvl",l:"Modificador de intervalo",t:"num",u:"%",r:"100 %",
+      x:"Multiplica todos los intervalos. Déjalo en 100 %. Bájalo a 80–90 % solo si en Estadísticas tu retención real queda debajo de 85 %; súbelo si pasa de 95 % y quieres menos repasos."},
+    {k:"difIvl",l:"Intervalo de Difícil",t:"num",u:"%",r:"120 %",
+      x:"Con Difícil, el nuevo intervalo es el anterior por este porcentaje. 120 % es lo de Anki."},
+    {k:"adelanto",l:"Aprender por adelantado",t:"num",u:"minutos",r:"20 minutos",
+      x:"Cuando ya no queda nada más, te enseña las tarjetas en aprendizaje que tocan dentro de estos minutos en vez de hacerte esperar."}];
+  const fmtV=(k,v)=>{const c=CAMPOS.find(x=>x.k===k);if(!c)return String(v);
+    if(c.t==="steps")return v.length?stepTxt(v):"(vacío)";if(c.t==="chk")return v?"Encendido":"Apagado";
+    if(c.t==="sel"){const o=c.o.find(x=>x[0]===v);return o?o[1]:v}return ESN(v)+(c.u&&c.u!=="por mazo"?" "+c.u:"")};
+  const OPCSS=`.srs-mod{position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 10px 14px;overflow:auto}
+.srs-mod>.srs{width:min(760px,100%);min-height:0;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden}
+@media (prefers-reduced-motion:no-preference){html:not(.reduce-motion) .srs-mod>.srs{animation:srsOpIn .18s ease-out}}
+@keyframes srsOpIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.srs-opb{padding:14px 16px 22px}
+.srs-opb h4{margin:20px 0 2px;font-size:15.5px;border-bottom:1px solid var(--s-line);padding-bottom:6px}.srs-opb h4+p{margin:4px 0 8px;color:var(--s-mute);font-size:12.5px}
+.srs-f{padding:10px 0;border-bottom:1px dashed var(--s-line)}.srs-f:last-child{border-bottom:0}
+.srs-f label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600}
+.srs-f input[type=number],.srs-f input[type=text],.srs-f select{font:inherit;font-weight:400;padding:6px 8px;border:1px solid var(--s-line);border-radius:7px;background:var(--s-btn);color:var(--s-ink);max-width:100%}
+.srs-f input[type=number]{width:110px;text-align:right}.srs-f input[type=text]{width:150px}.srs-f select{max-width:280px}
+.srs-f input[type=checkbox]{width:20px;height:20px;accent-color:var(--s-acc)}
+.srs-f .u{font-weight:400;color:var(--s-mute);font-size:12.5px;margin-left:6px}
+.srs-lg{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--s-mute);border-left:3px solid #f26b21;padding:2px 0 2px 9px}
+.srs-lg b{color:var(--s-ink)}.srs-f.dif .srs-lg{border-left-color:var(--s-lrn)}
+.srs-lg button{border:0;background:none;color:var(--s-acc)!important;text-decoration:underline;padding:0 2px;font-size:12.5px}
+.srs-opbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 6px}
+.srs-ps{background:var(--s-bar);border:1px solid var(--s-line);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13.5px}
+.srs-ps .srs-seg{margin-top:6px}
+.srs-vid{background:var(--s-bar);border:1px solid var(--s-line);border-radius:10px;padding:8px 12px;margin:10px 0 4px;font-size:13px}
+.srs-vid summary{cursor:pointer;font-weight:600}.srs-vid ul{margin:6px 0 2px;padding-left:18px}.srs-vid li{margin:3px 0}
+.srs-gear{border:0;background:none;padding:4px 6px;border-radius:6px;color:var(--s-mute)!important;line-height:0}.srs-gear:hover{background:var(--s-btnh);color:var(--s-ink)!important}
+.srs-b:disabled{opacity:.55;cursor:default}
+.srs-gear svg,.srs-tb svg,.srs-b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.srs-b svg{margin-right:5px}
+.srs-decks td.g{width:30px;padding:2px 2px 2px 0;text-align:center}
+.srs-lc{display:inline-block;background:#f26b21;color:#fff;border-radius:5px;font-size:11px;padding:1px 6px;margin-left:6px;letter-spacing:0;text-transform:none;vertical-align:1px}
+.srs-ovs{margin-top:16px;font-size:13px;color:var(--s-mute)}
+@media (max-width:560px){.srs-f label{flex-direction:column;align-items:flex-start}.srs-f select{max-width:100%;width:100%}.srs-opb{padding:12px 12px 18px}}`;
+  const GEAR=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`;
+  let opEl=null,opPrev=null;
+  function closeOptions(){if(!opEl)return;opEl.remove();opEl=null;document.removeEventListener("keydown",opKey,true);try{opPrev&&opPrev.focus()}catch(e){}opPrev=null}
+  function opKey(e){if(e.key==="Escape"&&opEl){e.preventDefault();e.stopPropagation();closeOptions()}}
+  function openOptions(id,name){
+    css();if(!document.getElementById("srs-opcss")){const s=document.createElement("style");s.id="srs-opcss";s.textContent=OPCSS;document.head.appendChild(s)}
+    closeOptions();opPrev=document.activeElement;id=id||"*";
+    const wrap=document.createElement("div");wrap.className="srs-mod";wrap.setAttribute("role","dialog");wrap.setAttribute("aria-modal","true");wrap.setAttribute("aria-label","Opciones de estudio");
+    const root=document.createElement("div");root.className="srs";if(dark())root.dataset.dark="";wrap.appendChild(root);document.body.appendChild(wrap);opEl=wrap;
+    document.addEventListener("keydown",opKey,true);
+    let layer="p",toastT=0;/* p preajuste · m este mazo · h solo hoy */
+    const isAll=id==="*";
+    function toast(t){clearTimeout(toastT);root.querySelectorAll(".srs-toast").forEach(x=>x.remove());const el=document.createElement("div");el.className="srs-toast";el.style.position="fixed";el.style.top="18px";el.textContent=t;root.appendChild(el);toastT=setTimeout(()=>el.remove(),1500)}
+    function draw(){
+      const o=opRaw(),mine=own(id),O=opts(id),hm=hoyMap(),dm=!isAll&&o.m&&o.m[id]||{},sc=root.querySelector(".srs-main"),y=sc?sc.scrollTop:0;
+      const fab=Object.keys(RECO).every(k=>JSON.stringify(O[k])===JSON.stringify(RECO[k]));
+      let h=`<div class="srs-top"><b>Opciones · ${esc(isAll?"todos los mazos":name||id)}</b><button class="srs-tb" type="button" data-x="close">Listo</button></div><div class="srs-main" style="max-height:calc(100dvh - 90px)"><div class="srs-opb">`;
+      if(!isAll)h+=`<div class="srs-ps"><b>Este mazo usa</b><div class="srs-seg" role="group" aria-label="Qué ajustes usa este mazo"><button type="button" data-x="pg" aria-pressed="${!mine}">Ajustes globales</button><button type="button" data-x="pm" aria-pressed="${mine}">Ajustes propios</button></div>
+        <p class="srs-lg" style="margin-top:8px"><b>Recomendado: ajustes globales.</b> Así cambias todo en un solo lugar (Estudio normal, AnKing, Dr. Leal y las tarjetas de cada guía). Usa ajustes propios solo para un mazo que quieras llevar distinto, por ejemplo más nuevas para la materia de tu próximo examen.</p></div>`;
+      else h+=`<p class="srs-lg" style="margin:0 0 10px"><b>Ajustes globales:</b> los usan todos los mazos que no tengan ajustes propios. Para cambiar un solo mazo, toca el engrane junto a su nombre en la lista de mazos.</p>`;
+      h+=`<div class="srs-opbar"><button class="srs-b p" type="button" data-x="reco" ${fab?"disabled":""}>Usar recomendado</button><button class="srs-b" type="button" data-x="fab">Valores de fábrica de Anki</button></div>
+        <p class="srs-lg"><b>${fab?"Estás usando la configuración recomendada.":"Hay ajustes distintos a lo recomendado (marcados en rojo)."}</b> Recomendado = lo de fábrica de Anki con los dos cambios del video de configuración para el ENARM: repasos sin tope y nuevas primero.</p>
+        <details class="srs-vid"><summary>Cómo configurarlo (resumen del video)</summary><ul>
+          <li>Diferencia las nuevas (azul) de los repasos (verde). Tu trabajo es vaciar la «alberca» cada día: las nuevas son el agua que agregas y los repasos el agua que ya está.</li>
+          <li>Pon tus nuevas por día según tu carga (20 para empezar; 30 a 50 si te da el tiempo). Si se te juntaron, ponlas en 0 «Solo hoy» hasta acabar lo pendiente.</li>
+          <li>Repasos máximos: un número alto, para terminar siempre todo lo que toca.</li>
+          <li>Orden: las nuevas al principio del día, con la mente fresca.</li>
+          <li>Lo demás, como viene de fábrica. Aprovecha los tiempos muertos (traslados, esperas) para avanzar.</li></ul></details>`;
+      for(const c of CAMPOS){
+        if(c.s){h+=`<h4>${esc(c.s)}</h4><p>${esc(c.d)}</p>`;
+          if(c.s==="Límites diarios")h+=`<div class="srs-seg" role="group" aria-label="Qué límite cambiar" style="margin-bottom:4px">${(isAll?[["p","Preajuste"],["h","Solo hoy (todos)"]]:[["p",mine?"Preajuste propio":"Preajuste global"],["m","Este mazo"],["h","Solo hoy"]]).map(([v,l])=>`<button type="button" data-x="ly" data-v="${v}" aria-pressed="${layer===v}">${l}</button>`).join("")}</div>
+            <p class="srs-lg">${layer==="p"?(mine||isAll?"Cambia el límite de todos los mazos que usan estos ajustes.":"Cambia el límite de <b>todos</b> los mazos con ajustes globales."):layer==="m"?"Solo para este mazo y se queda así. Vacío = usar el del preajuste.":"Solo por hoy: mañana regresa solo a tu número normal. Ideal para poner 0 nuevas un día que vas atrasado. Vacío = sin cambio."}</p>`;
+          continue}
+        const k=c.k,lay=(k==="nuevas"||k==="repasos")?layer:"p",kk=k==="nuevas"?"n":"r";
+        let v=O[k],inp;
+        if(lay!=="p"){const src=lay==="m"?dm:(hm[id]||{}),ov=typeof src[kk]==="number"?src[kk]:"";
+          inp=`<input type="number" inputmode="numeric" min="0" max="${RANGO[k][1]}" step="1" data-f="${k}" data-l="${lay}" value="${ov}" placeholder="${ESN(lay==="h"?(isAll?O[k]:(typeof dm[kk]==="number"?dm[kk]:O[k])):O[k])}">`;
+          v=lay==="m"&&ov!==""?ov:v}
+        else if(c.t==="num")inp=`<input type="number" inputmode="numeric" min="${RANGO[k][0]}" max="${RANGO[k][1]}" step="1" data-f="${k}" value="${v}">`;
+        else if(c.t==="steps")inp=`<input type="text" data-f="${k}" value="${esc(stepTxt(v))}" placeholder="vacío" autocomplete="off" spellcheck="false">`;
+        else if(c.t==="sel")inp=`<select data-f="${k}">${c.o.map(([a,b])=>`<option value="${a}"${a===v?" selected":""}>${esc(b)}</option>`).join("")}</select>`;
+        else inp=`<input type="checkbox" data-f="${k}"${v?" checked":""}>`;
+        const dif=lay==="p"&&JSON.stringify(O[k])!==JSON.stringify(RECO[k]);
+        h+=`<div class="srs-f${dif?" dif":""}"><label><span>${esc(c.l)}</span><span>${inp}${c.u&&c.t==="num"?`<span class="u">${esc(c.u)}</span>`:""}</span></label>
+          <p class="srs-lg"><b>Recomendado: ${esc(c.r)}.</b> ${esc(c.x)}${dif?` <button type="button" data-x="r1" data-f="${k}">Volver a ${esc(fmtV(k,RECO[k]))}</button>`:""}</p></div>`;
+      }
+      h+=`<p class="srs-k" style="text-align:center;margin-top:16px">Se guarda solo y se sincroniza con tus otros aparatos. No cambia lo que ya estudiaste: los nuevos ajustes se usan desde tu siguiente respuesta.</p></div></div>`;
+      root.innerHTML=h;const m=root.querySelector(".srs-main");if(m)m.scrollTop=y;
+    }
+    function edit(fn){const o=JSON.parse(JSON.stringify(opRaw()));fn(o);opSave(o);draw();toast("Guardado")}
+    function preset(o){/* objeto donde vive el preajuste que se está editando */
+      if(!isAll&&own(id)){o.m=o.m||{};o.m[id]=o.m[id]||{};return o.m[id].p}
+      return o.g||(o.g={})}
+    wrap.addEventListener("click",e=>{
+      if(e.target===wrap){closeOptions();return}
+      const b=e.target.closest("[data-x]");if(!b||b.disabled)return;const x=b.dataset.x;
+      if(x==="close")closeOptions();
+      else if(x==="ly"){layer=b.dataset.v;draw()}
+      else if(x==="pg"||x==="pm")edit(o=>{o.m=o.m||{};const e2=o.m[id]||(o.m[id]={});if(x==="pm"){if(!e2.p)e2.p=clean(o.g)}else{delete e2.p;if(!Object.keys(e2).length)delete o.m[id]}});
+      else if(x==="reco"||x==="fab")edit(o=>{const P=preset(o),src=x==="reco"?RECO:FABRICA;for(const k in RECO)P[k]=JSON.parse(JSON.stringify(src[k]));
+        if(!isAll&&o.m&&o.m[id]){delete o.m[id].n;delete o.m[id].r}});
+      else if(x==="r1")edit(o=>{const k=b.dataset.f;preset(o)[k]=JSON.parse(JSON.stringify(RECO[k]))});
+    });
+    wrap.addEventListener("change",e=>{
+      const f=e.target.dataset.f;if(!f)return;const c=CAMPOS.find(z=>z.k===f),l=e.target.dataset.l,t=e.target;
+      if(l){const kk=f==="nuevas"?"n":"r",raw=t.value.trim();let v=raw===""?null:Math.round(+raw);if(v!=null&&!(v>=0)){draw();toast("Escribe un número");return}
+        if(v!=null)v=Math.min(v,RANGO[f][1]);
+        if(l==="h"){setHoy(id,kk,v);draw();toast(v==null?"Quitado":"Guardado solo por hoy");return}
+        edit(o=>{o.m=o.m||{};const e2=o.m[id]||(o.m[id]={});if(v==null)delete e2[kk];else e2[kk]=v;if(!Object.keys(e2).length)delete o.m[id]});return}
+      let v;
+      if(c.t==="num"){v=Math.round(+t.value);if(!isFinite(v)||t.value.trim()===""){draw();toast("Escribe un número");return}v=Math.max(RANGO[f][0],Math.min(RANGO[f][1],v))}
+      else if(c.t==="steps"){v=parseSteps(t.value);if(!v){draw();toast("Usa números con m, h o d, separados por espacio");return}}
+      else if(c.t==="chk")v=t.checked;else v=t.value;
+      edit(o=>{const P=preset(o);P[f]=v;if(f==="grad"&&(P.facil||RECO.facil)<v)P.facil=v;if(f==="facil"&&v<(P.grad||RECO.grad))P.grad=v});
+    });
+    draw();const fb=root.querySelector("[data-x=close]");if(fb)fb.focus({preventScroll:true});
+  }
+  /* engrane en cualquier lado: <button data-srs-opt="mazo|*" data-srs-name="Nombre"> */
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-srs-opt]");if(!b)return;e.preventDefault();e.stopPropagation();openOptions(b.dataset.srsOpt,b.dataset.srsName||"")},true);
+  /*opc1-fin*/
+
   /* ===== programador (SM-2 de Anki: pasos 1 y 10 min, se gradúa a 1 día, Fácil 4 días, facilidad 250 %) ===== */
-  function sched(p,g,now){
-    const c=p&&!p.nw?Object.assign({},p):{q:0,s:0,e:250,i:0,n:0,l:0,d:now};let m=0;
-    delete c.bu;
+  function sched(p,g,now,O){/* O = opciones del mazo (opts); sin O usa las globales */
+    O=O||opts(null);const LS=O.pasos,RS=O.rpasos,mod=O.modIvl/100;
+    const c=p&&!p.nw?Object.assign({},p):{q:0,s:0,e:O.facIni,i:0,n:0,l:0,d:now};let m=0;
+    delete c.bu;delete c.lch;
     if(c.q!==1){
-      const st=c.q===2?RS:LS;let grad=0;c.s=c.s||0;
-      if(g===0){c.s=0;m=st[0]}
+      const st=c.q===2?RS:LS;let grad=0;c.s=Math.min(c.s||0,Math.max(0,st.length-1));
+      const gi=c.q===2?Math.max(O.minIvl,c.i||1):O.grad;
+      if(!st.length)grad=g===3?(c.q===2?gi+1:O.facil):gi;
+      else if(g===0){c.s=0;m=st[0]}
       else if(g===1)m=c.s===0?(st.length>1?Math.round((st[0]+st[1])/2):Math.min(Math.round(st[0]*1.5),st[0]+1440)):st[c.s];
-      else if(g===2){if(c.s+1<st.length){c.s++;m=st[c.s]}else grad=c.q===2?Math.max(1,c.i):GRAD}
-      else grad=c.q===2?Math.max(1,c.i)+1:EASY;
+      else if(g===2){if(c.s+1<st.length){c.s++;m=st[c.s]}else grad=gi}
+      else grad=c.q===2?gi+1:O.facil;
       if(grad){c.q=1;c.s=0;c.i=grad}
     }else{
-      const late=Math.max(0,Math.floor((dayStart(now)-c.d)/DAY)),h=Math.max(c.i+1,Math.round(c.i*1.2)),
-        gd=Math.max(h+1,Math.round((c.i+late/2)*c.e/100)),ez=Math.max(gd+1,Math.round((c.i+late)*c.e/100*1.3));
-      if(g===0){c.l=(c.l||0)+1;c.e=Math.max(130,c.e-20);c.i=1;c.q=2;c.s=0;m=RS[0]}
+      const late=Math.max(0,Math.floor((dayStart(now)-c.d)/DAY)),hf=O.difIvl/100,
+        h=hf>1?Math.max(c.i+1,Math.round(c.i*hf*mod)):Math.max(1,Math.round(c.i*hf*mod)),
+        gd=Math.max(h+1,Math.round((c.i+late/2)*c.e/100*mod)),ez=Math.max(gd+1,Math.round((c.i+late)*c.e/100*O.bonoF/100*mod));
+      if(g===0){c.l=(c.l||0)+1;c.e=Math.max(130,c.e-20);c.i=Math.max(O.minIvl,Math.round(c.i*O.nuevoIvl/100));if(RS.length){c.q=2;c.s=0;m=RS[0]}
+        const th=O.sangui;if(th>0&&c.l>=th&&(c.l-th)%Math.max(1,Math.ceil(th/2))===0){c.lc=1;c.lch=1;if(O.sanguiAcc==="suspender")c.sp=1}}
       else if(g===1){c.i=h;c.e=Math.max(130,c.e-15)}
       else if(g===2)c.i=gd;
       else{c.i=ez;c.e+=15}
     }
-    c.i=Math.min(c.i,MAXI);c.n=(c.n||0)+1;c.d=m?now+m*MIN:dayStart(now)+c.i*DAY;c.u=now;c.m=m;return c;
+    c.i=Math.min(c.i,O.maxIvl);c.n=(c.n||0)+1;c.d=m?now+m*MIN:dayStart(now)+c.i*DAY;c.u=now;c.m=m;return c;
   }
-  function answer(p,g,now){/* como sched, más el "fuzz" de Anki para que no se amontonen el mismo día */
-    const n=sched(p,g,now);
-    if(!n.m&&n.i>=3){const f=Math.max(1,Math.round(n.i*.05));n.i=Math.min(MAXI,n.i+Math.round((Math.random()*2-1)*f));n.d=dayStart(now)+n.i*DAY}
+  function answer(p,g,now,O){/* como sched, más el "fuzz" de Anki para que no se amontonen el mismo día */
+    O=O||opts(null);const n=sched(p,g,now,O);
+    if(!n.m&&n.i>=3){const f=Math.max(1,Math.round(n.i*.05));n.i=Math.max(1,Math.min(O.maxIvl,n.i+Math.round((Math.random()*2-1)*f)));n.d=dayStart(now)+n.i*DAY}
     return n;
   }
   const ivTxt=c=>{if(c.m)return c.m<60?"<"+c.m+" min":Math.round(c.m/60)+" h";
@@ -120,18 +346,20 @@
 
   /* ===== colas (como Anki: aprendiendo primero, luego repasos con las nuevas intercaladas) ===== */
   function queues(cards,o,now){
-    const end=dayStart(now)+DAY,tk=dayKey(now),L=[],La=[],R=[],N=[];let wait=Infinity,sus=0,bur=0;
+    const O=o.O||opts(oidOf(o)),AH=O.adelanto*MIN,end=dayStart(now)+DAY,tk=dayKey(now),L=[],La=[],R=[],N=[];let wait=Infinity,sus=0,bur=0;
     for(const c of cards){const p=c.st.get(c.k);
       if(p&&p.sp){sus++;continue}if(p&&p.bu===tk){bur++;continue}
       if(isNew(p))N.push(c);
-      else if(p.q!==1){if(p.d<=now)L.push(c);else if(p.d<=now+AHEAD)La.push(c);else if(p.d<end)wait=Math.min(wait,p.d)}
+      else if(p.q!==1){if(p.d<=now)L.push(c);else if(p.d<=now+AH)La.push(c);else if(p.d<end)wait=Math.min(wait,p.d)}
       else if(p.d<end)R.push(c)}
-    const g=c=>c.st.get(c.k);
+    const g=c=>c.st.get(c.k),rnd=o.rnd||(()=>0);
     L.sort((a,b)=>g(a).d-g(b).d);La.sort((a,b)=>g(a).d-g(b).d);
-    R.sort((a,b)=>(dayStart(g(a).d)-dayStart(g(b).d))||((o.rnd(a)-o.rnd(b))));
-    if(o.shuffleNew)N.sort((a,b)=>o.rnd(a)-o.rnd(b));
+    const ord=O.ordenR;
+    R.sort(ord==="azar"?(a,b)=>rnd(a)-rnd(b):ord==="asc"?(a,b)=>g(a).i-g(b).i||rnd(a)-rnd(b):ord==="desc"?(a,b)=>g(b).i-g(a).i||rnd(a)-rnd(b):
+      ord==="fac"?(a,b)=>g(a).e-g(b).e||rnd(a)-rnd(b):(a,b)=>(dayStart(g(a).d)-dayStart(g(b).d))||(rnd(a)-rnd(b)));
+    if(O.ordenN==="azar")N.sort((a,b)=>rnd(a)-rnd(b));
     const t=today(o.ids),allN=N.length;
-    return {L,La,R:R.slice(0,Math.max(0,o.revLim()-t.rv)),N:N.slice(0,Math.max(0,o.newLim()-t.nw)),allN,allR:R.length,wait,sus,bur,t};
+    return {L,La,R:R.slice(0,Math.max(0,o.revLim()-t.rv)),N:N.slice(0,Math.max(0,o.newLim()-t.nw)),allN,allR:R.length,wait,sus,bur,t,O};
   }
 
   /* ===== estilos (pantalla tipo Anki) ===== */
@@ -190,7 +418,7 @@ display:flex;flex-direction:column;min-height:420px;border-radius:inherit}
 .srs-tip{position:fixed;z-index:2147483646;pointer-events:none;background:#111;color:#fff;font:12.5px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:6px 9px;border-radius:6px;max-width:240px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .srs [data-tip]:hover{opacity:.8}
 @media (max-width:560px){.srs-top .tx{display:none}.srs-top{padding:6px 6px;font-size:13px}.srs-card{font-size:19px;padding:22px 14px}.srs-ans{gap:5px}.srs-ans .srs-b{font-size:14px;padding:9px 2px}.srs-k{display:none}}`;
-  function css(){if(document.getElementById("srs-css"))return;const s=document.createElement("style");s.id="srs-css";s.textContent=CSS;document.head.appendChild(s)}
+  function css(){if(document.getElementById("srs-css"))return;const s=document.createElement("style");s.id="srs-css";s.textContent=CSS+OPCSS;document.head.appendChild(s)}
   let tipEl=null;
   function tips(root){
     root.addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");
@@ -215,13 +443,20 @@ display:flex;flex-direction:column;min-height:420px;border-radius:inherit}
     host.appendChild(root);tips(root);
     const ord=new Map();o.rnd=c=>{const k=c.st.id+c.k;if(!ord.has(k))ord.set(k,Math.random());return ord.get(k)};
     let scr=o.start||"ov",cur=null,curQ="",show=false,undo=[],cnt=0,shown=0,menu=false,toastT=0,timer=0,Q=null,extraNew=0;
-    const newLim=()=>o.newLim()+extraNew;
-    const qo={ids:o.ids,newLim,revLim:o.revLim,rnd:o.rnd,shuffleNew:o.shuffleNew};
+    const oid=oidOf(o),OP=()=>opts(oid);
+    const newLim=()=>(oid?lim(oid,"n"):o.newLim())+extraNew,revLim=()=>oid?lim(oid,"r"):o.revLim();
+    const qo={ids:o.ids,optId:oid,newLim,revLim,rnd:o.rnd,shuffleNew:o.shuffleNew};
+    const ovOpts=()=>{const hn=hoyMap(),h0=!!(hn[oid]&&hn[oid].n===0),rl=lim(oid,"r");
+      return `<div class="srs-row"><button class="srs-b" data-a="opts">${GEAR} Opciones</button><button class="srs-b" data-a="hoy0" aria-pressed="${h0}">${h0?"Volver a poner nuevas hoy":"Hoy sin nuevas"}</button></div>
+        <p class="srs-ovs">Nuevas por día: <b>${ESN(lim(oid,"n"))}</b> · Repasos máx.: <b>${rl>=9999?"sin tope":ESN(rl)}</b> · ${own(oid)?"ajustes propios":"ajustes globales"}${h0?" · hoy sin nuevas para vaciar lo pendiente":""}</p>`};
+    const onOp=()=>{if(!root.isConnected){removeEventListener("srs-opciones",onOp);return}if(scr!=="rv"){Q=null;draw()}};
+    addEventListener("srs-opciones",onOp);
     function pick(){
       const now=Date.now();Q=queues(o.cards(),qo,now);show=false;menu=false;
+      const mz=Q.O.mezcla;
       if(Q.L.length){cur=Q.L[0];curQ="l"}
-      else if(Q.R.length&&Q.N.length){const k=Math.max(2,Math.round(Q.R.length/Q.N.length)+1);cnt++;if(cnt%k===0){cur=Q.N[0];curQ="n"}else{cur=Q.R[0];curQ="r"}}
-      else if(Q.R.length){cur=Q.R[0];curQ="r"}else if(Q.N.length){cur=Q.N[0];curQ="n"}
+      else if(Q.R.length&&Q.N.length&&mz==="mezclar"){const k=Math.max(2,Math.round(Q.R.length/Q.N.length)+1);cnt++;if(cnt%k===0){cur=Q.N[0];curQ="n"}else{cur=Q.R[0];curQ="r"}}
+      else if(Q.N.length&&(mz==="antes"||!Q.R.length)){cur=Q.N[0];curQ="n"}else if(Q.R.length){cur=Q.R[0];curQ="r"}
       else if(Q.La.length){cur=Q.La[0];curQ="l"}else{cur=null;curQ=""}
       shown=Date.now();
     }
@@ -230,10 +465,10 @@ display:flex;flex-direction:column;min-height:420px;border-radius:inherit}
       const m=root.querySelector(".srs-main");if(m){m.querySelectorAll(".srs-toast").forEach(x=>x.remove());m.appendChild(el)}toastT=setTimeout(()=>el.remove(),1600)}
     function grade(g){
       if(!cur||!show)return;const c=cur,prev=c.st.get(c.k),now=Date.now();
-      const n=answer(prev,g,now),m=n.m;delete n.m;
-      const rec=record(c.deck,c.dn,g,prev,Object.assign({m},n),Math.min(6e4,now-shown),now);
+      const O=OP(),n=answer(prev,g,now,O),m=n.m,lch=n.lch;delete n.m;delete n.lch;
+      const rec=record(c.deck,c.dn,g,prev,Object.assign({m},n),Math.min(O.maxResp*1e3,now-shown),now);
       c.st.put(c.k,n);const sy=repSync(c.st,c.k,n);undo.push({c,prev,rec,show:true,sy});if(undo.length>30)undo.shift();
-      pick();draw();
+      pick();draw();if(lch)toast(n.sp?"Sanguijuela: la olvidaste muchas veces y se suspendió":"Sanguijuela: ya la olvidaste muchas veces; intenta reescribirla");
     }
     function act(a){
       if(!cur)return;const c=cur,prev=c.st.get(c.k),tk=dayKey(Date.now());
@@ -257,8 +492,8 @@ display:flex;flex-direction:column;min-height:420px;border-radius:inherit}
         h+=`<div class="srs-ov"><h3>${esc(o.title())}</h3><table><tr><td>Nuevas:</td><td class="n">${k.n}</td></tr><tr><td>Aprendiendo:</td><td class="l">${k.l}</td></tr><tr><td>Por repasar:</td><td class="r">${k.r}</td></tr></table>
           <button class="srs-b p" data-a="study" ${k.n+k.l+k.r?"":"disabled"}>Estudiar ahora</button>
           <p>${t.n?`Hoy estudiaste ${t.n} tarjeta${t.n===1?"":"s"} en ${Math.max(1,Math.round(t.ms/MIN))} min.`:"Hoy aún no estudias este mazo."}${Q.allN>k.n?` Quedan ${Q.allN.toLocaleString("es-MX")} nuevas sin ver.`:""}</p>
-          <div class="srs-opt"><label>Nuevas por día <select data-k="lim">${[0,5,10,20,30,50,100,9999].map(v=>`<option value="${v}"${v===o.newLim()?" selected":""}>${v===9999?"sin límite":v}</option>`).join("")}</select></label>
-          <label>Repasos máx. por día <select data-k="rlim">${[50,100,200,500,9999].map(v=>`<option value="${v}"${v===o.revLim()?" selected":""}>${v===9999?"sin límite":v}</option>`).join("")}</select></label></div>
+          ${oid?ovOpts():`<div class="srs-opt"><label>Nuevas por día <select data-k="lim">${[0,5,10,20,30,50,100,9999].map(v=>`<option value="${v}"${v===o.newLim()?" selected":""}>${v===9999?"sin límite":v}</option>`).join("")}</select></label>
+          <label>Repasos máx. por día <select data-k="rlim">${[50,100,200,500,9999].map(v=>`<option value="${v}"${v===o.revLim()?" selected":""}>${v===9999?"sin límite":v}</option>`).join("")}</select></label></div>`}
           ${Q.sus?`<div class="srs-row"><button class="srs-tb" data-a="unsus">Reactivar ${Q.sus} suspendida${Q.sus===1?"":"s"}</button></div>`:""}</div>`;
       }else if(scr==="done"){
         const w=Q.wait<Infinity?Q.wait-Date.now():0;
@@ -267,12 +502,12 @@ display:flex;flex-direction:column;min-height:420px;border-radius:inherit}
           <p style="font-size:15px">${w>0?`Las que estás aprendiendo regresan en ${w<36e5?Math.max(1,Math.round(w/MIN))+" min":Math.round(w/36e5)+" h"}.`:"Lo siguiente toca mañana."}${Q.allN?` Te quedan ${Q.allN.toLocaleString("es-MX")} nuevas sin ver.`:""}${Q.allR>Q.R.length?` Llegaste al límite de repasos de hoy (${Q.allR-Q.R.length} más esperan).`:""}</p>
           <div class="srs-row">${Q.allN?`<button class="srs-b" data-a="more">Estudiar 10 nuevas más</button>`:""}${w>0?`<button class="srs-b" data-a="ahead">Repasarlas ya</button>`:""}${undo.length?`<button class="srs-b" data-a="undo">Deshacer</button>`:""}${o.onStats?`<button class="srs-b" data-a="stats">Ver estadísticas</button>`:""}</div></div>`;
       }else{
-        const c=cur,p=c.st.get(c.k),now=Date.now(),k=counts();
+        const c=cur,p=c.st.get(c.k),now=Date.now(),k=counts(),O=OP();
         const num=(x,cl,q)=>q===curQ?`<u class="${cl}">${x}</u>`:`<span class="${cl}">${x}</span>`;
-        h+=`<div class="srs-card">${c.t?`<div class="tema">${esc(c.t)}</div>`:""}${show?back(c):front(c)}</div>`;
+        h+=`<div class="srs-card">${c.t||p&&p.lc?`<div class="tema">${esc(c.t||"")}${p&&p.lc?`<span class="srs-lc">Sanguijuela</span>`:""}</div>`:""}${show?back(c):front(c)}</div>`;
         if(menu)h+=`<div class="srs-menu"><button data-a="undo" ${undo.length?"":"disabled"}>Deshacer <kbd>Z</kbd></button><button data-a="bury">Enterrar hasta mañana <kbd>-</kbd></button><button data-a="sus">Suspender tarjeta <kbd>@</kbd></button></div>`;
-        h+=`</div><div class="srs-bot"><div class="srs-cnt">${num(k.n,"n","n")} + ${num(k.l,"l","l")} + ${num(k.r,"r","r")}</div>`+
-          (show?`<div class="srs-ans">${["Otra vez","Difícil","Bien","Fácil"].map((l,g)=>`<div><small>${ivTxt(sched(p,g,now))}</small><button class="srs-b g${g}" data-g="${g}">${l}</button></div>`).join("")}</div><div class="srs-k">1 Otra vez · 2 Difícil · 3 Bien (o espacio) · 4 Fácil · Z deshacer</div>`
+        h+=`</div><div class="srs-bot"><div class="srs-cnt"${O.verCnt?"":" hidden"}>${num(k.n,"n","n")} + ${num(k.l,"l","l")} + ${num(k.r,"r","r")}</div>`+
+          (show?`<div class="srs-ans">${["Otra vez","Difícil","Bien","Fácil"].map((l,g)=>`<div><small>${O.verIvl?ivTxt(sched(p,g,now,O)):"&nbsp;"}</small><button class="srs-b g${g}" data-g="${g}">${l}</button></div>`).join("")}</div><div class="srs-k">1 Otra vez · 2 Difícil · 3 Bien (o espacio) · 4 Fácil · Z deshacer</div>`
                 :`<button class="srs-b" data-a="show">Mostrar respuesta</button><div class="srs-k">Espacio para mostrar</div>`)+`</div>`;
         root.innerHTML=h;return;
       }
@@ -285,6 +520,8 @@ display:flex;flex-direction:column;min-height:420px;border-radius:inherit}
       if(a==="back"){if(scr==="ov")o.onBack&&o.onBack();else{scr="ov";Q=null;draw()}return}
       if(a==="stats"){o.onStats&&o.onStats();return}
       if(a==="menu"){menu=!menu;draw();return}
+      if(a==="opts"){openOptions(oid,o.title());return}
+      if(a==="hoy0"){const hn=hoyMap();setHoy(oid,"n",hn[oid]&&hn[oid].n===0?null:0);Q=null;draw();return}
       if(a==="study"){scr="rv";pick();draw()}
       else if(a==="show"){show=true;draw()}
       else if(a==="undo")doUndo();
@@ -311,18 +548,18 @@ display:flex;flex-direction:column;min-height:420px;border-radius:inherit}
     };
     document.addEventListener("keydown",key);
     draw();
-    return {el:root,refresh(){if(scr==="rv"&&cur&&show)Q=queues(o.cards(),qo,Date.now());/* con la respuesta a la vista no se cambia de tarjeta */else{Q=null;if(scr==="rv"&&cur)pick()}draw()},study(){scr="rv";pick();draw()},destroy(){clearTimeout(timer);document.removeEventListener("keydown",key);root.remove()}};
+    return {el:root,refresh(){if(scr==="rv"&&cur&&show)Q=queues(o.cards(),qo,Date.now());/* con la respuesta a la vista no se cambia de tarjeta */else{Q=null;if(scr==="rv"&&cur)pick()}draw()},study(){scr="rv";pick();draw()},destroy(){clearTimeout(timer);document.removeEventListener("keydown",key);removeEventListener("srs-opciones",onOp);root.remove()}};
   }
 
   /* ===== lista de mazos (como la pantalla principal de Anki) =====
      decks: [{id,name,group,cards:()=>[...],ids,newLim,revLim}] */
-  function deckCounts(d){const ord=()=>0;const Q=queues(d.cards(),{ids:d.ids,newLim:d.newLim,revLim:d.revLim,rnd:ord},Date.now());return {n:Q.N.length,l:Q.L.length+Q.La.length,r:Q.R.length,total:d.cards().length}}
+  function deckCounts(d){const ord=()=>0;const Q=queues(d.cards(),{ids:d.ids,optId:d.optId||d.id,newLim:d.newLim,revLim:d.revLim,rnd:ord},Date.now());return {n:Q.N.length,l:Q.L.length+Q.La.length,r:Q.R.length,total:d.cards().length}}
   function deckList(decks){
-    let grp=null,h=`<table class="srs-decks"><thead><tr><th>Mazo</th><th>Nuevas</th><th>Aprender</th><th>Por repasar</th></tr></thead><tbody>`;
+    let grp=null,h=`<table class="srs-decks"><thead><tr><th>Mazo</th><th>Nuevas</th><th>Aprender</th><th>Por repasar</th><th><span hidden>Opciones</span></th></tr></thead><tbody>`;
     for(const d of decks){
-      if(d.group&&d.group!==grp){grp=d.group;h+=`<tr class="sem"><td colspan="4">${esc(grp)}</td></tr>`}
+      if(d.group&&d.group!==grp){grp=d.group;h+=`<tr class="sem"><td colspan="5">${esc(grp)}</td></tr>`}
       const k=deckCounts(d),z=v=>v?"":" z";
-      h+=`<tr data-deck="${esc(d.id)}"><td>${esc(d.name)} <small style="color:var(--s-mute)">${k.total.toLocaleString("es-MX")}</small></td><td class="n${z(k.n)}">${k.n}</td><td class="l${z(k.l)}">${k.l}</td><td class="r${z(k.r)}">${k.r}</td></tr>`;
+      h+=`<tr data-deck="${esc(d.id)}"><td>${esc(d.name)} <small style="color:var(--s-mute)">${k.total.toLocaleString("es-MX")}</small></td><td class="n${z(k.n)}">${k.n}</td><td class="l${z(k.l)}">${k.l}</td><td class="r${z(k.r)}">${k.r}</td><td class="g"><button class="srs-gear" type="button" data-srs-opt="${esc(d.optId||d.id)}" data-srs-name="${esc(d.name)}" aria-label="Opciones de ${esc(d.name)}" title="Opciones">${GEAR}</button></td></tr>`;
     }
     return h+`</tbody></table>`;
   }
@@ -444,5 +681,5 @@ display:flex;flex-direction:column;min-height:420px;border-radius:inherit}
     return out.sort((a,b)=>a.name.localeCompare(b.name,"es"));
   }
 
-  window.SRS={repLoad,repGroup,repSync,sched,answer,ivTxt,dayStart,dayKey,hash,isNew,deckStore,repasoStore,reloadAll,record,today,queues,reviewer,deckList,deckCounts,stats,knownDecks,css,dark,front,back,isCloze};
+  window.SRS={opts,lim,setHoy,openOptions,closeOptions,oidOf,RECO,FABRICA,GEAR,parseSteps,stepTxt,repLoad,repGroup,repSync,sched,answer,ivTxt,dayStart,dayKey,hash,isNew,deckStore,repasoStore,reloadAll,record,today,queues,reviewer,deckList,deckCounts,stats,knownDecks,css,dark,front,back,isCloze};
 })();

@@ -98,7 +98,7 @@
       d.ids.add(x.deck);d.list.push(x)}
     DK=[...by.values()].map(d=>{const sem=semOf.has(norm(d.name))?semOf.get(norm(d.name)):99,ids=[...d.ids];
       return {id:d.id,name:d.name,sem,group:sem<99?sem+"º semestre":"Tus tarjetas",ids,cards:()=>d.list,total:d.list.length,states:()=>d.list.map(x=>x.st.get(x.k)),
-        newLim:()=>cfg().nuevas,revLim:()=>cfg().repasos||200}})
+        optId:d.id,newLim:()=>SRS.lim(d.id,"n"),revLim:()=>SRS.lim(d.id,"r")}})
       .sort((a,b)=>a.sem-b.sem||a.name.localeCompare(b.name,"es"));
     DKsig=sig;return DK;
   }
@@ -226,7 +226,7 @@
           <div class="row2"><label>Tarjetas<select id="esIANc"><option>0</option><option>10</option><option selected>15</option><option>25</option></select></label><label>Preguntas<select id="esIANq"><option>0</option><option selected>10</option><option>20</option></select></label></div>
           <p class="cerr" id="esIAErr" hidden></p><div class="btns"><button class="cbtn" type="submit">Crear</button></div></form></details>
       <details class="ccard udet fold" data-fold="es-cset"><summary><h3>Ajustes</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <label class="gr-min">Tarjetas nuevas por día (cada materia) <select id="esNew"><option>0</option><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option><option>100</option></select></label></details>
+        <p class="es-help">Nuevas por día, repasos, pasos de aprendizaje, orden y lo demás, como en Anki y con la recomendación debajo de cada ajuste.</p><div class="btns"><button class="cbtn" type="button" data-es-opt>Opciones de estudio</button></div></details>
     </div></div></div>
     <div class="es-pane" data-pane="examen" hidden><div class="cal-grid"><div class="cal-main"><section class="ccard" id="esExam"></section></div>
       <div class="cal-side"><section class="ccard" id="esExStats"></section>
@@ -359,7 +359,7 @@
         const sm=STP[m.id]||"",cards=d.c.map((c,i)=>({k:SRS.hash(c[1]+"|"+c[2]),st,f:c[1],b:c[2],t:c[0],deck:id,dn:m.n,m:+(sm[i]||0)}));
         const by={"":cards};["1","2","3"].forEach(n=>by[n]=cards.filter(c=>c.m&(1<<(n-1))));
         out.push({id,slug:m.id,name:m.n,group:"AnKing en español",ids:[id],all:cards,by,cards:()=>by[akStep],total:cards.length,
-          newLim:()=>{const l=st.meta().lim;return l!=null?l:20},revLim:()=>st.meta().rlim||200,store:st});
+          newLim:()=>SRS.lim(id,"n"),revLim:()=>SRS.lim(id,"r"),store:st});
       }
       return AK=out;
     }).catch(e=>{akErr=e&&e.message||"err";akP=null;return null});
@@ -384,7 +384,7 @@
         onStats:()=>{tab="stats";set(K.tab,tab);render()},onBack:()=>{akSel=null;render()},back:"Mazos AnKing"});return}
     rvKey="ak:list:"+akStep;SRS.css();
     const cnt=n=>AK.reduce((a,x)=>a+x.by[n].length,0),shown=AK.filter(x=>x.by[akStep].length);
-    box.innerHTML=`<div class="srs"${SRS.dark()?" data-dark":""}><div class="srs-top"><b>AnKing en español</b><button class="srs-tb" type="button" data-es="stats">Estadísticas</button></div>
+    box.innerHTML=`<div class="srs"${SRS.dark()?" data-dark":""}><div class="srs-top"><b>AnKing en español</b><button class="srs-tb" type="button" data-srs-opt="*" data-srs-name="Todos los mazos" title="Opciones de estudio (como Anki)">${SRS.GEAR}<span class="tx"> Opciones</span></button><button class="srs-tb" type="button" data-es="stats">Estadísticas</button></div>
       <div class="es-steps" role="group" aria-label="Step">${[["","Todas"],["1","Step 1"],["2","Step 2"],["3","Step 3"]].map(([v,l])=>`<button type="button" data-step="${v}" aria-pressed="${v===akStep}">${l}<small>${cnt(v).toLocaleString("es-MX")}</small></button>`).join("")}</div>
       <div style="padding:6px 8px 4px;overflow-x:auto">${SRS.deckList(shown)}</div>
       <p class="srs-k" style="text-align:center;padding:4px 10px 14px">Un mazo por sistema, con repaso estilo Anki (Otra vez, Difícil, Bien, Fácil). Su avance es aparte de tus tarjetas normales. Una tarjeta etiquetada para varios Steps sale en cada uno y su avance es el mismo.</p></div>`;
@@ -408,7 +408,7 @@
         const all=d.c.map(c=>({k:SRS.hash(c[1]+"|"+c[2]),st,f:c[1],b:c[2],t:c[0],deck:id,dn:nm}));
         const temas=[...new Set(all.map(c=>c.t))].sort((a,b)=>a.localeCompare(b,"es"));
         out.push({id,slug:m.id,name:m.n,group:"Ankis Dr. Leal",ids:[id],all,temas,cards:()=>llTema?all.filter(c=>c.t===llTema):all,total:all.length,
-          newLim:()=>{const l=st.meta().lim;return l!=null?l:20},revLim:()=>st.meta().rlim||200,store:st});
+          newLim:()=>SRS.lim(id,"n"),revLim:()=>SRS.lim(id,"r"),store:st});
       }
       return LL=out;
     }).catch(e=>{llErr=e&&e.message||"err";llP=null;return null});
@@ -434,19 +434,23 @@
         onStats:()=>{tab="stats";set(K.tab,tab);render()},onBack:()=>{llSel=null;render()},back:"Mazos Dr. Leal"});return}
     rvKey="ll:list:"+llTema;SRS.css();
     const shown=LL.filter(x=>x.cards().length),tot=LL.reduce((a,x)=>a+x.total,0);
-    box.innerHTML=`<div class="srs"${SRS.dark()?" data-dark":""}><div class="srs-top"><b>Ankis Dr. Leal</b><button class="srs-tb" type="button" data-es="stats">Estadísticas</button></div>
+    box.innerHTML=`<div class="srs"${SRS.dark()?" data-dark":""}><div class="srs-top"><b>Ankis Dr. Leal</b><button class="srs-tb" type="button" data-srs-opt="*" data-srs-name="Todos los mazos" title="Opciones de estudio (como Anki)">${SRS.GEAR}<span class="tx"> Opciones</span></button><button class="srs-tb" type="button" data-es="stats">Estadísticas</button></div>
       <div class="es-steps"><select id="esLlTema" aria-label="Tema" style="flex:1;min-width:0;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 .86rem var(--f-display)">
         <option value="">Todos los temas (${tot.toLocaleString("es-MX")} tarjetas)</option>${LL.map(x=>`<optgroup label="${esc(x.name)}">${x.temas.map(t=>`<option value="${esc(t)}"${t===llTema?" selected":""}>${esc(t)}</option>`).join("")}</optgroup>`).join("")}</select></div>
       <div style="padding:6px 8px 4px;overflow-x:auto">${SRS.deckList(shown)}</div>
       <p class="srs-k" style="text-align:center;padding:4px 10px 14px">Un mazo por especialidad, con repaso estilo Anki. Elige un tema para estudiar solo ese. Su avance es aparte de tus tarjetas normales. Puedes apagarlas en Configuración → Estudio.</p></div>`;
     $("#esLlTema").onchange=ev=>{llTema=ev.target.value;set("carrera-leal-tema",llTema);render()};
   }
+  /*opc1*/ /* Opciones de estudio como Anki (anki/srs.js): botón en Ajustes de Tarjetas y en Configuración; al cambiar, se redibuja */
+  document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-es-opt]");if(!b)return;ev.preventDefault();loadSRS().then(S=>S&&S.openOptions("*","Todos los mazos"))});
+  addEventListener("srs-opciones",()=>{const E=$("#estudio");if(E&&!E.hidden){DK=null;render();renderHero()}});
   /* interruptor en Configuración */
   function ajLeal(){
     const grid=document.querySelector("#ajustes .aj-grid");if(!grid||document.getElementById("ajLealSec"))return;
     const sec=document.createElement("section");sec.className="ccard aj";sec.id="ajLealSec";
     sec.innerHTML=`<h3><span class="aj-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="13" height="14" rx="2"/><path d="M7.5 6V4.5A1.5 1.5 0 0 1 9 3h10a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 1-1.5 1.5h-2.5"/></svg></span>Estudio</h3>
-      <label class="aj-sw"><span><b>Ankis Dr. Leal</b><small>11,140 tarjetas del ENARM en Estudio. Apagadas no aparecen y quedan solo Estudio normal y Modo AnKing. Tu avance no se borra.</small></span><input type="checkbox" id="ajLeal"><i></i></label>`;
+      <label class="aj-sw"><span><b>Ankis Dr. Leal</b><small>11,140 tarjetas del ENARM en Estudio. Apagadas no aparecen y quedan solo Estudio normal y Modo AnKing. Tu avance no se borra.</small></span><input type="checkbox" id="ajLeal"><i></i></label>
+      <div class="aj-sw" style="cursor:default"><span><b>Opciones de tarjetas (como Anki)</b><small>Nuevas por día, repasos máximos, pasos, orden de nuevas y repasos, sanguijuelas y avanzado, con la recomendación de cada ajuste. Para todos los mazos o uno por uno.</small></span><button class="cbtn" type="button" data-es-opt>Abrir</button></div>`;
     const after=grid.querySelector("#ptAj")||grid.querySelector("section");if(after)after.after(sec);else grid.prepend(sec);
     const cb=sec.querySelector("#ajLeal");cb.checked=lealOn();
     cb.addEventListener("change",()=>{set(KL,cb.checked?"1":"0");if(!cb.checked&&modo==="leal"){modo="normal";set(KM,modo);llSel=null;if(rv){rv.destroy();rv=null}rvKey=null}});
@@ -468,12 +472,12 @@
     if(rv){rv.destroy();rv=null}rvKey=key;box.innerHTML="";
     if(mat&&!d){box.innerHTML=`<h3>Tarjetas <small>${esc(mat)}</small></h3><p class="es-mut">Todavía no hay tarjetas de esta materia. Agrega las tuyas o créalas con IA.</p>`;return}
     if(!d){drawDecks(box);return}
-    rv=SRS.reviewer(box,{title:()=>d.name,cards:d.cards,ids:d.ids,newLim:d.newLim,revLim:d.revLim,setLim:o=>{setLim(o);renderHero()},
+    rv=SRS.reviewer(box,{title:()=>d.name,cards:d.cards,ids:d.ids,optId:d.id,newLim:d.newLim,revLim:d.revLim,setLim:o=>{setLim(o);renderHero()},
       onStats:()=>{tab="stats";set(K.tab,tab);render()},onBack:()=>{mat="";render()},back:"Mazos"});
   }
   function drawDecks(box){
     SRS.css();const ds=decks(),t=SRS.today(null);
-    box.innerHTML=`<div class="srs"${SRS.dark()?" data-dark":""}><div class="srs-top"><b>Mazos</b><button class="srs-tb" type="button" data-es="stats">Estadísticas</button></div>
+    box.innerHTML=`<div class="srs"${SRS.dark()?" data-dark":""}><div class="srs-top"><b>Mazos</b><button class="srs-tb" type="button" data-srs-opt="*" data-srs-name="Todos los mazos" title="Opciones de estudio (como Anki)">${SRS.GEAR}<span class="tx"> Opciones</span></button><button class="srs-tb" type="button" data-es="stats">Estadísticas</button></div>
       <div style="padding:6px 8px 4px;overflow-x:auto">${ds.length?SRS.deckList(ds):`<p class="es-mut">Todavía no hay tarjetas.</p>`}</div>
       <p class="srs-k" style="text-align:center;padding:4px 10px 14px">${t.n?`Hoy estudiaste ${t.n} tarjeta${t.n===1?"":"s"} en ${Math.max(1,Math.round(t.ms/6e4))} min.`:"Hoy aún no estudias."} Toca una materia para ver su resumen y estudiar. Funciona igual que Anki y comparte el avance con el botón «Tus tarjetas de Anki» de cada guía.</p></div>`;
   }
@@ -501,8 +505,8 @@
     $("#esMineC").addEventListener("click",ev=>{const d=ev.target.closest("[data-del]");if(!d)return;
       if(!d.classList.contains("warn")){d.classList.add("warn");d.textContent="¿Seguro?";return}
       saveList(K.cards,list(K.cards).filter(x=>x.id!==d.dataset.del));mineCards();render()});
-    $("#esNew").value=String(cfg().nuevas);
-    $("#esNew").addEventListener("change",ev=>{setLim({lim:+ev.target.value});if(rv){rv.destroy();rv=null;rvKey=null}render()});
+    if($("#esNew"))$("#esNew").value=String(cfg().nuevas);
+    if($("#esNew"))$("#esNew").addEventListener("change",ev=>{setLim({lim:+ev.target.value});if(rv){rv.destroy();rv=null;rvKey=null}render()});
     $("#esIA").addEventListener("submit",ev=>{ev.preventDefault();genIA(ev.target)});
     mineCards();
   }

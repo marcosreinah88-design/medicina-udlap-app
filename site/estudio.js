@@ -36,18 +36,24 @@
   /*dep1*/ /* depuración de Estudio normal: estudio-depuracion.json retira, corrige y enriquece tarjetas del banco (ids = almacén|llave como en srs.js) */
   function depurar(D){
     const R=new Set(D.r||[]),E=D.e||{},A=D.a||{},h=s=>{let x=5381;for(let i=0;i<s.length;i++)x=(x*33^s.charCodeAt(i))>>>0;return x.toString(36)};
-    const seen=new Map(),keep=[];
+    const seen=new Map(),keep=[],U=depDec();/*dep2*/
     for(const c of BANK.c){
       const an=c.src==="anki"&&String(c.gid).startsWith("anki-");
       let id=an?c.gid.slice(5)+"|"+h(c.f+"|"+c.b):"repaso|"+c.id;
       const n=(seen.get(id)||0)+1;seen.set(id,n);if(n>1)id+="#"+n;
       if(R.has(id))continue;
+      const u=U[id];if(u&&u.s==="retirar")continue;
       const e=E[id],a=A[id];
       if(e||a){if(an)c.k0=h(c.f+"|"+c.b);/* el avance sigue ligado al texto original */
         if(e&&e[0])c.f=e[0];if(e&&e[1])c.b=e[1];if(a&&a.length)c.b+=" · "+a.join(" · ");c.dep=1}
+      if(u&&(u.s==="aplicar"||u.s==="editar")&&Array.isArray(u.e)){if(an&&!c.k0)c.k0=h(c.f+"|"+c.b);if(u.e[0])c.f=String(u.e[0]);if(u.e[1])c.b=String(u.e[1]);c.dep=1}
       keep.push(c)}
     BANK.depN=BANK.c.length-keep.length;BANK.c=keep;
   }
+  /* tus decisiones de la «Revisión manual» (depuracion.js); al cambiar una, el banco se vuelve a armar */
+  const depDec=()=>{const v=J("carrera-depuracion-dec",null);return v&&v.d&&typeof v.d==="object"?v.d:{}};
+  window.__depLive=1;addEventListener("depuracion-dec",()=>{if(!BANK)return;BANK=null;bankP=null;DK=null;try{SIX=null}catch(_){}
+    loadBank().then(()=>{if(!$("#estudio").hidden&&tab!=="depuracion")render()})});
   function loadBank(){
     if(BANK)return Promise.resolve(BANK);
     if(!bankP)bankP=fetch("estudio-banco.json",{cache:"force-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(b=>{

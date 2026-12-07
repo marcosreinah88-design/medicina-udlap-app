@@ -79,6 +79,7 @@
       /* examen de Gastro dx/cl/tx: por pregunta gana la respuesta más reciente; «borrar mi progreso» (z) descarta lo anterior */
       if(k==="examen-gastro-dxtx-mem-v1"&&a&&b&&!Array.isArray(a)&&!Array.isArray(b)){const z=Math.max(a.z||0,b.z||0),p={};for(const id of new Set([...Object.keys(a.p||{}),...Object.keys(b.p||{})])){const e=newer((a.p||{})[id],(b.p||{})[id]);if(e&&(e.u||0)>=z)p[id]=e}return JSON.stringify(Object.assign({},b,a,{p},z?{z}:{}))}
       /* tarjetas repetidas que revisas: por decisión gana la más reciente (deshacer = s:"x", no se revive) */
+      if(k==="carrera-depuracion-dec"&&a&&b&&a.d&&b.d){const d=Object.assign({},b.d);for(const id in a.d){const x=a.d[id],y=d[id];if(!y||(x&&(x.t||0)>=(y.t||0)))d[id]=x}return JSON.stringify(Object.assign({},b,a,{d}))}
       if(k==="carrera-repetidas-dec"&&a&&b&&a.d&&b.d){const d=Object.assign({},b.d);for(const id in a.d){const x=a.d[id],y=d[id];if(!y||(x&&(x.t||0)>=(y.t||0)))d[id]=x}return JSON.stringify(Object.assign({},b,a,{d}))}
       /* con base: lo que estaba en la base y uno de los dos aparatos borró, se queda borrado */
       const ids=v=>new Set((Array.isArray(v)?v:[]).filter(e=>e&&e.id!=null).map(e=>e.id));

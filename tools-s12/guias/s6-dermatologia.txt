@@ -6,10 +6,10 @@
 @codigo DER
 @color #b4533c
 @icon salud
-@sub Anatomía de la piel · Lesiones elementales · Cómo describir una dermatosis · Síndromes reaccionales · Eritematoescamosas · Farmacodermias · Micosis · Verrugas · Ectoparasitosis · Cáncer de piel
-@desc Tus apuntes de Dermatología: anatomía y fisiología de la piel, lesiones elementales primarias y secundarias, cómo describir una dermatosis (plantilla de 17 pasos), síndromes reaccionales (urticaria, prurigo, dermatitis, eritema polimorfo, eritema nodoso, púrpura), micosis superficiales, verrugas por VPH, ectoparasitosis y melanoma, con esquemas propios, tarjetas y examen. Los temas del temario sin apuntes legibles se completaron y van marcados con †.
-@nota Fuente: tus apuntes de Dermatología (clase del 16 de enero, NOTAS, tablas de lesiones, plantilla de morfología, micosis, verrugas, ectoparasitosis, melanoma). **Corrección** = estaba mal en tus apuntes; † = no venía en tus apuntes y se agregó para completar el tema (los PDF escaneados de la materia aún no tienen texto legible). Esquemas propios dibujados para esta guía.
-@kw dermatologia piel epidermis dermis hipodermis queratinocitos melanocitos langerhans merkel fototipos lesiones elementales macula parche papula placa nodulo vesicula ampolla pustula roncha habon costra escama erosion ulcera liquenificacion cicatriz sindromes reaccionales urticaria angioedema prurigo dermatitis eccema atopica contacto panal eritrodermia eritema polimorfo multiforme nodoso purpura vasculitis pitiriasis rosada psoriasis lupus cutaneo liquen plano farmacodermias stevens johnson necrolisis epidermica toxica dress pega eritema fijo pigmentado micosis tiña tinea pedis unguium corporis capitis versicolor candidiasis onicomicosis dermatofitos verrugas vph papiloma condiloma pediculosis escabiasis sarna miasis larva migrans leishmaniasis ectoparasitos permetrina ivermectina carcinoma basocelular espinocelular melanoma abcde breslow clark dermatoscopia biopsia
+@sub Anatomía de la piel · Lesiones elementales · Cómo describir una dermatosis · Síndromes reaccionales · Dermatitis · Eritematoescamosas · Psoriasis · Farmacodermias · Acné · Rosácea · Micosis · Verrugas · Ectoparasitosis · Cáncer de piel
+@desc Tus apuntes de Dermatología: anatomía y fisiología de la piel, lesiones elementales, cómo describir una dermatosis (plantilla de 17 pasos), síndromes reaccionales (urticaria, prurigo, eritema polimorfo, eritema nudoso, púrpura), dermatitis y eritrodermia, pitiriasis rosada y dermatitis seborreica, psoriasis con PASI y biológicos, farmacodermias (eritema fijo, Stevens-Johnson y NET), acné, rosácea, micosis, verrugas, ectoparasitosis y cáncer de piel, con fotos clínicas de licencia libre, esquemas propios, tarjetas y examen. Lo que no venía en tus apuntes va marcado con †.
+@nota Fuente: tus apuntes de Dermatología (clase del 16 de enero, NOTAS, tablas de lesiones, plantilla de morfología, micosis, verrugas, ectoparasitosis) y los PDF escaneados Derma parte 1-3 y Melanoma (transcritos). **Corrección** = estaba mal en tus apuntes o en la transcripción; † = no venía en tus apuntes y se agregó para completar el tema. Fotos clínicas de OpenStax (CC BY 4.0, varias de CDC y NCI, dominio público) y esquemas propios dibujados para esta guía.
+@kw dermatologia piel epidermis dermis hipodermis queratinocitos melanocitos langerhans merkel fototipos lesiones elementales macula parche papula placa nodulo vesicula ampolla pustula roncha habon costra escama erosion ulcera liquenificacion cicatriz sindromes reaccionales urticaria angioedema prurigo dermatitis eccema atopica contacto panal eritrodermia eritema polimorfo multiforme nodoso purpura vasculitis pitiriasis rosada psoriasis lupus cutaneo liquen plano farmacodermias stevens johnson necrolisis epidermica toxica dress pega eritema fijo pigmentado micosis tiña tinea pedis unguium corporis capitis versicolor candidiasis onicomicosis dermatofitos verrugas vph papiloma condiloma pediculosis escabiasis sarna miasis larva migrans leishmaniasis ectoparasitos permetrina ivermectina carcinoma basocelular espinocelular melanoma abcde breslow clark dermatoscopia biopsia acne comedon isotretinoina adapaleno peroxido benzoilo conglobata fulminans rosacea rinofima demodex ivermectina metronidazol azelaico rosco dermatitis seborreica malassezia costra leche pitiriasis rosada gibert medallon heraldico pasi calcipotriol metotrexato biologicos adalimumab secukinumab ustekinumab artritis psoriasica brocq auspitz scorten abcd10 alden clark lentigo maligno
 
 # Anatomía y fisiología de la piel
 > La piel es el órgano más extenso del cuerpo, con múltiples funciones y reflejo de muchos padecimientos. Aquí van sus capas, sus células y sus anexos.
@@ -139,6 +139,7 @@ Q ¿Qué glándula tiene secreción holocrina? :: *Sebácea :: Sudorípara ecrin
 | Gris o azul ¦ Nevo azul, nevo de Ota, mancha mongólica, liquen plano pigmentado, depósito (tatuaje)
 | Café ¦ Melasma, lentigo, melanoma, dermopatía diabética, nevo spillus, mancha café con leche
 | Blanco ¦ Vitíligo, leucoderma, piebaldismo, pitiriasis alba, verruga plana, hipomelanosis
+^ vitiligo.webp :: Vitíligo: parches acrómicos (sin pigmento) en la piel cabelluda y el cuello; mancha pigmentaria. :: OpenStax Anatomy and Physiology (CC BY 4.0), foto de Klaus D. Peter
 ## Pápula, placa y nódulo
 - **Pápula:** levantamiento firme, sólido, <1 cm; evolución subaguda; no deja cicatriz; histología: infiltrado de linfocitos y otras células inflamatorias en dermis superficial. Pueden ser inflamatorias o por **depósito** (xantomas, calcinosis, amiloide). Formas: sésiles, pediculadas, en cúpula, filiformes, mamelonadas, acuminadas (cónicas), umbilicadas.
 - **Placa:** elevada, >1 cm; confluencia de pápulas o de dos lesiones primarias; puede tener costras o escamas (psoriasis, liquen simple, morfea, cicatriz hipertrófica).
@@ -146,6 +147,7 @@ Q ¿Qué glándula tiene secreción holocrina? :: *Sebácea :: Sudorípara ecrin
 - **Goma:** nódulo que se **reblandece y se abre al exterior** (licuefacción, evolución crónica): esporotricosis, sífilis tardía, tuberculosis.
 - **Nudosidad:** nódulo **profundo** (hipodermis), **doloroso y duro**; se palpa más de lo que se ve; ataque vascular y depósito de polimorfonucleares y linfocitos; no deja huella superficial, pero sí histológica. Es una **paniculitis** (inflamación del panículo adiposo): el **eritema nudoso** (95 % pretibial).
 - **Queloides:** cicatrices que sobrepasan los bordes de la herida quirúrgica.
+^ esporotricosis.webp :: Esporotricosis linfocutánea: nódulos que se reblandecen y se abren al exterior (gomas) siguiendo el trayecto linfático del antebrazo. :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo de Elisa Self
 ## Roncha o habón
 - Lesión **sólida, superficial, mal definida y fugaz** (desaparece en 24-48 h; en la urticaria <24 h), sin cicatriz; edema vasomotor de la dermis; **centro pálido y borde eritematoso**; aspecto redondo, espiral, irregular o con pseudópodos. Sin cambios en la superficie.
 - Es la lesión de la **urticaria**.
@@ -154,8 +156,9 @@ Q ¿Qué glándula tiene secreción holocrina? :: *Sebácea :: Sudorípara ecrin
 | Vesícula ¦ <1 cm ¦ Líquido seroso o hemorrágico ¦ «Ampolla pequeña»; epidérmica o subcórnea; pared flácida o de poca tensión; puede volverse pústula, enlodarse o erosionarse
 | Ampolla (bula, flictena) ¦ >1 cm ¦ Líquido seroso o hemorrágico ¦ Intraepidérmica o subepidérmica; pared tensa o poco tensa; su ruptura origina erosiones y costras melicéricas
 | Pústula ¦ <1 cm ¦ Pus (séptico o estéril) ¦ Subcórneas; al romperse no deja cicatriz salvo que sean voluminosas
+^ vesiculas-zoster.webp :: Vesículas: lesiones elevadas de <1 cm con líquido claro, aquí agrupadas sobre base eritematosa (herpes zóster). :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo de CDC (dominio público)
 ## Secundarias: costra, escama y escara
-- **Costra:** exudado que **seca al aire**. Hemática (por rascado), sanguínea (traumatismo), **melicérica** (exudado seroso o purulento, amarillenta, «color miel»). Lineales (rascado) o redondas (ampollas, vesículas). Puede contener bacterias (normalmente *Staphylococcus*).
+- **Costra:** exudado que **seca al aire**. Hemática (por rascado), sanguínea (traumatismo), **melicérica** (exudado seroso o purulento, amarillenta, «color miel»). Lineales (rascado) o redondas (ampollas, vesículas). Puede contener bacterias (normalmente Staphylococcus).
 - **Escama:** acumulación visible de queratina del estrato córneo que se desprende en bloque.
 | Tipo de escama ¦ Ejemplo
 | Plateada (micácea) ¦ Psoriasis
@@ -166,6 +169,8 @@ Q ¿Qué glándula tiene secreción holocrina? :: *Sebácea :: Sudorípara ecrin
 | Collarete ¦ Escama fina blanca en el borde de una lesión inflamatoria o proceso infeccioso en resolución (p. ej., pitiriasis rosada)
 - Otros apellidos de la escama: craquelé, ictiosiforme, lamelar, folicular, pitiriasiforme, seborreica, exfoliativa.
 - **Escara:** caída en bloque de una parte **muerta, necrosada**, de la piel; siempre deja ulceración (gangrena, úlceras de decúbito, fenómeno de Lucio).
+^ impetigo.webp :: Costras melicéricas del impétigo: exudado seco amarillo, «color miel», alrededor de la boca. :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo de la FDA (dominio público)
+^ escara.webp :: Escara: placa negra de tejido necrosado que cae en bloque y deja úlcera (aquí, ántrax cutáneo). :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo de CDC (dominio público)
 ## Erosión, excoriación, fisura y úlcera
 | Lesión ¦ Qué es
 | Exfoliación ¦ División de la queratina epidérmica en escamas u hojas
@@ -211,7 +216,7 @@ Q ¿Qué glándula tiene secreción holocrina? :: *Sebácea :: Sudorípara ecrin
 | Violáceo ¦ Liquen plano, púrpura
 | Amarillento ¦ Xantomas, costras de impétigo (doradas)
 | Nacarado (perlado) ¦ Típico de tumores cutáneos (carcinoma basocelular)
-| Verde a verde-negro ¦ Infección por *Pseudomonas*
+| Verde a verde-negro ¦ Infección por Pseudomonas
 | Negro ¦ Melanoma, necrosis
 | Salmón ¦ Pitiriasis rubra pilaris
 ## Términos descriptivos adicionales
@@ -266,12 +271,12 @@ Q Húmeda, maloliente, en pliegues y mucosas: :: *Vegetación :: Verrugosidad ::
 - En el examen se pide: **morfología, agente probable, diagnóstico y tratamiento**. Lo más importante es la clínica.
 ## Métodos diagnósticos
 | Método ¦ Qué es y para qué sirve
-| Raspado y examen directo ¦ Se raspa, se fija y se ve al microscopio: **pseudohifas** (*Candida*), **hifas** (filamentos: dermatofitos) y *Malassezia* (hifas cortas y esporas: «espagueti con albóndigas»)
+| Raspado y examen directo ¦ Se raspa, se fija y se ve al microscopio: **pseudohifas** (Candida), **hifas** (filamentos: dermatofitos) y Malassezia (hifas cortas y esporas: «espagueti con albóndigas»)
 | Intradermorreacciones ¦ Miden el contacto previo: **PPD o Mantoux** (tuberculosis; es de tamizaje, no diagnóstico; positiva con induración ≥5 mm), **Montenegro** (leishmania), esporotricina (esporotricosis) y **Mitsuda** (lepra, la más rara)
 | Pruebas de parche ¦ Poco empleadas, útiles en casos específicos (dermatitis de contacto): serie estándar con alérgenos o sustancias; **se leen a los 2 y 3 días**
 | Dermatoscopia ¦ El dermatoscopio aumenta la visibilidad diagnóstica de lesiones melanocíticas y no melanocíticas, con criterios diagnósticos
 | Biopsia de piel ¦ Excisional (total) o incisional (parcial, del borde o de un fragmento); sacabocado («punch») o huso; transmedial o radial. **No hay contraindicaciones** absolutas
-| † Luz de Wood ¦ Fluorescencia: azul-verde en tiña capitis por *Microsporum*, rosa coral en eritrasma, amarillo-verdoso en pitiriasis versicolor, blanco en vitíligo
+| † Luz de Wood ¦ Fluorescencia: azul-verde en tiña capitis por Microsporum, rosa coral en eritrasma, amarillo-verdoso en pitiriasis versicolor, blanco en vitíligo
 ! **Corrección:** en tus apuntes el Mantoux «es positivo con más de 5 ml»; se mide la **induración en milímetros** (≥5 mm en inmunodeprimidos y contactos).
 + Dónde biopsiar: en una úlcera grande (de pénfigo) se toma de un **borde**, para tener piel sana y con la patología.
 ## La plantilla de 17 pasos
@@ -317,11 +322,13 @@ Q Húmeda, maloliente, en pliegues y mucosas: :: *Vegetación :: Verrugosidad ::
 | Intertriginoso ¦ Pliegues con fricción piel con piel (axilas, ingles, bajo las mamas) ¦ Candidiasis, intertrigo, psoriasis inversa
 | Lineal ¦ En línea ¦ Fenómeno de Köbner
 | Agrupadas / herpetiformes ¦ En grupos o racimos de pápulas y vesículas ¦ Herpes simple
-| Esporotricoide ¦ Sigue trayectos linfáticos ¦ Esporotricosis, *M. marinum*
+| Esporotricoide ¦ Sigue trayectos linfáticos ¦ Esporotricosis, M. marinum
 | Periorificial ¦ Alrededor de orificios ¦ Dermatitis periorificial
 | Segmentaria / líneas de Blaschko ¦ Mosaicismo ¦ Nevo epidérmico, liquen plano lineal
 | Universal ¦ Toda la superficie corporal ¦ Alopecia universal
 ~ Fenómeno de Köbner :: Lesiones inducidas por un estímulo físico (trauma, rascado, fricción, quemadura solar). Típico de psoriasis, liquen plano y vitíligo.
+^ zoster-dermatoma.webp :: Distribución metamérica: las vesículas del herpes zóster siguen un dermatoma del cuello y no cruzan la línea media. :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo de NIAID
+^ patrones-distribucion.svg :: Seis patrones de distribución que orientan el diagnóstico: árbol de Navidad, extensoras, pliegues, fotoexpuesta, metamérica y acral. :: Esquema propio (SVG) para esta guía
 ## Descriptivas de forma y de palpación
 | Forma (de arriba) ¦ Descripción ¦ Ejemplo
 | Bien o mal definido ¦ Claridad de los bordes ¦ Psoriasis (bien); dermatitis atópica (mal)
@@ -354,7 +361,7 @@ Q Húmeda, maloliente, en pliegues y mucosas: :: *Vegetación :: Verrugosidad ::
 | Negro ¦ Melanoma, necrosis
 | Marrón ¦ Nevo melanocítico compuesto, café con leche, melasma
 | Dorado ¦ Costras serosas de impétigo
-| Verde a verde-negro ¦ Infección por *Pseudomonas*
+| Verde a verde-negro ¦ Infección por Pseudomonas
 | Rosa ¦ Pitiriasis rosada, erupción medicamentosa, carcinoma basocelular
 | Rojo ¦ Granuloma piógeno, erisipela
 | Violeta ¦ Liquen plano, púrpura
@@ -362,7 +369,7 @@ Q Húmeda, maloliente, en pliegues y mucosas: :: *Vegetación :: Verrugosidad ::
 | Amarillo ¦ Xantomas
 | Gris pizarra ¦ Eritema discrómico perstans
 | Luz de Wood ¦ Ejemplo
-| Azul-verde o amarillo-verde ¦ Tiña capitis (*Microsporum*)
+| Azul-verde o amarillo-verde ¦ Tiña capitis (Microsporum)
 | Rosa coral ¦ Eritrasma
 | Amarillo-verdoso ¦ Pitiriasis (tiña) versicolor
 | Blanco ¦ Vitíligo bien desarrollado
@@ -376,7 +383,7 @@ Q Húmeda, maloliente, en pliegues y mucosas: :: *Vegetación :: Verrugosidad ::
 ? Forma policíclica :: Varios arcos que se unen; lupus cutáneo subagudo.
 ? Forma serpiginosa :: Trayecto ondulante; larva migrans cutánea.
 ? Forma en diana (targetoide) :: Anillos concéntricos; eritema multiforme.
-? ¿Qué mide la prueba de Mantoux (PPD)? :: Contacto previo con *M. tuberculosis*; es de tamizaje, no diagnóstica.
+? ¿Qué mide la prueba de Mantoux (PPD)? :: Contacto previo con M. tuberculosis; es de tamizaje, no diagnóstica.
 ? ¿Para qué sirve la prueba de Montenegro? :: Leishmaniasis.
 ? ¿Cuándo se leen las pruebas de parche? :: A los 2 y 3 días.
 ? Biopsia incisional vs excisional :: Incisional: se quita solo una parte (borde o fragmento); excisional: se extirpa toda la lesión.
@@ -386,13 +393,13 @@ Q Placas en codos y rodillas se describen como distribución… :: *Extensora ::
 Q Lesión con trayecto ondulado que avanza 1-2 cm/día: :: *Serpiginosa :: Anular :: Poligonal :: Geométrica || Típica de larva migrans cutánea.
 Q Lesiones nuevas que aparecen sobre una línea de rascado: :: *Fenómeno de Köbner :: Signo de Auspitz :: Diana :: Collarete || Köbner es isomorfismo por estímulo físico.
 Q ¿Cuál es el estudio más importante en dermatología? :: *El examen visual (morfología y topografía) :: La biopsia :: El cultivo :: La dermatoscopia || Da 70-80 % del diagnóstico.
-Q Para buscar contacto previo con *Leishmania* se usa: :: *Intradermorreacción de Montenegro :: PPD :: Mitsuda :: Esporotricina || Montenegro = leishmania; PPD = TB; Mitsuda = lepra.
+Q Para buscar contacto previo con Leishmania se usa: :: *Intradermorreacción de Montenegro :: PPD :: Mitsuda :: Esporotricina || Montenegro = leishmania; PPD = TB; Mitsuda = lepra.
 Q La luz de Wood da coloración rosa coral en: :: *Eritrasma :: Pitiriasis versicolor :: Tiña capitis :: Vitíligo || Eritrasma: rosa coral; versicolor: amarillo-verdoso.
 Q En el paso 10 de la plantilla se describe la… :: *Consistencia :: Superficie :: Temperatura :: Sensibilidad || 9 contenido, 10 consistencia, 11 temperatura, 12 sensibilidad.
 Q Vesículas y pústulas que evolucionan a costras amarillentas en mejillas, perinasal y perioral sugieren: :: *Impétigo (costras melicéricas) :: Psoriasis :: Pitiriasis rosada :: Lupus discoide || Es el ejemplo de tu plantilla: costra melicérica periorificial.
 
 # Síndromes reaccionales
-> Son patrones de respuesta de la piel, independientes del agresor: diagnósticos que comparten rasgos morfológicos. Dan una lista de diagnóstico diferencial y sirven cuando no hay forma, configuración o distribución característica; también guían el tratamiento.
+> Son patrones de respuesta de la piel, independientes del agresor: diagnósticos que comparten rasgos morfológicos. Dan una lista de diagnóstico diferencial y sirven cuando no hay forma, configuración o distribución característica; también guían el tratamiento. Las dermatitis y la eritrodermia tienen su propio tema.
 ## Qué son y cuáles hay
 | Síndrome reaccional ¦ Lesión que lo define ¦ Causas frecuentes
 | Urticaria ¦ Ronchas de distintos tamaños; predomina el prurito ¦ Medicamentos, alimentos, emociones, agentes físicos
@@ -402,92 +409,113 @@ Q Vesículas y pústulas que evolucionan a costras amarillentas en mejillas, per
 | Eritema polimorfo ¦ Manchas eritematosas en «tiro al blanco» (pápulas, vesículas, ampollas) ¦ Infecciones y medicamentos
 | Eritema nudoso ¦ Nudosidades en extremidades inferiores, con fiebre, artralgias y anorexia ¦ Lepra, coccidioidomicosis, enfermedades autoinmunes
 | Púrpura ¦ Manchas eritemato-violáceas que no desaparecen a la presión ¦ Infecciones, medicamentos, procesos inmunológicos
-| Eritrodermia ¦ Eritema generalizado de >80 % de la superficie corporal ¦ Medicamentos, dermatitis atópica, psoriasis, paraneoplásica, idiopática
+| Eritrodermia ¦ Eritema generalizado de >80 % de la superficie corporal ¦ Medicamentos, dermatitis atópica, psoriasis, linfomas, paraneoplásica, idiopática
 ## Urticaria: concepto y clasificación
+^ apuntes-urticaria-1.jpg :: Urticaria: placa de roncha eritematosa de bordes imprecisos en la espalda, edema palpebral y labial (angioedema) y ronchas lineales por dermografismo. :: Foto de los apuntes de Dermatología
 - Presencia de **ronchas**: levantamientos mal definidos de evolución en horas por **edema vasomotor transitorio** en la dermis; hay prurito. La roncha es fugaz (<24 h): su **carácter fugaz es patognomónico**.
-- Puede aparecer en cualquier topografía; edema de labios o párpados; aspecto de «piel de naranja»; eritema con bordes imprecisos. Los cuadros severos: **edema angioneurótico (angioedema)**.
-- Incidencia de **2-20 %** de la población; 3.ª década de la vida.
+- Puede aparecer en cualquier topografía; **edema de labios o párpados**; aspecto de «piel de naranja»; eritema con bordes imprecisos. Los cuadros severos: **edema angioneurótico (angioedema)**.
+- Incidencia de **2-20 %** de la población; pico en la **3.ª década** (alrededor de los 30 años).
 - **Clasificación por evolución:** aguda y **crónica (>6 semanas)**.
 - **Patogenia:** inmunológica en ~30 % (hipersensibilidad tipo I mediada por IgE); la **no inmunológica es la más común**, crónica y recidivante, secundaria a múltiples factores.
 | Mecanismo ¦ Ejemplos
-| Inmunológica (IgE) ¦ Alimentos (leche, huevo), veneno de hormigas, medicamentos (penicilina), transfusiones
+| Inmunológica (hipersensibilidad tipo I, IgE) ¦ Alimentos (leche, huevo), veneno de hormigas, medicamentos (penicilina), transfusiones
 | No inmunológica ¦ Químicos (alcohol, medio de contraste), medicamentos (morfina, codeína, vancomicina, tiamina), alimentos (fresas, pescados), urticarias físicas
 | Por complemento ¦ Alteraciones de la colágena vascular, enfermedad del suero, angioedema adquirido
 | Autoinmune ¦ Anticuerpos anti-IgE y anti-FcεRI
 | Desconocido ¦ Idiopática, infecciones, medicamentos, enfermedades tiroideas
-~ Urticarias físicas :: Dermografismo, colinérgica, adrenérgica, por presión, por calor, por frío, solar y acuagénica; también por contacto.
+~ Urticarias físicas :: Dermografismo, colinérgica, adrenérgica, por presión, por calor, por frío y solar (también acuagénica); además existen la urticaria por contacto, autoinmune, por infecciones, por medicamentos, por alimentos e idiopática.
+~ Dermografismo :: Ronchas lineales que aparecen donde se raspa o frota la piel: la urticaria física más común.
 + † El angioedema **hereditario** (déficit de inhibidor de C1) no produce prurito ni responde a antihistamínicos: se trata con inhibidor de C1 o icatibant.
-## Urticaria: diagnóstico y tratamiento
+## Urticaria: diagnóstico y tratamiento escalonado
 - **Aguda:** buscar infecciones, alimentos y medicamentos; tratamiento específico de la causa.
-- **Crónica:** BH, VSG, EGO y cultivos según la sospecha.
-= Escalera de tratamiento de la urticaria :: 1.ª línea: antihistamínico H1 de 2.ª generación diario → Subir la dosis (hasta 4 veces) o añadir un anti-H2 → 2.ª línea: corticoide corto de rescate, montelukast, colchicina, sulfasalazina → 3.ª línea: omalizumab
-| Antihistamínico H1 de 2.ª generación ¦ Dosis habitual
+- **Crónica:** BH, VSG, EGO y cultivos según la sospecha; **tratar la causa** si se encuentra.
+= Escalera de tratamiento de la urticaria :: 1.ª línea: antihistamínico H1 de 2.ª generación diario → Urticaria grave: H1 + antagonista H2 (también 1.ª línea) → Si no responde: subir el H1 hasta 4 veces la dosis → 2.ª línea: prednisona corta, montelukast o colchicina → Anticuerpo monoclonal: omalizumab SC
+| Antihistamínico H1 de 2.ª generación ¦ Dosis de tus apuntes
 | Cetirizina ¦ 10 mg una vez al día
 | Loratadina ¦ 10 mg una vez al día
 | Desloratadina ¦ 5 mg una vez al día
 | Levocetirizina ¦ 5 mg una vez al día
 | Fexofenadina ¦ 60-180 mg una vez al día
 | Rupatadina ¦ 10 mg una vez al día
-- **Primera línea:** antihistamínicos H1 de 2.ª generación (casi 40 % tiene remisión casi completa): reducen prurito, **aplanan y acortan** las ronchas y reducen su número; son seguros, de una dosis diaria y con pocas reacciones adversas. **No usar un antihistamínico sedante como monoterapia.**
+| Mizolastina ¦ 10 mg una vez al día
+| Acrivastina ¦ 8 mg tres veces al día
+| Bilastina ¦ 20 mg una vez al día
+- **Primera línea:** antihistamínicos H1 de 2.ª generación **diarios** (casi 40 % tiene remisión casi completa): reducen prurito, **aplanan y acortan** las ronchas y reducen su número; son seguros, de una dosis diaria y con pocas reacciones adversas. **No usar un antihistamínico sedante como monoterapia.**
 - Los clásicos (sedantes) se usan por la noche: clorfenamina 4 mg, hidroxicina 10-25 mg, difenhidramina 10-25 mg, doxepina 10-50 mg; interfieren con conducir y con la concentración.
-- Si no responde: **aumentar la dosis diaria hasta 4 veces** o añadir un anti-H2 (ranitidina 150 mg c/12 h, cimetidina 400 mg c/12 h; recomendada inicialmente ranitidina).
+- **Urticaria grave:** añadir un **anti-H2** al H1 (cimetidina 400 mg c/12 h o ranitidina 150 mg c/12 h; tus apuntes la ponen también como 1.ª línea). Si no responde, **aumentar la dosis diaria del H1 hasta 4 veces**.
 - **Mizolastina + eritromicina + ketoconazol = arritmias.**
 - **Embarazo:** ninguno es completamente seguro; loratadina y cetirizina (categoría B) son preferibles; evitar cerca del parto y en lactancia.
-| 2.ª línea (mala respuesta o complemento) ¦ Detalle
-| Prednisona 0.5 mg/kg/día ¦ Rescate en exacerbaciones graves (solo días); eficaz en todos los tipos pero **no modifica la evolución a largo plazo**; evitar tratamiento prolongado (rebote)
-| Adrenalina SC o IM ¦ Angioedema de faringe o anafilaxia; es el tratamiento de elección del choque anafiláctico
-| Montelukast 10 mg/día ¦ Urticaria sensible al ácido acetilsalicílico
-| Colchicina ¦ Infiltrados neutrofílicos en la biopsia o urticaria vasculítica
-| Sulfasalazina 2-4 g/día ¦ Urticaria retardada por presión
-- **3.ª línea: omalizumab (Xolair):** anticuerpo monoclonal humanizado anti-IgE: se une a la IgE libre y evita que se una a su receptor de alta afinidad en basófilos y mastocitos. La dosis se calcula con el **peso** y la **IgE basal**; vía **subcutánea**; presentación de 150 mg en polvo con ampolleta de 2 mL. († En urticaria crónica se usa 150-300 mg SC cada 4 semanas.)
+| 2.ª línea (mala respuesta o complemento) ¦ Dosis y uso
+| Prednisona ¦ 0.5 mg/kg/día VO, solo días de rescate en exacerbaciones; **no modifica la evolución a largo plazo**; evitar tratamiento prolongado (rebote)
+| Montelukast (antileucotrieno) ¦ 10 mg/día VO; urticaria sensible al ácido acetilsalicílico
+| Colchicina (inhibe al neutrófilo) ¦ 0.5-1.8 mg/día VO; infiltrados neutrofílicos en la biopsia o urticaria vasculítica
+| Sulfasalazina ¦ 2-4 g/día; urticaria retardada por presión
+| Adrenalina SC o IM ¦ Angioedema de faringe o anafilaxia: tratamiento de elección del choque anafiláctico
+- **Omalizumab (Xolair):** anticuerpo monoclonal humanizado anti-IgE, **subcutáneo**: se une a la IgE libre y evita que se una a su receptor de alta afinidad en basófilos y mastocitos. La dosis se calcula con el **peso** y la **IgE basal**; presentación de 150 mg en polvo con ampolleta de 2 mL. († En urticaria crónica se usa 150-300 mg SC cada 4 semanas.)
+% 6 semanas :: Límite entre urticaria aguda y crónica
+% <24 h :: Lo que dura cada roncha (fugaz)
+% ×4 :: Lo más que se sube la dosis del antihistamínico H1
 ## Prurigo
-- Síndrome reaccional con **pápulas pruriginosas** que progresan a **costras hemáticas** o liquenificación; a veces también ronchas y ampollas. Puede ser diseminado o localizado (según la causa); se puede **impetiginizar** (pústulas y costras melicéricas). Agudos y crónicos, del niño y del adulto.
-- Causas: alimentos, medicamentos, radiación lumínica (prurigo solar o actínico), insectos, diabetes, linfomas, parasitosis intestinal.
-- **Prurigo por insectos** (*Cimex lectularius* y otros): la variedad más frecuente, sobre todo en niños (28 % de la patología cutánea infantil; 1-7 años). Topografía: tronco por ambas caras, sobre todo regiones **cubiertas** (insectos rastreros) o **no cubiertas** (voladores). Morfología: **ronchas, pápulas y costras hemáticas, «de dos en dos o de tres en tres»**, diseminadas; es respuesta de hipersensibilidad; prurito e insomnio.
+^ apuntes-prurigo-1.jpg :: Prurigo: pápulas con costras hemáticas por rascado en el tronco (izquierda y centro) y ampolla tensa en un pie (derecha). :: Foto de los apuntes de Dermatología
+- Síndrome reaccional con **pápulas pruriginosas** que progresan a **costras hemáticas** o liquenificación; a veces también ronchas y ampollas. Topografía variable: diseminado o localizado (según la causa); se puede **impetiginizar** (pústulas y costras melicéricas). Agudos y crónicos, del niño y del adulto.
+| Causas del prurigo (tus apuntes) ¦ Ejemplos
+| Externas ¦ Picadura de insectos, radiaciones lumínicas (prurigo solar o actínico), medicamentos, alimentos
+| Internas ¦ Diabetes, linfomas, parasitosis intestinal, neuropático, senil, otras dermatosis
+- **Prurigo por insectos** (Cimex lectularius, la chinche de cama, y otros): la variedad más frecuente, sobre todo en niños (28 % de la patología cutánea infantil; **1-7 años**). Topografía: **tronco por ambas caras**, sobre todo regiones **cubiertas** (insectos rastreros) o **no cubiertas** (voladores). Morfología: **ronchas, pápulas y costras hemáticas, «de dos en dos o de tres en tres»**; es respuesta de hipersensibilidad; prurito e insomnio.
 - **Diagnóstico clínico:** no se necesitan laboratorios ni pruebas de alergia.
-- **Tratamiento:** impedir los piquetes (calamina u óxido de zinc), antihistamínicos según la edad, corticoides tópicos, aseo de habitaciones e insecticidas. En otros prurigos, tratar la causa hace desaparecer las lesiones.
-## Dermatitis y eccema
-- Cuadro inflamatorio con dos aspectos: el **lloroso o agudo (eccema)**: eritema, vesículo-ampollas y costras melicéricas; y el **crónico, seco**: predomina la **liquenificación**.
-- Es el **síndrome reaccional más frecuente**. Diagnósticos nosológicos: por contacto, solar, por medicamentos, neurodermatitis, seborreica, microbiana.
-- **Dermatitis por contacto:** enfermedad **iatrogénica** clásica; estado inflamatorio reaccional por aplicación directa de «contactantes» (alérgenos per se o haptenos). Mecanismo: **irritantes primarios** o **sensibilizantes**.
-- Aguda: en el sitio de aplicación, eccema (eritema, vesículas, costras melicéricas y hemáticas, sin límites precisos, pruriginosa). Crónica: liquenificación y costras en placas mejor definidas. Son comunes las **ides** (lesiones a distancia).
-- **Diagnóstico:** pruebas de parche; clínica, poco tiempo de evolución + ides + prurito + interrogatorio preciso.
-= Tratamiento de la dermatitis por contacto :: Evitar el contactante, pomadas y remedios caseros → Si hay eccema: secante (agua de manzanilla) hasta que seque y se desprenda la costra melicérica → Pastas inertes de óxido de zinc o calamina → Si hay liquenificación: fomentos con agua de sal o almidón ± antihistamínico → Corticoide tópico (en tus apuntes, solo en caso por irritante primario)
-! † Hoy los corticoides tópicos también se usan en la dermatitis alérgica por contacto; la medida central es evitar el alérgeno.
-- **Dermatitis del pañal** («amoniacal»): lactantes, niños y adultos con pañal. Intenso eritema, pápulas, vesículas, erosiones, fisuras y escamas; zonas extensas mal limitadas con ardor y prurito. Complicaciones: dermatitis por contacto, impétigo, candidiasis. Tratamiento: baños de asiento con soluciones ácidas (ácido láctico, bórico, vinagre blanco), pasta o pomada de óxido de zinc, bálsamo reepitelizante; si hay candidosis, miconazol o ketoconazol en crema; eliminar el hule o los pañales desechables; **contraindicado el esteroide tópico** (según tus apuntes).
-- **Dermatitis atópica:** dermatosis inflamatoria crónica con **prurito intenso** y piel xerótica, con brotes de eccema; etiología genética y ambiental; criterios de **Hanifin y Rajka**.
-| Etapa ¦ Edad ¦ Topografía
-| Lactante ¦ Primeros meses hasta 2 años ¦ Cara, frente, mejillas, mentón (**respeta la región centrofacial**)
-| Escolar ¦ 2 a 12 años ¦ Pliegues: cuello, cara interna de codos, fosas poplíteas, ingles
-| Juvenil y adulto ¦ Después de los 12 años ¦ Párpados, labios, dorso de manos
-- † Tratamiento de la atópica: emolientes diarios, corticoides tópicos o inhibidores de calcineurina en los brotes, antihistamínicos si hay prurito nocturno; en graves, dupilumab o inmunosupresores.
-- **Eritrodermia (dermatitis exfoliativa):** eritema de **>80 % de la superficie corporal**, húmeda o seca. Causas: psoriasis, dermatitis atópica, linfomas, medicamentos. Piel acartonada y estirada (ectropión, boca entreabierta), maceración o eccema, exfoliación en escama fina, **prurito cardinal**; fiebre, escalofríos y taquicardia. Tratamiento según el desencadenante y medidas generales. Es la fase más aguda de las dermatitis y tiene muchos diagnósticos diferenciales.
-## Eritema polimorfo (multiforme)
-- Enfermedad **aguda que remite espontáneamente (2-4 semanas)**: aparición repentina de manchas eritematosas o pápulas fijas **simétricas**; algunas evolucionan a lesiones **«en diana»** típicas (también vesículas, ampollas y placas urticariformes).
-- Adultos jóvenes (25-30 años), más en hombres; 75 % <45 años; raro en la infancia.
-- **Causas:** **infecciones en ~90 %** (VHS-1 y 2 sobre todo; también VVZ, adenovirus, EBV, CMV, hepatitis, Coxsackie, parvovirus B19, VIH; *Mycoplasma pneumoniae*, *Chlamydophila psittaci*, *Salmonella*, *M. tuberculosis*; *Histoplasma* y dermatofitos). Fármacos (inusual): AINE, sulfamidas, antiepilépticos, aminopenicilinas, alopurinol. Otros: hiedra, enfermedad inflamatoria intestinal, lupus (síndrome de Rowell), enfermedad de Behçet.
+= Tratamiento del prurigo por insectos :: Impedir los piquetes: calamina u óxido de zinc → Antihistamínicos según la edad → Corticoides tópicos → Aseo de habitaciones e insecticidas → Tratar la causa (en otros prurigos, al quitarla desaparecen las lesiones)
+## Eritema polimorfo (multiforme): causas y clasificación
+- Enfermedad **aguda que remite espontáneamente (2-4 semanas; tus apuntes: ~2 semanas, sin secuelas)**: aparición repentina de manchas eritematosas o pápulas fijas **simétricas**; algunas evolucionan a lesiones **«en diana»** típicas (también vesículas, ampollas y placas urticariformes).
+- **Adultos jóvenes (20-30 años)**, más en hombres; 75 % <45 años; raro en la infancia.
+- **Causas:** **infecciones en ~90 %** (VHS-1 y 2 sobre todo; también CMV, parapoxvirus, adenovirus, VIH, virus de hepatitis, VVZ, virus de Epstein-Barr, vacunas, Coxsackie, parvovirus B19; Mycoplasma pneumoniae, Salmonella, Chlamydophila psittaci, M. tuberculosis; dermatofitos e Histoplasma). Fármacos (inusual): AINE, sulfamidas, antiepilépticos (fenitoína), antibióticos (penicilina), alopurinol. Otros: veneno de hiedra, enfermedad inflamatoria intestinal, lupus (síndrome de Rowell), enfermedad de Behçet.
+- **Patogenia (tus apuntes):** hipersensibilidad **tipo III**; asociación con HLA-DQw3 (alelo DQB1*0301), DRw53 y Aw33. **Corrección:** el OCR decía «escisión DQB1*301»; el alelo es DQB1*0301. († Hoy se describe sobre todo como reacción celular, tipo IV, contra antígenos de VHS depositados en la piel.)
+| Forma clínica ¦ Causa ¦ Lesiones ¦ Mucosas
+| Menor ¦ VHS, otras infecciones ¦ Dianas clásicas en zona acral y labial ¦ Sin erosiones mucosas
+| Mayor ¦ VHS, otras infecciones ¦ Dianas clásicas acrales ¦ Con erosiones mucosas
+| Mayor atípico ¦ Mycoplasma pneumoniae, VHS ¦ Dianas papulosas atípicas de distribución **central** ¦ Erosiones mucosas prominentes
+| Mayor mucoso ¦ Mycoplasma pneumoniae ¦ Piel mínima o sin lesiones ¦ Solo mucosas, prominentes
+| Continuo o persistente ¦ VHS, idiopático ¦ Dianas clásicas acrales ¦ Algunas erosiones
+^ herpes-labial.webp :: Herpes labial (VHS-1): la infección que con más frecuencia precede al eritema polimorfo. :: OpenStax Microbiology (CC BY 4.0)
+## Eritema polimorfo: clínica, diagnóstico y tratamiento
+^ apuntes-eritema-polimorfo-1.jpg :: Eritema polimorfo: máculas y pápulas eritematosas fijas, con lesiones en diana y placas urticariformes, de distribución acral. :: Foto de los apuntes de Dermatología
+^ apuntes-eritema-polimorfo-2.jpg :: Dermatoscopia o detalle de lesiones en diana: centro más oscuro, anillo pálido y halo eritematoso. :: Foto de los apuntes de Dermatología
+^ apuntes-eritema-polimorfo-3.jpg :: Afección mucosa del eritema polimorfo mayor: erosiones y costras hemorrágicas en labios y lengua. :: Foto de los apuntes de Dermatología
 | Topografía ¦ Morfología
-| Distribución **acral y simétrica**: cara, cara posterior de brazos, dorso de manos y pies, palmas, tronco y extremidades. Afección mucosa en **50-65 %**. A veces prurito o ardor ¦ Mancha eritematosa redonda de 1-3 cm; **diana u «ojo de buey»** con 3 zonas: centro eritematoso (a veces ampolloso o papular), anillo pálido o edematoso y anillo eritematoso externo. **Atípicas:** pápulas o manchas sin aspecto de diana, centro eritematoso y periferia pálida mal definida, aspecto de roncha. **Köbner** puede ser positivo
+| **Inicio distal y diseminación centrípeta**; distribución **acral y simétrica**: cara, cara posterior de brazos, dorso de manos y pies, palmas, tronco y extremidades; predilección por áreas fotoexpuestas. Afección mucosa en **50-70 %** (labios, encías, cara ventral de la lengua) y conjuntivitis con erosiones ¦ Mancha eritematosa redonda de 1-3 cm; **diana u «ojo de buey»** con 3 zonas: centro eritematoso (a veces ampolloso o papular), anillo pálido infiltrado y halo eritematoso externo. **Atípicas (papulosas):** solo 2 zonas o bordes mal definidos. **Köbner** puede ser positivo
 ^ diana-eritema-multiforme.svg :: La lesión «en diana» típica tiene 3 zonas; la atípica solo 2 con bordes mal definidos. :: Esquema propio (SVG) para esta guía
-= Manejo del eritema polimorfo :: Retirar el medicamento asociado → Tratar el herpes simple u otra infección (Mycoplasma, etc.) → ¿Compromete mucosas? Leve a moderado: esteroide tópico de alta potencia en gel, antisépticos orales y soluciones anestésicas → Grave: hospitalizar (reanimación hídrica, electrólitos), evaluación oftalmológica si hay compromiso ocular y considerar prednisona 40-60 mg/día por 1 mes → Tratamiento sintomático (antihistamínicos o esteroides tópicos)
-+ † Si hay desprendimiento epidérmico extenso y compromiso mucoso grave, pensar en Stevens-Johnson o necrólisis epidérmica tóxica (ver Farmacodermias): son otra entidad.
+- **Síntomas:** prurito o ardor; fiebre, astenia, artralgias; a veces afectación pulmonar (Mycoplasma).
+- **Diagnóstico:** clínico. Laboratorio: leucocitosis, PCR y VSG elevadas. **Biopsia** si hay duda o para descartar otros; **PCR de VHS**; inmunofluorescencia: depósitos granulares de **IgM y C3** alrededor de los vasos superficiales y en focos de la unión dermoepidérmica.
+= Manejo del eritema polimorfo :: Retirar el medicamento asociado → Tratar la causa: aciclovir (VHS); macrólido o fluoroquinolona (Mycoplasma) → Sintomático: antisépticos, antihistamínicos, anestésicos tópicos o enjuague (solución Philadelphia) → Grave o con mucosas: prednisona 0.5-1 mg/kg/día 3-5 días o metilprednisolona 20 mg/kg/día 3 días (otro esquema de tus apuntes: prednisona 40-60 mg/día 1 mes) → Ojos: colirios y evaluación oftalmológica → Recurrente: profilaxis antiviral 6 meses
+| Recurrente o refractario ¦ Dosis
+| Aciclovir (profilaxis 6 meses) ¦ 10 mg/kg/día
+| Valaciclovir ¦ 500-1000 mg/día
+| Famciclovir ¦ 250 mg dos veces al día
+| Azatioprina ¦ 100 mg/día
+| Talidomida ¦ 100-400 mg/día
+| Micofenolato de mofetilo ¦ 500 mg/día
+- **Pronóstico:** dura ~2 semanas y cura sin secuelas; lo que más preocupa son las **complicaciones oftalmológicas**. **Corrección:** el OCR dice «fluvoquinolona»; es **fluoroquinolona**.
++ Si hay desprendimiento epidérmico extenso y compromiso mucoso grave, pensar en Stevens-Johnson o necrólisis epidérmica tóxica (ver Farmacodermias): en ellos la lesión en diana es atípica, macular y confluente y la causa es casi siempre un fármaco.
 ## Eritema nudoso
+^ apuntes-eritema-nudoso-1.jpg :: Eritema nudoso: nudosidades eritematosas en las piernas (a la izquierda, delimitadas con tinta), que se palpan más de lo que se ven. :: Foto de los apuntes de Dermatología
 - Constituido por **nudosidades** (lesión dermohipodérmica resolutiva subaguda); **mujeres, en piernas** (95 % pretibial); a veces en extremidades superiores, tronco y cara (reacción leprosa tipo 2).
 - Síntomas generales: fiebre, artralgias, anorexia. Al desaparecer **no deja huella**, solo histológica. Histología: vasculitis profunda dermohipodérmica interlobulillar con polimorfonucleares y linfocitos (paniculitis).
 - Asociado a patología sistémica: lepra, coccidioidomicosis, enfermedades autoinmunes; † estreptococo, tuberculosis, sarcoidosis, enfermedad inflamatoria intestinal, embarazo y anticonceptivos.
 - **Fármacos** relacionados. Frecuentes: sulfonamidas, penicilina, anticonceptivos (estrógenos y progesterona), AINE. Ocasionales: alopurinol, barbitúricos, carbamazepina, fenitoína, clindamicina, codeína, etambutol, furosemida, sales de oro, minoxidil, fenotiazinas, rifampicina, tetraciclinas, tolbutamida, vancomicina, verapamilo.
-- **Tratamiento:** antiinflamatorios, medidas generales (elevar los miembros, compresión) y tratar la causa (herpes, *Mycoplasma*, etc.). † Yoduro de potasio en casos persistentes.
+- **Tratamiento:** antiinflamatorios, medidas generales (elevar los miembros, compresión) y tratar la causa. † Yoduro de potasio en casos persistentes.
+^ eritema-nudoso.webp :: Nudosidad eritematosa en la pierna: se palpa más de lo que se ve y no deja cicatriz. :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo de Dean C y Crow WT
 ## Púrpura y vasculitis
-- Manchas purpúricas de diverso tamaño que **no se borran a la digitopresión** y tardan varias semanas en resolverse; por daño vascular y extravasación de eritrocitos. Causas: medicamentos, infecciones, enfermedades del tejido conectivo, trombocitopenia. A veces ampollas, púrpura palpable y nudosidades.
+^ apuntes-purpura-1.jpg :: Púrpura en las piernas: petequias y manchas rojas a violáceas que no se borran a la digitopresión; en dos casos, confluentes y palpables. :: Foto de los apuntes de Dermatología
+- **Manchas purpúricas** de diverso tamaño que **no se borran a la digitopresión** y tardan varias semanas en resolverse; también **petequias**; a veces ampollas, púrpura palpable y nudosidades. Por daño vascular y extravasación de eritrocitos. Causas: medicamentos, enfermedades del tejido conectivo, infecciones, trombocitopenia.
 | Grupo ¦ Qué es ¦ Causas
-| I. Púrpura anhemopática ¦ Simple, sin alteraciones hematológicas ¦ Aumento de presión intravascular, traumatismo, fragilidad capilar, piel senil, capilaritis
-| II. Púrpura hemopática ¦ Con alteración sanguínea: plaquetas <50 000, destrucción o consumo, adhesión plaquetaria anormal o disfunción ¦ Infecciones y virales, fármacos (metamizol, sulfas, indometacina, salicilatos), transfusiones, autoinmunidad, idiopática
+| I. Púrpura anhemopática ¦ Simple, **sin alteraciones hematológicas** ¦ Aumento de presión intravascular, traumatismo, fragilidad capilar, piel senil, capilaritis de causa desconocida
+| II. Púrpura hemopática (hematológica) ¦ **Sí hay alteración sanguínea**: plaquetas <50 000, destrucción o consumo, adhesión plaquetaria anormal o disfunción ¦ Infecciones y virales, fármacos (metamizol, sulfas, indometacina, salicilatos), transfusiones, autoinmunidad, idiopática
 | Patrón purpúrico ¦ Ejemplos
 | Vasculitis ¦ Hipersensibilidad, vasculitis por IgA (**púrpura de Henoch-Schönlein**), poliarteritis nodosa, granulomatosis eosinofílica con poliangeítis
-| Infeccioso ¦ Meningococcemia, púrpura fulminans, ectima gangrenoso, mucor, aspergillus
+| Infeccioso ¦ Meningococcemia, púrpura fulminans, ectima gangrenoso, mucor, aspergillus, rickettsias
 | Embólico ¦ Émbolo de colesterol, émbolo séptico
 | Vasculopatía ¦ Calcifilaxis, crioglobulinas, SAAF, levamisol, necrosis por heparina o cumarínicos
 | Otros ¦ Sarcoma de Kaposi, petequias, equimosis
+^ petequias.webp :: Exantema petequial (fiebre manchada por rickettsias): las manchas no se borran al presionar. :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo de CDC (dominio público)
 + † Púrpura **palpable** = vasculitis de vaso pequeño; púrpura **no palpable** = trombocitopenia o coagulopatía.
 ## Patrones morfológicos de las dermatosis
 - **Papuloescamoso:** psoriasis, liquen plano, pitiriasis, sífilis secundaria, micosis fungoide, lupus discoide y subagudo, dermatomiositis, carcinoma basocelular superficial, carcinoma escamoso in situ.
@@ -502,62 +530,154 @@ Q Vesículas y pústulas que evolucionan a costras amarillentas en mejillas, per
 ? Síntoma cardinal de la urticaria :: Prurito, con ronchas fugaces (<24 h).
 ? Urticaria crónica es la que dura… :: Más de 6 semanas.
 ? ¿Qué mecanismo domina en urticaria? :: La no inmunológica (más común); la inmunológica por IgE (hipersensibilidad tipo I) es ~30 %.
-? Primera línea de la urticaria :: Antihistamínico H1 de 2.ª generación diario (cetirizina, loratadina, desloratadina…); subir hasta 4 veces la dosis si no responde.
-? ¿Qué hace el omalizumab? :: Anticuerpo anti-IgE: evita su unión al receptor de alta afinidad en mastocitos y basófilos (3.ª línea de urticaria).
+? Primera línea de la urticaria :: Antihistamínico H1 de 2.ª generación diario (cetirizina 10 mg, loratadina 10 mg, desloratadina 5 mg…); en la grave se añade un anti-H2.
+? Si el H1 no controla la urticaria… :: Subir la dosis hasta 4 veces; luego 2.ª línea (prednisona corta, montelukast, colchicina) y omalizumab.
+? ¿Qué hace el omalizumab? :: Anticuerpo anti-IgE SC: evita su unión al receptor de alta afinidad en mastocitos y basófilos; dosis según peso e IgE basal.
 ? Corticoide en urticaria :: Solo de rescate (prednisona 0.5 mg/kg/día, días); no modifica la evolución a largo plazo.
+? Montelukast en urticaria :: 10 mg/día VO; útil en la sensible al ácido acetilsalicílico (2.ª línea).
 ? Tratamiento de elección en choque anafiláctico :: Adrenalina SC o IM.
-? Lesiones del prurigo por insectos :: Ronchas, pápulas y costras hemáticas de dos en dos o tres en tres; muy pruriginosas, en niños.
-? Fase aguda vs crónica de la dermatitis :: Aguda: eccema (eritema, vesículas, costras melicéricas). Crónica: liquenificación y xerosis.
-? Prueba diagnóstica de la dermatitis por contacto :: Prueba del parche (lectura a 2 y 3 días).
-? ¿Qué son las «ides»? :: Lesiones a distancia (diseminación) en dermatitis, tiñas, etc.
-? Dermatitis del pañal: contraindicado… :: El esteroide tópico (según tus apuntes); se trata con baños ácidos, óxido de zinc y antifúngico si hay candidosis.
-? Distribución de la dermatitis atópica del lactante :: Cara (respeta el centro de la cara) y superficies extensoras; en escolares, pliegues.
-? Eritrodermia :: Eritema de >80 % de la superficie corporal (psoriasis, atópica, linfoma, medicamentos); prurito y escamas.
+? Lesiones del prurigo por insectos :: Ronchas, pápulas y costras hemáticas de dos en dos o tres en tres; muy pruriginosas, en niños de 1-7 años.
+? Agente clásico del prurigo por insectos :: Cimex lectularius (chinche de cama).
 ? Causa más frecuente del eritema polimorfo :: Infecciones (~90 %), sobre todo VHS.
-? Lesión característica del eritema polimorfo :: Diana de 3 zonas, acral y simétrica; mucosa afectada en 50-65 %.
+? Lesión característica del eritema polimorfo :: Diana de 3 zonas, acral y simétrica, de inicio distal y diseminación centrípeta.
+? Eritema polimorfo mayor vs menor :: El mayor tiene erosiones mucosas; el menor no.
+? Eritema polimorfo mayor atípico y mucoso :: Se asocian a Mycoplasma pneumoniae; mucosas prominentes.
+? Inmunofluorescencia del eritema polimorfo :: Depósitos granulares de IgM y C3 perivasculares y en la unión dermoepidérmica.
+? Profilaxis del eritema polimorfo recurrente :: Aciclovir 10 mg/kg/día (o valaciclovir 500-1000 mg/día) por 6 meses.
 ? Eritema nudoso: topografía y lesión :: Nudosidades dolorosas en cara anterior de piernas (95 %), mujeres; fiebre y artralgias.
 ? ¿Cómo se distingue la púrpura de un eritema? :: La púrpura no desaparece a la digitopresión.
+? Púrpura grupo I vs grupo II :: I anhemopática (sin alteración sanguínea); II hemopática (plaquetas <50 000 o disfunción).
 Q Mujer de 30 años con ronchas pruriginosas que cambian de sitio y desaparecen en menos de 24 horas desde hace 8 semanas. El diagnóstico es: :: *Urticaria crónica :: Prurigo por insectos :: Eritema polimorfo :: Dermatitis de contacto || Roncha fugaz = urticaria; >6 semanas = crónica.
 Q Primera línea para la urticaria crónica: :: *Antihistamínico H1 de 2.ª generación :: Prednisona prolongada :: Omalizumab :: Hidroxizina como monoterapia || Los H1 de 2.ª generación son de primera línea; el sedante no debe ser monoterapia.
+Q Un paciente con urticaria grave no responde a cetirizina 10 mg/día. Según tus apuntes, ¿qué se agrega dentro de la primera línea? :: *Un antagonista H2 (cimetidina o ranitidina) :: Omalizumab de inicio :: Metotrexato :: Antibiótico || H1 + H2 en la grave; luego subir H1 hasta ×4.
 Q Niño de 4 años con pápulas y costras hemáticas «de dos en dos» en tronco y extremidades, con prurito nocturno intenso; en casa hay chinches. Lo más probable: :: *Prurigo por insectos :: Escabiasis :: Dermatitis atópica :: Eritema nudoso || Costras hemáticas pareadas en el niño = prurigo por insectos.
-Q Eccema agudo en sitio de aplicación de un cosmético, con vesículas y costras melicéricas. La prueba que confirma alergia es: :: *Prueba de parche :: PPD :: Montenegro :: KOH || El parche se lee a 2 y 3 días.
-Q Dermatitis del pañal: ¿qué NO se debe usar? :: *Esteroide tópico :: Pasta de óxido de zinc :: Baños de asiento con vinagre blanco :: Miconazol si hay candidosis || Según tus apuntes, el esteroide está contraindicado.
-Q Adulto joven con lesiones en diana en palmas y dorso de manos, afección de mucosa oral y herpes labial previo: :: *Eritema polimorfo :: Eritema nudoso :: Urticaria :: Púrpura de Henoch-Schönlein || Diana acral + mucosa + VHS = eritema polimorfo.
+Q Adulto joven con lesiones de 3 zonas concéntricas en palmas y dorso de manos, afección de mucosa oral y herpes labial una semana antes: :: *Eritema polimorfo mayor :: Eritema nudoso :: Urticaria :: Púrpura de Henoch-Schönlein || Diana acral + mucosa + VHS = eritema polimorfo mayor.
+Q Joven con neumonía atípica y erosiones orales y conjuntivales extensas, casi sin lesiones en la piel: :: *Eritema polimorfo mayor mucoso por Mycoplasma :: Eritema fijo pigmentado :: Urticaria :: Pitiriasis rosada || Mycoplasma da formas atípicas y mucosas.
 Q Nódulos dolorosos pretibiales en una mujer con fiebre y artralgias: :: *Eritema nudoso :: Urticaria :: Eritema polimorfo :: Prurigo || Nudosidades pretibiales = paniculitis.
 Q Manchas violáceas que no desaparecen a la presión: :: *Púrpura :: Telangiectasia :: Eritema :: Roncha || La púrpura es extravasación; no se borra con digitopresión.
-Q Eritema de >80 % de la superficie corporal, escamoso, con fiebre y taquicardia: :: *Eritrodermia :: Urticaria :: Dermatitis por contacto aguda :: Prurigo || Más de 80 % de superficie = eritrodermia.
+Q Púrpura con plaquetas de 30 000/µL. Según tu clasificación es: :: *Grupo II, hemopática :: Grupo I, anhemopática :: Vasculitis por IgA :: Capilaritis || Alteración sanguínea = grupo II.
 Q Mizolastina con eritromicina y ketoconazol puede producir: :: *Arritmias :: Convulsiones :: Hepatitis :: Anafilaxia || Interacción QT.
 
+# Dermatitis y eritrodermia
+> La dermatitis es el **síndrome reaccional más frecuente**. Tipos: por contacto, solar, por medicamentos, neurodermatosis, seborreica (ver Eritematoescamosas) y microbiana. La eritrodermia es su forma más extensa.
+## Eccema agudo y dermatitis crónica
+- Cuadro inflamatorio con dos aspectos: el **lloroso o agudo (eccema)**: eritema, vesículo-ampollas y costras melicéricas; y el **crónico, seco**: predomina la **liquenificación** con costras hemáticas.
+| Fase ¦ Lesiones ¦ Cómo se trata la piel
+| Aguda (lloroso, eccema) ¦ Eritema, vesículo-ampollas, costras melicéricas ¦ Secantes (agua de manzanilla) y pastas
+| Crónica (seca) ¦ Liquenificación, costras hemáticas, xerosis ¦ Fomentos con agua de sal o almidón y emolientes
+^ eccema.webp :: Eccema: placas eritematosas y descamativas en antebrazos y en el pliegue del codo. :: OpenStax Anatomy and Physiology (CC BY 4.0), modificación de trabajo de «Jambula» (Wikimedia Commons) y NIAID
+## Dermatitis por contacto
+^ apuntes-dermatitis-contacto-1.jpg :: Dermatitis por contacto: ampolla sobre placa eritematosa (izquierda), vesículas y descamación en la mano (centro) y eccema con liquenificación en el antebrazo (derecha). :: Foto de los apuntes de Dermatología
+- Enfermedad **iatrogénica** clásica; estado inflamatorio reaccional por aplicación directa de «contactantes» (alérgenos per se o haptenos). Mecanismo: **irritantes primarios** o **sensibilizantes**.
+| Irritantes primarios ¦ Sensibilizantes
+| Jabones, detergentes, ácidos y álcalis, formaldehído ¦ Medicamentos: antibióticos, sulfonamidas, anestésicos, antihistamínicos, psoralenos
+| Violeta de genciana, hexaclorofeno, permanganato de potasio ¦ Cosméticos: peróxidos, perfumes, formaldehído, colorantes azoados
+| Solventes orgánicos, agentes oxidantes, mercurio, yodo ¦ Ropa y zapatos: telas sintéticas, hule, cueros
+| Alquitranes y plantas umbelíferas (fototóxicos), animales ¦ Plásticos (resinas, acrílicos, nylon), metales (**níquel**, cromo), remedios caseros (limón)
+- **Aguda:** en el sitio de aplicación del contactante, eccema (eritema, vesículas, costras melicéricas y hemáticas, **mal delimitado**, pruriginoso). **Crónica:** liquenificación y costras en placas **bien definidas**. Son comunes las **ides** (lesiones a distancia).
+- **Diagnóstico:** **pruebas de parche**; clínica: poco tiempo de evolución + ides + prurito + interrogatorio preciso.
+= Tratamiento de la dermatitis por contacto :: Evitar el contactante, pomadas, remedios caseros y desencadenantes → Piel eccematosa: secante (agua de manzanilla) hasta que seque y se desprenda la costra melicérica → Pastas de óxido de zinc o calamina → Piel liquenificada: fomentos con agua de sal o almidón → Corticoide tópico (en tus apuntes, en la de irritante primario) ± antihistamínico a veces
+! † Hoy los corticoides tópicos también se usan en la dermatitis alérgica por contacto; la medida central es evitar el alérgeno.
+## Dermatitis del pañal (amoniacal)
+^ apuntes-dermatitis-panal-1.jpg :: Dermatitis del pañal: eritema intenso con erosiones y fisuras en el área cubierta por el pañal, de bordes mal delimitados. :: Foto de los apuntes de Dermatología
+- **Factor de riesgo:** uso de pañal (lactantes, niños y adultos). **Causas:** jabones, detergentes, medicamentos, orina y heces.
+- **Morfología:** eritema, pápulas, vesículas, erosiones, fisuras y escamas, **mal delimitadas**; **ardor y prurito**. **Topografía:** áreas que cubre el pañal.
+- **Complicaciones:** dermatitis por contacto, impétigo crónico, **candidosis**.
+= Tratamiento de la dermatitis del pañal :: Baños de asiento con soluciones ácidas (ácido láctico, bórico o acético; vinagre blanco) → Pasta inerte o pomada de óxido de zinc, bálsamo reepitelizante → Eliminar el hule o los pañales desechables → Candidosis: miconazol o ketoconazol en crema
+! **Contraindicado el esteroide tópico** en la dermatitis del pañal (según tus apuntes).
+^ candidiasis-cutanea.webp :: Candidiasis cutánea: placa roja con pápulas y pústulas satélite, la complicación típica del pañal. :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo del U.S. Department of Veterans Affairs
+## Dermatitis atópica
+^ apuntes-dermatitis-atopica-1.jpg :: Dermatitis atópica del lactante: eritema, costras y exudado en mejillas y frente (respeta la zona centrofacial) y placa con costras en el pliegue del codo. :: Foto de los apuntes de Dermatología
+- Dermatosis inflamatoria crónica con **prurito intenso** y **piel xerótica** (escama, costras hemáticas, liquenificación), con **brotes de eccema** (pápulas, incluso eritrodermia); etiología **genética y ambiental**; diagnóstico con los criterios de **Hanifin y Rajka**.
+| Etapa ¦ Edad ¦ Topografía
+| Lactante ¦ Primeros meses hasta 2 años ¦ Cara, frente, mejillas, mentón y pliegues (**respeta la región centrofacial**)
+| Escolar ¦ 2 a 12 años ¦ Pliegues: cuello, cara anterior de codos, fosas poplíteas, ingles
+| Juvenil y adulto ¦ Después de los 12 años ¦ Párpados, labios, dorso de manos
+= Tratamiento de la dermatitis atópica :: Evitar factores desencadenantes († y emolientes diarios) → Corticoides tópicos o inhibidores de calcineurina: controlan prurito e inflamación → Infecciones: antibióticos tópicos u orales (bacterianas) o antivirales (virales) → DA severa: fototerapia, ciclosporina, metotrexato, corticoides orales o azatioprina († o dupilumab)
+## Eritrodermia (dermatitis exfoliativa)
+^ apuntes-eritrodermia-1.jpg :: Eritrodermia: eritema y descamación fina en más del 80 % de la piel; en el hombre mayor, cara y tronco cubiertos de escamas. :: Foto de los apuntes de Dermatología
+- **Eritema de >80 % de la superficie cutánea**; variedades **húmeda y seca**. Es la fase más extensa de las dermatitis y tiene muchos diagnósticos diferenciales.
+- **Causas:** **psoriasis**, **linfomas**, **dermatitis atópica**, **medicamentos** († también paraneoplásica e idiopática).
+- **Cuadro clínico:** aspecto **acartonado**, piel estirada (ectropión, boca entreabierta), maceración y eccema, **exfoliación en escama fina**, **prurito** (cardinal), fiebre, escalofríos y taquicardia.
+- **Tratamiento:** tratar el factor desencadenante y medidas generales († hospitalizar si hay inestabilidad: líquidos, temperatura, nutrición y vigilancia de infecciones).
+% >80 % :: Superficie con eritema para llamarla eritrodermia (en la psoriásica de tus apuntes, >90 %)
+& PLAM :: Psoriasis, Linfomas, Atópica y Medicamentos: las causas de eritrodermia de tus apuntes. †
+? Fase aguda vs crónica de la dermatitis :: Aguda: eccema (eritema, vesículas, costras melicéricas). Crónica: liquenificación y costras hemáticas.
+? Prueba diagnóstica de la dermatitis por contacto :: Prueba del parche (lectura a 2 y 3 días).
+? Irritante primario vs sensibilizante :: Irritante: daña directo (jabones, detergentes, ácidos). Sensibilizante: alergia (níquel, cromo, perfumes, medicamentos).
+? ¿Qué son las «ides»? :: Lesiones a distancia (diseminación) en dermatitis, tiñas, etc.
+? Tratamiento de la piel eccematosa :: Secante (agua de manzanilla) y pastas de óxido de zinc o calamina.
+? Tratamiento de la piel liquenificada :: Fomentos con agua de sal o almidón.
+? Dermatitis del pañal: contraindicado… :: El esteroide tópico (según tus apuntes); se trata con baños ácidos, óxido de zinc y antifúngico si hay candidosis.
+? Complicaciones de la dermatitis del pañal :: Dermatitis por contacto, impétigo crónico y candidosis.
+? Distribución de la dermatitis atópica del lactante :: Cara (respeta el centro de la cara) y pliegues; en escolares, cuello, codos, fosas poplíteas e ingles.
+? Criterios de la dermatitis atópica :: Hanifin y Rajka.
+? DA severa: opciones :: Fototerapia, ciclosporina, metotrexato, corticoides orales, azatioprina.
+? Eritrodermia :: Eritema de >80 % de la superficie corporal (psoriasis, atópica, linfoma, medicamentos); prurito, escama fina, fiebre y taquicardia.
+Q Eccema agudo en sitio de aplicación de un cosmético, con vesículas y costras melicéricas. La prueba que confirma alergia es: :: *Prueba de parche :: PPD :: Montenegro :: KOH || El parche se lee a 2 y 3 días.
+Q Mujer con placa eccematosa bajo la hebilla del cinturón y en los lóbulos de las orejas: el sensibilizante más probable es: :: *Níquel :: Látex :: Formaldehído :: Violeta de genciana || Metales (níquel, cromo) son sensibilizantes clásicos.
+Q Dermatitis del pañal: ¿qué NO se debe usar? :: *Esteroide tópico :: Pasta de óxido de zinc :: Baños de asiento con vinagre blanco :: Miconazol si hay candidosis || Según tus apuntes, el esteroide está contraindicado.
+Q Lactante de 6 meses con placas eccematosas muy pruriginosas en mejillas y frente que respetan nariz y boca: :: *Dermatitis atópica del lactante :: Dermatitis seborreica :: Dermatitis de contacto :: Impétigo || Respeta la región centrofacial.
+Q Eritema de >80 % de la superficie corporal, escamoso, con fiebre y taquicardia: :: *Eritrodermia :: Urticaria :: Dermatitis por contacto aguda :: Prurigo || Más de 80 % de superficie = eritrodermia.
+Q Piel liquenificada por dermatitis crónica de contacto. Según tus apuntes se trata con: :: *Fomentos de agua de sal o almidón :: Agua de manzanilla como secante :: Pasta al agua solamente :: Antibiótico oral || Secantes para lo agudo; fomentos para lo liquenificado.
+
 # Enfermedades eritematoescamosas
-> Dermatosis con **eritema y escama**: el patrón papuloescamoso. Tus apuntes traen la lista de diagnósticos y las escamas; el detalle de pitiriasis, psoriasis y lupus cutáneo se completó († no venía en apuntes legibles).
+> Dermatosis con **eritema y escama**: el patrón papuloescamoso. Aquí van la pitiriasis rosada y la dermatitis seborreica (de tus apuntes), el lupus cutáneo y el liquen plano (estos dos completados, †). La psoriasis tiene su propio tema.
 ## El patrón papuloescamoso
 - **Patrón papuloescamoso:** psoriasis, liquen plano, pitiriasis (rosada), sífilis secundaria, micosis fungoide, lupus discoide y subagudo, dermatomiositis, carcinoma basocelular superficial y carcinoma escamoso in situ.
 | Tipo de escama ¦ Dermatosis ¦ Más datos
 | Plateada o micácea ¦ Psoriasis ¦ Placas bien delimitadas en codos y rodillas
-| Collarete descamativo ¦ Pitiriasis rosada ¦ Escama fina blanca en el borde de la lesión
+| Collarete descamativo ¦ Pitiriasis rosada ¦ Escama fina en el borde de la lesión
 | Polvosa o furfurácea ¦ Pitiriasis (tiña) versicolor ¦ Hipo o hiperpigmentada; luz de Wood amarillo-verdoso
-| Grasosa ¦ Dermatitis seborreica ¦ Cuero cabelludo, cara y tórax (regiones seborreicas)
+| Grasosa, amarillenta ¦ Dermatitis seborreica ¦ Piel cabelluda, centro de la cara, retroauricular y tórax (zonas seborreicas)
 | Adherente con atrofia ¦ † Lupus discoide ¦ Cara y cuero cabelludo; deja cicatriz
 ! Ante una placa con escama, siempre piensa en **tiña** (raspado con KOH) y **sífilis secundaria** (palmas y plantas, VDRL) antes de dar el diagnóstico de psoriasis.
-## Pitiriasis rosada
-- † Erupción **autolimitada** (6-8 semanas, hasta 12) de adultos jóvenes; se asocia a reactivación de herpesvirus 6 y 7. La forma «oval» y el **collarete descamativo** de tus apuntes son la firma de esta enfermedad.
-- † Empieza con una placa única oval de 2-5 cm con collarete, el **medallón heráldico**; 1-2 semanas después aparecen placas ovales más pequeñas, rosadas, con collarete, que siguen las **líneas de Langer** (en el dorso, patrón en «árbol de Navidad»). Prurito leve o ausente.
-- † Diferencial: sífilis secundaria (palmas y plantas), tiña corporis, psoriasis gutata, exantema medicamentoso.
-- † Tratamiento: sintomático (emolientes, antihistamínico, corticoide tópico de baja potencia); fototerapia UVB en casos extensos.
+^ sifilis-secundaria.webp :: Sífilis secundaria: máculas y pápulas descamativas en palmas, el gran imitador del patrón papuloescamoso. :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo de CDC (dominio público)
+## Pitiriasis rosada de Gibert
+^ apuntes-pitiriasis-rosada-1.jpg :: Pitiriasis rosada: placa heráldica oval con collarete de escama en la periferia y centro aclarado (izquierda); lesiones hipopigmentadas en el dorso de piel oscura (derecha). :: Foto de los apuntes de Dermatología
+^ apuntes-pitiriasis-rosada-2.jpg :: Placas eritematoescamosas redondas u ovales, de eje mayor paralelo a las líneas de la piel. :: Foto de los apuntes de Dermatología
+- Enfermedad eritematoescamosa **inflamatoria, autolimitada** (2 semanas a 5 meses; el brote dura **3-6 semanas**) y **estacional** (primavera y otoño). Más en **mujeres** y **jóvenes (10-35 años)**; a veces hay **más de un miembro de la familia** afectado.
+- **Etiología:** desconocida; puede ser viral: **herpesvirus humano 6 y 7**.
+= Cómo evoluciona la pitiriasis rosada :: Medallón heráldico: placa única de 20-50 mm, oval, con collarete → 3-12 días después: placas eritematoescamosas de 5-20 mm (cada una dura 1-2 semanas) → Tronco en «árbol de Navidad», raíz de extremidades y cuello → Remite sola en 3-6 semanas
+| Morfología ¦ Topografía
+| Placas **redondas u ovales**, **rosadas**, con **centro aclarado** y **collarete de escama en la periferia**; su **eje mayor es paralelo a las líneas de la piel** ¦ **Tronco** (signo del **«árbol de Navidad»**), raíz de extremidades y cuello
+- A veces: **prurito discreto**, fiebre y microadenopatías.
+- **Diagnóstico clínico.** Si hay duda: **KOH** (descartar tiña), **serología de sífilis** (VDRL) e histología.
+- **Tratamiento sintomático:** **emolientes** (vaselina o petrolato, urea, aceite de almendras) y **antihistamínico H1 de 2.ª generación** (cetirizina 10 mg, loratadina 10 mg, desloratadina 5 mg, levocetirizina 5 mg, rupatadina 10 mg, bilastina 20 mg, una vez al día VO; fexofenadina 120-180 mg una vez al día).
+- **Lesiones extensas, prurito intenso o embarazo:** **aciclovir** 800 mg cinco veces al día por 1 semana (tus apuntes también anotan 400 mg cinco veces al día por 1 semana).
+! **Corrección:** el OCR dice «fexofenadina 5 mg»; la dosis de fexofenadina es **120-180 mg** una vez al día (el «5 mg» corresponde a desloratadina o levocetirizina).
 - **Pitiriasis alba:** manchas hipopigmentadas con descamación fina en cara de niños atópicos (tus tablas: hipopigmentadas, color blanco); **pitiriasis versicolor** se ve con las micosis.
-## Psoriasis
-- † Enfermedad inflamatoria **crónica, inmunomediada** (ejes TNF-α, IL-23 e IL-17), ~2-3 % de la población, con predisposición genética (HLA-Cw6); es la que **tiene muchos tratamientos biológicos** (tus apuntes).
-- Placas eritematosas **bien delimitadas con escama plateada (micácea)** en **superficies extensoras** (codos, rodillas), cuero cabelludo y región sacra; **inicio gradual**; **fenómeno de Köbner**; psoriasis **inversa** en pliegues (intertriginosa); **palmoplantar**; cuero cabelludo.
-- † Signos: **vela** (la escama se desprende al raspar) y **Auspitz** (puntilleo hemorrágico). Uñas: hoyuelos (pits), onicólisis, «mancha de aceite».
-| Variante † ¦ Rasgo
-| † En placas (vulgar) ¦ La más frecuente
-| † Gutata ¦ Lesiones «en gota»; en niños tras faringitis estreptocócica
-| † Inversa ¦ Pliegues, sin escama gruesa
-| † Pustulosa ¦ Palmoplantar o generalizada (von Zumbusch, grave)
-| † Eritrodérmica ¦ >80 % de superficie (ver Eritrodermia)
-- † Se asocia a **artritis psoriásica**, síndrome metabólico y depresión. Desencadenantes: estrés, infecciones, trauma, fármacos (β-bloqueadores, litio, antipalúdicos) y suspensión de corticoides sistémicos.
-= Escalera de tratamiento (†) :: Tópicos: corticoide, análogo de vitamina D (calcipotriol), emolientes y queratolíticos → Fototerapia UVB de banda estrecha o PUVA → Sistémicos clásicos: metotrexato, acitretina, ciclosporina → Biológicos: anti-TNF (adalimumab), anti-IL-17 (secukinumab), anti-IL-12/23 (ustekinumab), anti-IL-23 (guselkumab, risankizumab)
-! † Biopsia: paraqueratosis, acantosis, ausencia de capa granulosa y **microabscesos de Munro**. La gravedad se mide con PASI o % de superficie afectada.
+## Dermatitis seborreica: causas y formas clínicas
+^ apuntes-dermatitis-seborreica-1.jpg :: Dermatitis seborreica del lactante: eritema y descamación en el cuerpo y «costra de leche» amarillenta en la piel cabelluda. :: Foto de los apuntes de Dermatología
+^ apuntes-dermatitis-seborreica-2.jpg :: Piel cabelluda: eritema y escamas blanquecinas o amarillentas adheridas al pelo. :: Foto de los apuntes de Dermatología
+^ apuntes-dermatitis-seborreica-3.jpg :: Cara (centrofacial): eritema con escama fina en aletas nasales, surco nasogeniano y cejas. :: Foto de los apuntes de Dermatología
+^ apuntes-dermatitis-seborreica-4.jpg :: Dermatitis seborreica en paciente inmunocomprometido: más extensa y severa, con placas eritematoescamosas en tórax y cara. :: Foto de los apuntes de Dermatología
+- Más en **hombres**, en **adolescentes y >50 años**. **Factores de riesgo (inmunosupresión y otros):** VIH, trasplante, hepatitis C, depresión, pancreatitis alcohólica, síndrome de Down, enfermedad de Hailey-Hailey.
+- **Etiología:** **Malassezia** (eritema, ↑ queratopoyesis, ↑ lípidos) y **glándulas sebáceas** más grandes y con ↑ secreción; factores genéticos; **hormonales** (andrógenos en hombres y adolescencia ↑ la actividad sebácea); composición de lípidos; respuesta inflamatoria, inmunológica y componente neurológico.
+= Fisiopatología de la dermatitis seborreica :: Ecosistema de Malassezia en interacción con la epidermis → Inicia y se propaga la inflamación → Se altera la proliferación y diferenciación de la epidermis → Se rompe la barrera cutánea (física y funcional)
+- **Clínica:** **placas eritematoescamosas bien definidas** (escama **grasosa**, blanco-amarillenta) y pápulas, **limitadas a áreas ricas en glándulas sebáceas**, simétricas.
+| Forma clínica ¦ Dónde y cómo
+| Infantil (primeros 3 meses hasta el año) ¦ Piel cabelluda: **costra de leche** (placas oleosas amarillentas); forma diseminada «psoriasiforme» en tronco, extremidades y cara; se sobreinfecta con Candida o estreptococo; forma grave: **enfermedad de Leiner** (familiar o no)
+| Falsa tiña amiantácea de Alibert (niños ≥5 meses) ¦ Escamas **gruesas, grasosas**, blanquecinas, grisáceas o amarillentas que envuelven el pelo; piel cabelluda, centro de la cara, retroauricular, región esternal e interescapular; simétrica
+| Piel cabelluda del adulto ¦ Escama blanco-grisácea en región parietal, temporal y vértex; eritema y prurito («caspa»)
+| Cara (centrofacial) ¦ Eritema, escama fina, fisuras y tapones foliculares en **aletas nasales, pliegues nasogenianos**, cejas y mejillas (simétrica)
+| Retroauricular ¦ Eritema, escama fina y fisuras detrás de la oreja y en el conducto auditivo externo
+| Tronco (varones >20 años) ¦ Placas eritematoescamosas **petaloides (anulares)**, pitiriasiformes o psoriasiformes, en región esternal; también pliegues
+| Generalizada ¦ Puede llegar a **eritrodermia**
+| Inmunocomprometidos ¦ En **VIH hasta 83 %**; es **manifestación precoz del sida**: más extensa y más grave
++ Una dermatitis seborreica extensa, grave o de inicio brusco en un adulto joven es motivo para **pedir prueba de VIH**.
+## Dermatitis seborreica: diagnóstico y tratamiento
+- **Diagnóstico clínico**; estudios complementarios y biopsia solo si hay duda.
+| Situación ¦ Tratamiento de tus apuntes
+| Adulto, primera línea ¦ **Azoles tópicos** (ketoconazol) y **ciclopirox**
+| Adulto, segunda línea ¦ Piritionato de zinc, sulfuro de selenio, champú de alquitrán de hulla, **inhibidores tópicos de calcineurina**
+| Medidas adicionales ¦ Emolientes base agua, esteroide de baja potencia, luz pulsada intensa (IPL)
+| Leve ¦ Ciclopirox 1-1.5 % champú o ketoconazol 1-2 % champú (o gel 2 %) **2-3 veces/semana**; piroctona olamina, bisabolol o lactoferrina; ácido salicílico 3 % (2-3/semana) o alquitrán 1-2 % (1-2/semana); sulfuro 2.5 % o piritionato de zinc 1-2 % champú
+| Piel cabelluda ¦ Champús queratolíticos: ácido salicílico, piritionato de zinc, alquitrán de hulla, sulfuro de selenio; en moderada a severa, propilenglicol + urea + ácido láctico
+| Infantil ¦ Medidas generales, azoles tópicos y champús suaves
+| Moderada a grave: corticoide tópico ¦ Hidrocortisona 1 % (2-3 semanas); alclometasona 0.05 % o desonida 0.05 %; fluocinolona 0.01 % o **clobetasol 0.05 % champú** 2 veces/semana por 2 semanas, dejando 5 minutos
+| Moderada a grave: antimicótico oral ¦ **Itraconazol** 200 mg/día 1 semana y luego 200 mg/día 2 días al mes por 2-12 meses; **terbinafina** 250 mg/día 4-6 semanas (o 12 días al mes por 3 meses); **fluconazol** 150 mg/semana o 200-300 mg/semana por 4 semanas
+! En tus apuntes de dermatitis seborreica los corticoides van de la **clase I (más débil: hidrocortisona)** a la **IV (más potente: clobetasol)**, clasificación europea; en psoriasis se usa la estadounidense, donde la **clase 1 es la superpotente**. No las confundas.
 ## Lupus eritematoso cutáneo
 - † Es una enfermedad de fotosensibilidad. Las lesiones en **zonas fotoexpuestas** (cara, cuello, dorso de manos y antebrazos) son típicas, igual que en tu tabla de distribución. **Lupus discoide:** lesiones redondas (discoides) y **subagudo: policíclicas** (tus tablas).
 | Tipo † ¦ Rasgos †
@@ -565,58 +685,266 @@ Q Mizolastina con eritromicina y ketoconazol puede producir: :: *Arritmias :: Co
 | † Subagudo ¦ Placas anulares o policíclicas, o papuloescamosas, en zonas fotoexpuestas; **anti-Ro/SSA**; puede ser inducido por fármacos (hidroclorotiazida, terbinafina, IECA)
 | † Crónico discoide ¦ Placas eritematosas con escama adherente, atrofia cicatricial, discromía y alopecia cicatricial; cara, cuero cabelludo y orejas; el ANA suele ser negativo (5-10 % evoluciona a LES)
 | † Otros crónicos ¦ Lupus túmido, pernio, paniculitis lúpica (profunda)
+^ lupus-malar.webp :: Eritema malar «en alas de mariposa» del lupus agudo: respeta los pliegues nasolabiales. :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo de Shrestha D y cols.
 - † **Diagnóstico:** biopsia (dermatitis de interfase; depósito de inmunoglobulinas en la unión dermoepidérmica: banda lúpica) y estudios de lupus sistémico (ANA, anti-dsDNA, anti-Ro).
 - † **Tratamiento:** fotoprotección estricta, no fumar, corticoide tópico de alta potencia o inhibidor de calcineurina, **hidroxicloroquina** (≤5 mg/kg/día); metotrexato o micofenolato en refractarios.
 ## Liquen plano
 - † Pápulas violáceas, poligonales, planas y pruriginosas (las «P» del liquen plano), con **estrías de Wickham**; Köbner positivo; mucosa oral (red blanca) y uñas; asociado a hepatitis C. Está en tu lista papuloescamosa.
 - † Tratamiento: corticoide tópico potente; sistémico o fototerapia en extensos.
 ? Patrón papuloescamoso: diagnósticos :: Psoriasis, liquen plano, pitiriasis, sífilis secundaria, micosis fungoide, lupus discoide y subagudo, dermatomiositis, CBC superficial, CEC in situ.
-? Escama plateada en codos y rodillas :: Psoriasis (inicio gradual, Köbner).
 ? Collarete descamativo y forma oval :: Pitiriasis rosada.
-? † Signo de Auspitz :: Puntilleo hemorrágico al desprender la escama de la psoriasis.
-? † Medallón heráldico :: Placa inicial única oval con collarete de la pitiriasis rosada.
-? † Psoriasis gutata :: En gotas; en niños, después de faringitis por estreptococo.
+? Medallón heráldico :: Placa inicial única, oval, de 20-50 mm, con collarete: primera lesión de la pitiriasis rosada.
+? Signo del árbol de Navidad :: Placas ovales de la pitiriasis rosada con el eje mayor paralelo a las líneas de la piel del tronco.
+? Virus asociados a pitiriasis rosada :: Herpesvirus humano 6 y 7.
+? ¿Cuándo dar aciclovir en pitiriasis rosada? :: Lesiones extensas, prurito intenso o embarazo (800 mg cinco veces al día por 1 semana).
+? Estudios si dudas de una pitiriasis rosada :: KOH (tiña), serología de sífilis e histología.
+? Agente de la dermatitis seborreica :: Malassezia (más glándulas sebáceas grandes y andrógenos).
+? Costra de leche :: Dermatitis seborreica infantil de piel cabelluda (placas oleosas amarillentas).
+? Falsa tiña amiantácea de Alibert :: Escamas gruesas y grasosas que envuelven el pelo en niños ≥5 meses (dermatitis seborreica).
+? Dermatitis seborreica en VIH :: Hasta 83 %; manifestación precoz del sida, más extensa y grave.
+? Primera línea de la dermatitis seborreica del adulto :: Azoles tópicos (ketoconazol) y ciclopirox.
 ? † Anticuerpo del lupus cutáneo subagudo :: Anti-Ro/SSA.
 ? † Tratamiento base del lupus cutáneo :: Fotoprotección + hidroxicloroquina (corticoide o inhibidor de calcineurina tópico).
-? Lupus subagudo: forma de las lesiones :: Policíclicas o anulares en zonas fotoexpuestas.
 ? Lupus discoide: forma de las lesiones :: Redondas (discoides), con atrofia y alopecia cicatricial.
 Q Adolescente con una placa oval de 3 cm con collarete en el tronco; 10 días después aparecen lesiones ovales pequeñas siguiendo las líneas de la piel. Lo más probable: :: *Pitiriasis rosada :: Psoriasis en placas :: Tiña versicolor :: Sífilis primaria || Medallón heráldico + erupción secundaria en árbol de Navidad.
-Q Placas con escama plateada en codos y rodillas, Köbner positivo: :: *Psoriasis :: Dermatitis seborreica :: Pitiriasis versicolor :: Liquen simple || Escama micácea en superficies extensoras.
+Q Embarazada con pitiriasis rosada extensa y muy pruriginosa. Según tus apuntes se puede dar: :: *Aciclovir :: Isotretinoína :: Metotrexato :: Griseofulvina || Extensa, prurito intenso o embarazo: aciclovir.
 Q En una persona con placas papuloescamosas en palmas y plantas hay que descartar con VDRL: :: *Sífilis secundaria :: Tiña corporis :: Escabiasis :: Pitiriasis alba || Sífilis secundaria forma parte del patrón papuloescamoso.
+Q Hombre de 28 años con placas eritematoescamosas grasosas en aletas nasales, cejas y región esternal, cada vez más extensas y graves desde hace 2 meses. ¿Qué estudio pedirías? :: *Prueba de VIH :: Prueba de parche :: Biopsia de ganglio centinela :: Luz de Wood || DS extensa y grave es manifestación precoz del sida.
+Q Lactante de 2 meses con placas amarillentas oleosas adheridas a la piel cabelluda: :: *Dermatitis seborreica infantil (costra de leche) :: Tiña de la cabeza :: Psoriasis :: Impétigo || Oleosa y amarillenta en el primer trimestre de vida.
+Q Primera línea de la dermatitis seborreica leve del adulto: :: *Ketoconazol (azol) tópico o ciclopirox :: Isotretinoína oral :: Corticoide sistémico :: Metotrexato || Antifúngico tópico contra Malassezia.
 Q Placa discoide con atrofia cicatricial y alopecia en cara y cuero cabelludo: :: *Lupus cutáneo discoide :: Psoriasis :: Liquen plano :: Pitiriasis rosada || Atrofia, discromía y alopecia cicatricial.
 Q El anticuerpo característico del lupus cutáneo subagudo es: :: *Anti-Ro/SSA :: Anti-Sm :: Anticentrómero :: Anti-Jo1 || Anti-Ro (SSA) y fotosensibilidad.
-Q ¿Qué tratamiento tiene todos los «biológicos» en dermatología? :: *Psoriasis :: Escabiasis :: Pitiriasis rosada :: Verrugas || Anti-TNF, anti-IL-17, anti-IL-23.
+
+# Psoriasis
+> Enfermedad **crónica y sistémica**, con manifestaciones cutáneas y sistémicas; es la dermatosis que **tiene más tratamientos biológicos**. Todo este tema viene de tus apuntes (Derma parte 2).
+## Concepto, epidemiología y etiopatogenia
+- **Epidemiología:** inicio típico a los **20-40 años**; **10-15 %** de los casos en niños. († ~2-3 % de la población.)
+- **Etiología multifactorial:** **disfunción inmune** (disrupción de la barrera e **hiperproliferación del queratinocito**), **factores genéticos (gen PSORS1**, donde está HLA-Cw6), factores ambientales, **trauma**, **infección** y fármacos: **β-bloqueadores, litio, interferón α** († también antipalúdicos y la suspensión de corticoides sistémicos).
+= Inmunopatogenia :: Activación inmunitaria (ejes TNF-α, IL-23 e IL-17 †) → Factores de crecimiento y citocinas sobre el queratinocito → Hiperproliferación: el ciclo epidérmico baja de ~3 semanas a 3 días → Placa gruesa con escama plateada
+% 3 semanas → 3 días :: Lo que se acorta el recambio epidérmico en la psoriasis
+% 80-90 % :: Psoriasis vulgar (en placas): la forma más frecuente
+## Formas clínicas
+^ apuntes-psoriasis-1.jpg :: Psoriasis vulgar: placa eritematosa bien delimitada cubierta de escama blanco plateada, en la cara extensora del antebrazo. :: Foto de los apuntes de Dermatología
+^ apuntes-psoriasis-2.jpg :: Psoriasis vulgar extensa y simétrica en la espalda y los codos. :: Foto de los apuntes de Dermatología
+^ apuntes-psoriasis-3.jpg :: Psoriasis en gotas (guttata): múltiples placas pequeñas eritematoescamosas en el tronco. :: Foto de los apuntes de Dermatología
+^ apuntes-psoriasis-4.jpg :: Psoriasis inversa o flexural: placas rojas brillantes, bien delimitadas y sin escama, en pliegues. :: Foto de los apuntes de Dermatología
+^ apuntes-psoriasis-5.jpg :: Psoriasis palmoplantar: placas hiperqueratósicas y fisuras en las palmas. :: Foto de los apuntes de Dermatología
+^ apuntes-psoriasis-6.jpg :: Psoriasis pustulosa: placas eritematoescamosas con pústulas. :: Foto de los apuntes de Dermatología
+^ apuntes-psoriasis-7.jpg :: Psoriasis de piel cabelluda: placas con escama gruesa que sobrepasan la línea de implantación del pelo. :: Foto de los apuntes de Dermatología
+^ apuntes-psoriasis-8.jpg :: Eritrodermia secundaria a psoriasis: eritema y escama en más del 90 % de la piel, con afección de manos y uñas. :: Foto de los apuntes de Dermatología
+^ apuntes-psoriasis-9.jpg :: Afección oral: lengua fisurada o plicata, con áreas de descamación de las papilas. :: Foto de los apuntes de Dermatología
+| Forma ¦ Quién y por qué ¦ Cómo se ve y dónde
+| Vulgar o en placas (80-90 %; 80 % leve-moderada) ¦ Adultos ¦ Placas bien delimitadas, irregulares, con **escama blanco-plateada o yesosa**; **simétricas** en rodillas, codos, tronco posterior y piel cabelluda
+| Guttata (en gotas) ¦ **Niños y adolescentes**, tras **infección estreptocócica** de vías respiratorias altas ¦ Muchas placas eritematoescamosas pequeñas
+| Eritrodérmica ¦ Hombres de 40-60 años; tras **retirar metotrexato o corticoides**, fototoxicidad, infecciones sistémicas, jóvenes con VIH ¦ Eritema y escama en **>90 %** de la superficie
+| Pustulosa ¦ — ¦ Placas eritematoescamosas con pústulas: acrodermatitis continua de Hallopeau, pustulosis palmoplantar, patrón anular, localizado o exantemático; **generalizada de von Zumbusch** (grave)
+| Piel cabelluda (45-56 %) ¦ — ¦ Placas eritematoescamosas; prurito, ardor, dolor; Köbner; alopecia secundaria y temporal
+| Genital (63 %) ¦ — ¦ Eritema, induración y poca escama; ardor
+| Inversa (flexural, intertriginosa) ¦ Humedad, fricción, maceración ¦ Manchas eritematosas **brillantes, bien demarcadas, sin escama gruesa**: **ingles (95.8 %)**, fosas antecubitales (18.8 %)
+| Palmoplantar (12-16 %) ¦ **Mujeres**, **tabaquismo** ¦ Placas hiperqueratósicas, fisuras y pústulas; dolor y ardor
+| Mucosa oral ¦ — ¦ Descamación filiforme de papilas, **lengua fisurada (plicata)** y **lengua geográfica** (glositis migratoria benigna)
+^ patrones-distribucion.svg :: Distribución en superficies extensoras (codos, rodillas, sacro, piel cabelluda) de la psoriasis vulgar, junto a otros patrones. :: Esquema propio (SVG) para esta guía
+## Uñas y artritis psoriásica
+- **Psoriasis ungueal** (hasta **90 %** a lo largo de la vida): **predictor de artritis psoriásica**. Signos: **puntilleo (pits)**, leuconiquia, manchas rojas en la lúnula, líneas de Beau, **onicólisis**, hemorragias en astilla († y «mancha de aceite»).
+| Patrón de artritis psoriásica ¦ Rasgo
+| Oligoarticular ¦ **≤4 articulaciones, asimétrica**
+| Poliarticular ¦ **≥5 articulaciones, simétrica**
+| Distal ¦ **Interfalángicas distales** de manos y pies
+| Mutilante ¦ Deformante y destructiva, con osteólisis
+| Axial (espondiloartritis) ¦ Sacroilíacas
+- **Uveítis** en 8 %. Las lesiones de piel **preceden a la artritis por ~10 años**. **Corrección:** el «85 %» de tus apuntes no es la frecuencia de la artritis: en ~85 % la piel aparece antes que la artritis; la artritis afecta a **~30 %** de los pacientes con psoriasis (†).
+- **Dominios** que guían el tratamiento: artritis periférica, enfermedad axial, entesitis, dactilitis, psoriasis, psoriasis ungueal, EII y uveítis.
+- **Enfermedades asociadas:** artritis psoriásica, **síndrome metabólico** (DM2, HTA, hígado graso, obesidad), SAOS, enfermedad cardiovascular, hepática, autoinmune y **psiquiátrica**.
+## Diagnóstico: raspado de Brocq y Köbner
+^ apuntes-psoriasis-brocq.jpg :: Raspado metódico de Brocq: escama en «vela de cera», membrana de Duncan-Buckley y signo de Auspitz (puntilleo hemorrágico). :: Foto de los apuntes de Dermatología
+^ apuntes-psoriasis-koebner.jpg :: Fenómeno de Köbner: lesiones lineales de psoriasis sobre las zonas de rascado o traumatismo. :: Foto de los apuntes de Dermatología
+= Raspado metódico de Brocq :: Mancha de cera (la escama se desprende como raspar una vela) → Membrana de Duncan-Bulkley (lámina brillante bajo la escama) → Signo de Auspitz (rocío sangrante: puntilleo hemorrágico)
+! **Corrección:** el OCR escribió «Duncan-Duckley»; el epónimo es **Duncan-Bulkley** (membrana de Bulkley).
+- **Fenómeno de Köbner (25 %):** aparición de placas sobre piel lesionada (rascado, quemaduras solares, farmacodermias, exantema viral, enfermedad sistémica); puede ser positivo en cualquier momento.
+- † Biopsia: paraqueratosis, acantosis, ausencia de capa granulosa y **microabscesos de Munro**.
+& VELA, MEMBRANA, ROCÍO :: El orden del raspado de Brocq: mancha de cera → membrana de Duncan-Bulkley → Auspitz (rocío sangrante). †
+## Gravedad: PASI
+- **PASI** valora la **severidad de las lesiones y el área afectada**. El cuerpo se divide en 4 secciones; a cada una se le da un puntaje de área de **0 a 6**.
+^ pasi.svg :: Las 4 regiones del PASI y su peso en la superficie corporal. :: Esquema propio (SVG) para esta guía
+| Puntaje de área ¦ Superficie afectada de la región
+| 0 ¦ Sin afectación
+| 1 ¦ <10 %
+| 2 ¦ 10-29 %
+| 3 ¦ 30-49 %
+| 4 ¦ 50-69 %
+| 5 ¦ 70-89 %
+| 6 ¦ 90-100 %
+| Gravedad ¦ Superficie corporal (SC)
+| Leve ¦ <10 %
+| Moderada ¦ 10-30 %
+| Severa ¦ >30 %
+- † Además del área, en cada región se califican eritema, induración y descamación (0-4); el PASI va de 0 a 72.
+- **Pronóstico:** curso incierto; sin manejo puede llegar a **eritrodermia**; tamizar VHB, VHC y VIH (antes de sistémicos †). **Peor pronóstico:** artritis psoriásica, enfermedad axial y comorbilidades.
+## Tratamiento tópico (leve a moderada)
+- **Corticoides tópicos (1.ª línea)**, 1-2 veces al día por 2-4 semanas. Clasificación estadounidense: la **clase 1 es la más potente**.
+| Clase ¦ Ejemplos de tus apuntes
+| 1 (superpotente) ¦ Dipropionato de betametasona 0.05 %, **propionato de clobetasol 0.05 %**, propionato de halobetasol 0.05 % (crema o ungüento)
+| 2 ¦ Acetónido de triamcinolona ungüento 0.5 %, aceponato de metilprednisolona 0.1 %, furoato de mometasona **ungüento** 0.1 %
+| 3 ¦ Propionato de fluticasona ungüento 0.005 %, valerato de betametasona **ungüento** 0.1 %, aceponato de hidrocortisona crema 0.127 %
+| 4 ¦ Furoato de mometasona **crema** 0.1 %, acetónido de fluocinolona 0.025 %
+| 5 ¦ Butirato de hidrocortisona 0.1 %, valerato de betametasona **crema** 0.1 %, propionato de fluticasona crema 0.05 %
+| 6 ¦ Desonida 0.05 %
+| 7 (la más débil) ¦ Hidrocortisona crema 1 %
+- **Análogos de vitamina D:** **calcipotriol** ungüento 50 µg/g (5 mg/100 g), 2 veces al día, **<100 g por semana**; o **calcipotriol + betametasona** (50 µg + 0.5 mg por g), mismas reglas.
+- Alquitrán de hulla (champú), **ácido salicílico** (queratolítico) y ácido salicílico + corticoide.
+! El mismo fármaco cambia de clase según el vehículo: el **ungüento** es más potente que la **crema** (mometasona: ungüento clase 2, crema clase 4).
+## Fototerapia y sistémicos (moderada a severa)
+| Fototerapia ¦ Detalle de tus apuntes
+| UVB de banda ancha (290-313 nm) ¦ 20-25 sesiones
+| UVB de banda estrecha (311-313 nm; láser excímero 308 nm) ¦ 15-20 sesiones
+| PUVA (fotoquimioterapia) ¦ Psoraleno (8-metoxipsoraleno) + UVA 320-400 nm; 20-25 sesiones
+| Goeckerman ¦ UVB + alquitrán de hulla crudo, diario 5 días por semana; ~30 sesiones
+| Sistémico clásico ¦ Dosis y uso
+| Metotrexato VO o SC ¦ Inicio 5-15 mg **por semana**, con aumento hasta 25-30 mg/semana († con ácido fólico)
+| Acitretina (retinoide oral) ¦ 10-50 mg/día; de elección en **palmoplantar** y pustulosa; se combina con fototerapia († teratógena)
+| Ciclosporina ¦ Control rápido de brotes graves († nefrotóxica e hipertensiva)
+| Apremilast ¦ Inhibidor oral de la fosfodiesterasa 4 (PDE4)
+## Biológicos
+| Biológico ¦ Blanco ¦ Indicación ¦ Esquema
+| Infliximab ¦ TNF-α ¦ Psoriasis y artritis ¦ 5 mg/kg IV en 2 h, semanas 0, 2 y 6, luego cada 8 semanas
+| Adalimumab ¦ TNF-α ¦ Psoriasis y artritis ¦ 80 mg de carga, luego 40 mg SC cada 2 semanas
+| Etanercept ¦ TNF-α ¦ Psoriasis y artritis ¦ 50 mg SC 2 veces/semana por 12 semanas, luego 1 vez/semana
+| Certolizumab ¦ TNF-α ¦ Artritis psoriásica ¦ 400 mg SC de carga (semanas 0, 2 y 4), luego cada 2 semanas
+| Golimumab ¦ TNF-α ¦ Artritis psoriásica ¦ 50 mg SC cada 4 semanas
+| Ustekinumab ¦ IL-12/23 ¦ Psoriasis y artritis ¦ 45 mg (90 mg si >100 kg) SC semanas 0 y 4, luego cada 12 semanas
+| Secukinumab ¦ IL-17A ¦ Psoriasis y artritis ¦ 300 mg SC semanal por 5 semanas, luego cada 4 semanas
+| Ixekizumab ¦ IL-17A ¦ Psoriasis ¦ 160 mg, luego 80 mg SC cada 2 semanas hasta la 12, luego cada 4
+| Brodalumab ¦ Receptor de IL-17 ¦ Psoriasis ¦ 210 mg SC semanas 0, 1 y 2, luego cada 2 semanas
+| Guselkumab ¦ IL-23 ¦ Psoriasis y artritis ¦ 100 mg SC semanas 0 y 4, luego cada 8 semanas
+! **Corrección:** el OCR del infliximab dice «0.2-6»: el esquema es **semanas 0, 2 y 6**. En adalimumab y certolizumab «primero dosis baja» debe leerse **dosis de carga** (más alta) y luego la de mantenimiento.
+= Escalera de tratamiento de la psoriasis :: Leve a moderada: corticoide tópico ± calcipotriol, queratolíticos, alquitrán → Moderada a severa: fototerapia (UVB banda estrecha, PUVA, Goeckerman) → Sistémicos: metotrexato, acitretina, ciclosporina, apremilast → Biológicos: anti-TNF, anti-IL-12/23, anti-IL-17, anti-IL-23
+- **Artritis psoriásica por dominios:** artritis periférica: AINE, fisioterapia, infiltraciones → FARME convencional (metotrexato) → biológicos (anti-TNF, IL-12/23, IL-17, IL-23, CTLA4-Ig), inhibidores JAK o PDE4. **Axial:** anti-TNF o anti-IL-17, o JAK. **EII y uveítis:** anti-TNF **excepto etanercept**. Siempre reevaluar metas y cambiar de biológico si no responde.
+& 0-2-6 Y CADA 8 :: Esquema de infliximab (5 mg/kg IV). †
+? Edad típica de inicio de la psoriasis :: 20-40 años (10-15 % en niños).
+? Gen de susceptibilidad de la psoriasis :: PSORS1 (HLA-Cw6).
+? Fármacos que desencadenan psoriasis :: β-bloqueadores, litio, interferón α.
+? Psoriasis guttata :: Placas en gotas en niños y adolescentes tras infección estreptocócica.
+? Eritrodermia psoriásica :: Eritema y escama >90 %; tras retirar metotrexato o corticoides.
+? Psoriasis de von Zumbusch :: Pustulosa generalizada (grave).
+? Psoriasis inversa :: Manchas eritematosas brillantes bien demarcadas en pliegues (ingles 95.8 %), sin escama gruesa.
+? Psoriasis palmoplantar :: Mujeres fumadoras; placas hiperqueratósicas, fisuras y pústulas.
+? Uñas en psoriasis :: Puntilleo, leuconiquia, manchas rojas en la lúnula, líneas de Beau, onicólisis, hemorragias en astilla.
+? Artritis psoriásica oligoarticular vs poliarticular :: Oligo ≤4 asimétrica; poli ≥5 simétrica.
+? Raspado metódico de Brocq :: Mancha de cera → membrana de Duncan-Bulkley → signo de Auspitz.
+? Fenómeno de Köbner :: Placas nuevas sobre piel lesionada (25 % en psoriasis).
+? Regiones del PASI :: Cabeza 10 %, extremidades superiores 20 %, tronco 30 %, extremidades inferiores 40 %.
+? Psoriasis leve, moderada y severa :: <10 %, 10-30 % y >30 % de superficie corporal.
+? Calcipotriol: límite semanal :: <100 g por semana.
+? Metotrexato en psoriasis :: 5-15 mg por semana, hasta 25-30 mg/semana.
+? Sistémico de elección en psoriasis palmoplantar :: Acitretina.
+? Biológicos anti-IL-17 :: Secukinumab, ixekizumab (y brodalumab, contra el receptor).
+? Biológico anti-IL-12/23 :: Ustekinumab (semanas 0 y 4, luego cada 12).
+? Anti-TNF que NO sirve en EII ni uveítis :: Etanercept.
+Q Niño de 9 años con decenas de placas pequeñas eritematoescamosas en tronco, 2 semanas después de una faringoamigdalitis: :: *Psoriasis guttata :: Pitiriasis rosada :: Tiña corporis :: Dermatitis atópica || Infección estreptocócica → psoriasis en gotas.
+Q Al raspar una placa de un paciente con psoriasis aparece un puntilleo hemorrágico. Es el signo de: :: *Auspitz :: Nikolsky :: Darier :: Hutchinson || Último paso del raspado de Brocq.
+Q Paciente con psoriasis en placas que afecta el 35 % de su superficie: :: *Severa :: Leve :: Moderada :: No se clasifica por superficie || >30 % = severa.
+Q En el PASI, ¿qué región pesa más? :: *Extremidades inferiores (40 %) :: Tronco (30 %) :: Cabeza (10 %) :: Extremidades superiores (20 %) || 10-20-30-40.
+Q Hombre de 50 años con psoriasis que suspendió por su cuenta el metotrexato y ahora tiene eritema y escama en >90 % de la piel: :: *Eritrodermia psoriásica :: Psoriasis guttata :: Psoriasis inversa :: Pitiriasis rosada || La retirada de metotrexato o corticoides la desencadena.
+Q Dosis de inicio del metotrexato en psoriasis: :: *5-15 mg por semana :: 5-15 mg al día :: 1 g por semana :: 0.5 mg/kg al día || Es semanal; diario es un error grave.
+Q Paciente con psoriasis y enfermedad de Crohn que necesita biológico. ¿Cuál evitar? :: *Etanercept :: Adalimumab :: Ustekinumab :: Infliximab || Etanercept no sirve en EII ni uveítis.
+Q Mujer fumadora con placas hiperqueratósicas fisuradas y pústulas en palmas y plantas. El sistémico clásico de elección es: :: *Acitretina :: Griseofulvina :: Ivermectina :: Itraconazol || Retinoide oral para palmoplantar.
+Q ¿Qué patrón de artritis psoriásica afecta ≥5 articulaciones de forma simétrica? :: *Poliarticular :: Oligoarticular :: Distal :: Axial || Poli = ≥5 simétrica.
 
 # Farmacodermias
-> Reacciones cutáneas adversas a fármacos. Tu temario las enlista (SSJ, NET, DRESS, PEGA, eritema fijo pigmentado); este tema se completó con contenido estándar y va marcado con †.
+> Reacciones cutáneas adversas a fármacos. El **eritema fijo pigmentado** y el **Stevens-Johnson / necrólisis epidérmica tóxica** vienen de tus apuntes; la visión general, el DRESS y la PEGA se completaron (†).
 ## Visión general
 - † Son reacciones cutáneas por medicamentos. Lo más común es el **exantema morbiliforme** benigno; lo grave se reconoce por **fiebre, mucosas, ampollas o pústulas, edema facial y afección de órganos**.
 - † Fármacos que más producen reacciones graves: antibióticos (sulfonamidas, betalactámicos), **anticonvulsivantes aromáticos** (carbamazepina, fenitoína, fenobarbital, lamotrigina), **alopurinol**, AINE y nevirapina.
-| Entidad † ¦ Latencia † ¦ Rasgo clave †
-| † Exantema morbiliforme ¦ 4-14 días ¦ Máculas y pápulas tipo sarampión; sin fiebre alta ni mucosas
-| † Eritema fijo pigmentado ¦ Minutos a horas tras la reexposición ¦ Mancha que reaparece siempre en el mismo sitio
-| † PEGA ¦ 1-2 días ¦ Cientos de pústulas estériles pequeñas sobre eritema
-| † SSJ / NET ¦ 1-3 semanas ¦ Ampollas y erosiones en piel y mucosas con desprendimiento epidérmico
-| † DRESS ¦ 2-8 semanas ¦ Fiebre, edema facial, eosinofilia y afección de órganos
+| Entidad ¦ Latencia ¦ Rasgo clave
+| † Exantema morbiliforme ¦ † 4-14 días ¦ † Máculas y pápulas tipo sarampión; sin fiebre alta ni mucosas
+| Eritema fijo pigmentado ¦ 30 min a 8-16 h tras la reexposición ¦ Mancha que reaparece siempre en el mismo sitio
+| † PEGA ¦ † 1-2 días ¦ † Cientos de pústulas estériles pequeñas sobre eritema
+| SSJ / NET ¦ 1-4 semanas (fármaco nuevo, a menudo <7 días antes) ¦ Ampollas y erosiones en piel y mucosas con desprendimiento epidérmico
+| † DRESS ¦ † 2-8 semanas ¦ † Fiebre, edema facial, eosinofilia y afección de órganos
+^ exantema-morbiliforme.webp :: Exantema morbiliforme (aquí por sarampión): máculas y pápulas que confluyen; el patrón más común de las farmacodermias. :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo de CDC (dominio público)
 ! † Regla práctica: ante cualquier erupción nueva, preguntar por **todos los fármacos de las últimas 8 semanas**, suspender el sospechoso y anotar la alergia en el expediente.
 ## Eritema fijo pigmentado
-- † **Reacción que reaparece en el mismo sitio** cada vez que se toma el fármaco. Mancha o placa **eritemato-violácea**, redonda u oval, a veces con una ampolla central; deja **hiperpigmentación gris-marrón** residual. Es el único con pigmento residual.
-- † Aparece 30 minutos a 8 horas tras la reexposición. Sitios típicos: **labios, genitales (glande), manos**. Asintomático o con prurito y ardor.
-- † Fármacos: trimetoprim-sulfametoxazol, tetraciclinas, **AINE** (naproxeno, metamizol), barbitúricos, carbamazepina.
-- † Tratamiento: suspender el fármaco y corticoide tópico; la forma ampollosa generalizada puede confundirse con necrólisis epidérmica tóxica.
-## Síndrome de Stevens-Johnson y necrólisis epidérmica tóxica
-- † Reacciones graves de hipersensibilidad **tipo IV** mediadas por linfocitos T CD8 y **granulisina**: necrosis de queratinocitos y desprendimiento de la epidermis. **SSJ** y **NET** son el mismo espectro; se distinguen por la **superficie corporal con desprendimiento**.
-| Entidad † ¦ Superficie con desprendimiento †
-| † Stevens-Johnson (SSJ) ¦ <10 %
-| † Superposición SSJ/NET ¦ 10-30 %
-| † Necrólisis epidérmica tóxica (NET) ¦ >30 %
-- † **Cuadro clínico:** 1-3 semanas tras iniciar el fármaco; pródromo de fiebre y malestar; después manchas eritemato-violáceas con centro oscuro («dianas atípicas»), **ampollas y erosiones**, **signo de Nikolsky** positivo y afección de **mucosas** (oral, ocular, genital). La lesión es dolorosa.
-- † Fármacos: alopurinol, carbamazepina, lamotrigina, fenitoína, fenobarbital, trimetoprim-sulfametoxazol, nevirapina, oxicamas. Asociación genética: **HLA-B\*1502** con carbamazepina (asiáticos) y **HLA-B\*5801** con alopurinol.
-- † **Pronóstico:** escala **SCORTEN** (edad >40, neoplasia, FC >120, superficie >10 %, urea >28 mg/dL, glucosa >252 mg/dL, bicarbonato <20); mortalidad de ~3 % con 0-1 puntos a >90 % con ≥5. Complicaciones: sepsis, ceguera, estenosis mucosas.
-= Manejo de SSJ y NET (†) :: Suspender de inmediato el fármaco sospechoso → Ingreso a UCI o unidad de quemados → Reposición de líquidos y nutrición, control de temperatura y analgesia → Cuidado de heridas y evaluación oftalmológica temprana → Terapia adyuvante: ciclosporina, inmunoglobulina intravenosa o etanercept (los corticoides son controvertidos)
-+ † Diferencia con el eritema polimorfo: en SSJ/NET las lesiones son maculares y confluentes con desprendimiento y el fármaco es la causa; en el eritema polimorfo hay dianas típicas acrales y la causa es sobre todo infecciosa (VHS).
+^ apuntes-eritema-fijo-1.jpg :: Eritema fijo pigmentado: manchas redondas u ovales, bien delimitadas, de tono violáceo o eritematoso, únicas o múltiples; a la derecha, ampolla en el labio. :: Foto de los apuntes de Dermatología
+^ apuntes-eritema-fijo-2.jpg :: Eritema fijo ampolloso en el pene y en un pliegue: mancha eritematosa con ampolla. :: Foto de los apuntes de Dermatología
+- Sinónimo: **reacción fija a medicamentos**. «Fijo» = **recurre en los mismos sitios** cada vez que se toma el fármaco. En la primera exposición tarda ~2 semanas (sensibilización); en la reexposición aparece **de 30 min a 8-16 h** después de la ingesta.
+- **Epidemiología:** mujeres; cualquier edad (75 % entre 20-40 años); **25 % de las dermatosis medicamentosas**. **Patogenia:** hipersensibilidad **tipo IV**.
+- **Fármacos (>100):** **AINE**, acetaminofén, pseudoefedrina, barbitúricos, antibióticos (**tetraciclinas, sulfonamidas**, fluoroquinolonas), quinina, metronidazol, nistatina, salicilatos. **Predisposición genética:** HLA-B22 (feprazona), HLA-A30 (TMP-SMX). **Bebidas:** tartrazina y quinina (agua tónica).
+| Morfología ¦ Topografía
+| Manchas **bien delimitadas**, **redondas u ovoides**, de tono **violáceo** o eritematoso; placas edematosas; a veces vesículas o ampollas (pierna, palma, mucosa oral; por tetraciclinas); únicas o múltiples ¦ **Mujeres: manos y pies. Hombres: genitales.** También extremidades, labios, área perianal, mucosa oral, tronco y cuello; puede ser generalizado (tus apuntes: 60 %)
+- **Síntomas (raros):** prurito localizado, ardor, fiebre, malestar, síntomas abdominales.
+- **Pronóstico:** al suspender el fármaco se resuelve en pocos días con **hiperpigmentación posinflamatoria residual** (meses, años o permanente): **es el único con pigmento residual**.
+| Variante ¦ Rasgo
+| Generalizado o ampolloso ¦ Ampollas + manchas, erosión mucosa rara; **sin síntomas sistémicos**; difícil de distinguir del eritema polimorfo o del SSJ
+| No pigmentado ¦ Por **pseudoefedrina**; lesiones más simétricas y bien circunscritas, **sin hiperpigmentación** residual
+- **Diagnóstico:** clínico (características y cronología); **pruebas del parche** o intradérmicas sobre la lesión residual (formulación tópica del fármaco, lectura a 48 h); algoritmos de causalidad de **Karch y Lasagna modificado** y de la **OMS**; **prueba de provocación oral**; histología: infiltrado de linfocitos y eosinófilos.
+| Diagnóstico diferencial ¦ Pensar en…
+| Lesión única ¦ Picadura de araña o de artrópodo
+| Lesiones múltiples ¦ Eritema multiforme, SSJ/NET
+| Lesión genital o periungueal ¦ Herpes simple recurrente, paroniquia
+= Tratamiento del eritema fijo pigmentado :: Suspender el fármaco causante → Corticoide tópico de alta potencia + antihistamínico oral → Mucosa o generalizado: un ciclo de corticoide sistémico → Evitar el fármaco y los de reacción cruzada (nitroimidazoles, fluoroquinolonas, tetraciclinas, TMP-SMX)
+## SSJ y NET: concepto, causas y patogenia
+- Reacciones graves de la piel y mucosas del **mismo espectro**; se distinguen por la **superficie corporal total (SCT) desprendida**.
+| Entidad ¦ Superficie con desprendimiento
+| Síndrome de Stevens-Johnson (SSJ) ¦ **<10 %**
+| Síndrome de sobreposición SSJ/NET ¦ **10-30 %**
+| Necrólisis epidérmica tóxica (NET) ¦ **>30 %**
+^ ssj-net-superficie.svg :: SSJ, sobreposición y NET son el mismo espectro: lo que cambia es la superficie desprendida. :: Esquema propio (SVG) para esta guía
+- **Epidemiología:** adultos (~50 años) y niños (11-15 años). **Factores de riesgo:** DM, nefropatía, neumopatía, postrasplante, epilepsia, quimio y radioterapia, anticonvulsivos, antibióticos, enfermedades de la colágena, **VIH** (con CMV, Mycoplasma pneumoniae, herpes).
+- **Etiología:** **medicamentos** (>100 fármacos; el sospechoso suele haberse iniciado **<7 días** antes, hasta 4 semanas): sulfonamidas, quinolonas, cefalosporinas, **alopurinol**, fenitoína, tetraciclinas, **carbamazepina**, oxicams, fenobarbital, diclofenaco, macrólidos, **lamotrigina**, amoxicilina, penicilina. **Infecciones:** herpes simple y Mycoplasma pneumoniae. **Vacunas.**
+- **Escalas de causalidad del fármaco:** **ALDEN**, Naranjo y Liverpool.
+- **Patogenia:** hipersensibilidad **tipo IV** a antígenos de bajo peso molecular (**modelo «p-i»**: el fármaco se une directo al receptor del linfocito T); la apoptosis del queratinocito ocurre por **3 vías: Fas-Fas ligando, perforina-granzima B y granulisina**. († Asociaciones genéticas: HLA-B*1502 con carbamazepina en asiáticos; HLA-B*5801 con alopurinol.)
+## SSJ y NET: clínica
+^ apuntes-ssj-1.jpg :: SSJ/NET: rostro con lesiones eritematosas y costras, desprendimiento epidérmico extenso en el abdomen cubierto con apósitos y eritema con descamación en el tronco. :: Foto de los apuntes de Dermatología
+^ apuntes-ssj-2.jpg :: SSJ/NET: descamación y áreas denudadas en pie, espalda y tórax; erosiones hemorrágicas en la boca. :: Foto de los apuntes de Dermatología
+^ apuntes-ssj-3.jpg :: Afección mucosa: costras hemorrágicas perioral y en labios, y conjuntivitis con pseudomembranas. :: Foto de los apuntes de Dermatología
+^ apuntes-ssj-4.jpg :: Máculas eritematovioláceas confluentes, lesiones en diana atípicas y ampollas en el tronco. :: Foto de los apuntes de Dermatología
+- **1-4 semanas** después del desencadenante. **Pródromos:** fiebre, hiporexia y malestar general; después **lesiones dolorosas**, epífora y equimosis.
+- **Topografía:** **tronco anterior y posterior**, extremidades superiores e inferiores, cara, cuello, mucosas, palmas y plantas.
+- **Morfología:** placas **eritematovioláceas**, lesiones en **«tiro al blanco»** (atípicas), eritema, vesículas, ampollas y escamas, **necrosis epidérmica** y **desprendimiento** († con **signo de Nikolsky** positivo). **Corrección:** el OCR dice «Evitema»: es **eritema**.
+| Característica ¦ SSJ ¦ NET
+| Lesión en tiro al blanco ¦ Sí ¦ Ocasional
+| Desprendimiento epidérmico ¦ Leve ¦ Severo
+| Causa ¦ Infección o fármaco ¦ Fármaco
+| Afección ¦ Piel + mucosas ¦ Sistémica
+- **Mucosas:** **≥2 sitios** (oral y oftálmica); en NET, 89-100 % de los pacientes.
+- **Complicaciones agudas:** úlceras corneales, uveítis anterior, conjuntivitis purulenta, sinequias; dificultad respiratoria; dificultad para alimentarse; retención urinaria.
++ Diferencia con el eritema polimorfo: en SSJ/NET las lesiones son maculares, atípicas y confluentes, con desprendimiento y predominio en el tronco, y casi siempre la causa es un fármaco; en el eritema polimorfo hay dianas típicas acrales y la causa es sobre todo infecciosa (VHS).
+## SSJ y NET: diagnóstico y pronóstico
+= Abordaje inicial :: Investigar infecciones recientes, tratamientos y vacunas → Aplicar ALDEN al fármaco sospechoso y descontinuarlo → Exploración física completa y % de superficie → Calcular SCORTEN (y ABCD-10) para identificar alto riesgo → Laboratorios y cultivos
+- **Paraclínicos:** BH, PCR, tiempos de coagulación; electrolitos, química sanguínea y pruebas de función hepática; radiografía de tórax; **gasometría arterial**; muestras y cultivos; serología de Chlamydia y Mycoplasma. Pueden mostrar anemia, leucopenia y **neutropenia** (mal pronóstico).
+- **Diferenciales:** síndrome de piel escaldada estafilocócica (SSSS), eritema polimorfo, pénfigo, eritema pigmentado fijo ampolloso, dermatosis ampollosa lineal por IgA, epidermólisis ampollosa adquirida. **Corrección:** «SSPE» del OCR = síndrome estafilocócico de piel escaldada (SSSS).
+| Escala ¦ Para qué
+| **SCORTEN** ¦ Predice el **riesgo de muerte por NET**. († 7 criterios, 1 punto cada uno: edad >40, cáncer, FC >120, superficie desprendida >10 %, urea >28 mg/dL, glucosa >252 mg/dL, bicarbonato <20 mEq/L; mortalidad de ~3 % con 0-1 puntos a >90 % con ≥5)
+| **ABCD-10** ¦ Predice la **mortalidad intrahospitalaria**. († Age ≥50, Bicarbonato <20, Cáncer, Diálisis y 10 % o más de superficie)
+| Pronóstico ¦ Datos de tus apuntes
+| Mortalidad ¦ **SSJ ~12 % (hasta 24 %)**; **NET 30-46 % (hasta 49 %)**
+| Ojos ¦ Ojo seco, triquiasis, fotofobia, ↓ agudeza visual, **ceguera**
+| Pulmón ¦ **Bronquiolitis obliterante**
+| Piel y uñas ¦ Hipopigmentación, cicatrices, distrofia ungueal
+| Mente ¦ Ansiedad, depresión, estrés postraumático
+| Otras ¦ Secuelas urogenitales
+- **Pruebas de parche:** positivas con frecuencia; sirven para confirmar la reacción adversa al fármaco.
+## SSJ y NET: tratamiento
+= Tratamiento de SSJ/NET :: 1. Suspender el fármaco → Tratamiento multidisciplinario en unidad de quemados (control de temperatura y humedad) → Líquidos, dolor, vía aérea y nutrición → Cuidado de heridas, ojos, boca y genitales → Tratamiento sistémico y vigilancia de infecciones
+| Rubro ¦ Qué hacer (tus apuntes)
+| Heridas ¦ Evitar presión y fricción; fisioterapia y movilización; curación con agua estéril + clorhexidina 1:5000 + emoliente graso; apósito biológico sobre ampollas (xenoinjerto, aloinjerto, sintéticos) o sulfadiazina de plata
+| Dolor ¦ Leve: paracetamol; moderado: opioides VO; severo: morfina o fentanilo en bolo o infusión
+| Líquidos ¦ Cristaloides; con SCT >20 %, 2 mL/kg/h; meta de uresis 0.5-1 mL/kg/h; aumentar la vía oral y ajustar a diario
+| Vía aérea ¦ Radiografía, TAC, gasometría, laringoscopia directa; intubación o traqueostomía temprana si se necesita
+| Ojos ¦ Retirar pseudomembranas y adherencias, apósitos, antibiótico tópico, glucocorticoide tópico (acetato de prednisolona 1 % o dexametasona 0.1 %), trasplante de membrana amniótica
+| Boca ¦ Solución salina tibia, bencidamina o lidocaína cada 2-4 h, clobetasol 0.05 %, bálsamo cada 2 h
+| Genitales ¦ Sonda (menos dolor y cuantificar uresis), antibiótico tópico, emoliente cada 2 h, dispositivos intravaginales con clobetasol 0.05 %
+| Infecciones ¦ Vigilar signos y síntomas, cultivos, antibiograma, lavado de manos (sin antibiótico profiláctico †)
+| Otros ¦ IBP, HBPM, nutrición; plasmaféresis, pentoxifilina o talidomida (poco usados †)
+| Sistémico ¦ Dosis de tus apuntes
+| Glucocorticoides ¦ Prednisona 1-2 mg/kg/día por 3-5 días; dexametasona 1.5 mg/kg/día (pulsos) por 3 días; metilprednisolona 1 g/día por 3 días
+| Inmunoglobulina IV ¦ Si SCT >20 %: 2-4 g/kg en total, repartidos en 3-4 días
+| Ciclosporina ¦ 3 mg/kg/día por 7 días
+| Anti-TNF-α ¦ Etanercept 50 mg SC dosis única; infliximab 5 mg/kg dosis única
+| Otros ¦ Factor estimulante de colonias de granulocitos (en neutropenia)
+! **Corrección:** el OCR de la metilprednisolona dice «1 g/kg»; el pulso es **1 g al día** (≈10-30 mg/kg) por 3 días: 1 g/kg sería una sobredosis. En los ojos el OCR dice «acetato de prednisona»: es **acetato de prednisolona**.
 ## DRESS (síndrome de hipersensibilidad a fármacos con eosinofilia)
-- † **DRESS** = *Drug Reaction with Eosinophilia and Systemic Symptoms*. **Latencia larga de 2 a 8 semanas.**
+- † **DRESS** = Drug Reaction with Eosinophilia and Systemic Symptoms. **Latencia larga de 2 a 8 semanas.**
 - † Cuadro: **fiebre, exantema extenso (morbiliforme) con edema facial**, linfadenopatía, **eosinofilia**, linfocitos atípicos y **afección de órganos** (hígado el más frecuente; también riñón, pulmón, corazón). Se asocia con reactivación de virus herpes (VHH-6, VEB, CMV).
 - † Fármacos: **alopurinol**, anticonvulsivantes aromáticos (carbamazepina, fenitoína, fenobarbital, lamotrigina), sulfonamidas, vancomicina, minociclina, dapsona.
 - † Tratamiento: suspender el fármaco; **corticoide sistémico** (prednisona 0.5-1 mg/kg/día) con descenso lento durante 6-12 semanas; vigilar recaídas y daño de órgano. Mortalidad ~10 %.
@@ -625,30 +953,240 @@ Q ¿Qué tratamiento tiene todos los «biológicos» en dermatología? :: *Psori
 - † Fármacos: aminopenicilinas, macrólidos, diltiazem, hidroxicloroquina.
 - † Evoluciona en menos de 15 días con **descamación en collarete**. Diferencial: **psoriasis pustulosa** (antecedente psoriásico, evolución más larga).
 - † Tratamiento: suspender el fármaco y corticoide tópico; sistémico solo si es grave.
-? † SSJ, superposición y NET: porcentajes :: Desprendimiento <10 %, 10-30 % y >30 % de la superficie corporal.
+? SSJ, sobreposición y NET: porcentajes :: Desprendimiento <10 %, 10-30 % y >30 % de la superficie corporal.
+? Latencia del SSJ/NET :: 1-4 semanas tras el desencadenante (fármaco iniciado a menudo <7 días antes).
+? Escalas de causalidad del fármaco en SSJ/NET :: ALDEN, Naranjo y Liverpool.
+? Vías de muerte del queratinocito en SSJ/NET :: Fas-Fas ligando, perforina-granzima B y granulisina.
+? SSJ vs NET: diana y causa :: SSJ: dianas sí, infección o fármaco. NET: dianas ocasionales, casi siempre fármaco.
+? Mucosas en SSJ/NET :: ≥2 sitios (oral y ocular); en NET 89-100 %.
+? SCORTEN :: Predice el riesgo de muerte por NET.
+? ABCD-10 :: Predice la mortalidad intrahospitalaria en SSJ/NET.
+? Mortalidad de SSJ y NET (tus apuntes) :: SSJ ~12 % (hasta 24 %); NET 30-46 % (hasta 49 %).
+? Inmunoglobulina IV en SSJ/NET :: Si SCT >20 %: 2-4 g/kg repartidos en 3-4 días.
+? Ciclosporina en SSJ/NET :: 3 mg/kg/día por 7 días.
+? Secuela pulmonar del SSJ/NET :: Bronquiolitis obliterante.
+? Eritema fijo pigmentado: rasgo clave :: Reaparece en el mismo sitio y deja hiperpigmentación residual.
+? EFP: topografía por sexo :: Mujeres: manos y pies. Hombres: genitales.
+? EFP no pigmentado :: Por pseudoefedrina; simétrico y sin pigmento residual.
+? Hipersensibilidad del EFP y del SSJ :: Tipo IV en ambos.
 ? † Latencia típica del DRESS :: 2 a 8 semanas.
 ? † Latencia típica de la PEGA :: 1 a 2 días.
-? † Eritema fijo pigmentado: rasgo clave :: Reaparece en el mismo sitio y deja hiperpigmentación residual.
-? † Fármacos que más causan SSJ y NET :: Alopurinol, anticonvulsivantes aromáticos, sulfonamidas, nevirapina, oxicamas.
 ? † HLA-B*1502 :: Carbamazepina y SSJ/NET en asiáticos.
 ? † ¿Qué es el signo de Nikolsky? :: Desprendimiento de la epidermis al frotar la piel aparentemente sana; positivo en SSJ/NET.
-? † Escala de pronóstico de SSJ/NET :: SCORTEN.
 ? † Tratamiento del DRESS :: Suspender el fármaco y corticoide sistémico con descenso lento.
-Q Hombre de 55 años con gota, 5 semanas después de iniciar alopurinol: fiebre, edema facial, exantema, eosinofilia y transaminasas elevadas. El diagnóstico es: :: *DRESS :: Stevens-Johnson :: PEGA :: Eritema fijo pigmentado || Latencia larga + eosinofilia + órgano afectado.
+Q Hombre de 55 años con gota, 5 semanas después de iniciar alopurinol: fiebre, edema facial, exantema, eosinofilia y transaminasas elevadas. El diagnóstico es: :: *DRESS :: Stevens-Johnson :: PEGA :: Eritema fijo pigmentado || Latencia larga + eosinofilia + daño hepático.
 Q Mujer con fiebre y cientos de pústulas pequeñas en pliegues 2 días después de amoxicilina: :: *PEGA :: DRESS :: NET :: Psoriasis en placas || Latencia corta y pústulas estériles.
 Q Desprendimiento epidérmico de 40 % de la superficie con mucosas afectadas tras carbamazepina: :: *Necrólisis epidérmica tóxica :: Eritema polimorfo :: Exantema morbiliforme :: Urticaria || >30 % = NET.
-Q Placa violácea en el glande que reaparece en el mismo sitio tras cada dosis de un AINE y deja mancha gris: :: *Eritema fijo pigmentado :: Eritema nudoso :: Liquen plano :: Candidiasis || Recurre en el mismo sitio con pigmento residual.
+Q Desprendimiento del 18 % de la superficie con afección oral y ocular tras lamotrigina: :: *Síndrome de sobreposición SSJ/NET :: SSJ :: NET :: Eritema polimorfo menor || 10-30 % = sobreposición.
+Q Hombre con placa violácea en el glande que reaparece en el mismo sitio tras cada dosis de un AINE y deja mancha gris: :: *Eritema fijo pigmentado :: Eritema nudoso :: Liquen plano :: Candidiasis || Recurre en el mismo sitio con pigmento residual.
 Q Primera medida ante una sospecha de SSJ o NET: :: *Suspender el fármaco sospechoso :: Iniciar antibiótico oral :: Esperar 48 horas :: Dar corticoide tópico || Suspender el agente es lo primero.
+Q ¿Qué escala predice la mortalidad por NET? :: *SCORTEN :: PASI :: ALDEN :: Glasgow || ALDEN evalúa causalidad del fármaco, no mortalidad.
+Q Paciente con NET del 35 % de la superficie. Según tus apuntes, ¿desde qué superficie se indica la inmunoglobulina IV? :: *>20 % :: >5 % :: >50 % :: Nunca se indica || IgIV 2-4 g/kg en 3-4 días con SCT >20 %.
+Q Dosis correcta de un pulso de metilprednisolona en SSJ/NET: :: *1 g al día por 3 días :: 1 g/kg al día por 3 días :: 10 mg al día por 1 mes :: 100 mg/kg dosis única || El «1 g/kg» del OCR es un error de lectura.
 Q ¿Cuál tiene la latencia más corta? :: *PEGA :: DRESS :: SSJ :: NET || PEGA: 1-2 días.
+Q Secuela respiratoria tardía del SSJ/NET: :: *Bronquiolitis obliterante :: Asma alérgica :: Fibrosis quística :: Neumotórax || Está en el pronóstico de tus apuntes.
+
+# Acné
+> Enfermedad **inflamatoria de la unidad pilosebácea**: pápulas, pústulas o nódulos crónicos o recurrentes en cara, cuello, tronco y parte proximal de los brazos. Complicaciones: hiperpigmentación, cicatrices y efectos psicosociales. Todo el tema viene de tus apuntes (Derma parte 3).
+## Epidemiología y etiopatogenia
+- **Adolescentes y adultos jóvenes**; a los **20-29 años, 43-51 %**. Inicio preadolescente a los **7-12 años**. Acné **adolescente: más en hombres**; **postadolescente: más en mujeres**.
+= Los 4 pilares del acné :: ↑ Secreción de sebo (andrógenos) → Hiperqueratinización folicular (tapón de corneocitos) → Colonización por Cutibacterium acnes → Inflamación
+& SEBO-TAPÓN-BACTERIA-INFLAMACIÓN :: Los 4 factores patogénicos del acné, en el orden en que se forma la lesión. †
+| Factor ¦ Detalle de tus apuntes
+| Hormonal (androgénico) ¦ Los **andrógenos** estimulan crecimiento y secreción de las glándulas sebáceas (receptores en sebocitos y queratinocitos foliculares); el sebo es medio de cultivo para C. acnes. También estrógenos, progesterona, glucocorticoides, insulina e **IGF-1 ↑**
+| Exceso de andrógenos ¦ **Síndrome de ovario poliquístico**, hiperplasia suprarrenal congénita, tumores ováricos
+| Cutibacterium acnes ¦ Disbiosis del microbioma folicular; cepas del **filotipo IA** (genes de resistencia a antibióticos)
+| Genética ¦ Familiar de 1.er grado con acné: **riesgo ×3**; estudios en gemelos
+| Ambientales ¦ Estrés; **dieta: lácteos y alto índice glucémico** (azúcar, miel, dulces, mermeladas, jugos, helado, sandía); **resistencia a la insulina** (↑ andrógenos); IMC alto; trauma cutáneo (jabones, astringentes, detergentes)
+- **Acné infantil:** a los **3-6 meses**, por exceso de andrógenos de suprarrenales y gónadas inmaduras; mejora en 1-2 años.
+- **Acné inducido por fármacos:** glucocorticoides, fenitoína, litio, isoniazida, yoduros, andrógenos, corticotropina, ciclosporina, disulfiram, psoralenos, azatioprina, vitaminas B2, B6 y B12. Es **monomorfo** (todas las lesiones iguales).
+## Desarrollo de la lesión
+^ acne-evolucion.svg :: Del folículo normal al nódulo: microcomedón, comedón cerrado y abierto (no inflamatorios), pápula o pústula y nódulo (inflamatorios). :: Esquema propio (SVG) para esta guía
+= Cómo se forma el comedón :: Acumulación de sebo y queratina en el infundíbulo inferior → Microcomedón (precursor de todas las lesiones) → Comedón cerrado → El orificio se abre por la distensión → Comedón abierto: color oscuro por queratinocitos empaquetados, lípidos oxidados y melanina
+= Respuesta inflamatoria :: Respuesta inmune contra C. acnes → Pápulas y pústulas inflamatorias → Ruptura del folículo: bacterias, lípidos y queratina a la dermis → Más inflamación y nódulos
+! El punto negro **no es suciedad**: el color se debe a **lípidos oxidados, melanina y queratinocitos compactados**.
+## Clasificación por tipo de lesión
+^ apuntes-acne-1.jpg :: Comedones cerrados: pápulas pequeñas, lisas y cupuliformes en la frente (no inflamatorio). :: Foto de los apuntes de Dermatología
+^ apuntes-acne-2.jpg :: Comedones abiertos: orificio folicular dilatado con tapón oscuro (no inflamatorio). :: Foto de los apuntes de Dermatología
+^ apuntes-acne-3.jpg :: Acné pápulo-pustuloso leve (izquierda) y moderado (derecha). :: Foto de los apuntes de Dermatología
+^ apuntes-acne-4.jpg :: Acné nódulo-quístico: nódulos inflamados, dolorosos y de mayor tamaño. :: Foto de los apuntes de Dermatología
+^ apuntes-acne-5.jpg :: Lesiones residuales: hiperpigmentación y cicatrices atróficas e hipertróficas. :: Foto de los apuntes de Dermatología
+| Tipo ¦ Lesiones ¦ Gravedad
+| Comedónico (no inflamatorio) ¦ **Comedones cerrados** (<5 mm, lisos, cupuliformes, «puntos blancos») y **abiertos** (<5 mm, orificio dilatado con material queratósico gris, marrón o negro) ¦ Leve
+| Pápulo-pustuloso ¦ Pápulas y pústulas inflamadas, superficiales, <5 mm ¦ Leve a moderado
+| Nódulo-quístico ¦ **Nódulos >1 cm**, profundos (arraigados), inflamados y **dolorosos** ¦ Severo
+| Lesiones residuales ¦ Cicatrices atróficas, hiperpigmentación ¦ Secuela
+^ acne-comedones-abiertos.webp :: Comedones abiertos («puntos negros») en la nariz: acné comedónico, no inflamatorio. :: OpenStax Microbiology (CC BY 4.0)
+^ acne-papulopustular.webp :: Acné pápulo-pustuloso en la frente: pápulas y pústulas inflamatorias. :: OpenStax Microbiology (CC BY 4.0)
+- **Escalas:** sistema global de clasificación del acné (GAGS) y escala integral de gravedad del acné.
+## Variantes y complicaciones
+^ apuntes-acne-6.jpg :: Acné conglobata: fusión de nódulos y lesiones lineales fluctuantes en la cara. :: Foto de los apuntes de Dermatología
+^ apuntes-acne-7.jpg :: Acné excoriado: lesiones leves manipuladas con erosiones, manchas y cicatrices. :: Foto de los apuntes de Dermatología
+^ apuntes-acne-8.jpg :: Acné fulminans: nódulos inflamatorios y placas con erosiones, úlceras y costras hemorrágicas en el tronco. :: Foto de los apuntes de Dermatología
+^ apuntes-acne-9.jpg :: Acné infantil: comedones y pápulas en las mejillas de un lactante. :: Foto de los apuntes de Dermatología
+| Variante ¦ Quién ¦ Cómo es
+| **Conglobata** ¦ Hombres jóvenes ¦ Forma grave de acné nodular: **nódulos que se fusionan**, trayectos lineales fluctuantes en espalda, pecho, nalgas y cara; **sin síntomas sistémicos**
+| **Fulminans** ¦ Adolescentes varones con acné previo; espontáneo o **por isotretinoína** ¦ Nódulos grandes y placas con erosiones, úlceras y costras hemorrágicas en el **tronco**; **fiebre**, malestar, artralgias, **lesiones osteolíticas**, eritema nudoso; leucocitosis, anemia, VSG y PCR altas
+| **Excoriado** ¦ Mujeres jóvenes ¦ Comedones o pápulas leves con manchas, erosiones y cicatrices por manipulación; **trastorno psiquiátrico** subyacente
+| **Del embarazo** ¦ Embarazadas ¦ ↑ hCG estimula andrógenos; ↑ estrógeno y progesterona lo agravan; ↑ prolactina sube el sebo; más submandibular y troncal
+- **Acné fulminans, 4 formas:** inducido por isotretinoína sin síntomas (la común) o con síntomas; espontáneo sin síntomas; y con síntomas sistémicos (erosiones, costras, úlceras, nódulos o placas hemorrágicas + síntomas + laboratorio anormal o lesiones osteolíticas).
+| Complicación ¦ Detalle
+| Edema facial sólido (**enfermedad de Morbihan**) ¦ Edema duro y eritema facial persistentes; asociado a isotretinoína, esteroides sistémicos o clofazimina
+| **Foliculitis por gramnegativos** ¦ Tras tetraciclinas prolongadas: Enterobacter, Klebsiella, Pseudomonas, Proteus, E. coli; perinasal y centro de la cara
+| Efectos psicológicos ¦ Vergüenza, ↓ autoestima, ansiedad
+! **Corrección:** el OCR del Morbihan dice «edema de tejido blanco»: es **tejido blando** (edema sólido, firme, de la cara).
+- **Enfermedades asociadas:** síndrome de ovario poliquístico, hiperplasia suprarrenal de inicio tardío, tumores suprarrenales u ováricos; **síndrome PASH** (pioderma gangrenoso, acné, hidradenitis supurativa) y **síndrome SAPHO** (sinovitis, acné, pustulosis, hiperostosis, osteítis). **Corrección:** en el OCR «pustulosis, hiperostosis, osteítis, sinovitis» quedaron sueltos: forman el SAPHO.
+- **Tétrada de oclusión folicular:** **acné conglobata, celulitis disecante, hidradenitis supurativa y quiste pilonidal** (hiperplasia del aparato pilosebáceo + oclusión folicular + invasión bacteriana).
+& CHAQ :: Celulitis disecante, Hidradenitis supurativa, Acné conglobata y Quiste pilonidal: la tétrada de oclusión folicular. †
+## Diagnóstico y diferencial
+- **Historia clínica:** edad de inicio, fármacos previos, historia menstrual y familiar. **Examen:** comedones, pápulas, pústulas y nódulos en cara, pecho, hombros, espalda y brazos; **polimorfo = acné; monomorfo = acné por fármacos**; signos de hiperandrogenismo; secuelas.
+- **Laboratorio si hay hiperandrogenismo:** testosterona total y libre, DHEA, 17-hidroxiprogesterona, prolactina, FSH, LH, cortisol, TSH y T4 libre (SOP, Cushing, hiperplasia suprarrenal, tumor adrenal u ovárico, hiperprolactinemia, hipogonadismo hipogonadotropo, alteraciones tiroideas).
+- **Antes de tratar un acné fulminans o dar isotretinoína:** triglicéridos, colesterol, pruebas de función hepática, **prueba de embarazo**, BH, VSG, PCR y radiografía.
+| Diferencial ¦ Clave
+| Rosácea ¦ Eritema, telangiectasias, pápulas y pústulas, **sin comedones**
+| Dermatitis perioral ¦ Pápulas eritematosas agrupadas alrededor de la boca, prurito
+| Foliculitis de la barba ¦ Pápulas y pústulas en la barba con pelos curvos
+| Hiperplasia sebácea ¦ Pápulas amarillentas **umbilicadas** en frente y mejillas
+| Nevo comedónico ¦ Comedones en línea o agrupados desde el nacimiento o la infancia
+| Favre-Racouchot ¦ Comedones abiertos y cerrados en piel con fotodaño de adultos mayores
+| Foliculitis ¦ Sin comedones, lesiones monomorfas
+| Queratosis pilar ¦ Pápulas queratósicas foliculares en cara extensora de brazos y muslos
+| Hidradenitis supurativa ¦ **Comedones dobles**, nódulos, abscesos recurrentes y cicatrices en pliegues
+| Erupciones acneiformes ¦ Por fármacos o esteroides (monomorfas), cosmético, mecánico, ocupacional
+^ foliculitis.webp :: Foliculitis: pápulas y pústulas centradas en el folículo, todas iguales y sin comedones. :: OpenStax Microbiology (CC BY 4.0)
+## Tratamiento tópico
+| Retinoide tópico (1 vez en la noche) ¦ Presentaciones
+| Tretinoína ¦ Crema 0.05 o 0.1 %; gel 0.01 o 0.025 %; loción 0.05 %
+| **Adapaleno** ¦ **Crema 0.1 %**; gel 0.1 o 0.3 %; loción 0.1 %
+| Tazaroteno ¦ Crema o gel 0.05 o 0.1 %; espuma 0.1 %; loción 0.045 %
+| Isotretinoína tópica ¦ Gel 0.05 %, 1-2 veces al día
+| Antimicrobiano tópico ¦ Presentación y frecuencia
+| **Peróxido de benzoílo** ¦ 2.5-10 % (gel, loción, crema, espuma), 2 veces al día
+| Clindamicina ¦ Gel, loción o solución 1 %, 2 veces al día
+| Eritromicina ¦ Gel o solución 2 %, 2 veces al día
+| Dapsona ¦ Gel 5 % 2 veces al día o 7.5 % 1 vez al día
+| Minociclina ¦ Espuma 4 %, 1 vez al día
+- **Combinados en gel:** peróxido de benzoílo 5 % + clindamicina 1 % (2 veces/día) o 1.2 % (1 vez/día); peróxido 2.5 % + clindamicina 1.2 %; clindamicina 1.2 % + tretinoína 0.025 % (noche); peróxido 5 % + eritromicina 3 %; **peróxido 2.5 % + adapaleno 0.1 %** (1 vez/día). También **ácido azelaico** y **ácido salicílico**.
+! El antibiótico (tópico u oral) **siempre se combina con peróxido de benzoílo** para no generar resistencia de C. acnes (el filotipo IA ya trae genes de resistencia). †
+- **Cuidados de la piel:** limpiadores suaves, no frotar fuerte, productos **no comedogénicos** y **no pellizcar** las lesiones.
+## Tratamiento sistémico
+| Fármaco oral ¦ Dosis de tus apuntes
+| **Tetraciclina** ¦ 500 mg 2 veces al día
+| **Doxiciclina** ¦ 50-100 mg 1 o 2 veces al día
+| Minociclina ¦ 50-100 mg 1 o 2 veces al día
+| Eritromicina ¦ 500 mg 2 veces al día
+| TMP-SMX ¦ 160/800 mg 1 o 2 veces al día
+| Anticonceptivos ¦ Acetato de ciproterona o drospirenona (antiandrogénicos)
+| Espironolactona ¦ 50-100 mg/día en 1 o 2 dosis
+| **Isotretinoína oral** ¦ 0.5 mg/kg/día y luego 1 mg/kg/día en 1-2 dosis; dosis acumulada máx. 120-150 mg/kg (~20 semanas)
+= Escalera del acné :: Comedónico: retinoide tópico → Pápulo-pustuloso leve: retinoide + peróxido de benzoílo ± clindamicina → Moderado: añadir antibiótico oral (doxiciclina) o terapia hormonal en mujeres → Nódulo-quístico o refractario: isotretinoína oral
+| Variante grave ¦ Tratamiento
+| Acné conglobata ¦ Isotretinoína 1 mg/kg/día por 20-28 semanas + prednisona 1 mg/kg/día por 14-28 días
+| Acné fulminans ¦ 1.º prednisona 0.5-1 mg/kg/día (40-60 mg); 2.º isotretinoína a dosis baja 0.1-0.25 mg/kg/día, 2-4 semanas después
++ La isotretinoína es **teratógena**: prueba de embarazo y anticoncepción eficaz; vigilar triglicéridos y pruebas hepáticas (tus laboratorios previos). †
+? 4 factores patogénicos del acné :: ↑ Sebo, hiperqueratinización folicular, Cutibacterium acnes e inflamación.
+? Precursor de todas las lesiones del acné :: El microcomedón.
+? ¿Por qué el punto negro es negro? :: Lípidos oxidados, melanina y queratinocitos compactados (no es suciedad).
+? Acné nódulo-quístico :: Nódulos >1 cm, profundos, inflamados y dolorosos: acné severo.
+? Dieta y acné (tus apuntes) :: Lácteos y alimentos de alto índice glucémico lo empeoran.
+? Acné monomorfo :: Sugiere acné inducido por fármacos (esteroides, litio, fenitoína…).
+? Acné conglobata :: Nódulos que se fusionan con trayectos fluctuantes, hombres jóvenes, sin síntomas sistémicos.
+? Acné fulminans :: Acné ulcerado y hemorrágico en tronco con fiebre, artralgias y lesiones osteolíticas; a veces por isotretinoína.
+? Tratamiento del acné fulminans :: Prednisona 0.5-1 mg/kg/día primero; isotretinoína a dosis baja después.
+? Tétrada de oclusión folicular :: Acné conglobata, celulitis disecante, hidradenitis supurativa, quiste pilonidal.
+? Síndrome PASH :: Pioderma gangrenoso, acné e hidradenitis supurativa.
+? Síndrome SAPHO :: Sinovitis, acné, pustulosis, hiperostosis, osteítis.
+? Enfermedad de Morbihan :: Edema facial sólido y eritema persistentes (isotretinoína, esteroides, clofazimina).
+? Foliculitis por gramnegativos :: Complicación de tetraciclinas prolongadas; perinasal.
+? Dosis acumulada de isotretinoína :: 120-150 mg/kg (0.5 → 1 mg/kg/día).
+? Retinoide tópico de tus apuntes (resaltado) :: Adapaleno crema 0.1 % en la noche.
+? Combinado tópico más usado :: Peróxido de benzoílo 2.5 % + adapaleno 0.1 % (o + clindamicina).
+Q Adolescente con comedones abiertos y cerrados en frente y nariz, sin lesiones inflamatorias. Tratamiento inicial: :: *Retinoide tópico (adapaleno) :: Isotretinoína oral :: Doxiciclina oral :: Prednisona || Acné comedónico = retinoide tópico.
+Q Joven de 16 años en tratamiento con isotretinoína que desarrolla fiebre, artralgias y placas ulceradas hemorrágicas en el tronco: :: *Acné fulminans :: Acné conglobata :: Acné excoriado :: Rosácea fimatosa || Fiebre + úlceras + isotretinoína.
+Q Adolescente con acné fulminans, fiebre y artralgias. Primer paso del tratamiento: :: *Prednisona 0.5-1 mg/kg/día :: Subir la isotretinoína a 2 mg/kg/día :: Doxiciclina sola :: Peróxido de benzoílo || Primero el corticoide; la isotretinoína se reintroduce a dosis baja.
+Q Paciente con erupción de pápulas y pústulas todas iguales en tórax tras iniciar prednisona a dosis altas: :: *Acné inducido por fármacos (esteroideo) :: Acné vulgar polimorfo :: Rosácea :: Hidradenitis supurativa || Monomorfa + fármaco.
+Q Mujer de 25 años con acné persistente, hirsutismo y ciclos irregulares. ¿Qué buscarías? :: *Hiperandrogenismo (síndrome de ovario poliquístico) :: Hipotiroidismo :: VIH :: Sífilis || Pedir testosterona, DHEA, 17-OH progesterona, LH/FSH, prolactina.
+Q ¿Cuál NO forma parte de la tétrada de oclusión folicular? :: *Rosácea :: Hidradenitis supurativa :: Celulitis disecante :: Quiste pilonidal || La 4.ª es el acné conglobata.
+Q ¿Por qué se combina el antibiótico tópico con peróxido de benzoílo? :: *Para evitar resistencia de C. acnes :: Para quitar el olor :: Porque el antibiótico solo es teratógeno :: Para aclarar manchas || El peróxido evita que surjan cepas resistentes.
+Q Lesión que distingue al acné de la rosácea: :: *Comedón :: Pústula :: Pápula :: Eritema || La rosácea no tiene comedones.
+
+# Rosácea
+> **Dermatosis inflamatoria crónica y fluctuante** de las zonas centrales de la cara: eritema, telangiectasias y brotes de inflamación (pápulas, pústulas, tumefacción); puede afectar los ojos y producir fimas. Todo el tema viene de tus apuntes (Derma parte 3).
+## Epidemiología, factores y patogénesis
+- **Mujeres de 30-60 años**; más en **fototipo III** (52.9 % en tus apuntes) y en fototipos I-II.
+- **Factores de riesgo:** **alcohol >30 g/día** (sobre todo vino blanco y licor), tabaco, antecedentes familiares, **fototipo I-II** y **exposición solar**.
+- **Desencadenantes:** alcohol, sol, **calor**, estrés emocional, **comida picante**, **cafeína**, comida grasosa (↑ andrógenos; desequilibrio de ceramidas y ácido hialurónico) y microorganismos: **Demodex folliculorum**, **Bacillus oleronius** y Helicobacter pylori.
+! **Corrección:** el OCR dice «Bacillus olenorium»; la bacteria asociada al ácaro Demodex es **Bacillus oleronius**.
+- **Patogénesis:** ambiente, anormalidades de la **inmunidad innata y adaptativa**, reacción inflamatoria a microorganismos cutáneos, **disfunción vascular**, barrera cutánea, daño ultravioleta y genética (SNP rs763035).
+- **Clínica:** eritema, pápulas, pústulas y telangiectasias **simétricas** en mejillas, frente, regiones malares, mentón, nariz (alas nasales) y surcos nasogenianos.
+## Los 4 subtipos y sus grados
+^ apuntes-rosacea-1.jpg :: Rosácea eritemato-telangiectásica: eritema centrofacial persistente. :: Foto de los apuntes de Dermatología
+^ apuntes-rosacea-2.jpg :: Eritema más intenso con rubefacción y telangiectasias en las mejillas. :: Foto de los apuntes de Dermatología
+^ apuntes-rosacea-3.jpg :: Dermatoscopia de la rosácea: vasos poligonales (telangiectasias) sobre fondo eritematoso. :: Foto de los apuntes de Dermatología
+^ apuntes-rosacea-4.jpg :: Rosácea pápulo-pustulosa: eritema persistente con pápulas y pústulas; abajo, dermatoscopia con vasos poligonales. :: Foto de los apuntes de Dermatología
+^ apuntes-rosacea-5.jpg :: Rosácea fimatosa: piel nodular y gruesa con poros prominentes (rinofima). :: Foto de los apuntes de Dermatología
+^ apuntes-rosacea-6.jpg :: Rinofima y, abajo, dermatoscopia con folículos dilatados y telangiectasias. :: Foto de los apuntes de Dermatología
+^ apuntes-rosacea-7.jpg :: Rosácea ocular: hiperemia conjuntival, blefaritis, telangiectasias palpebrales y afección del borde de los párpados. :: Foto de los apuntes de Dermatología
+^ rosacea-subtipos.svg :: Los 4 subtipos de rosácea: eritemato-telangiectásica, pápulo-pustulosa, fimatosa y ocular. :: Esquema propio (SVG) para esta guía
+| Subtipo ¦ Morfología ¦ Grado 1 ¦ Grado 2 ¦ Grado 3
+| Eritemato-telangiectásica ¦ Eritema centrofacial persistente, **rubefacción** (flushing), telangiectasias, piel sensible ¦ Rubefacción leve ocasional, pocas telangiectasias ¦ Rubefacción frecuente, varias telangiectasias ¦ Eritema grave frecuente, telangiectasias prominentes, posible edema
+| Pápulo-pustulosa ¦ Eritema centrofacial persistente con **pápulas y pústulas** ¦ Pocas pápulas o pústulas, eritema leve ¦ Varias, eritema moderado ¦ Extendidas, eritema pronunciado, placas inflamatorias o edema
+| Fimatosa ¦ Piel **nodular y gruesa**, **poros prominentes**: nariz (**rinofima**), frente, párpados, barbilla, orejas ¦ Folículos levemente dilatados, sin cambio de contorno ¦ Hipertrofia leve, cambia el contorno ¦ Folículos muy dilatados, distorsión del contorno
+| Ocular ¦ Sensación **arenosa** y sequedad, **blefaritis**, conjuntivitis, chalación, orzuelo, queratitis, epiescleritis, escleritis, iritis ¦ Escamas finas y telangiectasias en párpados, inyección leve ¦ Quemazón, costras, eritema y edema palpebral ¦ Dolor, fotosensibilidad, visión borrosa, pérdida de pestañas o de visión
+- **Dermatoscopia:** vasos **poligonales**; en la fimatosa, folículos dilatados y telangiectasias.
+## Diagnóstico (ROSCO) y diferencial
+| Criterios ROSCO (Global ROSacea COnsensus, clínico) ¦ Cuáles
+| **Diagnósticos** (basta uno) ¦ **Eritema centrofacial persistente** que se intensifica con desencadenantes; **cambios fimatosos**
+| **Principales** ¦ Rubefacción transitoria; pápulas y pústulas inflamatorias; telangiectasias; manifestaciones oculares (telangiectasia palpebral, blefaritis, queratitis, conjuntivitis, escleroqueratitis)
+| **Menores** ¦ Ardor, escozor y sensación de sequedad de la piel
+- **Diferencial:** dermatitis seborreica, lupus cutáneo, dermatomiositis (eritema en heliotropo), pioderma gangrenoso facial, dermatitis por contacto, foliculitis, **acné** (tiene comedones) y acné esteroideo, **dermatitis perioral**, queratosis pilar rubra facial, demodecidosis y fotodermatosis.
+## Tratamiento
+- **Educación:** naturaleza crónica de la enfermedad y **desencadenantes a evitar**. **Cuidados generales:** agua tibia, jabón para piel sensible, crema hidratante, **filtro solar FPS 50+**, polvos faciales hidrosolubles y maquillaje con **pigmento verde** (neutraliza el rojo).
+| Tópico ¦ Dosis
+| **Ivermectina** crema 1 % (baja los ácaros) ¦ Cada 24 h, 8-12 semanas
+| **Metronidazol** gel 0.75 % o crema 1 % ¦ Cada 12 h, 8-12 semanas
+| **Ácido azelaico** gel 15 % ¦ Cada 12 h, 8-12 semanas
+| Clindamicina loción o crema 1 %; peróxido de benzoílo 5 % + clindamicina 1 % ¦ Cada 24 h
+| Tretinoína crema 0.025-0.05 % o gel 0.01 % ¦ Cada 24 h
+| Permetrina crema 5 % ¦ Cada 24 h
+| Pimecrolimus 1 % o tacrolimus 0.03-0.1 % ¦ Cada 12 h
+| Brimonidina tópica ¦ Vasoconstrictor para el eritema persistente
+| Sistémico y procedimientos ¦ Detalle
+| Doxiciclina ¦ 40 mg/día (liberación modificada) o 100 mg/día, 8-12 semanas
+| Isotretinoína ¦ 0.5-1 mg/kg/día en casos resistentes
+| Propranolol ¦ 10 mg cada 8 h (rubefacción)
+| Luz pulsada intensa y láser Nd:YAG ¦ Láser 585-600 nm (0.5-40 ms) o 532 nm (1-50 ms) para eritema y telangiectasias
+| Ablación con láser o cirugía ¦ Rinofima
+| Ocular ¦ Evitar agravantes; lubricante ocular más de 6 veces al día
+= Tratamiento por subtipo :: Eritemato-telangiectásica: luz pulsada o láser, propranolol oral, brimonidina tópica → Pápulo-pustulosa: ivermectina, metronidazol o ácido azelaico tópicos; doxiciclina oral; isotretinoína → Fimatosa: ablación con láser o cirugía → Ocular: evitar agravantes y lubricante ocular
+! **Corrección:** el OCR escribe «propanolol»: el fármaco es **propranolol**. «Láser de luz pulsada» = **luz pulsada intensa (IPL)**, que no es un láser.
+? Epidemiología de la rosácea :: Mujeres de 30-60 años, fototipos claros.
+? Desencadenantes de la rosácea :: Alcohol, sol, calor, estrés, comida picante, cafeína.
+? Microorganismos de la rosácea :: Demodex folliculorum (con Bacillus oleronius) y H. pylori.
+? 4 subtipos de rosácea :: Eritemato-telangiectásica, pápulo-pustulosa, fimatosa y ocular.
+? Rinofima :: Engrosamiento nodular de la nariz con poros grandes: rosácea fimatosa.
+? Criterio diagnóstico ROSCO :: Eritema centrofacial persistente o cambios fimatosos (basta uno).
+? Diferencia clave rosácea vs acné :: La rosácea no tiene comedones.
+? Tópicos de 1.ª línea en rosácea pápulo-pustulosa :: Ivermectina 1 %, metronidazol 0.75-1 % o ácido azelaico 15 % por 8-12 semanas.
+? Doxiciclina en rosácea :: 40 mg/día (liberación modificada) o 100 mg/día por 8-12 semanas.
+? Rosácea ocular: síntomas :: Sensación arenosa, sequedad, blefaritis, conjuntivitis, orzuelo, queratitis.
+? Tratamiento de la rinofima :: Ablación con láser o cirugía.
+Q Mujer de 45 años con enrojecimiento central de la cara que empeora con vino, calor y comida picante; tiene pápulas y pústulas pero ningún comedón: :: *Rosácea pápulo-pustulosa :: Acné vulgar :: Lupus discoide :: Dermatitis seborreica || Eritema centrofacial + desencadenantes + sin comedones.
+Q Hombre de 65 años con nariz engrosada, nodular y con poros muy dilatados: :: *Rosácea fimatosa (rinofima) :: Carcinoma basocelular :: Lupus pernio :: Sarcoidosis || Fima = engrosamiento con folículos dilatados.
+Q Tratamiento tópico que reduce los ácaros Demodex en la rosácea: :: *Ivermectina crema 1 % :: Clobetasol 0.05 % :: Adapaleno 0.3 % :: Hidroquinona || Los corticoides empeoran la rosácea.
+Q Paciente con rosácea que refiere ardor, sensación de arena en los ojos y párpados con escamas: :: *Rosácea ocular :: Conjuntivitis alérgica aislada :: Uveítis por artritis psoriásica :: Síndrome de Sjögren || La rosácea ocular puede preceder a la cutánea.
+Q Dosis de doxiciclina en rosácea (tus apuntes): :: *40 mg/día o 100 mg/día por 8-12 semanas :: 1 g dosis única :: 500 mg cada 6 h :: 10 mg/kg/día por 1 año || Dosis subantimicrobiana de 40 mg.
+Q Fármaco oral para la rubefacción (flushing) de la rosácea eritemato-telangiectásica: :: *Propranolol :: Isotretinoína :: Metronidazol :: Ivermectina oral || Betabloqueador para el flushing.
+
 
 # Micosis superficiales
 > Afectan la epidermis: son hongos **queratofílicos** que viven en la queratina de la piel (tiñas, de «polilla», por el aspecto escamado fino). Hay que aprender clínica y tratamiento.
 ## Qué son y por qué dan escama
 - **Micosis superficiales:** por contacto directo. «**Tiñas**» = aspecto escamado fino («polilla»). Los hongos son **queratofílicos**: tienen enzimas (**queratinasas**) que rompen la queratina y se sienten cómodos en la piel.
-- Divisiones por dónde viven: **antropofílico** (humano), zoofílico (animal, p. ej. *Microsporum canis* de perros y gatos) y geofílico (tierra †).
-- Los 3 géneros de dermatofitos: ***Trichophyton*, *Microsporum* y *Epidermophyton***.
-- Más común en hombres. **Tokelau** (tiña imbricada): variedad de tiña corporal en anillos concéntricos (*Trichophyton concentricum*). †
-- Hay formas de **candidiasis** (levaduras, pseudohifas) y de **pitiriasis versicolor** (*Malassezia*) dentro de las superficiales.
+- Divisiones por dónde viven: **antropofílico** (humano), zoofílico (animal, p. ej. Microsporum canis de perros y gatos) y geofílico (tierra †).
+- Los 3 géneros de dermatofitos: **Trichophyton, Microsporum y Epidermophyton**.
+- Más común en hombres. **Tokelau** (tiña imbricada): variedad de tiña corporal en anillos concéntricos (Trichophyton concentricum). †
+- Hay formas de **candidiasis** (levaduras, pseudohifas) y de **pitiriasis versicolor** (Malassezia) dentro de las superficiales.
 ## Tiña de los pies (pie de atleta) y de las manos
 - Es la más frecuente. Más **aguda: «brote de los pies»**; el **intertrigo** (entre pliegues de los pies) generalmente se vuelve crónico; **maceración**.
 - **Placas eritematoescamosas, piel macerada y fisurada, bordes regulares y bien definidos, escama gruesa amarillenta.**
@@ -656,6 +1194,7 @@ Q ¿Cuál tiene la latencia más corta? :: *PEGA :: DRESS :: SSJ :: NET || PEGA:
 - **Variante crónica:** infección más prolongada, zonas de **escamas gruesas amarillentas en zonas de presión** (hiperqueratósica); pueden coexistir ambas.
 - **Dermatofítides («ides»):** lesiones a distancia (p. ej., en la mano) por reacción desde otro foco; el paciente puede «implantarse» el problema en otro sitio (autoinoculación). Complicaciones: impetiginización, dermatitis por contacto.
 - En niños es rara: solo con inmunocompromiso (trisomía 21, leucemia, inmunosupresión). En VIH hay variantes asociadas (subungueal proximal y blanca superficial). Las uñas de las manos también se afectan, aunque menos.
+^ tina-pie.webp :: Tiña de los pies interdigital: piel macerada, blanquecina y fisurada entre los dedos. :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo de Al Hasan M y cols.
 ## Onicomicosis (tiña de las uñas)
 - **Cómo describir la uña:** coloración amarillenta, distrofia con engrosamiento, **polvo en la punta de la uña** (al quitarse los calcetines sale polvo: esporas), **pigmento marrón melánico (melanoniquia)**, estrías longitudinales de la lámina. **No todo en la uña es hongo.**
 | Tipo ¦ Cómo se ve
@@ -664,16 +1203,20 @@ Q ¿Cuál tiene la latencia más corta? :: *PEGA :: DRESS :: SSJ :: NET || PEGA:
 | Blanca superficial (leuconiquia) ¦ Manchas blancas en la superficie de la lámina
 | Subungueal proximal ¦ Debajo de la uña, desde la cutícula; **asociada a VIH**
 + † Confirmar con examen directo con KOH o cultivo antes de dar antifúngico oral, porque no toda distrofia es onicomicosis (psoriasis, liquen plano, traumatismo).
+^ onicomicosis.webp :: Onicomicosis subungueal distal: lámina amarillenta, engrosada y con detritus desde el borde libre. :: OpenStax Microbiology (CC BY 4.0)
 ## Tiña del cuerpo (tronco)
 - **Tronco, la más frecuente**; muy fácil de contagiar a otras partes del cuerpo. **Placas eritematoescamosas de crecimiento radial**: empieza como pápula o roncha local y avanza en círculo; lo que lo marca es el **borde activo** (el hongo está en el borde, donde se ve más rojo; el centro se aclara cuando se acaba la queratina).
 - El **borde activo es la clave diagnóstica**: borde elevado con microvesículas o micropápulas; puede haber varios bordes activos (3 anillos). Puede dejar melanosis postinflamatoria.
 | Variedad ¦ Cómo se ve
 | Microspórica ¦ Placas **múltiples**, circulares, bien delimitadas, diseminadas; muy contagiosa (perros y gatos)
 | Tricofítica ¦ Placa **única** y más extensa, de aspecto más configurado, a veces con varios anillos concéntricos
+^ tina-corporis-piel-clara.webp :: Tiña del cuerpo en piel clara: placa con borde activo eritematoso y centro más claro. :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo de CDC (dominio público)
+^ tina-corporis-piel-oscura.webp :: Tiña del cuerpo en piel oscura: el borde escamoso se ve gris o café en vez de rojo. :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo de CDC (dominio público)
+^ tina-barba.webp :: Tiña de la barba: placas inflamatorias y nodulares en la cara y el cuello de un hombre. :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo de CDC (dominio público)
 ## Tiña de la cabeza y pitiriasis versicolor
-- **Tiña de la cabeza:** casi exclusiva de niños (hasta 97 %); *Microsporum* (perros). La más frecuente es la «**seca**» (la inflamatoria forma **querion**). **Tricofítica: varias placas; microspórica: una única placa.**
-- † **Pitiriasis (tiña) versicolor:** *Malassezia*; escama polvosa (furfurácea), máculas hipo o hiperpigmentadas en tronco; luz de Wood amarillo-verdoso; en el raspado: **hifas cortas y esporas («espagueti y albóndigas»)**.
-- **Raspados:** pseudohifas (*Candida*), hifas largas filamentosas (dermatofitos) y *Malassezia* (hifas cortas y esporas).
+- **Tiña de la cabeza:** casi exclusiva de niños (hasta 97 %); Microsporum (perros). La más frecuente es la «**seca**» (la inflamatoria forma **querion**). **Tricofítica: varias placas; microspórica: una única placa.**
+- † **Pitiriasis (tiña) versicolor:** Malassezia; escama polvosa (furfurácea), máculas hipo o hiperpigmentadas en tronco; luz de Wood amarillo-verdoso; en el raspado: **hifas cortas y esporas («espagueti y albóndigas»)**.
+- **Raspados:** pseudohifas (Candida), hifas largas filamentosas (dermatofitos) y Malassezia (hifas cortas y esporas).
 ## Tratamiento de las micosis superficiales
 - † Confirmar con KOH o cultivo en Sabouraud. Piel lampiña: **antifúngico tópico** 2-4 semanas (terbinafina 1 %, clotrimazol, miconazol, ketoconazol, ciclopirox).
 | Dónde ¦ Tratamiento †
@@ -683,18 +1226,18 @@ Q ¿Cuál tiene la latencia más corta? :: *PEGA :: DRESS :: SSJ :: NET || PEGA:
 | † Onicomicosis ¦ Terbinafina oral (6 semanas manos, 12 pies) o itraconazol en pulsos; laca de amorolfina o ciclopirox en leves
 | † Pitiriasis versicolor ¦ Champú de ketoconazol o sulfuro de selenio; itraconazol oral si es extensa
 ! † La candidiasis cutánea de pliegues se ve con lesiones satélite; se trata con tópicos azólicos y secado.
-? Hongos que causan tiñas :: *Trichophyton*, *Microsporum* y *Epidermophyton* (dermatofitos queratofílicos).
+? Hongos que causan tiñas :: Trichophyton, Microsporum y Epidermophyton (dermatofitos queratofílicos).
 ? Clave diagnóstica de la tiña corporal :: El borde activo (eritematoso, elevado, con microvesículas).
 ? Tiña del pie: variante aguda vs crónica :: Aguda: vesículas y borde activo; crónica: escama gruesa amarillenta en zonas de presión.
 ? ¿Qué son las dermatofítides? :: Lesiones a distancia («ides») por reacción desde un foco de tiña.
 ? Onicomicosis subungueal proximal :: La asociada a VIH.
 ? Tiña microspórica vs tricofítica (cuerpo) :: Microspórica: placas múltiples y diseminadas, muy contagiosa; tricofítica: placa única y extensa.
-? ¿Quién tiene más tiña de la cabeza? :: Niños (hasta 97 %); *Microsporum* de perros; la forma seca es la más frecuente.
-? ¿Qué se ve en el raspado de *Malassezia*? :: Hifas cortas y esporas («espagueti y albóndigas»).
+? ¿Quién tiene más tiña de la cabeza? :: Niños (hasta 97 %); Microsporum de perros; la forma seca es la más frecuente.
+? ¿Qué se ve en el raspado de Malassezia? :: Hifas cortas y esporas («espagueti y albóndigas»).
 ? † Tratamiento de la tiña de la cabeza :: Antifúngico sistémico (griseofulvina o terbinafina).
 ? ¿Qué es el Tokelau? :: Tiña corporal en anillos concéntricos (tiña imbricada).
 Q Adolescente con placa anular eritematoescamosa de borde elevado y centro aclarado en el tronco. La clave diagnóstica es: :: *Borde activo :: Centro costroso :: Escama grasosa :: Vesícula central || El hongo está en el borde.
-Q Un niño con placa alopécica escamosa en cuero cabelludo, por contacto con un perro, es compatible con: :: *Tiña de la cabeza por *Microsporum* :: Psoriasis :: Escabiasis :: Dermatitis atópica || Casi exclusiva de niños; *Microsporum* de perros.
+Q Un niño con placa alopécica escamosa en cuero cabelludo, por contacto con un perro, es compatible con: :: *Tiña de la cabeza por Microsporum :: Psoriasis :: Escabiasis :: Dermatitis atópica || Casi exclusiva de niños; Microsporum de perros.
 Q Paciente VIH con leuconiquia en la base de la uña: :: *Onicomicosis subungueal proximal :: Onicomicosis distal :: Psoriasis ungueal :: Traumatismo || La subungueal proximal se asocia con VIH.
 Q Tiña del pie con vesículas, borde activo y escamas, aguda: :: *Variante aguda (vesicular) :: Hiperqueratósica crónica :: Intertriginosa crónica :: Dishidrosis || Vesículas rotas dejan escama.
 Q Lesiones a distancia, en la mano, por un foco de tiña del pie: :: *Dermatofítides («ides») :: Dermatitis de contacto :: Escabiasis :: Impétigo || Reacción a distancia.
@@ -726,16 +1269,19 @@ Q Placas múltiples, circulares y diseminadas en un niño con perro: :: *Tiña m
 ## Verruga vulgar y filiforme
 - Sitios de **contacto con superficies** (manos, rodillas). Elevación rosada con **superficie rugosa, queratósica y áspera**; algunas confluyen y forman lesiones escamosas.
 - **Filiforme (pediculada):** base estrecha y longitud prolongada; frecuente en cara; **no confundir con fibroma blando**.
+^ verruga-filiforme.webp :: Verruga filiforme en el borde del párpado: proyección delgada y queratósica. :: OpenStax Microbiology (CC BY 4.0)
 ## Verruga plana
 - Pápulas planas de color rosado o café con superficie lisa y poca elevación; en cara y dorso de manos; se agrupan o confluyen; aparecen por **rasurado o rascado** (isomorfismo). Diferencial: liquen plano, molusco.
 ## Verruga plantar y mirmecia
 - Zonas de presión y roce; **siguen la línea de la pisada** e **interrumpen los dermatoglifos** (líneas de las huellas dactilares). Consulta por **dolor al caminar** o al contacto.
 - **Mirmecias:** verrugas profundas y dolorosas con **depresión central** («como hormiguero»).
+^ verrugas-plantares.webp :: Verrugas plantares múltiples en un dedo del pie: superficie áspera e hiperqueratósica. :: OpenStax Microbiology (CC BY 4.0)
 ## Condilomas, papulosis bowenoide y eritroplasia de Queyrat
 - **Condilomas acuminados:** pápulas o lesiones **exofíticas de aspecto húmedo, más friables**; pueden confluir y formar placas grandes («vegetaciones»); ITS.
 - **Papulosis bowenoide:** placas y pápulas confluentes en genitales de adultos jóvenes; histología de carcinoma in situ (**cáncer in situ**).
 - **Eritroplasia de Queyrat:** **carcinoma in situ del pene**: placa de aspecto aterciopelado, eritema intenso, bien delimitada.
 - En el paciente inmunosuprimido: verrugas extensas, resistentes y con mayor riesgo de carcinoma escamoso († revisar y biopsiar lesiones atípicas).
+^ condilomas.webp :: Condilomas acuminados perianales: vegetaciones blanquecinas en coliflor (VPH 6 y 11). :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo de CDC (dominio público)
 ## Tratamiento y vacunación
 = Ante una verruga (†) :: Identificar el tipo y la topografía → Descartar inmunosupresión y lesión atípica o sangrante (biopsia) → Elegir terapia: queratolíticos, crioterapia o destrucción → Condilomas: podofilotoxina, imiquimod o crioterapia; revisar a la pareja y a cérvix → Prevenir con vacuna
 - † **Queratolíticos** (ácido salicílico 17-40 %), **crioterapia** (nitrógeno líquido), cantaridina, **imiquimod** (inmunomodulador), podofilotoxina (condilomas), electrocirugía y láser. Muchas verrugas involucionan solas.
@@ -761,13 +1307,13 @@ Q ¿Qué factor de riesgo favorece las verrugas extensas? :: *Inmunosupresión :
 > Los ectoparásitos viven fuera del huésped y se alimentan de queratina y sangre (pican). Para el examen: **morfología, agente probable, diagnóstico y tratamiento**.
 ## Pediculosis: agentes y clínica
 | Agente ¦ Dónde ¦ Datos
-| *Pediculus humanus capitis* ¦ Cuero cabelludo (temporal y occipital), cejas, barba ¦ 6-12 millones de casos/año; cualquier edad (pico 3-12 años); contacto cabeza con cabeza; vive 6-48 h fuera del huésped; pelo largo no es factor de riesgo
-| *P. humanus corporis* ¦ Todo el cuerpo; vive en las costuras de la ropa ¦ «Enfermedad de los vagabundos»; hacinamiento e instalaciones sanitarias deficientes
-| *Phthirus pubis* («ladillas») ¦ Pubis, cejas, pestañas ¦ Jóvenes sexualmente activos; **ETS**; 1-2 mm con garras muy desarrolladas; vive 30 días fuera del huésped
+| Pediculus humanus capitis ¦ Cuero cabelludo (temporal y occipital), cejas, barba ¦ 6-12 millones de casos/año; cualquier edad (pico 3-12 años); contacto cabeza con cabeza; vive 6-48 h fuera del huésped; pelo largo no es factor de riesgo
+| P. humanus corporis ¦ Todo el cuerpo; vive en las costuras de la ropa ¦ «Enfermedad de los vagabundos»; hacinamiento e instalaciones sanitarias deficientes
+| Phthirus pubis («ladillas») ¦ Pubis, cejas, pestañas ¦ Jóvenes sexualmente activos; **ETS**; 1-2 mm con garras muy desarrolladas; vive 30 días fuera del huésped
 - **Etiopatogenia:** inyección de saliva al alimentarse → hipersensibilidad → pápulas, excoriaciones, impetiginización; **prurito**.
-- *P. capitis*: insecto áptero gris-blanquecino de 2-3 mm, uñas terminales en garra; **liendres** adheridas a ~6 mm de la piel cabelluda.
+- P. capitis: insecto áptero gris-blanquecino de 2-3 mm, uñas terminales en garra; **liendres** adheridas a ~6 mm de la piel cabelluda.
 - **Morfología:** pápulas, **ides**, costras hemáticas y melicéricas (zona de sudor); lactantes con cefalea, febrícula y **adenomegalias** cercanas.
-- *P. corporis*: manchas y pápulas eritematosas, costras hemáticas, liquenificación, visión directa del parásito. *Phthirus*: **manchas cerúleas** (azul-grisáceas, clásicas de esta pediculosis).
+- P. corporis: manchas y pápulas eritematosas, costras hemáticas, liquenificación, visión directa del parásito. Phthirus: **manchas cerúleas** (azul-grisáceas, clásicas de esta pediculosis).
 - **Diferencial:** escabiasis (ver zonas y túneles), dermatitis seborreica (placas eritematoescamosas en la misma región; cuadro crónico recidivante) y **tricorrexis nodosa** (no son bichos: la fibra capilar parece liendres).
 ## Tratamiento de la pediculosis
 | Fármaco ¦ Datos
@@ -782,7 +1328,7 @@ Q ¿Qué factor de riesgo favorece las verrugas extensas? :: *Inmunosupresión :
 ## Escabiasis (sarna)
 - Del latín «corrupción de la sangre». El ácaro agente causal se describió a lo largo de la historia (Galeno 123-200 d. C., santa Hildegarda, Bonomo, Alibert, Gales, Renucci).
 - **Epidemiología:** ~**300 millones** de casos al año; menores de 15 años, adultos mayores e inmunocomprometidos, jóvenes sexualmente activos; sin predilección por sexo ni raza.
-- ***Sarcoptes scabiei* var. *hominis*:** transmisión por **contacto directo** y fómites (viable 2-5 días); vive 30-60 días; **un paciente no tiene más de ~10 parásitos**; la hembra deposita 3 huevos/día; **hipersensibilidad tipo IV a los 30 días**; **prurito nocturno**.
+- **Sarcoptes scabiei var. hominis:** transmisión por **contacto directo** y fómites (viable 2-5 días); vive 30-60 días; **un paciente no tiene más de ~10 parásitos**; la hembra deposita 3 huevos/día; **hipersensibilidad tipo IV a los 30 días**; **prurito nocturno**.
 - **Topografía clásica:** pliegues, espacios interdigitales, muñecas, axilas (líneas de Hebra, arriba de las rodillas), genitales. **En niños no respeta las líneas de Hebra:** palmas, plantas y piel cabelluda.
 - **Morfología:** **pápulas decapitadas**, pústulas, manchas eritematosas, **surco acarino (patognomónico)**.
 - **Sarna noruega (costrosa):** forma atípica en inmunocomprometidos con reproducción masiva del parásito (placas eritematoescamosas generalizadas, escama «yesosa», fisuras).
@@ -793,7 +1339,7 @@ Q ¿Qué factor de riesgo favorece las verrugas extensas? :: *Inmunosupresión :
 - **Benzoato de bencilo** 10 y 25 % (2-3 noches; prohibido en embarazo, lactancia y <5 años); **crotamitón** 10 % (en desuso; bebés); lindano inferior a permetrina.
 ! La **ivermectina oral actúa más rápido** (la permetrina es más lenta) en el control de la sarna noruega, y **no se da en <2 años** (tu clase).
 ## Larva migrans cutánea
-- **Zoonosis** por penetración y desplazamiento de larvas de nemátodos (*Ancylostoma braziliense*, *A. caninum*, *Uncinaria stenocephala*, *Gnathostoma spinigerum*): erupción **serpiginosa**; infestación dérmica de curso autolimitado («dermatitis verminosa reptante»).
+- **Zoonosis** por penetración y desplazamiento de larvas de nemátodos (Ancylostoma braziliense, A. caninum, Uncinaria stenocephala, Gnathostoma spinigerum): erupción **serpiginosa**; infestación dérmica de curso autolimitado («dermatitis verminosa reptante»).
 - **Epidemiología:** zonas rurales, clima cálido y tropical, época de lluvias, **suelo contaminado con heces de perros y gatos**, caminar descalzo en playas o tierra, viajeros. Endémica en Brasil, India y México (Tamaulipas, Veracruz, Yucatán, Tabasco y Guerrero).
 - **Cuadro clínico:** incubación de horas a 4 semanas (media 10-15 días); prurito 1-24 h (98-100 %); pápula pruriginosa; **trayecto sinuoso eritematoso de 3 mm × hasta 20 cm**, sobreelevado, que avanza **1-2 cm/día**. Adultos: pies, glúteos; niños: manos y pies.
 - Formas extensas: ampollosa, folicular, eccematosa. Se confunde con dermatitis por contacto, impétigo, tiña del cuerpo, escabiasis y urticaria.
@@ -805,8 +1351,9 @@ Q ¿Qué factor de riesgo favorece las verrugas extensas? :: *Inmunosupresión :
 | Ivermectina por peso (niños >15 kg, >90 cm, >3 años) ¦ 15-24 kg: 3 mg · 25-35 kg: 6 mg · 36-50 kg: 9 mg · 51-65 kg: 12 mg · 66-79 kg: 15 mg · ≥80 kg: 200 μg/kg
 ! **Corrección:** tus apuntes ponen 16 mg para 66-79 kg; la tabla habitual es **15 mg**. †
 - **Pronóstico:** bueno; autolimitada en semanas a meses. Medidas: calzado, no tocar arena seca sin protección (aun con toalla), desparasitar mascotas, larvicidas en suelos infectados.
+^ larva-migrans.webp :: Larva migrans cutánea: trayectos eritematosos serpiginosos y lineales que avanzan día con día. :: OpenStax Microbiology (CC BY 4.0)
 ## Miasis
-- Larvas de moscas. **5 familias de importancia clínica:** Muscidae, Sarcophagidae, Calliphoridae, Oestridae y Cuterebridae (*Dermatobia hominis*, *Callitroga americana*).
+- Larvas de moscas. **5 familias de importancia clínica:** Muscidae, Sarcophagidae, Calliphoridae, Oestridae y Cuterebridae (Dermatobia hominis, Callitroga americana).
 - Epidemiología: época de lluvias, ambos sexos, todas las edades (pico en edades avanzadas), mortalidad <10 %; **extremo descuido** y condiciones higiénicas inadecuadas.
 | Forma ¦ Cómo se presenta
 | Cavitaria ¦ Senos paranasales y conducto auditivo externo; destruye cartílago y hueso; **meningoencefalitis**, hemorragias
@@ -816,42 +1363,44 @@ Q ¿Qué factor de riesgo favorece las verrugas extensas? :: *Inmunosupresión :
 - **Diferencial:** quiste sebáceo, larva migrans, forunculosis, tungiasis, sobreinfección bacteriana, invasión profunda, delirio de parasitosis.
 - **Tratamiento:** **cubrir el poro central con vaselina, manteca o tela adhesiva** (la larva se asfixia y sale), **extracción con pinzas**; **ivermectina** 0.2 mg/kg (bloquea el impulso nervioso por GABA); ivermectina tópica 1 % por 2 h; metronidazol 500 mg c/8 h; nifuroxazida 400 mg c/12 h.
 ## Leishmaniasis cutánea
-- *Leishmania* (protozoario); vector: **flebótomo** (*Phlebotomus*, en América *Lutzomyia* †); zonas endémicas de África, Asia, México y Sudamérica. En humanos están los **amastigotes**; en el insecto, los **promastigotes (forma infectiva)**.
-- Especies: *L. donovani*, *L. tropica*, *L. braziliensis*, *L. mexicana*. La especie no se identifica por la morfología.
+- Leishmania (protozoario); vector: **flebótomo** (Phlebotomus, en América Lutzomyia †); zonas endémicas de África, Asia, México y Sudamérica. En humanos están los **amastigotes**; en el insecto, los **promastigotes (forma infectiva)**.
+- Especies: L. donovani, L. tropica, L. braziliensis, L. mexicana. La especie no se identifica por la morfología.
 | Forma ¦ Datos
-| Cutánea ¦ **Botón de Oriente** en zonas expuestas (cara, cuello, extremidades); puede resolver con inmunidad permanente o recidivar. **Úlcera de los chicleros** (*L. mexicana*). Localizada, difusa o **anérgica difusa**
+| Cutánea ¦ **Botón de Oriente** en zonas expuestas (cara, cuello, extremidades); puede resolver con inmunidad permanente o recidivar. **Úlcera de los chicleros** (L. mexicana). Localizada, difusa o **anérgica difusa**
 | Mucocutánea ¦ 3-5 años después, 12-30 % de los casos; mucosas del tracto respiratorio superior (rino-faringo-laríngea)
 | Visceral (**kala-azar**) ¦ La más grave, diseminada; sistema macrofágico mononuclear: bazo, hígado, médula ósea, piel
 - **Diagnóstico:** clínica y antecedente endémico, **impronta**, biopsia con tinción, **intradermorreacción de Montenegro**. **Diferencial:** úlcera → carcinoma, tuberculosis luposa, pericondritis; anérgica difusa → lepra lepromatosa, xantomatosis, linfomas, histiocitosis.
 - **Tratamiento:** **antimoniales pentavalentes** (N-metilglucamina 100 mg/kg/día por 20 días; descanso de un mes y nuevo ciclo); cloroquina (600 mg c/12 h por 2 días y después 300 mg/día por 2-3 semanas); **anfotericina B**. † También miltefosina o termoterapia en formas cutáneas.
-? Agente y vector de la leishmaniasis :: *Leishmania* (protozoario) y flebótomo.
-? Forma infectiva de *Leishmania* :: Promastigote (en el insecto); en el humano está como amastigote.
+^ leishmaniasis-ulcera.webp :: Úlcera de leishmaniasis cutánea en la pierna: borde elevado e indurado, fondo limpio. :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo de Jean Fortunet
+^ leishmaniasis-cara.webp :: Leishmaniasis cutánea con nódulos y placas costrosas múltiples en la cara (forma diseminada). :: OpenStax Microbiology (CC BY 4.0), modificación de trabajo del National Museum of Health and Medicine (Otis Historical Archives)
+? Agente y vector de la leishmaniasis :: Leishmania (protozoario) y flebótomo.
+? Forma infectiva de Leishmania :: Promastigote (en el insecto); en el humano está como amastigote.
 ? Forma más grave de leishmaniasis :: Visceral (kala-azar).
-? Úlcera de los chicleros :: Leishmaniasis cutánea por *L. mexicana*.
+? Úlcera de los chicleros :: Leishmaniasis cutánea por L. mexicana.
 ? Tratamiento de primera línea de pediculosis :: Permetrina 1 % loción (reaplicar a los 7 días) o dimeticona.
 ? Fármaco prohibido por neurotóxico en pediculosis :: Lindano.
 ? Patognomónico de la escabiasis :: Surco acarino (y pápulas decapitadas).
 ? Prurito de la sarna :: Nocturno (hipersensibilidad tipo IV a los 30 días).
 ? Escabiasis: primera elección :: Permetrina 5 % (CDC y guías europeas); tratar a toda la familia.
 ? Sarna noruega :: Forma costrosa en inmunocomprometidos, con reproducción masiva del ácaro; ivermectina.
-? Larva migrans: lesión característica :: Trayecto serpiginoso eritematoso que avanza 1-2 cm/día (*Ancylostoma*).
+? Larva migrans: lesión característica :: Trayecto serpiginoso eritematoso que avanza 1-2 cm/día (Ancylostoma).
 ? Tratamiento de larva migrans :: Albendazol 400 mg o ivermectina dosis única.
 ? Complicación pulmonar de larva migrans :: Síndrome de Löffler (infiltrados migratorios + eosinofilia).
 ? Miasis furunculoide: tratamiento :: Oclusión del poro con vaselina, extracción con pinzas e ivermectina 0.2 mg/kg.
-? Manchas cerúleas :: Pediculosis pubis (*Phthirus pubis*).
+? Manchas cerúleas :: Pediculosis pubis (Phthirus pubis).
 Q Niño con prurito nocturno intenso, pápulas decapitadas y surcos en espacios interdigitales y su hermano con lo mismo: :: *Escabiasis :: Pediculosis :: Prurigo por insectos :: Dermatitis atópica || Surco acarino y contactos.
 Q Tratamiento de elección de la escabiasis clásica: :: *Permetrina 5 % tópica :: Lindano :: Ivermectina tópica :: Benzoato de bencilo en <5 años || CDC y guías europeas.
 Q Paciente con VIH y placas eritematoescamosas generalizadas con escama yesosa y prurito: :: *Sarna noruega :: Psoriasis :: Pitiriasis rosada :: Dermatitis seborreica || Costrosa en inmunodeprimidos.
 Q Placas serpiginosas en la planta del pie tras caminar descalzo en la playa de Veracruz: :: *Larva migrans cutánea :: Escabiasis :: Tiña pedis :: Pediculosis || Trayecto serpiginoso que avanza 1-2 cm/día.
 Q Niño de 12 kg con larva migrans: ¿qué se evita? :: *Ivermectina oral (menos de 15 kg) :: Albendazol :: Higiene del suelo :: Calzado || La ivermectina se usa en >15 kg y >3 años según tus apuntes.
-Q Mancha azul-grisácea (cerúlea) en el pubis con prurito: :: *Pediculosis pubis :: Escabiasis :: Tiña inguinal :: Sífilis || Las «ladillas» (*Phthirus pubis*).
+Q Mancha azul-grisácea (cerúlea) en el pubis con prurito: :: *Pediculosis pubis :: Escabiasis :: Tiña inguinal :: Sífilis || Las «ladillas» (Phthirus pubis).
 Q Nódulo furunculoide con orificio central por el que sale una larva después de 3 semanas: :: *Miasis cutánea :: Furunculosis :: Quiste sebáceo :: Escabiasis nodular || La larva emerge en 2-3 semanas.
-Q Un chiclero de selva con úlcera crónica en la oreja que mejora con antimoniales: :: *Leishmaniasis cutánea (úlcera de los chicleros) :: Carcinoma basocelular :: Larva migrans :: Esporotricosis || *L. mexicana*: cara y oreja.
+Q Un chiclero de selva con úlcera crónica en la oreja que mejora con antimoniales: :: *Leishmaniasis cutánea (úlcera de los chicleros) :: Carcinoma basocelular :: Larva migrans :: Esporotricosis || L. mexicana: cara y oreja.
 Q ¿Qué fármaco bloquea canales de sodio y es tratamiento de elección en pediculosis? :: *Permetrina :: Ivermectina :: Lindano :: Albendazol || Neurotoxina que bloquea canales de sodio.
 Q Mujer con liendres a 6 mm del cuero cabelludo y prurito: :: *Pediculosis capitis :: Dermatitis seborreica :: Tricorrexis nodosa :: Escabiasis || Las liendres se adhieren a la piel cabelluda; la tricorrexis nodosa no son bichos.
 
 # Cáncer de piel
-> CBC, CEC y melanoma son los 3 que pide tu temario. El melanoma viene de tus apuntes; CBC, CEC y queratosis actínica se completaron († no venían en apuntes legibles).
+> CBC, CEC y melanoma son los 3 que pide tu temario. El melanoma viene de tus apuntes (también del PDF escaneado: criterios histológicos, niveles de Clark, histología de los subtipos y variantes raras); CBC, CEC y queratosis actínica se completaron († tus apuntes no los traen).
 ## Factores de riesgo y prevención
 - † **Radiación ultravioleta** (acumulada y quemaduras en la infancia), fototipos bajos (I-II), edad, inmunosupresión, antecedentes familiares, nevos numerosos o atípicos, arsénico y radiaciones ionizantes.
 - † Prevención: fotoprotección (sombra, ropa, FPS ≥30), evitar camas solares y exploración periódica.
@@ -868,21 +1417,44 @@ Q Mujer con liendres a 6 mm del cuero cabelludo y prurito: :: *Pediculosis capit
 | † Esclerodermiforme (morfeiforme) ¦ Placa blanca marfil de bordes mal definidos; agresivo
 | † Pigmentado ¦ Pigmento oscuro; puede confundirse con melanoma
 - † Diagnóstico: dermatoscopia (vasos arboriformes, estructuras en hoja de arce, glóbulos azul-gris) y biopsia. Tratamiento: **escisión con margen (~4 mm)**, **cirugía de Mohs** en cara (zona H) o recurrente, curetaje y electrodesecación, imiquimod o 5-FU en superficiales, radioterapia, vismodegib en enfermedad avanzada.
+^ cbc-nodular.webp :: Carcinoma basocelular nodular: nódulo perlado con telangiectasias y borde enrollado. :: OpenStax Anatomy and Physiology (CC BY 4.0), foto de John Hendrix, MD
 ## Carcinoma espinocelular o epidermoide (CEC)
 - † Surge de queratinocitos de la epidermis; relacionado con **UV acumulada**, inmunosupresión, VPH, cicatrices y úlceras crónicas (úlcera de Marjolin) y arsénico. **Carcinoma escamoso in situ = enfermedad de Bowen** (tu lista papuloescamosa).
 - † Nódulo o placa **queratósica**, costrosa o ulcerada, de crecimiento más rápido que el CBC, en labio inferior, orejas, dorso de manos. Puede dar **metástasis ganglionares** (2-5 %), más que el CBC.
 - † Tratamiento: escisión con margen de 4-6 mm o cirugía de Mohs; radioterapia; cemiplimab (anti-PD-1) en enfermedad avanzada.
+^ cec-nariz.webp :: Carcinoma espinocelular en la nariz: lesión queratósica, costrosa y ulcerada sobre piel con fotodaño. :: OpenStax Anatomy and Physiology (CC BY 4.0), modificación de trabajo del National Cancer Institute (dominio público)
 ## Melanoma: concepto y ABCDE
-- **Tumor maligno derivado de los melanocitos**; en la mayoría es de origen cutáneo.
-- **Neoformación** de **>0.6 cm**, con **bordes irregulares**, **asimetría**, **diferentes colores** y ulceración o sangrado.
+- **Tumor maligno derivado de los melanocitos**; en la mayoría es de origen cutáneo. Es de las formas más comunes de cáncer en **adultos jóvenes**: problema importante en años de vida perdidos.
+- **Etiología:** predisposición genética, factores ambientales mutágenos (radiación UV), mutaciones y la respuesta antitumoral del huésped.
+- **Topografía:** cabeza, cuello, extremidades; **espalda en hombres** y **extremidades inferiores en mujeres**.
+- **Morfología:** **neoformación** de **>0.6 cm**, con **bordes irregulares**, **asimetría**, **diferentes colores** y ulceración o sangrado.
 ^ abcde-melanoma.svg :: Regla ABCDE: asimetría, bordes, color, diámetro y evolución. :: Esquema propio (SVG) para esta guía
+^ melanoma.webp :: Melanomas: manchas asimétricas, de bordes irregulares y varios tonos de café a negro. :: OpenStax Anatomy and Physiology (CC BY 4.0), modificación de trabajo del National Cancer Institute (dominio público)
+^ nevos-y-melanoma.webp :: Arriba, nevos benignos: pequeños, simétricos y de un solo color. Abajo, lesiones que ya no cumplen esas reglas y deben biopsiarse. :: OpenStax Anatomy and Physiology (CC BY 4.0), National Cancer Institute (dominio público)
 = Regla ABCDE :: Asimetría → Bordes irregulares → Color (varios) → Diámetro >6 mm → Evolución (cambia, sangra, se ulcera)
 & ABCDE :: Asimetría, Bordes, Color, Diámetro, Evolución. (Tus apuntes: tamaño >0.6 cm, bordes irregulares, asimetría, diferentes colores, ulceración o sangrado.)
-## Fases de crecimiento e histología
-- **Fase de crecimiento radial** (in situ e invasivo): se expande en radios de círculo imperfecto, con más células atípicas en la epidermis; **microinvasión** con pocas células atípicas en dermis, sin proliferación tumorigénica ni mitosis en la dermis: **no metastatizan**.
+## Criterios histológicos del melanoma
+| Grupo ¦ Criterios de tus apuntes
+| Patrón estructural ¦ **Asimetría**; escasa circunscripción del componente intraepidérmico; base tumoral de silueta irregular (excepto el nevoide); **falta de maduración** de los melanocitos al descender a la dermis; nidos epidérmicos no equidistantes, de tamaño y forma variables, que confluyen; **melanocitos dispersos por encima de la unión dermoepidérmica (pagetoides)**; predominio de **melanocitos solitarios sobre nidos**; nidos no cohesivos; extensión al epitelio anexial; láminas de melanocitos en la dermis; a veces nidos grandes en la base
+| Citomorfología ¦ **Melanocitos atípicos** (núcleos pleomorfos), **figuras mitóticas**, melanocitos necróticos
+| Otras ¦ Signos de regresión, **elastosis actínica**, «polvo» de melanina en las células tumorales, melanina no distribuida de modo uniforme, células plasmáticas en la base
+! En un **nevo benigno** los melanocitos **maduran** (se hacen más pequeños) conforme bajan en la dermis; en el melanoma **no maduran** y suben de forma pagetoide.
+## Fases de crecimiento
+^ apuntes-melanoma-1.jpg :: Histología (H&E): fase de crecimiento radial in situ, con melanocitos atípicos confinados a la epidermis. :: Foto de los apuntes de Dermatología
+^ apuntes-melanoma-2.jpg :: Fase de crecimiento radial invasivo: células atípicas en la dermis papilar, con melanófagos. :: Foto de los apuntes de Dermatología
+^ apuntes-melanoma-3.jpg :: Fase de crecimiento vertical: nidos dérmicos mayores que los de la epidermis, con pleomorfismo marcado. :: Foto de los apuntes de Dermatología
+= Fases de crecimiento del melanoma :: Radial in situ: se expande en radios de círculo imperfecto → Horizontal: más células atípicas en la epidermis → Microinvasión: pocas células atípicas en la dermis, sin proliferación tumorigénica ni mitosis dérmicas (no metastatiza) → Vertical: nidos dérmicos más grandes que los epidérmicos, mitosis, pleomorfismo, apoptosis e invasión linfovascular (metástasis)
+- **Fase de crecimiento radial** (in situ e invasivo): **no metastatiza**.
 - **Fase de crecimiento vertical:** nidos dérmicos más grandes que los de la epidermis, mitosis comunes, regresión, pleomorfismo marcado y apoptosis; **invasión linfovascular y diseminación metastásica**.
-- Criterios: **nivel de invasión (Clark)** y **grosor (Breslow)**.
-## Pronóstico: índice de Breslow
+## Niveles de Clark e índice de Breslow
+- Criterios de pronóstico: **nivel de invasión (Clark)** y **grosor (Breslow)**.
+^ clark-breslow.svg :: Clark dice qué capa invade el melanoma; Breslow mide en milímetros desde la capa granulosa hasta la célula más profunda. :: Esquema propio (SVG) para esta guía
+| Nivel de Clark ¦ Hasta dónde llega
+| I ¦ Epidermis (in situ)
+| II ¦ Dermis papilar
+| III ¦ Unión entre dermis papilar y reticular
+| IV ¦ Dermis reticular
+| V ¦ Tejido subcutáneo
 | Breslow o etapa ¦ Supervivencia a 5 años
 | <1 mm ¦ ~**90 %**
 | >1 mm ¦ ~**50 %**
@@ -890,19 +1462,40 @@ Q Mujer con liendres a 6 mm del cuero cabelludo y prurito: :: *Pediculosis capit
 | Metástasis a distancia ¦ **<10 %**
 - **Factores adversos:** mayor grosor de Breslow, **ulceración**, índice mitótico, invasión linfática o vascular, lesiones satélite, estadio avanzado, metástasis ocultas, recurrencia local, edad avanzada, nivel de Clark, subtipo histológico y localización.
 - **Favorables:** sexo femenino y **vitíligo**.
-## Subtipos
+& CLARK CAPA, BRESLOW MILÍMETRO :: Clark = nivel anatómico (I-V); Breslow = grosor medido, el que más pesa en el pronóstico. †
+## Subtipos principales
+^ apuntes-melanoma-4.jpg :: Lentigo maligno melanoma: manchas irregulares de varios tonos de café en la cara de personas con fotodaño crónico. :: Foto de los apuntes de Dermatología
+^ apuntes-melanoma-5.jpg :: Melanoma acral lentiginoso: mancha asimétrica marrón a negra, de bordes irregulares, en la planta del pie. :: Foto de los apuntes de Dermatología
+^ apuntes-melanoma-6.jpg :: Melanoma subungueal: melanoniquia estriada irregular (arriba) y lesión ulcerada con distrofia ungueal en el dedo del pie (abajo). :: Foto de los apuntes de Dermatología
+^ apuntes-melanoma-7.jpg :: Melanoma de extensión superficial: mancha irregular con variación de color y bordes con muescas. :: Foto de los apuntes de Dermatología
+^ apuntes-melanoma-8.jpg :: Melanoma verrugoso: lesión oscura sobreelevada de superficie verrugosa, que puede confundirse con una queratosis seborreica. :: Foto de los apuntes de Dermatología
+^ apuntes-melanoma-9.jpg :: Melanoma nodular: nódulo rojizo ulcerado, nódulo azul-negro y lesión negra con ulceración y costra. :: Foto de los apuntes de Dermatología
 | Subtipo ¦ Dónde y a quién ¦ Cómo es
-| **Extensión superficial** ¦ Cualquier sitio: tronco en hombres, extremidades inferiores en mujeres; mayoría surge **de novo** ¦ Mácula marrón o negra, variación de color, forma irregular, bordes con muescas; melanocitos atípicos solos o en nidos
-| **Lentigo maligno melanoma** ¦ Cara (región malar, nariz, preauricular, frente) y dorso de manos; **65-80 años**; fotodaño crónico ¦ Mácula marrón claro a oscuro o negra, asimétrica, de crecimiento lento, borde con muescas; progresión a invasor en **10-50 años**
-| **Acral lentiginoso** ¦ Palmas, plantas (**plantar 90 %**), subungueal y mucosas; **piel oscura y asiáticos** ¦ Mácula asimétrica, marrón a negra, variación de color, bordes irregulares
+| **Extensión superficial** ¦ Cualquier sitio: **tronco en hombres**, **extremidades inferiores en mujeres**; mayoría surge **de novo** ¦ Mácula marrón o negra, variación de color, forma irregular, bordes con muescas, tamaño variable; melanocitos atípicos solos o en nidos en la epidermis
+| **Lentigo maligno melanoma** ¦ Región malar, nariz, preauricular, frente y dorso de manos; **65-80 años**; **fotodaño crónico** ¦ Mácula marrón claro u oscuro, negra, rosa o blanca, asimétrica, de crecimiento lento, borde con muescas; progresión a invasor en **10-50 años**
+| **Acral lentiginoso** ¦ Palmas, plantas (**plantar 90 %**), subungueal y a veces mucosas; **piel oscura y asiáticos** ¦ Mácula asimétrica, marrón a negra, variación de color, bordes irregulares
 | **Subungueal** ¦ **Primer dedo del pie** (24-53 %) y pulgar (18-31 %); 0.18-2.8 % en caucásicos, 10-23 % en asiáticos e hispanos, 25 % en afroamericanos ¦ **Melanoniquia estriada irregular >3 mm**, distrofia, ulceración o tumoración; **signo de Hutchinson**
-| **Nodular** ¦ Cabeza y cuello; **mal pronóstico** ¦ Nódulo azul-negro (puede ser amelanótico), pedunculado o polipoide, se ulcera y sangra; **S100** positivo
-| **Verrugoso** ¦ Hombres de edad media; espalda y extremidades ¦ Puede confundirse con queratosis seborreica; fase de crecimiento vertical
+| **Nodular** ¦ Cabeza y cuello o cualquier sitio; **mal pronóstico**: nace ya en **fase vertical** ¦ Nódulo azul a negro (existen variantes **amelanóticas**), pedunculado o polipoide, se ulcera y sangra; **S100** positivo
+| **Verrugoso** (variante rara) ¦ Hombres de edad media; espalda y extremidades ¦ Lesión oscura, elevada y verrugosa; se confunde con **queratosis seborreica**
 + El **signo de Hutchinson** es la extensión del pigmento al pliegue ungueal proximal o lateral: orienta a melanoma subungueal.
+## Histología de los subtipos y variantes raras
+^ apuntes-melanoma-10.jpg :: Melanoma acral lentiginoso (H&E): patrón lentiginoso, nidos de melanocitos y melanófagos en la dermis. :: Foto de los apuntes de Dermatología
+| Subtipo ¦ Histología de tus apuntes
+| Lentigo maligno ¦ Melanocitos atípicos solos o en nidos orientados **perpendiculares a la superficie («gotas de lluvia»)**; afectan folículos pilosos; dermis papilar con melanófagos e inflamación crónica (asociado a invasión); **elastosis solar** en la dermis superior
+| Acral lentiginoso ¦ Temprano: núcleos pleomórficos e hipercromáticos, citoplasma retraído, nucléolo conspicuo, mitosis atípicas. Establecido: acantosis irregular, elongación de procesos interpapilares, atipia, **sin elastosis**, infiltrado liquenoide; fase radial con patrón **lentiginoso** y nidos
+| Verrugoso ¦ Hiperplasia epidérmica (pseudoepiteliomatosa), hiperqueratosis, elongación de procesos interpapilares; costra escamosa adherente, ulceración
+| Nodular ¦ Componente dérmico de células **epitelioides** ovaladas a redondas con núcleos grandes e hipercromáticos (a veces sin melanina); en el temprano, infiltrado denso en banda y melanófagos en la base; **S100** para confirmar
+- **Otras variantes:** desmoplásico, nevoide, de cambios mínimos, de células pequeñas, spitzoide, en anillo de sello, rabdoide, de células globosas claras, **amelánico** y mixoide.
 ## Diagnóstico y tratamiento
 - † **Dermatoscopia** y **biopsia excisional con margen estrecho (1-3 mm)** de toda lesión sospechosa (no rasurado, porque no permite medir el Breslow); regla del «patito feo».
 - † Tratamiento: **escisión con margen amplio según el Breslow** (in situ 0.5 cm; ≤1 mm: 1 cm; 1-2 mm: 1-2 cm; >2 mm: 2 cm); **biopsia de ganglio centinela** en grosor ≥0.8 mm o con ulceración.
 - † Enfermedad avanzada: **inmunoterapia** (anti-PD-1 nivolumab o pembrolizumab, anti-CTLA-4) y terapia dirigida contra **BRAF V600E** (vemurafenib, dabrafenib + trametinib).
+? Niveles de Clark :: I epidermis, II dermis papilar, III unión papilar-reticular, IV dermis reticular, V tejido subcutáneo.
+? Breslow vs Clark :: Breslow mide el grosor en mm desde la granulosa; Clark dice qué capa invade.
+? Lentigo maligno: histología :: Melanocitos atípicos perpendiculares a la superficie («gotas de lluvia»), afectan folículos, elastosis solar.
+? Maduración en nevo vs melanoma :: En el nevo los melanocitos maduran al bajar a la dermis; en el melanoma no.
+? Melanoma acral lentiginoso: histología :: Patrón lentiginoso con nidos, acantosis irregular y sin elastosis.
+? Variantes raras de melanoma :: Desmoplásico, nevoide, spitzoide, amelánico, mixoide, rabdoide, en anillo de sello, de células pequeñas…
 ? Tumor de piel más frecuente :: Carcinoma basocelular.
 ? Lesión típica del CBC :: † Pápula o nódulo nacarado con telangiectasias y centro ulcerado.
 ? Metástasis del CBC :: † Excepcionales; es localmente invasivo.
@@ -917,6 +1510,9 @@ Q Mujer con liendres a 6 mm del cuero cabelludo y prurito: :: *Pediculosis capit
 ? Signo de Hutchinson :: Pigmento en el pliegue ungueal: melanoma subungueal.
 ? Melanoma de peor pronóstico, S100+ :: Nodular.
 ? Melanoma que aparece en cara de ancianos con fotodaño :: Lentigo maligno melanoma (65-80 años).
+Q Melanoma que invade la dermis reticular sin llegar al tejido subcutáneo. Su nivel de Clark es: :: *IV :: II :: III :: V || IV = dermis reticular; V = subcutáneo.
+Q Criterio histológico que favorece melanoma sobre nevo benigno: :: *Falta de maduración de los melanocitos al descender a la dermis :: Simetría de la lesión :: Nidos equidistantes y cohesivos :: Ausencia de mitosis || El nevo madura; el melanoma no.
+Q Mujer de 75 años con mácula café de crecimiento lento en la mejilla. La biopsia muestra melanocitos atípicos en «gotas de lluvia» y elastosis solar. Corresponde a: :: *Lentigo maligno melanoma :: Melanoma acral lentiginoso :: Melanoma nodular :: Queratosis seborreica || Fotodaño crónico + gotas de lluvia.
 Q Hombre de 70 años con mácula marrón asimétrica de crecimiento lento en la mejilla, con bordes con muescas: :: *Lentigo maligno melanoma :: Melanoma nodular :: Lentigo simple :: Nevo azul || Cara, 65-80 años, fotodaño crónico.
 Q Mujer afrodescendiente con banda de pigmento irregular >3 mm en la uña del pulgar que invade el pliegue: :: *Melanoma subungueal (signo de Hutchinson) :: Hematoma subungueal :: Onicomicosis :: Nevo ungueal benigno || Melanoniquia estriada irregular + Hutchinson.
 Q Lesión con Breslow de 0.8 mm. La supervivencia esperada a 5 años es de aproximadamente: :: *90 % :: 50 % :: 20 % :: <10 % || Breslow <1 mm: ~90 %.

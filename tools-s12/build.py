@@ -17,6 +17,7 @@
 #                                                          varias seguidas = galería; toca para ampliar)
 #   ^^ x,y :: etiqueta         (marcador numerado en la imagen anterior; x,y en % del ancho/alto; activa "Ponme a prueba")
 #   **negritas**; † marca lo que se agregó para completar el tema.
+# Tema visual opcional por guía: tools-s12/temas/<id>.html (bloque <style>/<script> que se mete antes de </head>).
 import os, re, json, glob, html, random, unicodedata, base64
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -198,6 +199,11 @@ def main():
         out = (tpl.replace('__TITLE__', html.escape(g['title']))
                   .replace('__COLOR__', g['color']).replace('__CODE__', html.escape(g['codigo']))
                   .replace('__DATA__', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')))
+        # tema visual propio y opcional de una guía: tools-s12/temas/<id>.html (CSS/JS extra) se mete antes de </head>;
+        # las guías sin ese archivo quedan idénticas.
+        tema = os.path.join(HERE, 'temas', g['id'] + '.html')
+        if os.path.isfile(tema):
+            out = out.replace('</head>', open(tema, encoding='utf-8').read().rstrip('\n') + '\n</head>', 1)
         if SEMS[sem].get('page', True):
             d, fn = os.path.join(SITE, f's{sem}', 'guias'), g['id'] + '.html'
         else:

@@ -106,6 +106,9 @@ const ARTEFACTOS = [
   {id:"casos-clinicos-ii",titulo:"Casos Clínicos II",materia:"Casos Clínicos II",codigo:"CA2",color:"#7a2e5c",descripcion:"Casos clínicos del 6º semestre: tus tarjetas de Anki, revisadas y corregidas.",temas:["Parcial 1"],modos:["Repasar","Ver todas"]},
   /*/anki:items*/
 
+  /*s6guias:items*/
+  {id:"dermatologia",titulo:"Dermatología",materia:"Dermatología",codigo:"DER",color:"#b4533c",descripcion:"Tus apuntes de Dermatología: anatomía y fisiología de la piel, lesiones elementales primarias y secundarias, cómo describir una dermatosis (plantilla de 17 pasos), síndromes reaccionales (urticaria, prurigo, dermatitis, eritema polimorfo, eritema nodoso, púrpura), micosis superficiales, verrugas por VPH, ectoparasitosis y melanoma, con esquemas propios, tarjetas y examen. Los temas del temario sin apuntes legibles se completaron y van marcados con †.",temas:["Anatomía y fisiología de la piel", "Lesiones elementales primarias y secundarias", "Cómo estudiar y describir una dermatosis", "Síndromes reaccionales", "Enfermedades eritematoescamosas", "Farmacodermias", "Micosis superficiales", "Verrugas y VPH", "Ectoparasitosis y parasitosis cutáneas", "Cáncer de piel"],modos:["Estudiar", "Tarjetas", "Examen"],src:"dermatologia/index.html"},
+  /*/s6guias:items*/
 
   {
     id: "infectologia",
@@ -172,11 +175,12 @@ async function abrir(id){
   if (!a) return cerrar(false);
   $("#vtitle").textContent = a.titulo;
   $("#viewer").style.setProperty("--vsw", a.color);
-  $("#solo").href = `artefactos/${a.id}.html`;
+  $("#solo").href = a.src || `artefactos/${a.id}.html`; /*s6guias*/
   $("#viewer").hidden = false;
   document.body.style.overflow = "hidden";
   $("#vload").hidden = false;
   const fr = $("#frame");
+  if (a.src){ fr.removeAttribute("srcdoc"); fr.onload = () => { $("#vload").hidden = true; }; fr.src = a.src; return; } /*s6guias*/
   fr.srcdoc = "";
   try{
     if (!cache[id]){

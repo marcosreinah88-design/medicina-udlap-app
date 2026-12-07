@@ -19,7 +19,7 @@ const PAGES={
  's4/apps/simulacion-iv.html':'simulacion-iv','s4/apps/nutricion.html':'nutricion','s4/apps/cirugia.html':'cirugia-principios',
  's5/cirugia/index.html':'cirugia','s5/gastro/index.html':'gastro','s5/imagenologia/index.html':'imagenologia','s5/oftalmo/index.html':'oftalmo',
  's5/otorrino/index.html':'otorrino','s5/psiquiatria/index.html':'psiquiatria','s5/esofago/index.html':'esofago','s5/hepatobiliar/index.html':'hepatobiliar',
- 's6/artefactos/infectologia.html':'infectologia','s6/artefactos/salud-publica.html':'salud-publica',
+ 's6/dermatologia/index.html':'dermatologia','s6/artefactos/infectologia.html':'infectologia','s6/artefactos/salud-publica.html':'salud-publica',
 };
 /* temas que solo se pintan al tocarlos (igual que tools-amboss/harvest.js) */
 const NAV={

@@ -1,0 +1,98 @@
+<!-- Módulo opcional «plegado» (tools-s12/build.py lo mete solo en las guías con «@plegado si» en su .txt).
+     Cada subtema (details.sub) se pliega y despliega con clic, Enter o Espacio en su título; plegado muestra un resumen corto.
+     Por defecto: temas abiertos con subtemas plegados. Botones «Abrir todo / Cerrar todo»: general (barra de arriba),
+     por parcial (si la guía usa parciales) y por tema. Guarda qué subtemas dejaste abiertos en s12-plegado-<id>.
+     Funciona con el buscador de la guía (abre lo que coincide y al borrar regresa como estaba), con los enlaces del
+     buscador de la portada (al saltar a un subtema plegado, lo abre), con #t3-2 en la dirección y con AMBOSS/notas/voz. -->
+<style>
+details.sub>summary{flex-wrap:wrap;border-radius:10px;outline-offset:3px}
+details.sub>summary::after{order:1}
+details.sub>summary .rs{order:2;flex:1 0 100%;display:block;margin:2px 0 0;padding-left:calc(2.6em + 10px);font-size:.86rem;line-height:1.4;color:var(--muted);font-weight:400}
+details.sub>summary .rs::before{content:attr(data-rs)}
+details.sub[open]>summary .rs{display:none}
+details.sub:not([open])>summary:hover{background:color-mix(in srgb,var(--tc,var(--c)) 6%,transparent)}
+nav.tabs .pl-all,.pl-all{margin-left:auto;user-select:none;flex:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+nav.tabs .pl-all:hover,.pl-t:hover{border-color:var(--c)}
+.pl-all::before,.pl-t::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);transition:transform .2s}
+.pl-all[aria-expanded="true"]::before,.pl-t[aria-expanded="true"]::before{transform:rotate(-135deg) translate(-1px,-1px)}
+.pl-tw{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.pl-t{border:1px solid color-mix(in srgb,var(--tc,var(--c)) 35%,var(--line));background:var(--paper);color:color-mix(in srgb,var(--tc,var(--c)) 80%,var(--ink));border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pl-t small{font-weight:500;color:var(--muted)}
+.parc .pl-t{background:var(--paper)}
+@media (max-width:820px){.pl-tw{grid-column:1/-1}}
+@media (max-width:560px){nav.tabs .brand{display:none}nav.tabs [role=tab]{padding-left:9px;padding-right:9px}nav.tabs .pl-all{padding:5px 10px;font-size:.78rem}details.sub>summary .rs{padding-left:0}}
+</style>
+<!--cuerpo-->
+<script>
+(function(){
+if(!GUIA.plegado)return;
+var K="s12-plegado-"+GUIA.id,D=[].slice.call(document.querySelectorAll("#temas details.sub"));if(!D.length)return;
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var abiertos=null;try{var o=JSON.parse(localStorage.getItem(K)||"null");if(o&&Array.isArray(o.a))abiertos=o.a}catch(e){}
+var S=new Set(abiertos||[]),quieto=false;
+function fold(x){return String(x).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}
+function buscando(){var f=document.getElementById("find");return !!(f&&f.value.trim().length>=2)}
+function guarda(){if(buscando()||quieto)return;S=new Set(D.filter(function(d){return d.open}).map(function(d){return d.id}));try{localStorage.setItem(K,JSON.stringify({a:[...S]}))}catch(e){}}
+/* resumen corto (va en un atributo y se pinta con CSS: no estorba al buscador de la portada ni a la lectura en voz alta) */
+function resumen(d){var x=d.querySelector(":scope>.si")||d.querySelector(":scope>ul>li,:scope>.box li,:scope>.tblw td,:scope>.flow .st,:scope>.terms .w,:scope .fig figcaption>span");
+ var t=x?x.textContent.replace(/\s+/g," ").trim():"";
+ /* sin la etiqueta en negritas del principio («Definición (2.º parcial):») */
+ var f=x&&x.firstChild;if(f&&f.nodeType===1&&f.tagName==="B"&&/:\s*$/.test(f.textContent)&&t.length-f.textContent.length>40){t=t.slice(f.textContent.trim().length).trim();t=t.charAt(0).toUpperCase()+t.slice(1)}
+ if(t.length>150){t=t.slice(0,150);t=t.slice(0,t.lastIndexOf(" "))+"…"}return t}
+D.forEach(function(d){var s=d.querySelector("summary");if(!s)return;
+ var r=resumen(d);if(r){var sp=document.createElement("span");sp.className="rs";sp.setAttribute("data-rs",r);sp.setAttribute("aria-hidden","true");s.appendChild(sp)}
+ d.open=S.has(d.id);s.setAttribute("aria-expanded",d.open)});
+/* animación de apertura: solo altura y opacidad, nada si se pide reducir movimiento */
+function anima(d){if(RM||!d.animate)return;var s=d.querySelector("summary"),h0=s.offsetHeight,h1=d.offsetHeight;if(h1-h0<4)return;
+ d.style.overflow="hidden";var a=d.animate([{height:h0+"px"},{height:h1+"px"}],{duration:Math.min(420,180+h1/20),easing:"cubic-bezier(.2,.8,.2,1)"});
+ [].slice.call(d.children).forEach(function(c){if(c!==s&&c.animate)c.animate([{opacity:0},{opacity:1}],{duration:260,easing:"ease-out"})});
+ a.onfinish=a.oncancel=function(){d.style.overflow=""}}
+document.getElementById("temas").addEventListener("click",function(e){var s=e.target.closest("details.sub>summary");if(!s)return;var d=s.parentElement;
+ if(!d.open){e.preventDefault();d.open=true;anima(d)}},false);
+document.addEventListener("toggle",function(e){var d=e.target;if(!d.matches||!d.matches("details.sub"))return;var s=d.querySelector("summary");s&&s.setAttribute("aria-expanded",d.open);guarda();pinta()},true);
+/* botones Abrir todo / Cerrar todo */
+function pone(lst,on){quieto=true;lst.forEach(function(d){d.open=on});quieto=false;setTimeout(function(){guarda();pinta()},0)}
+function todosAbiertos(lst){return lst.length&&lst.every(function(d){return d.open})}
+var btns=[];
+function boton(cls,lst,txt,tag){var b=document.createElement(tag||"button");if(tag){b.setAttribute("role","button");b.tabIndex=0;b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();b.click()}})}else b.type="button";b.className=cls;b._l=lst;b._t=txt;b.addEventListener("click",function(){pone(lst(),!todosAbiertos(lst()))});btns.push(b);return b}
+function pinta(){btns.forEach(function(b){var l=b._l(),on=todosAbiertos(l);b.setAttribute("aria-expanded",on);b.innerHTML=b._t(on,l.length)})}
+var visibles=function(){return D.filter(function(d){var a=d.closest(".tema");return !(a&&(a.hidden||a.classList.contains("pfo")))})};
+/* el general va en la barra de pestañas; es un <span role="button"> porque guia.html recorre todos los <button> de esa barra como pestañas */
+var g=boton("pl-all",visibles,function(on){return on?"Cerrar todo":"Abrir todo"},"span");
+g.title="Abre o cierra todos los subtemas que estás viendo";
+var nav=document.querySelector("nav.tabs .in");if(nav)nav.appendChild(g);
+var fb=document.getElementById("foldBtn");if(fb)fb.hidden=true;
+var pe=document.getElementById("panel-estudiar");if(pe){var vis=function(){g.hidden=pe.hidden};new MutationObserver(vis).observe(pe,{attributes:true,attributeFilter:["hidden"]});vis()}
+document.querySelectorAll("#temas .tema").forEach(function(a){var l=[].slice.call(a.querySelectorAll("details.sub"));if(!l.length)return;
+ var w=document.createElement("div");w.className="pl-tw";
+ w.appendChild(boton("pl-t",function(){return l},function(on,n){return (on?"Cerrar":"Abrir")+" los "+n+" subtemas"}));
+ var h=a.querySelector(".thead");h&&h.appendChild(w)});
+document.querySelectorAll("#temas .parc").forEach(function(h){var p=+h.dataset.p;
+ var l=D.filter(function(d){var a=d.closest(".tema");return a&&GUIA.temas[+a.dataset.i].p===p});
+ var pa=h.querySelector(".pa")||h;pa.appendChild(boton("pl-t",function(){return l},function(on,n){return (on?"Cerrar":"Abrir")+" todo el parcial <small>"+n+"</small>"}))});
+pinta();
+/* buscador de la guía: abre lo que coincide; al borrar la búsqueda regresa como lo tenías */
+var fi=document.getElementById("find");
+if(fi)fi.addEventListener("input",function(){setTimeout(function(){if(!buscando()){quieto=true;D.forEach(function(d){d.open=S.has(d.id)});quieto=false;setTimeout(pinta,0)}},200)});
+/* #t3-2 en la dirección o enlaces internos a un subtema: abrirlo */
+function abreHash(){var h=location.hash.slice(1);if(!/^t\d+-\d+$/.test(h))return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS"&&!d.open){d.open=true}}
+addEventListener("hashchange",abreHash);abreHash();
+/* buscador de la portada (marca <mark class="hubhit">): si cae en el título de un subtema plegado, lo abre; si cae fuera
+   de los subtemas (portada, mapa), salta al primer subtema que trate ese término y lo abre */
+function envuelve(n,i,len){try{var r=document.createRange();r.setStart(n,i);r.setEnd(n,Math.min(n.data.length,i+len));var m=document.createElement("mark");m.className="hubhit cur";r.surroundContents(m);return m}catch(e){return null}}
+function enTexto(root,t,skip){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);for(var n;(n=w.nextNode());){if(skip&&skip(n))continue;var i=fold(n.data).indexOf(t);if(i>-1)return {n:n,i:i}}return null}
+var ya=0;
+function salta(m){var t=fold(m.textContent);if(t.length<3)return;
+ var d=m.closest("details.sub");
+ if(d){if(!d.open&&m.closest("summary")){d.open=true;setTimeout(function(){m.scrollIntoView({block:"center"})},30)}return}
+ if(Date.now()-ya<4000||!m.closest("header,.mapa,.toc,.parc,.thead"))return;ya=Date.now();
+ var dest=null,hit=null;
+ for(var k=0;k<D.length&&!dest;k++){var h3=D[k].querySelector("summary h3");if(h3&&fold(h3.textContent).indexOf(t)>-1){dest=D[k];hit=enTexto(h3,t)}}
+ if(!dest)document.querySelectorAll("#temas .tema").forEach(function(a){if(dest)return;var h2=a.querySelector(".thead h2");if(h2&&fold(h2.textContent).indexOf(t)>-1){dest=a.querySelector("details.sub");hit=enTexto(h2,t)}});
+ if(!dest)for(var j=0;j<D.length&&!dest;j++){var x=enTexto(D[j],t,function(n){return n.parentElement.closest("summary,.amb-w,button")});if(x){dest=D[j];hit=x}}
+ if(!dest)return;
+ dest.open=true;var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();
+ if(hit&&hit.n.isConnected){var nm=envuelve(hit.n,hit.i,t.length);(nm||dest).scrollIntoView({block:"center"})}else dest.scrollIntoView({block:"start"})}
+new MutationObserver(function(ms){ms.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType===1&&n.matches("mark.hubhit.cur"))setTimeout(function(){n.isConnected&&salta(n)},60)})})}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>

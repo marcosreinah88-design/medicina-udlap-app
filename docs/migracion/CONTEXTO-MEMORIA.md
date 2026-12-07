@@ -17,14 +17,14 @@ Para pegar como **instrucciones del proyecto** o como memoria en la cuenta nueva
 - **App del cel (PWA)**: https://marcosreinah88-design.github.io/medicina-udlap-app/app.html. El cel del usuario es **iPhone**.
 - **Sincronización Mac ↔ cel**: gist cifrado (AES-256-GCM, llave HKDF de la clave de GitHub). La misma clave en todos los aparatos y en el secreto MED_SYNC.
 - **Avisos push al cel**: GitHub Actions (`avisos.yml`) disparado por cron-job.org cada 5 min (workflow_dispatch); el cron de GitHub es respaldo. Guía `docs/avisos-cron-job.md`. Sonido propio en iPhone solo vía app Bark (secreto MED_BARK).
-- **Plan de Volumen**: es otra app (gimnasio). Código real en el repo `marcosreinah88-design/plan-volumen` (GitHub Pages); el artefacto Rk2qXH6zwGc8jRwbc142mK es solo el link de la corona.
+- **Plan de Volumen**: es otra app (gimnasio). Código real en el repo `marcosreinah88-design/plan-volumen` (GitHub Pages); la corona apunta a su URL de GitHub Pages (https://marcosreinah88-design.github.io/plan-volumen/); el artefacto viejo Rk2qXH6zwGc8jRwbc142mK ya no se usa.
 - **Obsidian**: todo va en la bóveda **CASA** (`~/Desktop/Personal/CASA/`), dentro de la carpeta Personal; NO en la bóveda «Medicina UDLAP». Estructura: `00 Índice.md`, `01 Contexto.md`, `CLAUDE.md`, `Decisiones.md`, `Pendientes.md`, `Proyectos/`, `Medicina/Notas de clase/` (destino de «Mandar a Obsidian»), `Medicina/Notas de subtemas/`, `Sesiones/`, `Referencias/`, `Archivo/`, `Plantillas/`. Cada nota con `resumen:` en el frontmatter.
 - **Notion**: notas de clase del usuario (Medicina › semestres); se usaron para Anatomía 2 y Oftalmología.
 - **Manuales CTO**: 34 PDF en el Google Drive del usuario; la página solo enlaza (nunca subir los PDF de CTO al artefacto ni al repo).
 
 ## Reglas de diseño y contenido (no se rompen)
 - **Todo el contenido vive dentro de la página**: artefactos nuevos se **incrustan**, no se enlazan. Excepciones: los CTO (links a Drive), la corona y el botón de AMBOSS (enlace externo que pidió el usuario; tiene cuenta pagada de AMBOSS).
-- **Corona** sobre la R: hipervínculo a https://claude.ai/artifact/Rk2qXH6zwGc8jRwbc142mK (en la Mac abre la app Plan de Volumen). Ese artefacto **NUNCA** se incrusta ni forma parte del repositorio. Desde dic 2026 la corona se puede apagar y el nombre de la portada es configurable (Configuración → Portada).
+- **Corona** sobre la R: hipervínculo a https://marcosreinah88-design.github.io/plan-volumen/ (la app Plan de Volumen de GitHub Pages; en la Mac abre la app Plan de Volumen si está instalada). No depende de ninguna cuenta de Claude y **NUNCA** se incrusta. Desde dic 2026 la corona se puede apagar y el nombre de la portada es configurable (Configuración → Portada).
 - Portada: solo semestres, colores UDLAP **verde #00573c** y **naranja #f26b21**, escudo UDLAP, subtítulo «Repositorio de Marcos David Reinah Guzmán». 6 portadas alternativas elegibles; la **Original es siempre la predeterminada**.
 - Al abrir un semestre se muestra **su página original tal como la dio el usuario** (1º mesa de laboratorio, 2º libretas, 3º archivero, 4º carpeta, 5º estante, 6º anaquel). Cada guía conserva su diseño. El usuario quiere diseño personalizado por materia, no genérico.
 - 7º y 8º salen vacíos («Pronto»). Si una materia aún no existe en un semestre, no se agrega su material extra ahí.

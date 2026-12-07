@@ -6,7 +6,7 @@ const LSD="carrera-portada",LSDAT="carrera-portada-datos";
 const rd=k=>{try{return localStorage.getItem(k)}catch(e){return null}},wr=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const rdj=(k,d)=>{try{const v=JSON.parse(rd(k)||"null");return v==null?d:v}catch(e){return d}};
 const CROWN='<svg viewBox="0 0 24 14"><path d="M2 13h20L20 3l-5 5-3-7-3 7-5-5z" fill="currentColor"/></svg>';
-const CROWN_URL="https://claude.ai/artifact/Rk2qXH6zwGc8jRwbc142mK";
+const CROWN_URL="https://marcosreinah88-design.github.io/plan-volumen/";
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let SR=null;
 const $=(q,r)=>(r||SR).querySelector(q),$$=(q,r)=>[...(r||SR).querySelectorAll(q)];

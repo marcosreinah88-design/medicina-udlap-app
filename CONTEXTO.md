@@ -63,7 +63,7 @@ Resumen corto del proyecto para no re-explorar el repo en cada pedido. Autor de 
 - `tools-dev/` = parches que antes vivían solo en project-files/dev (diseño del hub y contenido de guías de 5º).
 
 ## Reglas que no se rompen
-- Todo el contenido vive dentro de la página (artefactos nuevos se incrustan). Excepciones: CTO (links a Drive) y la corona (solo link al artefacto "Plan de Volumen", nunca se incrusta).
+- Todo el contenido vive dentro de la página (artefactos nuevos se incrustan). Excepciones: CTO (links a Drive) y la corona (solo link a la app Plan de Volumen en GitHub Pages, https://marcosreinah88-design.github.io/plan-volumen/, nunca se incrusta; desde el 6 dic 2026 ya no apunta al artefacto de Claude).
 - Cada semestre y cada guía conserva su diseño original. Colores UDLAP: verde `#00573c`, naranja `#f26b21`.
 - Solo opciones gratis. Nada de datos personales (calificaciones, horario) ni claves en el código: el usuario los pega en la app.
 - CSP: connect-src solo self, api.github.com, gist.githubusercontent.com, generativelanguage.googleapis.com. Un dominio nuevo va en `build_site.py` y `main.js`.

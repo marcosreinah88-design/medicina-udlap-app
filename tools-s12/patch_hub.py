@@ -42,6 +42,22 @@ def patch(path):
         s = s.replace(old, new, 1)
     elif new not in s:
         raise SystemExit(f'{path}: no encontré guideFile')
+    # 3b) 6º: las guías de tools-s12 viven en s6/<id>/index.html (el resto de 6º, en s6/artefactos/<id>.html)
+    ids6 = [g['id'] for g in hub['G'] if g['sem'] == 6]
+    if ids6:
+        cond = '||'.join('g.id===%s' % js(i) for i in ids6)
+        old6 = '6:"s6/artefactos/"+g.id+".html"'
+        new6 = '6:(%s)?"s6/"+g.id+"/index.html":"s6/artefactos/"+g.id+".html"' % cond
+        s = re.sub(r'6:\(.*?\)\?"s6/"\+g\.id\+"/index\.html":"s6/artefactos/"\+g\.id\+"\.html"', lambda m: new6, s, count=1)
+        if old6 in s:
+            s = s.replace(old6, new6, 1)
+        elif new6 not in s:
+            raise SystemExit(f'{path}: no encontré guideFile de 6º')
+    # 3c) nota del 6º semestre en la portada (ahora con Dermatología)
+    old = 'note:"Infectología y Salud Pública: agentes, LCR, tratamientos, bioestadística, epidemiología y APS."'
+    new = 'note:"Infectología, Salud Pública y Dermatología: agentes, LCR, tratamientos, bioestadística, epidemiología, APS y lesiones de la piel."'
+    if old in s:
+        s = s.replace(old, new, 1)
     # 4) texto completo para el buscador
     if '/*s12:FT*/' in s:
         s = re.sub(r'/\*s12:FT\*/.*?/\*/s12:FT\*/', lambda m: FT_BLOCK, s, count=1, flags=re.S)

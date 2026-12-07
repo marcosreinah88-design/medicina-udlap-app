@@ -29,6 +29,7 @@ var CFG={
  "s5-oftalmo":{h:"details.topic>summary",t:".t-title",c:[["section.block",".block-h h2"]]},
  "s5-otorrino":{h:"section.sec h3",b:"section.sec",c:[["main",".thead h1"]]},
  "s5-psiquiatria":{h:"section.tema h3",c:[["section.tema",".tema-head h2"]]},
+ "s6-dermatologia":S12,
  "s6-infectologia":{h:"section.topic>h3,details.org>summary",t:".org-name",c:[["section.topic",".topic-head h2"]]},
  "s6-salud-publica":{h:"section.sec h3",b:"section.sec"},
  "x-signos":{h:"details.topic>summary",t:".tt",c:[["section.unit",".unit-h h2"]]},

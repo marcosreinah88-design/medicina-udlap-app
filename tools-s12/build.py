@@ -1,5 +1,5 @@
 # Arma las guías y las páginas de 1º y 2º semestre a partir de tools-s12/guias/*.txt
-# Uso: python3 tools-s12/build.py            → escribe site/s1/, site/s2/, las guías nuevas de site/s3/<id>/ y tools-s12/hub.json
+# Uso: python3 tools-s12/build.py            → escribe site/s1/, site/s2/, las guías nuevas de site/s3/<id>/ y s6/<id>/ y tools-s12/hub.json
 # Después: python3 tools-s12/patch_hub.py (conecta los semestres al hub), node tools-estudio/banco.js y firmar.
 #
 # Formato de cada guía (una línea por dato):
@@ -182,6 +182,9 @@ SEMS = {
     # 3º conserva su página original (archivero, site/s3/index.html): aquí solo se arman sus guías nuevas,
     # cada una en site/s3/<id>/index.html; tools-s12/patch_s3.py las agrega al archivero.
     3: dict(kicker='Tercer semestre', page=False),
+    # 6º también conserva su anaquel (site/s6/index.html): su guía nueva (Dermatología) va en site/s6/<id>/index.html
+    # y tools-s12/patch_s6.py la agrega al anaquel.
+    6: dict(kicker='Sexto semestre', page=False),
 }
 
 def main():

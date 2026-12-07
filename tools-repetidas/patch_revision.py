@@ -97,8 +97,10 @@ EST_SIM = r'''  /*sim1*/ /* ===== ¿ya existe? Al agregar tarjetas (a mano o con
     if(yaGuardadas)Similares.add(I,{f:c.f,b:c.b,sid:"repaso",key:c.id,dn:(c.mat||"Sin materia")+" · tuyas"});
     return r}))}
   const SIMT={igual:"Igual",muy:"Muy parecida",par:"Parecida",preg:"Misma pregunta, otra respuesta"};
-  function simLink(c,m){if(!window.SRS||!SRS.repDecide)return;
-    SRS.repDecide("n:"+c.id+"~"+m.c.sid+"|"+m.c.key,{s:"si",o:"n",m:[["repaso",c.id],[m.c.sid,m.c.key]],
+  function simLink(c,m){const id="n:"+c.id+"~"+m.c.sid+"|"+m.c.key;
+    const guardar=window.SRS&&SRS.repDecide?SRS.repDecide:(k,e)=>{/* srs.js anterior en memoria: se guarda igual */let v=null;try{v=JSON.parse(localStorage.getItem("carrera-repetidas-dec")||"null")}catch(_){}
+      if(!v||!v.d||typeof v.d!=="object")v={v:1,d:{}};v.d[k]=Object.assign({},e,{t:Date.now()});try{localStorage.setItem("carrera-repetidas-dec",JSON.stringify(v))}catch(_){}};
+    guardar(id,{s:"si",o:"n",m:[["repaso",c.id],[m.c.sid,m.c.key]],
       x:[[(c.mat||"Sin materia")+" · tuyas",String(c.f).slice(0,300),String(c.b).slice(0,300)],[m.c.dn||"",String(m.c.f).slice(0,300),String(m.c.b).slice(0,300)]]})}
   const simM=(m,i,btn)=>`<div class="es-dupm"><div class="es-dupt"><i class="es-dup-${m.tipo}">${SIMT[m.tipo]}</i><span>${Math.round(m.s*100)}% · ${esc(m.c.dn||"")}</span></div>
     <div class="es-dupf">${esc(m.c.f)}</div><div class="es-dupb">${esc(m.c.b)}</div>${btn?`<button class="cbtn es-dupl" type="button" data-dl="${i}">${btn}</button>`:""}</div>`;

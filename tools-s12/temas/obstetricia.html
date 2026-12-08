@@ -1,86 +1,158 @@
 <!-- Tema visual propio y calculadoras de la guía de Obstetricia (6º). build.py lo mete antes de </head> solo en esta guía
-     (tools-s12/temas/<id>.html; las demás guías no tienen archivo y no cambian). Paleta frambuesa + lila con toques del verde
-     (#00573c) y el naranja (#f26b21) de la UDLAP, portada con útero y bebé en SVG y ondas de ecografía, y la tarjeta
+     (tools-s12/temas/<id>.html; las demás guías no tienen archivo y no cambian). Diseño claro al estilo del Repaso de Gastro
+     (dic 2026): portada con el recorrido del embarazo en SVG, bloques con ícono por parcial y filas de temas, y la tarjeta
      «🧪 Pruébalo» que se agrega al final de 10 subtemas (+ un mini juego) cuando la guía los pinta. Todo local: sin internet. -->
+<link rel="stylesheet" href="../../fonts/gd3a0505237.css">
 <style>
-:root{--c:#b0336f;--ob-lila:#7b5ea7;--ob-info:#7b5ea7;--ob-warn:#a85a08;--ob-skin:#f6d9c9;--ob-skin2:#efc3ac;
-  --bg:#fbf3f6;--paper:#fffafc;--sunk:#f6e6ed;--ink:#2b1620;--muted:#745462;--line:#ecd5df;
-  --hy:#f26b21;--hy-soft:#fff0e6;--cl:#00573c;--cl-soft:#e5f2ec;--ok:#1d7a4c;--bad:#b3261e;
-  --ob-pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23b0336f' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M-10 150 A90 90 0 0 1 80 60 A90 90 0 0 1 170 150'/%3E%3Cpath d='M20 150 A60 60 0 0 1 80 90 A60 60 0 0 1 140 150'/%3E%3C/g%3E%3Cg fill='%237b5ea7' fill-opacity='.08'%3E%3Ccircle cx='24' cy='28' r='2'/%3E%3Ccircle cx='128' cy='18' r='1.5'/%3E%3Ccircle cx='140' cy='80' r='2'/%3E%3Ccircle cx='60' cy='130' r='1.4'/%3E%3C/g%3E%3C/svg%3E")}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150d11;--paper:#1f141a;--sunk:#2a1b23;--ink:#f7e9ef;--muted:#c9aab9;--line:#412837;
-  --ob-lila:#b9a2e6;--ob-info:#b9a2e6;--ob-warn:#f2b14c;--ob-skin:#e9c5b2;--ob-skin2:#d9a98f;
-  --hy:#ff9a66;--hy-soft:#3a2117;--cl:#7fd3a8;--cl-soft:#16302a;--ok:#6fd39c;--bad:#ff8a80;
-  --c-soft:color-mix(in srgb,var(--c) 24%,var(--paper));--c-ink:#f4b4d0}}
-:root[data-theme="dark"]{--bg:#150d11;--paper:#1f141a;--sunk:#2a1b23;--ink:#f7e9ef;--muted:#c9aab9;--line:#412837;
-  --ob-lila:#b9a2e6;--ob-info:#b9a2e6;--ob-warn:#f2b14c;--ob-skin:#e9c5b2;--ob-skin2:#d9a98f;
-  --hy:#ff9a66;--hy-soft:#3a2117;--cl:#7fd3a8;--cl-soft:#16302a;--ok:#6fd39c;--bad:#ff8a80;
-  --c-soft:color-mix(in srgb,var(--c) 24%,var(--paper));--c-ink:#f4b4d0}
-body{background-color:var(--bg);background-image:var(--ob-pat);background-size:160px 160px}
-/* portada: degradado frambuesa con un toque de lila y ondas de ecografía */
-header.hero{background:radial-gradient(110% 130% at 100% 0%,#9b72cf 0%,transparent 56%),radial-gradient(90% 120% at 0% 100%,#6a1b51 0%,transparent 60%),linear-gradient(135deg,#c24882 0%,#b0336f 46%,#8a2760 100%)}
-header.hero::before{opacity:1;background-image:repeating-radial-gradient(circle at 92% -14%,rgba(255,255,255,.16) 0 1.6px,transparent 1.6px 30px),radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.5px);background-size:auto,24px 24px;mask-image:linear-gradient(110deg,rgba(0,0,0,.2) 5%,#000 70%);-webkit-mask-image:linear-gradient(110deg,rgba(0,0,0,.2) 5%,#000 70%)}
-header.hero::after{color:#ffe0ee;opacity:.1}
-header.hero .kick{color:#ffe3ef}
-.hact button.pri{color:#8a2760}
-.ob-side{display:flex;flex-direction:column;gap:14px;min-width:0}
-.ob-ill{position:relative;margin:0;filter:drop-shadow(0 18px 24px rgba(70,10,50,.38))}
-.ob-ill svg{display:block;width:100%;height:auto;max-height:230px}
-.ob-ill figcaption{font:500 .66rem var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:#ffe3ef;opacity:.88;text-align:center;margin-top:2px}
-.avance{background:rgba(255,236,245,.12);border-color:rgba(255,220,238,.34)}
-/* temas, tarjetas y subtemas */
-.tema{background-image:linear-gradient(var(--paper),var(--paper))}
-.tema::before{background:linear-gradient(180deg,var(--tc),color-mix(in srgb,var(--tc) 45%,#f6b9d3))}
-.thead .bn{border-radius:50% 50% 50% 14%;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--tc) 60%,#fff),var(--tc) 64%)}
-.mc .n{border-radius:50% 50% 50% 14%}
-.mapa h2::before{content:"";display:inline-block;width:.78em;height:.78em;margin-right:.35em;border-radius:50% 50% 50% 12%;background:radial-gradient(circle at 35% 30%,#f7b6d2,#b0336f 70%);vertical-align:-.04em}
-details.sub>summary .sn{border-radius:8px 8px 8px 2px}
-nav.tabs .brand i{background:radial-gradient(circle at 35% 30%,#f7b6d2,#b0336f 70%);border-radius:50%;transform:none}
-.flow{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 6%,var(--paper)),var(--paper))}
-.fig{background:var(--paper)}
-/* separadores de parcial: banda con ondas y un color por parcial (frambuesa, lila, verde UDLAP, naranja UDLAP) */
-.parc{--pt:#b0336f;--pt2:#f6bad3;overflow:hidden;border:1px solid color-mix(in srgb,var(--pt) 35%,var(--line));border-radius:24px;padding:24px 26px 22px;
-  background:radial-gradient(130% 160% at 100% 0%,color-mix(in srgb,var(--pt2) 62%,transparent) 0%,transparent 55%),linear-gradient(120deg,color-mix(in srgb,var(--pt) 13%,var(--paper)),var(--paper) 70%);
-  box-shadow:0 18px 40px -32px var(--pt)}
-.parc[data-p="1"]{--pt:#7b4fa3;--pt2:#d4c0f0}
-.parc[data-p="2"]{--pt:#00573c;--pt2:#a8dcc6}
-.parc[data-p="3"]{--pt:#d95f17;--pt2:#fbc9a6}
-.parc::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:repeating-radial-gradient(circle at 100% -20%,color-mix(in srgb,var(--pt) 38%,transparent) 0 1.4px,transparent 1.4px 22px);mask-image:linear-gradient(100deg,transparent 40%,#000 95%);-webkit-mask-image:linear-gradient(100deg,transparent 40%,#000 95%)}
-.parc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--pt2),var(--pt) 60%,color-mix(in srgb,var(--pt) 60%,#fff))}
-.parc .pn{width:62px;height:62px;font-size:1.5rem;border-radius:50% 50% 50% 14%;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--pt) 50%,#fff),var(--pt) 62%,color-mix(in srgb,var(--pt) 78%,#000));box-shadow:0 12px 24px -12px var(--pt),inset 0 -4px 10px rgba(0,0,0,.14);position:relative;z-index:1}
-.parc .pk{color:color-mix(in srgb,var(--pt) 80%,var(--ink));position:relative}
-.parc h2{position:relative;color:color-mix(in srgb,var(--pt) 50%,var(--ink))}
-.parc .pd,.parc .pa{position:relative}
-.parc .pl-t{background:var(--paper);border-color:color-mix(in srgb,var(--pt) 45%,var(--line));color:color-mix(in srgb,var(--pt) 80%,var(--ink))}
-.mparc{font-size:1.1rem;color:color-mix(in srgb,#b0336f 72%,var(--ink))}
-.mparc::before{content:"";width:.72em;height:.72em;border-radius:50% 50% 50% 12%;background:radial-gradient(circle at 35% 30%,#f7b6d2,#b0336f 70%);align-self:center;flex:none}
-.mparc[data-p="1"]::before{background:radial-gradient(circle at 35% 30%,#d4c0f0,#7b4fa3 70%)}
-.mparc[data-p="2"]::before{background:radial-gradient(circle at 35% 30%,#a8dcc6,#00573c 70%)}
-.mparc[data-p="3"]::before{background:radial-gradient(circle at 35% 30%,#fbc9a6,#d95f17 70%)}
-.toc .tparc{color:color-mix(in srgb,#b0336f 75%,var(--ink));border-top:1px dashed var(--line);padding-top:10px}
+/* Rediseño (dic 2026) al estilo del Repaso de Gastro: fondo claro y limpio, letra Bricolage Grotesque + Source Sans 3 +
+   JetBrains Mono, portada con el «recorrido del embarazo» (semana 0 → parto → puerperio, con las complicaciones como
+   desvíos y un anillo de avance por parcial), bloques con ícono y color propio y tarjetas de tema como filas. */
+:root{--c:#a8325e;--ob-lila:#6a4c9c;--ob-info:#6a4c9c;--ob-warn:#9a6200;--ob-skin:#f6d9c9;--ob-skin2:#efc3ac;
+  --bg:#f6f2f1;--paper:#fff;--sunk:#efe7e6;--ink:#22181c;--muted:#66575d;--line:#e3d7d8;
+  --hy:#e0621c;--hy-soft:#fdeee4;--cl:#1e6a4e;--cl-soft:#e3f1ea;--ok:#1f7a45;--bad:#b3261e;
+  --c-soft:color-mix(in srgb,var(--c) 9%,var(--paper));--c-ink:color-mix(in srgb,var(--c) 80%,#000);
+  --f-d:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;--f-b:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;--f-m:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --ob-p0:#c0476f;--ob-p1:#1e6a4e;--ob-p2:#c2611f;--ob-p3:#6a4c9c;
+  --ob-sh:0 1px 2px rgba(40,20,28,.06),0 6px 18px -10px rgba(40,20,28,.2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c:#ef8db5;--bg:#141012;--paper:#1d171a;--sunk:#271f23;--ink:#f1e8eb;--muted:#b6a6ad;--line:#3a2e33;
+  --ob-lila:#b9a2e6;--ob-info:#b9a2e6;--ob-warn:#ebc066;--ob-skin:#e9c5b2;--ob-skin2:#d9a98f;
+  --hy:#ff9a66;--hy-soft:#3a2117;--cl:#62c79d;--cl-soft:#16302a;--ok:#6bd39a;--bad:#f2988f;
+  --ob-p0:#ef8db5;--ob-p1:#62c79d;--ob-p2:#f2a36b;--ob-p3:#b9a2e6;--ob-sh:0 1px 0 rgba(255,255,255,.03);
+  --c-soft:color-mix(in srgb,var(--c) 16%,var(--paper));--c-ink:#f6b9d2}}
+:root[data-theme="dark"]{--c:#ef8db5;--bg:#141012;--paper:#1d171a;--sunk:#271f23;--ink:#f1e8eb;--muted:#b6a6ad;--line:#3a2e33;
+  --ob-lila:#b9a2e6;--ob-info:#b9a2e6;--ob-warn:#ebc066;--ob-skin:#e9c5b2;--ob-skin2:#d9a98f;
+  --hy:#ff9a66;--hy-soft:#3a2117;--cl:#62c79d;--cl-soft:#16302a;--ok:#6bd39a;--bad:#f2988f;
+  --ob-p0:#ef8db5;--ob-p1:#62c79d;--ob-p2:#f2a36b;--ob-p3:#b9a2e6;--ob-sh:0 1px 0 rgba(255,255,255,.03);
+  --c-soft:color-mix(in srgb,var(--c) 16%,var(--paper));--c-ink:#f6b9d2}
+body{background:var(--bg);font-size:17px;line-height:1.55}
+h1,h2,h3,h4{font-family:var(--f-d)}
+/* ---- portada clara ---- */
+header.hero{background:var(--bg);color:var(--ink);padding-top:calc(30px + env(safe-area-inset-top,0px));padding-bottom:10px;overflow:visible}
+header.hero::before,header.hero::after{display:none!important}
+header.hero .hgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 40px;align-items:center}
+header.hero .kick{font:600 12px/1.2 var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);opacity:1;margin:0 0 12px}
+header.hero h1{font:800 clamp(32px,5.2vw,52px)/1.02 var(--f-d);letter-spacing:-.025em;color:var(--ink)}
+header.hero h1 em{font-style:normal;color:var(--c)}
+header.hero .lede{color:var(--muted);opacity:1;font-size:18px;max-width:52ch;margin-top:14px}
+.sbox4{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:18px}
+.sbox4 div{border-left:1px solid var(--line)}
+.sbox4 small{font:600 11px var(--f-m);letter-spacing:.08em;color:var(--muted);opacity:1}
+.sbox4 b{font:800 clamp(22px,3.2vw,30px)/1.1 var(--f-d);font-variant-numeric:tabular-nums;color:var(--ink)}
+.hact{margin-top:16px}
+.hact button{border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:15px;padding:9px 16px}
+.hact button:hover{background:var(--paper);border-color:var(--c)}
+.hact button.pri,.hact button.pri:hover{background:var(--c);border-color:var(--c);color:#fff}
+:root[data-theme="dark"] .hact button.pri{color:#1d0a12}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hact button.pri{color:#1d0a12}}
+header.hero .nota{background:var(--paper);border:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.45;border-radius:10px}
+header.hero .nota b{color:var(--ink)}
+.ob-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ob-route{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px 6px 4px;box-shadow:var(--ob-sh)}
+.ob-route svg{display:block;width:100%;height:auto;max-height:400px}
+.ob-route figcaption{font:600 10.5px var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding:0 8px 6px}
+svg.obr .tk{fill:none;stroke-width:10;stroke-linecap:round}
+svg.obr .tk.t1{stroke:color-mix(in srgb,var(--ob-p0) 30%,var(--line))}
+svg.obr .tk.t2{stroke:color-mix(in srgb,var(--ob-p3) 26%,var(--line))}
+svg.obr .tk.t3{stroke:color-mix(in srgb,var(--ob-p1) 28%,var(--line))}
+svg.obr .tk.pp{stroke:var(--line);stroke-dasharray:2 14}
+svg.obr .br{fill:none;stroke:var(--line);stroke-width:8;stroke-linecap:round}
+svg.obr .jn{fill:var(--paper);stroke:var(--muted);stroke-width:2}
+svg.obr .wk{font:600 10px var(--f-m);fill:var(--muted);letter-spacing:.04em}
+svg.obr .wk.b{fill:var(--ink)}
+svg.obr .tri{font:600 9px var(--f-m);fill:var(--muted);letter-spacing:.1em;opacity:.8}
+svg.obr .tag{font:600 10.5px var(--f-m);fill:var(--muted);letter-spacing:.06em}
+svg.obr .st{cursor:pointer;outline:none}
+svg.obr .st-bg{fill:var(--paper);stroke:var(--sunk);stroke-width:5}
+svg.obr .st-ring{fill:none;stroke:var(--bc);stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .6s cubic-bezier(.2,.8,.2,1)}
+svg.obr .st-dot{fill:var(--bc);transition:fill .2s}
+svg.obr .st:hover .st-dot,svg.obr .st:focus-visible .st-dot{fill:var(--ink)}
+svg.obr .st:focus-visible .st-bg{stroke:var(--hy)}
+svg.obr .st-n{font:700 15px var(--f-d);fill:var(--ink)}
+svg.obr .st-m{font:500 11.5px var(--f-m);fill:var(--muted)}
+svg.obr .bb{fill:var(--ob-p0);opacity:.85}
+.avance{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;max-width:none}
+.avance svg{width:62px;height:62px}
+.avance .trk{stroke:var(--sunk)}
+.avance .val{stroke:var(--c)}
+.avance .rt b{font:800 26px/1 var(--f-d);color:var(--ink)}
+.avance .rt small{color:var(--muted);opacity:1;font-size:13.5px}
+.avance .nx{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink)}
+.avance .nx small{color:var(--c-ink);opacity:1;font:600 11px var(--f-m);letter-spacing:.08em}
+.avance .nx b{font:700 17px/1.25 var(--f-d);color:var(--ink)}
+.avance .ex{margin-top:6px;color:var(--muted);opacity:1;font-size:13px}
+/* ---- barra de pestañas como la de Gastro ---- */
+nav.tabs{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
+nav.tabs .in{align-items:center;padding:8px 0;gap:2px}
+nav.tabs .brand{font-family:var(--f-d);font-size:18px;margin-right:auto}
+nav.tabs .brand i{width:22px;height:22px;border-radius:50% 50% 50% 14%;background:conic-gradient(from 200deg,var(--ob-p0),var(--ob-p3),var(--ob-p0));transform:rotate(-20deg)}
+nav.tabs button{padding:7px 14px;border-radius:999px;border-bottom:0;font-size:15px}
+nav.tabs button:hover{background:var(--sunk);color:var(--ink)}
+nav.tabs button[aria-selected="true"]{background:var(--c);color:#fff}
+:root[data-theme="dark"] nav.tabs button[aria-selected="true"]{color:#1d0a12}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.tabs button[aria-selected="true"]{color:#1d0a12}}
+/* ---- temario lateral, mapa y herramientas ---- */
+.toc p,.toc .tparc{font-family:var(--f-m)}
+.toc .tparc{color:var(--muted)!important;border-top:1px solid var(--line);padding-top:10px;display:flex;align-items:center;gap:8px}
+.toc .tparc::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--ob-pc,var(--c));flex:none}
 .toc .tparc:first-child{border-top:0;padding-top:0}
-.pver button[aria-pressed="true"]{background:radial-gradient(circle at 30% 25%,#c8508a,#9a2a63)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .parc{--pt:#f08ab8;--pt2:#5a1f41}:root:not([data-theme="light"]) .parc[data-p="1"]{--pt:#bba3e8;--pt2:#3a2a5a}:root:not([data-theme="light"]) .parc[data-p="2"]{--pt:#6fd0a6;--pt2:#12402f}:root:not([data-theme="light"]) .parc[data-p="3"]{--pt:#ff9a66;--pt2:#58300f}:root:not([data-theme="light"]) .toc .tparc,:root:not([data-theme="light"]) .mparc{color:#f4b4d0}}
-:root[data-theme="dark"] .parc{--pt:#f08ab8;--pt2:#5a1f41}:root[data-theme="dark"] .parc[data-p="1"]{--pt:#bba3e8;--pt2:#3a2a5a}:root[data-theme="dark"] .parc[data-p="2"]{--pt:#6fd0a6;--pt2:#12402f}:root[data-theme="dark"] .parc[data-p="3"]{--pt:#ff9a66;--pt2:#58300f}:root[data-theme="dark"] .toc .tparc,:root[data-theme="dark"] .mparc{color:#f4b4d0}
-/* animación de la portada: solo opacidad y movimiento suave, y nada si se pide reducir movimiento */
-.ob-ill .ob-arc{fill:none;stroke:#fff;stroke-linecap:round;stroke-opacity:.5}
-@media (prefers-reduced-motion:no-preference){
-  .ob-ill{animation:obIn .9s cubic-bezier(.2,.8,.2,1) both}
-  .ob-ill .ob-arc{animation:obArc 3.6s ease-in-out infinite}
-  .ob-ill .ob-arc.b{animation-delay:.5s}.ob-ill .ob-arc.c{animation-delay:1s}
-  .ob-ill .ob-baby{animation:obBob 5s ease-in-out infinite alternate}
-  .ob-ill .ob-heart{transform-box:fill-box;transform-origin:50% 50%;animation:obBeat 1.1s ease-in-out infinite}
-  .ob-ill .ob-star{transform-box:fill-box;transform-origin:50% 50%;animation:obTw 3.2s ease-in-out infinite}
-  .ob-ill .ob-star.b{animation-delay:-1.1s}.ob-ill .ob-star.c{animation-delay:-2.1s}
-  .ob-ill .ob-bub{animation:obBub 6s ease-in infinite}
-  .ob-ill .ob-bub.b{animation-delay:-2.4s}.ob-ill .ob-bub.c{animation-delay:-4.1s}}
-@keyframes obIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes obArc{0%,100%{stroke-opacity:.15}50%{stroke-opacity:.7}}
-@keyframes obBob{from{transform:translateY(-2px) rotate(-1.5deg)}to{transform:translateY(3px) rotate(1.5deg)}}
-@keyframes obBeat{0%,100%{transform:scale(1)}18%{transform:scale(1.28)}36%{transform:scale(1)}54%{transform:scale(1.18)}}
-@keyframes obTw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
-@keyframes obBub{0%{opacity:0;transform:translateY(8px)}25%{opacity:.8}100%{opacity:0;transform:translateY(-34px)}}
-@media (max-width:900px){.ob-side{flex-direction:row;align-items:center;gap:12px}.ob-ill{flex:0 0 44%;max-width:260px}.ob-side .avance{flex:1;min-width:0;max-width:none}}
-@media (max-width:560px){.ob-side{flex-direction:column;align-items:stretch}.ob-ill{flex:none;max-width:300px;width:80%;margin:0 auto}.parc{padding:18px 16px}}
+.toc a:hover,.toc a.on{background:var(--c-soft)}
+.mapa .mh h2{font:800 clamp(21px,3vw,26px) var(--f-d);letter-spacing:-.01em}
+.mapa h2::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.4em;border-radius:50% 50% 50% 14%;background:conic-gradient(from 200deg,var(--ob-p0),var(--ob-p3),var(--ob-p0));vertical-align:-.02em}
+.mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mparc{margin:20px 0 2px!important;font:700 12.5px var(--f-m)!important;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)!important;gap:10px}
+.mparc:first-child{margin-top:0!important}
+.mparc::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--ob-pc,var(--c));align-self:center;flex:none}
+.mparc small{text-transform:none;letter-spacing:0}
+.mc{grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;padding:10px 12px;border-radius:12px;background:var(--paper)}
+.mc:hover{transform:none;box-shadow:var(--ob-sh)}
+.mc .n{border-radius:10px;font:700 14px var(--f-m)}
+.mc b{font:700 16.5px/1.25 var(--f-d)}
+.mc small{font:500 12px var(--f-m)}
+.mc .ck{width:22px;height:22px}
+.mc.ok .ck{background:var(--ok);border-color:var(--ok)}
+.tools{border-radius:12px;box-shadow:none}
+.tg-btn{background:var(--paper);font-size:14px}
+.tools .pg i b{background:var(--c)}
+.readbar{background:var(--c)}
+/* ---- bloques (parciales) con ícono, como los de Gastro ---- */
+.parc{--pt:var(--ob-p0);overflow:visible;border:1px solid color-mix(in srgb,var(--pt) 30%,var(--line));border-radius:14px;padding:14px 16px;
+  background:color-mix(in srgb,var(--pt) 10%,var(--paper));box-shadow:none;margin:34px 0 16px;gap:2px 14px}
+.parc[data-p="1"]{--pt:var(--ob-p1)}.parc[data-p="2"]{--pt:var(--ob-p2)}.parc[data-p="3"]{--pt:var(--ob-p3)}
+.parc::before,.parc::after{display:none}
+.parc .pn{width:46px;height:46px;border-radius:12px;background:var(--pt);box-shadow:none;font:800 18px/1 var(--f-d);grid-row:span 3}
+.parc .pn svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.parc .pn svg .f{fill:#fff;stroke:none}
+:root[data-theme="dark"] .parc .pn svg{stroke:#1d0a12}:root[data-theme="dark"] .parc .pn svg .f{fill:#1d0a12}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .parc .pn svg{stroke:#1d0a12}:root:not([data-theme="light"]) .parc .pn svg .f{fill:#1d0a12}}
+.parc .pk{font:600 11.5px var(--f-m);letter-spacing:.08em;color:color-mix(in srgb,var(--pt) 75%,var(--ink))}
+.parc h2{font:800 clamp(21px,3vw,27px)/1.1 var(--f-d);letter-spacing:-.01em;color:var(--ink)}
+.parc .pd{font-size:15px}
+.parc .pc{font:500 12.5px var(--f-m)}
+.parc .pl-t{background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:999px;font-weight:600}
+.parc .pl-t:hover{border-color:var(--pt)}
+.pver button[aria-pressed="true"]{background:var(--c);color:#fff}
+/* ---- temas ---- */
+.tema{border-radius:16px;background:var(--paper);box-shadow:none;--tint:color-mix(in srgb,var(--tc,var(--c)) 9%,var(--paper))}
+.tema::before{display:none}
+.tema .thead{background:var(--tint);border-bottom:1px solid color-mix(in srgb,var(--tc,var(--c)) 24%,var(--line));padding:18px 22px 16px}
+.thead .bn{width:auto;height:auto;min-width:1.1em;background:none!important;box-shadow:none;border-radius:0;color:var(--tc,var(--c));font:800 clamp(44px,6vw,64px)/.85 var(--f-d);letter-spacing:-.04em;font-variant-numeric:tabular-nums;padding-top:4px;place-items:start}
+.tema.ok .thead .bn{color:var(--ok)}
+.tema .num{font:600 11.5px var(--f-m);letter-spacing:.08em;color:color-mix(in srgb,var(--tc,var(--c)) 75%,var(--ink))}
+.tema h2{font:800 clamp(23px,3.4vw,30px)/1.12 var(--f-d);letter-spacing:-.015em}
+.tema .intro{font-size:16.5px}
+.schips a{border-radius:999px;font-weight:600;color:var(--ink);border-color:var(--line);background:var(--paper)}
+.schips a:hover{background:var(--tc,var(--c));border-color:var(--tc,var(--c));color:#fff}
+details.sub>summary .sn{background:var(--tc,var(--c));border-radius:7px;font:700 12.5px var(--f-m)}
+details.sub>summary h3{font:700 18.5px/1.25 var(--f-d)}
+details.sub>summary:hover h3{color:color-mix(in srgb,var(--tc,var(--c)) 75%,var(--ink))}
+.flow{background:var(--bg)}
+.fig{background:var(--paper)}
+@media (max-width:900px){header.hero .hgrid{grid-template-columns:minmax(0,1fr)}.ob-side{max-width:560px}}
+@media (max-width:640px){.mgrid{grid-template-columns:minmax(0,1fr)}.parc{padding:14px}.parc .pn{width:40px;height:40px}.parc .pn svg{width:24px;height:24px}
+  header.hero{padding-top:calc(20px + env(safe-area-inset-top,0px))}header.hero .lede{font-size:16.5px}header.hero .nota{font-size:13px}body{font-size:16px}}
+@media (max-width:560px){.sbox4{grid-template-columns:repeat(2,minmax(0,1fr))}.sbox4 div:nth-child(3){border-left:0;padding-left:0}.sbox4 div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion:no-preference){.ob-route{animation:obIn .7s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes obIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* ============ tarjeta «Pruébalo» ============ */
 .obw{--ob-a:var(--c);margin:20px 0 8px;border:1.5px solid color-mix(in srgb,var(--ob-lila) 38%,var(--line));border-radius:18px;background:linear-gradient(165deg,color-mix(in srgb,var(--ob-lila) 9%,var(--paper)),var(--paper) 60%);overflow:hidden;position:relative;font-size:.94rem;line-height:1.5;color:var(--ink);box-shadow:0 14px 30px -26px var(--ob-a)}
@@ -738,31 +810,71 @@ var fallo=typeof WeakSet==="function"?new WeakSet():null;
 function scan(){$$(document,"details.sub").forEach(function(d){var h=d.querySelector("summary h3");if(!h)return;var def=W[h.textContent.replace(/\s+/g," ").trim()];if(!def)return;
   if(d.querySelector('[data-obw="'+def[0]+'"]')||(fallo&&fallo.has(d)))return;
   try{var c=def[1]();d.appendChild(c);if(c.__init)c.__init()}catch(e){if(fallo)fallo.add(d);console.error("[obstetricia] "+def[0],e)}})}
+/* ---- portada clara con el recorrido del embarazo (rediseño estilo Gastro) ---- */
+var SVGNS="http://www.w3.org/2000/svg";
+var PARC=[ /* en el orden de data-p de los parciales */
+ {k:"normal",n:["Embarazo normal"],c:"--ob-p0"},
+ {k:"parto",n:["Parto y puerperio"],c:"--ob-p1"},
+ {k:"primera",n:["Complicaciones de la","primera mitad"],c:"--ob-p2"},
+ {k:"segunda",n:["Complicaciones de la","segunda mitad"],c:"--ob-p3"}];
+var ICO={ /* íconos propios de 24x24 (trazo blanco) */
+ normal:'<circle cx="10.2" cy="3.7" r="2.3"/><path d="M8.8 7.4C7.2 9.4 7.1 13.2 8.2 16.2v5.3M11 7.4c1 1.4 1.2 2.6 1 3.7 5.2.5 6.4 6.6.6 7.2l-.2 3.2M9.8 9.8l2.8 4"/>',
+ parto:'<circle cx="12" cy="7.2" r="3.4"/><path d="M6.2 12.6c3.6-2 8-2 11.6 0 .8 4.4-1.8 8.2-5.8 8.4-4 .2-6.6-4-5.8-8.4z"/><path d="M8.6 15.6l6.8-1.8"/>',
+ primera:'<path d="M12 3.2c0 0-6 6.8-6 11a6 6 0 0 0 12 0c0-4.2-6-11-6-11z"/><path d="M9.4 14.6a2.8 2.8 0 0 0 2.4 2.8"/>',
+ segunda:'<path d="M2.6 13h4l2-5.4 3.2 10.4 2.6-7.4 1.6 2.4h5.4"/>'};
+function sv(t,a,txt){var e=document.createElementNS(SVGNS,t);for(var n in a)e.setAttribute(n,a[n]);if(txt!=null)e.textContent=txt;return e}
+function parcInfo(){var g=document.getElementById("mgrid"),R=[0,1,2,3].map(function(){return{n:0,d:0}}),p=-1;if(!g)return R;
+ [].forEach.call(g.children,function(c){if(c.classList.contains("mparc"))p=+c.dataset.p;else if(c.classList.contains("mc")&&R[p]){R[p].n++;if(c.classList.contains("ok"))R[p].d++}});return R}
+function Y(w){return 36+w*7.6}
+var STA=[ /* estaciones: parcial, posición y de dónde sale el desvío */
+ {p:0,x:78,y:Y(4.5),side:"r"},
+ {p:2,x:326,y:166,side:"l",from:Y(9)},
+ {p:3,x:326,y:296,side:"l",from:Y(26)},
+ {p:1,x:78,y:Y(40),side:"r"}];
+function route(){var f=el("figure",{class:"ob-route"});
+ var s=sv("svg",{viewBox:"0 0 380 420",class:"obr",role:"group","aria-label":"Recorrido del embarazo: de la semana 0 al parto y el puerperio, con los cuatro parciales"});
+ s.appendChild(sv("path",{class:"tk t1",d:"M78 "+Y(0)+"V"+Y(13.5)}));s.appendChild(sv("path",{class:"tk t2",d:"M78 "+Y(13.5)+"V"+Y(27.5)}));s.appendChild(sv("path",{class:"tk t3",d:"M78 "+Y(27.5)+"V"+Y(40)}));
+ s.appendChild(sv("path",{class:"tk pp",d:"M78 "+(Y(40)+16)+"V398"}));
+ STA.forEach(function(t){if(t.from)s.appendChild(sv("path",{class:"br",d:"M78 "+t.from+" C 84 "+(t.y-6)+", 200 "+t.y+", "+t.x+" "+t.y}))});
+ [[0,"SEM 0"],[13,"SEM 13"],[20,"SEM 20"],[28,"SEM 28"],[40,"SEM 40"]].forEach(function(w){s.appendChild(sv("text",{class:"wk"+(w[0]===20?" b":""),x:58,y:Y(w[0])+3.5,"text-anchor":"end"},w[1]))});
+ [["1.er TRIM.",6.5],["2.º TRIM.",24],["3.er TRIM.",34]].forEach(function(t){s.appendChild(sv("text",{class:"tri",x:0,y:0,transform:"translate(14 "+Y(t[1])+") rotate(-90)","text-anchor":"middle"},t[0]))});
+ s.appendChild(sv("circle",{class:"jn",cx:78,cy:Y(20),r:5}));
+ s.appendChild(sv("text",{class:"tag",x:78,y:20,"text-anchor":"middle"},"CONCEPCIÓN"));
+ s.appendChild(sv("text",{class:"tag",x:78,y:414,"text-anchor":"middle"},"PUERPERIO · 6 SEM"));
+ STA.forEach(function(t){var P=PARC[t.p],g=sv("g",{class:"st",tabindex:"0",role:"link","data-p":t.p,style:"--bc:var("+P.c+")"});
+  g.appendChild(sv("circle",{class:"st-bg",cx:t.x,cy:t.y,r:15}));
+  var ring=sv("circle",{class:"st-ring",cx:t.x,cy:t.y,r:15,"stroke-dasharray":"0 95",transform:"rotate(-90 "+t.x+" "+t.y+")"});g.appendChild(ring);
+  g.appendChild(sv("circle",{class:"st-dot",cx:t.x,cy:t.y,r:8.5}));
+  var R=t.side==="r",tx=R?t.x+30:t.x-24,an=R?"start":"end",L=P.n,y0=R?t.y-2:t.y-26-L.length*17;
+  L.forEach(function(l,i){g.appendChild(sv("text",{class:"st-n",x:tx,y:y0+i*17,"text-anchor":an},l))});
+  var m=sv("text",{class:"st-m",x:tx,y:y0+(L.length-1)*17+17,"text-anchor":an},"");g.appendChild(m);
+  g.__r=ring;g.__m=m;
+  function go(){var d=document.getElementById("parcial-"+(t.p+1));if(d)d.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"})}
+  g.addEventListener("click",go);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+  s.appendChild(g)});
+ f.appendChild(s);f.appendChild(el("figcaption",{text:"Recorrido del embarazo · toca un parcial"}));return f}
+function upRoute(){var s=document.querySelector("svg.obr");if(!s)return;var I=parcInfo();
+ [].forEach.call(s.querySelectorAll(".st"),function(g){var i=I[+g.dataset.p],fr=i.n?i.d/i.n:0,C=2*Math.PI*15;
+  g.__r.setAttribute("stroke-dasharray",(fr*C).toFixed(1)+" "+C.toFixed(1));
+  var t=i.n+" temas · "+i.d+" dominado"+(i.d===1?"":"s");if(g.__m.textContent!==t)g.__m.textContent=t;
+  g.setAttribute("aria-label",PARC[+g.dataset.p].n.join(" ")+": "+t)})}
 function hero(){var av=document.querySelector(".hgrid>.avance");if(!av||document.querySelector(".ob-side"))return;
- var w=el("div",{class:"ob-side"}),f=el("figure",{class:"ob-ill"});
- var star='<path d="M0 -6 L1.7 -1.7 L6 0 L1.7 1.7 L0 6 L-1.7 1.7 L-6 0 L-1.7 -1.7Z"/>';
- f.innerHTML='<svg viewBox="0 0 300 230" role="img" aria-label="Ilustración: un útero con un bebé dormido dentro, las trompas y los ovarios, y ondas de ecografía">'+
- '<defs><radialGradient id="obU" cx=".5" cy=".3" r=".85"><stop offset="0" stop-color="#ffd6e6"/><stop offset="1" stop-color="#ee8bb2"/></radialGradient><radialGradient id="obO" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e3d4fa"/><stop offset="1" stop-color="#9d7fd0"/></radialGradient><linearGradient id="obF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3f8"/><stop offset="1" stop-color="#ffd9e8"/></linearGradient></defs>'+
- '<g><path class="ob-arc" d="M106.9 59.2 A70 70 0 0 0 193.1 59.2" stroke-width="2"/><path class="ob-arc b" d="M82.2 90.7 A110 110 0 0 0 217.8 90.7" stroke-width="2"/><path class="ob-arc c" d="M57.6 122.2 A150 150 0 0 0 242.4 122.2" stroke-width="2"/><path d="M150 4 L57.6 122.2 M150 4 L242.4 122.2" stroke="#fff" stroke-opacity=".18" stroke-width="1.2" fill="none"/></g>'+
- '<path d="M92 80 C70 60 46 62 40 80" fill="none" stroke="#f3a0c1" stroke-width="7" stroke-linecap="round"/><path d="M208 80 C230 60 254 62 260 80" fill="none" stroke="#f3a0c1" stroke-width="7" stroke-linecap="round"/>'+
- '<circle cx="38" cy="98" r="14" fill="url(#obO)" stroke="#fff" stroke-opacity=".6"/><circle cx="262" cy="98" r="14" fill="url(#obO)" stroke="#fff" stroke-opacity=".6"/><circle cx="33" cy="95" r="3" fill="#fff" fill-opacity=".55"/><circle cx="268" cy="101" r="3" fill="#fff" fill-opacity=".55"/>'+
- '<path d="M150 50 C102 50 74 86 80 126 C84 154 108 172 128 186 C134 191 135 196 135 204 L135 216 C135 222 165 222 165 216 L165 204 C165 196 166 191 172 186 C192 172 216 154 220 126 C226 86 198 50 150 50Z" fill="url(#obU)" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>'+
- '<ellipse cx="150" cy="116" rx="55" ry="60" fill="url(#obF)" opacity=".92"/><ellipse cx="206" cy="96" rx="8" ry="25" fill="#e46a93" transform="rotate(8 206 96)" opacity=".9"/>'+
- '<g class="ob-bub"><circle cx="112" cy="146" r="3" fill="#fff" opacity=".8"/></g><g class="ob-bub b"><circle cx="190" cy="140" r="2.2" fill="#fff" opacity=".8"/></g><g class="ob-bub c"><circle cx="100" cy="110" r="2.6" fill="#fff" opacity=".8"/></g>'+
- '<g class="ob-baby"><path d="M166 146 C190 150 198 128 196 108" fill="none" stroke="#f08aa8" stroke-width="3" stroke-linecap="round"/>'+
- '<ellipse cx="146" cy="136" rx="23" ry="26" fill="#ffd9c4" stroke="#eaa98c" stroke-width="1.5"/><ellipse cx="166" cy="160" rx="15" ry="9" fill="#f9c6aa" stroke="#eaa98c" stroke-width="1.5" transform="rotate(-18 166 160)"/><ellipse cx="126" cy="130" rx="7" ry="13" fill="#f9c6aa" stroke="#eaa98c" stroke-width="1.5" transform="rotate(18 126 130)"/>'+
- '<circle cx="150" cy="96" r="19" fill="#ffd9c4" stroke="#eaa98c" stroke-width="1.5"/><path d="M142 80 q8 -8 16 -1 q-9 -2 -16 1z" fill="#c98558"/>'+
- '<path d="M142 97 q3.5 3.5 7 0 M153 97 q3.5 3.5 7 0" fill="none" stroke="#8a4b33" stroke-width="1.8" stroke-linecap="round"/><path d="M147 106 q4 3 8 0" fill="none" stroke="#c0605a" stroke-width="1.6" stroke-linecap="round"/><circle cx="139" cy="103" r="3.4" fill="#f3a0a8" opacity=".55"/><circle cx="162" cy="103" r="3.4" fill="#f3a0a8" opacity=".55"/><circle cx="134" cy="112" r="6" fill="#ffd9c4" stroke="#eaa98c" stroke-width="1.3"/>'+
- '<path class="ob-heart" d="M150 133 c-4 -6 -12 -1 -6 5 l6 5 l6 -5 c6 -6 -2 -11 -6 -5z" fill="#e0508a"/></g>'+
- '<g fill="#fff"><g transform="translate(28 34)"><g class="ob-star">'+star+'</g></g><g transform="translate(272 46)"><g class="ob-star b">'+star+'</g></g><g transform="translate(262 196) scale(.8)"><g class="ob-star c">'+star+'</g></g><g transform="translate(44 176) scale(.7)"><g class="ob-star b">'+star+'</g></g></g>'+
- '</svg><figcaption>Útero · embarazo</figcaption>';
- av.before(w);w.append(f,av)}
-var PAL=[["#b0336f","#f08ab8"],["#7b4fa3","#c3a8ee"],["#00573c","#6fd0a6"],["#c24882","#f5a0c8"],["#d95f17","#ffa070"],["#8e3a8a","#dba0d8"],["#a42c5b","#f28aae"],["#5d4a9c","#b8a8ee"],["#0a6b4b","#7ad9b3"],["#c8407a","#f59cc2"]];
+ var k=document.getElementById("kick"),h=document.getElementById("ttl"),l=document.getElementById("lede");
+ if(k)k.textContent="Obstetricia · 6.º semestre · UDLAP";
+ if(h)h.innerHTML="Del embarazo al puerperio en <em>un solo repaso</em>";
+ if(l)l.textContent="Tus 708 diapositivas de clase en una guía: cada tema con lo esencial, esquemas propios, calculadoras para practicar, tarjetas y preguntas tipo examen.";
+ var w=el("div",{class:"ob-side"});av.before(w);w.append(route(),av);upRoute()}
+function iconos(){$$(document,".parc").forEach(function(p){var pn=p.querySelector(".pn"),P=PARC[+p.dataset.p];if(!pn||!P||pn.querySelector("svg"))return;
+  pn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[P.k]+'</svg>'});
+ $$(document,".mparc,.toc .tparc").forEach(function(m){var P=PARC[+m.dataset.p];if(P&&!m.style.getPropertyValue("--ob-pc"))m.style.setProperty("--ob-pc","var("+P.c+")")})}
+var PAL=[["#c0476f","#ef8db5"],["#6a4c9c","#b9a2e6"],["#1e7a6a","#6fd0b8"],["#c2611f","#f2a36b"],["#2f6db0","#8ab8ef"],["#a8325e","#f08ab8"],["#8e3a8a","#dba0d8"],["#1e6a4e","#62c79d"],
+ ["#b8452f","#f39a84"],["#5b54a8","#aaa4ee"],["#a0522d","#e8a47c"],["#17808a","#6fd0d8"],["#c03f8c","#f59cc8"],["#3f7d3a","#93d18c"],["#9a6200","#ebc066"],["#7a3b6c","#d7a0c8"]];
 function paleta(){$$(document,".tema,.mc").forEach(function(a){var i=+a.dataset.i;if(isNaN(i)||a.__ob)return;a.__ob=1;var c=PAL[i%PAL.length];a.style.setProperty("--tc",c[0]);a.style.setProperty("--tcd",c[1])})}
-var q=0;function sched(){if(q)return;q=requestAnimationFrame(function(){q=0;scan()})}
-function init(){hero();paleta();scan();
- new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target,e=t.nodeType===1?t:t.parentElement;if(e&&e.closest&&e.closest(".obw"))continue;sched();break}}).observe(document.body,{childList:true,subtree:true})}
+var q=0;function sched(){if(q)return;q=requestAnimationFrame(function(){q=0;scan();iconos();upRoute()})}
+function init(){hero();paleta();iconos();scan();
+ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target,e=t.nodeType===1?t:t.parentElement;if(e&&e.closest&&(e.closest(".obw")||e.closest(".obr")))continue;sched();break}}).observe(document.body,{childList:true,subtree:true});
+ var g=document.getElementById("mgrid");if(g)new MutationObserver(sched).observe(g,{attributes:true,subtree:true,attributeFilter:["class"]})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
-addEventListener("load",function(){hero();paleta();scan()});
+addEventListener("load",function(){hero();paleta();iconos();scan();upRoute()});
 })();
 </script>

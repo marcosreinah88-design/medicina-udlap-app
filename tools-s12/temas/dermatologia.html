@@ -1,85 +1,194 @@
-<!-- Tema visual propio de la guía de Dermatología (6º). Incluye el estilo de los separadores de parcial y del plegado. build.py lo mete antes de </head> solo en esta guía
-     (tools-s12/temas/<id>.html; las demás guías no tienen archivo y no cambian). Paleta cálida tipo piel,
-     textura de poros y queratinocitos, portada con corte de piel en SVG, ícono por tema y colores por tema. -->
+<!-- Tema visual propio de la guía de Dermatología (6º). build.py lo mete antes del cierre del head solo en esta guía
+     (tools-s12/temas/<id>.html; las demás guías no tienen archivo y no cambian). Incluye el estilo de los separadores de parcial y del plegado.
+     Dic 2026: rediseño al estilo de la guía de Gastro (s5/gastro): fondo claro y limpio, letras Bricolage/Source Sans/JetBrains,
+     portada con lema y «mapa de la piel» (corte de piel con estaciones por profundidad que llevan a los temas y cuentan los dominados),
+     mapa del temario con grupos por tipo de enfermedad, parciales como bloques (naranja y verde UDLAP) y un color propio por tema.
+     Solo cambia el aspecto: no toca contenido, buscador, tarjetas, examen, Anki, AMBOSS, tablas ni el plegado. -->
+<link rel="stylesheet" href="../../fonts/gd3a0505237.css">
 <style>
-:root{--c:#b4533c;--bg:#fbf4ee;--paper:#fffaf6;--sunk:#f4e6dc;--ink:#2a1b16;--muted:#76605a;--line:#ecd9cc;
-  --hy:#d9591f;--hy-soft:#fdeee4;--cl:#2f6f5b;--cl-soft:#e6f1ec;
-  --dz-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%23b4533c' stroke-opacity='.09' stroke-width='1.2'%3E%3Cpath d='M30 2l26 15v30L30 62 4 47V17zM90 2l26 15v30L90 62 64 47V17zM60 54l26 15v30L60 114 34 99V69z'/%3E%3C/g%3E%3Cg fill='%23b4533c' fill-opacity='.10'%3E%3Ccircle cx='30' cy='32' r='2.2'/%3E%3Ccircle cx='90' cy='32' r='1.6'/%3E%3Ccircle cx='60' cy='84' r='2'/%3E%3Ccircle cx='8' cy='80' r='1.3'/%3E%3Ccircle cx='112' cy='78' r='1.3'/%3E%3C/g%3E%3C/svg%3E")}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17100d;--paper:#211714;--sunk:#2c1f1a;--ink:#f4e8e1;--muted:#c3aba0;--line:#3e2c25;
-  --hy:#ff9a66;--hy-soft:#3a2117;--cl:#8fd6b8;--cl-soft:#16302a;
-  --c-soft:color-mix(in srgb,var(--c) 22%,var(--paper));--c-ink:#f2b39f}}
-:root[data-theme="dark"]{--bg:#17100d;--paper:#211714;--sunk:#2c1f1a;--ink:#f4e8e1;--muted:#c3aba0;--line:#3e2c25;
-  --hy:#ff9a66;--hy-soft:#3a2117;--cl:#8fd6b8;--cl-soft:#16302a;
-  --c-soft:color-mix(in srgb,var(--c) 22%,var(--paper));--c-ink:#f2b39f}
-body{background-color:var(--bg);background-image:var(--dz-tex);background-size:120px 104px}
-/* portada */
-header.hero{background:radial-gradient(120% 140% at 100% 0%,#e7896b 0%,transparent 55%),radial-gradient(90% 120% at 0% 100%,#7c2f22 0%,transparent 60%),linear-gradient(135deg,#c4634a 0%,#a24632 45%,#7a3326 100%)}
-header.hero::before{opacity:1;background-image:radial-gradient(rgba(255,236,224,.28) 1.2px,transparent 1.8px),radial-gradient(rgba(255,236,224,.16) .8px,transparent 1.3px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%23fff3ea' stroke-opacity='.13' stroke-width='1.2'%3E%3Cpath d='M30 2l26 15v30L30 62 4 47V17zM90 2l26 15v30L90 62 64 47V17zM60 54l26 15v30L60 114 34 99V69z'/%3E%3C/g%3E%3C/svg%3E");background-size:26px 26px,11px 13px,120px 104px;background-position:0 0,5px 7px,0 0;mask-image:linear-gradient(115deg,rgba(0,0,0,.25) 10%,#000 75%);-webkit-mask-image:linear-gradient(115deg,rgba(0,0,0,.25) 10%,#000 75%)}
-header.hero::after{color:#ffe3d6;opacity:.1}
-header.hero .kick{color:#ffe1d3}
-.dz-side{display:flex;flex-direction:column;gap:14px;min-width:0}
-.dz-ill{position:relative;margin:0;filter:drop-shadow(0 18px 26px rgba(60,16,8,.35))}
-.dz-ill svg{display:block;width:100%;height:auto;max-height:240px}
-.dz-ill figcaption{font:500 .66rem var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:#ffe3d6;opacity:.85;text-align:center;margin-top:4px}
-.avance{background:rgba(255,240,232,.12);border-color:rgba(255,226,212,.32)}
-.hact button.pri{color:#8a3524}
-/* encabezado de cada tema: ícono y ornamento */
-.thead{position:relative;overflow:hidden}
-.dz-orn{position:absolute;right:14px;top:12px;width:74px;height:74px;color:var(--tc);opacity:.22;pointer-events:none}
-.dz-orn svg,.dz-ic svg{width:100%;height:100%;display:block}
-.thead .bn{border-radius:46% 54% 50% 50%/55% 48% 52% 45%;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--tc) 55%,#fff),var(--tc) 62%)}
-.dz-ic{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:var(--tc)}
-.mc .n{border-radius:46% 54% 50% 50%/55% 48% 52% 45%;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--tc) 55%,#fff),var(--tc) 62%)}
-.mapa h2::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.35em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6c6ad,#b4533c 70%);vertical-align:-.04em}
-.tema{background-image:linear-gradient(var(--paper),var(--paper))}
-.tema::before{background:linear-gradient(180deg,var(--tc),color-mix(in srgb,var(--tc) 50%,#f2c4ad))}
-details.sub>summary .sn{border-radius:8px 8px 8px 2px}
-.fig{background:var(--paper);box-shadow:0 10px 24px -20px rgba(90,30,15,.55)}
-.fw{background:#2a1813}
-.fig .cr{font-style:italic}
-.flow{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 6%,var(--paper)),var(--paper))}
-.mn{background:color-mix(in srgb,var(--hy) 7%,var(--paper))}
-nav.tabs .brand i{background:radial-gradient(circle at 35% 30%,#f6c6ad,#b4533c 70%);border-radius:50%;transform:none}
-/* separadores de parcial (módulo «parciales»): banda de piel con poros, numeral romano en una «gota» de melanina;
-   el primer parcial en tono durazno claro y el segundo en tono canela más profundo */
-.parc{--pt:#e2856a;--pt2:#f6cdb8;overflow:hidden;border:1px solid color-mix(in srgb,var(--pt) 35%,var(--line));border-radius:24px;padding:24px 26px 22px;
-  background:radial-gradient(130% 160% at 100% 0%,color-mix(in srgb,var(--pt2) 70%,transparent) 0%,transparent 55%),linear-gradient(120deg,color-mix(in srgb,var(--pt) 16%,var(--paper)),var(--paper) 70%);
-  box-shadow:0 18px 40px -32px rgba(90,30,15,.7)}
-.parc[data-p="1"]{--pt:#9b4632;--pt2:#e6a58c}
-.parc::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(color-mix(in srgb,var(--pt) 30%,transparent) 1.3px,transparent 1.9px),radial-gradient(color-mix(in srgb,var(--pt) 18%,transparent) .9px,transparent 1.4px);background-size:24px 24px,13px 15px;background-position:0 0,6px 8px;mask-image:linear-gradient(100deg,transparent 35%,#000 95%);-webkit-mask-image:linear-gradient(100deg,transparent 35%,#000 95%)}
-.parc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#fde6d6,#f1bfa2 25%,#e29a82 55%,#f3d49a 85%)}
-.parc[data-p="1"]::after{background:linear-gradient(90deg,#f0b39b,#c0563f 40%,#8f3b31 70%,#e8c78c)}
-.parc .pn{width:64px;height:64px;font-size:1.55rem;letter-spacing:.02em;border-radius:46% 54% 50% 50%/55% 48% 52% 45%;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--pt) 45%,#fff),var(--pt) 62%,color-mix(in srgb,var(--pt) 75%,#000));box-shadow:0 12px 24px -12px var(--pt),inset 0 -4px 10px rgba(0,0,0,.12);position:relative;z-index:1}
-.parc .pk{color:color-mix(in srgb,var(--pt) 80%,var(--ink));position:relative}
-.parc h2{position:relative;color:color-mix(in srgb,var(--pt) 45%,var(--ink))}
-.parc .pd,.parc .pa{position:relative}
-.parc .pl-t{border-color:color-mix(in srgb,var(--pt) 45%,var(--line));color:color-mix(in srgb,var(--pt) 80%,var(--ink))}
-.mparc{font-size:1.12rem;color:color-mix(in srgb,#b4533c 70%,var(--ink))}
-.mparc::before{content:"";width:.75em;height:.75em;border-radius:46% 54% 50% 50%/55% 48% 52% 45%;background:radial-gradient(circle at 35% 30%,#f6c6ad,#e2856a 70%);align-self:center;flex:none}
-.mparc[data-p="1"]::before{background:radial-gradient(circle at 35% 30%,#e6a58c,#9b4632 70%)}
-.mparc::after{background:linear-gradient(90deg,#ecd9cc,transparent)}
-.toc .tparc{color:#b4533c;border-top:1px dashed var(--line);padding-top:10px}
+:root{--bg:#F7F3F0;--paper:#fff;--sunk:#EFE8E3;--ink:#241A16;--muted:#6B5B54;--line:#E5D9D2;
+  --c:#A8473A;--c-soft:color-mix(in srgb,var(--c) 9%,var(--paper));--c-ink:#8C3427;--hy:#D0601E;--hy-soft:#FDF0E6;--cl:#00573C;--cl-soft:#E4F0EA;
+  --mark:#FBE3C7;--p1:#C8571E;--p1s:#FBEBDF;--p2:#00573C;--p2s:#E2EFE8;
+  --f-d:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;--f-b:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;--f-m:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13100F;--paper:#1C1715;--sunk:#251E1B;--ink:#F2E9E4;--muted:#B5A39B;--line:#382D29;
+  --c:#E89383;--c-soft:color-mix(in srgb,var(--c) 14%,var(--paper));--c-ink:#F4B4A6;--hy:#F59A5C;--hy-soft:#38231A;--cl:#7FD3A8;--cl-soft:#15302A;--mark:#5A3F1E;
+  --p1:#F29A5E;--p1s:#33221A;--p2:#6FCF9F;--p2s:#142C23}}
+:root[data-theme="dark"]{--bg:#13100F;--paper:#1C1715;--sunk:#251E1B;--ink:#F2E9E4;--muted:#B5A39B;--line:#382D29;
+  --c:#E89383;--c-soft:color-mix(in srgb,var(--c) 14%,var(--paper));--c-ink:#F4B4A6;--hy:#F59A5C;--hy-soft:#38231A;--cl:#7FD3A8;--cl-soft:#15302A;--mark:#5A3F1E;
+  --p1:#F29A5E;--p1s:#33221A;--p2:#6FCF9F;--p2s:#142C23}
+body{background:var(--bg);font-size:17px;line-height:1.55}
+h1,h2,h3,h4{text-wrap:balance}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 .12em}
+
+/* color propio de cada tema (como los números de colores de Gastro); va por data-i para no depender del orden */
+.mc[data-i="0"],.tema[data-i="0"],.tg[data-i="0"]{--tc:#C2562B!important;--tcd:#F0936A!important}
+.mc[data-i="1"],.tema[data-i="1"],.tg[data-i="1"]{--tc:#7C4A9E!important;--tcd:#C39BE0!important}
+.mc[data-i="2"],.tema[data-i="2"],.tg[data-i="2"]{--tc:#B0365A!important;--tcd:#F08BAA!important}
+.mc[data-i="3"],.tema[data-i="3"],.tg[data-i="3"]{--tc:#1D6F86!important;--tcd:#74C3D8!important}
+.mc[data-i="4"],.tema[data-i="4"],.tg[data-i="4"]{--tc:#9C7310!important;--tcd:#E3BE5C!important}
+.mc[data-i="5"],.tema[data-i="5"],.tg[data-i="5"]{--tc:#3D7A36!important;--tcd:#8ACB7F!important}
+.mc[data-i="6"],.tema[data-i="6"],.tg[data-i="6"]{--tc:#6E5A1F!important;--tcd:#CDB571!important}
+.mc[data-i="7"],.tema[data-i="7"],.tg[data-i="7"]{--tc:#B2342C!important;--tcd:#F08A80!important}
+.mc[data-i="8"],.tema[data-i="8"],.tg[data-i="8"]{--tc:#8A4B2E!important;--tcd:#E0A07E!important}
+.mc[data-i="9"],.tema[data-i="9"],.tg[data-i="9"]{--tc:#2B66B0!important;--tcd:#8AB6EE!important}
+.mc[data-i="10"],.tema[data-i="10"],.tg[data-i="10"]{--tc:#C4612A!important;--tcd:#F3A06C!important}
+.mc[data-i="11"],.tema[data-i="11"],.tg[data-i="11"]{--tc:#5A4CB0!important;--tcd:#A9A0F0!important}
+.mc[data-i="12"],.tema[data-i="12"],.tg[data-i="12"]{--tc:#1B7D68!important;--tcd:#6DD0B6!important}
+.mc[data-i="13"],.tema[data-i="13"],.tg[data-i="13"]{--tc:#A23E7A!important;--tcd:#EC92C6!important}
+.mc[data-i="14"],.tema[data-i="14"],.tg[data-i="14"]{--tc:#B8452F!important;--tcd:#F29A84!important}
+.mc[data-i="15"],.tema[data-i="15"],.tg[data-i="15"]{--tc:#C0446A!important;--tcd:#F59AB5!important}
+.mc[data-i="16"],.tema[data-i="16"],.tg[data-i="16"]{--tc:#3F4A63!important;--tcd:#A3B1CF!important}
+
+/* ===== portada ===== */
+header.hero{background:var(--bg);color:var(--ink);padding-top:calc(34px + env(safe-area-inset-top,0px));padding-bottom:30px;border-bottom:1px solid var(--line)}
+header.hero::before,header.hero::after{display:none!important}
+.hgrid{grid-template-columns:minmax(0,1fr) 400px;gap:28px 52px;align-items:start}
+header.hero .kick{color:var(--muted);opacity:1;font:500 .74rem var(--f-m);letter-spacing:.14em}
+header.hero h1{font:800 clamp(2.5rem,6.4vw,4rem)/1 var(--f-d);letter-spacing:-.03em;color:var(--ink)}
+.dz-tag{margin:8px 0 0;font:600 clamp(1.35rem,3vw,1.9rem)/1.15 var(--f-d);letter-spacing:-.015em;color:var(--c-ink);text-wrap:balance}
+.dz-lede{margin:14px 0 0;max-width:58ch;color:var(--muted);font-size:1.05rem}
+.sbox4{border-color:var(--line)!important;margin-top:22px}
+.sbox4 div{border-color:var(--line)!important}
+.sbox4 small{color:var(--muted);opacity:1}
+.sbox4 b{font:700 1.85rem/1.1 var(--f-d);color:var(--ink)}
+.hact{margin-top:18px}
+.hact button{background:var(--paper);color:var(--ink);border:1px solid var(--line);font-weight:600;padding:9px 17px}
+.hact button:hover{background:var(--paper);border-color:var(--c)}
+.hact button.pri,.hact button.pri:hover{background:var(--c);border-color:var(--c);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hact button.pri{color:#1a0f0c}}
+:root[data-theme="dark"] .hact button.pri{color:#1a0f0c}
+/* avance: tarjeta clara y compacta debajo de los botones */
+header.hero .avance{margin-top:18px;max-width:440px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+header.hero .avance .ring{grid-row:span 2;gap:12px}
+header.hero .avance svg{width:58px;height:58px}
+header.hero .avance .trk{stroke:var(--sunk)}
+header.hero .avance .val{stroke:var(--c)}
+header.hero .avance .rt b{font:700 1.4rem/1 var(--f-d)}
+header.hero .avance .rt small{color:var(--muted);opacity:1}
+header.hero .avance .nx{margin:0;padding:0;border:0;color:var(--ink);font-size:.82rem}
+header.hero .avance .nx small{color:var(--muted);opacity:1}
+header.hero .avance .nx b{font:700 1rem/1.25 var(--f-d)}
+header.hero .avance .ex{grid-column:1/-1;margin:2px 0 0;color:var(--muted);opacity:1}
+/* «qué incluye y fuentes»: el texto largo de antes queda plegado */
+.dz-info{margin-top:16px;max-width:70ch}
+.dz-info>summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:600 .9rem var(--f-b);color:var(--c-ink);list-style:none;padding:4px 0}
+.dz-info>summary::-webkit-details-marker{display:none}
+.dz-info>summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+.dz-info[open]>summary::before{transform:rotate(45deg)}
+.dz-info .lede{color:var(--muted);opacity:1;max-width:none;font-size:.95rem}
+header.hero .dz-info .nota{background:var(--paper);border:1px solid var(--line);color:var(--muted);font-size:.86rem;max-width:none}
+
+/* mapa de la piel (portada) */
+.dz-map{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 16px 12px;box-shadow:0 18px 40px -34px rgba(60,20,10,.55)}
+.dz-map .mt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 8px}
+.dz-map .mt b{font:700 1rem var(--f-d)}
+.dz-map .mt span{font:500 .66rem var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dz-mg{display:grid;grid-template-columns:112px minmax(0,1fr)}
+.dz-mg svg{display:block;width:112px;height:360px}
+.dz-st{display:grid;grid-template-rows:repeat(6,60px)}
+.dz-st a{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:0 8px 0 10px;margin:3px 0;border-radius:12px;text-decoration:none;color:var(--ink);transition:background .15s}
+.dz-st a:hover,.dz-st a:focus-visible{background:var(--sunk)}
+.dz-st small{font:500 .6rem var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--sc)}
+.dz-st b{font:700 .98rem/1.2 var(--f-d)}
+.dz-st em{font:normal 500 .72rem var(--f-m);color:var(--muted)}
+.dz-st a.ok em{color:var(--ok)}
+.dz-map svg .lb{font:500 7.5px var(--f-m);letter-spacing:.08em;fill:#7a5444}
+.dz-map svg .dot{transition:r .2s}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dz-map{box-shadow:none}:root:not([data-theme="light"]) .dz-map svg .lb{fill:#d9b4a4}}
+:root[data-theme="dark"] .dz-map{box-shadow:none}:root[data-theme="dark"] .dz-map svg .lb{fill:#d9b4a4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dz-st small{color:color-mix(in srgb,var(--sc) 55%,#fff)}}:root[data-theme="dark"] .dz-st small{color:color-mix(in srgb,var(--sc) 55%,#fff)}
+
+/* ===== mapa del temario: tarjetas como las de Gastro, agrupadas ===== */
+.mapa h2{font:800 1.6rem var(--f-d);letter-spacing:-.02em}
+.mgrid{gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+.mc{border-radius:12px;padding:11px 13px;border-color:var(--line);background:var(--paper)}
+.mc .n{border-radius:9px;background:var(--tc);font:700 .95rem var(--f-b)}
+.mc b{font:700 1.02rem/1.25 var(--f-d)}
+.mc small{font:500 .72rem var(--f-m)}
+.mc .ck{border-color:color-mix(in srgb,var(--muted) 45%,var(--line))}
+.dz-ic{display:none}
+.dz-grp{grid-column:1/-1;margin:8px 2px -2px;font:600 .7rem var(--f-m);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.dz-grp:has(+ .mc.pfo){display:none}
+/* encabezado de parcial dentro del mapa = bloque de Gastro */
+.mparc{--pt:var(--p1);--ps:var(--p1s);display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 14px;margin:14px 0 4px;padding:13px 16px;border-radius:14px;background:var(--ps);border:1px solid color-mix(in srgb,var(--pt) 30%,var(--line));border-bottom:2px solid color-mix(in srgb,var(--pt) 70%,var(--ink));font:800 clamp(1.3rem,2.6vw,1.7rem)/1.1 var(--f-d)!important;letter-spacing:-.02em;color:var(--ink)!important}
+.mparc[data-p="1"]{--pt:var(--p2);--ps:var(--p2s)}
+.mparc::before,.mparc::after{display:none!important}
+.mparc .dz-bi{grid-row:span 2;width:44px;height:44px;border-radius:11px;background:var(--pt);color:#fff;display:grid;place-items:center}
+.mparc .dz-bi svg{width:24px;height:24px}
+.mparc small{grid-column:2;font:500 .74rem var(--f-m)!important;letter-spacing:.04em!important;color:var(--muted)!important;margin-top:3px}
+.mparc .dz-bc{grid-column:3;grid-row:1/span 2;font:800 1.5rem var(--f-d);color:var(--pt)}
+.mparc .dz-bc i{font:500 .85rem var(--f-m);font-style:normal;color:var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mparc .dz-bi{color:#13100F}}
+:root[data-theme="dark"] .mparc .dz-bi{color:#13100F}
+.pver button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.toc .tparc{color:var(--c-ink);font:600 .7rem var(--f-m)!important;letter-spacing:.12em;text-transform:uppercase;border-top:1px dashed var(--line);padding-top:10px}
 .toc .tparc:first-child{border-top:0;padding-top:0}
-.pver button[aria-pressed="true"]{background:radial-gradient(circle at 30% 25%,#d0735a,#a24632)}
-details.sub:not([open])>summary .rs{font-style:italic}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .parc{--pt:#f2a088;--pt2:#5a2a20}:root:not([data-theme="light"]) .parc[data-p="1"]{--pt:#e9988c;--pt2:#4a1f19}:root:not([data-theme="light"]) .toc .tparc,:root:not([data-theme="light"]) .mparc{color:#f2b39f}}
-:root[data-theme="dark"] .parc{--pt:#f2a088;--pt2:#5a2a20}:root[data-theme="dark"] .parc[data-p="1"]{--pt:#e9988c;--pt2:#4a1f19}:root[data-theme="dark"] .toc .tparc,:root[data-theme="dark"] .mparc{color:#f2b39f}
-/* animación: solo opacidad y movimiento, y nada si se pide reducir movimiento */
+.toc a span{color:var(--tc)!important;font-weight:700}
+.toc a:hover,.toc a.on{background:color-mix(in srgb,var(--tc,var(--c)) 9%,var(--paper))}
+.tools{border-radius:14px}
+.tools .pg i b{background:linear-gradient(90deg,var(--p1),var(--p2))}
+
+/* ===== separadores de parcial en el contenido ===== */
+.parc{--pt:var(--p1);--ps:var(--p1s);background:var(--ps)!important;border:1px solid color-mix(in srgb,var(--pt) 30%,var(--line));border-bottom:2px solid color-mix(in srgb,var(--pt) 70%,var(--ink));border-radius:16px;padding:20px 22px;box-shadow:none;overflow:hidden}
+.parc[data-p="1"]{--pt:var(--p2);--ps:var(--p2s)}
+.parc::before,.parc::after{display:none!important}
+.parc .pn{width:58px;height:58px;border-radius:14px;background:var(--pt);box-shadow:none;font:800 1.4rem/1 var(--f-d)}
+.parc .pk{color:var(--pt);font:500 .72rem var(--f-m)}
+.parc h2{color:var(--ink);font:800 clamp(1.6rem,3.6vw,2.2rem)/1.08 var(--f-d);letter-spacing:-.02em}
+.parc .pd{color:var(--muted)}
+.parc .pl-t{border-color:color-mix(in srgb,var(--pt) 45%,var(--line));color:var(--pt)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .parc .pn{color:#13100F}}
+:root[data-theme="dark"] .parc .pn{color:#13100F}
+
+/* ===== cada tema ===== */
+.tema{--c:var(--tc);--c-soft:color-mix(in srgb,var(--tc) 9%,var(--paper));--c-ink:color-mix(in srgb,var(--tc) 85%,#000);position:relative;border-radius:18px;border-color:var(--line);background:var(--paper);box-shadow:0 1px 2px rgba(40,15,8,.04)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tema{--c:var(--tcd);--c-soft:color-mix(in srgb,var(--tcd) 12%,var(--paper));--c-ink:var(--tcd)}}
+:root[data-theme="dark"] .tema{--c:var(--tcd);--c-soft:color-mix(in srgb,var(--tcd) 12%,var(--paper));--c-ink:var(--tcd)}
+.tema::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.thead{position:relative;overflow:hidden;background:var(--c-soft)!important;padding-right:96px}
+.thead .bn{background:none!important;box-shadow:none!important;color:var(--c);width:auto;min-width:48px;height:auto;border-radius:0;font:800 3.2rem/.9 var(--f-d);letter-spacing:-.04em}
+.tema.ok .thead .bn{color:var(--ok)}
+.tema .num{color:var(--c-ink);font:600 .72rem var(--f-m);letter-spacing:.12em}
+.tema h2{font:800 clamp(1.5rem,3.4vw,2.05rem)/1.1 var(--f-d);letter-spacing:-.02em}
+.tema .intro{font-size:1.04rem}
+.schips a{border-radius:999px;font-weight:600}
+.dz-orn{position:absolute;right:18px;top:16px;width:64px;height:64px;color:var(--c);opacity:.28;pointer-events:none}
+.dz-orn svg{width:100%;height:100%;display:block}
+details.sub>summary .sn{background:var(--c);border-radius:7px;font:700 .76rem var(--f-m)}
+details.sub>summary h3{font:700 1.2rem/1.25 var(--f-d);letter-spacing:-.01em}
+.sub li::marker{color:var(--c)}
+.stat{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px}
+.stat .v{font:700 1.3rem/1.15 var(--f-m);color:var(--c-ink)}
+.flow{background:var(--bg)}
+.term{border-radius:12px}
+.fig{border-radius:14px}
+.pp{border-radius:14px}
+.tfoot button{background:var(--paper)}
+nav.tabs .brand i{background:var(--c);border-radius:50% 50% 50% 8%;transform:rotate(-45deg)}
+nav.tabs button[aria-selected="true"]{border-bottom-color:var(--c)}
+
+/* ===== animación: solo opacidad y movimiento; nada con «Reducir movimiento» ===== */
 @media (prefers-reduced-motion:no-preference){
-  .dz-ill{animation:dzIn .9s cubic-bezier(.2,.8,.2,1) both}
-  .dz-ill .pelo{transform-box:fill-box;transform-origin:50% 100%;animation:dzPelo 5s ease-in-out infinite alternate}
-  .dz-ill .pelo.b{animation-delay:-2.5s;animation-duration:6s}
-  .dz-ill .gota{animation:dzGota 4.5s ease-in infinite}
-  .dz-ill .gota.b{animation-delay:-2.2s}
-  .dz-ill .poro{animation:dzPoro 3.6s ease-in-out infinite alternate}
+  .dz-map{animation:dzIn .7s cubic-bezier(.2,.8,.2,1) both}
+  .dz-map .pelo{transform-box:fill-box;transform-origin:50% 100%;animation:dzPelo 5s ease-in-out infinite alternate}
+  .dz-map .gota{animation:dzGota 4.5s ease-in infinite}
+  .dz-map .dot.pul{animation:dzPul 2.4s ease-in-out infinite}
+  .mc{transition:transform .15s,border-color .15s,box-shadow .15s}
   .tema .dz-orn{transition:opacity .4s,transform .4s}
-  .tema:hover .dz-orn{opacity:.34;transform:translateY(-2px) rotate(-4deg)}}
-@keyframes dzIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes dzPelo{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
-@keyframes dzGota{0%{opacity:0;transform:translateY(10px)}25%{opacity:.95}80%{opacity:.9;transform:translateY(-16px)}100%{opacity:0;transform:translateY(-22px)}}
-@keyframes dzPoro{from{opacity:.35}to{opacity:.85}}
-@media (max-width:900px){.dz-side{flex-direction:row;align-items:center;gap:12px}.dz-ill{flex:0 0 42%;max-width:240px}.dz-side .avance{flex:1;min-width:0}}
-@media (max-width:560px){.dz-side{flex-direction:column;align-items:stretch}.dz-ill{flex:none;max-width:300px;width:78%;margin:0 auto}.dz-orn{width:52px;height:52px;right:8px;top:8px}}
+  .tema:hover .dz-orn{opacity:.4;transform:translateY(-2px) rotate(-4deg)}}
+@keyframes dzIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes dzPelo{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes dzGota{0%{opacity:0;transform:translateY(8px)}25%{opacity:.95}80%{opacity:.9;transform:translateY(-14px)}100%{opacity:0;transform:translateY(-20px)}}
+@keyframes dzPul{0%,100%{opacity:1}50%{opacity:.45}}
+
+@media (max-width:980px){.hgrid{grid-template-columns:minmax(0,1fr)}.dz-map{max-width:560px}}
+@media (max-width:560px){
+  body{font-size:16px}
+  .dz-map .mt span{display:none}
+  .dz-mg{grid-template-columns:92px minmax(0,1fr)}.dz-mg svg{width:92px}
+  .thead{padding-right:16px}.thead .bn{font-size:2.4rem;min-width:36px}.dz-orn{width:40px;height:40px;right:10px;top:10px;opacity:.2}
+  .mparc{grid-template-columns:auto minmax(0,1fr) auto;padding:11px 12px}.mparc .dz-bi{width:38px;height:38px}
+  header.hero .avance{max-width:none}header.hero .avance .ring{grid-row:auto;grid-column:1/-1}header.hero .avance .nx{grid-column:1/-1;padding-top:10px;border-top:1px solid var(--line)}}
 </style>
 <script>
 document.addEventListener("DOMContentLoaded",function(){
@@ -93,65 +202,111 @@ document.addEventListener("DOMContentLoaded",function(){
   placa:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10h3M12 13h4M8 14h2M15 10h2"/>',
   pildora:'<rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="m9.3 15.8 5.4-7.6"/>',
   foliculo:'<path d="M2 8h7c1 0 1 2 3 2s2-2 3-2h7"/><path d="M10 10v8a2 2 0 0 0 4 0v-8"/><circle cx="12" cy="7" r="2.2"/><path d="M15 15c2 0 3 1 3 3"/>',
-  cara:'<circle cx="12" cy="12" r="9"/><circle cx="7.5" cy="14" r="2" /><circle cx="16.5" cy="14" r="2"/><path d="M9 9h.01M15 9h.01M10 17.5c1.2.8 2.8.8 4 0"/>',
+  cara:'<circle cx="12" cy="12" r="9"/><circle cx="7.5" cy="14" r="2"/><circle cx="16.5" cy="14" r="2"/><path d="M9 9h.01M15 9h.01M10 17.5c1.2.8 2.8.8 4 0"/>',
   anillo:'<circle cx="12" cy="12" r="8" stroke-dasharray="3 2.2"/><circle cx="12" cy="12" r="3.5"/>',
   verruga:'<path d="M3 19h18"/><path d="M6 19c-1-3 1-5 3-5 0-3 4-4 5-2 2-1 5 1 4 4 2 1 1 3 0 3"/>',
   acaro:'<ellipse cx="12" cy="13" rx="5" ry="6"/><circle cx="12" cy="6" r="1.8"/><path d="M7 10 3 8M7 13H2.5M7 16l-4 2M17 10l4-2M17 13h4.5M17 16l4 2"/>',
   red:'<circle cx="7" cy="8" r="1.6"/><circle cx="13" cy="6" r="1.2"/><circle cx="17" cy="11" r="1.7"/><circle cx="9" cy="14" r="1.3"/><circle cx="14" cy="17" r="1.6"/><circle cx="5" cy="18" r="1.1"/><path d="M3 21h18"/>',
   rascado:'<path d="M4 20 14 6M8 21 18 7M12 21l8-11"/><circle cx="6" cy="9" r="1.6"/><circle cx="18" cy="17" r="1.4"/>',
   diana:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2.2"/>',
-  lunar:'<path d="M7 7c3-3 7-2 9 0 3 2 3 6 1 9-2 3-6 4-9 2-3-1-5-4-4-7 0-2 1-3 3-4z"/><path d="M10 10c1-1 3-1 4 1" opacity=".6"/>'};
+  lunar:'<path d="M7 7c3-3 7-2 9 0 3 2 3 6 1 9-2 3-6 4-9 2-3-1-5-4-4-7 0-2 1-3 3-4z"/><path d="M10 10c1-1 3-1 4 1" opacity=".6"/>',
+  piel:'<path d="M3 6h18v12H3z"/><path d="M3 10c3 1.5 6-1.5 9 0s6-1.5 9 0"/><path d="M12 6v-3"/><circle cx="7" cy="14.5" r="1.3"/><circle cx="16" cy="15" r="1.6"/>',
+  escudo:'<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="M8.5 12.5 11 15l4.5-5"/>'};
  var K=[["anatom","capas"],["lesiones","lesion"],["describir","lupa"],["reaccion","red"],["urticaria","roncha"],["prurigo","rascado"],["polimorfo","diana"],["dermatitis","gotas"],["eritematoesc","escamas"],["psoriasis","placa"],["farmaco","pildora"],["acné","foliculo"],["rosácea","cara"],["micosis","anillo"],["verruga","verruga"],["ectopar","acaro"],["cáncer","lunar"]];
- var PAL=[["#b4533c","#f2a088"],["#c0563f","#f6a98f"],["#9b4a37","#e9a58f"],["#c76b3c","#f5b07f"],["#a8483f","#f0a097"],["#b0603f","#efae8d"],["#8f3b31","#e8988c"],["#a8574a","#eea99c"],["#c05a4f","#f5a59b"],["#b8475e","#f19aae"],["#9a5a35","#e8b182"],["#8a5a44","#ddb29b"],["#a04a2e","#f0a07c"],["#7d3a2f","#e49a8c"],["#b2574a","#f2a597"],["#9e5039","#eba98f"],["#c46a4e","#f6ae94"]];
- function ic(t){t=(t||"").toLowerCase();for(var i=0;i<K.length;i++)if(t.indexOf(K[i][0])>=0)return I[K[i][1]];return I.capas}
- function svg(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
- document.querySelectorAll(".tema").forEach(function(a,i){var c=PAL[i%PAL.length];a.style.setProperty("--tc",c[0]);a.style.setProperty("--tcd",c[1]);
-  var h=a.querySelector(".thead"),t=a.querySelector("h2");if(h&&!h.querySelector(".dz-orn")){var o=document.createElement("span");o.className="dz-orn";o.innerHTML=svg(ic(t&&t.textContent));h.appendChild(o)}});
- document.querySelectorAll(".mc").forEach(function(m,i){var c=PAL[i%PAL.length];m.style.setProperty("--tc",c[0]);m.style.setProperty("--tcd",c[1]);
-  var b=m.querySelector("b");if(b&&!b.querySelector(".dz-ic")){var s=document.createElement("span");s.className="dz-ic";s.innerHTML=svg(ic(b.textContent));b.prepend(s)}});
- var av=document.querySelector(".hgrid>.avance");if(!av||document.querySelector(".dz-side"))return;
- var w=document.createElement("div");w.className="dz-side";av.before(w);
- var f=document.createElement("figure");f.className="dz-ill";
- f.innerHTML='<svg viewBox="-26 0 346 230" role="img" aria-label="Corte de piel: epidermis, dermis con folículo piloso, glándula sebácea y sudorípara, e hipodermis con lóbulos de grasa">'+
- '<defs><linearGradient id="dzE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde6d6"/><stop offset="1" stop-color="#f1bfa2"/></linearGradient>'+
- '<linearGradient id="dzD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b39b"/><stop offset="1" stop-color="#e29a82"/></linearGradient>'+
- '<linearGradient id="dzH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe6b4"/><stop offset="1" stop-color="#f3d49a"/></linearGradient>'+
- '<linearGradient id="dzT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f9d9c6"/><stop offset="1" stop-color="#fdeade"/></linearGradient>'+
- '<clipPath id="dzF"><path d="M40 70 L280 70 L280 218 L40 218Z"/></clipPath></defs>'+
- // cara superior (superficie) en perspectiva
- '<path d="M40 70 L280 70 L306 44 L66 44Z" fill="url(#dzT)" stroke="#fff4ec" stroke-opacity=".6"/>'+
- '<g fill="#c98a6e"><circle class="poro" cx="110" cy="58" r="2"/><circle class="poro" cx="168" cy="52" r="1.6"/><circle class="poro" cx="222" cy="61" r="2"/><circle class="poro" cx="250" cy="50" r="1.4"/><circle class="poro" cx="90" cy="51" r="1.3"/></g>'+
- // cara lateral
- '<path d="M280 70 L306 44 L306 192 L280 218Z" fill="#d99278"/><path d="M280 70 L306 44 L306 60 L280 86Z" fill="#efc0a6"/><path d="M280 146 L306 120 L306 192 L280 218Z" fill="#e8c78c"/>'+
- '<g clip-path="url(#dzF)">'+
- '<rect x="40" y="70" width="240" height="38" fill="url(#dzE)"/>'+
- '<path d="M40 104 Q52 118 64 104 T88 104 T112 104 T136 104 T160 104 T184 104 T208 104 T232 104 T256 104 T280 104 V146 H40Z" fill="url(#dzD)"/>'+
- '<rect x="40" y="146" width="240" height="72" fill="url(#dzH)"/>'+
- '<g fill="none" stroke="#fff6ef" stroke-opacity=".55" stroke-width="1.1"><path d="M46 124q14-6 28 2t28-2M150 132q16-8 30 0t30-2M210 118q14-6 28 2t30-2"/></g>'+
- '<g fill="#fff4dc" stroke="#e7bf7c" stroke-width="1"><circle cx="58" cy="166" r="11"/><circle cx="82" cy="172" r="12"/><circle cx="66" cy="194" r="12"/><circle cx="94" cy="198" r="10"/><circle cx="118" cy="186" r="12"/><circle cx="196" cy="168" r="11"/><circle cx="222" cy="182" r="13"/><circle cx="250" cy="166" r="11"/><circle cx="262" cy="196" r="12"/><circle cx="236" cy="206" r="10"/><circle cx="170" cy="200" r="11"/></g>'+
- '<g fill="none" stroke="#c4a27e" stroke-opacity=".7" stroke-width=".8"><path d="M40 82h240M40 92h240" stroke-dasharray="7 5"/></g>'+
- '<g fill="#7a4532"><circle cx="70" cy="100" r="1.6"/><circle cx="128" cy="101" r="1.6"/><circle cx="196" cy="101" r="1.6"/><circle cx="246" cy="100" r="1.6"/></g>'+
- // vasos
- '<path d="M44 140 C80 132 100 146 140 138 S220 132 276 142" fill="none" stroke="#c0392b" stroke-width="2.4" opacity=".8"/><path d="M44 144 C82 138 104 152 142 144 S222 138 276 148" fill="none" stroke="#4a6fa5" stroke-width="2.2" opacity=".75"/>'+
- '<path d="M76 138 q-2 -18 6 -26 q8 8 4 26" fill="none" stroke="#c0392b" stroke-width="1.4" opacity=".8"/><path d="M228 137 q-2 -18 6 -26 q8 8 4 26" fill="none" stroke="#c0392b" stroke-width="1.4" opacity=".8"/>'+
- // folículo y glándula sebácea
- '<path d="M150 70 C148 100 146 130 146 158 Q146 172 156 172 Q166 172 166 158 C166 130 164 100 162 70Z" fill="#f7d3bd" stroke="#a9644c" stroke-width="1.3"/>'+
- '<ellipse cx="156" cy="163" rx="9" ry="8" fill="#c98a6e" stroke="#8a4b33"/>'+
- '<path d="M166 104 q16 -6 20 6 q4 12 -10 14 q-10 1 -10 -6" fill="#f6d77f" stroke="#c99a2e" stroke-width="1.1"/>'+
- '<path d="M146 120 l-14 18" stroke="#8a4b33" stroke-width="1.6"/>'+
- // glándula sudorípara
- '<path d="M226 70 C224 96 232 120 226 150" fill="none" stroke="#6c8fb8" stroke-width="1.6"/><path d="M226 150 q-12 4 -8 12 q6 8 16 2 q8 -6 0 -12 q-10 -4 -12 4 q0 8 10 6" fill="none" stroke="#6c8fb8" stroke-width="1.8"/>'+
- // nervio y Pacini
- '<path d="M44 176 C70 168 92 160 110 150" fill="none" stroke="#f2d36b" stroke-width="1.4"/><ellipse cx="112" cy="206" rx="7" ry="10" fill="#fdf0c8" stroke="#d6b45a"/>'+
- '</g>'+
- '<path d="M40 70 L280 70 L280 218 L40 218Z" fill="none" stroke="#fff4ec" stroke-opacity=".55"/>'+
- // pelo y gotas de sudor que salen a la superficie
- '<path class="pelo" d="M157 70 C158 48 166 30 180 14" fill="none" stroke="#4a2a1d" stroke-width="2.6" stroke-linecap="round"/>'+
- '<path class="pelo b" d="M98 62 C98 50 104 40 112 32" fill="none" stroke="#4a2a1d" stroke-width="2" stroke-linecap="round"/>'+
- '<path class="pelo b" d="M262 58 C262 46 256 36 250 30" fill="none" stroke="#4a2a1d" stroke-width="2" stroke-linecap="round"/>'+
- '<path class="gota" d="M229 60 q3 5 0 8 q-3 -3 0 -8z" fill="#bfe0f6"/><path class="gota b" d="M126 56 q3 5 0 8 q-3 -3 0 -8z" fill="#bfe0f6"/>'+
- '<g font-family="IBM Plex Mono,monospace" font-size="8.5" fill="#fff3ea" letter-spacing=".06em"><text x="36" y="92" text-anchor="end">EPIDERMIS</text><text x="36" y="128" text-anchor="end">DERMIS</text><text x="36" y="184" text-anchor="end">HIPO-</text><text x="36" y="194" text-anchor="end">DERMIS</text></g>'+
- '</svg><figcaption>Corte de piel · epidermis, dermis e hipodermis</figcaption>';
- w.append(f,av);
+ /* grupos del mapa del temario (encabezados en mayúsculas, como «ESÓFAGO» en Gastro) */
+ var G=[["anatom|lesiones|describir","La piel y sus lesiones"],["reaccion","Síndromes reaccionales"],["micosis|verruga|ectopar","Infecciones y parasitosis"],
+  ["urticaria|prurigo","Ronchas y comezón"],["dermatitis","Eccemas"],["polimorfo|farmaco","Reacciones a infecciones y fármacos"],
+  ["eritematoesc|psoriasis","Pápulo-escamosas"],["acné|rosácea","Unidad pilosebácea"],["cáncer","Tumores"]];
+ /* estaciones del mapa de la piel, de la superficie a lo profundo */
+ var S=[["Superficie","La piel y sus lesiones","anatom|lesiones|describir","#C2562B"],["Capa córnea","Hongos, virus y parásitos","micosis|verruga|ectopar","#9C7310"],
+  ["Epidermis","Eccemas y escamas","dermatitis|eritematoesc|psoriasis","#2B66B0"],["Capa basal","Cáncer de piel","cáncer","#3F4A63"],
+  ["Dermis","Ronchas y reacciones","reaccion|urticaria|prurigo|polimorfo|farmaco","#B0365A"],["Folículo","Acné y rosácea","acné|rosácea","#1B7D68"]];
+ function low(t){return (t||"").toLowerCase()}
+ function ic(t){t=low(t);for(var i=0;i<K.length;i++)if(t.indexOf(K[i][0])>=0)return I[K[i][1]];return I.capas}
+ function svg(p,w){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||1.6)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
+ function hit(re,t){return new RegExp(re).test(low(t))}
+ var T=(typeof GUIA!=="undefined"&&GUIA.temas)||[];
+ function tit(i){return T[i]?T[i].t:""}
+ function dom(i){var m=document.querySelector('#mgrid .mc[data-i="'+i+'"]');return !!(m&&m.classList.contains("ok"))}
+
+ /* ornamento de cada tema */
+ document.querySelectorAll(".tema").forEach(function(a){var h=a.querySelector(".thead"),t=a.querySelector("h2");
+  if(h&&!h.querySelector(".dz-orn")){var o=document.createElement("span");o.className="dz-orn";o.innerHTML=svg(ic(t&&t.textContent),1.4);h.appendChild(o)}});
+
+ /* portada: lema, texto corto y lo largo plegado */
+ var ttl=document.getElementById("ttl");
+ if(ttl&&!document.querySelector(".dz-tag")){
+  var tag=document.createElement("p");tag.className="dz-tag";tag.textContent="Toda la piel, de la capa córnea al melanoma";ttl.after(tag);
+  var le=document.createElement("p");le.className="dz-lede";le.textContent="Tus apuntes del Drive en dos parciales: cada tema con lesiones, fotos clínicas, esquemas, tablas, tarjetas y preguntas tipo examen.";tag.after(le);
+  var lede=document.getElementById("lede"),nota=document.getElementById("nota"),hact=document.querySelector(".hact");
+  var d=document.createElement("details");d.className="dz-info";d.innerHTML="<summary>Qué incluye y de dónde salió</summary>";
+  if(lede)d.appendChild(lede);if(nota)d.appendChild(nota);
+  var av=document.querySelector(".hgrid>.avance");
+  if(hact){hact.after(d);if(av)hact.after(av)}
+ }
+
+ /* mapa de la piel con estaciones */
+ var hg=document.querySelector(".hgrid");
+ if(hg&&!document.querySelector(".dz-map")){
+  var first=S.map(function(s){for(var i=0;i<T.length;i++)if(hit(s[2],tit(i)))return i;return -1});
+  var Y=[30,90,150,210,270,330];
+  var m=document.createElement("aside");m.className="dz-map";m.setAttribute("aria-label","Mapa de la piel: temas por capa");
+  var g='<svg viewBox="0 0 112 360" aria-hidden="true">'+
+   '<defs><linearGradient id="dzE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe3d2"/><stop offset="1" stop-color="#f2c4a8"/></linearGradient>'+
+   '<linearGradient id="dzD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eeb29a"/><stop offset="1" stop-color="#e39a83"/></linearGradient>'+
+   '<linearGradient id="dzH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe8bb"/><stop offset="1" stop-color="#f2d394"/></linearGradient>'+
+   '<clipPath id="dzC"><rect x="6" y="14" width="74" height="342" rx="12"/></clipPath></defs>'+
+   '<g clip-path="url(#dzC)">'+
+   '<rect x="6" y="14" width="74" height="104" fill="#f7dcc6"/>'+
+   '<g stroke="#d9ae92" stroke-width="1" fill="none" opacity=".9"><path d="M6 34h74M6 50h74M6 66h74M6 82h74M6 98h74" stroke-dasharray="9 4"/></g>'+
+   '<rect x="6" y="118" width="74" height="116" fill="url(#dzE)"/>'+
+   '<g fill="#e7a98c" opacity=".55"><circle cx="16" cy="134" r="4"/><circle cx="30" cy="140" r="4"/><circle cx="46" cy="132" r="4"/><circle cx="62" cy="142" r="4"/><circle cx="74" cy="132" r="4"/><circle cx="22" cy="160" r="4"/><circle cx="40" cy="166" r="4"/><circle cx="56" cy="158" r="4"/><circle cx="72" cy="168" r="4"/></g>'+
+   '<path d="M6 214 Q14 200 22 214 T38 214 T54 214 T70 214 T86 214 V360 H6Z" fill="url(#dzD)"/>'+
+   '<g fill="#6b3a26"><circle cx="14" cy="205" r="2.3"/><circle cx="30" cy="209" r="2.3"/><circle cx="62" cy="209" r="2.3"/><circle cx="76" cy="205" r="2"/></g>'+
+   '<path d="M8 252 C26 244 40 262 60 252 S80 248 82 252" fill="none" stroke="#c0392b" stroke-width="2.2" opacity=".8"/>'+
+   '<path d="M8 258 C26 252 42 268 60 258 S80 256 82 258" fill="none" stroke="#4a6fa5" stroke-width="2" opacity=".75"/>'+
+   '<rect x="6" y="300" width="74" height="60" fill="url(#dzH)"/>'+
+   '<g fill="#fff3d8" stroke="#e1b873" stroke-width=".9"><circle cx="16" cy="318" r="9"/><circle cx="34" cy="336" r="10"/><circle cx="14" cy="346" r="8"/><circle cx="66" cy="324" r="9"/><circle cx="72" cy="346" r="8"/><circle cx="52" cy="350" r="7"/></g>'+
+   '<path d="M40 14 C39 120 38 220 38 318 Q38 330 46 330 Q54 330 54 318 C54 220 53 120 50 14Z" fill="#f8d6c0" stroke="#a9644c" stroke-width="1.1"/>'+
+   '<ellipse cx="46" cy="324" rx="7" ry="6.5" fill="#c98a6e" stroke="#8a4b33"/>'+
+   '<path d="M54 262 q12 -4 15 5 q3 10 -8 11 q-7 1 -7 -4" fill="#f6d77f" stroke="#c99a2e" stroke-width="1"/>'+
+   '</g>'+
+   '<rect x="6" y="14" width="74" height="342" rx="12" fill="none" stroke="#e0c7b8"/>'+
+   '<path class="pelo" d="M46 16 C47 8 52 3 60 0" fill="none" stroke="#4a2a1d" stroke-width="2.4" stroke-linecap="round"/>'+
+   '<path class="gota" d="M22 6 q3 5 0 8 q-3 -3 0 -8z" fill="#9fd0f0"/>';
+  S.forEach(function(s,k){g+='<path d="M80 '+Y[k]+' H112" stroke="'+s[3]+'" stroke-width="1.6" stroke-dasharray="2 3" opacity=".8"/>'+
+   '<circle class="dot" cx="80" cy="'+Y[k]+'" r="7" fill="'+s[3]+'" fill-opacity=".22"/><circle class="dot pul" cx="80" cy="'+Y[k]+'" r="4" fill="'+s[3]+'"/>'});
+  g+='</svg>';
+  m.innerHTML='<div class="mt"><b>Mapa de la piel</b><span>de la superficie a lo profundo</span></div><div class="dz-mg">'+g+'<nav class="dz-st" aria-label="Temas por capa de la piel">'+
+   S.map(function(s,k){return '<a href="#t'+(first[k]+1)+'" data-k="'+k+'" style="--sc:'+s[3]+'"><small>'+s[0]+'</small><b>'+s[1]+'</b><em></em></a>'}).join("")+'</nav></div>';
+  hg.appendChild(m);
+ }
+
+ /* grupos e íconos de bloque en el mapa del temario */
+ var BI=[I.piel,I.escudo];
+ function decor(){
+  var mg=document.getElementById("mgrid");if(!mg)return;
+  if(!mg.querySelector(".dz-grp")){var prev=null;
+   mg.querySelectorAll(".mc").forEach(function(c){var t=tit(+c.dataset.i),gi=-1;
+    for(var k=0;k<G.length;k++)if(hit(G[k][0],t)){gi=k;break}
+    var p=c.previousElementSibling,nuevo=gi!==prev||(p&&p.classList.contains("mparc"));
+    if(gi>=0&&nuevo){var l=document.createElement("div");l.className="dz-grp";l.textContent=G[gi][1];c.before(l)}prev=gi})}
+  mg.querySelectorAll(".mparc").forEach(function(h){
+   if(!h.querySelector(".dz-bi")){var b=document.createElement("span");b.className="dz-bi";b.innerHTML=svg(BI[+h.dataset.p%2],1.7);h.prepend(b)}
+   if(!h.querySelector(".dz-bc")){var c=document.createElement("span");c.className="dz-bc";h.appendChild(c)}})}
+ function cuenta(){
+  decor();
+  var mg=document.getElementById("mgrid");
+  if(mg)mg.querySelectorAll(".mparc").forEach(function(h){var p=+h.dataset.p,n=0,d=0;
+   T.forEach(function(t,i){if(t.p===p){n++;if(dom(i))d++}});
+   var c=h.querySelector(".dz-bc"),v=d+'<i>/'+n+'</i>';if(c&&c.innerHTML!==v)c.innerHTML=v});
+  document.querySelectorAll(".dz-st a").forEach(function(a){var s=S[+a.dataset.k],n=0,d=0;
+   T.forEach(function(t,i){if(hit(s[2],t.t)){n++;if(dom(i))d++}});
+   var e=a.querySelector("em"),v=n+(n===1?" tema":" temas")+" · "+d+(d===1?" dominado":" dominados");
+   if(e.textContent!==v)e.textContent=v;a.classList.toggle("ok",n>0&&d===n)});
+ }
+ cuenta();
+ var mg=document.getElementById("mgrid");
+ if(mg&&window.MutationObserver){var q=0;new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;cuenta()})}).observe(mg,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]})}
 });
 </script>

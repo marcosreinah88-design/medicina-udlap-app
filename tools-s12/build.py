@@ -223,6 +223,7 @@ SEMS = {
     # 6º también conserva su anaquel (site/s6/index.html): su guía nueva (Dermatología) va en site/s6/<id>/index.html
     # y tools-s12/patch_s6.py la agrega al anaquel.
     6: dict(kicker='Sexto semestre', page=False),
+    7: dict(kicker='Séptimo semestre', page=False),
 }
 
 def main():

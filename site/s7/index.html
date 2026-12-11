@@ -1,0 +1,196 @@
+<!doctype html><html lang="es"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>7mo semestre</title>
+<link rel="stylesheet" href="../fonts/gd3a0505237.css">
+<style>
+/* 7º semestre · «Unidad coronaria»: central de monitores. Cada materia es una cama con su monitor; la que tiene guía late
+   (trazo de ECG naranja que barre la pantalla), las demás están libres. Fuente: tools-s7/pagina.html → build_s7.py. */
+:root{color-scheme:light;--g:#00573c;--g2:#0b6b4b;--o:#f26b21;--bg:#f3f0ea;--paper:#fff;--ink:#1d1a17;--muted:#6b645c;--line:#e2dcd2;
+ --scr:#15110e;--scr2:#221a15;--scr-l:#2e241e;--scr-t:#efe2d6;--scr-m:#a8968a;
+ --f-d:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;--f-b:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;--f-m:"JetBrains Mono",ui-monospace,Menlo,monospace;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12100e;--paper:#1c1916;--ink:#f1ebe4;--muted:#b0a69b;--line:#332d27}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12100e;--paper:#1c1916;--ink:#f1ebe4;--muted:#b0a69b;--line:#332d27}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-b)}
+[hidden]:not([hidden=until-found i]){display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+/* encabezado: pasillo de la unidad, verde UDLAP */
+header.hero{background:linear-gradient(180deg,var(--g),#004a33);color:#fff;padding:34px 0 26px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--o)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px 40px;align-items:center}
+.kicker{margin:0 0 10px;font:600 12px var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:#cfe6dc;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.live{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border-radius:999px;padding:3px 10px;color:#fff}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--o)}
+@media (prefers-reduced-motion:no-preference){.live i{animation:lat 1.2s ease-in-out infinite}}
+@keyframes lat{0%,100%{opacity:1}50%{opacity:.35}}
+h1{margin:0;font:800 clamp(38px,6vw,60px)/1 var(--f-d);letter-spacing:-.03em}
+h1 span{color:#ffc39c}
+.lede{margin:14px 0 0;color:#d9ece4;font-size:17.5px;max-width:52ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:18px}
+.stats span{font:600 11px var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:#cfe6dc}
+.stats b{display:block;font:800 28px/1.05 var(--f-d);letter-spacing:-.01em;color:#fff}
+/* estación de enfermería: monitor central con el resumen de las camas */
+.central{background:var(--scr);border:1px solid #0a2e22;border-radius:16px;padding:12px 14px 10px;box-shadow:0 18px 40px -24px rgba(0,0,0,.7)}
+.central .ct{display:flex;justify-content:space-between;font:600 10.5px var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--scr-m)}
+.central .ct b{color:#ffc39c}
+.central ol{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.central li button{all:unset;box-sizing:border-box;display:block;width:100%;border-radius:9px;background:var(--scr2);border:1px solid var(--scr-l);padding:7px 8px;cursor:default;color:var(--scr-m);font:600 10.5px var(--f-m);letter-spacing:.04em}
+.central li button b{display:block;font:700 15px var(--f-d);color:var(--scr-t);letter-spacing:0;margin-top:2px}
+.central li button svg{display:block;width:100%;height:18px;margin-top:4px}
+.central li button path{fill:none;stroke:#4a3d35;stroke-width:1.6}
+.central li.on button{cursor:pointer;border-color:#5a3420}
+.central li.on button path{stroke:var(--o)}
+.central li.on button:hover,.central li.on button:focus-visible{background:#2c1f17;outline:2px solid var(--o);outline-offset:1px}
+/* camas */
+main.wrap{padding-top:26px;padding-bottom:40px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 18px}
+.find{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:0 12px;min-height:44px}
+.find:focus-within{border-color:var(--g2)}
+.find svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2}
+.find input{all:unset;flex:1;font:16px var(--f-b);color:var(--ink);min-height:42px}
+.count{font:600 12px var(--f-m);color:var(--muted);letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.bed{all:unset;box-sizing:border-box;display:flex;flex-direction:column;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;position:relative;transition:border-color .2s,transform .2s,box-shadow .2s}
+.bed.on{cursor:pointer;grid-column:span 2;border-color:color-mix(in srgb,var(--c) 40%,var(--line))}
+.bed.on:hover,.bed.on:focus-visible{border-color:var(--c);transform:translateY(-2px);box-shadow:0 16px 30px -22px var(--c)}
+.bed.on:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.scr{background:var(--scr);color:var(--scr-t);padding:10px 14px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:end}
+.scr .tag{font:600 10.5px var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--scr-m);grid-column:1/-1;display:flex;justify-content:space-between}
+.scr svg{display:block;width:100%;height:64px}
+.scr .grd{stroke:var(--scr-l);stroke-width:1}
+.scr .tr{fill:none;stroke:var(--o);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.scr .tr.off{stroke:#4a3d35;stroke-dasharray:6 6}
+.scr .cur{fill:var(--scr)}
+.scr .dt{fill:#ffc39c}
+.vit{display:grid;gap:2px;text-align:right;font:600 10px var(--f-m);letter-spacing:.06em;color:var(--scr-m)}
+.vit b{font:800 26px/1 var(--f-d);color:#f59a5c;font-variant-numeric:tabular-nums}
+.vit.off b{color:#5a4a40}
+.bb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.bb .sv{font:600 11px var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bb h2{margin:0;font:800 22px/1.15 var(--f-d);letter-spacing:-.01em}
+.bed.on .bb h2{color:var(--c)}
+.bb p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.45}
+.bed.on .bb p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags span{font:600 12px var(--f-b);border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink)}
+.open{margin-top:auto;padding-top:8px;font:700 14px var(--f-b);color:var(--c)}
+.bed.off{opacity:.78}
+.bed.off .bb h2{color:var(--muted)}
+.pronto{align-self:flex-start;font:700 11px var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--g2);background:color-mix(in srgb,var(--g) 10%,var(--paper));border-radius:999px;padding:3px 10px}
+.empty{grid-column:1/-1;color:var(--muted)}
+@media (max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.bed.on{grid-column:auto}}
+@media (max-width:520px){.central ol{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 16px}}
+footer.s7f{border-top:1px solid var(--line);padding:16px 0 24px;color:var(--muted);font-size:13.5px}
+footer.s7f .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px}
+/* visor */
+#viewer{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+.vbar{display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px));background:var(--g);color:#fff;border-bottom:3px solid var(--o)}
+.vbtn{all:unset;cursor:pointer;font:700 14px var(--f-b);padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap}
+.vbtn:hover,.vbtn:focus-visible{background:rgba(255,255,255,.22)}
+.vt{flex:1;min-width:0;font:700 16px var(--f-d);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vload{margin:0;padding:18px;color:var(--muted)}
+#frame{flex:1;width:100%;border:0;background:var(--bg)}
+@media (max-width:520px){.vbtn.solo{display:none}}
+</style></head><body>
+<header class="hero">
+ <div class="wrap hgrid">
+  <div>
+   <p class="kicker">Medicina · apuntes de Marcos David Reinah Guzmán <span class="live"><i></i>Unidad coronaria</span></p>
+   <h1>7mo <span>semestre</span></h1>
+   <p class="lede">Cada materia es una cama con su monitor. La que ya tiene guía late: tócala y se abre completa, con temas, calculadoras, tarjetas y examen. Las demás camas esperan su materia.</p>
+   <div class="stats" id="stats"></div>
+  </div>
+  <div class="central" aria-label="Central de monitores">
+   <div class="ct"><span>Central de monitores</span><span id="hora"></span></div>
+   <ol id="central"></ol>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="controls">
+  <label class="find" for="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="find" type="search" placeholder="Buscar materia o tema…" aria-label="Buscar en las camas"></label>
+  <span class="count" id="count"></span>
+ </div>
+ <div class="grid" id="grid"></div>
+</main>
+<footer class="s7f"><div class="wrap"><span>Cada monitor abre la guía completa.</span><span>Tu avance se guarda en este aparato y se sincroniza.</span></div></footer>
+<div id="viewer" hidden>
+ <div class="vbar"><button class="vbtn" id="back" type="button">← Unidad coronaria</button><span class="vt" id="vtitle"></span><a class="vbtn solo" id="solo" href="#" target="_blank" rel="noopener">Abrir solo ↗</a></div>
+ <p class="vload" id="vload">Cargando…</p>
+ <iframe id="frame" title="Guía"></iframe>
+</div>
+<script>
+const CAMAS = [{"cama": "01", "materia": "Geriatría", "codigo": "GER"}, {"cama": "02", "materia": "Ginecología", "codigo": "GIN"}, {"cama": "03", "materia": "Endocrinología", "codigo": "END"}, {"cama": "04", "materia": "Reumatología", "codigo": "REU"}, {"cama": "05", "materia": "Pediatría I", "codigo": "PED"}, {"cama": "06", "materia": "Cardiología", "codigo": "CAR", "id": "cardiologia", "titulo": "Cardiología", "color": "#c0392b", "descripcion": "Tus apuntes de Cardiología (OneNote, sep–nov 2026) convertidos en guía: insuficiencia cardiaca crónica (4 pilares, DAI y TRC) y aguda (Stevenson, Forrester, CHAMPIT), choque cardiogénico (SUSPECT CS, SCAI A–E, soporte mecánico), estenosis e insuficiencia mitral (ESC/EACTS 2025), endocarditis (Duke ESC 2023, profilaxis, cirugía), pericarditis, taponamiento y constrictiva, hipertensión arterial y urgencia hipertensiva, aneurisma y disección de aorta, tromboembolia pulmonar (Wells, Ginebra, PESI, categorías AHA/ACC) y bloqueos AV, con calculadoras para practicar, monitor de ECG, tarjetas y examen. Lo que no venía en tus apuntes va marcado con †.", "temas": 15, "stats": [["15", "temas"], ["82", "subtemas"], ["80", "preguntas"]], "src": "cardiologia/index.html"}, {"cama": "07", "materia": "Campos Clínicos III", "codigo": "CC3"}, {"cama": "08", "materia": "Casos Clínicos III", "codigo": "CA3"}];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const RM = matchMedia("(prefers-reduced-motion: reduce)");
+const W = 300, H = 64, B = 42;
+function ecg(x, per){ const t = (x % per) / per; const g = (m, s) => Math.exp(-((t - m) ** 2) / (2 * s * s));
+  return B - 5*g(.18,.03) + 3*g(.33,.012) - 30*g(.36,.013) + 7*g(.39,.013) - 7*g(.62,.05); }
+function traza(per){ let d = ""; for (let x = 0; x <= W; x++) d += (x ? "L" : "M") + x + " " + ecg(x, per).toFixed(1); return d; }
+function grid(){ let s = ""; for (let x = 0; x <= W; x += 20) s += `<line class="grd" x1="${x}" y1="0" x2="${x}" y2="${H}"/>`; for (let y = 4; y <= H; y += 20) s += `<line class="grd" x1="0" y1="${y}" x2="${W}" y2="${y}"/>`; return s; }
+const activas = () => CAMAS.filter(c => c.id);
+function stats(){
+  const a = activas(), temas = a.reduce((n, c) => n + (c.temas || 0), 0);
+  $("#stats").innerHTML = `<span><b>${a.length}</b>${a.length === 1 ? "guía" : "guías"}</span><span><b>${temas}</b>temas</span><span><b>${CAMAS.length - a.length}</b>camas libres</span>`;
+  $("#central").innerHTML = CAMAS.map(c => `<li class="${c.id ? "on" : ""}"><button type="button" ${c.id ? `data-open="${esc(c.id)}" aria-label="Abrir ${esc(c.materia)}"` : `tabindex="-1" aria-label="${esc(c.materia)}: pronto"`}>CAMA ${c.cama}<b>${esc(c.codigo)}</b><svg viewBox="0 0 60 18" aria-hidden="true"><path d="${c.id ? "M0 12h18l3-6 3 10 3-12 3 8h30" : "M0 12h60"}"/></svg></button></li>`).join("");
+}
+function render(){
+  const q = $("#find").value.trim().toLowerCase();
+  const list = CAMAS.filter(c => !q || [c.materia, c.titulo || "", c.descripcion || ""].join(" ").toLowerCase().includes(q))
+    .sort((a, b) => (b.id ? 1 : 0) - (a.id ? 1 : 0)); /* las camas con guía van primero */
+  $("#grid").innerHTML = list.map(c => c.id ? `
+   <button class="bed on" type="button" data-id="${esc(c.id)}" style="--c:${c.color}" aria-label="Abrir ${esc(c.titulo)}">
+    <div class="scr"><span class="tag"><span>Cama ${c.cama} · DII</span><span>${esc(c.codigo)}</span></span>
+     <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${grid()}<path class="tr" d="${traza(W/4)}"/><rect class="cur" x="-30" y="0" width="22" height="${H}"/><circle class="dt" r="2.6" cx="-10" cy="${B}"/></svg>
+     <span class="vit"><b>72</b>LPM</span></div>
+    <div class="bb"><span class="sv">Servicio · ${esc(c.materia)}</span><h2>${esc(c.titulo)}</h2><p>${esc(c.descripcion)}</p>
+     <div class="tags">${(c.stats || []).map(s => `<span>${esc(s[0])} ${esc(s[1])}</span>`).join("")}</div><span class="open">Abrir guía →</span></div>
+   </button>` : `
+   <div class="bed off" aria-label="${esc(c.materia)}: pronto">
+    <div class="scr"><span class="tag"><span>Cama ${c.cama}</span><span>${esc(c.codigo)}</span></span>
+     <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${grid()}<path class="tr off" d="M0 ${B}H${W}"/></svg>
+     <span class="vit off"><b>--</b>LPM</span></div>
+    <div class="bb"><span class="sv">Cama libre</span><h2>${esc(c.materia)}</h2><span class="pronto">Pronto</span></div>
+   </div>`).join("") || `<p class="empty">Ninguna cama coincide con “${esc(q)}”.</p>`;
+  $("#count").textContent = `${list.length} de ${CAMAS.length} camas`;
+  late();
+}
+/* el monitor de la cama que tiene guía barre la pantalla (quieto con Reducir movimiento o fuera de vista) */
+let raf = 0, t0 = 0, vis = true;
+function late(){
+  cancelAnimationFrame(raf); raf = 0;
+  const mons = [...document.querySelectorAll(".bed.on .scr")];
+  if (!mons.length || RM.matches || document.hidden || !vis || !$("#viewer").hidden) { mons.forEach(m => { m.querySelector(".cur").setAttribute("x", -30); m.querySelector(".dt").setAttribute("cx", -10); }); return; }
+  const sp = W / 4 * 72 / 60;
+  const step = t => { if (!t0) t0 = t; const x = ((t - t0) / 1000 * sp) % W;
+    mons.forEach(m => { m.querySelector(".cur").setAttribute("x", (x + 2).toFixed(1)); const d = m.querySelector(".dt"); d.setAttribute("cx", x.toFixed(1)); d.setAttribute("cy", ecg(x, W/4).toFixed(1)); });
+    raf = requestAnimationFrame(step); };
+  raf = requestAnimationFrame(step);
+}
+if ("IntersectionObserver" in window) new IntersectionObserver(es => { vis = es.some(e => e.isIntersecting); late(); }).observe($("#grid"));
+document.addEventListener("visibilitychange", late);
+if (RM.addEventListener) RM.addEventListener("change", late);
+(function hora(){ const f = () => { const d = new Date(); $("#hora").textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }; f(); setInterval(() => { if (!document.hidden) f(); }, 15000); })();
+
+function abrir(id){
+  const c = CAMAS.find(x => x.id === id); if (!c) return cerrar(false);
+  $("#vtitle").textContent = c.titulo; $("#solo").href = c.src;
+  $("#viewer").hidden = false; document.body.style.overflow = "hidden"; $("#vload").hidden = false;
+  const fr = $("#frame"); fr.onload = () => { $("#vload").hidden = true; }; fr.src = c.src; late();
+}
+function cerrar(push = true){
+  $("#viewer").hidden = true; document.body.style.overflow = ""; $("#frame").removeAttribute("src");
+  if (push && location.hash) history.replaceState(null, "", location.pathname + location.search);
+  late();
+}
+function ruta(){ const id = location.hash.slice(1); if (id && CAMAS.some(c => c.id === id)) abrir(id); else cerrar(false); }
+$("#grid").addEventListener("click", e => { const b = e.target.closest(".bed.on"); if (b) location.hash = b.dataset.id; });
+$("#central").addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) location.hash = b.dataset.open; });
+$("#find").addEventListener("input", render);
+$("#back").addEventListener("click", () => cerrar());
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#viewer").hidden) cerrar(); });
+window.addEventListener("hashchange", ruta);
+stats(); render(); ruta();
+</script>
+</body></html>

@@ -1,0 +1,1059 @@
+@id cardiologia
+@sem 7
+@orden 6
+@plegado si
+@title Cardiología
+@materia Cardiología
+@codigo CAR
+@color #c0392b
+@icon fisio
+@sub Corazón que falla: insuficiencia cardiaca crónica y aguda, choque cardiogénico · Válvulas e infección: estenosis e insuficiencia mitral, endocarditis · Pericardio: pericarditis, derrame y taponamiento, constrictiva · Presión, aorta y pulmón: hipertensión, urgencia y emergencia, aneurisma y disección, TEP · Ritmo y casos: bloqueos AV y el caso del artículo
+@desc Tus apuntes de Cardiología (OneNote, sep–nov 2026) convertidos en guía: insuficiencia cardiaca crónica (4 pilares, DAI y TRC) y aguda (Stevenson, Forrester, CHAMPIT), choque cardiogénico (SUSPECT CS, SCAI A–E, soporte mecánico), estenosis e insuficiencia mitral (ESC/EACTS 2025), endocarditis (Duke ESC 2023, profilaxis, cirugía), pericarditis, taponamiento y constrictiva, hipertensión arterial y urgencia hipertensiva, aneurisma y disección de aorta, tromboembolia pulmonar (Wells, Ginebra, PESI, categorías AHA/ACC) y bloqueos AV, con calculadoras para practicar, monitor de ECG, tarjetas y examen. Lo que no venía en tus apuntes va marcado con †.
+@nota Fuente: tus 12 páginas de OneNote de Cardiología (carpeta «Contexto de apuntes/Cardio» de tu bóveda CASA): Valvulopatías mitrales, Insuficiencia cardiaca (dos versiones), Bloqueos AV, Endocarditis infecciosa, Pericarditis aguda, Hipertensión arterial, Urgencia hipertensiva, TEP, Choque cardiogénico, Aorta y Artículo. Se leyó el texto y las fotos de las diapositivas. En Hipertensión, Urgencia hipertensiva, Aorta y Artículo casi todas las fotos venían rotas en el PDF, así que esos temas salen de tus notas escritas y se completaron (†). **Corrección** = estaba mal en tus notas o en la diapositiva; † = no venía en tus apuntes y se agregó para completar o explicar (incluidas las mnemotecnias).
+@kw cardiologia corazon insuficiencia cardiaca fevi reducida preservada ecocardiograma bnp nt-probnp isglt2 dapagliflozina empagliflozina betabloqueador bisoprolol carvedilol metoprolol nebivolol arni sacubitril valsartan espironolactona finerenona eplerenona dai trc resincronizacion descompensada congestion hipoperfusion stevenson forrester indice cardiaco presion capilar pulmonar swan ganz champit furosemida choque cardiogenico suspect scai shock team takotsubo norepinefrina dobutamina milrinona balon contrapulsacion impella ecmo valvulopatia estenosis mitral fiebre reumatica area valvular gradiente duroziez chasquido apertura retumbo p mitral kerley valvuloplastia balon comisurotomia warfarina acenocumarina protesis mecanica biologica insuficiencia mitral prolapso barlow musculo papilar mitraclip teer dtsvi endocarditis infecciosa vegetacion staphylococcus aureus viridans hacek gallolyticus duke osler janeway roth hemorragias astilla profilaxis amoxicilina vancomicina gentamicina rifampicina pericarditis aguda frote pericardico elevacion st depresion pr colchicina ibuprofeno aspirina prednisona anakinra rilonacept derrame pericardico taponamiento beck pulso paradojico alternancia electrica pericardiocentesis constrictiva kussmaul knock raiz cuadrada septal bounce pericardiectomia hipertension arterial esc 2024 secundaria apnea sueno coartacion aorta estenosis arteria renal displasia fibromuscular resistente sokolow cornell hipertrofia amlodipino nifedipino clortalidona ieca ara2 urgencia emergencia hipertensiva organo blanco aorta aneurisma diseccion stanford debakey marfan loeys dietz tromboembolia pulmonar tep virchow trombosis venosa profunda mcginn white s1q3t3 wells ginebra perc years dimero d edad angiotomografia mcconnell tapse pesi spesi hestia anticoagulacion doac apixaban rivaroxaban enoxaparina trombolisis alteplasa tenecteplasa bloqueo auriculoventricular primer grado mobitz wenckebach completo atropina marcapasos lyme score2 qrisk3 muerte subita coronaria anomala
+
+# Parcial: Corazón que falla :: Cuando el corazón ya no bombea lo que el cuerpo necesita: insuficiencia cardiaca crónica, su descompensación aguda y el choque cardiogénico.
+# Insuficiencia cardiaca crónica
+> Síndrome por una alteración estructural o funcional del corazón que hace que bombee o se llene mal. Se divide por la fracción de eyección, porque de eso depende el tratamiento (clase del 30 de septiembre y notas complementarias).
+## Definición y fracción de eyección
+> Primero se clasifica: ¿el problema es que no se contrae (sistólica) o que no se relaja y llena (diastólica)?
+- **IC con FEVI reducida (IC-FEr):** alteración **sistólica**: el ventrículo no se contrae bien.
+- **IC con FEVI preservada (IC-FEp):** alteración de la **relajación y el llenado** ventricular (diastólica).
+- El **ecocardiograma** determina la fracción de eyección: la diferencia de volumen entre la relajación (diástole) y la contracción (sístole).
+- En tus notas: FEVI **normal >50 %** y **reducida <50 %**.
+! † Las guías ESC usan tres grupos: **reducida ≤40 %**, **ligeramente reducida 41-49 %** y **preservada ≥50 %**. Los 4 pilares de tratamiento tienen su mayor beneficio en la reducida.
+| Tipo ¦ FEVI (ESC) † ¦ Problema ¦ Causa más común
+| IC-FEr ¦ ≤40 % ¦ Sistólico: no se contrae ¦ **Cardiopatía isquémica**
+| IC-FElr ¦ 41-49 % ¦ Intermedio ¦ Mixta †
+| IC-FEp ¦ ≥50 % ¦ Diastólico: no se relaja ni se llena ¦ **Hipertensión**, ERC
+~ Fracción de eyección :: Porcentaje del volumen de fin de diástole que el ventrículo expulsa en cada latido; se mide con ecocardiograma.
+~ Índice cardiaco :: Gasto cardiaco dividido entre la superficie corporal total (L/min/m²).
+## Etiología y fisiopatología
+> La FEVI reducida casi siempre viene de isquemia; la preservada, de un corazón rígido por hipertensión.
+- **Principal causa de FEVI reducida: isquemia.** De FEVI preservada: hipertensión y ERC.
+- Mecanismos: **Frank-Starling**, activación de **sistemas neurohormonales** (SRAA y simpático) y **adaptaciones del miocardio**.
+- **Remodelado ventricular:** hipertrofia de cardiomiocitos, alteraciones de la matriz extracelular y remodelado:
+- **Concéntrico:** hipertrofia y rigidez (típico de la hipertensión).
+- **Excéntrico:** dilatación (típico después de un IAM).
+- **Síntoma cardinal: disnea.** El ventrículo se queda con más sangre porque pierde fuerza; sube su presión, la aurícula ya no puede vaciarse y la presión se transmite hacia atrás.
+= Congestión izquierda :: VI falla → sube presión en AI → venas pulmonares → fuga de líquido al intersticio → disnea y edema pulmonar
+= Congestión derecha :: VD falla → sube presión en AD → venas sistémicas → congestión hepática → edema que empieza en tobillos (puede llegar a la cara) y ascitis
++ El edema de la IC empieza en los **tobillos** (declive) y puede avanzar hasta la cara; si además hay disnea, piensa en insuficiencia cardiaca.
+## Diagnóstico y estadios
+> Es clínico, pero casi nunca tienen ECG y radiografía normales; los péptidos natriuréticos ayudan a confirmar o descartar.
+- Historia clínica y antecedentes; casi todos tienen **ECG anormal** (FA, bloqueo de rama) y **Rx de tórax anormal** (cardiomegalia, congestión pulmonar).
+- **Péptidos natriuréticos en IC crónica (no aguda):** el diagnóstico es poco probable con **BNP <35 pg/mL** o **NT-proBNP <125 pg/mL**.
+- **Pacientes de riesgo:** sobrevivientes de cáncer por la radioterapia (y quimioterapia cardiotóxica †).
+| Estadio ¦ Qué tiene ¦ Ejemplo
+| A ¦ En riesgo, sin signos ni síntomas ni alteración estructural ¦ HAS, DM, antecedentes familiares
+| B ¦ Pre-insuficiencia: sin síntomas pero con alteración funcional, BNP o troponinas elevados ¦ Hipertrofia o FEVI baja asintomática
+| C ¦ Signos y síntomas + alteración estructural o funcional; se divide en FEVI reducida y preservada ¦ IC clínica
+| D ¦ Síntomas importantes que no ceden con tratamiento ¦ IC avanzada
+% BNP <35 pg/mL :: Descarta IC crónica
+% NT-proBNP <125 pg/mL :: Descarta IC crónica
+& ABCD :: A = en riesgo, B = estructura sin síntomas, C = Clínica, D = Difícil (refractaria) †
+## Tratamiento de la FEVI reducida: los 4 pilares
+> Todos los pacientes deben tener los 4 a la **dosis máxima tolerada**, salvo contraindicación.
+| Pilar ¦ Fármacos ¦ Qué hace ¦ Cuidado
+| iSGLT2 ¦ **Dapagliflozina, empagliflozina** ¦ Favorecen la diuresis y ayudan a la congestión ¦ ERC muy avanzada, hemodiálisis
+| Betabloqueador ¦ Solo 4 autorizados: **bisoprolol, carvedilol, metoprolol succinato, nebivolol** ¦ Bajan FC y consumo de O₂ ¦ Bradicardia, bloqueo AV avanzado, descompensación aguda †
+| ARNI (o IECA/ARA II) ¦ Preferente **sacubitril-valsartán** ¦ Vasodilatan, bajan la retención de sodio y agua ¦ Angioedema, hiperpotasemia †
+| ARM ¦ **Espironolactona, eplerenona, finerenona** ¦ Bloquean aldosterona: menos sodio, agua y carga de volumen ¦ ERC muy avanzada, hemodiálisis, K⁺ alto
+& ABAS :: ARNI, Betabloqueador, Antagonista mineralocorticoide, SGLT2 = los 4 pilares †
+! Betabloqueadores para IC: **solo** bisoprolol, carvedilol, metoprolol **succinato** y nebivolol. El metoprolol **tartrato** no sirve aquí. †
+## DAI y terapia de resincronización
+> Si a pesar de los 4 pilares el corazón sigue débil, se pasa a dispositivos.
+- **FEVI ≤35 %** con los 4 pilares y sin respuesta en **3 meses** → tratamiento intervencionista: **DAI** (desfibrilador automático implantable) y **TRC** (resincronización); normalmente el dispositivo lleva ambos.
+- Si la FEVI está **arriba de 35 %** pero el paciente **ya tuvo un paro cardiaco**, también se pone DAI (prevención secundaria).
+~ DAI :: Desfibrilador automático implantable: detecta y corta arritmias ventriculares malignas (previene muerte súbita).
+~ TRC :: Terapia de resincronización cardiaca: marcapasos biventricular que coordina la contracción de ambos ventrículos (útil con QRS ancho †).
+? 4 pilares del tratamiento de IC con FEVI reducida :: iSGLT2, betabloqueador (bisoprolol, carvedilol, metoprolol succinato, nebivolol), ARNI (sacubitril-valsartán) y antagonista mineralocorticoide, todos a dosis máxima tolerada.
+? Principal causa de IC con FEVI reducida :: Cardiopatía isquémica.
+? Causas principales de IC con FEVI preservada :: Hipertensión y ERC.
+? Betabloqueadores autorizados en IC :: Bisoprolol, carvedilol, metoprolol succinato y nebivolol.
+? ¿Cuándo DAI/TRC en IC? :: FEVI ≤35 % pese a los 4 pilares por 3 meses; DAI aunque la FEVI sea mayor si ya tuvo un paro cardiaco.
+? Valores que descartan IC crónica :: BNP <35 pg/mL o NT-proBNP <125 pg/mL.
+? Estadio B de IC :: Sin signos ni síntomas pero con alteración estructural o funcional (BNP o troponinas elevados).
+? Remodelado concéntrico vs excéntrico :: Concéntrico = hipertrofia y rigidez (HAS); excéntrico = dilatación (post-IAM).
+? Contraindicación común de iSGLT2 y antagonistas mineralocorticoides :: ERC muy avanzada o hemodiálisis.
+Q Hombre de 62 años con infarto anterior hace 2 años; ecocardiograma con FEVI de 30 %. Toma bisoprolol, sacubitril-valsartán, dapagliflozina y espironolactona a dosis máximas desde hace 4 meses y sigue con FEVI de 30 %. ¿Qué sigue? :: *Implantar DAI con resincronización :: Cambiar bisoprolol por metoprolol tartrato :: Suspender la dapagliflozina :: Esperar 1 año más y repetir eco || Con FEVI ≤35 % pese a los 4 pilares por 3 meses se indica tratamiento con dispositivos (DAI ± TRC). El metoprolol tartrato no es de los autorizados para IC.
+Q ¿Cuál de estos betabloqueadores NO está autorizado para insuficiencia cardiaca con FEVI reducida? :: *Atenolol :: Bisoprolol :: Carvedilol :: Nebivolol || Solo cuatro: bisoprolol, carvedilol, metoprolol succinato y nebivolol.
+Q Mujer de 70 años hipertensa con disnea de esfuerzo, edema de tobillos y FEVI de 60 % con hipertrofia concéntrica. ¿Cómo se clasifica? :: *IC con FEVI preservada :: IC con FEVI reducida :: Estadio A :: Choque cardiogénico || FEVI ≥50 % con síntomas = preservada; su causa más típica es la hipertensión (remodelado concéntrico).
+Q Paciente diabético e hipertenso, asintomático, con eco normal y péptidos normales. ¿Estadio de IC? :: *A :: B :: C :: D || En riesgo (HAS, DM) sin alteración estructural ni funcional = estadio A.
+Q Paciente con IC-FEr en hemodiálisis. ¿Cuál de los 4 pilares está contraindicado? :: *Dapagliflozina :: Bisoprolol :: Sacubitril-valsartán siempre :: Ninguno, todos se dan || Los iSGLT2 (y los antagonistas mineralocorticoides) se contraindican en ERC muy avanzada y hemodiálisis.
+Q Sobreviviente de linfoma que recibió radioterapia torácica, hoy asintomático. ¿Por qué se vigila su corazón? :: *Es paciente de riesgo para insuficiencia cardiaca :: Tiene IC estadio D :: Necesita DAI :: Debe iniciar los 4 pilares || La radioterapia (y quimioterapia †) daña el miocardio: son pacientes en riesgo de IC.
+
+# Insuficiencia cardiaca aguda descompensada
+> Aparición o empeoramiento brusco de síntomas y signos de IC, lo bastante graves como para requerir atención urgente. Dos preguntas guían todo: ¿está congestionado? ¿está bien perfundido?
+## Congestión e hipoperfusión
+> Son los dos mecanismos que se buscan en la exploración.
+- **Congestión:** aumento de presiones intracardiacas por sobrecarga o redistribución de volumen → paciente **«hinchado»**, estertores, edema agudo pulmonar, edema, ingurgitación yugular.
+- **Hipoperfusión:** el corazón no mantiene un gasto adecuado → **lactato elevado**, **llenado capilar retardado**, **oliguria**, deterioro cognitivo, extremidades frías.
+- Tensión arterial media normal: **≥65 mmHg**.
+## Clasificación de Stevenson (clínica)
+> Se hace a pie de cama: caliente o frío (perfusión) y seco o húmedo (congestión).
+| Perfil ¦ Perfusión ¦ Congestión ¦ Cómo se ve
+| A · caliente y seco ¦ Buena ¦ No ¦ Compensado: extremidades calientes, TA normal, sin edemas
+| B · caliente y húmedo ¦ Buena ¦ Sí ¦ **El más frecuente**: edemas, estertores, ortopnea
+| L · frío y seco ¦ Mala ¦ No ¦ Hipoperfundido sin congestión: hipotensión, deshidratado
+| C · frío y húmedo ¦ Mala ¦ Sí ¦ **El más grave** (bajo gasto): choque, cianosis, edema agudo pulmonar
+& Caliente-Húmedo = B :: «**B**ien perfundido pero **B**añado en líquido»: el más frecuente; el C (**C**old) es el más grave †
+## Clasificación de Forrester (hemodinámica)
+> La misma idea pero medida con catéter: índice cardiaco (perfusión) y presión capilar pulmonar (congestión).
+- **Índice cardiaco:** gasto cardiaco / superficie corporal. Corte **2.2 L/min/m²**: abajo = hipoperfusión, arriba = normal.
+- **Presión capilar pulmonar (PCP):** corte **18 mmHg**: arriba = congestión pulmonar.
+| Grupo ¦ IC ¦ PCP ¦ Clínica ¦ Mortalidad ¦ Tratamiento
+| I ¦ >2.2 ¦ <18 ¦ Sin insuficiencia ¦ 3 % ¦ Betabloqueadores
+| II ¦ >2.2 ¦ >18 ¦ Congestión pulmonar ¦ 10 % ¦ Diuréticos, vasodilatadores
+| III ¦ <2.2 ¦ <18 ¦ Hipovolemia ¦ 15-30 % ¦ Expansión de volumen, inotrópicos
+| IV ¦ <2.2 ¦ >18 ¦ Choque ¦ 80-90 % ¦ Inotrópicos, vasodilatadores, contrapulsación, asistencia
+% 2.2 L/min/m² :: Corte del índice cardiaco (debajo = hipoperfusión)
+% 18 mmHg :: Corte de la presión capilar pulmonar (arriba = congestión)
+## Catéter de Swan-Ganz
+> El catéter de arteria pulmonar mide presiones dentro del corazón y el gasto cardiaco.
+= Recorrido del catéter :: Vena yugular → AD → VD → se infla el globo → arteria pulmonar → se enclava en la porción más distal → mide la presión que viene de venas pulmonares y AI (= PCP)
+- También mide el **gasto cardiaco por termodilución** (cambios de temperatura).
+- La **PCP** dice si hay edema pulmonar (congestión izquierda).
+## ¿Por qué se descompensó? CHAMPIT
+> Siempre hay que buscar la causa para tratarla.
+& CHAMPIT :: **C**oronario agudo (SCA) · **H**ipertensiva (emergencia) · **A**rritmias · **M**ecánicas · **P**ulmonar/tromboembolia · **I**nfecciones/inflamación · **T**amponade cardiaco
+- **C:** dolor retroesternal opresivo → ECG de 12 derivaciones, biomarcadores, ecocardiograma.
+- **H:** PA muy elevada con inicio súbito de disnea.
+- **A:** palpitaciones, FC alta → ECG, monitorización continua.
+- **M:** soplo, deterioro hemodinámico súbito → ecocardiograma transtorácico o transesofágico.
+- **P:** disnea súbita, dolor pleurítico, taquicardia, hipoxemia → angio-TC pulmonar.
+- **I:** fiebre → BH, PCR, procalcitonina, cultivos.
+- **T:** triada de Beck → ecocardiograma.
+## Péptidos y tratamiento escalonado
+> En la IC aguda los cortes de los péptidos son más altos que en la crónica.
+- Diagnóstico en IC aguda: **NT-proBNP >300 pg/mL** y **BNP >100 pg/mL**.
+| Situación ¦ Qué hacer
+| 1. Congestión ¦ Diuréticos IV. Sin diurético previo: **furosemida 40 mg IV**. Si ya usaba diurético de asa: **2× su dosis oral, por vía IV**. Respuesta insuficiente: duplicar dosis y/o añadir acetazolamida o hidroclorotiazida
+| 2. Hipoxemia / edema pulmonar ¦ O₂ si SpO₂ <90 % o PaO₂ <60 mmHg; ventilación no invasiva si hay dificultad respiratoria; intubación si progresa
+| 3. PA elevada o adecuada + congestión ¦ Vasodilatadores IV (nitroglicerina, nitroprusiato) si PAS >110 mmHg
+| 4. Hipotensión + hipoperfusión ¦ Inotrópicos si PAS <90 mmHg e hipoperfusión pese al tratamiento inicial
+| 5. Tras estabilizar ¦ Iniciar u optimizar el tratamiento fundamental; la ESC recomienda **iniciar iSGLT2 (empagliflozina 10 mg) durante la hospitalización**
+- Si no responde, se agrega otro diurético; si aun así no responde, puede que el riñón esté mal perfundido por la presión baja → **hemodiálisis/ultrafiltración**.
+% NT-proBNP >300 pg/mL :: Apoya IC aguda
+% BNP >100 pg/mL :: Apoya IC aguda
+? Perfil de Stevenson más frecuente :: B: caliente y húmedo (buena perfusión con congestión).
+? Perfil de Stevenson más grave :: C: frío y húmedo (bajo gasto con congestión).
+? Cortes de Forrester :: Índice cardiaco 2.2 L/min/m² (abajo = hipoperfusión) y PCP 18 mmHg (arriba = congestión).
+? Forrester IV :: IC <2.2 y PCP >18 = choque; mortalidad 80-90 %.
+? CHAMPIT :: Coronario agudo, Hipertensiva, Arritmias, Mecánicas, Pulmonar (TEP), Infecciones, Tamponade.
+? Dosis inicial de furosemida sin diurético previo :: 40 mg IV.
+? Paciente que ya usaba diurético de asa :: Dar 2 veces su dosis oral por vía IV.
+? Péptidos en IC aguda :: NT-proBNP >300 pg/mL y BNP >100 pg/mL.
+? Qué mide la presión capilar pulmonar :: La presión que se transmite de venas pulmonares y AI (refleja congestión izquierda).
+Q Hombre de 68 años con IC conocida; llega con ortopnea, estertores bilaterales y edema de piernas. Extremidades calientes, TA 150/90, llenado capilar normal. Perfil de Stevenson: :: *B (caliente y húmedo) :: A (caliente y seco) :: L (frío y seco) :: C (frío y húmedo) || Bien perfundido (caliente) pero congestionado (húmedo) = B, el más frecuente.
+Q Catéter de arteria pulmonar: índice cardiaco 1.8 L/min/m² y PCP 24 mmHg. Grupo de Forrester: :: *IV :: I :: II :: III || IC <2.2 (hipoperfusión) + PCP >18 (congestión) = IV (choque), mortalidad 80-90 %.
+Q Paciente con IC descompensada que nunca ha tomado diurético. ¿Dosis inicial? :: *Furosemida 40 mg IV :: Furosemida 20 mg VO :: Espironolactona 100 mg VO :: Hidroclorotiazida 25 mg VO || Sin diurético previo se inicia furosemida 40 mg IV; si ya lo tomaba, el doble de su dosis oral por vía IV.
+Q Paciente con IC aguda, congestionado, PAS 165 mmHg. Además del diurético, ¿qué agregas? :: *Nitroglicerina IV :: Dobutamina :: Norepinefrina :: Betabloqueador a dosis alta || Con PA elevada (>110) y congestión se agregan vasodilatadores IV.
+Q Paciente con IC aguda, PAS 82 mmHg, extremidades frías y lactato 4 mmol/L pese a manejo inicial. ¿Qué agregas? :: *Inotrópico :: Nitroprusiato :: Furosemida a dosis doble sola :: Alta con iSGLT2 || Hipotensión con hipoperfusión → inotrópicos.
+Q Paciente con IC que se descompensa con fiebre, tos productiva y consolidación en la radiografía. Letra de CHAMPIT: :: *I :: C :: M :: T || Infección/inflamación es causa frecuente de descompensación.
+
+# Choque cardiogénico
+> El corazón falla tanto que hay hipoperfusión de todo el cuerpo. Un infarto con choque tiene altísima probabilidad de morir en sala; la clave es sospecharlo pronto y escalar el tratamiento a tiempo (Guía de consenso ACC 2025).
+## Definición y fenotipos
+> Síndrome por insuficiencia cardiaca + hipoperfusión tisular sistémica; se necesita evidencia de hipoperfusión sostenida, sin importar la presión arterial.
+- **Mortalidad elevada** a corto y largo plazo.
+- Dos grandes rubros: **por infarto** (AMI-CS: abrir la arteria) y **por insuficiencia cardiaca** (HF-CS: tratar la falla cardiaca; la que más ha crecido en la última década).
+| Fenotipo (SHARC) ¦ Ejemplos
+| AMI-CS ¦ IAM con o sin elevación del ST; complicaciones mecánicas (ruptura septal, insuficiencia mitral aguda)
+| HF-CS ¦ De novo (disfunción miocárdica de presentación inicial) o agudización de una miocardiopatía crónica
+| Otras causas ¦ Arritmias (bradi o taquicardias extremas), miocarditis aguda, **Takotsubo**, periparto, amiloidosis
+## Miocardiopatía de Takotsubo
+> «Corazón roto» o miocardiopatía por estrés.
+- Dolor precordial y elevación del ST → directo a cateterismo → coronarias **sin lesiones** → en el ventriculograma el VI tiene forma de **trampa de pulpo** (takotsubo).
+- **Corrección:** en tus notas dice que hay hipocinesia de «la pared libre» con bases conservadas. Lo típico es **hipocinesia o acinesia del ápex y segmentos medios** (balonamiento apical) con **bases que se contraen bien o de más**. †
++ Piensa en Takotsubo en una mujer posmenopáusica con estrés emocional o físico intenso, cuadro de infarto y coronarias limpias. †
+## Sospecha temprana: SUSPECT CS
+> Criterios mínimos para sospechar choque cuanto antes.
+& SUSPECT CS :: **S**íntomas y signos (confusión, extremidades frías, pulso débil) · **U**resis (oliguria <30 mL/h o <0.5 mL/kg/h) · **S**ostenida hipotensión (PAS <90 o PAM <65 por >30 min, o caída ≥30 mmHg) · **P**erfusión (lactato >2 mmol/L, transaminasas y creatinina altas) · **E**CG/Eco (isquemia, disfunción, valvulopatías) · **C**ongestión · **T**riage (activar al equipo de choque) · **CS** = choque cardiogénico
+- La **E** (ECG y ecocardiograma) te dice **el porqué** del choque: infarto, valvulopatía, Takotsubo…
+## Severidad: clasificación SCAI
+> Sirve para detectar a tiempo y anticipar el tratamiento.
+| Estadio ¦ Nombre ¦ Qué tiene
+| A ¦ At risk (en riesgo) ¦ Sin síntomas de choque pero con alto riesgo (p. ej. IAM extenso, endocarditis «tranquila»)
+| B ¦ Beginning (inicio) ¦ Sin hipoperfusión clínica, pero con **inestabilidad hemodinámica**: taquicardia, diaforesis, descarga adrenérgica, hipotensión relativa
+| C ¦ Classic (clásico) ¦ **Hipoperfusión** que requiere intervención (lactato elevado, diuresis baja): necesita vasoactivo o soporte
+| D ¦ Deteriorating (deterioro) ¦ Falla del soporte inicial; requiere escalar
+| E ¦ Extremis ¦ Colapso circulatorio: paro cardiaco refractario, ECMO en curso
+! Los pacientes en **estadio B** tienen alto riesgo de progresar rápido en las primeras **24 h**: el tratamiento es anticipado.
+## Centros y equipo de choque
+> Nunca es demasiado pronto para llamar al centro regional de choque.
+| Nivel ¦ Qué tiene ¦ Acción
+| 1 · Centro integral ¦ Soporte 24/7, soporte mecánico avanzado (LVAD) y trasplante ¦ Recibe los casos más graves
+| 2 · Centro con ICP ¦ Intervencionismo, balón de contrapulsación, soporte percutáneo básico ¦ Evalúa y traslada si es refractario
+| 3 · Hospital local ¦ Diagnóstico inicial y estabilización ¦ Activa la red y traslada de inmediato
+- **Shock team:** cardiología de cuidados críticos, intervencionista, falla cardiaca avanzada y cirugía cardiotorácica. Los centros con equipo de choque tienen **menor mortalidad** y usan mejor el cateterismo derecho y el soporte mecánico.
+## Hemodinamia invasiva
+> El paciente es muy grave: se monitorean todos los parámetros con catéter de arteria pulmonar (= Swan-Ganz).
+| Perfil ¦ Hallazgo ¦ Cómo se ve
+| Choque dominante **izquierdo** ¦ PCP o presión diastólica final del VI **>15 mmHg** ¦ Congestión pulmonar, ortopnea, edema agudo pulmonar
+| Choque dominante **derecho** ¦ PAD/PVC **>15 mmHg** con PCP normal o baja; PAPi <0.9 en AMI-CS ¦ Cavas dilatadas; disfunción grave del VD, mal pronóstico
+| **Biventricular** ¦ PAD y PCP elevadas ¦ Alto riesgo de mortalidad; necesita soporte biventricular
+- La evaluación hemodinámica completa en las **primeras 12 h** se asocia con menor mortalidad.
+~ PAPi :: Índice de pulsatilidad de la arteria pulmonar = (PAS pulmonar − PAD pulmonar) / PAD. Menor de 0.9 en choque por infarto sugiere disfunción grave del VD.
+## Fármacos vasoactivos
+> Optimizar el gasto y la perfusión con el menor daño posible.
+| Grupo ¦ Fármaco ¦ Nota
+| Vasopresor ¦ **Norepinefrina** ¦ **Primera línea** en hipotensión grave (efecto alfa y beta moderado); vasoconstriñe
+| Vasopresor ¦ Fenilefrina ¦ Desaconsejada sola: bradicardia refleja y menor gasto
+| Inodilatador ¦ **Dobutamina / milrinona** ¦ Aumentan contractilidad y bajan poscarga; el ensayo DOREMI no mostró diferencias entre ellas
+| Congestión ¦ Diuréticos de asa ± tiazida; ultrafiltración si hay resistencia ¦ —
+! Regla de oro: vasoactivos a la **dosis más baja** y por el **menor tiempo** posible (son arritmogénicos y aumentan el consumo miocárdico). En el cardiogénico lo «de cajón» es vasopresor **e** inotrópico.
+## Soporte circulatorio mecánico temporal (tMCS)
+> La selección depende del perfil hemodinámico y de cuánto hay que descargar al ventrículo.
+| Dispositivo ¦ Cómo funciona ¦ Dato clave
+| Balón de contrapulsación (IABP) ¦ Bajo flujo (0.5-1 L/min) ¦ Estudio IABP-SHOCK II neutral: uso limitado hoy
+| Bombas microaxiales (Impella CP / 5.5) ¦ Aspiran sangre del VI y la expulsan a la aorta ascendente: descarga directa del VI ¦ **DanGer Shock**: menos mortalidad a 180 días en choque por IAM con elevación del ST
+| VA-ECMO ¦ Oxigenación extracorpórea venoarterial: alto flujo, soporte cardiopulmonar total ¦ Aumenta la poscarga del VI: vigilar y descargar (venting)
+| Soporte derecho (Impella RP, ProtekDuo) ¦ Bombas de AD a arteria pulmonar ¦ Falla ventricular derecha refractaria
+- En tus notas: el soporte circulatorio temporal dura aproximadamente **9 días**.
+## Algoritmos, ventilación y hora de oro
+> Reconoce, optimiza, estabiliza y desescala.
+- **AMI-CS:** revascularización precoz (cateterismo y ICP de la arteria culpable); estadio B: vasoactivos y tMCS limitados; estadios C/D con dominio del VI: Impella CP o 5.5; VA-ECMO si hay colapso.
+- **HF-CS:** definir pronto la **estrategia de salida** (puente a recuperación, a trasplante o LVAD); en C/D, dispositivos temporales; paliación si no es candidato a terapias avanzadas.
+- **PEEP:** en falla del VI una PEEP moderada (5-10 cmH₂O) baja la poscarga y mejora el volumen sistólico; en falla del VD una PEEP alta puede empeorar el gasto. La intubación precoz baja el consumo de O₂ en disnea grave.
+- Complicaciones: sangrado y daño vascular (hasta 68 % con tMCS), daño renal agudo, hepático y neurológico.
+= Hora de oro del choque :: 0-30 min: evaluación clínica, ECG de 12 derivaciones, ecocardiograma y laboratorios básicos → 30-60 min: identificar la etiología (SHARC), estadio SCAI e iniciar vasoactivo o tMCS → traslado: activar al equipo de choque y derivar si hace falta
+- **Retiro (weaning):** evaluación diaria; reducción escalonada del flujo (p. ej. 0.5-1 L/min cada 2-4 h); explantar con soporte mínimo y estabilidad.
+? Fenotipos del choque cardiogénico (SHARC) :: AMI-CS (por infarto), HF-CS (por insuficiencia cardiaca) y otras causas (arritmias, miocarditis, Takotsubo).
+? SUSPECT CS :: Síntomas/signos, Uresis baja, Sostenida hipotensión, Perfusión (lactato >2), ECG/Eco, Congestión, Triage.
+? SCAI estadio B :: Inestabilidad hemodinámica (taquicardia, hipotensión relativa) sin hipoperfusión: alto riesgo de progresar en 24 h.
+? SCAI estadio C :: Choque clásico: hipoperfusión que requiere vasoactivo o soporte.
+? Vasopresor de primera línea en choque cardiogénico :: Norepinefrina.
+? Choque dominante izquierdo :: PCP >15 mmHg.
+? Choque dominante derecho :: PAD >15 mmHg con PCP normal o baja; PAPi <0.9.
+? Ensayo DanGer Shock :: Impella redujo la mortalidad en choque por IAM con elevación del ST.
+? Imagen del ventriculograma en Takotsubo :: Ápex balonado con bases que se contraen («trampa de pulpo»), coronarias sin lesiones.
+Q Mujer de 67 años que, tras la muerte de su esposo, presenta dolor precordial y elevación del ST en V2-V5. La coronariografía no muestra lesiones y el ventriculograma muestra el ápex balonado con bases hipercontráctiles. Diagnóstico: :: *Miocardiopatía de Takotsubo :: IAM con elevación del ST de la descendente anterior :: Pericarditis aguda :: Miocarditis viral || Cuadro de infarto con coronarias limpias y balonamiento apical tras estrés = Takotsubo.
+Q Paciente con infarto inferior: FC 118, diaforesis, PAS 95 mmHg, lactato 1.4 mmol/L, diuresis normal. Estadio SCAI: :: *B :: A :: C :: E || Inestabilidad hemodinámica sin hipoperfusión (lactato y diuresis normales) = B (beginning).
+Q Paciente con choque por infarto, PAS 78 mmHg, extremidades frías. ¿Vasopresor de primera línea? :: *Norepinefrina :: Fenilefrina :: Vasopresina :: Dopamina a dosis bajas || La norepinefrina es la primera línea; la fenilefrina sola puede bajar el gasto por bradicardia refleja.
+Q Catéter de arteria pulmonar: PAD 18 mmHg, PCP 10 mmHg, PAPi 0.7. Perfil: :: *Choque dominante derecho :: Choque dominante izquierdo :: Choque biventricular :: Hipovolemia || PAD alta con PCP normal y PAPi <0.9 = falla del VD.
+Q ¿Qué dispositivo mostró menor mortalidad en choque cardiogénico por IAM con elevación del ST (DanGer Shock)? :: *Bomba microaxial (Impella CP) :: Balón de contrapulsación :: VA-ECMO :: Marcapasos temporal || El balón (IABP-SHOCK II) fue neutral; el Impella redujo la mortalidad en STEMI-CS.
+Q Paciente con choque cardiogénico: oliguria de 15 mL/h, lactato 5 mmol/L, PAM 58 mmHg por 40 min. ¿Cuántos criterios de hipoperfusión de SUSPECT cumple? :: *Uresis, hipotensión sostenida y perfusión :: Solo hipotensión :: Solo congestión :: Ninguno, necesita eco primero || U (oliguria <30 mL/h), S (PAM <65 >30 min) y P (lactato >2): sospecha franca de choque.
+
+# Parcial: Válvulas e infección :: La válvula mitral que no abre, la que no cierra y la infección que destruye las válvulas.
+# Estenosis mitral
+> La válvula mitral **no abre** adecuadamente: se estrecha el orificio y se dificulta el paso de sangre de AI a VI en diástole (soplo **diastólico**). Clase del 19 de octubre (Guadalajara Boo, Lancellotti y Dulgheru 2025).
+## Válvula mitral y epidemiología
+> Anatomía rápida y quién se enferma.
+- **Función:** flujo AI → VI en diástole y evita regurgitación en sístole.
+- **Anillo mitral:** «silla de montar»; su dilatación (posterior) favorece insuficiencia mitral.
+- **Valvas:** 2, anterior y posterior, divididas en A1-A3 y P1-P3. **Coaptación normal:** 7-9 mm.
+- **Comisuras** anterolateral y posteromedial; **cuerdas tendinosas** primarias, secundarias y terciarias.
+- **Músculos papilares:** el **anterolateral** tiene doble irrigación (menos isquemia); el **posteromedial** tiene **irrigación única** (más vulnerable a isquemia y ruptura).
+- **Área mitral normal: 4-6 cm².**
+- Prevalencia de valvulopatía mitral 1-2 % (7-9 % en >75 años); mujer:hombre 4:1 en estenosis reumática; reumática a los 30-40 años, degenerativa a los 70-80.
+- Países desarrollados: predomina la degenerativa; África y Asia: la reumática. **Valvulopatía mitral más frecuente: la insuficiencia.**
+| ¦ Estenosis mitral ¦ Insuficiencia mitral
+| La válvula… ¦ **No abre** ¦ **No cierra**
+| Problema ¦ Obstrucción ¦ Reflujo
+| Momento ¦ Diástole (AI → VI) ¦ Sístole (VI → AI)
+| Soplo ¦ Diastólico ¦ Sistólico
+## Etiología y clasificación
+> La causa clásica es la fiebre reumática.
+- **Etiología: fiebre reumática** (fusión comisural, engrosamiento de valvas y del aparato subvalvular) y alteraciones congénitas.
+- **Degenerativa:** calcificación del anillo mitral (**MAC**), sin fusión comisural; se maneja igual que la reumática.
+- Repercusión hemodinámica: área <2 cm².
+| Severidad ¦ Área valvular ¦ Gradiente medio ¦ PSAP
+| Leve ¦ >1.5 cm² ¦ <5 mmHg ¦ <30 mmHg
+| Moderada ¦ 1.0-1.5 cm² ¦ 5-10 mmHg ¦ 30-50 mmHg
+| Severa ¦ <1.0 cm² ¦ >10 mmHg ¦ >50 mmHg
+! **ESC/EACTS 2025:** la estenosis reumática se considera **clínicamente grave con área ≤1.5 cm²** (desde ahí ya hay afectación y se decide la intervención).
+! **Corrección:** una diapositiva de Doppler daba gravedad por gradiente «leve <5, moderada 5-12, grave >12 mmHg»; las tablas de tu clase y tus notas usan **5-10 y >10**. Quédate con 5-10 / >10.
+## Fisiopatología
+> El VI queda protegido; todo crece «hacia atrás».
+= Qué pasa hacia atrás :: Obstrucción mitral → sube la presión en AI → hipertrofia y dilatación auricular → congestión venosa y capilar pulmonar → edema intersticial y alveolar → hipertensión pulmonar → sobrecarga del VD → dilatación, insuficiencia derecha e insuficiencia tricuspídea funcional
+- **Gradiente:** diferencia de presión entre AI (8-12 mmHg) y VI en diástole (0-5 mmHg). Con la válvula estrecha sube: p. ej. **AI 20 y VI 6 = gradiente 14**. Más gradiente = estenosis más severa.
+- La **AI dilatada** lleva a **fibrilación auricular**; aunque no la veas en el momento, se recomienda anticoagular porque es casi seguro que la tiene o la tendrá.
+- El VI está **normal** (protegido); la FEVI suele ser **conservada**.
+## Cuadro clínico y exploración
+> Disnea de esfuerzo primero; la AI gigante puede comprimir el esófago y el nervio laríngeo recurrente.
+- **Disnea de esfuerzo:** síntoma inicial más frecuente; puede llegar a disnea en reposo.
+- **Ortopnea y disnea paroxística nocturna:** hipertensión venocapilar pulmonar importante.
+- **Edema agudo pulmonar:** manifestación extrema (esputo asalmonado).
+- Otros: tos, **disfagia** (la AI está justo delante del esófago) y **hemoptisis**; **disfonía** (síndrome de **Ortner**: la AI comprime el laríngeo recurrente). **Corrección:** en tus notas dice «S de Opner». †
+- Etapas tardías: IC derecha con edema, ingurgitación yugular, hepatomegalia y oliguria.
+- **Exploración:** ápex normal y poco palpable, puede haber **frémito diastólico**; levantamiento paraesternal derecho y **P2 reforzado** (hipertensión pulmonar).
+## Ritmo de Duroziez
+> La auscultación típica de la estenosis mitral.
+- **Primer ruido** fuerte que se retrasa con más gravedad (aumenta el intervalo Q-I).
+- **Chasquido de apertura:** más precoz cuanto mayor es el gradiente.
+- **Retumbo diastólico:** la sangre pasa por la mitral estrecha.
+- **Refuerzo presistólico:** por la contracción auricular. **En FA desaparece** (no hay contracción auricular).
+& R-CH-R :: **R**uido 1 fuerte → **CH**asquido de apertura → **R**etumbo con refuerzo presistólico †
+~ Estenosis mitral «muda» :: Estenosis sin soplo audible (leve, otra valvulopatía que la enmascara, flujo muy bajo en estenosis muy grave, hipertensión pulmonar o IC derecha). Orientan: FA, P2 reforzado, hipertensión pulmonar, insuficiencia tricuspídea. Dx definitivo: eco Doppler.
+~ Soplo de Austin Flint :: Retumbo diastólico apical en la **insuficiencia aórtica**: el chorro regurgitante golpea la valva anterior mitral y simula una estenosis mitral.
+## ECG, radiografía y fonomecanocardiograma
+> Todo apunta al lado derecho y a la aurícula izquierda.
+- **ECG:** **P mitral** bimodal (>0.12 s, 3 cuadritos, «en silla de montar»), **eje desviado a la derecha** (~+130°), R alta en V1 y S profunda en V6 (crecimiento del VD), crecimiento auricular derecho y **bloqueo de rama derecha**.
+- **Rx de tórax:** corazón de tamaño normal; perfil izquierdo con **4 arcos**: aorta, arteria pulmonar abombada, **orejuela izquierda prominente** y VI normal; proyección oblicua: crecimiento de AI.
+- Hipertensión venocapilar: moteado difuso, hilios «esfumados», **redistribución de flujo** a lóbulos superiores, **líneas A y B de Kerley**, derrame, infiltrados «algodonosos» (en el edema agudo: imagen en **alas de mariposa**).
+- **Fonomecanocardiograma:** grafica ruidos y movimientos; distingue chasquido de apertura (vs. 3er ruido), retumbo y el chasquido protodiastólico de Lyan de la pericarditis constrictiva.
+## Ecocardiograma
+> El diagnóstico se hace con eco: área, gradiente y anatomía de la válvula.
+- **Ecocardiograma:** valva anterior que no cierra bien en diástole; **valva posterior que se mueve hacia adelante** en diástole (hallazgo característico); válvula engrosada y calcificada (mucho calcio = fiebre reumática).
+- **Doppler:** flujo turbulento de alta velocidad; área por **tiempo de hemipresión** (una caída más lenta = estenosis más severa) y gradiente transmitral medio.
+- Reporte: gradiente, área, otras patologías, qué tan calcificada está la mitral.
+- **Curvas de presión:** la de AI (8-12 mmHg) debería ir a la par con la del VI en diástole; en la estenosis se separan (gradiente).
+- Tumor cardiaco primario más frecuente: **mixoma de AI** (puede simular estenosis mitral).
+## Complicaciones
+> Edema agudo pulmonar, fibrilación auricular, embolias e hipertensión pulmonar.
+- **Edema agudo pulmonar:** disnea intensa, taquipnea, sensación de muerte inminente, ortopnea, tos con expectoración asalmonada, cianosis, estertores; urgencia que requiere tratamiento inmediato.
+- **Embolia sistémica:** trombos en la AI por dilatación + FA; destinos: cerebro (la más grave: déficit neurológico permanente), mesentérica, renal, bifurcación aórtica. Frecuencia 10-20 %. Diagnóstico: eco; **transesofágico** es el más sensible para trombos en la orejuela.
+- **Hipertensión pulmonar:** ingurgitación yugular, hepatomegalia congestiva, oliguria, edema; dilata el VD → **insuficiencia tricuspídea funcional**.
+= FA aguda en paciente estable :: ¿Cuánto lleva? → <48 h: cardioversión (farmacológica: amiodarona o flecainida; o eléctrica) → >48 h o desconocido: control de frecuencia (betabloqueador) + anticoagulación 3 semanas, o eco transesofágico para descartar trombo antes de cardiovertir
+! **Corrección:** en tus notas el corte aparece como «24-48 h». El límite que manejan las guías es **48 h**: después, el riesgo de trombo en la AI obliga a anticoagular 3 semanas o hacer eco transesofágico antes de cardiovertir. †
+## Tratamiento médico y anticoagulación
+> El tratamiento médico alivia los síntomas pero **no corrige** la obstrucción.
+- **Diuréticos** para la congestión.
+- **Control de frecuencia:** betabloqueadores, digoxina o calcioantagonistas **no** dihidropiridínicos; ivabradina en casos seleccionados. Se busca que el corazón vaya **más lento** para que el VI se llene mejor.
+- **Anticoagulación:** pacientes con FA (y, según tu clase, área ≤2.0 cm²). Recomendación: **antagonista de vitamina K** (warfarina, acenocumarina).
+! En estenosis mitral los **DOAC deben evitarse**: darlos «es como no darle nada». Se usa warfarina o acenocumarina.
+- En ritmo sinusal se anticoagula si hay **trombo auricular izquierdo** o **embolia sistémica previa**.
+## Tratamiento intervencionista y quirúrgico
+> El tratamiento de inicio no es la cirugía: es por catéter.
+- **Comisurotomía mitral percutánea (PMC, valvuloplastia con balón):** tratamiento de elección en estenosis reumática grave (área ≤1.5 cm²) con anatomía favorable (**Clase I B**).
+= Cómo se hace la PMC :: Eco transesofágico previo → punción de vena femoral → vena cava → AD → punción transeptal → AI → se infla el balón en la mitral y separa las comisuras fusionadas
+- **Contraindicaciones de PMC:** trombo en AI, insuficiencia mitral más que leve, calcificación importante, ausencia de fusión comisural, necesidad de otra cirugía cardiaca.
+- Alto riesgo quirúrgico: también PMC (I C). No candidato a PMC: **cirugía mitral** (reparación o reemplazo) (I C).
+- **Asintomáticos:** considerar PMC si hay alto riesgo embólico o de descompensación (IIa C): embolia previa, FA reciente, PSAP >50 mmHg, cirugía mayor próxima, embarazo o deseo de embarazo.
+- **Cirugía:** sintomáticos con área ≤1.5 que no son candidatos a PMC; enfermedad coronaria o valvulopatía aórtica o tricuspídea grave asociada. Lo ideal es **reparar**, no cambiar.
+- Estenosis degenerativa con MAC: no es candidata a PMC (no hay fusión comisural); cirugía en seleccionados o **TMVI** (IIb).
+| Prótesis ¦ Ventaja ¦ Desventaja ¦ Para quién
+| Mecánica ¦ Mayor durabilidad ¦ **Anticoagulación con AVK de por vida** ¦ <65 años
+| Biológica (bioprótesis) ¦ Evita anticoagulación permanente ¦ Menor durabilidad ¦ >70 años, alto riesgo hemorrágico, **deseo de embarazo**
+~ Clase de recomendación ESC :: I = se recomienda; IIa = debe considerarse; IIb = puede considerarse; III = no se recomienda. Nivel de evidencia: A (varios ensayos o metaanálisis), B (un ensayo o grandes estudios no aleatorizados), C (consenso de expertos).
+? Área mitral normal :: 4-6 cm².
+? Estenosis mitral severa (tu clase) :: Área <1 cm², gradiente medio >10 mmHg, PSAP >50 mmHg.
+? Estenosis mitral clínicamente grave (ESC/EACTS 2025) :: Área ≤1.5 cm².
+? Causa principal de estenosis mitral :: Fiebre reumática.
+? Ritmo de Duroziez :: Primer ruido fuerte, chasquido de apertura, retumbo diastólico y refuerzo presistólico.
+? ¿Por qué desaparece el refuerzo presistólico? :: Por fibrilación auricular (no hay contracción auricular).
+? ECG de estenosis mitral :: P mitral bimodal >0.12 s, eje a la derecha, crecimiento de VD, bloqueo de rama derecha.
+? 4 arcos del perfil izquierdo en Rx (estenosis mitral) :: Aorta, arteria pulmonar abombada, orejuela izquierda prominente y VI.
+? Anticoagulante en estenosis mitral con FA :: Antagonista de vitamina K (warfarina o acenocumarina); evitar DOAC.
+? Tratamiento de elección en estenosis mitral reumática grave con anatomía favorable :: Comisurotomía mitral percutánea (valvuloplastia con balón).
+? Contraindicaciones de la valvuloplastia mitral con balón :: Trombo en AI, IM más que leve, calcificación importante, sin fusión comisural, otra cirugía cardiaca necesaria.
+? Disfonía en estenosis mitral :: Síndrome de Ortner: la AI dilatada comprime el nervio laríngeo recurrente.
+? Tumor cardiaco primario más frecuente :: Mixoma de aurícula izquierda.
+? Prótesis para mujer con deseo de embarazo :: Biológica (evita anticoagulación con AVK).
+? Soplo de Austin Flint :: Retumbo diastólico apical en insuficiencia aórtica (el chorro choca con la valva anterior mitral).
+Q Mujer de 34 años con antecedente de fiebre reumática, disnea de esfuerzo y disfonía. A la auscultación: primer ruido fuerte, chasquido de apertura y retumbo diastólico con refuerzo presistólico. ¿Qué espera en el ecocardiograma? :: *Área mitral reducida con valva posterior que se mueve hacia adelante en diástole :: Prolapso mitral con chasquido mesosistólico :: Dilatación del VI con FEVI 30 % :: Vegetación en la válvula aórtica || El ritmo de Duroziez y la disfonía (Ortner) orientan a estenosis mitral reumática; el movimiento anterior de la valva posterior en diástole es característico.
+Q Eco: área mitral 0.9 cm², gradiente medio 13 mmHg, PSAP 55 mmHg. Severidad: :: *Severa :: Leve :: Moderada :: No se puede saber sin cateterismo || Área <1 cm², gradiente >10 y PSAP >50 = severa.
+Q Paciente con estenosis mitral reumática y FA permanente. ¿Anticoagulante? :: *Warfarina :: Apixabán :: Rivaroxabán :: Ácido acetilsalicílico || En estenosis mitral se usan antagonistas de la vitamina K; los DOAC deben evitarse.
+Q Mujer de 28 años con estenosis mitral reumática grave sintomática, sin trombo en AI, sin insuficiencia mitral y con fusión comisural. Tratamiento de elección: :: *Comisurotomía mitral percutánea con balón :: Reemplazo valvular mecánico :: Solo diuréticos y betabloqueador :: TAVI || Con anatomía favorable, la valvuloplastia con balón es de elección (Clase I).
+Q ¿Cuál contraindica la valvuloplastia mitral con balón? :: *Trombo en la aurícula izquierda :: FA paroxística :: Embarazo :: Edad menor de 40 años || El trombo en AI puede embolizar al pasar el catéter; por eso se hace eco transesofágico antes.
+Q Paciente de 25 años sin comorbilidades con FA de inicio hace 10 horas, hemodinámicamente estable. Conducta: :: *Cardioversión (farmacológica o eléctrica) :: Anticoagular 3 semanas antes de cardiovertir :: Solo control de frecuencia indefinido :: Ablación urgente || Con menos de 48 h de evolución el riesgo de trombo es bajo y se puede cardiovertir.
+Q Hombre de 60 años con estenosis mitral; la radiografía muestra 4 arcos en el borde izquierdo. ¿Cuál es el arco que indica crecimiento de la aurícula izquierda? :: *Orejuela izquierda prominente :: Botón aórtico :: VI :: Vena cava superior || Los 4 arcos son aorta, pulmonar, orejuela izquierda (AI) y VI.
+
+# Insuficiencia mitral
+> La válvula mitral **no cierra**: cierre o coaptación incompleta en sístole y la sangre regresa del VI a la AI (soplo **sistólico**).
+## Etiología: primaria, secundaria y aguda
+> Primaria = problema de la válvula. Secundaria = la válvula está sana pero el corazón creció y la tensa.
+| Etiología ¦ Mecanismo ¦ Clasificación ESC 2025
+| Reumática ¦ Fibrosis y restricción de valvas + afectación subvalvular → mala coaptación ¦ Primaria
+| Prolapso valvular mitral ¦ Degeneración mixomatosa, **síndrome de Barlow**, exceso de tejido, elongación de cuerdas ¦ Primaria degenerativa
+| Disfunción del músculo papilar ¦ Isquemia o remodelado del VI alteran su posición y contracción ¦ Secundaria ventricular
+| Ruptura de músculo papilar o cuerdas ¦ Pérdida brusca del soporte (IAM, endocarditis, degeneración) → **IM aguda grave** ¦ Primaria aguda
+| Calcificación del anillo (MAC) ¦ Anillo rígido que limita el movimiento; puede coexistir con estenosis ¦ Degenerativa estructural
+| IM funcional ¦ Valvas normales; alterada la geometría de las cavidades ¦ Secundaria
+- **IM aguda:** endocarditis aguda (la válvula se rompió y está flotando) e **IAM inferoposterior** grave: el **músculo papilar posteromedial** tiene **irrigación única**.
+~ Síndrome de Barlow :: Prolapso mitral telesistólico con **chasquido mesosistólico apical**; puede dar dolor precordial, palpitaciones por extrasístoles y, rara vez, amaurosis por microembolias.
+## Fisiopatología e historia natural
+> Sobrecarga de **volumen**: el VI se dilata (en la estenosis el VI está normal).
+= Sobrecarga de volumen :: Sístole: parte de la sangre regresa a la AI → AI se dilata → diástole: el VI recibe el flujo normal + lo regurgitado → más precarga → Frank-Starling mantiene el gasto → remodelado excéntrico y dilatación del VI → disfunción del VI, FA, hipertensión pulmonar e IC
+! La **FEVI puede parecer normal** al principio porque parte de la sangre «se fuga» a la AI, de baja presión. En IM grave una **FEVI ≤60 %** o un **DTSVI ≥40 mm** ya indican daño del VI.
+~ DTSVI :: Diámetro telesistólico del VI (al final de la sístole): más chico = mejor contracción; más grande = el corazón se contrae menos.
+- Marcadores de peor pronóstico en IM primaria grave: **FEVI ≤60 %, DTSVI ≥40 mm o ≥20 mm/m², dilatación auricular, FA y PSAP >50 mmHg**. El objetivo es intervenir **antes** del daño irreversible, aun en asintomáticos.
+## Cuadro clínico y exploración
+> Puede ser asintomática años; la aguda grave llega con edema pulmonar o choque.
+- Crónica: disnea de esfuerzo, fatiga (menor gasto efectivo), palpitaciones (FA); en fases avanzadas, síntomas de IC.
+- **IM aguda grave:** inicio brusco de disnea intensa, edema pulmonar, hipotensión o choque cardiogénico; AI y VI no tuvieron tiempo de adaptarse.
+- **Exploración:** impulso apical amplio, hiperdinámico y desplazado hacia abajo y a la izquierda; puede haber frémito sistólico.
+- **Soplo holosistólico** de predominio en ápex que **irradia a la axila**; **S3** sugiere sobrecarga de volumen importante; **P2 acentuado** = hipertensión pulmonar.
+- Prolapso: **clic mesosistólico + soplo telesistólico**.
+! En la IM **aguda grave** el soplo puede ser **corto, suave o no oírse**: las presiones de AI y VI se igualan y ya no hay «competencia» de flujo.
+## ECG, radiografía, eco y cateterismo
+> A diferencia de la estenosis, aquí crece mucho el VI.
+- **ECG:** P mitral, **FA** (frecuente en >40 años), eje conservado o a la izquierda (si ya se afectó el lado derecho vuelve a «normal»), **HVI por sobrecarga de volumen**: **R altas en V4-V6 y S profundas en V1-V3**.
+- **Rx:** puede ser normal si es leve; en crónica grave, cardiomegalia por dilatación de VI y AI; en la aguda grave, tamaño normal con edema pulmonar importante. Puede verse la calcificación del anillo.
+- **Ecocardiograma transtorácico:** estudio de primera elección y **estándar de oro**: confirma, define mecanismo (prolapso, ruptura de cuerdas, calcificación, restricción) y gravedad (vena contracta, ERO, volumen y fracción regurgitante, flujo de venas pulmonares; Doppler color/PISA). Se ve el **flujo turbulento del VI a la AI** que choca con la desembocadura de las pulmonares.
+- **Transesofágico y 3D:** anatomía fina y planear reparación quirúrgica o transcatéter. **Eco de ejercicio:** si los síntomas no cuadran con el eco en reposo.
+- **Cateterismo derecho** (no de rutina): si hay discordancia; mide presión pulmonar (alta = más tiempo de evolución).
+- Todo paciente que va a **cirugía cardiaca abierta** necesita **coronariografía** (o angio-TC coronaria) para tratar una obstrucción en el mismo tiempo y no abrirlo dos veces.
+## Cuándo intervenir y tratamiento
+> En la IM no tienes que esperar a que baje la función del corazón.
+- Tres situaciones para intervenir: **IM severa por eco**, **síntomas** (disnea, angina, palpitaciones, FA) y **FEVI que empieza a bajar** (no esperar a <50 %).
+- **Leve-moderada:** vigilancia clínica y ecocardiográfica.
+- **Primaria grave:** **reparación mitral** de elección (en México casi no se hace por falta de experiencia y se termina reemplazando). Cirugía si hay síntomas, o aun sin síntomas si **FEVI ≤60 %, DTSVI ≥40 mm o ≥20 mm/m²**.
+- **Primaria grave con alto riesgo quirúrgico:** **TEER** (reparación transcatéter borde a borde, **MitraClip**) si la anatomía es favorable (IIa).
+- **Secundaria:** primero todo el tratamiento de IC con FEVI reducida ± TRC; si persiste IM grave → **TEER** (I A) o reparación/cambio.
+- Etiología reumática: profilaxis secundaria con **penicilina benzatínica** cuando esté indicada. En IM crónica con FEVI conservada **no** se recomienda vasodilatador profiláctico.
+- **IM aguda grave:** intervención **urgente**; puente con diuréticos, inotrópicos, **nitroprusiato** (si no hay hipotensión) y **balón intraaórtico** en casos excepcionales. Ruptura de músculo papilar o destrucción por endocarditis: generalmente reemplazo.
+= Algoritmo de IM grave (ESC/EACTS 2025) :: Confirmar IM grave (eco multiparamétrico, mecanismo, Heart Team) → aguda inestable: estabilizar e intervención urgente → primaria crónica sintomática: cirugía (reparación) o TEER si riesgo alto → primaria asintomática: cirugía si hay daño del VI, FA o PSAP >50 → secundaria: optimizar tratamiento de IC y luego TEER si persiste
+? Músculo papilar más vulnerable a isquemia :: Posteromedial (irrigación única).
+? IM aguda en IAM :: Ruptura del músculo papilar posteromedial (IAM inferoposterior).
+? Soplo de insuficiencia mitral :: Holosistólico apical que irradia a la axila.
+? ¿Por qué la FEVI «normal» engaña en IM? :: Parte de la sangre se fuga a la AI de baja presión; FEVI ≤60 % ya es disfunción.
+? Indicaciones de cirugía en IM primaria grave asintomática :: FEVI ≤60 % o DTSVI ≥40 mm (≥20 mm/m²); considerar con FA o PSAP >50 mmHg.
+? Tratamiento de elección en IM primaria grave :: Reparación mitral.
+? TEER :: Reparación mitral transcatéter borde a borde (MitraClip): alto riesgo quirúrgico o IM secundaria que persiste tras tratamiento óptimo.
+? ECG en insuficiencia mitral crónica :: HVI (R altas V4-V6, S profundas V1-V3), P mitral, FA.
+? Estudio de elección en insuficiencia mitral :: Ecocardiograma transtorácico.
+? Prolapso mitral a la auscultación :: Clic mesosistólico + soplo telesistólico.
+Q Hombre de 64 años con IAM inferoposterior hace 4 días; súbitamente presenta disnea intensa, edema pulmonar e hipotensión. Soplo sistólico apical suave. Causa más probable: :: *Ruptura del músculo papilar posteromedial :: Ruptura de la pared libre del VI :: Pericarditis de Dressler :: Estenosis mitral reumática || El papilar posteromedial tiene irrigación única y se rompe en IAM inferoposterior, dando IM aguda grave (soplo corto porque las presiones se igualan).
+Q Mujer de 55 años asintomática con IM primaria grave por prolapso; eco con FEVI 58 % y DTSVI 42 mm. Conducta: :: *Cirugía de reparación mitral :: Vigilancia anual :: Iniciar IECA como vasodilatador profiláctico :: Esperar a que la FEVI sea menor de 50 % || FEVI ≤60 % o DTSVI ≥40 mm indican daño del VI: se interviene aun sin síntomas.
+Q Paciente con miocardiopatía dilatada isquémica e IM secundaria grave que persiste a pesar de tratamiento óptimo de IC y TRC; alto riesgo quirúrgico. Opción: :: *Reparación transcatéter borde a borde (TEER) :: Comisurotomía con balón :: Solo vigilancia :: Prótesis mecánica de inmediato || En IM secundaria persistente pese a tratamiento óptimo, el TEER es la opción indicada.
+Q ¿Qué hallazgo del ECG distingue la insuficiencia mitral crónica de la estenosis mitral? :: *Hipertrofia del VI con R altas en V4-V6 :: Eje a la derecha :: Bloqueo de rama derecha :: Crecimiento del VD || En la IM crece el VI por sobrecarga de volumen; en la estenosis el VI está protegido y crece el lado derecho.
+Q Paciente que irá a cirugía de reparación mitral. ¿Qué estudio se pide antes? :: *Coronariografía o angio-TC coronaria :: Gammagrama V/Q :: Prueba de esfuerzo :: Holter de 24 horas || Antes de abrir el tórax se busca enfermedad coronaria para tratarla en el mismo tiempo.
+
+# Endocarditis infecciosa
+> Infección del endotelio vascular, principalmente de las válvulas, con **vegetaciones** (plaquetas, fibrina, microorganismos y células inflamatorias) que destruyen la válvula y embolizan. El doctor la va a preguntar (Duke y profilaxis).
+## Factores de riesgo y fisiopatología
+> Hace falta una combinación de factores, no solo uno.
+- **Daño endotelial por flujo turbulento** (valvulopatías, CIV, coartación), **material extraño** (prótesis, catéteres centrales, Mahurkar de hemodiálisis, marcapasos), **bacteriemias** (procedimientos dentales, piel, drogas IV) e **inmunosupresión** (VIH, diabetes, quimioterapia).
+- Cardiopatías: acianógenas (CIV, estenosis aórtica, coartación), cianógenas (Fallot, transposición), prótesis, valvulopatías adquiridas, endocarditis previa, hemodiálisis, trasplante, miocardiopatía hipertrófica obstructiva, Marfan.
+= Cómo se forma la vegetación :: 1. Daño endotelial (flujo turbulento, catéter) → 2. Trombo estéril de plaquetas y fibrina (endocarditis trombótica no bacteriana) → 3. Bacteriemia transitoria (boca, piel, tubo digestivo) → 4. Adhesión bacteriana (S. aureus puede invadir endotelio sano) → 5. Crecimiento de la vegetación (verrucosidad que protege a las bacterias) → 6. Complicaciones (destrucción, embolias)
+~ Endocarditis de Libman-Sacks :: Endocarditis trombótica **no bacteriana** del lupus: vegetaciones estériles. **Corrección** de la escritura: en tus notas dice «limbmansam».
+## Etiología y tipos
+> S. aureus es el más frecuente.
+| Contexto ¦ Microorganismos ¦ Curso
+| Aguda ¦ **S. aureus**, S. pneumoniae, S. pyogenes ¦ Rápido, alta virulencia, destrucción valvular severa
+| Subaguda ¦ **Streptococcus viridans**, S. epidermidis ¦ Insidioso, válvulas previamente dañadas
+| HACEK ¦ Haemophilus, Aggregatibacter (Actinobacillus), Cardiobacterium, Eikenella, Kingella ¦ Raros, flora orofaríngea
+| Protésica ¦ S. epidermidis, S. aureus, hongos ¦ Temprana <12 meses: S. epidermidis; tardía: similar a nativa
+| Drogas IV ¦ S. aureus, Pseudomonas, Candida ¦ **Válvula tricúspide**, polimicrobiana
+- **Protésica temprana:** primeros **12 meses** después de poner la prótesis; **tardía** >12 meses. **Nativa:** en una válvula propia.
+- **Streptococcus gallolyticus** (antes S. bovis) se asocia a **cáncer de colon**: pide colonoscopia. **Corrección** de la escritura: en tus notas dice «streptococo gobis». †
+- Anemia normocítica normocrómica (cronicidad) orienta a grupo **viridans** (subaguda).
+## Cuadro clínico
+> Fiebre + soplo nuevo (o un soplo que cambió) + factor de riesgo = endocarditis hasta demostrar lo contrario.
+- **Fiebre >2 semanas** en un cardiópata → pensar en endocarditis (descartar otros focos).
+- Ataque al estado general: astenia, adinamia, hiporexia, pérdida de peso, palidez por anemia normocítica normocrómica.
+- **Forma aguda:** inicio brusco, fiebre de 39-41 °C, sepsis, destrucción valvular rápida con soplos nuevos, embolias y púrpura.
+- Todos los soplos son de **insuficiencia** valvular: la infección rompe y destruye las válvulas (aórtica: soplo diastólico; mitral: holosistólico; tricúspide: holosistólico con infartos pulmonares; prótesis: disfunción).
+| Situación ¦ Válvula probable
+| Fiebre + EVC (embolia sistémica) ¦ Mitral o aórtica (izquierdas)
+| Fiebre + émbolos pulmonares ¦ **Tricúspide** (derecha)
+| Fiebre en paciente con catéter de hemodiálisis o usuario de drogas IV ¦ **Tricúspide** (ahí está el catéter)
+## Manifestaciones embólicas e inmunológicas
+> Saber cuáles son embólicas y cuáles inmunológicas.
+| Embólicas (vasculares) ¦ Inmunológicas
+| SNC 20-40 %: hemiplejia, aneurismas micóticos, abscesos, ceguera súbita ¦ Riñón: glomerulonefritis, síndrome nefrótico e insuficiencia renal
+| Riñón (infartos renales), bazo (infarto, esplenomegalia) ¦ **Nódulos de Osler**: dolorosos, en pulpejos
+| Extremidades (gangrena de dedos), coronarias (angina, infarto) ¦ **Manchas de Roth**: hemorragias retinianas con centro pálido
+| Pulmones: émbolos sépticos en la derecha ¦ Factor reumatoide, artralgias
+| **Lesiones de Janeway**: máculas **indoloras** en palmas y plantas (émbolos sépticos), típicas de **S. aureus** ¦ —
+| Petequias (hasta 30 %), **hemorragias en astilla** ¦ —
+& Osler = Ouch :: Los nódulos de **O**sler duelen («Ouch»); Janeway no duele †
+~ Aneurisma micótico :: Dilatación anormal y debilitamiento de la pared de una arteria causado por una infección (émbolo séptico).
+## Diagnóstico: criterios de Duke (ESC 2023)
+> Mayores: el germen (hemocultivos) y la imagen (vegetación). La va a preguntar.
+| Mayores ¦ Menores
+| **Hemocultivos positivos** con germen típico en 2 cultivos separados (estreptococos orales, S. gallolyticus, HACEK, S. aureus, E. faecalis), o hemocultivos **persistentemente** positivos ¦ Predisposición (cardiopatía de alto o intermedio riesgo, drogas IV)
+| **Imagen positiva** (eco, TC cardiaca, PET/TC o SPECT/TC) con lesión valvular, perivalvular o en material protésico ¦ **Fiebre >38 °C**
+| — ¦ Fenómenos **vasculares** (embolias, infartos, abscesos, aneurismas micóticos, hemorragias, Janeway)
+| — ¦ Fenómenos **inmunológicos** (glomerulonefritis, Osler, Roth, factor reumatoide)
+| — ¦ Evidencia microbiológica que no cumple criterio mayor
+& CL + AVITO :: Mayores: **C**ultivo + **L**esión en eco. Menores: **A**ntecedentes (cardiopatía, drogas IV), **V**asculares, **I**nmunológicos, **T**emperatura ≥38 °C, **O**tro hemocultivo que no cumple mayor
+| Clasificación ¦ Requisitos
+| Definitiva ¦ 2 mayores, o 1 mayor + 3 menores, o 5 menores
+| Posible ¦ 1 mayor + 1-2 menores, o 3-4 menores
+| Rechazada ¦ No cumple; o hay otro diagnóstico firme
+- La ESC 2023 pide **reclasificar durante la evolución**: un caso posible puede volverse definitivo si la TC o el PET detectan lesiones nuevas.
+## Hemocultivos e imagen
+> Primero los cultivos (antes del antibiótico), luego la imagen escalonada.
+= Enfoque escalonado :: 1. Sospecha clínica (sepsis o fiebre sin causa + factor de riesgo) → 2. Hemocultivos: 3 sets (aerobio + anaerobio) de venopunciones periféricas separadas, antes de iniciar antibiótico → 3. Eco transtorácico → eco transesofágico → si los cultivos son negativos: serologías (Coxiella, Bartonella, Brucella, Legionella, Mycoplasma), PCR o secuenciación del tejido
+- **Transtorácico** es de cajón (primera imagen). **Transesofágico** en toda sospecha aunque el transtorácico sea positivo, salvo endocarditis derecha aislada bien vista.
+- Repetir el eco a los **5-7 días** si fue negativo y persiste la sospecha.
+- **TC cardiaca** (abscesos, pseudoaneurismas, fístulas), **PET/TC con 18F-FDG** (prótesis y dispositivos), TC/RM de cuerpo y cerebro (embolias a distancia; si ves a tu paciente completo puedes encontrar émbolos en otros lados).
+## Tratamiento antibiótico
+> El éxito depende de erradicar el microorganismo; la cirugía es complementaria.
+- **Fase hospitalaria:** antibiótico IV las primeras **2 semanas**; cirugía si está indicada; retirar cuerpos extraños infectados y drenar abscesos.
+- **Fase de consolidación:** completar el tratamiento (habitualmente **4-6 semanas** en total); en seleccionados, antibiótico IV ambulatorio u oral. La duración cuenta desde el primer día de antibiótico eficaz (o desde la cirugía si los cultivos de la válvula fueron positivos).
+| Situación ¦ Esquema empírico (adultos)
+| Válvula nativa o protésica tardía (>12 meses), comunitaria ¦ **Ampicilina 12 g/día** o ceftriaxona 4 g/día **+ (flu)cloxacilina 12 g/día + gentamicina 3 mg/kg/día** en una dosis
+| Protésica temprana (<12 meses) o asociada a cuidados de salud ¦ **Vancomicina 30 mg/kg/día** o daptomicina 10 mg/kg/día **+ gentamicina + rifampicina 900-1200 mg/día**
+! **Corrección:** en tus notas la rifampicina aparece en «900-1200 mg/dl»; la dosis es **900-1200 mg al día**.
+- Reglas: los aminoglucósidos **no** se indican en endocarditis estafilocócica de válvula nativa; la **rifampicina** solo con material extraño, 3-5 días después de un antibiótico eficaz; la **daptomicina** siempre a 10 mg/kg/día y combinada.
+- **Endocarditis team:** cardiólogo, cirujano cardiaco, infectólogo, microbiólogo, imagen, neurólogo… Las complicadas (IC, absceso, embolias, complicaciones neurológicas, prótesis, mala respuesta) van a un centro con cirugía cardiaca. **Mortalidad intrahospitalaria 15-30 %.**
+- Factores de mal pronóstico: edad avanzada, prótesis, diabetes, IC, insuficiencia renal, EVC, choque séptico, S. aureus, hongos y gramnegativos no HACEK.
+- En sospecha de endocarditis con dolor precordial en un joven con soplo: el **cateterismo diagnóstico está contraindicado** (riesgo de desprender la vegetación); se prefiere angio-TC coronaria.
+## Indicaciones de cirugía
+> No todas se operan, pero estas sí (signo rojo). Antibiótico y cirugía van a la par.
+| Razón ¦ Situación ¦ Cuándo
+| **Insuficiencia cardiaca** (la más frecuente) ¦ Insuficiencia u obstrucción valvular grave o fístula con **choque cardiogénico o edema pulmonar** ¦ **Emergencia (<24 h)**
+| Insuficiencia cardiaca ¦ Lo mismo con mala tolerancia hemodinámica ¦ Urgente (3-5 días)
+| Infección no controlada ¦ Absceso, pseudoaneurisma, fístula, vegetación que crece; hemocultivos persistentes pese a antibiótico; hongos o multirresistentes; prótesis con S. aureus o gramnegativos no HACEK ¦ Urgente
+| Prevención de embolias ¦ **Vegetación ≥10 mm + embolia** pese al antibiótico, o ≥10 mm + otra indicación ¦ Urgente (3-5 días)
+- Antes de operar: coronariografía o angio-TC coronaria según el riesgo; con vegetaciones aórticas se prefiere la **angio-TC** para no desprenderlas con el catéter.
+- **Causa más frecuente de muerte en endocarditis aguda:** insuficiencia cardiaca o choque cardiogénico.
+- **Endocarditis de dispositivo** (marcapasos/DAI, válvula tricúspide): **retirar todo el sistema**; revisar el tamaño de la vegetación y si está adherida al cable (riesgo de TEP). En tus notas: corte de **2 cm** para extraerlo por vía percutánea; más grande, quirúrgico.
+- Endocarditis «tranquila», sin embolias, con falla valvular severa: antibiótico y vigilar la evolución; pero normalmente llegan graves y necesitan antibiótico **y** cirugía.
+## Prevención y profilaxis
+> Aprende el **alto riesgo**: esos sí o sí reciben profilaxis.
+| Riesgo ¦ Quiénes ¦ Qué hacer
+| **Alto** ¦ **Endocarditis previa**; **prótesis** quirúrgica o transcatéter (TAVI) o cualquier material de reparación valvular; **cardiopatía congénita cianógena** no corregida o corregida con material protésico ¦ **Higiene + profilaxis antibiótica** en procedimientos dentales de riesgo (I)
+| Intermedio ¦ Cardiopatía reumática, valvulopatía degenerativa, anomalías valvulares congénitas (incluida **aorta bivalva**), marcapasos/DAI, miocardiopatía hipertrófica ¦ **Solo higiene**, sin profilaxis de rutina
+- Procedimientos dentales de alto riesgo: extracciones, cirugía oral, manipulación de encía o región periapical, perforación de mucosa oral. En procedimientos invasivos respiratorios, digestivos, genitourinarios, de piel o musculoesqueléticos puede considerarse (IIb). En trasplante cardiaco puede considerarse.
+| Situación ¦ Fármaco y dosis (adulto), dosis única 30-60 min antes ¦ Niño
+| Sin alergia ¦ **Amoxicilina o ampicilina 2 g VO o IV** ¦ 50 mg/kg
+| Sin alergia y sin vía oral ¦ Cefazolina o ceftriaxona 1 g IM/IV ¦ 50 mg/kg
+| Alergia a penicilina ¦ Cefalexina 2 g VO, azitromicina/claritromicina 500 mg VO o doxiciclina 100 mg VO ¦ Ajustado a peso
+! La **clindamicina ya no se recomienda** para profilaxis por riesgo de infección por C. difficile.
+- Medidas generales: cepillado dos veces al día, revisión dental 2 veces al año en alto riesgo, higiene de la piel, desinfectar heridas, no automedicarse, desalentar piercings y tatuajes, limitar catéteres; asepsia y profilaxis al implantar dispositivos (cubrir piel, enterococos y S. aureus).
+? Microorganismo más frecuente en endocarditis :: Staphylococcus aureus.
+? Endocarditis en usuario de drogas IV :: Válvula tricúspide; S. aureus.
+? Germen asociado a cáncer de colon :: Streptococcus gallolyticus (antes S. bovis).
+? Criterios mayores de Duke :: Hemocultivos positivos con germen típico y lesión en imagen (vegetación, absceso, etc.).
+? Endocarditis definitiva (Duke) :: 2 mayores, 1 mayor + 3 menores, o 5 menores.
+? Lesiones de Janeway :: Máculas indoloras en palmas y plantas, de origen embólico (S. aureus).
+? Nódulos de Osler :: Nódulos dolorosos en pulpejos, de origen inmunológico.
+? Manchas de Roth :: Hemorragias retinianas con centro pálido (inmunológicas).
+? Pacientes de alto riesgo para profilaxis :: Endocarditis previa, prótesis valvular (incluida TAVI o material de reparación) y cardiopatía congénita cianógena no corregida o corregida con material protésico.
+? Profilaxis dental de alto riesgo :: Amoxicilina o ampicilina 2 g VO/IV dosis única 30-60 min antes.
+? Esquema empírico de endocarditis protésica temprana :: Vancomicina 30 mg/kg/día + gentamicina + rifampicina 900-1200 mg/día.
+? Esquema empírico de válvula nativa comunitaria :: Ampicilina 12 g/día (o ceftriaxona) + (flu)cloxacilina 12 g/día + gentamicina 3 mg/kg/día.
+? Indicación quirúrgica más frecuente :: Insuficiencia cardiaca (emergencia <24 h si hay choque o edema pulmonar).
+? Endocarditis de marcapasos :: Retirar todo el dispositivo (cables incluidos).
+? ¿Por qué no hacer cateterismo diagnóstico en endocarditis aórtica? :: Riesgo de desprender la vegetación; se prefiere angio-TC coronaria.
+Q Hombre de 58 años con válvula aórtica bivalva, extracción de molar hace 5 semanas sin antibiótico; 3 semanas de fiebre vespertina de 38 °C, pérdida de peso, hemorragias en astilla, petequias conjuntivales, soplo diastólico nuevo en foco de Erb, esplenomegalia y lesiones maculares indoloras en palmas. ¿Qué pides primero? :: *Tres sets de hemocultivos antes de cualquier antibiótico :: Ecocardiograma transesofágico y empezar vancomicina :: Cateterismo cardiaco :: Colonoscopia || Fiebre + soplo nuevo + factor de riesgo + antecedente de procedimiento: hemocultivos (3 sets periféricos) antes del antibiótico.
+Q Mismo paciente: 3/3 hemocultivos con S. viridans y eco transtorácico con vegetación móvil de 12 mm en la válvula aórtica. Según Duke ESC 2023: :: *Endocarditis definitiva :: Endocarditis posible :: Endocarditis rechazada, falta ETE :: No se puede clasificar sin PET/TC || Hemocultivos con germen típico + vegetación en imagen = 2 mayores = definitiva.
+Q ¿Debió recibir profilaxis antes de la extracción dental un paciente con aorta bivalva? :: *No: es riesgo intermedio y solo requiere higiene :: Sí: toda valvulopatía requiere profilaxis :: Sí, porque la extracción manipula la encía :: No, la profilaxis dental ya no existe || La aorta bivalva es riesgo intermedio: solo higiene. La profilaxis es para alto riesgo.
+Q Las lesiones maculares indoloras en palmas de un paciente con endocarditis son: :: *Lesiones de Janeway, de origen embólico :: Nódulos de Osler, de origen inmunológico :: Manchas de Roth :: Petequias por trombocitopenia || Janeway = indoloras, embólicas; Osler = dolorosas, inmunológicas.
+Q Antes de conocer el resultado de hemocultivos en endocarditis de válvula nativa comunitaria, ¿qué tratamiento empírico corresponde? :: *Ampicilina o ceftriaxona + (flu)cloxacilina + gentamicina :: Esperar el cultivo una semana sin antibiótico :: Vancomicina + gentamicina + rifampicina :: Clindamicina oral || Nativa comunitaria: ampicilina (o ceftriaxona) + cloxacilina + gentamicina. Vancomicina + rifampicina es para protésica temprana.
+Q Paciente de 70 años con prótesis mitral colocada hace 5 meses, fiebre y hemocultivos con S. aureus resistente a meticilina. Esquema: :: *Vancomicina + gentamicina + rifampicina :: Amoxicilina sola :: Ampicilina + cloxacilina :: Ceftriaxona sola || Protésica temprana (<12 meses): vancomicina 30 mg/kg/día + gentamicina + rifampicina 900-1200 mg/día.
+Q Usuario de drogas IV con fiebre, hemocultivos con S. aureus y múltiples nódulos cavitados en ambos pulmones. ¿Qué válvula está afectada? :: *Tricúspide :: Mitral :: Aórtica :: Pulmonar || Endocarditis derecha (tricúspide) embolizando al pulmón: típica de drogas IV.
+Q Paciente con endocarditis aórtica por S. aureus que desarrolla edema agudo pulmonar y choque por insuficiencia aórtica grave. ¿Cuándo operar? :: *Emergencia, en menos de 24 horas :: Urgente en 3-5 días :: Al terminar 6 semanas de antibiótico :: No se opera, solo antibiótico || IC con choque o edema pulmonar es indicación de cirugía de emergencia (<24 h).
+Q Anciano con endocarditis por Streptococcus gallolyticus. ¿Qué estudio agregas? :: *Colonoscopia :: Endoscopia alta :: TC de cráneo :: Gammagrama óseo || S. gallolyticus (bovis) se asocia a cáncer de colon.
+
+# Parcial: Pericardio :: La bolsa que envuelve al corazón: cuando se inflama, cuando se llena de líquido y cuando se vuelve rígida (clase del Dr. Juan Carlos Plata Corona, 4 y 11 de noviembre).
+# Pericarditis aguda
+> Proceso inflamatorio de las capas parietal y visceral del pericardio, con o sin derrame. La causa más común es **viral** y el paciente típico es joven.
+## Pericardio y clasificación
+> El pericardio normal tiene poquito líquido que lubrica.
+- **Pericardio:** saco fibroseroso que recubre el corazón y el origen de los grandes vasos. **Fibroso** (capa externa gruesa) y **seroso** (mesotelio): capa parietal, cavidad pericárdica y capa visceral (epicardio, adherida al corazón).
+- Líquido pericárdico normal: **15-50 mL**.
+- El dolor viene de la inflamación de la capa que está inervada. **Corrección:** en tus notas dice «la visceral»; la que tiene inervación sensitiva (nervio frénico) es la **parietal**; la visceral es prácticamente insensible. †
+| Tipo ¦ Definición
+| Aguda ¦ Síntomas ≤4 semanas, primer episodio
+| Subaguda / incesante ¦ Síntomas >4 semanas y hasta 3 meses sin verdadera remisión (nunca se curó, solo bajaron los síntomas)
+| Crónica ¦ Persiste >3 meses
+| Recurrente ¦ Hubo remisión clínica y reaparece otro episodio (en general tras 4-6 semanas sin síntomas †)
+! **Corrección:** en tus notas la crónica dice «6 meses»; la diapositiva (ESC) dice **más de 3 meses**.
+## Etiología y fisiopatología
+> Viral casi siempre; las demás causas se buscan según el contexto.
+| Infecciosas ¦ No infecciosas
+| **Viral (la más común): Coxsackie B** ¦ Autoinmunes
+| Bacterianas: Staphylococcus, Streptococcus, M. tuberculosis ¦ Neoplásicas
+| Fúngicas (menos comunes) ¦ Urémicas / metabólicas
+| Parasitarias: toxoplasmosis ¦ Postinfarto, trauma o procedimientos, fármacos, radioterapia
+- **Idiopática:** sin causa específica (se asume viral).
+- Es una respuesta de **inmunidad innata** al principio: NF-κB → precursores de IL-1β, IL-6 y TNF-α; el **inflamasoma NLRP3** activa la IL-1β (por eso funcionan la colchicina y los anti-IL-1).
+## Cuadro clínico
+> Dolor torácico pleurítico que mejora al sentarse e inclinarse hacia adelante.
+- **Dolor pericárdico retroesternal**, agudo y **pleurítico**: aumenta con la inspiración, la tos y el decúbito; **disminuye sentado e inclinado hacia adelante**; irradia al hombro o cuello (más del lado izquierdo, al trapecio †).
+- Ser **joven** y que el dolor empeore al jalar aire ayuda a descartar infarto.
+- Otras: disnea, taquipnea, tos no productiva, fiebre intermitente de bajo grado, malestar general, palpitaciones.
+- **Roce (frote) pericárdico** por fricción: 85-90 % de los casos; sonido superficial y áspero, como frotar cuero; puede desaparecer si hay derrame importante.
+## Diagnóstico
+> El cuadrito lo va a preguntar: dolor + 2 de 4.
+- Clínica + exploración + **ECG** + **ecocardiograma transtorácico** (generalmente normal; ayuda a ver derrame) + laboratorio (troponinas, marcadores de inflamación).
+| Criterios (se necesitan 2 de 4) †
+| 1. Dolor torácico pleurítico típico (retroesternal)
+| 2. **Roce pericárdico**
+| 3. **Elevación difusa del ST** y/o **depresión del PR**
+| 4. **Derrame pericárdico** nuevo o que empeora
+! En tus notas: dolor pleurítico retroesternal **+ 2 o más** de los otros. La ESC lo cuenta como **2 de los 4** (el dolor es uno de ellos). †
+- Apoyo: **PCR elevada** (importante), leucocitosis y VSG elevada. Rx de tórax: silueta alargada solo si hay derrame.
+- **Troponinas elevadas** = el miocardio también está afectado (**miopericarditis** o perimiocarditis).
+- Según la sospecha: BUN, creatinina y electrolitos (urémica); ANA y factor reumatoide (autoinmune); análisis del líquido (purulenta, maligna o tuberculosa).
+## ECG en pericarditis
+> No todos los pacientes pasan por las 4 etapas.
+= Evolución clásica del ECG :: 1. ST elevado cóncavo («en bandera») en todas o casi todas las derivaciones, excepto aVR y V1, + PR deprimido → 2. ST vuelve a la normalidad (~1 semana) → 3. Inversión de la onda T → 4. Normalización en semanas o meses
+- **Depresión del segmento PR** (en aVR el PR está elevado †).
+- **Diferencia con el infarto:** en el infarto el ST se eleva en un territorio con imagen en espejo y después aparecen **ondas Q patológicas** (ya hizo cicatriz); en la pericarditis es difuso y sin Q.
+## Tratamiento
+> Aprende el tratamiento (lo que venía en verde).
+| Línea ¦ Esquema
+| 1ª línea ¦ **Aspirina 750-1000 mg c/8 h** o **ibuprofeno 600-800 mg c/8 h** + **colchicina 0.5 mg c/12 h** (c/24 h si pesa <70 kg o hay insuficiencia renal severa) + protección gástrica (omeprazol)
+| Duración ¦ Aspirina/AINE **1-2 semanas** con reducción gradual; colchicina **más tiempo** (3 meses en la aguda †; 3-6 meses según tu clase)
+| Recurrente ¦ **Indometacina 25-50 mg c/8 h**
+| Sin respuesta ¦ Agregar **corticoesteroide** a dosis bajas o moderadas: **prednisona 0.2-0.5 mg/kg/día** con reducción lenta
+| Incesante o recurrente pese a lo anterior ¦ **Anti-IL-1**: **anakinra** 1-2 mg/kg/día (hasta 100 mg/día) por 6-12 meses o **rilonacept** 320 mg una vez y luego 160 mg a la semana
+= Algoritmo ESC :: Restricción del ejercicio + aspirina o AINE + colchicina (Clase I) → si responde: reducción de AINE/colchicina en 3-6 meses → si es incesante o recurrente: corticoesteroides a dosis moderadas + colchicina, o triple terapia (IIa) → si sigue: antagonistas de IL-1 (anakinra o rilonacept, Clase I)
+- **Restricción del ejercicio** hasta que se resuelva (en atletas al menos 3 meses †).
+- Si el AINE no funciona → indometacina → corticoesteroides → monoclonal.
+? Causa más común de pericarditis aguda :: Viral (Coxsackie B).
+? Criterios diagnósticos de pericarditis :: 2 de 4: dolor pleurítico típico, roce pericárdico, ST elevado difuso/PR deprimido, derrame nuevo o que empeora.
+? Postura que alivia el dolor pericárdico :: Sentado e inclinado hacia adelante.
+? ECG de pericarditis aguda :: ST elevado cóncavo difuso (excepto aVR y V1) y PR deprimido.
+? Diferencia ECG pericarditis vs infarto :: Infarto: ST en un territorio, imagen en espejo y ondas Q; pericarditis: difuso, sin Q.
+? Tratamiento de primera línea de pericarditis :: Aspirina o ibuprofeno + colchicina + protector gástrico.
+? Dosis de colchicina en pericarditis :: 0.5 mg c/12 h (c/24 h si <70 kg o insuficiencia renal severa).
+? Pericarditis con troponinas elevadas :: Miopericarditis (afectación miocárdica).
+? Pericarditis recurrente refractaria a colchicina y esteroides :: Anti-IL-1: anakinra o rilonacept.
+? Clasificación temporal de pericarditis :: Aguda ≤4 sem; incesante >4 sem a 3 meses sin remisión; crónica >3 meses; recurrente tras remisión.
+Q Hombre de 24 años con cuadro gripal hace 10 días; ahora dolor torácico punzante que empeora al inspirar y acostarse y mejora al inclinarse hacia adelante. ECG con elevación cóncava del ST en casi todas las derivaciones y PR deprimido. Tratamiento: :: *Ibuprofeno + colchicina + protector gástrico :: Trombólisis :: Prednisona 1 mg/kg como primera línea :: Cateterismo urgente || Pericarditis aguda viral: AINE o aspirina + colchicina (primera línea); los esteroides quedan para la falta de respuesta.
+Q Paciente con pericarditis aguda que pesa 62 kg. ¿Dosis de colchicina? :: *0.5 mg cada 24 h :: 0.5 mg cada 12 h :: 1 mg cada 8 h :: 2 mg dosis única || Con menos de 70 kg (o insuficiencia renal severa) se da cada 24 h.
+Q ¿Qué hallazgo apoya infarto en vez de pericarditis? :: *Elevación del ST en un territorio con imagen en espejo y ondas Q :: PR deprimido :: Elevación difusa del ST excepto aVR :: Dolor que mejora al inclinarse || El infarto es territorial, con espejo y deja ondas Q por necrosis.
+Q Paciente con pericarditis y troponina I elevada. Interpretación: :: *Miopericarditis: también hay daño miocárdico :: Infarto seguro :: Taponamiento :: Pericarditis constrictiva || La troponina elevada en pericarditis indica afectación del miocardio.
+Q Pericarditis que recurre a pesar de AINE, colchicina y prednisona. Siguiente paso: :: *Anakinra (antagonista de IL-1) :: Pericardiectomía inmediata :: Suspender todo :: Antibiótico empírico || En la incesante o recurrente refractaria se usan anti-IL-1 (anakinra o rilonacept).
+
+# Derrame pericárdico y taponamiento
+> Acumulación anormal de líquido en la cavidad pericárdica. Lo grave no es cuánto, sino **qué tan rápido** se acumuló: hay gente con 2-3 L y está bien porque fue progresivo, y otros con poco están muy mal porque fue rápido.
+## Derrame pericárdico
+> Etiología: inflamación o menor reabsorción del líquido.
+- Causas: pericarditis, **neoplasias** (pulmón, mama, linfomas y leucemias), radioterapia, hipotiroidismo, uremia, hipertensión pulmonar, trauma o hemopericardio, posquirúrgico o procedimiento cardiaco.
+- **Clínica:** depende de la velocidad. Los pequeños no dan síntomas; si aumenta: disnea, presión torácica, fatiga, intolerancia al ejercicio. Escaso: sin síntomas; lento: puede progresar a taponamiento; rápido: taponamiento agudo y muerte casi inmediata.
+- **ECG:** puede ser normal; en derrames grandes, **alternancia eléctrica** (el corazón «flota» y cada latido llega con distinta energía a los electrodos).
+- **Rx de tórax:** silueta cardiaca alargada, pérdida de los bordes normales; derrame importante = **signo de la garrafa**. No se puede asegurar si la cardiomegalia es por derrame o por dilatación de cavidades.
+- **Ecocardiograma transtorácico:** el más usado y eficaz; diferencia derrame de dilatación y mide cuánto hay. El reporte debe decir **dónde** está el derrame aunque sea chico: sobre la AD compromete mucho porque no se puede llenar bien.
+| Tamaño (eco, diástole) ¦ Separación ¦ Volumen aproximado
+| Leve ¦ <10 mm ¦ ~300 mL
+| Moderado ¦ 10-20 mm ¦ ~500 mL
+| Grande ¦ >20 mm ¦ >700 mL (en tus notas: más de 1 L)
+! El tamaño **no indica** taponamiento: el taponamiento es **clínico** (y por eco, colapso de cavidades).
+## Taponamiento cardiaco: fisiopatología
+> Emergencia hemodinámica: el líquido comprime las cavidades y ya no se llenan.
+= Cómo se produce :: Acumulación de líquido → ↑ presión intrapericárdica → compresión de AD y VD → ↓ retorno venoso y precarga → en la inspiración el tabique se desplaza hacia el VI → ↓ llenado diastólico → ↓ volumen sistólico → ↓ gasto cardiaco → presiones diastólicas igualadas en las 4 cámaras → hipotensión y choque
+- El **lado derecho** se afecta más: es más delgado y maneja presiones más bajas.
+- Etiología más frecuente: **neoplasias**, iatrogenia o trauma, pericarditis purulenta o amebiana, **tuberculosis** (en países en desarrollo). Menos frecuentes: autoinmunes (lupus, esclerodermia, AR), IAM con ruptura, **disección aórtica**, uremia, infección bacteriana.
+- Taponamiento crónico con 2-3 L: piensa en **neoplasia**.
+## Clínica y diagnóstico del taponamiento
+> Triada de Beck + pulso paradójico + reacción adrenérgica.
+& Triada de Beck :: **Hipotensión**, **ingurgitación yugular** y **ruidos cardiacos apagados** †
+- **Pulso paradójico:** caída de la PA sistólica **>10 mmHg en la inspiración** (el VD se llena más, empuja el tabique hacia el VI y baja el volumen sistólico izquierdo).
+- **Reacción adrenérgica:** taquicardia, diaforesis, palidez, oliguria.
+- Diagnóstico: hipertensión venosa + hipotensión arterial + pulso paradójico + reacción adrenérgica; Rx con **signo de la garrafa**; ECG con **alternancia eléctrica** (ningún hallazgo electrocardiográfico aislado confirma el diagnóstico).
+- **Ecocardiograma transtorácico = estándar de oro:** derrame + **colapso de la AD en sístole** y **colapso del VD en diástole**; el colapso de la AI tiene **98 % de especificidad**; colapso del VI es raro. **Vena cava inferior dilatada** (sin colapso inspiratorio †).
+! **Corrección:** en tus notas el **signo de Kussmaul** aparece como «la forma visible del pulso paradójico». No es lo mismo: **Kussmaul** = la presión venosa yugular **sube** (o no baja) en la inspiración; es típico de la **pericarditis constrictiva**, raro en el taponamiento. El **pulso paradójico** es la caída de la PA sistólica >10 mmHg al inspirar y es lo típico del taponamiento. †
+## Pericardiocentesis y análisis del líquido
+> Tratamiento del taponamiento: sacar el líquido.
+- **Pericardiocentesis** guiada por ecocardiografía o fluoroscopia; hasta el **60 %** de los casos se resuelve con la punción.
+- **Técnica subxifoidea:** lidocaína 20-50 mg; aguja larga calibre 16-18 de bisel corto conectada a jeringa de 50 cc y llave de tres vías; la aguja entra por **debajo y 2 cm a la izquierda del apéndice xifoides**, con ángulo de **30-45°**, dirigida hacia el hombro izquierdo †.
+| Análisis ¦ Qué buscar
+| Macroscópico ¦ Turbio o purulento (infección), **hemorrágico** (maligno, trauma), claro/seroso
+| Citología ¦ Recuento de leucocitos, neutrófilos y linfocitos, células malignas
+| Bioquímica ¦ Glucosa (baja si es purulenta), proteínas, LDH
+| Microbiología ¦ Gram, cultivos, estudios para TB: PCR, BAAR y **ADA elevada**
+- Tus notas: con sangre = maligno; claro = pericarditis que hizo derrame; lechoso = infección (o quilopericardio †); amarillo = urémico.
+? Qué determina la gravedad de un derrame pericárdico :: La velocidad de acumulación (más que el volumen).
+? Triada de Beck :: Hipotensión, ingurgitación yugular y ruidos cardiacos apagados.
+? Pulso paradójico :: Caída de la PA sistólica >10 mmHg en la inspiración.
+? Alternancia eléctrica :: Cambio de amplitud del QRS latido a latido porque el corazón «flota» en el derrame.
+? Signo de la garrafa :: Silueta cardiaca agrandada en forma de garrafa por derrame importante.
+? Hallazgos ecocardiográficos de taponamiento :: Colapso de AD en sístole, colapso de VD en diástole (AI muy específica), vena cava dilatada.
+? Signo de Kussmaul :: La presión venosa yugular sube en la inspiración; típico de pericarditis constrictiva.
+? Tamaños de derrame por eco :: Leve <10 mm, moderado 10-20 mm, grande >20 mm.
+? Causa más frecuente de taponamiento :: Neoplasias.
+? Líquido pericárdico con ADA elevada :: Tuberculosis.
+? Punto de punción de la pericardiocentesis :: Subxifoidea: debajo y 2 cm a la izquierda del xifoides, 30-45°.
+Q Mujer de 58 años con cáncer de mama; disnea progresiva, PA 85/60, ingurgitación yugular, ruidos cardiacos apagados y caída de 18 mmHg de la sistólica al inspirar. ECG con alternancia eléctrica. Conducta inmediata: :: *Pericardiocentesis guiada por eco :: Furosemida IV :: Nitroglicerina IV :: Trombólisis || Triada de Beck + pulso paradójico + alternancia: taponamiento; se drena el líquido.
+Q En el ecocardiograma, ¿qué hallazgo apoya taponamiento? :: *Colapso diastólico del VD :: Derrame de 8 mm sin colapso de cavidades :: FEVI 35 % :: Hipertrofia concéntrica || El colapso de AD en sístole y del VD en diástole traducen presión pericárdica mayor que la de las cavidades.
+Q Paciente con derrame pericárdico de 2.5 L, PA normal y sin disnea importante. Explicación: :: *Se acumuló lentamente y el pericardio se distendió :: El derrame es de tipo urémico :: No es derrame, es dilatación :: El ECG debe tener alternancia || Lo que define la tolerancia es la velocidad de acumulación, no el volumen.
+Q Líquido pericárdico hemorrágico en un paciente con taponamiento sin trauma. ¿Qué sospechas primero? :: *Neoplasia :: Uremia :: Hipotiroidismo :: Pericarditis viral simple || El líquido con sangre orienta a malignidad.
+
+# Pericarditis constrictiva
+> Inflamación crónica que deja el pericardio engrosado, fibrótico y a veces calcificado: pierde elasticidad y aprieta a ambos ventrículos. Es muy rara; el doctor dijo que aquí no la pregunta, pero sí en el ENARM.
+## Fisiopatología
+> El llenado diastólico queda limitado por una «tela» rígida.
+- **VD:** menor distensibilidad diastólica → más presión de llenado de VD y AD → presión venosa sistémica alta: **ingurgitación yugular, pulso paradójico, hepatomegalia, ascitis, edema**.
+- **VI:** hipertensión telediastólica → hipertensión venocapilar pulmonar → disnea; menor volumen sistólico → menos gasto y PA → respuesta adrenérgica (taquicardia y resistencias altas).
+- En diástole las curvas de presión de las cavidades **se igualan** porque el pericardio está presionando.
+## Clínica
+> Domina la congestión derecha.
+- **Hipertensión venosa sistémica:** ingurgitación yugular y **signo de Kussmaul**, edema de miembros inferiores, **ascitis**, **hepatomegalia congestiva (70 %)**, derrame pleural derecho o bilateral (60 %).
+- **Hipertensión venocapilar:** disnea de esfuerzo progresiva → ortopnea.
+- **Generales:** astenia, hiporexia, adinamia, desnutrición crónica.
+- **Knock pericárdico:** ruido diastólico temprano (llenado rápido que se frena de golpe por el pericardio rígido); **más precoz que un S3**; se oye mejor en el borde esternal izquierdo.
+## Diagnóstico
+> Eco, TAC, RM y cateterismo: interdependencia ventricular y raíz cuadrada.
+- **Ecocardiograma:** **septal bounce** (movimiento brusco del tabique hacia la izquierda en la inspiración = interdependencia ventricular), **vena cava inferior dilatada**.
+- **TAC:** engrosamiento pericárdico y **calcificaciones**, VCI dilatada, deformación del VD.
+- **RM:** la técnica **más sensible** (grosor y morfología del pericardio).
+- **Rx de tórax:** **calcificación pericárdica** (si se ve el pericardio es que ya tiene densidad de hueso o calcio).
+- **Cateterismo:** **signo de la raíz cuadrada** («dip and plateau»): caída rápida inicial de la presión ventricular y meseta; presiones telediastólicas **igualadas**; discordancia respiratoria ventricular.
+- La curva en raíz cuadrada aparece en **pericarditis constrictiva** y en **miocardiopatía restrictiva**: lo que las diferencia es el contexto clínico.
+| Categoría ¦ Pericarditis constrictiva ¦ Miocardiopatía restrictiva
+| Sitio del problema ¦ Pericardio fibrosado / rígido ¦ Miocardio con menor distensibilidad
+| Distensibilidad ¦ Limitación externa, miocardio conservado ¦ Rigidez intrínseca, miocardio anormal
+| Septal bounce ¦ Presente, característico ¦ Generalmente ausente
+| Dip and plateau ¦ Presente ¦ Puede o no presentarse
+| Signo de Kussmaul ¦ Presente ¦ Puede o no presentarse
+| Annulus reversus ¦ Característico ¦ Ausente
+| Relajación miocárdica ¦ Relativamente conservada ¦ Alterada
+| Tratamiento ¦ Pericardiectomía si es crónica; AINE si es transitoria o inflamatoria ¦ Tratar la causa y la insuficiencia cardiaca
+## Tratamiento
+> Si hay inflamación activa, antiinflamatorio; si es crónica, cirugía.
+- **Inflamación activa / constricción transitoria:** antiinflamatorio por 3-6 meses.
+- **Constricción crónica persistente:** **pericardiectomía** (se quita el pericardio para que el corazón se expanda). Mortalidad **11 %**; **90 %** mejora sintomáticamente; **50 %** queda completamente asintomático; sobrevida a 5 años **74-84 %**.
+? Signo de la raíz cuadrada :: Curva «dip and plateau» en el cateterismo: pericarditis constrictiva (o miocardiopatía restrictiva).
+? Knock pericárdico :: Ruido diastólico temprano, más precoz que un S3: pericarditis constrictiva.
+? Septal bounce :: Movimiento brusco del tabique hacia la izquierda en la inspiración (interdependencia ventricular).
+? Estudio más sensible para pericarditis constrictiva :: Resonancia magnética.
+? Tratamiento definitivo de constrictiva crónica :: Pericardiectomía.
+? Hallazgo en Rx de tórax de constrictiva :: Calcificación pericárdica.
+Q Hombre de 55 años con antecedente de tuberculosis; ascitis, hepatomegalia, edema, yugulares que se ingurgitan más al inspirar y un ruido diastólico temprano. Rx con calcificación pericárdica. Tratamiento definitivo: :: *Pericardiectomía :: Pericardiocentesis :: Colchicina indefinida :: Trasplante cardiaco || Constrictiva crónica (Kussmaul, knock, calcificación): el definitivo es quitar el pericardio.
+Q ¿Qué hallazgo distingue mejor la pericarditis constrictiva de la miocardiopatía restrictiva? :: *Septal bounce en el eco :: Curva en raíz cuadrada :: Disnea :: Edema de miembros inferiores || La raíz cuadrada puede estar en ambas; el septal bounce y el annulus reversus son característicos de la constrictiva.
+
+# Parcial: Presión, aorta y pulmón :: Hipertensión arterial y sus crisis, la aorta que se dilata o se rompe, y el trombo que tapa la arteria pulmonar.
+# Hipertensión arterial
+> Enfermedad crónica por elevación persistente de la presión arterial; uno de los principales factores de riesgo modificables para enfermedad cardiovascular, cerebrovascular y renal (clase del 11 de noviembre; las diapositivas de esta clase venían rotas en el PDF).
+## Definición y clasificación
+> ESC 2024: tres categorías en consultorio.
+| Categoría (ESC 2024) ¦ PA en consultorio
+| No elevada ¦ PAS <120 y PAD <70 mmHg
+| Elevada ¦ PAS 120-139 o PAD 70-89 mmHg
+| Hipertensión ¦ PAS ≥140 o PAD ≥90 mmHg
+- **140/90 en consultorio** es el corte de hipertensión (lo va a preguntar). Entre 120/80 y 140/90 está «empezando a ser hipertenso»: hay que hacer maniobras para que no llegue a grado 1.
+- Puede ser **sistólica o diastólica aislada**. Si la sistólica y la diastólica caen en grados distintos, se deja el **grado más alto** (p. ej. S grado 1 / D grado 3 → grado 3).
+| Grado † ¦ PAS ¦ PAD
+| Grado 1 ¦ 140-159 ¦ 90-99
+| Grado 2 ¦ 160-179 ¦ 100-109
+| Grado 3 ¦ ≥180 ¦ ≥110
+- **Hipertensión resistente:** **>140/90 pese a 3 fármacos** (incluyendo un diurético) a dosis altas, con buena adherencia.
+- Paciente que de noche no baja la presión (**sin descenso nocturno**) → piensa en **apnea del sueño**.
+% 140/90 mmHg :: Corte de hipertensión en consultorio
+% <130/80 mmHg :: Meta ideal con tratamiento (si no se logra, al menos <140/90)
+## Etiología
+> Primaria (esencial) en ~90 %; secundaria más frecuente en la hipertensión resistente.
+- **Primaria o esencial (~90 %):** multifactorial (genética, ambiente, metabolismo, neurohormonas, vasos); muy frecuente con la edad. Mecanismos: ↑ volumen (hiporreninémica), ↑ resistencias (hiperreninémica), ↑ gasto cardiaco (normorreninémica).
+- **Secundaria:** menos casos pero más frecuente en la resistente.
+| Grupo ¦ Causas
+| Nefrógena (**la más frecuente**) ¦ Enfermedad renal crónica o aguda (parenquimatosa): glomerulonefritis, nefropatía diabética o hipertensiva, pielonefritis crónica
+| Renovascular ¦ Estenosis de arteria renal, arteritis de Takayasu, obstrucción ateromatosa
+| Endocrina ¦ Hipercortisolismo, feocromocitoma, aldosteronismo primario, anticonceptivos
+| Otras ¦ **Apnea obstructiva del sueño (2ª causa más frecuente)**, coartación aórtica, estrés agudo (quemaduras, posoperatorio), embarazo
+- **Fármacos y sustancias:** a un paciente joven hipertenso pregúntale qué toma: AINE, glucocorticoides, bebidas energéticas, alcohol, drogas, antidepresivos, esteroides anabolizantes.
+- **¿A quién estudiar?** Joven → buscar causa secundaria (apnea, ERC, coartación). Paciente de 80 años que fumó toda su vida con ERC → no estudiar.
+## Causas secundarias que hay que reconocer
+> Tres cuadros típicos de examen.
+- **Coartación de aorta:** joven con **soplo sistólico interescapular** y presión alta en los brazos. Si la PA sistólica entre brazos y piernas difiere **más de 20 mmHg**, revisa que no esté coartado. Como suele ser después de la subclavia izquierda, **ambos brazos hipertensos y piernas hipotensas**.
+- **Estenosis de arteria renal (rara):** mujer joven con hipertensión secundaria marcada y **soplo abdominal** → **displasia fibromuscular** (crece la íntima y obstruye la arteria). El riñón «ve» hipoperfusión, activa el SRAA, retiene sodio y agua. Tratamiento: **stent** (angioplastia †).
+- Varón con soplo abdominal y **dislipidemia** → placa de **ateroma** en la arteria renal (hipertensión renovascular).
+- **Hipoxemia crónica** (EPOC): hematocrito alto.
+- Hipertensión «refractaria» por **arterias calcificadas y rígidas** (humeral): el manguito no las comprime y la lectura sale falsamente alta (pseudohipertensión †).
+## Daño a órgano blanco: hipertrofia del VI
+> Lo va a preguntar: criterios de voltaje.
+- **HVI en ECG:** R altas en V4-V6 y S profundas en V1-V3.
+| Criterio † ¦ Cómo se calcula ¦ Positivo
+| **Sokolow-Lyon** ¦ S de V1 + R de V5 o V6 ¦ ≥35 mm
+| **Cornell** ¦ R de aVL + S de V3 ¦ >28 mm en hombres, >20 mm en mujeres
+- Órganos blanco: corazón (HVI, dilatación de AI y VI, FA, cardiopatía isquémica, IC diastólica), cerebro (lesiones de sustancia blanca, microinfartos, atrofia, deterioro cognitivo, ictus), riñón (hiperfiltración, glomeruloesclerosis, albuminuria, ↓ TFG), ojos (retinopatía), grandes arterias (aterosclerosis, rigidez) y microcirculación.
+## Tratamiento
+> Apréndetelas: quién recibe fármaco y con qué se empieza.
+- **≥140/90: tratamiento farmacológico a todos.**
+- **120-139 / 70-89:** cambios de estilo de vida por **3 meses**; si el paciente tiene alto riesgo cardiovascular (o daño a órgano blanco, DM, ERC †), se agrega fármaco.
+- Meta: **<130/80** (ESC 2024: PAS 120-129 si se tolera †); si no se logra, al menos <140/90.
+= Escalones del tratamiento :: Paso 1: combinación de 2 fármacos en una sola tableta (IECA o ARA II + calcioantagonista dihidropiridínico o diurético tipo tiazida) por 3 meses → Paso 2: triple combinación (IECA/ARA II + calcioantagonista + clortalidona) → Paso 3: si con 3 fármacos sigue hipertenso, agregar espironolactona 25-50 mg/día (vigilar TFG, potasio y lesión renal aguda)
+- **Calcioantagonistas dihidropiridínicos** (dar estos de inicio): nifedipino, amlodipino, lercanidipino/cilnidipino.
+- **No dihidropiridínicos** (no se dan de inicio para hipertensión esencial): verapamilo y diltiazem.
+- Diurético **tipo tiazida** (clortalidona, indapamida) o hidroclorotiazida.
+- **Una sola tableta** con varios medicamentos = mejor adherencia. Antes de escalar: revisar adherencia e interacciones (AINE, esteroides, antidepresivos).
+- **Espironolactona** inactiva el SRAA: buena como 4º fármaco en la resistente.
+- **Betabloqueadores:** bajan FC y contractilidad; si los das para hipertensión, escoge uno con efecto hipotensor: **labetalol, nebivolol, carvedilol**. Se eligen por comorbilidad: angina crónica (o verapamilo/diltiazem vigilando FC, o nitratos), IC, FA.
+- **Propranolol:** justificado en la **crisis tirotóxica**. **Corrección:** en tus notas dice «hipotiroidismo»; es en **hipertiroidismo / tormenta tiroidea**. †
+- **Hipotensión ortostática:** más frecuente en adultos mayores y por fármacos (alfabloqueadores, diuréticos, vasodilatadores †).
+? Corte de hipertensión en consultorio :: ≥140/90 mmHg.
+? Categoría «elevada» (ESC 2024) :: PAS 120-139 o PAD 70-89 mmHg.
+? Causa más frecuente de hipertensión secundaria :: Enfermedad renal parenquimatosa.
+? Segunda causa de hipertensión secundaria (tus notas) :: Apnea obstructiva del sueño.
+? Hipertensión resistente :: ≥140/90 pese a 3 fármacos incluyendo un diurético a dosis óptimas.
+? Joven con soplo interescapular y PA alta en brazos :: Coartación de aorta (diferencia brazos-piernas >20 mmHg).
+? Mujer joven con hipertensión marcada y soplo abdominal :: Estenosis de arteria renal por displasia fibromuscular.
+? Criterio de Sokolow-Lyon :: S de V1 + R de V5 o V6 ≥35 mm.
+? Tratamiento inicial de hipertensión :: Dos fármacos en una tableta: IECA/ARA II + calcioantagonista dihidropiridínico o diurético tipo tiazida.
+? 4º fármaco en hipertensión resistente :: Espironolactona 25-50 mg/día.
+? Calcioantagonistas que no se dan de inicio en hipertensión esencial :: No dihidropiridínicos: verapamilo y diltiazem.
+? Betabloqueadores con efecto hipotensor :: Labetalol, nebivolol, carvedilol.
+? Hipertensión sin descenso nocturno :: Pensar en apnea obstructiva del sueño.
+Q Hombre de 22 años con PA 168/98 en el brazo derecho, pulsos femorales débiles y soplo sistólico interescapular. Diagnóstico más probable: :: *Coartación de aorta :: Hipertensión esencial :: Feocromocitoma :: Estenosis de arteria renal por ateroma || Joven, soplo interescapular, hipertensión en brazos y pulsos débiles en piernas = coartación.
+Q Mujer de 28 años con hipertensión de difícil control y soplo abdominal paraumbilical. Causa más probable: :: *Displasia fibromuscular de la arteria renal :: Aldosteronismo primario :: Coartación de aorta :: Apnea del sueño || Mujer joven + soplo abdominal + hipertensión marcada = estenosis de arteria renal por displasia fibromuscular; el riñón activa el SRAA.
+Q Paciente con PA 150/112 mmHg. ¿Qué grado tiene? :: *Grado 3 :: Grado 1 :: Grado 2 :: Elevada || La sistólica es grado 1 pero la diastólica (≥110) es grado 3: se deja el grado más alto.
+Q Paciente hipertenso con amlodipino, losartán y clortalidona a dosis óptimas, buena adherencia y PA 152/94. Siguiente fármaco: :: *Espironolactona :: Verapamilo :: Atenolol :: Hidralazina como primera opción || Con 3 fármacos incluido diurético = resistente; el 4º es espironolactona (vigilar K y TFG).
+Q Paciente de 45 años con PA 146/92 confirmada. ¿Cómo inicias? :: *Combinación de dos fármacos en una sola tableta :: Solo cambios de estilo de vida por 1 año :: Verapamilo en monoterapia :: Esperar a que llegue a 160/100 || ≥140/90 = fármaco a todos; se inicia con combinación (IECA/ARA II + calcioantagonista o tiazida) en una tableta.
+Q Hipertenso que roncas fuertemente, con somnolencia diurna y sin descenso nocturno de la PA en el MAPA. Causa secundaria que debes buscar: :: *Apnea obstructiva del sueño :: Feocromocitoma :: Coartación de aorta :: Hipotiroidismo || La falta de descenso nocturno y los ronquidos orientan a apnea obstructiva del sueño.
+
+# Urgencia y emergencia hipertensiva
+> Lo que decide la urgencia **es el órgano**, no el número (clase del 12 de noviembre).
+## Hipertensión severa (antes «urgencia hipertensiva»)
+> Antes la palabra «urgencia» empujaba a bajar la presión rápido; hoy se maneja con calma.
+- **AHA/ACC 2025:** «hipertensión severa» = **PA >180/120 mmHg sin daño agudo a órgano blanco**. En tus notas aparece «>180/90»; el corte es 180/120 (ESC: ≥180/110). †
+- La **ESC 2024** conserva el término «urgencia hipertensiva» (misma entidad, manejo oral y ambulatorio) y pide descartar emergencia con PA ≥180/110.
+- Se maneja **ambulatoriamente**, con fármacos **orales** y **descenso gradual** (horas a días); seguimiento cercano.
+- El cerebro **se adapta** a la presión que alguien tiene normalmente: si bajas de golpe a un hipertenso crónico, hipoperfundes el cerebro.
+! **No** se usan las cápsulas de nifedipino de acción rápida sublingual (picadas bajo la lengua): bajan la presión de golpe y causan isquemia cerebral.
+- La mayoría de las «urgencias» eran pacientes con hipertensión crónica descontrolada (mala adherencia).
+- Fármacos orales para aprender (dosis y qué hacen): **captopril, clortalidona, amlodipino**; también IECA, ARA II, calcioantagonistas, tiazidas, betabloqueadores, espironolactona, **prazosina, hidralazina**. El efecto ideal se cumple en 2-3 semanas.
+## Emergencia hipertensiva
+> PA alta **con daño agudo a órgano blanco**: se maneja en UCI con fármacos IV.
+| Criterio ¦ Urgencia (hipertensión severa) ¦ Emergencia hipertensiva
+| PA ¦ >180/120 (AHA) · ≥180/110 (ESC) ¦ >180/120 (a veces menor)
+| Daño agudo a órgano ¦ **Ausente** ¦ **Presente o en progresión**
+| Síntomas ¦ Ninguno o inespecíficos (cefalea leve, ansiedad) ¦ Neurológicos, cardiacos, renales, visuales
+| Lugar ¦ Consultorio, alta con seguimiento ¦ **UCI** con monitoreo continuo
+| Vía ¦ Oral ¦ **IV** titulable
+| Velocidad ¦ Gradual: horas a días ¦ Escalonada: minutos a horas
+- Daños agudos: encefalopatía, EVC isquémico o hemorrágico, síndrome coronario agudo, edema agudo pulmonar, **disección aórtica**, lesión renal aguda, retinopatía grave, eclampsia †.
+- ECG en isquemia (tus notas): **onda T = isquemia, ST = lesión, Q = necrosis**. **Corrección:** en tus notas aparece «T: lesión, ST: isquemia»; lo clásico es T isquemia, ST lesión, Q necrosis. †
+- Meta general †: bajar la PA media **no más de 25 % en la primera hora**, luego a 160/100 en 2-6 h y a la normalidad en 24-48 h (excepto disección, eclampsia y feocromocitoma, que se bajan más rápido).
+## Situaciones especiales
+> Disección, EVC y coartación.
+- **Disección aórtica:** **betabloqueador antes del vasodilatador**. El vasodilatador solo causa **taquicardia refleja** (más estrés en la pared); primero el beta baja la FC y luego el vasodilatador. Meta †: PAS ≤120 mmHg y FC ≤60 lpm en minutos.
+- **EVC isquémico con trombólisis:** la **hipertensión es contraindicación** de trombólisis hasta controlarla (riesgo de sangrado cerebral). Meta †: <185/110 antes y <180/105 después de trombolizar.
+- **Coartación:** después de la subclavia izquierda → ambos brazos hipertensos y miembros inferiores hipotensos.
+? Qué decide entre urgencia y emergencia hipertensiva :: El daño agudo a órgano blanco (no el número).
+? Hipertensión severa (AHA/ACC) :: PA >180/120 sin daño agudo a órgano blanco: manejo oral, ambulatorio y gradual.
+? ¿Por qué no nifedipino sublingual? :: Baja la presión de golpe e hipoperfunde el cerebro adaptado a presiones altas.
+? Disección aórtica: ¿qué va primero? :: Betabloqueador antes del vasodilatador (evita la taquicardia refleja).
+? PA objetivo antes de trombolizar un EVC isquémico :: <185/110 mmHg.
+? ECG en cardiopatía isquémica :: T = isquemia, ST = lesión, Q = necrosis.
+Q Hombre de 60 años hipertenso que dejó su tratamiento; acude por PA 196/118 sin síntomas, exploración neurológica, fondo de ojo, ECG, creatinina y EGO normales. Conducta: :: *Reiniciar fármacos orales y bajar la PA de forma gradual con seguimiento ambulatorio :: Nifedipino sublingual y alta :: Nitroprusiato IV en UCI :: Labetalol IV en bolo || Sin daño agudo a órgano blanco es hipertensión severa (urgencia): manejo oral y descenso gradual.
+Q Mujer de 55 años con PA 210/130, confusión, cefalea intensa y papiledema. Clasificación: :: *Emergencia hipertensiva :: Urgencia hipertensiva :: Hipertensión grado 2 :: Hipertensión de bata blanca || Hay daño agudo a órgano blanco (encefalopatía): emergencia, manejo IV en UCI.
+Q Paciente con disección aórtica y PA 190/110. ¿Qué das primero? :: *Betabloqueador IV (esmolol o labetalol) :: Nitroprusiato solo :: Hidralazina :: Nifedipino sublingual || Primero el beta para evitar la taquicardia refleja del vasodilatador.
+Q Paciente con EVC isquémico de 2 horas, candidato a trombólisis, PA 200/115. ¿Qué haces? :: *Bajar la PA a <185/110 antes de trombolizar :: Trombolizar de inmediato :: Contraindicar para siempre la trombólisis :: Bajar la PA a 110/70 || La hipertensión no controlada contraindica la trombólisis por riesgo de sangrado; se baja primero a <185/110.
+
+# Patología de la aorta
+> Aneurisma y disección. De la disección: aprende **Stanford y DeBakey**, datos clínicos, cuándo es Stanford A o B, tratamiento farmacológico y cuándo es vascular o quirúrgico (clase del 19 de noviembre; las diapositivas venían rotas).
+## Anatomía y pared
+> Lo que venía en las dos diapositivas que sí se ven.
+- **Aorta ascendente:** sale del VI; incluye la raíz aórtica, donde nacen las coronarias (3 senos).
+- **Arco aórtico:** da el tronco braquiocefálico, la carótida común izquierda y la subclavia izquierda.
+- **Aorta torácica descendente** y **aorta abdominal**, que termina bifurcándose en las ilíacas comunes a nivel de **L4**.
+- Pared: íntima (endotelio), media (músculo liso, láminas elásticas) y adventicia. La **degeneración de la media** favorece dilatación y disección.
+## Aneurisma de aorta
+> Dilatación de al menos **1.5 veces** el diámetro normal.
+- La mayoría de los aneurismas por dilatación pura son **asintomáticos**; duelen si comprimen estructuras vecinas o si se **disecan o rompen** (dolor fuerte).
+& Triada de rotura de aneurisma abdominal :: **Dolor abdominal** (o lumbar) + **hipotensión** + **masa abdominal pulsátil**
+- **Diagnóstico:** casi siempre **tomografía** (angio-TC = estándar de oro); el eco ayuda a ver la parte principal de la aorta (ultrasonido abdominal sirve de tamizaje †).
+- **Cuándo operar:** diámetro **>55 mm** (5-5.5 cm) se repara en casi todos los escenarios (riesgo de ruptura muy alto); debajo de eso, seguimiento para ver cuánto crece. En **Marfan o Loeys-Dietz** se repara con diámetros menores (≈45-50 mm †). Crecimiento rápido (≥10 mm/año †) también indica reparación.
+- **Tratamiento médico:** estatina (atorvastatina), ARA II, betabloqueadores y dejar de fumar †; pero lo único que lo cura es **cirugía o catéter**.
+- **Aorta ascendente o arco → cirugía abierta**; **desde la subclavia izquierda hacia abajo → endovascular** (TEVAR/EVAR †).
+## Disección de aorta
+> Desgarro de la íntima: la sangre entra a la media y forma una luz falsa.
+- **Clínica †:** dolor torácico súbito, muy intenso, «desgarrante», que irradia a la espalda (interescapular); diferencia de pulsos o de PA entre brazos; soplo de insuficiencia aórtica; déficit neurológico; síncope; choque si hay taponamiento o ruptura.
+| Clasificación ¦ Tipo ¦ Qué afecta ¦ Tratamiento
+| Stanford **A** ¦ — ¦ **Ascendente** (con o sin el resto) ¦ **Cirugía urgente**
+| Stanford **B** ¦ — ¦ Toda la que **no compromete la ascendente** (distal a la subclavia izquierda) ¦ **Médico**; endovascular (TEVAR) si se complica (isquemia de órganos, ruptura, dolor o HTA refractarios) †
+| DeBakey † ¦ I ¦ Ascendente + arco + descendente ¦ = Stanford A
+| DeBakey † ¦ II ¦ Solo ascendente ¦ = Stanford A
+| DeBakey † ¦ III ¦ Solo descendente ¦ = Stanford B
+- **Dímero D:** si sospechas disección y el dímero sale **negativo**, puedes descartarla (en baja sospecha). Dolor torácico + dímero D positivo: piensa en **TEP o disección**, según el antecedente.
+- **Metas en la primera hora:** analgesia (opioides IV), **betabloqueador IV** (esmolol, labetalol) para FC ≤60 y PAS 100-120, luego vasodilatador si hace falta †; imagen (angio-TC; eco transesofágico si está inestable †) y decidir cirugía o vascular.
+& A de Ascendente y de Abrir :: Stanford **A** = **A**scendente = **A**brir (cirugía); **B** = **B**loqueador (médico) †
+? Definición de aneurisma de aorta :: Dilatación de al menos 1.5 veces el diámetro normal.
+? Triada de rotura de aneurisma de aorta abdominal :: Dolor abdominal, hipotensión y masa abdominal pulsátil.
+? Estándar de oro para aneurisma y disección :: Angio-TC.
+? Diámetro de reparación de aneurisma :: >55 mm (menor en Marfan o Loeys-Dietz).
+? Aneurisma de ascendente o arco vs descendente :: Ascendente/arco: cirugía abierta; desde subclavia izquierda hacia abajo: endovascular.
+? Stanford A :: Disección que afecta la aorta ascendente: cirugía urgente.
+? Stanford B :: Disección que no afecta la ascendente: tratamiento médico (endovascular si se complica).
+? Primer fármaco en disección aórtica :: Betabloqueador IV (antes del vasodilatador).
+? Dímero D negativo en sospecha baja de disección :: Ayuda a descartarla.
+Q Hombre de 66 años hipertenso con dolor torácico súbito desgarrante que irradia a la espalda; PA 170/100 en brazo derecho y 130/80 en el izquierdo. Angio-TC: flap intimal desde la raíz aórtica hasta la aorta descendente. Conducta: :: *Control de FC y PA con betabloqueador IV y cirugía urgente :: Tratamiento médico exclusivo :: Trombólisis :: Endoprótesis electiva en 6 meses || Afecta la ascendente = Stanford A (DeBakey I): cirugía urgente tras control con betabloqueador.
+Q Disección que inicia distal a la subclavia izquierda, sin isquemia de órganos ni ruptura, con dolor controlado. Tratamiento: :: *Médico: betabloqueador y control de PA :: Cirugía abierta urgente :: Trombólisis :: Pericardiocentesis || Stanford B no complicada: tratamiento médico; endovascular si se complica.
+Q Hombre de 72 años fumador con dolor abdominal súbito, PA 80/50 y masa pulsátil periumbilical. Diagnóstico: :: *Rotura de aneurisma de aorta abdominal :: Pancreatitis aguda :: Cólico renal :: Isquemia mesentérica || La triada dolor + hipotensión + masa pulsátil indica rotura de AAA.
+Q Aneurisma de aorta abdominal asintomático de 42 mm en un hombre sin enfermedad del tejido conectivo. Conducta: :: *Seguimiento con imagen y control de factores de riesgo :: Reparación inmediata :: Anticoagulación :: Ninguna, nunca crece || Por debajo de 55 mm se vigila cuánto crece; se repara al llegar al corte o si crece rápido.
+
+# Tromboembolia pulmonar (TEP)
+> Obstrucción de las arterias pulmonares por un coágulo que casi siempre viene de las venas profundas de las piernas o la pelvis. Junto con el infarto y el EVC es de las principales causas de muerte cardiovascular. Hay que integrar HC, exploración, laboratorio e imagen; la guía ACC/AHA 2026 propone un sistema de clasificación por gravedad (clase del 12 de noviembre).
+## Epidemiología y circulación pulmonar
+> El VD tolera volumen, pero no presión.
+- Cerca de **50 000 muertes al año**; la frecuencia aumenta con la edad. En jóvenes considerar trombofilia o hipercoagulabilidad (en alguien muy joven, algo hematológico; síndrome antifosfolípido).
+- **90-95 %** de los émbolos vienen de venas profundas de miembros inferiores o pelvis.
+- La circulación pulmonar recibe el 100 % del gasto del VD; es de **baja resistencia** (≈1/6 de la sistémica) y baja presión (media ~10 mmHg).
+- El VD es bueno para tolerar **volumen** y malo para tolerar **presión**: con una poscarga pulmonar **>40 mmHg** deja de funcionar bien.
+- **V/Q normal: 0.8-1.**
+- **Interdependencia ventricular:** el VD dilatado desplaza el tabique hacia el VI → menos precarga y llenado del VI → bajo gasto sistémico; además empeora la insuficiencia tricuspídea.
+## Factores de riesgo: triada de Virchow
+> Los factores que la mayoría de los pacientes tiene: apréndelos.
+| Estasis venosa ¦ Lesión endotelial ¦ Hipercoagulabilidad
+| Hospitalización prolongada ¦ Cirugía reciente ¦ **Cáncer**
+| Inmovilización ¦ Trauma ¦ Embarazo / uso de estrógenos
+| Posoperatorio ¦ Catéter venoso central ¦ Trombofilias hereditarias o adquiridas
+= Fisiopatología :: 1. Trombo en venas profundas (pantorrilla, femorales, ilíacas) → 2. Se desprende y viaja: vena cava inferior → AD → VD → arteria pulmonar → 3. Obstrucción del flujo: ↓ perfusión, ↑ V/Q, hipoxemia → 4. ↑ resistencia vascular pulmonar (obstrucción + vasoconstricción) → 5. Sobrecarga y dilatación del VD → 6. ↓ llenado del VI y del gasto → hipotensión → choque obstructivo y paro
+## Clínica, ECG y TVP
+> Muy difícil diagnosticarla solo con la clínica; el tipo de paciente orienta mucho.
+- **Más frecuentes:** disnea súbita o inexplicable y dolor torácico pleurítico. Menos frecuentes: hemoptisis, síncope, choque.
+- **Exploración:** taquicardia, hipotensión, **taquipnea**, hipoxemia, distensión yugular, menos ruidos respiratorios, **segundo ruido pulmonar acentuado**.
+- Paciente típico: obeso de 30 años posoperado con dolor torácico y taquipnea; recién operado de piernas encamado un mes con disnea y taquipnea.
+- **TVP:** pierna **una sola**, grande, edematosa, dolorosa y violácea (como con red).
+- **ECG (no confirma ni excluye TEP):** el hallazgo más frecuente es la **taquicardia sinusal**. Lo más típico: patrón **S1Q3T3 (McGinn-White)** = S en DI, Q en DIII y T invertida en DIII. También bloqueo de rama derecha completo o incompleto, R prominente en V1-V3, **T invertidas en V1-V4** y FA. No son específicos: indican **sobrecarga de presión del VD**.
+## Probabilidad clínica: Wells, Ginebra, PERC y YEARS
+> Aprende Wells (corte 6 y 4) y Ginebra.
+| Wells para TEP ¦ Puntos
+| Signos clínicos de TVP ¦ 3
+| TEP es el diagnóstico más probable ¦ 3
+| FC >100 lpm ¦ 1.5
+| Inmovilización ≥3 días o cirugía en las últimas 4 semanas ¦ 1.5
+| TVP o TEP previos ¦ 1.5
+| Hemoptisis ¦ 1
+| Cáncer activo (tratamiento en los últimos 6 meses o paliativo) ¦ 1
+- **Wells estándar:** <2 baja, 2-6 intermedia, **>6 alta**. **Wells modificada:** **≤4 TEP improbable**, >4 TEP probable.
+| Ginebra revisada ¦ Original ¦ Simplificada
+| Edad >65 años ¦ 1 ¦ 1
+| TVP o TEP previos ¦ 3 ¦ 1
+| Cirugía con anestesia general o fractura de miembro inferior en el último mes ¦ 2 ¦ 1
+| Cáncer activo ¦ 2 ¦ 1
+| Dolor unilateral en miembro inferior ¦ 3 ¦ 1
+| Hemoptisis ¦ 2 ¦ 1
+| FC 75-94 lpm ¦ 3 ¦ 1
+| FC ≥95 lpm ¦ 5 ¦ 2
+| Dolor a la palpación venosa profunda y edema unilateral ¦ 4 ¦ 1
+- **Ginebra original:** 0-3 baja, 4-10 intermedia, ≥11 alta. **Simplificada:** 0-1 baja, 2-4 intermedia, ≥5 alta (o 0-2 improbable, ≥3 probable).
+- **PERC** (solo con probabilidad **baja**, para no pedir ni dímero ni imagen): edad <50, FC <100, SatO₂ >95 %, sin hemoptisis, sin estrógenos, sin TVP/TEP previos, sin edema unilateral, sin cirugía o trauma en 4 semanas. **0 criterios positivos → se excluye sin más pruebas**; ≥1 positivo → no se puede excluir.
+- **YEARS:** signos de TVP, hemoptisis, TEP como diagnóstico más probable. **0 ítems + dímero <1000 → se excluye**; **≥1 ítem + dímero <500 → se excluye**; si no, imagen.
+## Dímero D e imagen
+> El dímero sirve para **descartar** en probabilidad baja o intermedia; con probabilidad alta se va directo a la angio-TC.
+- **Dímero D:** producto de degradación de fibrina. Ayuda a excluir TEP en pacientes con probabilidad baja o intermedia, no anticoagulados, con valores bajo el umbral; reduce estudios innecesarios, radiación y costos.
+- Corte: **<500 ng/mL negativo**, >500 positivo. Las TEP suelen tenerlo muy alto (≈10 000).
+- **Ajustado por edad (>50 años): edad × 10** (50-59 → 500; 60-69 → 600; 70-79 → 700; >80 → 800).
+= Abordaje diagnóstico :: Probabilidad clínica (Wells/Ginebra) → Alta: angio-TC pulmonar de inicio → Baja o intermedia: dímero D (ajustado por edad) → negativo: se descarta; positivo: angio-TC pulmonar
+- **Angio-TC pulmonar (CTPA) = estándar diagnóstico:** amplia disponibilidad, excelente rendimiento, detecta émbolos periféricos. Imagen típica: trombo **«en silla de montar»** entre las dos pulmonares.
+- Alternativas si no se puede hacer CTPA (alergia, ERC, embarazo †): **gammagrama V/Q** o **SPECT** (más reproducible, menos radiación).
+- **Ecocardiograma:** **no sirve para confirmar ni descartar** TEP; se manda en el paciente **inestable** y para estratificar: relación **VD/VI** (normal <1; ≥1 = dilatación †), **TAPSE <16 mm** anormal, presión sistólica del VD, **signo de McConnell** (hipocinesia de la pared libre del VD con ápex conservado), movimiento paradójico del septo, **trombo intracardiaco** (trombo en tránsito en VD o tricúspide: casi seguro TEP, urgencia).
+! **Corrección:** en tus notas dice que la relación VD/VI normal es «similar, 1/1». Lo normal es que el VD sea **más chico** que el VI (VD/VI **<1**); **≥1** indica dilatación del VD. †
+## Biomarcadores y escalas de gravedad
+> El riesgo de morir se calcula ya con el diagnóstico de TEP.
+| Biomarcador ¦ Por qué se eleva ¦ Qué indica
+| Troponina ¦ Sobrecarga y lesión miocárdica del VD ¦ Mayor riesgo de complicaciones
+| BNP ¦ Tensión de la pared ventricular por sobrecarga de presión ¦ Estrés y posible disfunción del VD
+| Lactato ¦ Hipoperfusión tisular ¦ Compromiso circulatorio, incluso antes de la hipotensión
+- Ninguno es específico (no toda troponina positiva es infarto); están altos en TEP **más grave**. Primeras **24-72 h** = periodo crítico (colapso, deterioro, escalar).
+| PESI ¦ Puntos
+| Edad ¦ años
+| Hombre ¦ +10
+| Cáncer ¦ +30
+| Insuficiencia cardiaca ¦ +10
+| Enfermedad pulmonar crónica ¦ +10
+| FC ≥110 lpm ¦ +20
+| PAS <100 mmHg ¦ +30
+| FR ≥30 rpm ¦ +20
+| Temperatura <36 °C ¦ +20
+| Estado mental alterado ¦ +60
+| SatO₂ <90 % ¦ +20
+- **Clases PESI:** I ≤65 (muy bajo), II 66-85, III 86-105, IV 106-125, V >125 (muy alto riesgo).
+- **sPESI** (1 punto cada uno): >80 años, cáncer, enfermedad cardiopulmonar crónica, PAS <100, FC ≥110, SatO₂ <90 %. **0 = bajo riesgo** de mortalidad a 30 días; **≥1 = alto**.
+- **Hestia** (¿se puede ir a casa?): 11 preguntas (inestabilidad, necesidad de trombólisis, sangrado, O₂ >24 h, TEP durante anticoagulación, dolor que requiere analgesia IV, razón médica o social, depuración <30 mL/min, insuficiencia hepática grave, embarazo, trombocitopenia por heparina). **Todas negativas → manejo extrahospitalario**; ≥1 positiva → hospitalizar.
+& PESI vs sPESI :: s de «**s**imple»: 6 ítems de 1 punto; 0 = a casa (si Hestia lo permite) †
+## Categorías AHA/ACC y tratamiento
+> Apréndete esta clasificación: dice el tratamiento.
+| Categoría ¦ Qué es ¦ Tratamiento
+| A · Subclínica ¦ Incidental y asintomática ¦ DOAC
+| B · Sintomática de bajo riesgo ¦ PESI ≤85, sPESI 0 o Hestia 0 (B1 segmentaria única/múltiple, B2 subsegmentaria) ¦ **DOAC**; considerar alta
+| C · Sintomática de mayor riesgo ¦ Puntaje alto: C1 VD y biomarcadores normales; C2 VD anormal **o** biomarcador anormal; C3 VD anormal **y** biomarcador anormal ¦ **Heparina de bajo peso molecular** (enoxaparina 1 mg/kg c/12 h)
+| D · Falla cardiopulmonar incipiente ¦ D1 hipotensión transitoria; D2 choque normotensivo (hipoperfusión: lactato elevado, lesión renal) ¦ HBPM + **trombólisis sistémica**, tratamiento dirigido por catéter o trombectomía
+| E · Falla cardiopulmonar ¦ E1 hipotensión persistente o choque; E2 colapso o paro ¦ Vasopresor (norepinefrina) + **trombólisis sistémica (alteplasa)** / catéter / trombectomía mecánica
+- **Modificador R:** compromiso respiratorio (SpO₂ <90 %, FR ≥30 o necesidad de O₂ suplementario/ventilación).
+- **Anticoagulación = base del manejo:** **DOAC** (apixabán, rivaroxabán) o **heparinas de bajo peso molecular**; en el **embarazo, heparina**. Los **antiagregantes no** sirven aquí. La heparina tiene vida media de 1-2 h.
+- **Trombólisis** (alteplasa, tenecteplasa) en D o E severo: puede darse hasta **14 días** desde el inicio de síntomas.
+- Duración: **mínimo 3 meses**; después se valora el riesgo de recurrencia:
+| TEP provocada ¦ TEP no provocada
+| Causa transitoria clara: fractura y cirugía, hormonales, viaje en avión ¦ Factor permanente (cáncer) o causa desconocida
+| Suele bastar con 3 meses ¦ Se considera anticoagulación extendida †
+- **Seguimiento:** recurrencia, complicaciones hemorrágicas, disnea persistente o limitación funcional, enfermedad pulmonar tromboembólica crónica e **hipertensión pulmonar tromboembólica crónica**; preguntar por síntomas al menos **1 año**.
+? Fuente de 90-95 % de los émbolos pulmonares :: Venas profundas de miembros inferiores o pelvis.
+? Triada de Virchow :: Estasis venosa, lesión endotelial e hipercoagulabilidad.
+? Hallazgo más frecuente del ECG en TEP :: Taquicardia sinusal.
+? Patrón de McGinn-White :: S1Q3T3: S en DI, Q en DIII, T invertida en DIII.
+? Cortes de Wells :: Estándar: <2 baja, 2-6 intermedia, >6 alta. Modificada: ≤4 improbable, >4 probable.
+? Criterios PERC :: Edad <50, FC <100, SatO₂ >95 %, sin hemoptisis, sin estrógenos, sin TVP/TEP previos, sin edema unilateral, sin cirugía/trauma en 4 semanas; 0 positivos excluye.
+? Dímero D ajustado por edad :: Edad × 10 en mayores de 50 años.
+? Estándar diagnóstico de TEP :: Angio-TC pulmonar.
+? Alternativa a la angio-TC :: Gammagrama V/Q (o SPECT).
+? Signo de McConnell :: Hipocinesia de la pared libre del VD con ápex conservado.
+? Probabilidad clínica alta de TEP :: Angio-TC de inicio (no dímero D).
+? sPESI :: >80 años, cáncer, cardiopulmonar crónica, PAS <100, FC ≥110, SatO₂ <90 %; 0 = bajo riesgo.
+? Tratamiento de TEP categoría B :: DOAC (apixabán, rivaroxabán); considerar manejo en casa.
+? Tratamiento de TEP categoría C :: Enoxaparina 1 mg/kg c/12 h.
+? Tratamiento de TEP categorías D-E :: Trombólisis sistémica (alteplasa), tratamiento por catéter o trombectomía mecánica.
+? Anticoagulante de TEP en embarazo :: Heparina (de bajo peso molecular).
+? Duración mínima de anticoagulación en TEP :: 3 meses.
+Q Hombre de 30 años obeso, 10 días después de una cirugía de rodilla, con disnea súbita, dolor pleurítico, FC 112, pierna derecha edematosa y dolorosa. Wells: :: *7.5: probabilidad alta, angio-TC de inicio :: 3: probabilidad intermedia, dímero D :: 1.5: probabilidad baja, PERC :: 0: no tiene TEP || TVP (3) + TEP más probable (3) + FC >100 (1.5) = 7.5 → alta: angio-TC directa (+ cirugía reciente daría más). No se pide dímero.
+Q Mujer de 34 años con dolor torácico leve, FC 82, SatO₂ 98 %, sin anticonceptivos ni antecedentes, probabilidad clínica baja. ¿Qué haces? :: *Aplicar PERC: si los 8 son negativos, se excluye sin más estudios :: Angio-TC pulmonar :: Gammagrama V/Q :: Anticoagular de inmediato || En baja probabilidad con PERC 0 se excluye TEP sin dímero ni imagen.
+Q Paciente de 75 años con probabilidad intermedia y dímero D de 640 ng/mL. Interpretación: :: *Negativo para su edad (corte 750): se descarta TEP :: Positivo: angio-TC :: Siempre positivo arriba de 500 :: El dímero no sirve en mayores || Ajustado por edad: 75 × 10 = 750; 640 está por debajo.
+Q En un paciente con TEP inestable, el ecocardiograma muestra hipocinesia de la pared libre del VD con ápex que se contrae. Este es el signo de: :: *McConnell :: Kussmaul :: Musset :: Westermark || McConnell: disfunción de la pared libre del VD con ápex conservado.
+Q TEP confirmada en paciente de 50 años, normotenso, sPESI 0, sin dilatación del VD, biomarcadores normales, Hestia negativo. Tratamiento: :: *Apixabán o rivaroxabán y manejo ambulatorio :: Trombólisis con alteplasa :: Aspirina :: Trombectomía mecánica || Categoría B (bajo riesgo): DOAC y se puede ir a casa si Hestia es negativo. Los antiagregantes no sirven.
+Q TEP con PAS 78 mmHg sostenida, lactato 5 mmol/L y VD dilatado. Tratamiento: :: *Trombólisis sistémica con alteplasa + soporte con norepinefrina :: Solo DOAC :: Enoxaparina y alta :: Filtro de vena cava y nada más || Categoría E (choque): trombólisis sistémica (o catéter/trombectomía) y vasopresor.
+Q Embarazada de 28 semanas con TEP confirmada, estable. Anticoagulante: :: *Heparina de bajo peso molecular :: Warfarina :: Rivaroxabán :: Apixabán || En el embarazo se usa heparina; los DOAC y la warfarina no.
+Q TEP después de fractura de tibia operada, sin otros factores. ¿Cuánto tiempo anticoagulas? :: *3 meses :: 2 semanas :: 1 mes :: De por vida || TEP provocada por causa transitoria: 3 meses suelen bastar.
+
+# Parcial: Ritmo y caso clínico :: El sistema de conducción que se bloquea y el caso clínico del artículo de la clase del 20 de noviembre.
+# Bloqueos auriculoventriculares
+> El impulso de las aurículas se retrasa o no llega a los ventrículos. Primero y Mobitz I se vigilan; **Mobitz II y tercer grado sí se tratan** y dan síntomas (clase del 21 de octubre).
+## Ritmo sinusal y el intervalo PR
+> El PR se mide de la P al inicio del QRS.
+- **PR normal: 0.12-0.20 s = 3-5 cuadritos.** <3 cuadritos = PR corto; >5 cuadritos = PR largo o prolongado.
+! **Corrección:** en tus notas dice «P a Q <0.12»; el PR normal va de **0.12 a 0.20 s** (3 a 5 cuadritos de 0.04 s). Menos de 0.12 es PR corto. †
+% 0.12-0.20 s :: PR normal (3-5 cuadritos)
+% >0.20 s :: PR largo = BAV de primer grado
+## Tipos de bloqueo
+> Del más benigno al completo.
+| Bloqueo ¦ ECG ¦ Qué hacer
+| 1er grado ¦ PR **>0.20 s** (>5 cuadritos) fijo; **cada P da un QRS** ¦ Vigilancia (poca repercusión clínica); si el PR es muy largo (p. ej. 320 ms) y da síntomas, probablemente sí se trata
+| 2º grado Mobitz I (Wenckebach) ¦ El **PR se va alargando** hasta que una **P ya no da QRS** ¦ Vigilancia, no se trata (suele ser nodal)
+| 2º grado Mobitz II ¦ **PR regular** (no necesariamente largo) y de repente **una P sola** sin QRS ¦ **Se trata**: marcapasos
+| 3er grado (completo) ¦ **Disociación completa** entre aurículas y ventrículos: **más P que QRS**; P-P regular y R-R regular pero independientes; la P puede caer en el QRS o en la T ¦ **Se trata**: marcapasos
+~ Fenómeno de Wenckebach :: PR que se alarga latido a latido hasta que una P se bloquea; luego el ciclo se repite (Mobitz I). **Corrección** de la escritura: en tus notas dice «venquevar».
+& Wenckebach = «Me voy alargando… ¡y me caigo!» :: El PR se alarga hasta que se cae un QRS; Mobitz II «se cae sin avisar» †
+## Atropina, marcapasos y causas
+> La atropina solo funciona si el bloqueo está en el nodo.
+- **Atropina** sirve en bloqueos **nodales** (escape del nodo AV a **40-60 lpm**, QRS angosto †). En escapes de **20-30 lpm** el bloqueo está por debajo, en el **haz de His** o ramas: la atropina **no funciona** (ahí no hay inervación vagal †).
+- **Paciente >60 años con Mobitz II o tercer grado:** **marcapasos** (definitivo; suele ser degenerativo †).
+- **Paciente de ~40 años con Mobitz II o tercer grado:** no es normal → **investigar la causa**: fármacos (**verapamilo, diltiazem, metoprolol**), **enfermedad de Lyme**, **hipotiroidismo severo** (y otras reversibles †). Mientras resuelves la urgencia puedes poner **marcapasos transcutáneo o transvenoso** (temporal), pero no el definitivo hasta descartar causas reversibles.
+? PR normal :: 0.12-0.20 s (3-5 cuadritos).
+? BAV de primer grado :: PR >0.20 s constante; cada P conduce un QRS.
+? Mobitz I (Wenckebach) :: PR que se alarga progresivamente hasta que una P no conduce.
+? Mobitz II :: PR constante con P que de repente no conduce.
+? BAV de tercer grado :: Disociación AV completa: más P que QRS, P-P y R-R regulares e independientes.
+? BAV que se vigilan :: Primer grado y Mobitz I.
+? BAV que se tratan con marcapasos :: Mobitz II y tercer grado.
+? ¿Cuándo funciona la atropina? :: En bloqueos nodales (escape 40-60 lpm); no en infrahisianos (20-30 lpm).
+? Causas reversibles de BAV avanzado en jóvenes :: Fármacos (verapamilo, diltiazem, betabloqueadores), Lyme, hipotiroidismo severo.
+Q ECG: PR de 240 ms constante y cada P seguida de QRS, paciente asintomático. Conducta: :: *Vigilancia :: Marcapasos definitivo :: Atropina :: Isoproterenol || BAV de primer grado sin síntomas: sin repercusión clínica, solo vigilar.
+Q ECG: PR que se alarga en cada latido hasta que una P no conduce, y el ciclo se repite. Diagnóstico: :: *BAV de 2º grado Mobitz I :: BAV de 2º grado Mobitz II :: BAV de 3er grado :: BAV de 1er grado || El alargamiento progresivo del PR es el fenómeno de Wenckebach (Mobitz I).
+Q Mujer de 74 años con síncope; ECG con ondas P regulares a 80 lpm y QRS anchos regulares a 32 lpm sin relación con las P. Tratamiento definitivo: :: *Marcapasos definitivo :: Atropina y alta :: Solo vigilancia :: Betabloqueador || BAV completo con escape infrahisiano en mayor de 60 años: marcapasos.
+Q Hombre de 38 años, excursionista, con eritema migratorio reciente y BAV de tercer grado. Conducta: :: *Marcapasos temporal, tratar la causa (Lyme) y no poner aún el definitivo :: Marcapasos definitivo de inmediato :: Atropina como tratamiento definitivo :: Solo observación || En jóvenes se buscan causas reversibles (Lyme, fármacos, hipotiroidismo); temporal mientras se resuelve.
+Q Paciente con BAV completo y escape de 25 lpm con QRS ancho. ¿Por qué no sirve la atropina? :: *El bloqueo es infrahisiano y no depende del vago :: Porque la dosis es muy baja :: Porque el bloqueo es nodal :: Sí sirve siempre || Con escape de 20-30 lpm el bloqueo está en el His o ramas: la atropina solo actúa en el nodo.
+
+# Caso clínico: dolor torácico de esfuerzo en mujer joven
+> El artículo que se revisó en clase el 20 de noviembre: un caso de bajo riesgo cuyo único dato de alarma era el dolor torácico de esfuerzo. Las diapositivas del caso venían rotas; esto sale de lo que sí se ve y de tus notas.
+## Presentación del caso
+> No des de alta a un paciente «de bajo riesgo» con dolor de esfuerzo sin buscar más.
+- **Mujer de 35 años** referida a consulta externa de cardiología.
+- **Motivo:** dolor torácico intermitente de esfuerzo y ocasionalmente en reposo en los últimos 4-6 meses, cada vez más ligado a la actividad física, que cede con el reposo.
+- **Síntomas previos:** palpitaciones infrecuentes desde hace años y un episodio de casi síncope hace mucho tiempo; Holter sin alteraciones. **Negativos:** sin síncope reciente ni síntomas de IC.
+- **Antecedentes:** dislipidemia bien controlada, hipertensión leve, antecedente familiar paterno de enfermedad coronaria prematura, sin antecedente familiar de muerte súbita, no fumadora, alcohol ocasional.
+- **Riesgo cardiovascular bajo a intermedio:** **QRISK3 1.5 %** a 10 años (riesgo bajo pese a la angina típica). En clase se mencionó **SCORE2** (1.5 % = riesgo bajo).
+| Medicamento (indicado por su médico general) ¦ Dosis
+| Atorvastatina ¦ 40 mg por la noche
+| Bisoprolol ¦ 2.5 mg c/24 h (palpitaciones)
+| Perindopril ¦ 2 mg c/24 h
+| Nitroglicerina sublingual ¦ En spray, a demanda
+- **Atorvastatina 40 mg** es dosis de **alta intensidad**. Las **dislipidemias familiares** pueden ocasionar eventos tempranos. Con LDL alto: cambios del estilo de vida y revalorar en 4-6 semanas.
+## Abordaje
+> ECG, la presión en ambos brazos y prueba de imagen.
+- La **presión en los dos brazos** en un caso clínico es para descartar o diagnosticar **coartación de aorta** (o disección †).
+- **ECG del caso:** ritmo sinusal, FC ≈75, DI poquito negativo y aVF positivo: **eje normal, un poco a la derecha (≈70-80°)**; probable hipertrofia del VI.
+- Estudios: **prueba de esfuerzo** y **angio-TC coronaria** (en paciente de bajo riesgo cuyo único dato de alarma es el dolor torácico de esfuerzo).
+## Lo que encontraron y la lección
+> La raíz de la aorta tiene 3 senos de donde nacen las coronarias.
+- En la raíz de la aorta hay **3 senos** (coronario derecho, coronario izquierdo y no coronario †).
+- En el caso, la arteria **se comprimía tanto que se ocluía el flujo** con el esfuerzo.
+- † Este mecanismo corresponde a un **origen anómalo de una arteria coronaria** desde el seno contrario con **trayecto interarterial** (entre la aorta y la pulmonar): con el ejercicio ambas se dilatan y aprietan la coronaria. Es causa de **isquemia y muerte súbita en jóvenes y deportistas**; la angio-TC coronaria es el estudio de elección y el tratamiento suele ser quirúrgico.
+- **Causas de muerte súbita cardiaca en adultos jóvenes:** miocardiopatías (la **hipertrófica** es la más típica †) y **arritmias malignas**; se les pone **DAI**.
+! La lección del caso (la 3 era la más importante): **no dar de alta** y buscar más causas y pruebas para ayudar al paciente, aunque las escalas digan «bajo riesgo».
+? Para qué tomar la PA en ambos brazos en un caso clínico :: Descartar o diagnosticar coartación de aorta (o disección).
+? Atorvastatina 40-80 mg :: Estatina de alta intensidad.
+? Senos de la raíz aórtica :: 3: coronario derecho, coronario izquierdo y no coronario.
+? Estudio de elección para anatomía coronaria en paciente de bajo riesgo con dolor de esfuerzo :: Angio-TC coronaria (o prueba de esfuerzo).
+? Causas de muerte súbita en adultos jóvenes :: Miocardiopatías (hipertrófica) y arritmias malignas; también coronaria anómala.
+? Tratamiento para prevenir muerte súbita por arritmias malignas :: DAI.
+Q Mujer de 35 años con dolor torácico de esfuerzo progresivo que cede con el reposo, QRISK3 1.5 % y Holter normal. Conducta más adecuada: :: *Buscar la causa con prueba de esfuerzo o angio-TC coronaria :: Alta, porque su riesgo es bajo :: Iniciar solo antiácido :: Repetir Holter en un año || El riesgo bajo por escala no descarta una causa estructural; el dolor de esfuerzo obliga a estudiar.
+Q Joven deportista con dolor torácico y casi síncope durante el ejercicio; angio-TC: coronaria izquierda que nace del seno derecho y pasa entre la aorta y la pulmonar. Mecanismo de la isquemia: :: *Compresión de la coronaria entre las dos arterias durante el esfuerzo :: Placa de ateroma rota :: Espasmo por cocaína :: Embolia desde la AI || El trayecto interarterial comprime la coronaria cuando aorta y pulmonar se dilatan en el ejercicio.
+Q ¿Para qué sirve tomar la presión arterial en ambos brazos en un caso de dolor torácico o hipertensión en un joven? :: *Para descartar coartación de aorta :: Para calcular el QRISK3 :: Para diagnosticar pericarditis :: Para medir el gasto cardiaco || La diferencia entre extremidades orienta a coartación (o disección).

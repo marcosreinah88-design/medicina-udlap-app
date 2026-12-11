@@ -22,6 +22,7 @@ var MAT={"s1/guias/anatomofisiologia.html":"Anatomofisiología","s1/guias/bioqui
  "s5/cirugia/index.html":"Cirugía","s5/esofago/index.html":"Esófago","s5/gastro/index.html":"Gastroenterología","s5/hepatobiliar/index.html":"Hepatobiliar",
  "s5/imagenologia/index.html":"Imagenología","s5/oftalmo/index.html":"Oftalmología","s5/otorrino/index.html":"Otorrinolaringología","s5/psiquiatria/index.html":"Psiquiatría",
  "s6/dermatologia/index.html":"Dermatología","s6/obstetricia/index.html":"Obstetricia","s6/artefactos/infectologia.html":"Infectología","s6/artefactos/salud-publica.html":"Salud Pública",
+ "s7/cardiologia/index.html":"Cardiología",
  "x/signos/index.html":"Signos vitales","x/triage/index.html":"Triage"};
 var MATN=MAT[PAGE]||document.title.replace(/\s*[·|—-].*$/,"").trim()||"Medicina";
 var NK="carrera-notas-sub",VK="carrera-vistos";

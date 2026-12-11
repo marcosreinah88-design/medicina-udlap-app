@@ -63,6 +63,20 @@ def patch(path):
     new2 = 'note:"Infectología, Salud Pública, Dermatología y Obstetricia: agentes, LCR, tratamientos, bioestadística, epidemiología, APS, lesiones de la piel y embarazo."'
     if old2 in s:
         s = s.replace(old2, new2, 1)
+    # 3e) 7º (dic 2026): abre solo con Cardiología; sus guías viven en s7/<id>/index.html (página propia: tools-s7)
+    if any(g['sem'] == 7 for g in hub['G']):
+        old7 = '{n:7},'
+        new7 = '{n:7,name:"Séptimo semestre",note:"Cardiología: insuficiencia cardiaca y choque, válvulas, endocarditis, pericardio, hipertensión, aorta, TEP y bloqueos AV."},'
+        if old7 in s:
+            s = s.replace(old7, new7, 1)
+        elif new7 not in s:
+            raise SystemExit(f'{path}: no encontré el 7º en SEMS')
+        oldf = '"s6/artefactos/"+g.id+".html"})[g.sem]'
+        newf = '"s6/artefactos/"+g.id+".html",7:"s7/"+g.id+"/index.html"})[g.sem]'
+        if oldf in s:
+            s = s.replace(oldf, newf, 1)
+        elif newf not in s:
+            raise SystemExit(f'{path}: no encontré guideFile para agregar 7º')
     # 4) texto completo para el buscador
     if '/*s12:FT*/' in s:
         s = re.sub(r'/\*s12:FT\*/.*?/\*/s12:FT\*/', lambda m: FT_BLOCK, s, count=1, flags=re.S)

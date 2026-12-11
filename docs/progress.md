@@ -9,3 +9,8 @@
 - [x] Firmado, PR abierto.
 - [ ] Pendiente: llevar las calculadoras al artefacto «Repositorio principal» (copia aparte de la página).
 - [ ] Sin tema en las guías (no existe el subtema): CHA₂DS₂-VASc, HAS-BLED, 4Ts, Khorana, Maddrey, SC Mosteller, ABCD2, qSOFA, SOFA, Apgar. Se conectan solas al agregar ese tema a mapa.tsv.
+
+## 2026-12-11 · Portada con aire y Calculadoras rediseñadas
+- [x] `tools-portada/patch_aire.py`: botones ya no chocan con la línea UDLAP; corona con espacio.
+- [x] Rediseño de `tools-calc/motor.src.js` (worker builder): banda hero, íconos por especialidad, Recientes, barra de escala, dos columnas.
+- [x] Firmado, PR y artefacto.

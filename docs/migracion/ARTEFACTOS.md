@@ -2,6 +2,12 @@
 
 Los artefactos son de la cuenta que los publicó. La cuenta nueva **no puede editarlos**: los que se sigan usando hay que publicarlos otra vez (salen con ID nuevo). Los links viejos siguen funcionando mientras exista la cuenta vieja y el artefacto esté compartido.
 
+## Cuenta nueva (11 dic 2026)
+
+| Artefacto | Link | Notas |
+|---|---|---|
+| **Carrera de Medicina** (principal) | https://claude.ai/artifact/CLisyUpjqLN6bFndYMcsDx | Republicado con `armar.py` + `tools-auditoria/patch_hub.py` + `patch_portadas.py --artefacto` + corona → GitHub Pages. 459 archivos; capacidades `db`, `user`, `assets`. Los cambios nuevos van aquí. |
+
 ## Artefactos vivos (cuenta vieja)
 
 | Artefacto | Link | Qué es | Fuente en el repo | ¿Republicar? |

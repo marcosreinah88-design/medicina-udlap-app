@@ -13,7 +13,7 @@ Para pegar como **instrucciones del proyecto** o como memoria en la cuenta nueva
 
 ## Dónde vive cada cosa
 - **Repo** `marcosreinah88-design/medicina-udlap-app` (público): `site/` es la página para la app de Mac y el cel; `tools-*/` son las fuentes y parches; `tools-dev/` son parches que antes vivían solo en los archivos del proyecto.
-- **Artefacto principal** «Carrera de Medicina» (cuenta vieja: https://claude.ai/artifact/NLbeBLLrFPje9r4icw665p). En la cuenta nueva se republica desde `docs/migracion/artefacto-hub/` (ver `MIGRACION.md`). Los semestres nuevos se agregan a este mismo artefacto.
+- **Artefacto principal** «Carrera de Medicina» (cuenta nueva, desde el 11 dic 2026: https://claude.ai/artifact/CLisyUpjqLN6bFndYMcsDx; cuenta vieja: https://claude.ai/artifact/NLbeBLLrFPje9r4icw665p). En la cuenta nueva se republica desde `docs/migracion/artefacto-hub/` (ver `MIGRACION.md`). Los semestres nuevos se agregan a este mismo artefacto.
 - **App de Mac** (Electron, versión **1.5.1**; la Mac del usuario es chip Apple): se actualiza sola desde GitHub con manifiesto firmado (Ed25519). Zips en los archivos del proyecto (`apps/`). Si la Mac dice «dañada»: borrar la vieja, `ditto` la nueva a /Applications, `xattr -cr`, `codesign --force --deep --sign -` (el .command del zip lo hace). Desde la 1.5.1 ya no salen los avisos del llavero «Medicina UDLAP Safe Storage» (`use-mock-keychain` en main.js; ver `docs/llavero-mac.md`).
 - **App del cel (PWA)**: https://marcosreinah88-design.github.io/medicina-udlap-app/app.html. El cel del usuario es **iPhone**.
 - **Sincronización Mac ↔ cel**: gist cifrado (AES-256-GCM, llave HKDF de la clave de GitHub). La misma clave en todos los aparatos y en el secreto MED_SYNC.

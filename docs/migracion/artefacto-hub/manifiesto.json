@@ -1,14 +1,13 @@
 {
  "artefacto": "NLbeBLLrFPje9r4icw665p",
  "titulo": "Carrera de Medicina",
- "version": "1796355113-070d",
- "fecha": "2026-12-07",
+ "version": "1796705409-3a6e",
+ "fecha": "2026-12-11",
  "archivos": [
   {
    "path": "amboss.js",
-   "sha256": "33946a6327f50d094e18ec92573bf8933a03601224a967e39c0e43f3cbfd472c",
-   "size": 163632,
-   "desde_site": "amboss.js"
+   "sha256": "347da23152a5c757cb8053bc79893db70cd90e7939e37941ceda1749ea5aef20",
+   "size": 188679
   },
   {
    "path": "anki/anatomia-humana-i.json",
@@ -24,8 +23,8 @@
   },
   {
    "path": "anki/anki.js",
-   "sha256": "418614515dced75fceed3ce3db06e8699406c1df27dded9a3e53539a7901d9e5",
-   "size": 15867,
+   "sha256": "6c5474a938131b2d0537d47c661904d030de3c5882d6c43a9652ed143e32be9c",
+   "size": 15854,
    "desde_site": "anki/anki.js"
   },
   {
@@ -306,13 +305,14 @@
   },
   {
    "path": "anki/srs.js",
-   "sha256": "46da903bcf247e6ff69c263cda9837c9de9bad570c3342defda9707ef96cca8e",
-   "size": 43791
+   "sha256": "1575288288f85ba1777cbaaa51fd3efba16689998131ba08baeedead1e1b503d",
+   "size": 75461,
+   "desde_site": "anki/srs.js"
   },
   {
    "path": "buscador-apartados.json",
-   "sha256": "eff07353e0a9083b3174a7bab7e5d00b602a8eb738a5221a30646d7ba04b1bc3",
-   "size": 444561
+   "sha256": "a32e5c667188ae0bac31ed3f643ea35756f95299d97bf7a30dd0eae11652c248",
+   "size": 492955
   },
   {
    "path": "casos.js",
@@ -382,26 +382,25 @@
   },
   {
    "path": "index.html",
-   "sha256": "97565e2c36c15e34463ceef14e8526e730853a54a0366c2a7d18eabdbe546cc1",
-   "size": 1436019
+   "sha256": "cc338960e8742a65656e1ed23d30c529f49d124d4f8cfaae00e2b725e129d742",
+   "size": 1583098
   },
   {
    "path": "progreso.js",
-   "sha256": "9629d6583542142b99dac07a6004b414e98991edb921f8a6d7915ef44a913a67",
-   "size": 36688,
+   "sha256": "b25e2842d79ca3f6b9be2b3d151ce1f6234d33ee5e1be2690836d1ef08a4fb91",
+   "size": 36753,
    "desde_site": "progreso.js"
   },
   {
    "path": "repaso.js",
-   "sha256": "839b3669e033c9eb3607ed3fa4f05e770be98ec782f92de01460ed7557ea2965",
-   "size": 42608,
+   "sha256": "32234395acc49e1c7223503f5caf8259c1250d543a9ec1ac1ea2cdbec2fc6656",
+   "size": 42595,
    "desde_site": "repaso.js"
   },
   {
    "path": "respaldo.js",
    "sha256": "69304ac64a786eb59574e6568c26394278badfded6a533649ec4fcdcab4d2c05",
-   "size": 18901,
-   "desde_site": "respaldo.js"
+   "size": 18901
   },
   {
    "path": "s1/guias/anatomofisiologia.html",
@@ -1764,9 +1763,8 @@
   },
   {
    "path": "s5/imagenologia/index.html",
-   "sha256": "fe0654f3532acd8fcd2da71182d81825af8faf647e3cf9e21aae7bddcc2837f2",
-   "size": 8181823,
-   "nota": "reconstruido desde site/ con Google Fonts; puede diferir unos bytes del original"
+   "sha256": "8adf942dcc7fab0381fd32d2f29f23b07665a2829fecc3914f65f721f99670f0",
+   "size": 8181783
   },
   {
    "path": "s5/index.html",
@@ -2444,9 +2442,19 @@
    "size": 96295
   },
   {
+   "path": "s6/dermatologia/index.html",
+   "sha256": "69c0498dbfd0d39f0cf255b10d88723e9453866cf18af6ca55b452f7bf33f854",
+   "size": 3230793
+  },
+  {
    "path": "s6/index.html",
-   "sha256": "8d5efe371c1ce230e2ba8c34f0c8092bd548e44f41e5a736878f5f70e39ef2b8",
-   "size": 13260
+   "sha256": "2d09d288e3a7055cc100a367fd49ccde0fb2acf2c6c14632aa47164699e1138e",
+   "size": 37836
+  },
+  {
+   "path": "s6/obstetricia/index.html",
+   "sha256": "4146fd3d6207b49dfe1f226d52f50ae1ff8193ac6965ae555d325fe909745a34",
+   "size": 644399
   },
   {
    "path": "tablas.js",
@@ -2495,6 +2503,12 @@
    "sha256": "f2ca81498457a063d3cbba489f598fa16d24d8a8782c649e159ec1938196b331",
    "size": 58579,
    "desde_site": "tablas/cirugia.json"
+  },
+  {
+   "path": "tablas/dermatologia.json",
+   "sha256": "09a27d92679ae1c7c524d8de1a26c23f24d2b85627b77521efb2b134a805299e",
+   "size": 196591,
+   "desde_site": "tablas/dermatologia.json"
   },
   {
    "path": "tablas/embriologia-genetica.json",
@@ -2564,8 +2578,8 @@
   },
   {
    "path": "tablas/index.json",
-   "sha256": "f40ec81eb0062b462f463b248928c1f992c98447adf3033298ac6a65e12588d5",
-   "size": 2105,
+   "sha256": "791c64db63ffccc7630aca97fe2f5c9994f0b4426afcaa629093d04ff9119587",
+   "size": 2243,
    "desde_site": "tablas/index.json"
   },
   {
@@ -2591,6 +2605,12 @@
    "sha256": "66f89fccea26c55ba8413e8c7df66adc868ddbb2554dab440f4ea0ec161f5382",
    "size": 5684,
    "desde_site": "tablas/nutricion.json"
+  },
+  {
+   "path": "tablas/obstetricia.json",
+   "sha256": "fac94bbcf8468b2e916ae3e037ab91c2f452f341d242d892cefb3918f3e1a135",
+   "size": 205385,
+   "desde_site": "tablas/obstetricia.json"
   },
   {
    "path": "tablas/oftalmo.json",

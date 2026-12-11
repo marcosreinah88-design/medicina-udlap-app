@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arma la carpeta completa del artefacto «Carrera de Medicina» (455 archivos)
+"""Arma la carpeta completa del artefacto «Carrera de Medicina» (459 archivos)
 para publicarla en otra cuenta de Claude.
 
 Uso (desde la raíz del repo):
@@ -8,7 +8,7 @@ Uso (desde la raíz del repo):
 - Los archivos que son idénticos a los de site/ se copian de site/ (manifiesto.json → desde_site).
 - Los que difieren (portada, guías con Google Fonts, etc.) vienen de archivos/.
 - Al final revisa el sha256 de cada archivo contra el manifiesto.
-Si cambiaste site/ después de esta copia (7 dic 2026), un archivo «desde_site» puede
+Si cambiaste site/ después de esta copia (11 dic 2026), un archivo «desde_site» puede
 ya no coincidir: el script lo avisa y usa el de site/ igual.
 """
 import hashlib, json, os, shutil, sys

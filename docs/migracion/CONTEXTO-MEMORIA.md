@@ -1,6 +1,6 @@
 # Contexto y memoria del proyecto «Medicina»
 
-Para pegar como **instrucciones del proyecto** o como memoria en la cuenta nueva. Resume todas las reglas y decisiones guardadas en la memoria del proyecto hasta el 7 dic 2026. Sin claves ni datos personales (esos se pegan en la app, nunca en el código).
+Para pegar como **instrucciones del proyecto** o como memoria en la cuenta nueva. Resume todas las reglas y decisiones guardadas en la memoria del proyecto hasta el 11 dic 2026 (actualizado con los PR #114–#130). Sin claves ni datos personales (esos se pegan en la app, nunca en el código).
 
 ## Quién y qué
 - Todo el material es de **Marcos David Reinah Guzmán**. En los artefactos y páginas va siempre ese nombre; nunca poner otro nombre de la cuenta. (Excepción ya existente: créditos de equipos de compañeros en psiquiatría.)
@@ -9,11 +9,12 @@ Para pegar como **instrucciones del proyecto** o como memoria en la cuenta nueva
 - Solo opciones **gratis** (nada de APIs de paga).
 - Antes de explorar el repo, leer `CONTEXTO.md` (raíz de medicina-udlap-app). Es el mapa técnico detallado de todo; este archivo es el resumen de reglas.
 - Regla de trabajo (2 dic 2026): detenerse si se llega al 80 % del uso de 5 horas; trabajar en pasos cortos y subir avances seguido.
+- Subagentes (6 dic 2026): **Haiku** para leer Google Drive (sacar texto de docs/PDF), **Sonnet** para lo demás (guías, parches, buscador, firmar, PR), **Opus** solo en tareas pesadas.
 
 ## Dónde vive cada cosa
 - **Repo** `marcosreinah88-design/medicina-udlap-app` (público): `site/` es la página para la app de Mac y el cel; `tools-*/` son las fuentes y parches; `tools-dev/` son parches que antes vivían solo en los archivos del proyecto.
 - **Artefacto principal** «Carrera de Medicina» (cuenta vieja: https://claude.ai/artifact/NLbeBLLrFPje9r4icw665p). En la cuenta nueva se republica desde `docs/migracion/artefacto-hub/` (ver `MIGRACION.md`). Los semestres nuevos se agregan a este mismo artefacto.
-- **App de Mac** (Electron, versión 1.5): se actualiza sola desde GitHub con manifiesto firmado (Ed25519). Zips en los archivos del proyecto (`apps/`). Si la Mac dice «dañada»: borrar la vieja, `ditto` la nueva a /Applications, `xattr -cr`, `codesign --force --deep --sign -` (el .command del zip lo hace).
+- **App de Mac** (Electron, versión **1.5.1**; la Mac del usuario es chip Apple): se actualiza sola desde GitHub con manifiesto firmado (Ed25519). Zips en los archivos del proyecto (`apps/`). Si la Mac dice «dañada»: borrar la vieja, `ditto` la nueva a /Applications, `xattr -cr`, `codesign --force --deep --sign -` (el .command del zip lo hace). Desde la 1.5.1 ya no salen los avisos del llavero «Medicina UDLAP Safe Storage» (`use-mock-keychain` en main.js; ver `docs/llavero-mac.md`).
 - **App del cel (PWA)**: https://marcosreinah88-design.github.io/medicina-udlap-app/app.html. El cel del usuario es **iPhone**.
 - **Sincronización Mac ↔ cel**: gist cifrado (AES-256-GCM, llave HKDF de la clave de GitHub). La misma clave en todos los aparatos y en el secreto MED_SYNC.
 - **Avisos push al cel**: GitHub Actions (`avisos.yml`) disparado por cron-job.org cada 5 min (workflow_dispatch); el cron de GitHub es respaldo. Guía `docs/avisos-cron-job.md`. Sonido propio en iPhone solo vía app Bark (secreto MED_BARK).
@@ -26,11 +27,13 @@ Para pegar como **instrucciones del proyecto** o como memoria en la cuenta nueva
 - **Todo el contenido vive dentro de la página**: artefactos nuevos se **incrustan**, no se enlazan. Excepciones: los CTO (links a Drive), la corona y el botón de AMBOSS (enlace externo que pidió el usuario; tiene cuenta pagada de AMBOSS).
 - **Corona** sobre la R: hipervínculo a https://marcosreinah88-design.github.io/plan-volumen/ (la app Plan de Volumen de GitHub Pages; en la Mac abre la app Plan de Volumen si está instalada). No depende de ninguna cuenta de Claude y **NUNCA** se incrusta. Desde dic 2026 la corona se puede apagar y el nombre de la portada es configurable (Configuración → Portada).
 - Portada: solo semestres, colores UDLAP **verde #00573c** y **naranja #f26b21**, escudo UDLAP, subtítulo «Repositorio de Marcos David Reinah Guzmán». 6 portadas alternativas elegibles; la **Original es siempre la predeterminada**.
-- Al abrir un semestre se muestra **su página original tal como la dio el usuario** (1º mesa de laboratorio, 2º libretas, 3º archivero, 4º carpeta, 5º estante, 6º anaquel). Cada guía conserva su diseño. El usuario quiere diseño personalizado por materia, no genérico.
+- Al abrir un semestre se muestra **su página original tal como la dio el usuario** (1º mesa de laboratorio, 2º libretas, 3º archivero, 4º carpeta, 5º estante, 6º **«Pase de visita»**: piso de hospital con reloj real, tablillas y expedientes; antes era anaquel). Fuente del tema de 6º: `tools-s6/` (`patch_tema_s6.py [--artefacto]`). Cada guía conserva su diseño. El usuario quiere diseño personalizado por materia, no genérico.
 - 7º y 8º salen vacíos («Pronto»). Si una materia aún no existe en un semestre, no se agrega su material extra ahí.
 - Franja naranja «etapas»: `SEM_ACTUAL` sigue en **5**. Tener guías de 6º no significa estar en 6º. Solo cambiar cuando el usuario diga que ya pasó (SEM_ACTUAL, CURSO y ACTUALES en index.html, app.html y artefacto + textos «5º semestre»).
 - Animaciones y volcán: sobrios, familia del naranja UDLAP, nada neón; todo se apaga con «Reducir movimiento».
 - En las guías, lo agregado que no viene de los apuntes/artículo se marca con **†**. «Corrección» = estaba mal en sus notas; «complemento» = no venía.
+- Guías nuevas pedidas «como la de Gastro»: fondo claro, letras de Gastro y un elemento propio de la materia (Dermatología = «Mapa de la piel»; Obstetricia = «recorrido del embarazo»).
+- Dermatología (6º): las fotos recortadas de los apuntes del usuario se usan tal cual (decisión del usuario aunque el repo sea público), con pie «Foto de los apuntes de Dermatología».
 - **No regalar diagnósticos**: en casos, simuladores y exámenes el tema/diagnóstico queda oculto hasta responder.
 - Simulador de Gastro: casos **lineales** (una respuesta correcta por paso, tipo diagrama de flujo) y **solo de temas del Repaso Gastro Completo** (s5/gastro); no repetir casos que ya tiene bien.
 - Imágenes: solo con licencia libre (OpenStax, CDC, NCI) o esquemas propios en SVG; nada recortado de libros con derechos reservados.
@@ -51,6 +54,11 @@ Para pegar como **instrucciones del proyecto** o como memoria en la cuenta nueva
 - Estudio (solo app): tarjetas con repetición estilo Anki, modo examen, Pomodoro, notas a Obsidian; modos Estudio normal / AnKing en español (35,034 tarjetas, cifradas) / **Ankis Dr. Leal** (11,140, cifradas con la misma clave; interruptor en Configuración). Pestañas Tarjetas repetidas y Depuración. Un solo botón Estudio (no poner botón AnKing aparte en la app; en el artefacto sí hay botón AnKing).
 - En cada guía: subrayador, favoritas, tarjetas de Anki, casos clínicos (5º), Tablas, Escuchar (voz del aparato), notas por subtema, «Seguir leyendo en AMBOSS».
 - Material extra (al final de la portada y de cada semestre): biblioteca CTO + Otros materiales con íconos y grupos.
+- Portada con barra fija, «volver arriba», botones magnéticos, luz del cursor y tarjetas con inclinación (solo con mouse; nada en iPhone; se apagan con Reducir movimiento); también dentro de semestres y guías (`tools-interaccion/`).
+- Visor compacto: una sola barra arriba al abrir una guía dentro de un semestre y un solo botón flotante de herramientas (`tools-compacto/`).
+- Estudio con **opciones de mazo como Anki** y la recomendación debajo de cada ajuste (según el video ENARM del usuario: nuevas por día según su carga, repasos máx. 9999, nuevas primero; lo demás de fábrica; sin FSRS salvo que lo pida). Fuente `tools-opciones/`.
+- Tarjetas repetidas: revisión de pendientes en la página (Son / No son / Después) y aviso «esta tarjeta ya existe» al agregar. Depuración: la revisión manual también se decide en la página.
+- 6º semestre: guías de **Dermatología** (17 temas en 1º y 2º parcial, subtemas plegables, «Mapa de la piel») y **Obstetricia** (16 temas del PDF «Obste 2», 10 calculadoras obstétricas, juego V o F, «recorrido del embarazo»). Fuente: `tools-s12/guias/s6-*.txt` + `tools-s12/temas/*.html`.
 
 ## Historial de decisiones importantes (por fecha)
 - 9 nov 2026: avisos por cron-job.org (PR #6). Uso sin internet del cel (PR #7).
@@ -64,11 +72,17 @@ Para pegar como **instrucciones del proyecto** o como memoria en la cuenta nueva
 - 1 dic: portadas alternativas, nombre y corona configurables.
 - 2 dic: auditoría de bugs (sync ya no borra todo), Mi progreso, Repaso de hoy, Tablas, voz, respaldo manual, laboratorios en Propedéutica, app de Mac 1.5.
 - 3–4 dic: Ankis Dr. Leal (renombrado así en PR #111), tarjetas repetidas (855 grupos), depuración de Estudio normal (15,286 → 13,845).
-- 7 dic: paquete de migración a otra cuenta (este archivo).
+- 6 dic: corona → app Plan de Volumen en GitHub Pages (PR #114).
+- 6–8 dic: Dermatología de 6º (PR #115–#117; rediseño estilo Gastro PR #129).
+- 6–7 dic: efectos de portada (PR #118, #119), opciones de estudio tipo Anki (PR #120, #123), app de Mac 1.5.1 sin avisos del llavero (PR #121), revisión de repetidas y depuración en la página (PR #122, #124, #125), visor compacto (PR #126).
+- 7–8 dic: Obstetricia de 6º (PR #127; rediseño estilo Gastro PR #130) y 6º «Pase de visita» (PR #128).
+- 7 dic: paquete de migración a otra cuenta (este archivo); actualizado el 11 dic con todo lo anterior.
 
 ## Pendientes conocidos
+- Agregar calculadoras tipo MedCalc a la app (gratis, dentro de la página). Anotado en CASA/Pendientes.md.
+- Dermatología: el PDF «Dermatología» (115 MB) y las fotos dentro de los Google Docs no se usaron (demasiado grandes para el conector).
 - Temario de Simulación II (lo iba a mandar el usuario).
 - Oftalmología: falta la parte de diagnóstico de sus apuntes que no estaba en Notion (si la manda).
-- `tools-auditoria/patch_hub.py` está aplicado solo en parte a la copia del artefacto (faltan cal-storage, gr-extra, need-avg y ajustes-open): correrlo con la ruta del `index.html` armado antes de publicar.
+- La copia del artefacto todavía necesita, antes de publicarla en la cuenta nueva: `tools-auditoria/patch_hub.py` (9 cambios) y la corona → GitHub Pages (`patch_portadas.py --artefacto` + link `crownA`). Comandos en `ARTEFACTOS.md`.
 - Auditoría: cuota de localStorage silenciosa, origen github.io compartido con plan-volumen (no pedido).
 - 277 tarjetas de la depuración y 163 grupos de repetidas quedan para revisión manual.

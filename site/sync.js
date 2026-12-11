@@ -13,8 +13,11 @@
   const DESC="Medicina UDLAP · sincronización cifrada (no borrar)",DESC_OLD="Medicina UDLAP · sincronización (no borrar)";
   const GID=P+"gist2",BASE=P+"base2",LCHK=P+"lchk";
   const SKIP=new Set(["carrera-theme"]);
-  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del=k=>{try{localStorage.removeItem(k)}catch(e){}};
-  const T0=Date.now();let flash=0,busy=false,again=false,lastOk=+get(P+"ok")||0,lastErr="";
+  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}},del=k=>{try{localStorage.removeItem(k)}catch(e){}};
+  /* sin espacio: lo que no se pudo guardar NO puede quedar en la base, o la siguiente mezcla lo tomaría como «borrado aquí» y lo borraría en los dos aparatos */
+  const SPACE="Este aparato se quedó sin espacio: no sincronicé para no perder nada. Libera espacio (Configuración → Respaldo te deja bajar una copia) y vuelve a intentar";
+  const setBase=o=>{if(set(BASE,JSON.stringify(o)))return true;del(BASE);return false};
+  const T0=Date.now();let flash=0,busy=false,again=false,nokey=false,lastOk=+get(P+"ok")||0,lastErr="";
   const token=()=>get(P+"token");
   function snap(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&!k.startsWith(P)&&!SKIP.has(k))o[k]=localStorage.getItem(k)}}catch(e){}return o}
   const base=()=>{try{return JSON.parse(get(BASE)||"{}")}catch(e){return {}}};
@@ -139,12 +142,12 @@
     }
     return {changed,sent,done};
   }
-  async function sync(manual){
+  async function sync(manual,force){
     if(!token())return;
     if(busy){again=true;return}
     busy=true;paint("…");
     try{
-      let id=get(GID),first=!get(BASE),old=[],changed=false,warn="";
+      let id=get(GID),first=!get(BASE),old=[],changed=false,warn="";nokey=false;
       const now=Date.now();
       if(!id||now-(+get(LCHK)||0)>10*60e3){const f=await findGists();if(!id&&f.enc){id=f.enc;set(GID,id)}old=f.old;set(LCHK,String(now))}
       let sentOld=null;
@@ -153,22 +156,27 @@
       if(!id){
         const files={[FILE]:{content:await seal(L)}};if(sentOld)files[SENT]={content:sentOld};
         const g=await gh("/gists",{method:"POST",body:JSON.stringify({description:DESC,public:false,files})});
-        set(GID,g.id);set(BASE,JSON.stringify(L));
+        set(GID,g.id);if(!setBase(L))warn=SPACE;
       }else{
         let R,ver=null;
         try{const x=await readRemote(id);R=x.d;ver=x.ver}
         catch(e){
           if(/ 404$/.test(e.message)){del(GID);del(BASE);del(LCHK);busy=false;return sync(manual)}
           if(!e.nokey)throw e;
-          R=null;warn="Tu otro aparato usa una clave distinta: pon la misma clave en los dos";
+          /* la copia de GitHub está cifrada con otra clave: no se toca (antes se reemplazaba sola y los dos aparatos se pisaban
+             uno al otro). Solo se reemplaza si tú lo pides con «Usar lo de este aparato». */
+          if(!force){nokey=true;throw Object.assign(new Error("llave"),{msg:"La copia en GitHub está cifrada con otra clave"})}
+          R=null;first=true;
         }
         let out=R?merge(base(),L,R,first):L,cur=L;
         for(let t=0;;t++){
           const ch=[];
           for(const k of Object.keys(cur))if(!(k in out)){del(k);ch.push(k)}
-          for(const k in out)if(cur[k]!==out[k]){set(k,out[k]);ch.push(k)}
+          let full=false;
+          for(const k in out)if(cur[k]!==out[k]){if(set(k,out[k]))ch.push(k);else full=true}
           /* el evento storage no llega a la ventana que escribe: se avisa a mano para que calendario, Estudio, Repaso… relean */
           if(ch.length){changed=true;for(const k of ch){try{dispatchEvent(new StorageEvent("storage",{key:k,oldValue:cur[k]==null?null:cur[k],newValue:out[k]==null?null:out[k],url:location.href}))}catch(e){}}}
+          if(full){if(ch.length)arrived();throw Object.assign(new Error("espacio"),{msg:SPACE})}
           cur=out;
           if(R&&same(out,R))break;
           const res=await gh("/gists/"+id,{method:"PATCH",body:JSON.stringify({files:{[FILE]:{content:await seal(out)}}})});
@@ -179,14 +187,14 @@
           const m=merge(R,out,R2,false);
           R=out;ver=h[0]&&h[0].version||null;out=m;
         }
-        set(BASE,JSON.stringify(out));
+        if(!setBase(out))warn=SPACE;
       }
       /* ya quedó la copia cifrada: se borran las copias viejas sin cifrar */
       for(const oid of old){try{await gh("/gists/"+oid,{method:"DELETE"})}catch(e){}}
       del(P+"gist");del(P+"base");
       if(changed)arrived();
       lastOk=Date.now();set(P+"ok",String(lastOk));lastErr=warn;
-    }catch(e){lastErr=e.auth?"La clave no sirve o ya no tiene permiso":navigator.onLine===false?"Sin internet: se sincroniza al volver":"No pude sincronizar ahora"}
+    }catch(e){lastErr=e.msg||(e.auth?"La clave no sirve o ya no tiene permiso":navigator.onLine===false?"Sin internet: se sincroniza al volver":"No pude sincronizar ahora")}
     busy=false;paint();
     if(again){again=false;sync()}
   }
@@ -209,6 +217,7 @@
     document.body.appendChild(d);
   }
   window.__medToast=toast;
+  window.__medSyncRun=(manual,force)=>sync(manual,force);
 
   /* ===== botón y panel ===== */
   const css=`#syncBtn{position:fixed;z-index:9990;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,59,42,.88);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);backdrop-filter:blur(6px)}
@@ -238,6 +247,7 @@
       c.innerHTML=`<h3>Sincronización activa</h3><p>Tus exámenes, plan de estudio, material y avances de las guías se comparten entre todos los aparatos donde pegaste esta clave.</p>
 <p class="st ${lastErr?"bad":""}" style="${!lastErr&&Date.now()-flash<5000?"color:#0a7a4f;font-weight:700":""}">${lastErr||(Date.now()-flash<5000?"✓ Listo, todo está al día en este aparato":"Última sincronización: "+ago(lastOk))}</p>
 <div class="row"><button data-a="now">Sincronizar ahora</button><button class="sec" data-a="close">Cerrar</button></div>
+${nokey?`<p>Tu otro aparato guardó la copia con una clave distinta, así que no la toqué. Si cambiaste de clave, pega la nueva también en el otro aparato. Si <b>este</b> aparato es el que está más al día, puedes reemplazar la copia con lo de aquí: lo del otro aparato no se borra, se junta cuando le pongas esta misma clave.</p><div class="row"><button class="sec" data-a="replace">Usar lo de este aparato</button></div>`:""}
 ${pushHTML()}
 <p class="st" style="margin-top:16px">¿Cambiaste de clave? <a href="#" data-a="off">Desconectar este aparato</a></p>`;
     }else{
@@ -298,6 +308,7 @@ ${pushHTML()}
       else if(k==="now"){a.disabled=true;a.textContent="Sincronizando…";await sync(true);flash=Date.now();render(d);setTimeout(()=>{const x=document.getElementById("syncDlg");if(x)render(x)},5200)}
       else if(k==="off"){ev.preventDefault();[P+"token",GID,BASE,LCHK,P+"gist",P+"base",P+"ok",P+"secret"].forEach(del);kc=null;lastOk=0;lastErr="";paint()}
       else if(k==="push"){a.disabled=true;a.textContent="Activando…";try{await pushEnable()}catch(er){render(d);const e=d.querySelector("#pushErr");if(e){e.hidden=false;e.textContent=er.message&&/[áéíóú]|Sin/.test(er.message)?er.message:"No se pudo activar: "+(er.message||er)}return}render(d)}
+      else if(k==="replace"){a.disabled=true;a.textContent="Reemplazando…";await sync(true,true);flash=Date.now();render(d)}
       else if(k==="secret"){set(P+"secret","1");render(d)}
       else if(k==="poff"){await pushOff();render(d)}
       else if(k==="ptest"){try{const reg=await navigator.serviceWorker.ready;reg.showNotification("Aviso de prueba",{body:"Así te van a llegar los avisos de exámenes, plan, fechas UDLAP y partidos.",icon:"icon-192.png"})}catch(e){}}
@@ -306,7 +317,7 @@ ${pushHTML()}
         if(!/^(ghp_|github_pat_)[A-Za-z0-9_]{20,}$/.test(v)){e.hidden=false;e.textContent="Esa no parece una clave de GitHub (empieza con ghp_).";return}
         a.disabled=true;a.textContent="Conectando…";set(P+"token",v);[GID,BASE,LCHK,P+"base",P+"gist"].forEach(del);
         await sync(true);
-        if(lastErr){const er=lastErr;del(P+"token");lastErr="";render(d);const e2=d.querySelector(".bad");e2.hidden=false;e2.textContent=er}
+        if(lastErr&&!nokey){const er=lastErr;del(P+"token");lastErr="";render(d);const e2=d.querySelector(".bad");e2.hidden=false;e2.textContent=er}
       }
     });
   }

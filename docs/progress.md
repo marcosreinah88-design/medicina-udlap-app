@@ -18,3 +18,9 @@
 ## 11 dic 2026 · Calculadoras v3 (arte por especialidad)
 - Portada con mapa del cuerpo (tools-calc/arte/cuerpo.js) y «salas» por especialidad con su ilustración y patrón (arte/a-*, b-*). Ruta nueva `#calculadoras~@<especialidad>`.
 - Cada calculadora lleva el arte de su materia en el encabezado (también en la ventana de las guías). Fondo con cuadrícula y luces suaves. Sin chips de filtro.
+
+## 11 dic 2026 · Arreglos de la revisión grill
+- [x] `site/sync.js`: sin espacio ya no guarda la base ni sube nada (antes un cambio del otro aparato que no cabía se revertía en los dos); con otra clave ya no pisa el gist (botón «Usar lo de este aparato»).
+- [x] `tools-dev/test-sync.js` (14 pruebas; la versión anterior falla 2) y `.github/workflows/pruebas.yml` (calculadoras + sync + `node --check`) en cada PR.
+- [x] `build_site.py` ya no borra `site/` si falta `../hub`; fuera `site/_headers` (GitHub Pages lo ignora).
+- [ ] Pendiente: versión del cel en un origen propio (comparte origen github.io con plan-volumen). Mover base e historiales grandes a IndexedDB.

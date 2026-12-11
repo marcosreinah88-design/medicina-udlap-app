@@ -4,3 +4,4 @@
 - 2026-12-11 · Worker de mapa: enlazó subtemas «Caso clínico»; un botón «Calcular: CAGE» en un caso regala el diagnóstico. Lección: excluir subtemas de casos.
 - 2026-12-11 · Reviewer: sin validar min/max un valor imposible (plaquetas negativas) daba interpretación clínica. Arreglado en evaluar.js.
 - 2026-12-11 · Un worker (gastro/cirugía) terminó sin reporte; su archivo sí estaba completo. Verificar siempre el archivo, no solo el reporte.
+- 2026-12-11 · Revisión grill: el hallazgo de sync «sin espacio» se reportó como borrado en los dos aparatos; al reproducirlo, lo que pasa es que un cambio del otro aparato se revierte (y en un orden de llaves raro, se borra). Lección: reproducir con prueba antes de fijar la severidad.

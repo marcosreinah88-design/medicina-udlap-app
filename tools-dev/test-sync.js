@@ -1,0 +1,130 @@
+// Pruebas de la sincronización (site/sync.js) con dos aparatos de mentira y un GitHub de mentira.
+// Uso: node tools-dev/test-sync.js   (sin internet ni dependencias)
+"use strict";
+const fs = require("fs"), path = require("path"), vm = require("vm");
+const SRC = fs.readFileSync(path.join(__dirname, "..", "site", "sync.js"), "utf8");
+const API = "https://api.prueba";
+
+/* ===== GitHub de mentira: gists con historial ===== */
+function server() {
+  const gists = {}; let n = 0, v = 0;
+  const copy = (g) => JSON.parse(JSON.stringify(g));
+  const view = (g) => ({ id: g.id, description: g.description, files: Object.fromEntries(Object.entries(g.files).map(([k, f]) => [k, { content: f.content, truncated: false }])), history: g.history.map((h) => ({ version: h.version })) });
+  async function handle(url, opt) {
+    const u = new URL(url), m = (opt.method || "GET").toUpperCase(), parts = u.pathname.split("/").filter(Boolean);
+    const body = opt.body ? JSON.parse(opt.body) : null;
+    const ok = (o, st = 200) => ({ ok: true, status: st, json: async () => o });
+    if (parts[0] !== "gists") return { ok: false, status: 404, json: async () => ({}) };
+    if (parts.length === 1 && m === "GET") return ok(Object.values(gists).map(view));
+    if (parts.length === 1 && m === "POST") {
+      const id = "g" + ++n, ver = "v" + ++v, files = {};
+      for (const k in body.files) files[k] = { content: body.files[k].content };
+      gists[id] = { id, description: body.description, files, history: [{ version: ver, files: copy(files) }] };
+      return ok(view(gists[id]), 201);
+    }
+    const g = gists[parts[1]]; if (!g) return { ok: false, status: 404, json: async () => ({}) };
+    if (parts.length === 3 && m === "GET") { const h = g.history.find((x) => x.version === parts[2]); return ok(view(Object.assign({}, g, { files: h.files }))); }
+    if (m === "GET") return ok(view(g));
+    if (m === "PATCH") {
+      for (const k in body.files) g.files[k] = { content: body.files[k].content };
+      g.history.unshift({ version: "v" + ++v, files: copy(g.files) });
+      return ok(view(g));
+    }
+    if (m === "DELETE") { delete gists[parts[1]]; return { ok: true, status: 204, json: async () => ({}) }; }
+    return { ok: false, status: 400, json: async () => ({}) };
+  }
+  return { gists, handle, patches: () => Object.values(gists).reduce((a, g) => a + g.history.length - 1, 0) };
+}
+
+/* ===== un aparato: su propio localStorage (con tope opcional) y su copia de sync.js ===== */
+function device(srv, token, cap = Infinity) {
+  const data = new Map();
+  const ls = {
+    get length() { return data.size; },
+    key: (i) => [...data.keys()][i] ?? null,
+    getItem: (k) => (data.has(k) ? data.get(k) : null),
+    setItem(k, v) {
+      v = String(v); let size = 0;
+      for (const [a, b] of data) if (a !== k) size += a.length + b.length;
+      if (size + k.length + v.length > cap) { const e = new Error("QuotaExceededError"); e.name = "QuotaExceededError"; throw e; }
+      data.set(k, v);
+    },
+    removeItem: (k) => data.delete(k),
+  };
+  ls.setItem("__medsync_token", token);
+  const win = {
+    __MEDSYNC_API: API, localStorage: ls, location: { protocol: "http:", hostname: "localhost", href: "http://localhost/", hash: "" },
+    document: { readyState: "loading", hidden: false, getElementById: () => null, createElement: () => ({ style: {}, querySelector: () => ({}) }), body: { appendChild() {} }, head: { appendChild() {} } },
+    navigator: { onLine: true, userAgent: "prueba" },
+    addEventListener() {}, dispatchEvent() {}, setTimeout() {}, setInterval() {}, matchMedia: () => ({ matches: false }),
+    fetch: (url, opt) => srv.handle(url, opt || {}),
+    crypto: globalThis.crypto, TextEncoder, TextDecoder, btoa, atob, Uint8Array, StorageEvent: function () {}, Date, JSON, Math, Object, Set, Map, Array, String, Error, Promise, Number, isFinite,
+  };
+  win.window = win; win.self = win;
+  vm.createContext(win);
+  vm.runInContext(SRC, win);
+  return { ls, data, run: (manual, force) => win.__medSyncRun(manual, force) };
+}
+
+let fails = 0, total = 0;
+function check(name, cond, info) { total++; if (cond) console.log("  ✓ " + name); else { fails++; console.log("  ✗ " + name + (info ? "  → " + info : "")); } }
+
+(async () => {
+  console.log("1. Dos aparatos con la misma clave se juntan");
+  {
+    const s = server(), A = device(s, "ghp_misma"), B = device(s, "ghp_misma");
+    A.ls.setItem("carrera-notas", "de A"); await A.run(true);
+    B.ls.setItem("carrera-plan", "de B"); await B.run(true); await A.run(true);
+    check("A recibe lo de B", A.ls.getItem("carrera-plan") === "de B");
+    check("B recibe lo de A", B.ls.getItem("carrera-notas") === "de A");
+    A.ls.removeItem("carrera-notas"); await A.run(true); await B.run(true);
+    check("un borrado de verdad sí llega al otro aparato", B.ls.getItem("carrera-notas") === null);
+  }
+
+  console.log("2. Sin espacio: no se pierde nada de lo que no cupo");
+  {
+    const s = server(), A = device(s, "ghp_misma"), B = device(s, "ghp_misma");
+    A.ls.setItem("carrera-examenes", "parcial 1"); await A.run(true);
+    B.ls.setItem("carrera-tarjetas", "x".repeat(5000)); await B.run(true);
+    // C: aparato nuevo con espacio justo para lo suyo, no para lo grande que llega
+    const C = device(s, "ghp_misma", 2000);
+    C.ls.setItem("carrera-mio", "de C"); await C.run(true);
+    check("C no guardó la base como si tuviera todo", !C.ls.getItem("__medsync_base2") || !JSON.parse(C.ls.getItem("__medsync_base2"))["carrera-tarjetas"]);
+    await C.run(true); await C.run(true);
+    await A.run(true); await B.run(true);
+    check("lo grande sigue en el otro aparato", B.ls.getItem("carrera-tarjetas") === "x".repeat(5000));
+    check("lo grande sigue en A", A.ls.getItem("carrera-tarjetas") === "x".repeat(5000));
+    check("los exámenes siguen en B", B.ls.getItem("carrera-examenes") === "parcial 1");
+  }
+
+  console.log("2b. Sin espacio con la base guardada: un cambio del otro aparato que no cupo no se revierte");
+  {
+    const s = server(), A = device(s, "ghp_misma"), C = device(s, "ghp_misma", 7000);
+    A.ls.setItem("carrera-a", "a"); A.ls.setItem("carrera-z", "z".repeat(3000)); await A.run(true); await C.run(true);
+    check("C tiene lo de A", C.ls.getItem("carrera-z") === "z".repeat(3000));
+    // en A: una cosa crece mucho y otra se achica (eso libera espacio en C justo después del fallo)
+    A.ls.setItem("carrera-a", "a".repeat(2600)); A.ls.setItem("carrera-z", "z"); await A.run(true);
+    await C.run(true); await C.run(true); await C.run(true); await A.run(true);
+    check("el cambio de A no se revirtió", A.ls.getItem("carrera-a") === "a".repeat(2600));
+  }
+
+  console.log("3. Otra clave: no pisa la copia del otro aparato");
+  {
+    const s = server(), A = device(s, "ghp_vieja"), B = device(s, "ghp_nueva");
+    A.ls.setItem("carrera-examenes", "de A"); await A.run(true);
+    const g = Object.values(s.gists)[0], antes = g.files["medicina-udlap.json"].content, n0 = s.patches();
+    B.ls.setItem("carrera-plan", "de B"); await B.run(true); await B.run(true);
+    check("B no reemplazó la copia cifrada de A", g.files["medicina-udlap.json"].content === antes && s.patches() === n0);
+    await A.run(true);
+    check("A sigue sincronizando normal", A.ls.getItem("carrera-examenes") === "de A" && g.files["medicina-udlap.json"].content !== null);
+    await B.run(true, true);
+    check("«Usar lo de este aparato» sí reemplaza la copia", g.files["medicina-udlap.json"].content !== antes);
+    A.ls.setItem("__medsync_token", "ghp_nueva"); A.ls.removeItem("__medsync_base2"); await A.run(true);
+    check("A con la clave nueva junta lo suyo y lo de B", A.ls.getItem("carrera-plan") === "de B" && A.ls.getItem("carrera-examenes") === "de A");
+    await B.run(true);
+    check("B recibe lo de A", B.ls.getItem("carrera-examenes") === "de A");
+  }
+
+  console.log(`\n${total - fails}/${total} pruebas bien`);
+  process.exit(fails ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

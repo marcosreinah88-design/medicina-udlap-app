@@ -1,0 +1,6 @@
+# Fallos, bloqueos y lecciones
+
+- 2026-12-11 · Workers de calculadoras: las pruebas pasaban pero varios cortes estaban corridos un punto (Child-Pugh: 2.0 mg/dL, 2.8 g/dL y 1.7 caían en la clase de abajo con `rangos` «≤»). Lección: en `rangos` el tope es inclusivo; para «< X» usar X − 0.01. Las pruebas deben incluir valores justo en el corte.
+- 2026-12-11 · Worker de mapa: enlazó subtemas «Caso clínico»; un botón «Calcular: CAGE» en un caso regala el diagnóstico. Lección: excluir subtemas de casos.
+- 2026-12-11 · Reviewer: sin validar min/max un valor imposible (plaquetas negativas) daba interpretación clínica. Arreglado en evaluar.js.
+- 2026-12-11 · Un worker (gastro/cirugía) terminó sin reporte; su archivo sí estaba completo. Verificar siempre el archivo, no solo el reporte.

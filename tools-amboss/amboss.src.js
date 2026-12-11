@@ -79,6 +79,7 @@ function run(){
     h.__amb=1;var ctx=ctxOf(h),q=query(title,ctx),w=mk(q);
     if(window.__mn&&!cfg.abs)window.__mn.hook(w,h,norm(ctx)+" › "+norm(title),title.trim(),ctx.trim());
     if(window.__voz&&!cfg.abs)window.__voz.hook(w,h,title,ctx);
+    if(window.__calc&&!cfg.abs)window.__calc.hook(w,h,norm(ctx)+" › "+norm(title),title.trim(),ctx.trim());
     if(w.firstChild)place(h,w)});
   /* temas sin subtemas: un botón al final del tema */
   if(cfg.c)document.querySelectorAll(cfg.c[0][0]).forEach(function(box){
@@ -87,6 +88,7 @@ function run(){
     var w=mk(v==="-"?"":v||tt.trim());
     if(window.__mn&&!cfg.abs)window.__mn.hook(w,t,nt+" › ",tt.trim(),"");
     if(window.__voz&&!cfg.abs)window.__voz.hook(w,t,tt,"");
+    if(window.__calc&&!cfg.abs)window.__calc.hook(w,t,nt+" › ",tt.trim(),"");
     if(w.firstChild)box.appendChild(w)})}
 var css=document.createElement("style");
 css.textContent='.amb-w{display:flex;justify-content:flex-end;margin:12px 0 4px;clear:both}'+

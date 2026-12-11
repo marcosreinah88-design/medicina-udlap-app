@@ -17,6 +17,8 @@ def norm(s):  # IDÉNTICA a la de tools-amboss/build.py
     s=re.sub(r'[✓★†*]','',s); return re.sub(r'\s+',' ',s).strip()
 
 # 1) definiciones: id y nombre de cada CALC({...}) de nivel superior (el primer id:/nombre: de cada bloque)
+ARTED=os.path.join(HERE,'arte')
+arte_src=''.join(open(os.path.join(ARTED,f),encoding='utf-8').read()+'\n' for f in sorted(os.listdir(ARTED)) if f.endswith('.js')) if os.path.isdir(ARTED) else ''
 defs_files=sorted(f for f in os.listdir(DEFS) if f.endswith('.js')) if os.path.isdir(DEFS) else []
 defs_src=''
 calcs={}  # id -> nombre
@@ -51,7 +53,7 @@ if not os.path.exists(MOTOR):
     print('AVISO: falta tools-calc/motor.src.js; no se escribe site/calculadoras.js',file=sys.stderr)
 else:
     partes=['/* Calculadoras tipo MDCalc (fuente: tools-calc/, se arma con python3 tools-calc/build.py) */\n(function(){ if(window.Calc)return; var DEFS=[];function CALC(d){DEFS.push(d)}\n',
-        open(EVAL,encoding='utf-8').read(), defs_src,
+        open(EVAL,encoding='utf-8').read(), defs_src, 'var ARTE={};var CUERPO="";\n', arte_src,
         'var TEMAS=/*TEMAS*/'+js_json(temas)+'/*FIN-TEMAS*/;\n',
         open(MOTOR,encoding='utf-8').read(), '\n})();\n']
     os.makedirs(SITE,exist_ok=True)

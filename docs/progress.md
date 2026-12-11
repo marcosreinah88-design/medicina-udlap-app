@@ -14,3 +14,7 @@
 - [x] `tools-portada/patch_aire.py`: botones ya no chocan con la línea UDLAP; corona con espacio.
 - [x] Rediseño de `tools-calc/motor.src.js` (worker builder): banda hero, íconos por especialidad, Recientes, barra de escala, dos columnas.
 - [x] Firmado, PR y artefacto.
+
+## 11 dic 2026 · Calculadoras v3 (arte por especialidad)
+- Portada con mapa del cuerpo (tools-calc/arte/cuerpo.js) y «salas» por especialidad con su ilustración y patrón (arte/a-*, b-*). Ruta nueva `#calculadoras~@<especialidad>`.
+- Cada calculadora lleva el arte de su materia en el encabezado (también en la ventana de las guías). Fondo con cuadrícula y luces suaves. Sin chips de filtro.

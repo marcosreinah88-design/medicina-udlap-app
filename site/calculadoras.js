@@ -2126,18 +2126,40 @@ CALC({
 var TEMAS=/*TEMAS*/{"heart":[["s3/fisiologia-clinica/index.html","Cardiopatía isquémica e insuficiencia cardiaca","Angina de pecho"]],"timi-sest":[["s3/fisiologia-clinica/index.html","Cardiopatía isquémica e insuficiencia cardiaca","Angina de pecho"],["s3/fisiologia-clinica/index.html","Cardiopatía isquémica e insuficiencia cardiaca","Infarto agudo de miocardio"]],"wells-tvp":[["s7/cardiologia/index.html","Tromboembolia pulmonar (TEP)","Clínica, ECG y TVP"]],"wells-tep":[["s7/cardiologia/index.html","Tromboembolia pulmonar (TEP)","Probabilidad clínica: Wells, Ginebra, PERC y YEARS"],["s7/cardiologia/index.html","Tromboembolia pulmonar (TEP)","Dímero D e imagen"]],"ginebra":[["s7/cardiologia/index.html","Tromboembolia pulmonar (TEP)","Probabilidad clínica: Wells, Ginebra, PERC y YEARS"],["s7/cardiologia/index.html","Tromboembolia pulmonar (TEP)","Dímero D e imagen"]],"perc":[["s7/cardiologia/index.html","Tromboembolia pulmonar (TEP)","Probabilidad clínica: Wells, Ginebra, PERC y YEARS"],["s7/cardiologia/index.html","Tromboembolia pulmonar (TEP)","Dímero D e imagen"]],"qtc":[["s3/fisiologia-clinica/index.html","Electrocardiograma: cómo leerlo","Ondas, segmentos e intervalos"],["s3/fisiologia-clinica/index.html","Electrocardiograma: cómo leerlo","Ritmo e intervalos"]],"pam":[["s3/simulacion-iii/index.html","Choque y paro: las H y las T","PAM y metabolismo"],["s7/cardiologia/index.html","Choque cardiogénico","Fármacos vasoactivos"]],"killip":[["s3/fisiologia-clinica/index.html","Cardiopatía isquémica e insuficiencia cardiaca","Infarto agudo de miocardio"]],"curb-65":[["s5/imagenologia/index.html","Tórax","Neumonía"]],"crb-65":[["s5/imagenologia/index.html","Tórax","Neumonía"]],"gradiente-aa":[["s3/simulacion-iii/index.html","Gasometría arterial","Valores normales"],["s3/simulacion-iii/index.html","Gasometría arterial","Método paso a paso"]],"pafi":[["s3/fisiologia-clinica/index.html","Sistema respiratorio","Lesión pulmonar aguda y SDRA"]],"centor":[["s5/otorrino/index.html","Infecciones de faringe","Viral vs. bacteriana"],["s5/otorrino/index.html","Infecciones de faringe","Estreptococo grupo A"]],"neutrofilos-abs":[["s4/apps/hematologia.html","Citometría hemática (biometría)","Serie blanca"],["s4/apps/hematologia.html","Citometría hemática (biometría)","Neutropenia (cuenta absoluta = leucocitos × (% neutrófilos + % bandas))"]],"mentzer":[["s4/apps/hematologia.html","Citometría hemática (biometría)","Los tres “apellidos” de la anemia"],["s4/apps/hematologia.html","Metabolismo del hierro y anemia ferropénica","Laboratorio"],["s4/apps/hematologia.html","Hemólisis intracorpuscular","Talasemias (defecto de cantidad)"]],"ipr":[["s4/apps/hematologia.html","Citometría hemática (biometría)","Serie roja"],["s4/apps/hematologia.html","Anemias hemolíticas: generalidades","Pruebas de hemólisis"]],"child-pugh":[["s5/gastro/index.html","Cirrosis: prevenir la descompensación y la muerte","Historia natural y estadios"],["s5/gastro/index.html","Cirrosis: prevenir la descompensación y la muerte","Descompensación: definición y pronóstico"],["s5/gastro/index.html","Hipertensión portal y cirrosis descompensada: Baveno VIII","Modificadores: alcohol, MASLD y factores pronósticos"],["s5/hepatobiliar/index.html","Cirrosis: prevenir la descompensación y la muerte","Historia natural y estadios"],["s5/hepatobiliar/index.html","Cirrosis: prevenir la descompensación y la muerte","Descompensación: definición y pronóstico"],["s5/hepatobiliar/index.html","Hipertensión portal y cirrosis descompensada: Baveno VIII","Modificadores: alcohol, MASLD y factores pronósticos"]],"meld-na":[["s5/gastro/index.html","Cirrosis: prevenir la descompensación y la muerte","Descompensación: definición y pronóstico"],["s5/hepatobiliar/index.html","Cirrosis: prevenir la descompensación y la muerte","Descompensación: definición y pronóstico"]],"glasgow-blatchford":[["s5/cirugia/index.html","Sangrado de tubo digestivo alto y bajo","Abordaje inicial del STDA"],["s5/esofago/index.html","Sangrado de tubo digestivo alto","Estratificación y momento de la endoscopía"],["s5/gastro/index.html","Sangrado de tubo digestivo alto","Estratificación y momento de la endoscopía"]],"rockall":[["s5/cirugia/index.html","Sangrado de tubo digestivo alto y bajo","Factores predictores de muerte y resangrado (STDA)"],["s5/esofago/index.html","Sangrado de tubo digestivo alto","Después de la endoscopía y resangrado"],["s5/gastro/index.html","Sangrado de tubo digestivo alto","Después de la endoscopía y resangrado"]],"bisap":[["s5/gastro/index.html","Pancreatitis aguda","Gravedad: Atlanta revisada y colecciones"],["s5/hepatobiliar/index.html","Pancreatitis aguda","Gravedad: Atlanta revisada y colecciones"]],"ranson":[["s5/gastro/index.html","Pancreatitis aguda","Gravedad: Atlanta revisada y colecciones"],["s5/hepatobiliar/index.html","Pancreatitis aguda","Gravedad: Atlanta revisada y colecciones"]],"alvarado":[["s5/imagenologia/index.html","Abdomen e hígado","Apendicitis"]],"apri":[["s5/gastro/index.html","Pruebas de función hepática alteradas","Pruebas no invasivas de fibrosis"],["s5/hepatobiliar/index.html","Pruebas de función hepática alteradas","Pruebas no invasivas de fibrosis"]],"fib-4":[["s5/gastro/index.html","Pruebas de función hepática alteradas","Pruebas no invasivas de fibrosis"],["s5/gastro/index.html","Enfermedad hepática esteatósica asociada a disfunción metabólica (MASLD)","Cómo encontrar la MASH en riesgo: FIB-4, VCTE y ELF"],["s5/hepatobiliar/index.html","Pruebas de función hepática alteradas","Pruebas no invasivas de fibrosis"],["s5/hepatobiliar/index.html","Enfermedad hepática esteatósica asociada a disfunción metabólica (MASLD)","Cómo encontrar la MASH en riesgo: FIB-4, VCTE y ELF"]],"parkland":[["s1/guias/simulacion-i.html","Trauma prehospitalario: hemorragia, choque, columna y fracturas","Fracturas y quemaduras"]],"indice-choque":[["s1/guias/simulacion-i.html","Trauma prehospitalario: hemorragia, choque, columna y fracturas","Choque"],["x/signos/index.html","Escalas que combinan signos","Índice de choque"]],"rcri":[["s4/apps/cirugia.html","Intervención quirúrgica y valoración preoperatoria","Índice de Lee (riesgo cardiaco revisado)"],["s4/apps/cirugia.html","Intervención quirúrgica y valoración preoperatoria","Otras escalas preoperatorias"]],"choque-atls":[["s1/guias/simulacion-i.html","Trauma prehospitalario: hemorragia, choque, columna y fracturas","Choque"],["s4/apps/cirugia.html","Hemostasia, hemorragia y transfusión","Choque hemorrágico (ATLS)"],["s4/apps/simulacion-iv.html","","Clasificación del choque hemorrágico"]],"cockcroft-gault":[["s2/guias/fisiologia.html","Fisiología renal","Depuración (clearance)"],["s3/propedeutica/index.html","Química sanguínea y función renal","Función renal †"]],"ckd-epi":[["s3/fisiologia-clinica/index.html","Nefrología","Lesión renal aguda y crónica"],["s3/propedeutica/index.html","Química sanguínea y función renal","Función renal †"]],"fena":[["s3/fisiologia-clinica/index.html","Nefrología","Lesión renal aguda y crónica"]],"feurea":[["s2/guias/fisiologia.html","Fisiología renal","Diuréticos"],["s3/fisiologia-clinica/index.html","Nefrología","Lesión renal aguda y crónica"]],"brecha-anionica":[["s1/guias/bioquimica.html","Agua, pH y amortiguadores","Brecha aniónica"],["s3/simulacion-iii/index.html","Gasometría arterial","Anion gap"]],"delta-ratio":[["s3/simulacion-iii/index.html","Gasometría arterial","Anion gap"],["s3/simulacion-iii/index.html","Gasometría arterial","Ejemplos de clase"]],"osmolaridad":[["s2/guias/fisiologia.html","Membrana, transporte y potencial de reposo","Osmolalidad"]],"calcio-corregido":[["s3/propedeutica/index.html","Electrolitos séricos","Calcio, magnesio y fósforo †"]],"sodio-corregido":[["s3/propedeutica/index.html","Electrolitos séricos","Sodio, potasio y cloro †"]],"deficit-agua":[["s3/simulacion-iii/index.html","Líquidos y soluciones intravenosas","Agua corporal"],["s4/apps/nutricion.html","Compartimentos corporales e hidratación","Agua corporal"]],"adrogue-madias":[["s3/simulacion-iii/index.html","Líquidos y soluciones intravenosas","Las soluciones, una por una"]],"homa-ir":[["s4/apps/nutricion.html","Enfermedades relacionadas con la alimentación","Dislipidemia y diabetes"]],"winter":[["s2/guias/fisiologia.html","Equilibrio ácido-base","Abordaje de la gasometría"],["s3/simulacion-iii/index.html","Gasometría arterial","Fórmula de Winter"]],"imc":[["s4/apps/nutricion.html","Compartimentos corporales e hidratación","Composición corporal"],["s4/apps/nutricion.html","Enfermedades relacionadas con la alimentación","Obesidad"]],"peso-ideal":[["s4/apps/nutricion.html","Requerimientos por etapa de la vida y cálculo energético","Fórmulas y factores"],["s4/apps/nutricion.html","Enfermedades relacionadas con la alimentación","Obesidad"]],"ldl-friedewald":[["s1/guias/bioquimica.html","Lípidos: síntesis, oxidación, cetonas, colesterol y lipoproteínas","Lipoproteínas"],["s3/propedeutica/index.html","Química sanguínea y función renal","Perfil de lípidos †"],["s4/apps/nutricion.html","Enfermedades relacionadas con la alimentación","Dislipidemia y diabetes"]],"glasgow":[["s1/guias/simulacion-i.html","Evaluación del paciente: primaria y secundaria","Nivel de conciencia"],["s4/apps/simulacion-iv.html","","Escala de Glasgow"]],"nihss":[["s4/apps/simulacion-iv.html","","EVC agudo"],["s5/imagenologia/index.html","Neurorradiología","Evento vascular cerebral (EVC)"],["s5/imagenologia/index.html","Neurorradiología","Código ictus: perfusión, ASPECTS y transformación hemorrágica"]],"sirs":[["s4/apps/inmunologia.html","Sistema inmune innato","SIRS → muerte"]],"bishop":[["s6/obstetricia/index.html","Control prenatal","Resolución del embarazo e inducción"]],"silverman":[["s5/imagenologia/index.html","Pediatría","Dificultad respiratoria neonatal"]],"holliday-segar":[["s4/apps/nutricion.html","Requerimientos por etapa de la vida y cálculo energético","Niñez y adolescencia"],["s5/gastro/index.html","Diarrea aguda","Tratamiento: rehidratación, sintomáticos y antibióticos"],["s6/artefactos/infectologia.html","Infecciones gastrointestinales virales","Planes de hidratación"]],"phq-9":[["s5/psiquiatria/index.html","Trastorno bipolar I y II","Episodio de depresión mayor"]],"gad-7":[["s5/psiquiatria/index.html","Trastorno de ansiedad generalizada","Criterios DSM‑5"]],"cage":[["s5/psiquiatria/index.html","Patologías en las adicciones: alcohol y cannabis","Trastorno por consumo de alcohol"]],"audit-c":[["s5/psiquiatria/index.html","Patologías en las adicciones: alcohol y cannabis","Trastorno por consumo de alcohol"]]}/*FIN-TEMAS*/;
 /* Calculadoras clínicas · motor. build.py lo envuelve con evaluar.js, defs/*.js y TEMAS.
    - Modo hub (existe #grBtn): botón «Calculadoras» en la fila de arriba y pantalla #calculadoras
-     (buscador, categorías, favoritas, «En tus guías»). Rutas: #calculadoras y #calculadoras~<id>.
+     (portada con buscador, recientes, favoritas, especialidades y mosaico). Rutas: #calculadoras y #calculadoras~<id>.
    - Modo guía: Calc.modal(id) abre una ventana flotante autocontenida (clases mc-*).
    Expone window.Calc = {open, modal, close, defs}. Sin eval, sin librerías; todo texto de las
    definiciones pasa por esc() antes de innerHTML. */
 (function(){
   var CATS=["Cardiología","Neumología","Gastroenterología y hepatología","Nefrología y electrolitos","Neurología","Urgencias y terapia intensiva","Obstetricia y ginecología","Pediatría y neonatología","Endocrinología","Hematología","Infectología","Psiquiatría","Cirugía y trauma","General"];
-  var FAVK="carrera-calc-fav",NIV=["#0a7a55","#b8860b","#f26b21","#c62828"],MATX={signos:"Signos vitales",triage:"Triage"},TITULO="Carrera de Medicina";
-  var HUB=null,HC=null,MOD=null,Q="",CAT="Todas";
+  var FAVK="carrera-calc-fav",RECK="carrera-calc-rec",NREC=6,NIV=["#0a7a55","#c99a06","#f26b21","#c62828"],NIVT=["#0a7a55","#8a6200","#b8480c","#b71c1c"],MATX={signos:"Signos vitales",triage:"Triage"},TITULO="Carrera de Medicina";
+  var HUB=null,HC=null,MOD=null,PILL=null,Q="",CAT="Todas";
   var ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg>';
+  /* íconos de línea (viewBox 24) por nombre */
+  var P={
+    heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M5 12h3l1.5-2 2 4 1.5-2H19"/>',
+    lungs:'<path d="M12 3v7"/><path d="M9 6.5C7 6.5 5 8.5 5 12v4.5A2.5 2.5 0 0 0 7.5 19H9a1 1 0 0 0 1-1v-6.5"/><path d="M15 6.5c2 0 4 2 4 5.5v4.5a2.5 2.5 0 0 1-2.5 2.5H15a1 1 0 0 1-1-1v-6.5"/>',
+    stomach:'<path d="M5 5h4v7.5a4.5 4.5 0 0 0 4.5 4.5h1A4.5 4.5 0 0 0 19 12.5V9"/><path d="M14 5h5"/>',
+    kidney:'<path d="M14 4c3 0 5 2.5 5 6.5 0 4-2 7.5-4.5 8.5-2 .7-3.5-.5-4.5-2-.8-1.2-1-2.5-1-4 0-2-.3-4.5-1-6.5C9.5 5.5 11.5 4 14 4z"/>',
+    brain:'<path d="M9 5a3 3 0 0 0-3 3 3 3 0 0 0-2 3 3 3 0 0 0 2 3 3 3 0 0 0 3 3.5V5z"/><path d="M15 5a3 3 0 0 1 3 3 3 3 0 0 1 2 3 3 3 0 0 1-2 3 3 3 0 0 1-3 3.5V5z"/>',
+    cross:'<path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z"/>',
+    uterus:'<path d="M6 4c0 4 2 6 6 6s6-2 6-6"/><path d="M12 10v5"/><path d="M12 15c-2 0-3 1.5-4 4M12 15c2 0 3 1.5 4 4"/>',
+    baby:'<circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-6.5 7-6.5S19 17 19 21"/>',
+    thyroid:'<path d="M8 6c-1.5 1-2 3-1.5 5 .5 2.5 2 4 3 6 .5 1.2 1 2 1.5 2s1-.8 1.5-2c1-2 2.5-3.5 3-6 .5-2 0-4-1.5-5"/><path d="M9.5 6.5c.8-1 1.6-1.3 2.5-1.3s1.7.3 2.5 1.3"/>',
+    drop:'<path d="M12 3.5s5.5 6 5.5 10a5.5 5.5 0 0 1-11 0c0-4 5.5-10 5.5-10z"/><path d="M12 11v5M9.5 13.5h5"/>',
+    microbe:'<circle cx="12" cy="12" r="4.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+    head:'<path d="M12 4a6 6 0 0 0-6 6c0 2.5 1 3.5 2 4.5V18a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-3.5c1-1 2-2 2-4.5a6 6 0 0 0-6-6z"/><path d="M9.5 10h.01M14.5 10h.01M10 14c.7.6 1.3.8 2 .8s1.3-.2 2-.8"/>',
+    scalpel:'<path d="M4 20l5-5"/><path d="M9 15l7-7 2 2-7 7z"/><path d="M14 4l2-1 4 4-1 2"/>',
+    steth:'<path d="M5 4v6a5 5 0 0 0 10 0V4"/><path d="M10 15v1a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/>',
+    search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+    book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+    star:'<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>'
+  };
+  /* especialidad → [ícono, color de acento] (verdes, verde azulado, naranjas, ámbar, terracota) */
+  var ESP={"Cardiología":["heart","#0a7a55"],"Neumología":["lungs","#17707a"],"Gastroenterología y hepatología":["stomach","#4d7a1c"],"Nefrología y electrolitos":["kidney","#0b6b5c"],"Neurología":["brain","#2f6a4a"],"Urgencias y terapia intensiva":["cross","#b8431a"],"Obstetricia y ginecología":["uterus","#a4512c"],"Pediatría y neonatología":["baby","#b35a14"],"Endocrinología":["thyroid","#8f5f00"],"Hematología":["drop","#9c2f2a"],"Infectología":["microbe","#4f7a2a"],"Psiquiatría":["head","#1f6f6a"],"Cirugía y trauma":["scalpel","#7d4e12"],"General":["steth","#00573c"]};
   var $=function(s){return document.querySelector(s)};
   var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
-  var norm=function(s){return String(s==null?"":s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()};
+  var norm=function(s){return String(s==null?"":s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()};
   var pl=function(n,a,b){return n===1?a:b};
   var fin=function(x){return typeof x==="number"&&isFinite(x)};
   var unq=function(s){try{return decodeURIComponent(s)}catch(e){return s}};
@@ -2148,12 +2170,19 @@ var TEMAS=/*TEMAS*/{"heart":[["s3/fisiologia-clinica/index.html","Cardiopatía i
   var find=function(id){return DEFS.filter(function(d){return d.id===id})[0]||null};
   var catList=function(){var L=CATS.slice();DEFS.forEach(function(d){if(L.indexOf(d.cat)<0)L.push(d.cat)});return L};
   var hay=function(d){return norm([d.nombre,d.desc,d.cat,(d.tags||[]).join(" ")].join(" "))};
-  var ctx=function(view,hub){return {view:view,hub:hub,d:null,V:{},last:null}};
+  var ctx=function(view,hub){return {view:view,hub:hub,d:null,V:{},last:null,prevN:null,prevPct:null,raf:0}};
+  var reduced=function(){try{return document.documentElement.classList.contains("reduce-motion")||matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}};
+  var catOf=function(c){return ESP[c]||ESP.General};
+  var colStyle=function(c){return "--mc-c:"+catOf(c)[1]};
+  var svgI=function(k){return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+P[k]+'</svg>'};
+  var ico=function(c,s){return '<span class="mc-ico mc-ico-'+s+'" aria-hidden="true">'+svgI(catOf(c)[0])+'</span>'};
 
-  /* ===== favoritas ===== */
+  /* ===== favoritas y recientes ===== */
   function favs(){try{var a=JSON.parse(localStorage.getItem(FAVK)||"[]");return Array.isArray(a)?a.filter(function(x){return typeof x==="string"}):[]}catch(e){return []}}
   function isFav(id){return favs().indexOf(id)>=0}
   function toggleFav(id){var a=favs(),i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.push(id);try{localStorage.setItem(FAVK,JSON.stringify(a))}catch(e){}return i<0}
+  function recs(){try{var a=JSON.parse(localStorage.getItem(RECK)||"[]");return Array.isArray(a)?a.filter(function(x){return typeof x==="string"&&!!find(x)}).slice(0,NREC):[]}catch(e){return []}}
+  function pushRec(id){var a=recs().filter(function(x){return x!==id});a.unshift(id);try{localStorage.setItem(RECK,JSON.stringify(a.slice(0,NREC)))}catch(e){}}
 
   /* ===== guías (TEMAS) ===== */
   function materia(p){var g=GL().filter(function(x){return gFile(x)===p})[0];if(g)return g.title;var m=/^x\/([^/]+)\//.exec(p);return m?(MATX[m[1]]||m[1]):p}
@@ -2165,93 +2194,196 @@ var TEMAS=/*TEMAS*/{"heart":[["s3/fisiologia-clinica/index.html","Cardiopatía i
   function etiqueta(t){var s=materia(t.p);if(t.tema)s+=" · "+t.tema;if(t.sub)s+=" › "+t.sub;return s}
 
   /* ===== estilos ===== */
+  var LTV="--mc-bg:#fff;--mc-ink:#0e2219;--mc-line:#d6dfd9;--mc-trk:#a3b3aa;--mc-mut:#55685f;--mc-acc:#00573c;--mc-sel:#00573c;--mc-pt:#b8480c;--mc-st:#c94f12;--mc-lift:0%;--mc-sh:0 1px 2px rgba(14,34,25,.05),0 18px 34px -28px rgba(14,34,25,.5)";
+  var DKV="--mc-bg:#16211c;--mc-page:#0f1714;--mc-ink:#eef2ef;--mc-line:#2b3a33;--mc-trk:#4d5f57;--mc-mut:#a9b5ae;--mc-acc:#7fd6b0;--mc-sel:#1d7a58;--mc-pt:#ffa070;--mc-st:#ff8a4c;--mc-lift:40%;--mc-sh:0 1px 2px rgba(0,0,0,.35),0 18px 34px -26px rgba(0,0,0,.8)";
   var CSS=`
 #calcBtn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:560px){#calcBtn span{display:none}}
-#calculadoras{--mc-bg:var(--paper,#fff);--mc-ink:var(--ink,#1a1a1a);--mc-line:var(--line,#ddd);--mc-mut:var(--muted,#5f6b66);--mc-acc:#00573c}
-.mc-ov{--mc-bg:#fff;--mc-ink:#1a1a1a;--mc-line:#ddd;--mc-mut:#5f6b66;--mc-acc:#00573c}
-html.dark .mc-ov,html[data-theme=dark] .mc-ov,body.dark .mc-ov,html.dark #calculadoras,html[data-theme=dark] #calculadoras,body.dark #calculadoras{--mc-acc:#7fd6b0}
-html.dark .mc-ov,html[data-theme=dark] .mc-ov,body.dark .mc-ov{--mc-bg:#1c2420;--mc-ink:#eef2ef;--mc-line:#3a4640;--mc-mut:#a9b5ae}
-@media (prefers-color-scheme:dark){html:not([data-theme=light]) .mc-ov{--mc-bg:#1c2420;--mc-ink:#eef2ef;--mc-line:#3a4640;--mc-mut:#a9b5ae;--mc-acc:#7fd6b0}html:not([data-theme=light]) #calculadoras{--mc-acc:#7fd6b0}}
-.mc-search{margin-top:6px}
-.mc-search input{width:100%;box-sizing:border-box;border:1px solid var(--mc-line);border-radius:14px;padding:12px 14px;font:inherit;font-size:1rem;background:var(--mc-bg);color:var(--mc-ink)}
-.mc-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-.mc-chip{font:inherit;font-size:.8rem;font-weight:700;border:1px solid var(--mc-line);background:var(--mc-bg);color:var(--mc-ink);border-radius:999px;padding:6px 13px;cursor:pointer}
-.mc-chip.on{background:#00573c;border-color:#00573c;color:#fff}
-.mc-count{margin:10px 0 0;font-size:.8rem;color:var(--mc-mut)}
-.mc-sec{margin-top:18px}
-.mc-cath{margin:0 0 8px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mc-acc)}
-.mc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
-.mc-card{display:flex;flex-direction:column;gap:4px;min-width:0;text-decoration:none;color:var(--mc-ink);background:var(--mc-bg);border:1px solid var(--mc-line);border-radius:14px;padding:12px 14px}
-.mc-card:hover{border-color:#f26b21}
-.mc-cn{font-weight:800;line-height:1.25}
-.mc-fav{color:#f26b21}
-.mc-cd{font-size:.8rem;line-height:1.35;color:var(--mc-mut)}
+#calculadoras{--mc-page:var(--bg,#f3f5f2);--mc-bg:var(--paper,#fff);--mc-ink:var(--ink,#0e2219);--mc-line:var(--line,#d6dfd9);--mc-trk:#a3b3aa;--mc-mut:var(--muted,#55685f);--mc-acc:#00573c;--mc-sel:#00573c;--mc-pt:#b8480c;--mc-st:#c94f12;--mc-lift:0%;--mc-sh:0 1px 2px rgba(14,34,25,.05),0 18px 34px -28px rgba(14,34,25,.5);background:var(--mc-page)}
+.mc-ov{${LTV};--mc-page:#f4f7f5}
+html.dark .mc-ov,html[data-theme=dark] .mc-ov,body.dark .mc-ov,html.dark #calculadoras,html[data-theme=dark] #calculadoras,body.dark #calculadoras{${DKV}}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .mc-ov,html:not([data-theme=light]) #calculadoras{${DKV}}}
+#mcIn{max-width:1040px;margin:0 auto;width:100%}
+
+/* portada */
+.mc-hero{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;padding:clamp(20px,4vw,34px);color:#f3f8f5;background:linear-gradient(160deg,#00573c 0%,#003d2a 100%);box-shadow:0 22px 44px -24px rgba(0,40,28,.85);margin-top:4px}
+.mc-pat{position:absolute;inset:0;width:100%;height:100%;opacity:.16;z-index:-1;pointer-events:none}
+.mc-glow{position:absolute;z-index:-1;right:-80px;top:-100px;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,rgba(242,107,33,.45),rgba(242,107,33,0));pointer-events:none}
+.mc-kick{margin:0 0 8px;font-family:var(--f-mono,ui-monospace,monospace);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ffc7a3}
+.mc-h1{margin:0;font-family:var(--f-display,system-ui,sans-serif);font-weight:900;font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.05;letter-spacing:-.01em;color:#fff}
+.mc-sub{margin:10px 0 0;max-width:54ch;font-size:.98rem;line-height:1.45;color:#d3e9de}
+.mc-stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;padding:0}
+.mc-stat{flex:1 1 150px;display:flex;flex-direction:column;gap:4px;padding:11px 14px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.mc-stat b{font-family:var(--f-display,system-ui,sans-serif);font-size:1.55rem;font-weight:900;color:#fff;line-height:1}
+.mc-stat span{font-size:.78rem;color:#d3e9de}
+.mc-sbox{position:relative;display:flex;align-items:center;gap:10px;height:56px;padding:0 12px 0 16px;border-radius:18px;background:#fff;color:#0e2219;box-shadow:0 16px 32px -18px rgba(0,0,0,.6);cursor:text}
+.mc-sbox>svg{width:22px;height:22px;flex:none;fill:none;stroke:#00573c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mc-sbox input{flex:1;min-width:0;height:100%;border:0;background:transparent;font:inherit;font-size:1.02rem;color:#0e2219;outline:none}
+.mc-sbox input::placeholder{color:#5c6d65;opacity:1}
+.mc-sbox:focus-within{outline:3px solid #f26b21;outline-offset:2px}
+.mc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mc-kbd{flex:none;font-family:var(--f-mono,ui-monospace,monospace);font-size:.8rem;font-weight:700;color:#00573c;border:1px solid #cfe0d6;border-bottom-width:2px;border-radius:8px;padding:2px 9px;background:#f4f8f6}
+@media (max-width:560px){.mc-kbd{display:none}}
+
+/* chips */
+.mc-chips{display:flex;gap:8px;margin:18px 0 0;padding:2px 2px 6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mc-chips::-webkit-scrollbar{display:none}
+@media (min-width:900px){.mc-chips{flex-wrap:wrap;overflow:visible}}
+.mc-chip{flex:none;display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.84rem;font-weight:700;color:var(--mc-ink);background:var(--mc-bg);border:1px solid var(--mc-line);border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer;white-space:nowrap}
+.mc-chip:not(:has(.mc-ico)){padding-left:14px}
+.mc-chip.on{background:var(--mc-c,#00573c);border-color:var(--mc-c,#00573c);color:#fff}
+.mc-chip.on .mc-ico{background:rgba(255,255,255,.22);color:#fff}
+.mc-count{margin:14px 0 0;font-family:var(--f-mono,ui-monospace,monospace);font-size:.76rem;color:var(--mc-mut)}
+
+/* recientes y favoritas */
+.mc-rail{margin-top:18px}
+.mc-rl{margin:0 0 8px;font-family:var(--f-mono,ui-monospace,monospace);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mc-mut)}
+.mc-rrow{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.mc-rc{flex:0 0 auto;max-width:280px;display:flex;align-items:center;gap:9px;padding:7px 14px 7px 7px;border-radius:14px;background:var(--mc-bg);border:1px solid var(--mc-line);box-shadow:var(--mc-sh);color:var(--mc-ink);text-decoration:none;font-size:.86rem;font-weight:700}
+.mc-rc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc-rc:hover{border-color:var(--mc-c)}
+
+/* encabezados de grupo y mosaico */
+.mc-sec{margin-top:26px}
+.mc-cath{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:var(--f-display,system-ui,sans-serif);font-size:1rem;font-weight:800;color:var(--mc-ink)}
+.mc-cath>span:first-of-type{white-space:nowrap}
+.mc-cath small{flex:none;font-family:var(--f-mono,ui-monospace,monospace);font-size:.7rem;font-weight:700;color:var(--mc-mut);border:1px solid var(--mc-line);border-radius:999px;padding:1px 8px}
+.mc-cath::after{content:"";flex:1;height:1px;background:var(--mc-line);margin-left:4px}
+.mc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.mc-tile{position:relative;min-width:0;display:flex;background:var(--mc-bg);border:1px solid var(--mc-line);border-radius:18px;box-shadow:var(--mc-sh)}
+.mc-tile:hover{border-color:var(--mc-c);box-shadow:0 14px 28px -20px rgba(14,34,25,.55)}
+.mc-tlink{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding:14px 14px 12px;border-radius:18px;color:var(--mc-ink);text-decoration:none}
+.mc-tt{display:flex;align-items:center;gap:10px;min-width:0;padding-right:34px}
+.mc-tn{font-family:var(--f-display,system-ui,sans-serif);font-weight:800;font-size:.98rem;line-height:1.25}
+.mc-cd{font-size:.84rem;line-height:1.4;color:var(--mc-mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mc-tm{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.mc-tag{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-mono,ui-monospace,monospace);font-size:.68rem;font-weight:600;padding:3px 8px;border-radius:999px;border:1px solid var(--mc-line);color:var(--mc-mut)}
+.mc-tag svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mc-tag-g{color:var(--mc-acc);border-color:color-mix(in srgb,var(--mc-acc) 45%,var(--mc-line))}
+.mc-tstar{position:absolute;top:10px;right:10px;z-index:1;width:34px;height:34px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--mc-line);background:var(--mc-bg);color:var(--mc-mut);cursor:pointer}
+.mc-tstar svg,.mc-star svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.mc-tstar.on,.mc-star.on{color:var(--mc-st);border-color:var(--mc-st)}
+.mc-tstar.on svg,.mc-star.on svg{fill:currentColor}
 .mc-empty{margin:18px 0;color:var(--mc-mut);font-size:.92rem}
-.mc-top{margin:4px 0 10px}
-.mc-back{font-weight:800;color:var(--mc-acc);text-decoration:none;font-size:.92rem}
-.mc-back:hover{text-decoration:underline}
-.mc-view{background:var(--mc-bg);color:var(--mc-ink);border:1px solid var(--mc-line);border-radius:16px;padding:16px 16px 18px;box-sizing:border-box}
-.mc-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
-.mc-head>div{min-width:0}
-.mc-cat{margin:0 0 2px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mc-mut)}
-.mc-nom{margin:0;font-size:1.25rem;line-height:1.2;font-weight:800}
-.mc-desc{margin:6px 0 4px;font-size:.92rem;line-height:1.45;color:var(--mc-mut)}
-.mc-star{flex:none;width:40px;height:40px;border-radius:999px;border:1px solid var(--mc-line);background:transparent;color:var(--mc-mut);font-size:1.2rem;line-height:1;cursor:pointer}
-.mc-star.on{color:#f26b21;border-color:#f26b21}
-.mc-f{padding:12px 0;border-top:1px solid var(--mc-line)}
-.mc-f:first-child{border-top:0}
-.mc-si{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.mc-chk{display:flex;gap:10px;align-items:center;flex:1;min-width:0;cursor:pointer;font-size:.92rem;font-weight:600}
-.mc-chk input{width:20px;height:20px;flex:none;accent-color:#00573c}
-.mc-pts{flex:none;font-size:.85rem;font-weight:800;color:#f26b21;white-space:nowrap}
-.mc-q,.mc-lab{display:block;font-size:.92rem;font-weight:700;margin-bottom:8px}
+
+/* íconos */
+.mc-ico{--s:40px;display:inline-grid;place-items:center;flex:none;width:var(--s);height:var(--s);border-radius:calc(var(--s) * .3);background:color-mix(in srgb,var(--mc-c,#00573c) 16%,transparent);color:color-mix(in srgb,var(--mc-c,#00573c),#fff var(--mc-lift,0%))}
+.mc-ico svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mc-ico-xs{--s:22px}.mc-ico-sm{--s:28px}.mc-ico-md{--s:40px}.mc-ico-lg{--s:56px}
+
+/* vista de calculadora */
+.mc-top{margin:6px 0 12px}
+.mc-back{display:inline-flex;align-items:center;gap:6px;padding:6px 14px 6px 10px;border-radius:999px;border:1px solid var(--mc-line);background:var(--mc-bg);font-weight:800;font-size:.9rem;color:var(--mc-acc);text-decoration:none}
+.mc-back:hover{border-color:var(--mc-acc)}
+.mc-view{color:var(--mc-ink)}
+.mc-hd{display:flex;gap:14px;align-items:flex-start;margin:0 0 16px;padding:18px;border-radius:22px;border:1px solid var(--mc-line);background:linear-gradient(135deg,color-mix(in srgb,var(--mc-c,#00573c) 17%,var(--mc-bg)) 0%,var(--mc-bg) 72%)}
+.mc-hdt{min-width:0;flex:1}
+.mc-cat{margin:0 0 4px;font-family:var(--f-mono,ui-monospace,monospace);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--mc-c,#00573c),#fff var(--mc-lift,0%))}
+.mc-nom{margin:0;font-family:var(--f-display,system-ui,sans-serif);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:900;line-height:1.15;color:var(--mc-ink)}
+.mc-desc{margin:6px 0 0;font-size:.95rem;line-height:1.45;color:var(--mc-mut)}
+.mc-star{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:14px;border:1px solid var(--mc-line);background:var(--mc-bg);color:var(--mc-mut);cursor:pointer}
+.mc-cols{display:grid;gap:14px;align-items:start}
+.mc-panel,.mc-rcard{background:var(--mc-bg);border:1px solid var(--mc-line);border-radius:20px;padding:18px;box-shadow:var(--mc-sh);min-width:0}
+.mc-rh{margin:0 0 6px;font-family:var(--f-mono,ui-monospace,monospace);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mc-mut)}
+.mc-f{padding:14px 0;border-top:1px solid var(--mc-line)}
+.mc-f:first-child{border-top:0;padding-top:0}
+.mc-q,.mc-lab{display:block;font-size:.92rem;font-weight:700;margin-bottom:8px;color:var(--mc-ink)}
 .mc-lab small{font-weight:600;color:var(--mc-mut)}
-.mc-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
-.mc-opts{display:grid;gap:6px}
-.mc-opt{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;box-sizing:border-box;font:inherit;font-size:.88rem;font-weight:600;text-align:left;color:var(--mc-ink);background:var(--mc-bg);border:1px solid var(--mc-line);border-radius:10px;padding:9px 12px;cursor:pointer}
-.mc-seg .mc-opt{flex-direction:column;justify-content:center;text-align:center;gap:2px;min-width:0}
-.mc-opt small{font-weight:800;color:#f26b21;white-space:nowrap}
-.mc-opt.on{border-color:#00573c;box-shadow:inset 0 0 0 1px #00573c;background:color-mix(in srgb,#00573c 14%,var(--mc-bg))}
-.mc-in{display:flex;gap:8px;align-items:center}
-.mc-in input{flex:1;min-width:0;border:1px solid var(--mc-line);border-radius:10px;padding:10px 12px;font:inherit;font-size:1rem;background:var(--mc-bg);color:var(--mc-ink)}
-.mc-sel{flex:none;border:1px solid var(--mc-line);border-radius:10px;padding:9px 8px;font:inherit;background:var(--mc-bg);color:var(--mc-ink)}
-.mc-u{flex:none;min-width:40px;font-size:.88rem;font-weight:700;color:var(--mc-mut)}
-.mc-res-box{min-height:1px}
-.mc-res{--nv:#00573c;margin:14px 0 6px;padding:12px 14px;border-radius:14px;border:1px solid var(--mc-line);border-left:6px solid var(--nv);background:color-mix(in srgb,var(--nv) 9%,var(--mc-bg))}
-.mc-off{--nv:var(--mc-line);background:transparent}
-.mc-big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.mc-big b{font-size:2rem;line-height:1;font-weight:900;color:var(--nv)}
-.mc-big span{font-weight:700;color:var(--mc-mut)}
-.mc-txt{margin:8px 0 0;font-weight:700;line-height:1.35}
-.mc-ex{margin:10px 0 0;display:grid;gap:4px;font-size:.86rem}
-.mc-ex div{display:flex;justify-content:space-between;gap:10px}
-.mc-ex dt{color:var(--mc-mut)}
-.mc-ex dd{margin:0;font-weight:700;text-align:right}
-.mc-falta{margin:0;font-size:.9rem;font-weight:600;color:var(--mc-mut)}
-.mc-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
-.mc-btn{font:inherit;font-size:.86rem;font-weight:700;color:var(--mc-ink);background:var(--mc-bg);border:1px solid var(--mc-line);border-radius:10px;padding:9px 14px;cursor:pointer}
-.mc-pri{background:#00573c;border-color:#00573c;color:#fff}
-.mc-msg{font-size:.8rem;font-weight:700;color:var(--mc-acc)}
-.mc-det{border-top:1px solid var(--mc-line);padding:8px 0}
-.mc-det summary{cursor:pointer;font-weight:700;font-size:.9rem}
+.mc-si{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mc-tg{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:12px;cursor:pointer;font-size:.93rem;font-weight:600;color:var(--mc-ink)}
+.mc-tg input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;margin:0;pointer-events:none}
+.mc-trk{flex:none;position:relative;width:46px;height:26px;border-radius:999px;background:var(--mc-trk)}
+.mc-trk::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.mc-tg input:checked+.mc-trk{background:var(--mc-sel)}
+.mc-tg input:checked+.mc-trk::after{transform:translateX(20px)}
+.mc-tl{min-width:0}
+.mc-pts{flex:none;font-family:var(--f-mono,ui-monospace,monospace);font-size:.76rem;font-weight:700;color:var(--mc-pt);background:color-mix(in srgb,var(--mc-pt) 12%,transparent);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.mc-opts{display:flex;flex-wrap:wrap;gap:8px}
+.mc-opt{display:inline-flex;align-items:center;gap:7px;max-width:100%;font:inherit;font-size:.88rem;font-weight:600;text-align:left;color:var(--mc-ink);background:var(--mc-bg);border:1px solid var(--mc-trk);border-radius:999px;padding:8px 14px;cursor:pointer}
+.mc-opt small{font-family:var(--f-mono,ui-monospace,monospace);font-size:.74rem;font-weight:700;color:var(--mc-pt)}
+.mc-opt.on{background:var(--mc-sel);border-color:var(--mc-sel);color:#fff}
+.mc-opt.on small{color:#fff}
+.mc-nb{display:flex;align-items:stretch;border:1px solid var(--mc-trk);border-radius:14px;background:var(--mc-bg);overflow:hidden}
+.mc-nb:focus-within{outline:2px solid #f26b21;outline-offset:2px}
+.mc-nb input{flex:1;min-width:0;border:0;background:transparent;padding:12px 14px;font:inherit;font-size:1.05rem;font-weight:700;color:var(--mc-ink);outline:none;font-variant-numeric:tabular-nums}
+.mc-u{flex:none;display:flex;align-items:center;padding:0 14px;font-family:var(--f-mono,ui-monospace,monospace);font-size:.82rem;font-weight:700;color:var(--mc-mut);border-left:1px solid var(--mc-line);background:color-mix(in srgb,var(--mc-line) 35%,transparent)}
+.mc-sel{flex:none;border:0;border-left:1px solid var(--mc-line);padding:0 10px;font:inherit;font-size:.85rem;font-weight:700;background:var(--mc-bg);color:var(--mc-ink);outline:none}
+
+/* resultado */
+.mc-resw{min-width:0}
+.mc-res{--nv:#00573c;--nvt:#00573c;position:relative;margin:4px 0 0;padding:16px 16px 14px;border-radius:18px;border:1px solid color-mix(in srgb,var(--nv) 40%,var(--mc-line));border-left:6px solid var(--nv);background:color-mix(in srgb,var(--nv) 10%,var(--mc-bg))}
+.mc-res.mc-off{--nv:var(--mc-line);border-style:dashed;border-left-width:1px;background:transparent}
+.mc-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mc-big b{font-family:var(--f-display,system-ui,sans-serif);font-size:clamp(3rem,9vw,4.3rem);font-weight:900;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--nvt),#fff var(--mc-lift,0%))}
+.mc-big span{font-size:1rem;font-weight:700;color:var(--mc-mut)}
+.mc-txt{margin:10px 0 0;font-size:1rem;font-weight:700;line-height:1.4;color:var(--mc-ink)}
+.mc-falta{margin:0;font-size:.95rem;font-weight:600;color:var(--mc-mut)}
+.mc-scale{position:relative;margin:16px 2px 0;padding:12px 0 26px}
+.mc-band{position:relative;height:12px;border-radius:999px;overflow:hidden;background:var(--mc-line)}
+.mc-sg{position:absolute;top:0;bottom:0;background:var(--sg)}
+.mc-mk{position:absolute;top:0;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--mc-ink);transform:translateX(-50%)}
+.mc-tk{position:absolute;top:28px;transform:translateX(-50%);font-family:var(--f-mono,ui-monospace,monospace);font-size:.7rem;font-weight:700;color:var(--mc-mut);white-space:nowrap}
+.mc-ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:16px 0 0}
+.mc-ex>div{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:14px;border:1px solid var(--mc-line);background:var(--mc-bg)}
+.mc-ex dt{font-size:.78rem;color:var(--mc-mut)}
+.mc-ex dd{margin:0;font-size:1rem;font-weight:800;color:var(--mc-ink)}
+.mc-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.mc-btn{font:inherit;font-size:.88rem;font-weight:700;color:var(--mc-ink);background:var(--mc-bg);border:1px solid var(--mc-trk);border-radius:999px;padding:9px 16px;cursor:pointer}
+.mc-pri{background:var(--mc-sel);border-color:var(--mc-sel);color:#fff}
+.mc-msg{font-size:.82rem;font-weight:700;color:var(--mc-acc)}
+.mc-more{margin-top:14px}
+.mc-det{border-top:1px solid var(--mc-line);padding:9px 0}
+.mc-det summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--mc-ink)}
 .mc-det p{margin:6px 0 0;font-size:.88rem;line-height:1.45;color:var(--mc-mut);overflow-wrap:anywhere;white-space:pre-wrap}
-.mc-dag{margin:12px 0 0;font-size:.74rem;line-height:1.4;color:var(--mc-mut)}
-.mc-gs{margin-top:16px}
-.mc-gs h3{margin:0 0 4px;font-size:1.05rem;font-weight:800}
+.mc-dag{margin:14px 0 0;font-size:.76rem;line-height:1.4;color:var(--mc-mut)}
+.mc-gs{margin-top:14px;padding:16px;border-radius:20px;border:1px solid var(--mc-line);background:var(--mc-bg);box-shadow:var(--mc-sh)}
+.mc-gs h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-family:var(--f-display,system-ui,sans-serif);font-size:1.05rem;font-weight:800;color:var(--mc-ink)}
+.mc-gs h3 svg{width:20px;height:20px;fill:none;stroke:var(--mc-acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mc-note{margin:0;font-size:.8rem;line-height:1.4;color:var(--mc-mut)}
-.mc-glist{display:grid;gap:6px;margin-top:8px}
-.mc-glist button{text-align:left;font:inherit;font-size:.88rem;font-weight:600;color:var(--mc-ink);background:var(--mc-bg);border:1px solid var(--mc-line);border-radius:12px;padding:9px 12px;cursor:pointer}
+.mc-glist{display:grid;gap:8px;margin-top:10px}
+.mc-glist button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:.9rem;font-weight:600;color:var(--mc-ink);background:var(--mc-bg);border:1px solid var(--mc-line);border-radius:14px;padding:10px 14px;cursor:pointer}
 .mc-glist button:hover{border-color:#f26b21}
-.mc-chip:focus-visible,.mc-card:focus-visible,.mc-back:focus-visible,.mc-opt:focus-visible,.mc-btn:focus-visible,.mc-star:focus-visible,.mc-x:focus-visible,.mc-glist button:focus-visible,.mc-chk input:focus-visible,.mc-in input:focus-visible,.mc-sel:focus-visible,.mc-search input:focus-visible,.mc-det summary:focus-visible,#mcBack:focus-visible{outline:2px solid #f26b21;outline-offset:2px}
+.mc-go{flex:none;font-size:1.1rem;font-weight:800;color:var(--mc-acc)}
+
+/* barra inferior (solo cel, hub) */
+.mc-pill{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:0;border-radius:18px;background:#00573c;color:#fff;font:inherit;font-weight:800;text-align:left;box-shadow:0 16px 30px -10px rgba(0,0,0,.55);cursor:pointer}
+.mc-pill[hidden]{display:none!important}
+.mc-pv b{font-family:var(--f-display,system-ui,sans-serif);font-size:1.3rem;font-weight:900}
+.mc-pv small{font-weight:700;font-size:.9rem;color:#e6f3ec}
+.mc-pgo{font-size:.82rem;font-weight:700;color:#ffd1b3;white-space:nowrap}
+@media (max-width:899px){.mc-pill:not([hidden]){display:flex}#calculadoras .cal-body{padding-bottom:96px!important}}
+
+/* escritorio: formulario a la izquierda, resultado pegajoso a la derecha (solo hub) */
+@media (min-width:900px){
+  #calculadoras .mc-cols{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px}
+  #calculadoras .mc-resw{position:sticky;top:16px}
+}
+
+/* foco visible */
+.mc-chip:focus-visible,.mc-tlink:focus-visible,.mc-tstar:focus-visible,.mc-star:focus-visible,.mc-opt:focus-visible,.mc-btn:focus-visible,.mc-back:focus-visible,.mc-x:focus-visible,.mc-glist button:focus-visible,.mc-rc:focus-visible,.mc-tg input:focus-visible+.mc-trk,.mc-sel:focus-visible,.mc-det summary:focus-visible,.mc-sbox input:focus-visible,.mc-pill:focus-visible,#mcBack:focus-visible{outline:2px solid #f26b21;outline-offset:2px}
+
+/* ventana en las guías */
 .mc-ov{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:16px;background:rgba(10,20,15,.6);font:inherit;text-align:left;color:var(--mc-ink)}
 .mc-ov[hidden]{display:none}
-.mc-pan{position:relative;width:min(560px,100%);max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:14px 16px 18px;border-radius:16px;background:var(--mc-bg);color:var(--mc-ink);box-shadow:0 24px 64px rgba(0,0,0,.35)}
-.mc-pan .mc-view{border:0;padding:0;background:transparent}
-.mc-pan .mc-head{padding-right:48px}
-.mc-x{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--mc-line);background:var(--mc-bg);color:var(--mc-ink);font:inherit;font-size:1rem;line-height:1;cursor:pointer}
-@media (max-width:560px){.mc-ov{padding:6px}.mc-pan{width:100%;max-height:96vh;border-radius:14px}}
-@media (prefers-reduced-motion:no-preference){html:not(.reduce-motion) #calculadoras:not([hidden]) .cal-body>.in{animation:mcIn .25s ease-out}@keyframes mcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}html:not(.reduce-motion) .mc-card,html:not(.reduce-motion) .mc-opt,html:not(.reduce-motion) .mc-chip{transition:border-color .15s,background .15s}}
+.mc-pan{position:relative;width:min(580px,100%);max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:14px;border-radius:20px;background:var(--mc-page,var(--mc-bg));color:var(--mc-ink);box-shadow:0 24px 64px rgba(0,0,0,.35)}
+.mc-pan .mc-hd{padding-right:58px}
+.mc-x{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--mc-line);background:var(--mc-bg);color:var(--mc-ink);font:inherit;font-size:1rem;line-height:1;cursor:pointer}
+@media (max-width:560px){.mc-ov{padding:6px}.mc-pan{width:100%;max-height:96vh;border-radius:16px}}
+
+/* movimiento: solo si el sistema lo permite y la app no lo bloquea */
+@media (prefers-reduced-motion:no-preference){
+  html:not(.reduce-motion) #calculadoras:not([hidden]) .cal-body>.in{animation:mcIn .25s ease-out both}
+  html:not(.reduce-motion) .mc-anim .mc-tile{animation:mcUp .42s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:min(calc(var(--i,0) * 28ms),420ms)}
+  html:not(.reduce-motion) .mc-view{animation:mcUp .3s ease-out backwards}
+  html:not(.reduce-motion) .mc-tile{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  html:not(.reduce-motion) .mc-tile:hover{transform:translateY(-2px)}
+  html:not(.reduce-motion) .mc-res{transition:background-color .35s ease,border-color .35s ease}
+  html:not(.reduce-motion) .mc-mk{transition:left .45s cubic-bezier(.2,.7,.2,1)}
+  html:not(.reduce-motion) .mc-trk,html:not(.reduce-motion) .mc-trk::after{transition:background-color .2s ease,transform .2s ease}
+  html:not(.reduce-motion) .mc-chip,html:not(.reduce-motion) .mc-opt,html:not(.reduce-motion) .mc-btn,html:not(.reduce-motion) .mc-glist button{transition:border-color .15s ease,background-color .15s ease,color .15s ease}
+}
+@keyframes mcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes mcUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 `;
   function css(){if(document.getElementById("mcCss"))return;var s=document.createElement("style");s.id="mcCss";s.textContent=CSS;document.head.appendChild(s)}
 
@@ -2260,34 +2392,33 @@ html.dark .mc-ov,html[data-theme=dark] .mc-ov,body.dark .mc-ov{--mc-bg:#1c2420;-
   function fieldHTML(c,V,did,pts){
     var id=c.id,fid="mc-"+did+"-"+id,x=V[id];
     if(c.tipo==="si"){var p=c.pts==null?1:c.pts;
-      return '<div class="mc-f mc-si"><label class="mc-chk"><input type="checkbox" data-f="'+esc(id)+'"'+(x?" checked":"")+'><span>'+esc(c.t)+'</span></label>'+(pts?'<b class="mc-pts" aria-label="'+esc(p)+' puntos">+'+esc(p)+'</b>':"")+'</div>';}
-    if(c.tipo==="opc"){var ops=c.op||[],seg=ops.length<=4&&ops.every(function(o){return String(o[0]).length<28});
-      return '<div class="mc-f"><div class="mc-q" id="'+fid+'-l">'+esc(c.t)+'</div><div class="'+(seg?"mc-seg":"mc-opts")+'" role="radiogroup" aria-labelledby="'+fid+'-l">'+
+      return '<div class="mc-f mc-si"><label class="mc-tg"><input type="checkbox" role="switch" data-f="'+esc(id)+'"'+(x?" checked":"")+'><span class="mc-trk" aria-hidden="true"></span><span class="mc-tl">'+esc(c.t)+'</span></label>'+(pts?'<b class="mc-pts" aria-label="'+esc(p)+' puntos">+'+esc(p)+'</b>':"")+'</div>';}
+    if(c.tipo==="opc"){var ops=c.op||[];
+      return '<div class="mc-f"><div class="mc-q" id="'+fid+'-l">'+esc(c.t)+'</div><div class="mc-opts" role="radiogroup" aria-labelledby="'+fid+'-l">'+
         ops.map(function(o,i){var on=x===i;return '<button type="button" role="radio" aria-checked="'+on+'" class="mc-opt'+(on?" on":"")+'" data-opt="'+esc(id)+'" data-i="'+i+'"><span>'+esc(o[0])+'</span>'+(pts?'<small>+'+esc(o[1])+'</small>':"")+'</button>'}).join("")+'</div></div>';}
     var u=c.unidades,sel=(x&&x.u)||0,val=x&&x.s!=null?x.s:"",attr=function(k,v){return fin(v)?' '+k+'="'+v+'"':""};
     var inp='<input id="'+fid+'" type="number" inputmode="decimal" step="'+(c.paso!=null?c.paso:"any")+'"'+attr("min",c.min)+attr("max",c.max)+' data-f="'+esc(id)+'" value="'+esc(val)+'">';
     var un=u?'<select class="mc-sel" data-u="'+esc(id)+'" aria-label="Unidad de '+esc(c.t)+'">'+u.map(function(k,i){return '<option value="'+i+'"'+(i===sel?" selected":"")+'>'+esc(k[0])+'</option>'}).join("")+'</select>':(c.u?'<span class="mc-u">'+esc(c.u)+'</span>':"");
-    return '<div class="mc-f"><label class="mc-lab" for="'+fid+'">'+esc(c.t)+(c.opcional?' <small>(opcional)</small>':"")+'</label><div class="mc-in">'+inp+un+'</div></div>';
+    return '<div class="mc-f"><label class="mc-lab" for="'+fid+'">'+esc(c.t)+(c.opcional?' <small>(opcional)</small>':"")+'</label><div class="mc-nb">'+inp+un+'</div></div>';
   }
   function viewHTML(d,C){
     var fav=isFav(d.id),pts=d.tipo==="puntos",nid=C.hub?"mcNom":"mcNomM",L=fav?"Quitar de favoritas":"Marcar como favorita";
-    return '<article class="mc-view" data-id="'+esc(d.id)+'">'+
-      '<header class="mc-head"><div><p class="mc-cat">'+esc(d.cat)+'</p><h2 class="mc-nom" id="'+nid+'">'+esc(d.nombre)+'</h2></div>'+
-      '<button type="button" class="mc-star'+(fav?" on":"")+'" data-star aria-pressed="'+fav+'" aria-label="'+L+'" title="'+L+'">★</button></header>'+
-      '<p class="mc-desc">'+esc(d.desc)+'</p>'+
-      '<div class="mc-campos">'+d.campos.map(function(c){return fieldHTML(c,C.V,d.id,pts)}).join("")+'</div>'+
-      '<div class="mc-res-box" aria-live="polite"></div>'+
-      '<div class="mc-acts"><button type="button" class="mc-btn" data-clear>Limpiar</button><button type="button" class="mc-btn mc-pri" data-copy>Copiar resultado</button><span class="mc-msg" role="status"></span></div>'+
-      (d.formula?det("Fórmula",d.formula):"")+(d.notas?det("Notas",d.notas):"")+(d.ref?det("Referencia",d.ref):"")+
+    return '<article class="mc-view" data-id="'+esc(d.id)+'" style="'+colStyle(d.cat)+'">'+
+      '<header class="mc-hd">'+ico(d.cat,"lg")+'<div class="mc-hdt"><p class="mc-cat">'+esc(d.cat)+'</p><h2 class="mc-nom" id="'+nid+'">'+esc(d.nombre)+'</h2><p class="mc-desc">'+esc(d.desc)+'</p></div>'+
+      '<button type="button" class="mc-star'+(fav?" on":"")+'" data-star aria-pressed="'+fav+'" aria-label="'+L+'" title="'+L+'">'+svgI("star")+'</button></header>'+
+      '<div class="mc-cols"><section class="mc-panel" aria-label="Datos">'+d.campos.map(function(c){return fieldHTML(c,C.V,d.id,pts)}).join("")+'</section>'+
+      '<div class="mc-resw"><section class="mc-rcard" aria-label="Resultado"><h3 class="mc-rh">Resultado</h3><div class="mc-res-box" aria-live="polite"></div>'+
+      '<div class="mc-acts"><button type="button" class="mc-btn" data-clear>Limpiar</button><button type="button" class="mc-btn mc-pri" data-copy>Copiar resultado</button><span class="mc-msg" role="status"></span></div></section></div></div>'+
+      ((d.formula||d.notas||d.ref)?'<div class="mc-more">'+(d.formula?det("Fórmula",d.formula):"")+(d.notas?det("Notas",d.notas):"")+(d.ref?det("Referencia",d.ref):"")+'</div>':"")+
       '<p class="mc-dag">† Complemento: no viene de tus apuntes. Verifica con tu guía clínica.</p></article>';
   }
   function guidesHTML(d){
     var T=temas(d);if(!T.length)return"";
-    return '<section class="ccard mc-gs"><h3>En tus guías</h3><p class="mc-note">Tócalo para abrir ese subtema en la guía.</p><div class="mc-glist">'+
-      T.map(function(t){return '<button type="button" data-h="'+esc(t.h)+'">'+esc(etiqueta(t))+'</button>'}).join("")+'</div></section>';
+    return '<section class="mc-gs" aria-label="En tus guías"><h3>'+svgI("book")+'En tus guías</h3><p class="mc-note">Tócalo para abrir ese subtema en la guía.</p><div class="mc-glist">'+
+      T.map(function(t){return '<button type="button" data-h="'+esc(t.h)+'"><span>'+esc(etiqueta(t))+'</span><span class="mc-go" aria-hidden="true">›</span></button>'}).join("")+'</div></section>';
   }
   function renderView(C,d){
-    C.d=d;C.V={};C.last=null;
+    C.d=d;C.V={};C.last=null;C.prevN=null;C.prevPct=null;pushRec(d.id);
     C.view.innerHTML=(C.hub?'<nav class="mc-top"><a class="mc-back" href="#calculadoras">‹ Todas las calculadoras</a></nav>':"")+viewHTML(d,C)+(C.hub?guidesHTML(d):"");
     updateResult(C);
   }
@@ -2301,17 +2432,64 @@ html.dark .mc-ov,html[data-theme=dark] .mc-ov,body.dark .mc-ov{--mc-bg:#1c2420;-
     return v;
   }
   function fmt(x,dec){var d=dec==null?(Number.isInteger(x)?0:2):dec;return x.toLocaleString("es-MX",{minimumFractionDigits:d,maximumFractionDigits:d})}
-  function resHTML(d,r){
-    if(r.falta)return '<div class="mc-res mc-off"><p class="mc-falta">Falta: '+esc(r.falta.join(", "))+'</p></div>';
-    if(r.error)return '<div class="mc-res mc-off"><p class="mc-falta">Revisa: '+esc(r.error.join(", "))+'</p></div>';
-    var nv=NIV[r.nivel]||NIV[0],ex=(r.extra||[]).map(function(e){return '<div><dt>'+esc(e[0])+'</dt><dd>'+esc(e[1])+'</dd></div>'}).join("");
-    return '<div class="mc-res" style="--nv:'+nv+'"><div class="mc-big"><b>'+fmt(r.valor,d.dec)+'</b>'+(d.unidad?'<span>'+esc(d.unidad)+'</span>':"")+'</div>'+
-      (r.txt?'<p class="mc-txt">'+esc(r.txt)+'</p>':"")+(ex?'<dl class="mc-ex">'+ex+'</dl>':"")+'</div>';
+
+  /* escala: tramos entre topes finitos; el mínimo es 0 (o el primer tope menos su ancho si ese tope es ≤ 0) */
+  function scaleOf(d){
+    var I=d.interp;if(!I||!I.length)return null;
+    var T=I.map(function(r){return r[0]}),F=T.filter(fin);if(!F.length)return null;
+    var T0=F[0],w=F.length>1?F[1]-F[0]:(T0>0?T0:1),lo=T0>0?0:T0-w;
+    var L=F[F.length-1],last=T[T.length-1],hi=fin(last)?last:L+Math.max(.2*(L-lo),1);
+    if(!(hi>lo))return null;
+    var segs=[];
+    for(var i=0;i<I.length;i++){var a=i===0?lo:(fin(T[i-1])?T[i-1]:L),b=fin(T[i])?T[i]:hi;if(b>a)segs.push({a:a,b:b,l:I[i][2]||0})}
+    return {lo:lo,hi:hi,segs:segs,F:F};
+  }
+  function scaleHTML(d,v){
+    var s=scaleOf(d);if(!s)return "";
+    var pos=function(x){return Math.max(0,Math.min(100,(x-s.lo)/(s.hi-s.lo)*100))};
+    var segs=s.segs.map(function(g){var a=pos(g.a),b=pos(g.b);return '<i class="mc-sg" style="left:'+a+'%;width:'+Math.max(0,b-a)+'%;--sg:'+(NIV[g.l]||NIV[0])+'"></i>'}).join("");
+    var ticks="",last=-100;
+    s.F.forEach(function(t){var p=pos(t);if(p-last<9)return;last=p;ticks+='<span class="mc-tk" style="left:'+p+'%">'+esc(t.toLocaleString("es-MX"))+'</span>'});
+    var mk=fin(v)?'<span class="mc-mk" data-p="'+pos(v)+'" style="left:'+pos(v)+'%"></span>':"";
+    return '<div class="mc-scale" aria-hidden="true"><div class="mc-band">'+segs+'</div>'+mk+ticks+'</div>';
+  }
+  function resInner(d,r){
+    var big='<div class="mc-big"><b>'+fmt(r.valor,d.dec)+'</b>'+(d.unidad?'<span>'+esc(d.unidad)+'</span>':"")+'</div>';
+    var ex=(r.extra||[]).map(function(e){return '<div><dt>'+esc(e[0])+'</dt><dd>'+esc(e[1])+'</dd></div>'}).join("");
+    return big+(r.txt?'<p class="mc-txt">'+esc(r.txt)+'</p>':"")+scaleHTML(d,r.valor)+(ex?'<dl class="mc-ex">'+ex+'</dl>':"");
+  }
+  function countUp(C,el,to,dec){
+    if(!el)return;
+    var from=fin(C.prevN)?C.prevN:0;C.prevN=to;cancelAnimationFrame(C.raf);
+    if(reduced()||from===to){el.textContent=fmt(to,dec);return}
+    var t0=null,D=400;el.textContent=fmt(from,dec);
+    var step=function(ts){if(t0==null)t0=ts;var p=Math.min(1,(ts-t0)/D),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e,dec);if(p<1)C.raf=requestAnimationFrame(step)};
+    C.raf=requestAnimationFrame(step);
+  }
+  function slide(C,mk){
+    if(!mk)return;var p=+mk.getAttribute("data-p");
+    if(C.prevPct!=null&&!reduced()){mk.style.left=C.prevPct+"%";void mk.offsetWidth;mk.style.left=p+"%"}
+    C.prevPct=p;
   }
   function updateResult(C){
     var box=C.view.querySelector(".mc-res-box");if(!box||!C.d)return;
-    var r;try{r=calcEvaluar(C.d,vals(C.d,C.V))}catch(e){r={error:["Revisa los datos"]}}
-    C.last=r;box.innerHTML=resHTML(C.d,r);
+    var d=C.d,r;try{r=calcEvaluar(d,vals(d,C.V))}catch(e){r={error:["Revisa los datos"]}}
+    C.last=r;
+    var ok=!r.falta&&!r.error,lv=ok&&NIV[r.nivel]?r.nivel:0;
+    var res=box.querySelector(".mc-res");
+    if(!res){box.innerHTML='<div class="mc-res"></div>';res=box.firstChild}
+    res.className="mc-res"+(ok?"":" mc-off");
+    res.style.setProperty("--nv",ok?NIV[lv]:"var(--mc-line)");
+    res.style.setProperty("--nvt",ok?NIVT[lv]:"var(--mc-mut)");
+    res.innerHTML=ok?resInner(d,r):'<p class="mc-falta">'+(r.falta?'Falta: '+esc(r.falta.join(", ")):'Revisa: '+esc(r.error.join(", ")))+'</p>';
+    if(ok){countUp(C,res.querySelector(".mc-big b"),r.valor,d.dec);slide(C,res.querySelector(".mc-mk"))}
+    pillUpd(C);
+  }
+  function pillUpd(C){
+    if(!PILL||!C.hub)return;
+    if(!C.d){PILL.hidden=true;return}
+    PILL.hidden=false;var r=C.last,ok=!!r&&!r.falta&&!r.error;
+    PILL.querySelector(".mc-pv").innerHTML=ok?'<b>'+esc(fmt(r.valor,C.d.dec))+'</b>'+(C.d.unidad?' <small>'+esc(C.d.unidad)+'</small>':""):'<small>'+(r&&r.error?"Revisa los datos":"Completa los datos")+'</small>';
   }
   function setMsg(C,t){var m=C.view.querySelector(".mc-msg");if(!m)return;m.textContent=t;clearTimeout(m._t);m._t=setTimeout(function(){m.textContent=""},2500)}
   function fb(t){var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();return ok}
@@ -2325,28 +2503,66 @@ html.dark .mc-ov,html[data-theme=dark] .mc-ov,body.dark .mc-ov{--mc-bg:#1c2420;-
     else fb(t)?ok():bad();
   }
 
-  /* ===== lista (hub) ===== */
-  function cardHTML(d){var f=isFav(d.id);return '<a class="mc-card" href="#calculadoras~'+encodeURIComponent(d.id)+'"><span class="mc-cn">'+esc(d.nombre)+(f?' <span class="mc-fav" title="Favorita" aria-label="Favorita">★</span>':"")+'</span><span class="mc-cd">'+esc(d.desc)+'</span></a>'}
+  /* ===== portada y lista (hub) ===== */
+  function heroHTML(){
+    var nE=catList().filter(function(c){return DEFS.some(function(d){return d.cat===c})}).length;
+    var nG=DEFS.filter(function(d){return temas(d).length>0}).length;
+    return '<section class="mc-hero" aria-labelledby="mcH1">'+
+      '<svg class="mc-pat" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><pattern id="mcGridP" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-width=".7"/></pattern></defs><rect width="400" height="220" fill="url(#mcGridP)"/><path d="M0 150h90l12-26 14 52 12-70 12 44 8-10h262" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>'+
+      '<span class="mc-glow" aria-hidden="true"></span>'+
+      '<p class="mc-kick">Puntajes y fórmulas · con su interpretación</p>'+
+      '<h2 class="mc-h1" id="mcH1">Calculadoras clínicas</h2>'+
+      '<p class="mc-sub">Busca un puntaje o una fórmula, mira su interpretación y ve directo al tema de tus guías.</p>'+
+      '<div class="mc-stats">'+
+        '<div class="mc-stat"><b>'+DEFS.length+'</b><span>calculadoras</span></div>'+
+        '<div class="mc-stat"><b>'+nE+'</b><span>especialidades</span></div>'+
+        '<div class="mc-stat"><b>'+nG+'</b><span>conectadas a tus guías</span></div></div>'+
+      '<label class="mc-sbox">'+svgI("search")+'<span class="mc-sr">Buscar calculadora</span>'+
+        '<input type="search" id="mcQ" placeholder="Buscar por nombre o tema" autocomplete="off" aria-keyshortcuts="/" value="'+esc(Q)+'">'+
+        '<kbd class="mc-kbd" aria-hidden="true">/</kbd></label></section>';
+  }
+  function chipHTML(k,label,style,ic){return '<button type="button" class="mc-chip'+(CAT===k?" on":"")+'" style="'+style+'" data-cat="'+esc(k)+'" aria-pressed="'+(CAT===k)+'">'+ic+esc(label)+'</button>'}
   function drawChips(){
     var el=$("#mcChips");if(!el)return;
-    var nF=DEFS.filter(function(d){return isFav(d.id)}).length;
-    var keys=[["Todas","Todas"],["Favoritas","Favoritas"+(nF?" ("+nF+")":"")]].concat(catList().filter(function(c){return DEFS.some(function(d){return d.cat===c})}).map(function(c){return [c,c]}));
-    el.innerHTML=keys.map(function(k){return '<button type="button" class="mc-chip'+(CAT===k[0]?" on":"")+'" data-cat="'+esc(k[0])+'" aria-pressed="'+(CAT===k[0])+'">'+esc(k[1])+'</button>'}).join("");
+    var nF=DEFS.filter(function(d){return isFav(d.id)}).length,G="--mc-c:#00573c";
+    var h=chipHTML("Todas","Todas",G,"")+chipHTML("Favoritas","Favoritas"+(nF?" ("+nF+")":""),G,"");
+    h+=catList().filter(function(c){return DEFS.some(function(d){return d.cat===c})}).map(function(c){return chipHTML(c,c,colStyle(c),ico(c,"xs"))}).join("");
+    el.innerHTML=h;
   }
-  function drawGrid(){
+  function railHTML(t,ids){
+    return '<section class="mc-rail" aria-label="'+esc(t)+'"><h2 class="mc-rl">'+esc(t)+'</h2><div class="mc-rrow">'+ids.map(function(id){var d=find(id);
+      return '<a class="mc-rc" href="#calculadoras~'+encodeURIComponent(id)+'" style="'+colStyle(d.cat)+'">'+ico(d.cat,"sm")+'<span>'+esc(d.nombre)+'</span></a>'}).join("")+'</div></section>';
+  }
+  function drawRecs(){
+    var el=$("#mcRecs");if(!el)return;
+    if(norm(Q).trim()||CAT!=="Todas"){el.innerHTML="";return}
+    var F=favs().filter(function(id){return !!find(id)}),R=recs();
+    el.innerHTML=(F.length?railHTML("Favoritas",F):"")+(R.length?railHTML("Recientes",R):"");
+  }
+  function tileHTML(d,i){
+    var f=isFav(d.id),T=temas(d).length,L=(f?"Quitar ":"Marcar ")+d.nombre+(f?" de favoritas":" como favorita");
+    return '<article class="mc-tile" style="'+colStyle(d.cat)+';--i:'+i+'">'+
+      '<a class="mc-tlink" href="#calculadoras~'+encodeURIComponent(d.id)+'">'+
+        '<span class="mc-tt">'+ico(d.cat,"md")+'<span class="mc-tn">'+esc(d.nombre)+'</span></span>'+
+        '<span class="mc-cd">'+esc(d.desc)+'</span>'+
+        '<span class="mc-tm"><span class="mc-tag">'+(d.tipo==="puntos"?"Puntaje":"Fórmula")+'</span>'+(T?'<span class="mc-tag mc-tag-g">'+svgI("book")+'En tus guías</span>':"")+'</span>'+
+      '</a>'+
+      '<button type="button" class="mc-tstar'+(f?" on":"")+'" data-tstar="'+esc(d.id)+'" aria-pressed="'+f+'" aria-label="'+esc(L)+'" title="'+esc(L)+'">'+svgI("star")+'</button></article>';
+  }
+  function drawGrid(anim){
     var el=$("#mcGrid");if(!el)return;
-    var W=norm(Q).split(/\s+/).filter(Boolean),F=favs(),fav=CAT==="Favoritas";
+    var W=norm(Q).split(/\s+/).filter(Boolean),F=favs(),fav=CAT==="Favoritas",i=0;
     var L=DEFS.filter(function(d){return (CAT==="Todas"||(fav?F.indexOf(d.id)>=0:d.cat===CAT))&&W.every(function(w){return hay(d).indexOf(w)>=0})});
     var n=L.length,secs=catList().map(function(c){var it=L.filter(function(d){return d.cat===c});
-      return it.length?'<section class="mc-sec"><h2 class="mc-cath">'+esc(c)+'</h2><div class="mc-grid">'+it.map(cardHTML).join("")+'</div></section>':""}).join("");
+      return it.length?'<section class="mc-sec"><h2 class="mc-cath" style="'+colStyle(c)+'">'+ico(c,"sm")+'<span>'+esc(c)+'</span><small>'+it.length+'</small></h2><div class="mc-grid">'+it.map(function(d){return tileHTML(d,i++)}).join("")+'</div></section>':""}).join("");
+    el.className=anim?"mc-anim":"";
     el.innerHTML='<p class="mc-count">'+n+" "+pl(n,"calculadora","calculadoras")+'</p>'+
-      (secs||'<p class="mc-empty">'+(fav&&!F.length?"Aún no tienes favoritas. Toca la estrella ☆ dentro de una calculadora.":"Ninguna calculadora coincide con tu búsqueda.")+'</p>');
+      (secs||'<p class="mc-empty">'+(fav&&!F.length?"Aún no tienes favoritas. Toca la estrella ☆ en una tarjeta o dentro de una calculadora.":"Ninguna calculadora coincide con tu búsqueda.")+'</p>');
   }
   function drawList(C){
-    C.d=null;C.last=null;C.V={};
-    C.view.innerHTML='<div class="mc-search"><input type="search" id="mcQ" placeholder="Buscar por nombre, tema o palabra clave" aria-label="Buscar calculadora" autocomplete="off" value="'+esc(Q)+'"></div>'+
-      '<div class="mc-chips" id="mcChips" role="group" aria-label="Filtrar por categoría"></div><div id="mcGrid"></div>';
-    drawChips();drawGrid();
+    C.d=null;C.last=null;C.V={};C.prevN=null;C.prevPct=null;
+    C.view.innerHTML=heroHTML()+'<div id="mcRecs"></div><div class="mc-chips" id="mcChips" role="group" aria-label="Filtrar por categoría"></div><div id="mcGrid"></div>';
+    drawChips();drawRecs();drawGrid(true);pillUpd(C);
   }
 
   /* ===== eventos (uno por raíz; C es el contexto de esa raíz) ===== */
@@ -2357,16 +2573,19 @@ html.dark .mc-ov,html[data-theme=dark] .mc-ov,body.dark .mc-ov{--mc-bg:#1c2420;-
       if(x=t.closest("[data-opt]")){var f=x.dataset.opt,i=+x.dataset.i;C.V[f]=i;
         x.parentNode.querySelectorAll("[data-opt]").forEach(function(b){var on=+b.dataset.i===i;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});
         updateResult(C);return}
-      if(x=t.closest("[data-cat]")){CAT=x.dataset.cat;drawChips();drawGrid();return}
+      if(x=t.closest("[data-cat]")){CAT=x.dataset.cat;drawChips();drawRecs();drawGrid(false);return}
+      if(x=t.closest("[data-tstar]")){ev.preventDefault();var id=x.dataset.tstar;toggleFav(id);drawChips();drawRecs();drawGrid(false);
+        var nb=C.view.querySelector('[data-tstar="'+id+'"]');if(nb)nb.focus({preventScroll:true});return}
       if(x=t.closest("[data-star]")){if(!C.d)return;var on=toggleFav(C.d.id),L=on?"Quitar de favoritas":"Marcar como favorita";
-        x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);x.setAttribute("aria-label",L);x.title=L;return}
+        x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);x.setAttribute("aria-label",L);x.title=L;drawRecs();return}
       if(x=t.closest("[data-clear]")){if(C.d)renderView(C,C.d);return}
       if(x=t.closest("[data-copy]")){copy(C);return}
+      if(x=t.closest("[data-goto]")){var b=C.view.querySelector(".mc-res-box");if(b)b.scrollIntoView({block:"center",behavior:reduced()?"auto":"smooth"});return}
       if(x=t.closest("[data-h]")){goH(x.dataset.h);return}
       if(x=t.closest("[data-mclose]")){modalClose();return}
     });
     el.addEventListener("input",function(ev){var t=ev.target;
-      if(t.id==="mcQ"){Q=t.value;drawGrid();return}
+      if(t.id==="mcQ"){Q=t.value;drawRecs();drawGrid(false);return}
       if(t.dataset&&t.dataset.f&&t.type==="number"){var f=t.dataset.f;C.V[f]={s:t.value,u:(C.V[f]&&C.V[f].u)||0};updateResult(C)}
     });
     el.addEventListener("change",function(ev){var t=ev.target;
@@ -2381,9 +2600,11 @@ html.dark .mc-ov,html[data-theme=dark] .mc-ov,body.dark .mc-ov{--mc-bg:#1c2420;-
     var anc=document.getElementById("esBtn")||gr,b=document.createElement("a");
     b.className="theme";b.id="calcBtn";b.href="#calculadoras";b.innerHTML=ICO+"<span>Calculadoras</span>";
     anc.insertAdjacentElement("afterend",b);
-    document.body.insertAdjacentHTML("beforeend",'<div class="cal" id="calculadoras" hidden role="dialog" aria-modal="true" aria-labelledby="mcTtl"><div class="vbar gut"><a class="vbtn" href="#" id="mcBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">Inicio</span></a><div class="ttl" id="mcTtl">'+ICO+'Calculadoras</div></div><div class="cal-body gut"><div class="in" id="mcIn"></div></div></div>');
+    document.body.insertAdjacentHTML("beforeend",'<div class="cal" id="calculadoras" hidden role="dialog" aria-modal="true" aria-labelledby="mcTtl"><div class="vbar gut"><a class="vbtn" href="#" id="mcBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">Inicio</span></a><div class="ttl" id="mcTtl">'+ICO+'Calculadoras</div></div><div class="cal-body gut"><div class="in" id="mcIn"></div></div>'+
+      '<button type="button" class="mc-pill" id="mcPill" data-goto hidden><span class="mc-pv"></span><span class="mc-pgo">Ver resultado ↓</span></button></div>');
     var el=document.getElementById("calculadoras");
     HC=ctx(document.getElementById("mcIn"),true);
+    PILL=document.getElementById("mcPill");
     bind(el,HC);
     document.getElementById("mcBack").addEventListener("click",function(ev){ev.preventDefault();goInicio()});
     return el;
@@ -2428,11 +2649,14 @@ html.dark .mc-ov,html[data-theme=dark] .mc-ov,body.dark .mc-ov{--mc-bg:#1c2420;-
   function boot(){css();HUB=mountHub();route()}
   addEventListener("hashchange",route);
   addEventListener("popstate",route);
-  addEventListener("storage",function(ev){if(ev.key===FAVK&&HUB&&!HUB.hidden&&HC&&!HC.d)drawGrid()});
+  addEventListener("storage",function(ev){if(ev.key===FAVK&&HUB&&!HUB.hidden&&HC&&!HC.d){drawChips();drawRecs();drawGrid(false)}});
   document.addEventListener("keydown",function(ev){
+    var tag=(document.activeElement||{}).tagName||"",typing=/^(INPUT|TEXTAREA|SELECT)$/.test(tag)||!!(document.activeElement&&document.activeElement.isContentEditable);
+    if(ev.key==="/"&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey&&!typing&&HUB&&!HUB.hidden&&HC&&!HC.d&&!(MOD&&!MOD.ov.hidden)){
+      var s=document.getElementById("mcQ");if(s){ev.preventDefault();s.focus();s.select()}return}
     if(ev.key!=="Escape")return;
     if(MOD&&!MOD.ov.hidden){ev.preventDefault();modalClose();return}
-    if(HUB&&!HUB.hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")){ev.preventDefault();goInicio()}
+    if(HUB&&!HUB.hidden&&!typing){ev.preventDefault();goInicio()}
   });
   window.Calc={
     open:function(id){if(HUB){goH(id?"calculadoras~"+encodeURIComponent(id):"calculadoras");return true}return modal(id)},

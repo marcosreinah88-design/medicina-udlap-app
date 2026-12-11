@@ -6,3 +6,5 @@
 - 2026-12-11 · Conexión con los temas: el botón «Calcular» se engancha en `tools-amboss/amboss.src.js` (mismo lugar que
   «Mi nota» y «Escuchar»), con una tabla `página|tema › subtema → [ids]` que arma `tools-calc/build.py`.
 - 2026-12-11 · reflect: test-runner (cortes inclusivos en `rangos`), explore (sin subtemas de casos), code-review (validar rangos), por los fallos anotados en issues.md.
+
+- 11 dic 2026: el arte de Cardiología, Gastro y Obstetricia y el mapa del cuerpo los redibujó el orquestador; los dibujos de los workers Haiku no daban la calidad que pidió Marcos. La maquetación también la hizo el orquestador (contexto completo del motor).

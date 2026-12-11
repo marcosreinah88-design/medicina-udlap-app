@@ -41,6 +41,7 @@ const GUIAS=[
   ['obstetricia','s6/obstetricia/index.html','Obstetricia',6],
   ['infectologia','s6/artefactos/infectologia.html','Infectología',6],
   ['salud-publica','s6/artefactos/salud-publica.html','Salud Pública',6],
+  ['cardiologia','s7/cardiologia/index.html','Cardiología',7],
 ];
 const id=(p,s)=>p+crypto.createHash('sha1').update(s).digest('base64url').slice(0,9);
 const out={v:1,g:[],q:[],c:[]},seen=new Set();

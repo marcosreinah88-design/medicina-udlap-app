@@ -159,10 +159,20 @@ function enAlcance(n){
 }
 function aceptar(n){return n.nodeType===1&&n.matches(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}
 
+// Letras de los días del calendario (L M M J V S D → M T W T F S S): solo si los 7 hermanos forman la semana
+var DIAS_ES='LMMJVSD',DIAS_EN='MTWTFSS';
+function diaLetra(n,o){
+  var t=o.trim();if(t.length!==1||DIAS_ES.indexOf(t)<0)return '';
+  var el=n.parentNode,pa=el&&el.parentNode;if(!pa||!pa.children||pa.children.length!==7)return '';
+  var sec='',i,k=-1;
+  for(i=0;i<7;i++){var c=pa.children[i],v=ORIG_T.get(c.firstChild);sec+=((v&&v.o)||c.textContent).trim();if(c===el)k=i}
+  if(sec!==DIAS_ES||k<0)return '';
+  return o.replace(t,DIAS_EN[k]);
+}
 function tratarTexto(n){
   var cur=n.nodeValue;if(!cur)return;
   var st=ORIG_T.get(n),o=(!st||cur!==st.w)?cur:st.o;
-  var tr=lang==='en'?T(o):o;
+  var tr=lang==='en'?(diaLetra(n,o)||T(o)):o;
   if(!st&&tr===o)return;
   ORIG_T.set(n,{o:o,w:tr});
   if(cur!==tr)n.nodeValue=tr;

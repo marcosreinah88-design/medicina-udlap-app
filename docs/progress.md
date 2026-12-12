@@ -24,3 +24,8 @@
 - [x] `tools-dev/test-sync.js` (14 pruebas; la versión anterior falla 2) y `.github/workflows/pruebas.yml` (calculadoras + sync + `node --check`) en cada PR.
 - [x] `build_site.py` ya no borra `site/` si falta `../hub`; fuera `site/_headers` (GitHub Pages lo ignora).
 - [ ] Pendiente: versión del cel en un origen propio (comparte origen github.io con plan-volumen). Mover base e historiales grandes a IndexedDB.
+
+## 12 dic 2026 · Opción inglés/español
+- [x] `tools-i18n/`: extractor de textos (4,383), 9 lotes traducidos por 9 workers Haiku en paralelo + 1 worker Haiku armó el motor (`i18n.src.js`, `build.py`, `patch_i18n.py`, `test.js`). 3,694 pares en `en.tsv`.
+- [x] Botón ES / EN arriba y sección en Configuración; recuerda la elección; vuelve a español sin recargar.
+- [ ] Pendiente: nombres de materias mezclados (algunos quedaron en inglés en Estudio, p. ej. Psychiatry); letras sueltas del calendario (L M M J V S D) siguen en español.

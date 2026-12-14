@@ -12,13 +12,13 @@
   const dark=()=>{const t=document.documentElement.dataset.theme||document.body&&document.body.dataset.theme;
     if(t)return t==="dark";try{return matchMedia("(prefers-color-scheme: dark)").matches}catch(e){return false}};
   const reduce=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}};
-  const CSS=`.cc{--cc-bg:#fbfaf6;--cc-card:#fff;--cc-ink:#1d2a24;--cc-mute:#5d6b64;--cc-line:#dfe3dc;--cc-g:#00573c;--cc-o:#f26b21;--cc-soft:#e8f1ec;--cc-ok:#1f7a4d;--cc-okb:#e3f3ea;--cc-bad:#b3362b;--cc-badb:#fbe9e6;
+  const CSS=`.cc{--cc-bg:#fbfaf6;--cc-card:#fff;--cc-ink:#1d2a24;--cc-mute:#5d6b64;--cc-line:#dfe3dc;--cc-g:#003257;--cc-o:#f22166;--cc-soft:#e8f1ec;--cc-ok:#1f647a;--cc-okb:#e3f3ea;--cc-bad:#b3362b;--cc-badb:#fbe9e6;
 font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--cc-ink);text-align:left}
-.cc[data-dark]{--cc-bg:#121815;--cc-card:#1b2420;--cc-ink:#e7ece8;--cc-mute:#a3b0a9;--cc-line:#2e3a34;--cc-g:#4fbf8f;--cc-o:#ff9558;--cc-soft:#1f3329;--cc-ok:#5fd09a;--cc-okb:#173326;--cc-bad:#ff8a7a;--cc-badb:#3a1f1b}
+.cc[data-dark]{--cc-bg:#121815;--cc-card:#1b2420;--cc-ink:#e7ece8;--cc-mute:#a3b0a9;--cc-line:#2e3a34;--cc-g:#4f9dbf;--cc-o:#ff588d;--cc-soft:#1f3329;--cc-ok:#5fb3d0;--cc-okb:#173326;--cc-bad:#ff8a7a;--cc-badb:#3a1f1b}
 .cc *{box-sizing:border-box}.cc button{font:inherit;cursor:pointer;color:inherit}
-.cc-fab{position:fixed;right:16px;bottom:16px;z-index:2147483000;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:0;background:#f26b21;color:#fff;cursor:pointer;
+.cc-fab{position:fixed;right:16px;bottom:16px;z-index:2147483000;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:0;background:#f22166;color:#fff;cursor:pointer;
 font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.22);transition:bottom .2s}
-.cc-fab small{background:#00573c;border-radius:999px;padding:2px 8px;font-weight:700}
+.cc-fab small{background:#003257;border-radius:999px;padding:2px 8px;font-weight:700}
 .cc-fab svg{width:18px;height:18px;flex:none}
 .cc-ov{position:fixed;inset:0;z-index:2147483001;background:rgba(10,20,15,.55);display:flex;align-items:stretch;justify-content:center;padding:16px}
 .cc-ov>.cc{background:var(--cc-bg);width:100%;max-width:820px;border-radius:14px;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
@@ -202,7 +202,7 @@ font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     const porTema=new Map();cur.list.forEach(k=>{const x=porTema.get(k.c.t)||[0,0];x[1]++;if(k.pick===0)x[0]++;porTema.set(k.c.t,x)});
     box().innerHTML=head("Resultado",esc(cur.title)+(cur.mode==="simulacro"?" · "+clock():""))+
       '<div class="cc-pad"><div class="cc-res"><div class="cc-big" style="color:'+(cal>=7.5?"var(--cc-ok)":"var(--cc-bad)")+'">'+cal.toFixed(1)+'</div>'+
-      '<div><p><b>'+ok+' de '+n+'</b> correctos ('+pct+' %).</p><p class="cc-note">'+(cal>=7.5?"Aprobado con la mínima UDLAP (7.5).":"Por debajo de 7.5, la mínima aprobatoria UDLAP: repasa los temas que fallaste.")+'</p></div></div>'+
+      '<div><p><b>'+ok+' de '+n+'</b> correctos ('+pct+' %).</p><p class="cc-note">'+(cal>=7.5?"Aprobado con la mínima (7.5).":"Por debajo de 7.5, la mínima aprobatoria: repasa los temas que fallaste.")+'</p></div></div>'+
       (porTema.size>1?'<p class="cc-h3">Por tema</p><div class="cc-temas">'+[...porTema].map(([t,x])=>'<span class="cc-chip">'+esc(t)+'<i>'+x[0]+'/'+x[1]+'</i></span>').join("")+'</div>':'')+
       '<div class="cc-acts">'+(bad.length?'<button type="button" class="cc-btn p" data-again>Repetir los que fallé <small>'+bad.length+'</small></button>':'')+
       '<button type="button" class="cc-btn" data-home>Volver a los temas</button></div>'+

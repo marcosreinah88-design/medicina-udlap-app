@@ -1,4 +1,4 @@
-/* Medicina UDLAP: comparador local de tarjetas para Estudio (sin internet, sin APIs).
+/* Carrera de Medicina: comparador local de tarjetas para Estudio (sin internet, sin APIs).
    Busca tarjetas iguales o parecidas entre todas las cargadas: guias, tu Anki, las tuyas, AnKing y Dr. Leal.
    Texto normalizado + indice invertido: milisegundos por consulta con ~60,000 tarjetas. Fuente: tools-repetidas/. */
 (function(){

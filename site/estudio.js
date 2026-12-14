@@ -1,4 +1,4 @@
-/* Medicina UDLAP · Estudio: tarjetas con repetición espaciada, modo examen, contador de estudio (Pomodoro)
+/* Carrera de Medicina · Estudio: tarjetas con repetición espaciada, modo examen, contador de estudio (Pomodoro)
    y notas rápidas por clase. También agrega a Calificaciones la calculadora "¿Cuánto necesito sacar?".
    Todo se guarda en este aparato (localStorage) y sync.js lo copia cifrado a tus otros aparatos.
    Las tarjetas y preguntas "de tus guías" salen de estudio-banco.json (lo arma tools-estudio/banco.js). */
@@ -161,7 +161,7 @@
 #estudio .es-opt{text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 14px;font:500 .95rem/1.4 var(--f-display);cursor:pointer;display:flex;gap:10px}
 #estudio .es-opt i{font-style:normal;font-weight:800;color:var(--muted)}
 #estudio .es-opt.sel{border-color:var(--orange);box-shadow:0 0 0 2px color-mix(in srgb,var(--orange) 30%,transparent)}
-#estudio .es-opt.ok{border-color:#1f9d6b;background:color-mix(in srgb,#1f9d6b 14%,var(--bg))}
+#estudio .es-opt.ok{border-color:#1f739d;background:color-mix(in srgb,#1f739d 14%,var(--bg))}
 #estudio .es-opt.ko{border-color:#c0392b;background:color-mix(in srgb,#c0392b 12%,var(--bg))}
 #estudio .es-exp{font-size:.9rem;line-height:1.5;color:var(--muted);margin:10px 0 0}
 #estudio .es-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;font:700 .85rem var(--f-mono)}
@@ -182,7 +182,7 @@
 #estudio .es-note summary{cursor:pointer;display:flex;gap:8px;align-items:baseline;list-style:none}#estudio .es-note summary b{flex:1;min-width:0}
 #estudio .es-note summary small{color:var(--muted);font:600 .72rem var(--f-mono);white-space:nowrap}
 #estudio .es-note .es-x{white-space:pre-wrap;line-height:1.5;margin:10px 0;font-size:.94rem}
-#estudio .es-ok{color:#1f9d6b;font-weight:700}#estudio .es-mut{color:var(--muted)}
+#estudio .es-ok{color:#1f739d;font-weight:700}#estudio .es-mut{color:var(--muted)}
 #estudio .es-mine{max-height:280px;overflow:auto;margin-top:8px}#estudio .es-mine div{display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--line);padding:7px 0;font-size:.86rem}#estudio .es-mine div span{flex:1;min-width:0}
 #estudio textarea.es-ta{min-height:180px;resize:vertical;font:500 .95rem/1.5 var(--f-display)}
 #estudio .es-h4{font:800 .95rem var(--f-display);margin:16px 0 8px}
@@ -592,7 +592,7 @@
     const S=(type,extra)=>Object.assign({type},extra||{});
     const schema=S("OBJECT",{properties:{tarjetas:S("ARRAY",{items:S("OBJECT",{properties:{frente:S("STRING"),reverso:S("STRING")},required:["frente","reverso"]})}),
       preguntas:S("ARRAY",{items:S("OBJECT",{properties:{pregunta:S("STRING"),opciones:S("ARRAY",{items:S("STRING")}),correcta:S("INTEGER"),explicacion:S("STRING")},required:["pregunta","opciones","correcta","explicacion"]})})},required:["tarjetas","preguntas"]});
-    const sys=`Eres profesor de medicina en México y preparas a un estudiante de 5º semestre de Médico Cirujano (UDLAP) para sus parciales y el ENARM.
+    const sys=`Eres profesor de medicina en México y preparas a un estudiante de 5º semestre de Médico Cirujano para sus parciales y el ENARM.
 Materia: ${m}. Tema: ${tema}.
 Haz exactamente ${nc} tarjetas de memoria (frente = pregunta corta y concreta; reverso = respuesta breve, con el dato clave) y ${nq} preguntas de opción múltiple estilo ENARM (caso clínico corto cuando aplique, 4 opciones, una sola correcta, "correcta" es el índice empezando en 0, explicación de 1 a 3 frases de por qué).
 Todo en español de México, con guías mexicanas (GPC, NOM) cuando aplique. ${txt?"Básate SOLO en el texto que te da el estudiante; no inventes datos que no estén ahí.":"Usa información médica actual y confiable."} Responde solo con el JSON pedido.`;
@@ -612,7 +612,7 @@ Todo en español de México, con guías mexicanas (GPC, NOM) cuando aplique. ${t
         .map(y=>({id:uid("p"),mat:m,t:tema,q:String(y.pregunta).slice(0,1200),o:y.opciones.slice(0,6).map(o=>String(o).slice(0,300)),a:+y.correcta,e:String(y.explicacion||"").slice(0,1200),src:"ia"}));
       if(cards.length){saveList(K.cards,list(K.cards).concat(cards));simIA(cards)}
       if(qs.length)saveList(K.qs,list(K.qs).concat(qs));
-      err.textContent=`Listo: ${cards.length} tarjetas y ${qs.length} preguntas de ${tema}. Revísalas: la IA se puede equivocar.`;err.hidden=false;err.style.color="#1f9d6b";
+      err.textContent=`Listo: ${cards.length} tarjetas y ${qs.length} preguntas de ${tema}. Revísalas: la IA se puede equivocar.`;err.hidden=false;err.style.color="#1f739d";
       $("#esIATxt").value="";mat=m;mineCards();mineQs();render();
     }catch(e){err.style.color="";err.textContent=e.message;err.hidden=false}
     btn.disabled=false;btn.textContent="Crear";
@@ -682,7 +682,7 @@ Todo en español de México, con guías mexicanas (GPC, NOM) cuando aplique. ${t
   }
   function drawRes(){
     const qs=exam.qs,n=qs.length,ok=exam.ok,p=pct(ok,n),bad=qs.filter(q=>q.ans==null||q.order[q.ans]!==q.a);
-    $("#esExam").innerHTML=`<h3>Resultado</h3><p class="es-big" style="color:${p>=80?"#1f9d6b":p>=60?"#c9a24a":"#c0392b"}">${p}%</p>
+    $("#esExam").innerHTML=`<h3>Resultado</h3><p class="es-big" style="color:${p>=80?"#1f739d":p>=60?"#c9a24a":"#c0392b"}">${p}%</p>
       <p style="text-align:center" class="es-mut">${ok} de ${n} correctas · ${mmss(exam.secs)} (${Math.round(exam.secs/n)} s por pregunta)</p>
       <div class="btns" style="text-align:center;margin:12px 0"><button class="cbtn" type="button" id="esExNew">Otro examen</button></div>
       ${bad.length?`<h4 class="es-h4">Para repasar (${bad.length})</h4><ol class="es-res">${bad.map(q=>`<li>${esc(q.q)}<small>${q.ans==null?"Sin contestar":"Pusiste: "+esc(q.o[q.order[q.ans]])} · <span class="es-ok">Correcta: ${esc(q.o[q.a])}</span></small>${q.e?`<small>${esc(q.e)}</small>`:""}</li>`).join("")}</ol>`:`<p style="text-align:center">¡Perfecto! 🎉</p>`}`;
@@ -691,7 +691,7 @@ Todo en español de México, con guías mexicanas (GPC, NOM) cuando aplique. ${t
   function drawStats(){
     const sims=list(K.sims),by=new Map();
     for(const s of sims){const k=norm(s.mat);const o=by.get(k)||{mat:s.mat,n:0,ok:0,last:""};o.n+=s.n;o.ok+=s.ok;if(s.d>o.last)o.last=s.d;by.set(k,o)}
-    const rows=[...by.values()].sort((a,b)=>b.n-a.n),col=p=>p>=80?"#1f9d6b":p>=60?"#c9a24a":"#c0392b";
+    const rows=[...by.values()].sort((a,b)=>b.n-a.n),col=p=>p>=80?"#1f739d":p>=60?"#c9a24a":"#c0392b";
     const last=sims.slice(-6).reverse();
     $("#esExStats").innerHTML=`<h3>Tus aciertos <small>por materia</small></h3>${rows.length?`<div class="es-bars">${rows.map(r=>{const p=pct(r.ok,r.n);return `<div><span>${esc(r.mat)}</span><b style="color:${col(p)}">${p}%</b><em><i style="width:${p}%;background:${col(p)}"></i></em><small class="es-mut" style="grid-column:1/-1">${r.ok}/${r.n} · último ${nice(r.last)}</small></div>`}).join("")}</div>
       <h4 class="es-h4">Últimos exámenes</h4>${last.map(s=>`<p class="es-help" style="margin:4px 0">${nice(s.d)} · ${esc(s.mat)}${s.tema?" · "+esc(s.tema):""} · <b>${pct(s.ok,s.n)}%</b> (${s.ok}/${s.n})</p>`).join("")}`

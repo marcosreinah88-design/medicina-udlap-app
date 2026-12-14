@@ -9,6 +9,14 @@ python3 tools-venta/armar.py ~/venta            # o cualquier carpeta fuera del 
 python3 tools-venta/armar.py ~/venta --marca "Otro nombre"
 ```
 
+## Edición personal (13 dic 2026)
+Marcos pidió quitar la UDLAP también de su app. `python3 tools-venta/armar.py site --personal` aplica lo
+mismo a `site/` en su lugar, pero **conserva** las cadenas internas de las que depende su app: descripción
+del gist y nombre del archivo de sincronización, sal del cifrado de sync y de AnKing/Leal, llave
+`carrera-cal-udlap` y el enlace de los avisos a su repo. Si cambiaran, la sincronización entre aparatos
+crearía un gist nuevo y los mazos cifrados no se abrirían. Luego: `python3 tools-subrayar/firmar.py <clave.pem>`.
+Las fuentes `tools-*/` todavía traen la UDLAP: tras rearmar o parchar `site/`, vuelve a correr el comando.
+
 ## Qué hace hoy (paso 1, dic 2026): quitar la UDLAP
 - Textos: «UDLAP», «Médico Cirujano UDLAP», «Medicina UDLAP» (→ marca), mínima UDLAP, claves LMR…, lema
   *Sapientiae dilectione augebitur nos*, «Escudo de la UDLAP», también en comentarios, avisos,

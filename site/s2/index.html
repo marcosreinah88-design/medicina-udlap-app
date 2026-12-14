@@ -6,17 +6,17 @@
 /* Layout: libreta de laboratorio. Cada guía es un cuaderno de espiral del color de su materia; al abrir una, ocupa toda la pantalla. */
 :root{
   --bg:#f3f1ec; --surface:#ffffff; --surface-2:#e9e5dc; --ink:#17201c; --muted:#5c6660; --line:#d9d3c6;
-  --accent:#00573c; --orange:#f26b21; --glass:#eef5f4;
+  --accent:#003257; --orange:#f22166; --glass:#eef5f4;
   --font-display:"Newsreader",Georgia,"Times New Roman",serif;
   --font-body:"Public Sans","Segoe UI",system-ui,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   color-scheme:light}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f1513; --surface:#171f1c; --surface-2:#202a26; --ink:#e6ede9; --muted:#9caba4; --line:#2d3a35;
-  --accent:#7fd3a8; --glass:#1a2724; color-scheme:dark}}
+  --accent:#7fc0d3; --glass:#1a2724; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1513; --surface:#171f1c; --surface-2:#202a26; --ink:#e6ede9; --muted:#9caba4; --line:#2d3a35;
-  --accent:#7fd3a8; --glass:#1a2724; color-scheme:dark}
+  --accent:#7fc0d3; --glass:#1a2724; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -150,7 +150,7 @@ body.notebook .cover .ctop,body.notebook .cover .tag{left:30px}
 <header class="hero">
   <div class="wrap">
     <svg class="deco" viewBox="0 0 190 150" aria-hidden="true"><g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="50" y="14" width="96" height="122" rx="8" stroke="var(--accent)"/><path d="M42 30h16M42 52h16M42 74h16M42 96h16M42 118h16" stroke="var(--orange)"/><path d="M70 60h18l6-14 8 30 6-16h22" stroke="var(--accent)"/><path d="M70 96h56M70 110h40" stroke="var(--accent)" opacity=".5"/></g></svg>
-    <p class="kicker">Medicina UDLAP · Plan 2014 · Segundo semestre</p>
+    <p class="kicker">Medicina · Segundo semestre</p>
     <h1>2do semestre</h1>
     <p class="lede">De la célula al organismo: fisiología, biología celular y molecular, anatomía humana I y simulación. Cada libreta abre su guía con temario, conceptos de alto rendimiento, correlación clínica, tarjetas y examen.</p>
     <div class="stats" id="stats"></div>
@@ -192,7 +192,7 @@ const ARTEFACTOS = [
   "titulo": "Fisiología",
   "materia": "Fisiología",
   "codigo": "FIS",
-  "color": "#c2410c",
+  "color": "#c20c53",
   "descripcion": "Los mecanismos que más se preguntan, divididos en subtemas y con diagramas paso a paso: potenciales, ciclo cardiaco, Frank-Starling, ventilación-perfusión, filtración glomerular, ácido-base y ejes hormonales, siempre con su traducción clínica.",
   "temas": [
    "Membrana, transporte y potencial de reposo",
@@ -222,7 +222,7 @@ const ARTEFACTOS = [
   "titulo": "Biología Celular y Molecular",
   "materia": "Biología Celular y Molecular",
   "codigo": "BCM",
-  "color": "#2e7d4f",
+  "color": "#2e717d",
   "descripcion": "De la membrana al genoma, dividido en subtemas y con diagramas paso a paso: organelos, flujo de la información genética, ciclo celular, señales y muerte celular, con las enfermedades y técnicas de laboratorio que salen en examen.",
   "temas": [
    "Membrana plasmática y organelos",

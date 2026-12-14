@@ -15,3 +15,4 @@
 ## 13 dic 2026 · Edición de venta separada de la personal
 - Marcos quiere vender la app (mensualidad, primero a compañeros de Medicina UDLAP). Su edición personal (`site/`) se queda como está, con CTO, AnKing y Dr. Leal.
 - La edición de venta se ARMA desde `site/` con `tools-venta/armar.py` y se guarda fuera del repo (contenido privado; código abierto). Paso 1: quitar todo lo que la asocia a la UDLAP (nombre, escudo, colores, lema, Blackboard, calendario escolar, Aztecas). Se eligió un script en vez de editar `site/` para no tocar la app que ya usa ni tener que firmar.
+- 13 dic 2026 (después): Marcos pidió quitar la UDLAP también de su app personal. Se aplica con `armar.py site --personal`, que conserva las llaves internas (gist, sal de cifrado) para no romper la sincronización ni AnKing/Leal. No se renombra el repo ni la URL de Pages (rompería las actualizaciones de la Mac).

@@ -211,11 +211,19 @@ def main():
     ap.add_argument('salida')
     ap.add_argument('--sitio', default=os.path.join(RAIZ, 'site'))
     ap.add_argument('--marca', default='Carrera de Medicina')
+    ap.add_argument('--personal', action='store_true',
+                    help='Para la edición personal: conserva llaves internas de sincronización, cifrado de AnKing/Leal, '
+                         'gist y avisos (si cambian, se pierde la sincronización entre aparatos).')
     a = ap.parse_args()
     sitio, out = os.path.abspath(a.sitio), os.path.abspath(a.salida)
-    if out == sitio or out.startswith(sitio + os.sep) or out.startswith(RAIZ + os.sep):
+    if not a.personal and (out == sitio or out.startswith(sitio + os.sep) or out.startswith(RAIZ + os.sep)):
         sys.exit('La salida debe quedar fuera del repo (es contenido privado y site/ es tu edición personal).')
 
+    destino = None
+    if out == sitio:
+        # edición personal en su lugar: se arma en una carpeta temporal y luego reemplaza site/
+        destino, out = out, tempfile.mkdtemp(prefix='venta-')
+        shutil.rmtree(out)
     if os.path.exists(out):
         shutil.rmtree(out)
     shutil.copytree(sitio, out)
@@ -232,13 +240,28 @@ def main():
     logo_b64 = base64.b64encode(open(os.path.join(out, 'img', 'logo.jpg'), 'rb').read()).decode()
 
     reps = reemplazos(a.marca)
+    # en la edición personal estas cadenas internas no se tocan (el gist se busca por su descripción
+    # y las llaves de cifrado salen de estas «sal»): se guardan antes y se regresan al final
+    INTERNAS = ['Medicina UDLAP · sincronización cifrada (no borrar)', 'Medicina UDLAP · sincronización (no borrar)',
+                'medicina-udlap/sync/v2', 'medicina-udlap/anking/v1', 'medicina-udlap/', 'medicina-udlap.json',
+                'carrera-cal-udlap', 'description=Medicina%20UDLAP',
+                'https://github.com/marcosreinah88-design/medicina-udlap-app/settings/secrets/actions/new']
     def transformar(s):
+        guard = {}
+        if a.personal:
+            for i, k in enumerate(INTERNAS):
+                if k in s:
+                    guard['\x00INT%d\x00' % i] = k
+                    s = s.replace(k, '\x00INT%d\x00' % i)
         s = s.replace(escudo_b64, logo_b64).replace(jpg_b64, logo_b64)
         for viejo, nuevo in reps:
             s = s.replace(viejo, nuevo)
         for pat, nuevo in QUITAR_RE:
             s = re.sub(pat, nuevo, s)
-        return recolor(s)
+        s = recolor(s)
+        for g, k in guard.items():
+            s = s.replace(g, k)
+        return s
 
     cambiados = 0
     for raiz, _, fs in os.walk(out):
@@ -278,6 +301,9 @@ def main():
                 continue
             if escudo_b64[:200] in s or jpg_b64[:200] in s:
                 restos.append((os.path.relpath(p, out), 'escudo incrustado'))
+            if a.personal:
+                for k in INTERNAS:
+                    s = s.replace(k, '')
             for m in re.finditer(r'(?i)udlap|Sapientiae dilectione|click\.udlap|class="trace word"|Aztecas|Templo del Dolor', s):
                 restos.append((os.path.relpath(p, out), s[max(0, m.start() - 60):m.end() + 40].replace('\n', ' ')))
     print(f'Edición de venta en {out}: {cambiados} archivos de texto cambiados, logo e íconos nuevos.')
@@ -287,6 +313,10 @@ def main():
             print('  ', r)
         sys.exit(1)
     print('Sin menciones de la UDLAP ni del escudo.')
+    if destino:
+        shutil.rmtree(destino)
+        shutil.move(out, destino)
+        print(f'site/ reemplazado. Ahora firma: python3 tools-subrayar/firmar.py <clave-privada.pem>')
 
 if __name__ == '__main__':
     main()

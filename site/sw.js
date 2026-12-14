@@ -1,4 +1,4 @@
-/* Medicina UDLAP · funciona sin internet.
+/* Carrera de Medicina · funciona sin internet.
    1) Al instalarse guarda lo básico (portada, tipografías, scripts) para que la app abra sin internet.
    2) Después baja el resto (semestres y guías) poco a poco; si se corta, sigue donde se quedó.
    3) Cada vez que se abre la app revisa manifest.json y solo baja los archivos que cambiaron.
@@ -123,11 +123,11 @@ self.addEventListener("fetch",ev=>{
     }
   })());
 });
-/* avisos que manda GitHub (exámenes, plan, fechas UDLAP, partidos) */
+/* avisos que manda GitHub (exámenes, plan, fechas escolares, partidos) */
 /* sello propio: vibración "ta-ta-taaa" (Android), siempre con sonido, y si la app está abierta suena su campanita (pwa.js) */
 const VIBRA=[90,60,90,60,260];
 self.addEventListener("push",ev=>{
-  let d={};try{d=ev.data?ev.data.json():{}}catch(e){d={title:"Medicina UDLAP",body:ev.data?ev.data.text():""}}
+  let d={};try{d=ev.data?ev.data.json():{}}catch(e){d={title:"Carrera de Medicina",body:ev.data?ev.data.text():""}}
   ev.waitUntil((async()=>{
     await self.registration.showNotification(d.title||"Aviso",{body:d.body||"",icon:"icon-192.png",badge:"icon-192.png",tag:d.id||undefined,renotify:!!d.id,silent:false,vibrate:VIBRA,timestamp:Date.now(),data:{route:d.route||"calendario"}});
     const cs=await self.clients.matchAll({type:"window"});

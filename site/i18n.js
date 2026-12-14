@@ -132,7 +132,7 @@ var AJ_HTML='<section class="ccard aj" data-no-i18n><h3>Idioma · Language</h3>'
   +'<p class="aj-help">Cambia menús, botones y calculadoras. Las guías y tarjetas siguen en español. · Menus, buttons and calculators. Guides and cards stay in Spanish.</p></section>';
 var CSS='#langBtn .lng{display:inline-flex;align-items:baseline;gap:2px;font:inherit;letter-spacing:inherit}'
   +'#langBtn .lng b{font-weight:800;opacity:.55;padding:0 1px;border-radius:4px}'
-  +'#langBtn .lng b.on{opacity:1;color:inherit;text-decoration:underline;text-decoration-color:#f26b21;text-decoration-thickness:2px;text-underline-offset:4px}'
+  +'#langBtn .lng b.on{opacity:1;color:inherit;text-decoration:underline;text-decoration-color:#f22166;text-decoration-thickness:2px;text-underline-offset:4px}'
   +'@media (prefers-reduced-motion:no-preference){html:not(.reduce-motion) #langBtn svg{transition:transform .25s ease}html:not(.reduce-motion) #langBtn:hover svg{transform:rotate(-12deg)}}';
 
 function leerIdioma(){try{return localStorage.getItem(LS)==='en'?'en':'es'}catch(e){return 'es'}}

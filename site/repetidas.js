@@ -1,4 +1,4 @@
-/* Medicina UDLAP · «Tarjetas repetidas» (pestaña de Estudio).
+/* Carrera de Medicina · «Tarjetas repetidas» (pestaña de Estudio).
    Grupos confirmados de tarjetas duplicadas exactas o equivalentes entre TODOS los mazos (guías, tu Anki, AnKing, Dr. Leal)
    y, aparte, las coincidencias dudosas que quedan para revisión manual. Ninguna tarjeta se quita de su mazo.
    - anki/repetidas/mapa.json  (sin contenido): almacén|llave de cada tarjeta por grupo. srs.js lo usa para que, al contestar

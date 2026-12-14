@@ -15,7 +15,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 const CSS=`mark.sbx{background:var(--sbx)!important;color:inherit!important;padding:0!important;margin:0!important;border-radius:2px;
 -webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:pointer;font:inherit!important;text-decoration:inherit}
-mark.sbx.sbx-on{outline:2px solid rgba(242,107,33,.75);outline-offset:1px}
+mark.sbx.sbx-on{outline:2px solid rgba(242,33,102,.75);outline-offset:1px}
 .sbx-bar{position:fixed;z-index:2147483646;display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:999px;
 background:#1f2a26;box-shadow:0 6px 22px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.08);font:600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
 color:#fff;-webkit-user-select:none;user-select:none;touch-action:manipulation;animation:sbxIn .14s ease-out}
@@ -27,9 +27,9 @@ color:#fff;-webkit-user-select:none;user-select:none;touch-action:manipulation;a
 .sbx-bar .sbx-l{padding:0 4px 0 2px;opacity:.85;white-space:nowrap}
 .sbx-bar button{all:unset;box-sizing:border-box;width:28px;height:28px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none}
 .sbx-bar button.c{border:2px solid rgba(255,255,255,.85)}
-.sbx-bar button.c.sel{box-shadow:0 0 0 2px #f26b21}
+.sbx-bar button.c.sel{box-shadow:0 0 0 2px #f22166}
 .sbx-bar button.x{width:auto;height:28px;border-radius:999px;padding:0 10px;background:rgba(255,255,255,.12);gap:5px;display:flex;align-items:center}
-.sbx-bar button:focus-visible{outline:2px solid #f26b21;outline-offset:2px}
+.sbx-bar button:focus-visible{outline:2px solid #f22166;outline-offset:2px}
 .sbx-bar svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media print{.sbx-bar{display:none!important}}`;
 const SOLID={am:"#ffd500",ve:"#50c878",ro:"#ff69aa",az:"#50a0ff"};

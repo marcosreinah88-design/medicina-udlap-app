@@ -120,14 +120,14 @@
 
   /* ===== estilos ===== */
   const CSS=`
-:root{--pg-ok:#1f739d;--pg-mid:#c9a24a;--pg-bad:#c0392b}
-:root[data-theme="dark"]{--pg-ok:#5fb7d3;--pg-mid:#e0bd6b;--pg-bad:#f2988f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg-ok:#5fb7d3;--pg-mid:#e0bd6b;--pg-bad:#f2988f}}
+:root{--pg-ok:#1f9d6b;--pg-mid:#c9a24a;--pg-bad:#c0392b}
+:root[data-theme="dark"]{--pg-ok:#5fd39a;--pg-mid:#e0bd6b;--pg-bad:#f2988f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg-ok:#5fd39a;--pg-mid:#e0bd6b;--pg-bad:#f2988f}}
 .pg-home{display:grid;gap:10px;margin-top:10px}
-.pg-strip{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:16px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--green-3,#0a4d7a) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--green-3,#0a4d7a) 32%,var(--line));transition:background .15s,border-color .15s}
-.pg-strip:hover{background:color-mix(in srgb,var(--green-3,#0a4d7a) 14%,var(--paper));border-color:var(--green-3,#0a4d7a)}
+.pg-strip{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:16px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--green-3,#0a7a55) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--green-3,#0a7a55) 32%,var(--line));transition:background .15s,border-color .15s}
+.pg-strip:hover{background:color-mix(in srgb,var(--green-3,#0a7a55) 14%,var(--paper));border-color:var(--green-3,#0a7a55)}
 .pg-strip:focus-visible,.pg-ex:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
-.pg-fl{flex:none;min-width:46px;height:46px;padding:0 6px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:2px;background:linear-gradient(150deg,var(--green-3,#0a4d7a),var(--green-2,#00213b));color:#fff;font:900 1.3rem/1 var(--f-display);font-stretch:80%}
+.pg-fl{flex:none;min-width:46px;height:46px;padding:0 6px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:2px;background:linear-gradient(150deg,var(--green-3,#0a7a55),var(--green-2,#003b2a));color:#fff;font:900 1.3rem/1 var(--f-display);font-stretch:80%}
 .pg-fl svg{width:17px;height:17px;fill:#ffb37a;stroke:none}
 .pg-fl.off{background:color-mix(in srgb,var(--line) 70%,var(--paper));color:var(--muted)}.pg-fl.off svg{fill:var(--muted)}
 .pg-strip>span:not(.pg-fl){flex:1;min-width:0}
@@ -160,17 +160,17 @@
 #progreso .pg-note{font-size:.82rem;color:var(--muted);line-height:1.45;margin:10px 0 0}
 #progreso .pg-heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,13px);grid-auto-columns:13px;justify-content:start;gap:3px;overflow-x:auto;padding-bottom:2px}
 #progreso .pg-heat i{width:13px;height:13px;border-radius:3px;background:color-mix(in srgb,var(--line) 70%,transparent)}
-#progreso .pg-heat i.l1{background:color-mix(in srgb,var(--green-3,#0a4d7a) 35%,var(--paper))}#progreso .pg-heat i.l2{background:color-mix(in srgb,var(--green-3,#0a4d7a) 60%,var(--paper))}
-#progreso .pg-heat i.l3{background:var(--green-3,#0a4d7a)}#progreso .pg-heat i.l4{background:var(--orange)}#progreso .pg-heat i.td{outline:2px solid var(--orange);outline-offset:-1px}
+#progreso .pg-heat i.l1{background:color-mix(in srgb,var(--green-3,#0a7a55) 35%,var(--paper))}#progreso .pg-heat i.l2{background:color-mix(in srgb,var(--green-3,#0a7a55) 60%,var(--paper))}
+#progreso .pg-heat i.l3{background:var(--green-3,#0a7a55)}#progreso .pg-heat i.l4{background:var(--orange)}#progreso .pg-heat i.td{outline:2px solid var(--orange);outline-offset:-1px}
 #progreso .pg-hl{display:flex;gap:6px;align-items:center;justify-content:flex-end;font-size:.72rem;color:var(--muted);margin-top:6px}#progreso .pg-hl i{width:11px;height:11px;border-radius:3px;display:inline-block}
 #progreso .pg-g{margin:14px 0 4px;font:700 .66rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}#progreso .pg-g:first-of-type{margin-top:4px}
 #progreso .pg-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;width:100%;text-align:left;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;padding:7px 8px;cursor:pointer}
 #progreso .pg-row:hover{background:color-mix(in srgb,var(--orange) 7%,transparent)}#progreso .pg-row:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
 #progreso .pg-row span{font-weight:700;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#progreso .pg-row em{font-style:normal;font:700 .74rem var(--f-mono);color:var(--muted)}
-#progreso .pg-row i{grid-column:1/-1;height:6px;border-radius:9px;background:color-mix(in srgb,var(--line) 80%,transparent);overflow:hidden}#progreso .pg-row i u{display:block;height:100%;border-radius:9px;background:var(--green-3,#0a4d7a)}
+#progreso .pg-row i{grid-column:1/-1;height:6px;border-radius:9px;background:color-mix(in srgb,var(--line) 80%,transparent);overflow:hidden}#progreso .pg-row i u{display:block;height:100%;border-radius:9px;background:var(--green-3,#0a7a55)}
 #progreso .pg-bars{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;height:110px}
 #progreso .pg-bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;font:600 .6rem var(--f-mono);color:var(--muted)}
-#progreso .pg-bars i{display:block;width:100%;max-width:22px;min-height:2px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--green-3,#0a4d7a),var(--green,#003257))}#progreso .pg-bars div.td i{background:linear-gradient(180deg,#ff5787,var(--orange))}
+#progreso .pg-bars i{display:block;width:100%;max-width:22px;min-height:2px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--green-3,#0a7a55),var(--green,#00573c))}#progreso .pg-bars div.td i{background:linear-gradient(180deg,#ff9a57,var(--orange))}
 #progreso .pg-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}#progreso .pg-kv div{border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 #progreso .pg-kv b{display:block;font:800 1.15rem var(--f-display)}#progreso .pg-kv small{color:var(--muted);font-size:.72rem}
 #progreso .pg-top{display:grid;gap:5px;margin-top:8px;font-size:.84rem}#progreso .pg-top div{display:flex;justify-content:space-between;gap:10px}#progreso .pg-top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#progreso .pg-top b{font:700 .78rem var(--f-mono);color:var(--muted)}
@@ -206,7 +206,7 @@
     const A=activity(),S=streak(A),t=today(),x=A[t]||{},X=exams();
     const bits=[];if(x.t)bits.push(`${nf(x.t)} ${pl(x.t,"tarjeta","tarjetas")}`);if(x.p)bits.push(`${x.p} ${pl(x.p,"pregunta","preguntas")}`);if(x.c)bits.push(`${x.c} ${pl(x.c,"caso","casos")}`);if(x.v)bits.push(`${x.v} ${pl(x.v,"subtema visto","subtemas vistos")}`);
     const st=`<a class="pg-strip" href="#progreso" aria-label="Mi progreso: racha de ${S.cur} ${pl(S.cur,"día","días")}"><span class="pg-fl${S.cur?"":" off"}">${FLAME}${S.cur}</span><span><small>Mi progreso · ${S.cur?`racha de ${S.cur} ${pl(S.cur,"día","días")}`:"empieza tu racha hoy"}${S.best>S.cur?` · mejor ${S.best}`:""}</small><em>${bits.length?"Hoy: "+bits.join(" · "):S.cur?"Estudia algo hoy para no perder tu racha":"Repasa unas tarjetas o lee un subtema para empezar"}</em></span><i><span>Ver </span>›</i></a>`;
-    const ex=X.slice(0,3).map(o=>{const e=o.e,c=esc(e.color||"#002e54"),h=o.d<=1?left(o):0;
+    const ex=X.slice(0,3).map(o=>{const e=o.e,c=esc(e.color||"#00543c"),h=o.d<=1?left(o):0;
       const big=o.d===0?"HOY":o.d===1&&h<=30?h+"<span style=\"font-size:.55em\"> h</span>":o.d,unit=o.d===0?"es el examen":o.d===1&&h<=30?"faltan":pl(o.d,"día","días");
       const plan=o.n?(o.hoy?(o.falta?`Hoy toca: <b>${o.falta} ${pl(o.falta,"tema","temas")}</b>${o.next[0]?" · "+esc(o.next[0]):""}`:`<b class="ok">Plan de hoy hecho ✓</b>`):`${o.hechos}/${o.n} temas estudiados`):"Agrega sus temas para armar tu plan";
       const d=parseD(e.date);
@@ -270,7 +270,7 @@
         <div><b>${R.es.n+R.egx.n?pct(R.es.ok+R.egx.ok,R.es.n+R.egx.n)+" %":"—"}</b><small>aciertos en preguntas</small></div><div><b>${R.cc.n+R.sim.n?pct(R.cc.ok+R.sim.dom,R.cc.n+R.sim.n)+" %":"—"}</b><small>aciertos en casos</small></div></div></section>
       <div class="pg-grid"><div>
         <section class="ccard"><h3>Tu actividad <small>últimas 16 semanas</small></h3><div class="pg-heat" role="img" aria-label="Días con estudio en las últimas 16 semanas">${heat(A)}</div>
-          <div class="pg-hl">menos <i style="background:color-mix(in srgb,var(--line) 70%,transparent)"></i><i style="background:color-mix(in srgb,var(--green-3,#0a4d7a) 35%,var(--paper))"></i><i style="background:color-mix(in srgb,var(--green-3,#0a4d7a) 60%,var(--paper))"></i><i style="background:var(--green-3,#0a4d7a)"></i><i style="background:var(--orange)"></i> más</div>
+          <div class="pg-hl">menos <i style="background:color-mix(in srgb,var(--line) 70%,transparent)"></i><i style="background:color-mix(in srgb,var(--green-3,#0a7a55) 35%,var(--paper))"></i><i style="background:color-mix(in srgb,var(--green-3,#0a7a55) 60%,var(--paper))"></i><i style="background:var(--green-3,#0a7a55)"></i><i style="background:var(--orange)"></i> más</div>
           <p class="pg-note">Cuenta como día de estudio cualquier tarjeta repasada, pregunta o caso contestado, subtema leído o tiempo en el contador.</p></section>
         <section class="ccard"><h3>Puntos débiles</h3>${wk}</section>
         <section class="ccard"><h3>Subtemas vistos por materia <small>${pct(V.v,V.n)} % de todo</small></h3>${rows||`<p class="pg-note" style="margin:0">Abre una guía y lee sus subtemas: cada uno cuenta cuando lo tienes en pantalla unos segundos.</p>`}

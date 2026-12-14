@@ -10,16 +10,16 @@
   const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
   let files=[],props=null,busy=false;
 
-  const css=`.aib{display:inline-flex;align-items:center;gap:7px;margin:2px 0 6px 8px;cursor:pointer;font:700 .9rem var(--f-display);color:#fff;border:0;border-radius:999px;padding:8px 14px;background:linear-gradient(135deg,#002e54,#0a416b);box-shadow:0 4px 12px rgba(0,46,84,.25)}
-.aib svg{width:17px;height:17px}.aibox h4 svg{width:18px;height:18px;flex:none;color:var(--orange,#f22166)}.aibox{border:1.5px solid color-mix(in srgb,var(--green-3,#0a416b) 40%,var(--line));border-radius:14px;padding:14px;margin:8px 0 12px;background:color-mix(in srgb,var(--green-3,#0a416b) 5%,transparent)}
+  const css=`.aib{display:inline-flex;align-items:center;gap:7px;margin:2px 0 6px 8px;cursor:pointer;font:700 .9rem var(--f-display);color:#fff;border:0;border-radius:999px;padding:8px 14px;background:linear-gradient(135deg,#00543c,#0a6b4e);box-shadow:0 4px 12px rgba(0,84,60,.25)}
+.aib svg{width:17px;height:17px}.aibox h4 svg{width:18px;height:18px;flex:none;color:var(--orange,#f26b21)}.aibox{border:1.5px solid color-mix(in srgb,var(--green-3,#0a6b4e) 40%,var(--line));border-radius:14px;padding:14px;margin:8px 0 12px;background:color-mix(in srgb,var(--green-3,#0a6b4e) 5%,transparent)}
 .aibox h4{margin:0 0 4px;font:800 1rem var(--f-display);display:flex;align-items:center;gap:8px}.aibox p{margin:4px 0;font-size:.86rem;line-height:1.45}.aibox .mut{color:var(--muted)}
 .aibox textarea,.aibox input[type=password]{width:100%;box-sizing:border-box;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;font:500 .93rem var(--f-display);margin-top:8px}
 .aibox textarea{min-height:84px;resize:vertical}.aibox .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.aibox button{border:0;border-radius:999px;padding:8px 15px;font:700 .85rem var(--f-display);cursor:pointer;background:var(--orange,#f22166);color:#fff}.aibox button.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.aibox button{border:0;border-radius:999px;padding:8px 15px;font:700 .85rem var(--f-display);cursor:pointer;background:var(--orange,#f26b21);color:#fff}.aibox button.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .aibox button:disabled{opacity:.55;cursor:default}.aibox .chip{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:3px 6px 3px 10px}
-.aibox .chip b{cursor:pointer;font-weight:800;padding:0 4px}.aibox ol{margin:6px 0;padding-left:20px;font-size:.86rem}.aibox a{color:var(--orange,#f22166);font-weight:700}
+.aibox .chip b{cursor:pointer;font-weight:800;padding:0 4px}.aibox ol{margin:6px 0;padding-left:20px;font-size:.86rem}.aibox a{color:var(--orange,#f26b21);font-weight:700}
 .aibox .err{color:#c0392b;font-weight:600}.aiitem{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;margin-top:7px;background:var(--paper)}
-.aiitem input{margin-top:3px;width:18px;height:18px;accent-color:var(--orange,#f22166);flex:none}.aiitem b{display:block;font-size:.92rem}.aiitem small{color:var(--muted);font-size:.78rem}
+.aiitem input{margin-top:3px;width:18px;height:18px;accent-color:var(--orange,#f26b21);flex:none}.aiitem b{display:block;font-size:.92rem}.aiitem small{color:var(--muted);font-size:.78rem}
 .aib2{margin:0 0 14px}.aispin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:aisp .8s linear infinite;vertical-align:-2px}@keyframes aisp{to{transform:rotate(360deg)}}`;
   const STAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg>';
 
@@ -47,7 +47,7 @@
       return;
     }
     if(props){
-      const all=[...props.exams.map((x,i)=>({k:"e"+i,c:"#002e54",t:"Examen: "+x.name,s:fmt(x.date)+(x.topics&&x.topics.length?" · "+x.topics.length+" temas":"")})),
+      const all=[...props.exams.map((x,i)=>({k:"e"+i,c:"#00543c",t:"Examen: "+x.name,s:fmt(x.date)+(x.topics&&x.topics.length?" · "+x.topics.length+" temas":"")})),
         ...props.tasks.map((x,i)=>{const T=Cal.types[x.type]||Cal.types.otro,F=Cal.flags[x.flag];return {k:"t"+i,c:T.c,t:x.title,s:[T.l,x.mat,x.due?"entrega "+fmt(x.due):"sin fecha",F?F.l:"",x.notes].filter(Boolean).join(" · ")}})];
       p.innerHTML=`<h4>${STAR}Esto encontré</h4>${props.msg?`<p>${esc(props.msg)}</p>`:""}`+(all.length?all.map(a=>`<label class="aiitem" style="--c:${a.c}"><input type="checkbox" data-pick="${a.k}" checked><span><b>${esc(a.t)}</b><small>${esc(a.s)}</small></span></label>`).join("")+
         `<div class="row"><button type="button" data-ai="add">Agregar seleccionados</button><button type="button" class="sec" data-ai="back">Corregir</button><button type="button" class="sec" data-ai="close">Cancelar</button></div>`:

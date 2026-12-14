@@ -251,7 +251,7 @@
 #repaso .rp-c{display:flex;gap:5px;flex:none}
 #repaso .rp-c span{min-width:34px;text-align:center;border-radius:8px;padding:3px 6px;font:800 .8rem var(--f-mono)}
 #repaso .rp-c .n{color:#2563eb;background:rgba(37,99,235,.09)}
-#repaso .rp-c .l{color:#c20c53;background:rgba(194,12,83,.09)}
+#repaso .rp-c .l{color:#c2410c;background:rgba(194,65,12,.09)}
 #repaso .rp-c .r{color:#15803d;background:rgba(21,128,61,.10)}
 #repaso .rp-c .z{opacity:.35;background:transparent}
 #repaso .rp-leg{display:flex;gap:12px;flex-wrap:wrap;font-size:.74rem;color:var(--muted);margin:2px 0 8px}
@@ -260,7 +260,7 @@
 #repaso details.rp-ok summary{cursor:pointer;color:var(--muted);font-size:.86rem;padding:6px 2px}
 #repaso .rp-fc{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:120px;margin-top:6px}
 #repaso .rp-fc div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font:600 .68rem var(--f-mono);color:var(--muted)}
-#repaso .rp-fc i{display:block;width:100%;max-width:30px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--green-3,#0a4d7a),var(--green,#003257));min-height:3px}
+#repaso .rp-fc i{display:block;width:100%;max-width:30px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--green-3,#0a7a55),var(--green,#00573c));min-height:3px}
 #repaso .rp-fc b{color:var(--ink);font:800 .72rem var(--f-mono)}
 #repaso .rp-note{font-size:.82rem;color:var(--muted);line-height:1.45;margin:10px 0 0}
 #repaso .rp-rv{max-width:900px;margin:0 auto}
@@ -268,26 +268,26 @@
 #repaso .rp-msg{text-align:center;color:var(--muted);padding:30px 10px}
 :root[data-theme="dark"] #repaso .rp-c .n{color:#93b4ff;background:rgba(147,180,255,.12)}
 :root[data-theme="dark"] #repaso .rp-c .l{color:#ffb38a;background:rgba(255,179,138,.12)}
-:root[data-theme="dark"] #repaso .rp-c .r{color:#7cd5f0;background:rgba(124,213,240,.12)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #repaso .rp-c .n{color:#93b4ff;background:rgba(147,180,255,.12)}:root:not([data-theme="light"]) #repaso .rp-c .l{color:#ffb38a;background:rgba(255,179,138,.12)}:root:not([data-theme="light"]) #repaso .rp-c .r{color:#7cd5f0;background:rgba(124,213,240,.12)}}
+:root[data-theme="dark"] #repaso .rp-c .r{color:#7cf0b6;background:rgba(124,240,182,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #repaso .rp-c .n{color:#93b4ff;background:rgba(147,180,255,.12)}:root:not([data-theme="light"]) #repaso .rp-c .l{color:#ffb38a;background:rgba(255,179,138,.12)}:root:not([data-theme="light"]) #repaso .rp-c .r{color:#7cf0b6;background:rgba(124,240,182,.12)}}
 @media (max-width:760px){#repaso .rp-grid{grid-template-columns:minmax(0,1fr)}#repaso .rp-big{font-size:2.8rem}#repaso .rp-go .cbtn{flex:1}}
 @media (max-width:420px){#repaso .rp-c span{min-width:28px;padding:3px 4px;font-size:.74rem}}
 #repaso .rp-meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 20px;align-items:center}
 #repaso .rp-mring{position:relative;width:96px;height:96px}
 #repaso .rp-mring b{position:absolute;inset:0;display:grid;place-items:center;font:900 1.35rem var(--f-display);font-stretch:80%}
 .rp-ring{transform:rotate(-90deg)}.rp-ring circle{fill:none;stroke-width:5;stroke-linecap:round}.rp-ring .tk{stroke:color-mix(in srgb,var(--line) 80%,transparent)}.rp-ring .vl{stroke:var(--orange);transition:stroke-dasharray .5s ease}
-.rp-ring.ok .vl,.rp-done .rp-ring .vl{stroke:var(--green-3,#0a4d7a)}
+.rp-ring.ok .vl,.rp-done .rp-ring .vl{stroke:var(--green-3,#0a7a55)}
 #repaso .rp-mrows{display:grid;gap:8px}
 #repaso .rp-mr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:.88rem}
 #repaso .rp-mr span{font-weight:700}#repaso .rp-mr em{font-style:normal;font:700 .78rem var(--f-mono);color:var(--muted)}
 #repaso .rp-mr i{grid-column:1/-1;height:6px;border-radius:9px;background:color-mix(in srgb,var(--line) 80%,transparent);overflow:hidden}
-#repaso .rp-mr i u{display:block;height:100%;background:var(--orange);border-radius:9px}#repaso .rp-mr.ok i u{background:var(--green-3,#0a4d7a)}
+#repaso .rp-mr i u{display:block;height:100%;background:var(--orange);border-radius:9px}#repaso .rp-mr.ok i u{background:var(--green-3,#0a7a55)}
 #repaso .rp-mh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted)}
 #repaso .rp-lv{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 #repaso .rp-lv button{border:0;background:transparent;color:var(--ink);font:700 .76rem var(--f-display);padding:5px 10px;cursor:pointer}
-#repaso .rp-lv button[aria-pressed="true"]{background:var(--green-3,#0a4d7a);color:#fff}
+#repaso .rp-lv button[aria-pressed="true"]{background:var(--green-3,#0a7a55);color:#fff}
 #repaso .rp-wk{display:flex;gap:5px}#repaso .rp-wk span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);font:700 .62rem var(--f-mono);color:var(--muted)}
-#repaso .rp-wk span.y{background:var(--green-3,#0a4d7a);border-color:var(--green-3,#0a4d7a);color:#fff}#repaso .rp-wk span.td{border-color:var(--orange)}
+#repaso .rp-wk span.y{background:var(--green-3,#0a7a55);border-color:var(--green-3,#0a7a55);color:#fff}#repaso .rp-wk span.td{border-color:var(--orange)}
 #repaso .rp-px{display:grid;gap:6px}
 #repaso .rp-px button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:9px 12px;font:inherit;cursor:pointer}
 #repaso .rp-px button:hover{border-color:color-mix(in srgb,var(--orange) 50%,var(--line))}
@@ -371,7 +371,7 @@
       ${exR.length?`<p class="rp-ex"><b>Examen pronto:</b> ${exR.slice(0,3).map(x=>`${esc(x.d.name)} (${x.ed===0?"hoy":x.ed===1?"mañana":"en "+x.ed+" días"})`).join(", ")}. Sus tarjetas salen primero en la lista.</p>`:""}
       ${metaCard()}
       <div class="rp-grid"><div><section class="ccard"><h3>Tarjetas por materia <small>toca una para repasar solo esa</small></h3>
-        <div class="rp-leg"><span><i style="background:#15803d"></i>Por repasar</span><span><i style="background:#c20c53"></i>Aprendiendo</span><span><i style="background:#2563eb"></i>Nuevas disponibles</span></div>
+        <div class="rp-leg"><span><i style="background:#15803d"></i>Por repasar</span><span><i style="background:#c2410c"></i>Aprendiendo</span><span><i style="background:#2563eb"></i>Nuevas disponibles</span></div>
         <div class="rp-list">${list||`<p class="rp-msg">Nada vence hoy. ¡Bien!</p>`}</div>
         ${idle.length?`<details class="rp-ok"><summary>Al día (${idle.length} ${pl(idle.length,"mazo","mazos")})</summary><div class="rp-list">${idle.map(row).join("")}</div></details>`:""}</section></div>
       <div>${pxCard("Preguntas que fallaste","preg")}${pxCard("Casos pendientes","casos")}<section class="ccard"><h3>Próximos 7 días</h3>

@@ -7,17 +7,17 @@
 :root{
   --bg:#f5f3ee; --paper:#fff; --sunk:#ece8df; --ink:#17201c; --muted:#5d6762; --line:#ddd7cb;
   --c:#b0336f; --c-soft:color-mix(in srgb,var(--c) 11%,var(--paper)); --c-ink:color-mix(in srgb,var(--c) 82%,#000);
-  --hy:#f22166; --hy-soft:#fff1e8; --cl:#003257; --cl-soft:#e6f2ec; --ok:#1d647a; --bad:#b3261e;
+  --hy:#f26b21; --hy-soft:#fff1e8; --cl:#00573c; --cl-soft:#e6f2ec; --ok:#1d7a4c; --bad:#b3261e;
   --f-d:"Newsreader",Georgia,serif; --f-b:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --f-m:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f1412; --paper:#171e1b; --sunk:#1f2824; --ink:#e7eeea; --muted:#9daba4; --line:#2b3732;
   --c-soft:color-mix(in srgb,var(--c) 22%,var(--paper)); --c-ink:color-mix(in srgb,var(--c) 45%,#fff);
-  --hy-soft:#3a2418; --cl:#7fc0d3; --cl-soft:#16302a; --ok:#6fc1d3; --bad:#ff8a80; color-scheme:dark}}
+  --hy-soft:#3a2418; --cl:#7fd3a8; --cl-soft:#16302a; --ok:#6fd39c; --bad:#ff8a80; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1412; --paper:#171e1b; --sunk:#1f2824; --ink:#e7eeea; --muted:#9daba4; --line:#2b3732;
   --c-soft:color-mix(in srgb,var(--c) 22%,var(--paper)); --c-ink:color-mix(in srgb,var(--c) 45%,#fff);
-  --hy-soft:#3a2418; --cl:#7fc0d3; --cl-soft:#16302a; --ok:#6fc1d3; --bad:#ff8a80; color-scheme:dark}
+  --hy-soft:#3a2418; --cl:#7fd3a8; --cl-soft:#16302a; --ok:#6fd39c; --bad:#ff8a80; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:70px}
@@ -390,20 +390,20 @@ nav.tabs .pl-all:hover,.pl-t:hover{border-color:var(--c)}
    desvíos y un anillo de avance por parcial), bloques con ícono y color propio y tarjetas de tema como filas. */
 :root{--c:#a8325e;--ob-lila:#6a4c9c;--ob-info:#6a4c9c;--ob-warn:#9a6200;--ob-skin:#f6d9c9;--ob-skin2:#efc3ac;
   --bg:#f6f2f1;--paper:#fff;--sunk:#efe7e6;--ink:#22181c;--muted:#66575d;--line:#e3d7d8;
-  --hy:#e01c5c;--hy-soft:#fdeee4;--cl:#1e4e6a;--cl-soft:#e3f1ea;--ok:#1f6c7a;--bad:#b3261e;
+  --hy:#e0621c;--hy-soft:#fdeee4;--cl:#1e6a4e;--cl-soft:#e3f1ea;--ok:#1f7a45;--bad:#b3261e;
   --c-soft:color-mix(in srgb,var(--c) 9%,var(--paper));--c-ink:color-mix(in srgb,var(--c) 80%,#000);
   --f-d:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;--f-b:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;--f-m:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
-  --ob-p0:#c0476f;--ob-p1:#1e4e6a;--ob-p2:#c21f4c;--ob-p3:#6a4c9c;
+  --ob-p0:#c0476f;--ob-p1:#1e6a4e;--ob-p2:#c2611f;--ob-p3:#6a4c9c;
   --ob-sh:0 1px 2px rgba(40,20,28,.06),0 6px 18px -10px rgba(40,20,28,.2)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c:#ef8db5;--bg:#141012;--paper:#1d171a;--sunk:#271f23;--ink:#f1e8eb;--muted:#b6a6ad;--line:#3a2e33;
-  --ob-lila:#b9a2e6;--ob-info:#b9a2e6;--ob-warn:#ebc066;--ob-skin:#e9c5b2;--ob-skin2:#d98fa8;
-  --hy:#ff669b;--hy-soft:#3a2117;--cl:#62a7c7;--cl-soft:#16302a;--ok:#6bc0d3;--bad:#f2988f;
-  --ob-p0:#ef8db5;--ob-p1:#62a7c7;--ob-p2:#f26b8f;--ob-p3:#b9a2e6;--ob-sh:0 1px 0 rgba(255,255,255,.03);
+  --ob-lila:#b9a2e6;--ob-info:#b9a2e6;--ob-warn:#ebc066;--ob-skin:#e9c5b2;--ob-skin2:#d9a98f;
+  --hy:#ff9a66;--hy-soft:#3a2117;--cl:#62c79d;--cl-soft:#16302a;--ok:#6bd39a;--bad:#f2988f;
+  --ob-p0:#ef8db5;--ob-p1:#62c79d;--ob-p2:#f2a36b;--ob-p3:#b9a2e6;--ob-sh:0 1px 0 rgba(255,255,255,.03);
   --c-soft:color-mix(in srgb,var(--c) 16%,var(--paper));--c-ink:#f6b9d2}}
 :root[data-theme="dark"]{--c:#ef8db5;--bg:#141012;--paper:#1d171a;--sunk:#271f23;--ink:#f1e8eb;--muted:#b6a6ad;--line:#3a2e33;
-  --ob-lila:#b9a2e6;--ob-info:#b9a2e6;--ob-warn:#ebc066;--ob-skin:#e9c5b2;--ob-skin2:#d98fa8;
-  --hy:#ff669b;--hy-soft:#3a2117;--cl:#62a7c7;--cl-soft:#16302a;--ok:#6bc0d3;--bad:#f2988f;
-  --ob-p0:#ef8db5;--ob-p1:#62a7c7;--ob-p2:#f26b8f;--ob-p3:#b9a2e6;--ob-sh:0 1px 0 rgba(255,255,255,.03);
+  --ob-lila:#b9a2e6;--ob-info:#b9a2e6;--ob-warn:#ebc066;--ob-skin:#e9c5b2;--ob-skin2:#d9a98f;
+  --hy:#ff9a66;--hy-soft:#3a2117;--cl:#62c79d;--cl-soft:#16302a;--ok:#6bd39a;--bad:#f2988f;
+  --ob-p0:#ef8db5;--ob-p1:#62c79d;--ob-p2:#f2a36b;--ob-p3:#b9a2e6;--ob-sh:0 1px 0 rgba(255,255,255,.03);
   --c-soft:color-mix(in srgb,var(--c) 16%,var(--paper));--c-ink:#f6b9d2}
 body{background:var(--bg);font-size:17px;line-height:1.55}
 h1,h2,h3,h4{font-family:var(--f-d)}
@@ -619,7 +619,7 @@ input.ob-rng::-moz-range-thumb{width:20px;height:20px;border-radius:50% 50% 50% 
 .ob-fig{border-radius:16px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--ob-lila) 16%,var(--paper)),var(--paper) 70%);border:1px solid var(--line);padding:6px}
 .ob-fig svg{display:block;width:100%;height:auto;max-height:340px;margin:0 auto}
 .ob-torso{fill:var(--ob-skin);stroke:var(--ob-skin2);stroke-width:2}
-.ob-costal{fill:none;stroke:color-mix(in srgb,var(--ob-skin2) 80%,#8a3356);stroke-width:2.4;stroke-linecap:round;opacity:.7}
+.ob-costal{fill:none;stroke:color-mix(in srgb,var(--ob-skin2) 80%,#8a4b33);stroke-width:2.4;stroke-linecap:round;opacity:.7}
 .ob-ut{stroke:#c24882;stroke-width:2.2}
 .ob-lm text{font:600 11px var(--f-b);fill:var(--muted);transition:fill .2s}
 .ob-lm line{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3;opacity:.7}
@@ -787,9 +787,9 @@ function wUtero(){
   '<radialGradient id="'+gid+'" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#ffd3e4"/><stop offset="1" stop-color="#ec86ad"/></radialGradient></defs>'+
   '<path class="ob-torso" d="'+TORSO+'"/>'+
   '<g clip-path="url(#'+cid+')"><ellipse class="ob-ut" cx="165" cy="250" rx="30" ry="30" style="fill:url(#'+gid+')"/>'+
-  '<g class="ob-bb"><circle class="bh" r="13" fill="#ffd9c4" stroke="#e9b498"/><ellipse class="bb" rx="17" ry="20" cy="26" fill="#ffd9c4" stroke="#e9b498"/><ellipse cx="13" cy="42" rx="12" ry="7" fill="#f9c6aa" transform="rotate(-20 13 42)"/><circle cx="-4" cy="-1" r="1.6" fill="#8a3356"/><circle cx="5" cy="-1" r="1.6" fill="#8a3356"/></g></g>'+
+  '<g class="ob-bb"><circle class="bh" r="13" fill="#ffd9c4" stroke="#e9b498"/><ellipse class="bb" rx="17" ry="20" cy="26" fill="#ffd9c4" stroke="#e9b498"/><ellipse cx="13" cy="42" rx="12" ry="7" fill="#f9c6aa" transform="rotate(-20 13 42)"/><circle cx="-4" cy="-1" r="1.6" fill="#8a4b33"/><circle cx="5" cy="-1" r="1.6" fill="#8a4b33"/></g></g>'+
   '<path class="ob-costal" d="M123 20 C132 66 152 88 165 96 C178 88 198 66 207 20"/>'+
-  '<ellipse cx="165" cy="172" rx="4.5" ry="3" fill="color-mix(in srgb,#8a3356 70%,#f6d9c9)"/><path d="M137 248 Q165 258 193 248" fill="none" stroke="color-mix(in srgb,#8a3356 60%,#f6d9c9)" stroke-width="2.4" stroke-linecap="round"/>'+
+  '<ellipse cx="165" cy="172" rx="4.5" ry="3" fill="color-mix(in srgb,#8a4b33 70%,#f6d9c9)"/><path d="M137 248 Q165 258 193 248" fill="none" stroke="color-mix(in srgb,#8a4b33 60%,#f6d9c9)" stroke-width="2.4" stroke-linecap="round"/>'+
   '<g class="ob-lm"><g data-l="2"><line x1="170" y1="96" x2="246" y2="96"/><text x="250" y="100">Xifoides</text></g><g data-l="1"><line x1="170" y1="172" x2="246" y2="172"/><text x="250" y="176">Ombligo</text></g><g data-l="0"><line x1="198" y1="248" x2="246" y2="248"/><text x="250" y="252">Pubis</text></g></g>'+
   '<line class="ob-fl" x1="82" y1="200" x2="165" y2="200"/><circle class="ob-fd" cx="165" cy="200" r="4.5"/><text class="ob-fl-t" x="4" y="204">Fondo</text>'+
   '</svg>';
@@ -978,7 +978,7 @@ function wInvol(){
 
 /* ============ 6. Metotrexato ============ */
 function wMTX(){
- var C=card("mtx","¿Candidata a metotrexato?","Marca los datos de la paciente con ectópico no roto. El semáforo te dice si cumple y qué esquema toca.","#003257");
+ var C=card("mtx","¿Candidata a metotrexato?","Marca los datos de la paciente con ectópico no roto. El semáforo te dice si cumple y qué esquema toca.","#00573c");
  var res=mkRes();
  var sE=sw("Hemodinámicamente <b>estable</b>",{on:true,on_:calc}),sF=sw("<b>Desea fertilidad</b> futura",{on:true,on_:calc}),sS=sw("Puede llevar el <b>seguimiento</b> (paciente confiable)",{on:true,on_:calc}),sR=sw("Masa <b>no rota</b>",{on:true,on_:calc}),sC=sw("Hay <b>actividad cardiaca</b> embrionaria",{cls:"bad",on_:calc});
  var tam=num({label:"Tamaño de la masa (cm)",min:0,max:15,step:.1,value:1.8,on:calc}),hcg=num({label:"β-hCG (UI/L)",min:0,max:1000000,step:1,value:1800,on:calc});
@@ -1030,7 +1030,7 @@ function wRPM(){
  var C=card("rpm","¿Qué hago con esta RPM?","Mueve las semanas cumplidas. Recuerda: 24-34-37.","#b0336f");
  var res=mkRes();
  var zones=el("div",{style:"display:flex;border-radius:9px;overflow:hidden;height:16px;margin:0 0 3px","aria-hidden":"true"});
- [[4,"#c0392b"],[10,"#d98a1c"],[3,"#7b5ea7"],[5,"#1d647a"]].forEach(function(z){var d=el("i",{style:"flex:"+z[0]+";background:"+z[1]});zones.appendChild(d)});
+ [[4,"#c0392b"],[10,"#d98a1c"],[3,"#7b5ea7"],[5,"#1d7a4c"]].forEach(function(z){var d=el("i",{style:"flex:"+z[0]+";background:"+z[1]});zones.appendChild(d)});
  var mk=el("i",{style:"position:absolute;top:-4px;width:4px;height:24px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px var(--paper);transition:left .25s"});
  var wrap=el("div",{style:"position:relative"},[zones,mk]);
  var sCo=sw("Sospecha de <b>corioamnionitis</b> (fiebre, taquicardia, útero doloroso)",{cls:"bad",on_:function(){calc()}});
@@ -1051,7 +1051,7 @@ function wRPM(){
 
 /* ============ 9. Tocólisis ============ */
 function wToco(){
- var C=card("toco","Tocolítico, esteroides y magnesio: ¿qué toca?","Elige las semanas y marca si la paciente tiene alguna contraindicación. Los tocolíticos solo ganan 48 horas: tiempo para esteroides y traslado.","#003257");
+ var C=card("toco","Tocolítico, esteroides y magnesio: ¿qué toca?","Elige las semanas y marca si la paciente tiene alguna contraindicación. Los tocolíticos solo ganan 48 horas: tiempo para esteroides y traslado.","#00573c");
  var res=mkRes(),out=el("div");
  var cond=[["hipo","Hipotensión"],["card","Cardiopatía / falla cardiaca"],["taq","Taquicardia materna"],["dm","Diabetes descontrolada"],["asma","Asma"],["trom","Trombocitopenia"],["edema","Edema agudo pulmonar"],["rh","Insuficiencia renal o hepática"],["alerg","Alergia al fármaco"]].map(function(c){var s=sw(c[1],{cls:"bad",on_:calc});s.k=c[0];return s});
  var r=rng({label:"Semanas de gestación",min:20,max:37,value:30,fmt:function(v){return v+" SDG"},on:function(){calc()}});
@@ -1117,7 +1117,7 @@ function wDMG(){
 
 /* ============ Juego: aborto (V/F relámpago + ordena los pasos) ============ */
 function wJuego(){
- var C=card("juego","V o F relámpago y ordena los pasos","Dos retos con datos del subtema: ¿verdadero o falso? y ordena el manejo del aborto séptico.","#d91754");
+ var C=card("juego","V o F relámpago y ordena los pasos","Dos retos con datos del subtema: ¿verdadero o falso? y ordena el manejo del aborto séptico.","#d95f17");
  var VF=[
   [true,"En el aborto inevitable de **menos de 12 SDG** se puede hacer aborto médico, **AMEU** o **LUI** directamente.","Menos de 12 SDG: evacuar directo."],
   [false,"A las **14 SDG** el aborto inevitable se evacúa directo con legrado, sin madurar el cuello.","De 12 a 20 SDG se **induce** con prostaglandinas (misoprostol 200 a 800 µg), se espera la expulsión y después AMEU o LUI."],
@@ -1248,8 +1248,8 @@ function hero(){var av=document.querySelector(".hgrid>.avance");if(!av||document
 function iconos(){$$(document,".parc").forEach(function(p){var pn=p.querySelector(".pn"),P=PARC[+p.dataset.p];if(!pn||!P||pn.querySelector("svg"))return;
   pn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[P.k]+'</svg>'});
  $$(document,".mparc,.toc .tparc").forEach(function(m){var P=PARC[+m.dataset.p];if(P&&!m.style.getPropertyValue("--ob-pc"))m.style.setProperty("--ob-pc","var("+P.c+")")})}
-var PAL=[["#c0476f","#ef8db5"],["#6a4c9c","#b9a2e6"],["#1e477a","#6fa1d0"],["#c21f4c","#f26b8f"],["#2f6db0","#8ab8ef"],["#a8325e","#f08ab8"],["#8e3a8a","#dba0d8"],["#1e4e6a","#62a7c7"],
- ["#b8452f","#f39a84"],["#5b54a8","#aaa4ee"],["#a02d57","#e87c9e"],["#17808a","#6fd0d8"],["#c03f8c","#f59cc8"],["#3f7d3a","#93d18c"],["#9a6200","#ebc066"],["#7a3b6c","#d7a0c8"]];
+var PAL=[["#c0476f","#ef8db5"],["#6a4c9c","#b9a2e6"],["#1e7a6a","#6fd0b8"],["#c2611f","#f2a36b"],["#2f6db0","#8ab8ef"],["#a8325e","#f08ab8"],["#8e3a8a","#dba0d8"],["#1e6a4e","#62c79d"],
+ ["#b8452f","#f39a84"],["#5b54a8","#aaa4ee"],["#a0522d","#e8a47c"],["#17808a","#6fd0d8"],["#c03f8c","#f59cc8"],["#3f7d3a","#93d18c"],["#9a6200","#ebc066"],["#7a3b6c","#d7a0c8"]];
 function paleta(){$$(document,".tema,.mc").forEach(function(a){var i=+a.dataset.i;if(isNaN(i)||a.__ob)return;a.__ob=1;var c=PAL[i%PAL.length];a.style.setProperty("--tc",c[0]);a.style.setProperty("--tcd",c[1])})}
 var q=0;function sched(){if(q)return;q=requestAnimationFrame(function(){q=0;scan();iconos();upRoute()})}
 function init(){hero();paleta();iconos();scan();
@@ -1330,7 +1330,7 @@ document.title=GUIA.title;
 $("#kick").textContent=GUIA.kicker;$("#ttl").textContent=GUIA.title;$("#lede").textContent=GUIA.desc;
 $("#stats").innerHTML=[[T.length,"Temas"],[T.reduce((n,t)=>n+t.subs.filter(s=>s.t).length,0),"Subtemas"],[allC.length,"Tarjetas"],[allQ.length,"Preguntas"]].map(([n,l])=>`<div><small>${l}</small><b>${n}</b></div>`).join("");
 $("#brand").textContent=GUIA.title;
-const PAL=[["#c20c53","#fb5a98"],["#6d28d9","#b69cff"],["#0f766e","#4fd1c0"],["#b40934","#f2b14c"],["#be123c","#ff7c98"],["#1d4ed8","#7aa7ff"],["#15803d","#6edb8f"],["#a21caf","#ec8cf6"],["#0e7490","#5cc9e6"],["#9a124d","#ff6ea0"],["#4d7c0f","#a7d65a"],["#7c3aed","#c4a8ff"]];
+const PAL=[["#c2410c","#fb8a5a"],["#6d28d9","#b69cff"],["#0f766e","#4fd1c0"],["#b45309","#f2b14c"],["#be123c","#ff7c98"],["#1d4ed8","#7aa7ff"],["#15803d","#6edb8f"],["#a21caf","#ec8cf6"],["#0e7490","#5cc9e6"],["#9a3412","#ff9f6e"],["#4d7c0f","#a7d65a"],["#7c3aed","#c4a8ff"]];
 const tcol=i=>`--tc:${PAL[i%PAL.length][0]};--tcd:${PAL[i%PAL.length][1]}`;
 if(GUIA.nota){$("#nota").hidden=false;$("#nota").innerHTML=GUIA.nota}
 $("#foot").innerHTML=`Repositorio de Marcos David Reinah Guzmán · Médico Cirujano · ${esc(GUIA.kicker)}. <span class="dag">†</span> = dato agregado para completar el tema.`;

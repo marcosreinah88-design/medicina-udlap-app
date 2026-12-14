@@ -7,7 +7,7 @@
 :root{
   --bg:#f6f4f8; --surface:#ffffff; --surface-2:#f0ecf4; --fg:#1d1824; --muted:#5d5469; --line:#e0d8e7;
   --hema:#4b2c7a; --eosin:#c2366b; --eosin-soft:#fbe8f0; --hema-soft:#ede6f7;
-  --ok:#1f647a; --ok-soft:#e3f4ea; --bad:#b3261e; --bad-soft:#fbe9e7;
+  --ok:#1f7a4d; --ok-soft:#e3f4ea; --bad:#b3261e; --bad-soft:#fbe9e7;
   --shadow:0 1px 2px rgba(40,20,60,.06),0 6px 20px rgba(40,20,60,.07);
   --t:#4b2c7a; --t-soft:#ede6f7;
   --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
@@ -17,26 +17,26 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#141019; --surface:#1d1825; --surface-2:#271f31; --fg:#ece6f2; --muted:#aa9fb8; --line:#372d43;
   --hema:#bba3e8; --eosin:#f283ab; --eosin-soft:#3a1d2b; --hema-soft:#2b2240;
-  --ok:#6fbfd3; --ok-soft:#163225; --bad:#f39a90; --bad-soft:#3a1d1a; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}}
+  --ok:#6fd39e; --ok-soft:#163225; --bad:#f39a90; --bad-soft:#3a1d1a; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141019; --surface:#1d1825; --surface-2:#271f31; --fg:#ece6f2; --muted:#aa9fb8; --line:#372d43;
   --hema:#bba3e8; --eosin:#f283ab; --eosin-soft:#3a1d2b; --hema-soft:#2b2240;
-  --ok:#6fbfd3; --ok-soft:#163225; --bad:#f39a90; --bad-soft:#3a1d1a; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}
+  --ok:#6fd39e; --ok-soft:#163225; --bad:#f39a90; --bad-soft:#3a1d1a; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}
 /* Tono por tema */
 [data-topic="hemorroides"]{--t:#7a3fb0;--t-soft:color-mix(in srgb,#7a3fb0 13%,var(--surface))}
 [data-topic="fisura"]{--t:#c2366b;--t-soft:color-mix(in srgb,#c2366b 12%,var(--surface))}
-[data-topic="fistula"]{--t:#b52a5d;--t-soft:color-mix(in srgb,#b52a5d 13%,var(--surface))}
+[data-topic="fistula"]{--t:#b5562a;--t-soft:color-mix(in srgb,#b5562a 13%,var(--surface))}
 [data-topic="stda"]{--t:#a3263a;--t-soft:color-mix(in srgb,#a3263a 12%,var(--surface))}
 [data-topic="testiculo"]{--t:#2f6aa8;--t-soft:color-mix(in srgb,#2f6aa8 13%,var(--surface))}
-[data-topic="pene"]{--t:#2e657d;--t-soft:color-mix(in srgb,#2e657d 13%,var(--surface))}
-:root[data-theme="dark"] [data-topic="pene"]{--t:#7fbed1}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-topic="pene"]{--t:#7fbed1}}
+[data-topic="pene"]{--t:#2e7d5b;--t-soft:color-mix(in srgb,#2e7d5b 13%,var(--surface))}
+:root[data-theme="dark"] [data-topic="pene"]{--t:#7fd1a8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-topic="pene"]{--t:#7fd1a8}}
 [data-topic="pilonidal"]{--t:#8a6a12;--t-soft:color-mix(in srgb,#8a6a12 13%,var(--surface))}
 :root[data-theme="dark"] [data-topic="pilonidal"]{--t:#e3c46a}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-topic="pilonidal"]{--t:#e3c46a}}
 [data-topic="atlas"],[data-topic="repaso"],[data-topic="inicio"]{--t:var(--hema);--t-soft:var(--hema-soft)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-topic="hemorroides"]{--t:#c49bf0}:root:not([data-theme="light"]) [data-topic="fisura"]{--t:#f283ab}:root:not([data-theme="light"]) [data-topic="fistula"]{--t:#f0729a}:root:not([data-theme="light"]) [data-topic="stda"]{--t:#f28a96}:root:not([data-theme="light"]) [data-topic="testiculo"]{--t:#86b6ec}}
-:root[data-theme="dark"] [data-topic="hemorroides"]{--t:#c49bf0}:root[data-theme="dark"] [data-topic="fisura"]{--t:#f283ab}:root[data-theme="dark"] [data-topic="fistula"]{--t:#f0729a}:root[data-theme="dark"] [data-topic="stda"]{--t:#f28a96}:root[data-theme="dark"] [data-topic="testiculo"]{--t:#86b6ec}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-topic="hemorroides"]{--t:#c49bf0}:root:not([data-theme="light"]) [data-topic="fisura"]{--t:#f283ab}:root:not([data-theme="light"]) [data-topic="fistula"]{--t:#f0a072}:root:not([data-theme="light"]) [data-topic="stda"]{--t:#f28a96}:root:not([data-theme="light"]) [data-topic="testiculo"]{--t:#86b6ec}}
+:root[data-theme="dark"] [data-topic="hemorroides"]{--t:#c49bf0}:root[data-theme="dark"] [data-topic="fisura"]{--t:#f283ab}:root[data-theme="dark"] [data-topic="fistula"]{--t:#f0a072}:root[data-theme="dark"] [data-topic="stda"]{--t:#f28a96}:root[data-theme="dark"] [data-topic="testiculo"]{--t:#86b6ec}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:16px/1.58 var(--body);margin:0}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}

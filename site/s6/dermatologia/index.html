@@ -7,17 +7,17 @@
 :root{
   --bg:#f5f3ee; --paper:#fff; --sunk:#ece8df; --ink:#17201c; --muted:#5d6762; --line:#ddd7cb;
   --c:#b4533c; --c-soft:color-mix(in srgb,var(--c) 11%,var(--paper)); --c-ink:color-mix(in srgb,var(--c) 82%,#000);
-  --hy:#f22166; --hy-soft:#fff1e8; --cl:#003257; --cl-soft:#e6f2ec; --ok:#1d647a; --bad:#b3261e;
+  --hy:#f26b21; --hy-soft:#fff1e8; --cl:#00573c; --cl-soft:#e6f2ec; --ok:#1d7a4c; --bad:#b3261e;
   --f-d:"Newsreader",Georgia,serif; --f-b:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --f-m:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f1412; --paper:#171e1b; --sunk:#1f2824; --ink:#e7eeea; --muted:#9daba4; --line:#2b3732;
   --c-soft:color-mix(in srgb,var(--c) 22%,var(--paper)); --c-ink:color-mix(in srgb,var(--c) 45%,#fff);
-  --hy-soft:#3a2418; --cl:#7fc0d3; --cl-soft:#16302a; --ok:#6fc1d3; --bad:#ff8a80; color-scheme:dark}}
+  --hy-soft:#3a2418; --cl:#7fd3a8; --cl-soft:#16302a; --ok:#6fd39c; --bad:#ff8a80; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1412; --paper:#171e1b; --sunk:#1f2824; --ink:#e7eeea; --muted:#9daba4; --line:#2b3732;
   --c-soft:color-mix(in srgb,var(--c) 22%,var(--paper)); --c-ink:color-mix(in srgb,var(--c) 45%,#fff);
-  --hy-soft:#3a2418; --cl:#7fc0d3; --cl-soft:#16302a; --ok:#6fc1d3; --bad:#ff8a80; color-scheme:dark}
+  --hy-soft:#3a2418; --cl:#7fd3a8; --cl-soft:#16302a; --ok:#6fd39c; --bad:#ff8a80; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:70px}
@@ -388,21 +388,21 @@ nav.tabs .pl-all:hover,.pl-t:hover{border-color:var(--c)}
 <link rel="stylesheet" href="../../fonts/gd3a0505237.css">
 <style>
 :root{--bg:#F7F3F0;--paper:#fff;--sunk:#EFE8E3;--ink:#241A16;--muted:#6B5B54;--line:#E5D9D2;
-  --c:#A8473A;--c-soft:color-mix(in srgb,var(--c) 9%,var(--paper));--c-ink:#8C3427;--hy:#d01e56;--hy-soft:#FDF0E6;--cl:#003257;--cl-soft:#E4F0EA;
-  --mark:#FBE3C7;--p1:#c81e59;--p1s:#FBEBDF;--p2:#003257;--p2s:#E2EFE8;
+  --c:#A8473A;--c-soft:color-mix(in srgb,var(--c) 9%,var(--paper));--c-ink:#8C3427;--hy:#D0601E;--hy-soft:#FDF0E6;--cl:#00573C;--cl-soft:#E4F0EA;
+  --mark:#FBE3C7;--p1:#C8571E;--p1s:#FBEBDF;--p2:#00573C;--p2s:#E2EFE8;
   --f-d:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;--f-b:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;--f-m:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13100F;--paper:#1C1715;--sunk:#251E1B;--ink:#F2E9E4;--muted:#B5A39B;--line:#382D29;
-  --c:#E89383;--c-soft:color-mix(in srgb,var(--c) 14%,var(--paper));--c-ink:#F4B4A6;--hy:#f55c87;--hy-soft:#38231A;--cl:#7fc0d3;--cl-soft:#15302A;--mark:#5A3F1E;
-  --p1:#f25e87;--p1s:#33221A;--p2:#6fb9cf;--p2s:#142C23}}
+  --c:#E89383;--c-soft:color-mix(in srgb,var(--c) 14%,var(--paper));--c-ink:#F4B4A6;--hy:#F59A5C;--hy-soft:#38231A;--cl:#7FD3A8;--cl-soft:#15302A;--mark:#5A3F1E;
+  --p1:#F29A5E;--p1s:#33221A;--p2:#6FCF9F;--p2s:#142C23}}
 :root[data-theme="dark"]{--bg:#13100F;--paper:#1C1715;--sunk:#251E1B;--ink:#F2E9E4;--muted:#B5A39B;--line:#382D29;
-  --c:#E89383;--c-soft:color-mix(in srgb,var(--c) 14%,var(--paper));--c-ink:#F4B4A6;--hy:#f55c87;--hy-soft:#38231A;--cl:#7fc0d3;--cl-soft:#15302A;--mark:#5A3F1E;
-  --p1:#f25e87;--p1s:#33221A;--p2:#6fb9cf;--p2s:#142C23}
+  --c:#E89383;--c-soft:color-mix(in srgb,var(--c) 14%,var(--paper));--c-ink:#F4B4A6;--hy:#F59A5C;--hy-soft:#38231A;--cl:#7FD3A8;--cl-soft:#15302A;--mark:#5A3F1E;
+  --p1:#F29A5E;--p1s:#33221A;--p2:#6FCF9F;--p2s:#142C23}
 body{background:var(--bg);font-size:17px;line-height:1.55}
 h1,h2,h3,h4{text-wrap:balance}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 .12em}
 
 /* color propio de cada tema (como los números de colores de Gastro); va por data-i para no depender del orden */
-.mc[data-i="0"],.tema[data-i="0"],.tg[data-i="0"]{--tc:#c22b67!important;--tcd:#f06a9d!important}
+.mc[data-i="0"],.tema[data-i="0"],.tg[data-i="0"]{--tc:#C2562B!important;--tcd:#F0936A!important}
 .mc[data-i="1"],.tema[data-i="1"],.tg[data-i="1"]{--tc:#7C4A9E!important;--tcd:#C39BE0!important}
 .mc[data-i="2"],.tema[data-i="2"],.tg[data-i="2"]{--tc:#B0365A!important;--tcd:#F08BAA!important}
 .mc[data-i="3"],.tema[data-i="3"],.tg[data-i="3"]{--tc:#1D6F86!important;--tcd:#74C3D8!important}
@@ -410,11 +410,11 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 .12em}
 .mc[data-i="5"],.tema[data-i="5"],.tg[data-i="5"]{--tc:#3D7A36!important;--tcd:#8ACB7F!important}
 .mc[data-i="6"],.tema[data-i="6"],.tg[data-i="6"]{--tc:#6E5A1F!important;--tcd:#CDB571!important}
 .mc[data-i="7"],.tema[data-i="7"],.tg[data-i="7"]{--tc:#B2342C!important;--tcd:#F08A80!important}
-.mc[data-i="8"],.tema[data-i="8"],.tg[data-i="8"]{--tc:#8a2e50!important;--tcd:#e07e9f!important}
+.mc[data-i="8"],.tema[data-i="8"],.tg[data-i="8"]{--tc:#8A4B2E!important;--tcd:#E0A07E!important}
 .mc[data-i="9"],.tema[data-i="9"],.tg[data-i="9"]{--tc:#2B66B0!important;--tcd:#8AB6EE!important}
-.mc[data-i="10"],.tema[data-i="10"],.tg[data-i="10"]{--tc:#c42a5c!important;--tcd:#f36c94!important}
+.mc[data-i="10"],.tema[data-i="10"],.tg[data-i="10"]{--tc:#C4612A!important;--tcd:#F3A06C!important}
 .mc[data-i="11"],.tema[data-i="11"],.tg[data-i="11"]{--tc:#5A4CB0!important;--tcd:#A9A0F0!important}
-.mc[data-i="12"],.tema[data-i="12"],.tg[data-i="12"]{--tc:#1b4a7d!important;--tcd:#6da1d0!important}
+.mc[data-i="12"],.tema[data-i="12"],.tg[data-i="12"]{--tc:#1B7D68!important;--tcd:#6DD0B6!important}
 .mc[data-i="13"],.tema[data-i="13"],.tg[data-i="13"]{--tc:#A23E7A!important;--tcd:#EC92C6!important}
 .mc[data-i="14"],.tema[data-i="14"],.tg[data-i="14"]{--tc:#B8452F!important;--tcd:#F29A84!important}
 .mc[data-i="15"],.tema[data-i="15"],.tg[data-i="15"]{--tc:#C0446A!important;--tcd:#F59AB5!important}
@@ -599,9 +599,9 @@ document.addEventListener("DOMContentLoaded",function(){
   ["urticaria|prurigo","Ronchas y comezón"],["dermatitis","Eccemas"],["polimorfo|farmaco","Reacciones a infecciones y fármacos"],
   ["eritematoesc|psoriasis","Pápulo-escamosas"],["acné|rosácea","Unidad pilosebácea"],["cáncer","Tumores"]];
  /* estaciones del mapa de la piel, de la superficie a lo profundo */
- var S=[["Superficie","La piel y sus lesiones","anatom|lesiones|describir","#c22b67"],["Capa córnea","Hongos, virus y parásitos","micosis|verruga|ectopar","#9C7310"],
+ var S=[["Superficie","La piel y sus lesiones","anatom|lesiones|describir","#C2562B"],["Capa córnea","Hongos, virus y parásitos","micosis|verruga|ectopar","#9C7310"],
   ["Epidermis","Eccemas y escamas","dermatitis|eritematoesc|psoriasis","#2B66B0"],["Capa basal","Cáncer de piel","cáncer","#3F4A63"],
-  ["Dermis","Ronchas y reacciones","reaccion|urticaria|prurigo|polimorfo|farmaco","#B0365A"],["Folículo","Acné y rosácea","acné|rosácea","#1b4a7d"]];
+  ["Dermis","Ronchas y reacciones","reaccion|urticaria|prurigo|polimorfo|farmaco","#B0365A"],["Folículo","Acné y rosácea","acné|rosácea","#1B7D68"]];
  function low(t){return (t||"").toLowerCase()}
  function ic(t){t=low(t);for(var i=0;i<K.length;i++)if(t.indexOf(K[i][0])>=0)return I[K[i][1]];return I.capas}
  function svg(p,w){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||1.6)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
@@ -634,22 +634,22 @@ document.addEventListener("DOMContentLoaded",function(){
   var m=document.createElement("aside");m.className="dz-map";m.setAttribute("aria-label","Mapa de la piel: temas por capa");
   var g='<svg viewBox="0 0 112 360" aria-hidden="true">'+
    '<defs><linearGradient id="dzE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe3d2"/><stop offset="1" stop-color="#f2c4a8"/></linearGradient>'+
-   '<linearGradient id="dzD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eeb29a"/><stop offset="1" stop-color="#e383ae"/></linearGradient>'+
+   '<linearGradient id="dzD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eeb29a"/><stop offset="1" stop-color="#e39a83"/></linearGradient>'+
    '<linearGradient id="dzH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe8bb"/><stop offset="1" stop-color="#f2d394"/></linearGradient>'+
    '<clipPath id="dzC"><rect x="6" y="14" width="74" height="342" rx="12"/></clipPath></defs>'+
    '<g clip-path="url(#dzC)">'+
    '<rect x="6" y="14" width="74" height="104" fill="#f7dcc6"/>'+
-   '<g stroke="#d992a7" stroke-width="1" fill="none" opacity=".9"><path d="M6 34h74M6 50h74M6 66h74M6 82h74M6 98h74" stroke-dasharray="9 4"/></g>'+
+   '<g stroke="#d9ae92" stroke-width="1" fill="none" opacity=".9"><path d="M6 34h74M6 50h74M6 66h74M6 82h74M6 98h74" stroke-dasharray="9 4"/></g>'+
    '<rect x="6" y="118" width="74" height="116" fill="url(#dzE)"/>'+
    '<g fill="#e7a98c" opacity=".55"><circle cx="16" cy="134" r="4"/><circle cx="30" cy="140" r="4"/><circle cx="46" cy="132" r="4"/><circle cx="62" cy="142" r="4"/><circle cx="74" cy="132" r="4"/><circle cx="22" cy="160" r="4"/><circle cx="40" cy="166" r="4"/><circle cx="56" cy="158" r="4"/><circle cx="72" cy="168" r="4"/></g>'+
    '<path d="M6 214 Q14 200 22 214 T38 214 T54 214 T70 214 T86 214 V360 H6Z" fill="url(#dzD)"/>'+
-   '<g fill="#6b2641"><circle cx="14" cy="205" r="2.3"/><circle cx="30" cy="209" r="2.3"/><circle cx="62" cy="209" r="2.3"/><circle cx="76" cy="205" r="2"/></g>'+
+   '<g fill="#6b3a26"><circle cx="14" cy="205" r="2.3"/><circle cx="30" cy="209" r="2.3"/><circle cx="62" cy="209" r="2.3"/><circle cx="76" cy="205" r="2"/></g>'+
    '<path d="M8 252 C26 244 40 262 60 252 S80 248 82 252" fill="none" stroke="#c0392b" stroke-width="2.2" opacity=".8"/>'+
    '<path d="M8 258 C26 252 42 268 60 258 S80 256 82 258" fill="none" stroke="#4a6fa5" stroke-width="2" opacity=".75"/>'+
    '<rect x="6" y="300" width="74" height="60" fill="url(#dzH)"/>'+
    '<g fill="#fff3d8" stroke="#e1b873" stroke-width=".9"><circle cx="16" cy="318" r="9"/><circle cx="34" cy="336" r="10"/><circle cx="14" cy="346" r="8"/><circle cx="66" cy="324" r="9"/><circle cx="72" cy="346" r="8"/><circle cx="52" cy="350" r="7"/></g>'+
    '<path d="M40 14 C39 120 38 220 38 318 Q38 330 46 330 Q54 330 54 318 C54 220 53 120 50 14Z" fill="#f8d6c0" stroke="#a9644c" stroke-width="1.1"/>'+
-   '<ellipse cx="46" cy="324" rx="7" ry="6.5" fill="#c96e90" stroke="#8a3356"/>'+
+   '<ellipse cx="46" cy="324" rx="7" ry="6.5" fill="#c98a6e" stroke="#8a4b33"/>'+
    '<path d="M54 262 q12 -4 15 5 q3 10 -8 11 q-7 1 -7 -4" fill="#f6d77f" stroke="#c99a2e" stroke-width="1"/>'+
    '</g>'+
    '<rect x="6" y="14" width="74" height="342" rx="12" fill="none" stroke="#e0c7b8"/>'+
@@ -762,7 +762,7 @@ document.title=GUIA.title;
 $("#kick").textContent=GUIA.kicker;$("#ttl").textContent=GUIA.title;$("#lede").textContent=GUIA.desc;
 $("#stats").innerHTML=[[T.length,"Temas"],[T.reduce((n,t)=>n+t.subs.filter(s=>s.t).length,0),"Subtemas"],[allC.length,"Tarjetas"],[allQ.length,"Preguntas"]].map(([n,l])=>`<div><small>${l}</small><b>${n}</b></div>`).join("");
 $("#brand").textContent=GUIA.title;
-const PAL=[["#c20c53","#fb5a98"],["#6d28d9","#b69cff"],["#0f766e","#4fd1c0"],["#b40934","#f2b14c"],["#be123c","#ff7c98"],["#1d4ed8","#7aa7ff"],["#15803d","#6edb8f"],["#a21caf","#ec8cf6"],["#0e7490","#5cc9e6"],["#9a124d","#ff6ea0"],["#4d7c0f","#a7d65a"],["#7c3aed","#c4a8ff"]];
+const PAL=[["#c2410c","#fb8a5a"],["#6d28d9","#b69cff"],["#0f766e","#4fd1c0"],["#b45309","#f2b14c"],["#be123c","#ff7c98"],["#1d4ed8","#7aa7ff"],["#15803d","#6edb8f"],["#a21caf","#ec8cf6"],["#0e7490","#5cc9e6"],["#9a3412","#ff9f6e"],["#4d7c0f","#a7d65a"],["#7c3aed","#c4a8ff"]];
 const tcol=i=>`--tc:${PAL[i%PAL.length][0]};--tcd:${PAL[i%PAL.length][1]}`;
 if(GUIA.nota){$("#nota").hidden=false;$("#nota").innerHTML=GUIA.nota}
 $("#foot").innerHTML=`Repositorio de Marcos David Reinah Guzmán · Médico Cirujano · ${esc(GUIA.kicker)}. <span class="dag">†</span> = dato agregado para completar el tema.`;

@@ -7,20 +7,20 @@
 /* Layout: monitor de cabecera. Barra superior tipo monitor de signos vitales, índice lateral fijo, temas apilados a la derecha. */
 :root{
   --bg:#eef2f4; --panel:#ffffff; --sunk:#e2e8ec; --ink:#121a20; --muted:#52616b; --line:#cbd5dc;
-  --accent:#0f4c7a; --accent-soft:#d9f0e6; --film:#06100d; --film-ink:#e6edf1;
-  --good:#1d667a; --good-soft:#dcf1e5; --bad:#b3261e; --bad-soft:#f8dedb;
+  --accent:#0f7a5a; --accent-soft:#d9f0e6; --film:#06100d; --film-ink:#e6edf1;
+  --good:#1d7a4a; --good-soft:#dcf1e5; --bad:#b3261e; --bad-soft:#f8dedb;
   --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0b1014; --panel:#121a20; --sunk:#0f161b; --ink:#dfe7ec; --muted:#93a3ae; --line:#24323b;
-  --accent:#4fb0e0; --accent-soft:#10291f; --film:#030807; --film-ink:#e6edf1;
-  --good:#5fbdd3; --good-soft:#12291d; --bad:#ff8a80; --bad-soft:#2e1513; color-scheme:dark}}
+  --accent:#4fe0a6; --accent-soft:#10291f; --film:#030807; --film-ink:#e6edf1;
+  --good:#5fd394; --good-soft:#12291d; --bad:#ff8a80; --bad-soft:#2e1513; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0b1014; --panel:#121a20; --sunk:#0f161b; --ink:#dfe7ec; --muted:#93a3ae; --line:#24323b;
-  --accent:#4fb0e0; --accent-soft:#10291f; --film:#030807; --film-ink:#e6edf1;
-  --good:#5fbdd3; --good-soft:#12291d; --bad:#ff8a80; --bad-soft:#2e1513; color-scheme:dark}
+  --accent:#4fe0a6; --accent-soft:#10291f; --film:#030807; --film-ink:#e6edf1;
+  --good:#5fd394; --good-soft:#12291d; --bad:#ff8a80; --bad-soft:#2e1513; color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -33,24 +33,24 @@ button{font:inherit;color:inherit}
 .top-in{max-width:1180px;margin:0 auto;display:grid;gap:14px}
 .brand{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
 .brand h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,44px);line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
-.brand h1 span{color:#4fb0e0}
+.brand h1 span{color:#4fe0a6}
 .overlay{font-family:var(--mono);font-size:11.5px;color:#9fb0bb;line-height:1.5;text-align:right}
-.overlay b{color:#4fb0e0;font-weight:500}
+.overlay b{color:#4fe0a6;font-weight:500}
 .mon{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:stretch}
 @media (max-width:640px){.mon{grid-template-columns:minmax(0,1fr)}}
 .ecg{height:64px;border:1px solid #13261f;border-radius:4px;background:repeating-linear-gradient(90deg,transparent 0 19px,#0d1d17 19px 20px),repeating-linear-gradient(0deg,transparent 0 15px,#0d1d17 15px 16px);overflow:hidden}
 .ecg svg{display:block;width:100%;height:100%}
-.ecg path{fill:none;stroke:#4fb0e0;stroke-width:2;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:trace 3.2s linear infinite}
+.ecg path{fill:none;stroke:#4fe0a6;stroke-width:2;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:trace 3.2s linear infinite}
 @keyframes trace{to{stroke-dashoffset:0}}
 .vit{display:grid;grid-template-columns:repeat(5,auto);gap:4px 14px;font-family:var(--mono)}
 @media (max-width:640px){.vit{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .vit div{display:grid;line-height:1.05}
 .vit small{font-size:10px;color:#7d8f99;letter-spacing:.05em}
 .vit b{font-size:clamp(17px,4vw,24px);font-weight:500;white-space:nowrap}
-.v-fc{color:#4fb0e0}.v-pa{color:#ff6b6b}.v-sp{color:#5cc8ff}.v-fr{color:#f3f3f3}.v-t{color:#f0b03c}
+.v-fc{color:#4fe0a6}.v-pa{color:#ff6b6b}.v-sp{color:#5cc8ff}.v-fr{color:#f3f3f3}.v-t{color:#f0b03c}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .tab{background:none;border:0;border-bottom:3px solid transparent;color:#9fb0bb;padding:10px 14px;font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
-.tab[aria-selected="true"]{color:#fff;border-color:#4fb0e0}
+.tab[aria-selected="true"]{color:#fff;border-color:#4fe0a6}
 .tab:hover{color:#fff}
 
 /* Contenedor */

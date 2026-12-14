@@ -7,17 +7,17 @@
 :root{
   --bg:#f5f3ee; --paper:#fff; --sunk:#ece8df; --ink:#17201c; --muted:#5d6762; --line:#ddd7cb;
   --c:#c0392b; --c-soft:color-mix(in srgb,var(--c) 11%,var(--paper)); --c-ink:color-mix(in srgb,var(--c) 82%,#000);
-  --hy:#f26b21; --hy-soft:#fff1e8; --cl:#00573c; --cl-soft:#e6f2ec; --ok:#1d7a4c; --bad:#b3261e;
+  --hy:#f22166; --hy-soft:#fff1e8; --cl:#003257; --cl-soft:#e6f2ec; --ok:#1d647a; --bad:#b3261e;
   --f-d:"Newsreader",Georgia,serif; --f-b:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --f-m:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f1412; --paper:#171e1b; --sunk:#1f2824; --ink:#e7eeea; --muted:#9daba4; --line:#2b3732;
   --c-soft:color-mix(in srgb,var(--c) 22%,var(--paper)); --c-ink:color-mix(in srgb,var(--c) 45%,#fff);
-  --hy-soft:#3a2418; --cl:#7fd3a8; --cl-soft:#16302a; --ok:#6fd39c; --bad:#ff8a80; color-scheme:dark}}
+  --hy-soft:#3a2418; --cl:#7fc0d3; --cl-soft:#16302a; --ok:#6fc1d3; --bad:#ff8a80; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1412; --paper:#171e1b; --sunk:#1f2824; --ink:#e7eeea; --muted:#9daba4; --line:#2b3732;
   --c-soft:color-mix(in srgb,var(--c) 22%,var(--paper)); --c-ink:color-mix(in srgb,var(--c) 45%,#fff);
-  --hy-soft:#3a2418; --cl:#7fd3a8; --cl-soft:#16302a; --ok:#6fd39c; --bad:#ff8a80; color-scheme:dark}
+  --hy-soft:#3a2418; --cl:#7fc0d3; --cl-soft:#16302a; --ok:#6fc1d3; --bad:#ff8a80; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:70px}
@@ -389,20 +389,20 @@ nav.tabs .pl-all:hover,.pl-t:hover{border-color:var(--c)}
 <style>
 :root{--c:#c0392b;--cd-lila:#8c4f45;--cd-info:#2f6db0;--cd-warn:#9a6200;--cd-skin:#f6d9c9;--cd-skin2:#efc3ac;
   --bg:#f6f2f1;--paper:#fff;--sunk:#efe7e6;--ink:#22181c;--muted:#66575d;--line:#e3d7d8;
-  --hy:#e0621c;--hy-soft:#fdeee4;--cl:#1e6a4e;--cl-soft:#e3f1ea;--ok:#1f7a45;--bad:#b3261e;
+  --hy:#e01c5c;--hy-soft:#fdeee4;--cl:#1e4e6a;--cl-soft:#e3f1ea;--ok:#1f6c7a;--bad:#b3261e;
   --c-soft:color-mix(in srgb,var(--c) 9%,var(--paper));--c-ink:color-mix(in srgb,var(--c) 80%,#000);
   --f-d:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;--f-b:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;--f-m:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
-  --cd-p0:#c0392b;--cd-p1:#1e6a4e;--cd-p2:#c2611f;--cd-p3:#2f6db0;--cd-p4:#6a4c9c;
+  --cd-p0:#c0392b;--cd-p1:#1e4e6a;--cd-p2:#c21f4c;--cd-p3:#2f6db0;--cd-p4:#6a4c9c;
   --cd-sh:0 1px 2px rgba(40,20,28,.06),0 6px 18px -10px rgba(40,20,28,.2)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c:#f08a7e;--bg:#141012;--paper:#1d171a;--sunk:#271f23;--ink:#f1e8eb;--muted:#b6a6ad;--line:#3a2e33;
-  --cd-lila:#d9a196;--cd-info:#8ab8ef;--cd-warn:#ebc066;--cd-skin:#e9c5b2;--cd-skin2:#d9a98f;
-  --hy:#ff9a66;--hy-soft:#3a2117;--cl:#62c79d;--cl-soft:#16302a;--ok:#6bd39a;--bad:#f2988f;
-  --cd-p0:#f08a7e;--cd-p1:#62c79d;--cd-p2:#f2a36b;--cd-p3:#8ab8ef;--cd-p4:#b9a2e6;--cd-sh:0 1px 0 rgba(255,255,255,.03);
+  --cd-lila:#d9a196;--cd-info:#8ab8ef;--cd-warn:#ebc066;--cd-skin:#e9c5b2;--cd-skin2:#d98fa8;
+  --hy:#ff669b;--hy-soft:#3a2117;--cl:#62a7c7;--cl-soft:#16302a;--ok:#6bc0d3;--bad:#f2988f;
+  --cd-p0:#f08a7e;--cd-p1:#62a7c7;--cd-p2:#f26b8f;--cd-p3:#8ab8ef;--cd-p4:#b9a2e6;--cd-sh:0 1px 0 rgba(255,255,255,.03);
   --c-soft:color-mix(in srgb,var(--c) 16%,var(--paper));--c-ink:#f7bdb5}}
 :root[data-theme="dark"]{--c:#f08a7e;--bg:#141012;--paper:#1d171a;--sunk:#271f23;--ink:#f1e8eb;--muted:#b6a6ad;--line:#3a2e33;
-  --cd-lila:#d9a196;--cd-info:#8ab8ef;--cd-warn:#ebc066;--cd-skin:#e9c5b2;--cd-skin2:#d9a98f;
-  --hy:#ff9a66;--hy-soft:#3a2117;--cl:#62c79d;--cl-soft:#16302a;--ok:#6bd39a;--bad:#f2988f;
-  --cd-p0:#f08a7e;--cd-p1:#62c79d;--cd-p2:#f2a36b;--cd-p3:#8ab8ef;--cd-p4:#b9a2e6;--cd-sh:0 1px 0 rgba(255,255,255,.03);
+  --cd-lila:#d9a196;--cd-info:#8ab8ef;--cd-warn:#ebc066;--cd-skin:#e9c5b2;--cd-skin2:#d98fa8;
+  --hy:#ff669b;--hy-soft:#3a2117;--cl:#62a7c7;--cl-soft:#16302a;--ok:#6bc0d3;--bad:#f2988f;
+  --cd-p0:#f08a7e;--cd-p1:#62a7c7;--cd-p2:#f26b8f;--cd-p3:#8ab8ef;--cd-p4:#b9a2e6;--cd-sh:0 1px 0 rgba(255,255,255,.03);
   --c-soft:color-mix(in srgb,var(--c) 16%,var(--paper));--c-ink:#f7bdb5}
 body{background:var(--bg);font-size:17px;line-height:1.55}
 h1,h2,h3,h4{font-family:var(--f-d)}
@@ -598,11 +598,11 @@ input.cd-rng::-moz-range-thumb{width:20px;height:20px;border-radius:50% 50% 50% 
 .cd-side{display:flex;flex-direction:column;gap:12px;min-width:0}
 .cd-mon{margin:0;background:#17120f;border:1px solid #2c221d;border-radius:16px;padding:10px 12px 8px;box-shadow:var(--cd-sh);color:#f3e6dc}
 .cd-mon .mtop{display:flex;justify-content:space-between;align-items:baseline;font:600 10.5px var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:#b9a497}
-.cd-mon .hr{font:800 30px/1 var(--f-d);color:#f59a5c;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cd-mon .hr{font:800 30px/1 var(--f-d);color:#f55c87;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .cd-mon .hr small{font:600 10px var(--f-m);color:#b9a497;margin-left:4px;letter-spacing:.08em}
 .cd-mon svg{display:block;width:100%;height:auto;margin:4px 0 2px}
 .cd-mon .grid{stroke:#2a201b;stroke-width:1}
-.cd-mon .tr{fill:none;stroke:#f26b21;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.cd-mon .tr{fill:none;stroke:#f22166;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 .cd-mon .cur{fill:#17120f}
 .cd-mon .dot{fill:#ffc49a}
 .cd-leads{display:grid;gap:2px;margin:6px 0 0;padding:0;list-style:none}
@@ -610,7 +610,7 @@ input.cd-rng::-moz-range-thumb{width:20px;height:20px;border-radius:50% 50% 50% 
 .cd-leads .nm{display:block}
 .cd-leads button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:6px 8px;border-radius:9px;cursor:pointer;font:500 13px var(--f-b);color:#f3e6dc}
 .cd-leads button:hover,.cd-leads button:focus-visible{background:#241b16}
-.cd-leads button:focus-visible{outline:2px solid #f59a5c}
+.cd-leads button:focus-visible{outline:2px solid #f55c87}
 .cd-leads .ld{font:700 11px var(--f-m);letter-spacing:.06em;color:var(--lc);text-transform:uppercase}
 .cd-leads .bar{display:block;height:6px;border-radius:9px;background:#2a201b;overflow:hidden;margin:4px 0 0}
 .cd-leads .bar i{display:block;height:100%;width:0;background:var(--lc);transition:width .6s cubic-bezier(.2,.8,.2,1)}
@@ -711,7 +711,7 @@ function wForrester(){
 
 /* ============ 2. Severidad de la estenosis mitral ============ */
 function wEM(){
- var C=card("em","Gradúa la estenosis mitral","Cada parámetro del eco se gradúa por separado; manda el más grave. Área mitral normal: 4-6 cm².","#1e6a4e");
+ var C=card("em","Gradúa la estenosis mitral","Cada parámetro del eco se gradúa por separado; manda el más grave. Área mitral normal: 4-6 cm².","#1e4e6a");
  var res=mkRes();
  function lvA(v){return v>1.5?0:v>=1?1:2}function lvG(v){return v<5?0:v<=10?1:2}function lvP(v){return v<30?0:v<=50?1:2}
  var NM=["Leve","Moderada","Severa"],ST=["ok","warn","bad"];
@@ -727,7 +727,7 @@ function wEM(){
 
 /* ============ 3. Clasificación de la presión arterial ============ */
 function wHTA(){
- var C=card("hta","Clasifica la presión arterial","Escribe la presión en consultorio. Si la sistólica y la diastólica caen en grados distintos, se queda el más alto.","#c2611f");
+ var C=card("hta","Clasifica la presión arterial","Escribe la presión en consultorio. Si la sistólica y la diastólica caen en grados distintos, se queda el más alto.","#c21f4c");
  var res=mkRes();
  var s=rng({label:"Sistólica (mmHg)",min:90,max:230,value:150,fmt:function(v){return v+" mmHg"},on:function(){calc()}});
  var d=rng({label:"Diastólica (mmHg)",min:50,max:140,value:85,fmt:function(v){return v+" mmHg"},on:function(){calc()}});
@@ -882,15 +882,15 @@ function upMon(){var I=parcInfo();$$(document,".cd-leads button").forEach(functi
   b.querySelector(".bar i").style.width=(x.n?x.d/x.n*100:0)+"%";b.setAttribute("aria-label",PARC[i].n+": "+x.n+" temas, "+x.d+" dominados")})}
 function hero(){var av=document.querySelector(".hgrid>.avance");if(!av||document.querySelector(".cd-side"))return;
  var k=document.getElementById("kick"),h=document.getElementById("ttl"),l=document.getElementById("lede");
- if(k)k.textContent="Cardiología · 7.º semestre · UDLAP";
+ if(k)k.textContent="Cardiología · 7.º semestre";
  if(h)h.innerHTML="El corazón, <em>de la falla al ritmo</em>";
  if(l)l.textContent="Tus 12 clases de Cardiología en una guía: insuficiencia cardiaca y choque, válvulas, endocarditis, pericardio, hipertensión, aorta, TEP y bloqueos, con calculadoras para practicar, tarjetas y preguntas tipo examen.";
  var w=el("div",{class:"cd-side"});av.before(w);w.append(monitor(),av);upMon()}
 function iconos(){$$(document,".parc").forEach(function(p){var pn=p.querySelector(".pn"),P=PARC[+p.dataset.p];if(!pn||!P||pn.querySelector("svg"))return;
   pn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[P.k]+'</svg>'});
  $$(document,".mparc,.toc .tparc").forEach(function(m){var P=PARC[+m.dataset.p];if(P&&!m.style.getPropertyValue("--cd-pc"))m.style.setProperty("--cd-pc","var("+P.c+")")})}
-var PAL=[["#c0392b","#f08a7e"],["#a8325e","#f08ab8"],["#9a3412","#f2a36b"],["#1e6a4e","#62c79d"],["#17808a","#6fd0d8"],["#3f7d3a","#93d18c"],["#c2611f","#f2a36b"],["#9a6200","#ebc066"],
- ["#b8452f","#f39a84"],["#2f6db0","#8ab8ef"],["#5b54a8","#aaa4ee"],["#7a3b6c","#d7a0c8"],["#6a4c9c","#b9a2e6"],["#8e3a8a","#dba0d8"],["#a0522d","#e8a47c"]];
+var PAL=[["#c0392b","#f08a7e"],["#a8325e","#f08ab8"],["#9a124d","#f26b8f"],["#1e4e6a","#62a7c7"],["#17808a","#6fd0d8"],["#3f7d3a","#93d18c"],["#c21f4c","#f26b8f"],["#9a6200","#ebc066"],
+ ["#b8452f","#f39a84"],["#2f6db0","#8ab8ef"],["#5b54a8","#aaa4ee"],["#7a3b6c","#d7a0c8"],["#6a4c9c","#b9a2e6"],["#8e3a8a","#dba0d8"],["#a02d57","#e87c9e"]];
 function paleta(){$$(document,".tema,.mc").forEach(function(a){var i=+a.dataset.i;if(isNaN(i)||a.__cd)return;a.__cd=1;var c=PAL[i%PAL.length];a.style.setProperty("--tc",c[0]);a.style.setProperty("--tcd",c[1])})}
 var q=0;function sched(){if(q)return;q=requestAnimationFrame(function(){q=0;scan();iconos();upMon()})}
 function init(){hero();paleta();iconos();scan();
@@ -971,10 +971,10 @@ document.title=GUIA.title;
 $("#kick").textContent=GUIA.kicker;$("#ttl").textContent=GUIA.title;$("#lede").textContent=GUIA.desc;
 $("#stats").innerHTML=[[T.length,"Temas"],[T.reduce((n,t)=>n+t.subs.filter(s=>s.t).length,0),"Subtemas"],[allC.length,"Tarjetas"],[allQ.length,"Preguntas"]].map(([n,l])=>`<div><small>${l}</small><b>${n}</b></div>`).join("");
 $("#brand").textContent=GUIA.title;
-const PAL=[["#c2410c","#fb8a5a"],["#6d28d9","#b69cff"],["#0f766e","#4fd1c0"],["#b45309","#f2b14c"],["#be123c","#ff7c98"],["#1d4ed8","#7aa7ff"],["#15803d","#6edb8f"],["#a21caf","#ec8cf6"],["#0e7490","#5cc9e6"],["#9a3412","#ff9f6e"],["#4d7c0f","#a7d65a"],["#7c3aed","#c4a8ff"]];
+const PAL=[["#c20c53","#fb5a98"],["#6d28d9","#b69cff"],["#0f766e","#4fd1c0"],["#b40934","#f2b14c"],["#be123c","#ff7c98"],["#1d4ed8","#7aa7ff"],["#15803d","#6edb8f"],["#a21caf","#ec8cf6"],["#0e7490","#5cc9e6"],["#9a124d","#ff6ea0"],["#4d7c0f","#a7d65a"],["#7c3aed","#c4a8ff"]];
 const tcol=i=>`--tc:${PAL[i%PAL.length][0]};--tcd:${PAL[i%PAL.length][1]}`;
 if(GUIA.nota){$("#nota").hidden=false;$("#nota").innerHTML=GUIA.nota}
-$("#foot").innerHTML=`Repositorio de Marcos David Reinah Guzmán · Médico Cirujano UDLAP · ${esc(GUIA.kicker)}. <span class="dag">†</span> = dato agregado para completar el tema.`;
+$("#foot").innerHTML=`Repositorio de Marcos David Reinah Guzmán · Médico Cirujano · ${esc(GUIA.kicker)}. <span class="dag">†</span> = dato agregado para completar el tema.`;
 /* estudiar */
 const LSD="s12-dominado-"+GUIA.id;let dom=new Set();try{dom=new Set(JSON.parse(localStorage.getItem(LSD)||"[]"))}catch(e){}
 const saveDom=()=>{try{localStorage.setItem(LSD,JSON.stringify([...dom]))}catch(e){}};
@@ -1106,7 +1106,7 @@ $("#qO").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||b.
   $("#qE").hidden=false;$("#qE").innerHTML=(ok?"<b>Correcto.</b> ":"<b>Incorrecto.</b> ")+(q.e||"");$("#qNext").hidden=false;$("#qNext").textContent=qi+1<Q.length?"Siguiente →":"Ver resultado";$("#qNext").focus()});
 $("#qNext").addEventListener("click",()=>{qi++;if(qi<Q.length)return showQ();$("#qRun").hidden=true;const p=Math.round(good/Q.length*100);
   try{localStorage.setItem(LSE,JSON.stringify({p,g:good,n:Q.length}))}catch(e){}prog();
-  $("#qEnd").hidden=false;$("#qEnd").innerHTML=`<div class="big">${p}%</div><p>${good} de ${Q.length} correctas · ${p>=75?"aprobado con la mínima UDLAP (7.5)":"aún por debajo de 7.5: repasa los temas de abajo"}</p>${miss.length?`<h3 style="font-family:var(--f-d)">Para repasar</h3><ul>${miss.map(q=>`<li><b>${esc(T[q.ti].t)}:</b> ${q.q}<br><small>Respuesta: ${q.o[q.a]}</small></li>`).join("")}</ul>`:""}<div class="cnav"><button class="btn pri" type="button" id="qAgain">Otro examen</button></div>`;
+  $("#qEnd").hidden=false;$("#qEnd").innerHTML=`<div class="big">${p}%</div><p>${good} de ${Q.length} correctas · ${p>=75?"aprobado con la mínima (7.5)":"aún por debajo de 7.5: repasa los temas de abajo"}</p>${miss.length?`<h3 style="font-family:var(--f-d)">Para repasar</h3><ul>${miss.map(q=>`<li><b>${esc(T[q.ti].t)}:</b> ${q.q}<br><small>Respuesta: ${q.o[q.a]}</small></li>`).join("")}</ul>`:""}<div class="cnav"><button class="btn pri" type="button" id="qAgain">Otro examen</button></div>`;
   $("#qAgain").addEventListener("click",()=>{$("#qEnd").hidden=true;$("#qStart").hidden=false})});
 })();
 </script>

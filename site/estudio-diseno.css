@@ -1,4 +1,4 @@
-/* Medicina UDLAP · Diseño de la página Estudio (solo apariencia; estudio.js sigue igual).
+/* Carrera de Medicina · Diseño de la página Estudio (solo apariencia; estudio.js sigue igual).
    Se carga en index.html y app.html con tools-estudio/patch_diseno.py (idempotente).
    Todo va con prefijo "html body #estudio" para ganarle a los estilos que estudio.js mete al abrir. */
 
@@ -69,13 +69,13 @@ html body #estudio .es-opt{min-height:48px;align-items:flex-start;border-radius:
 html body #estudio .es-opt:hover{border-color:var(--green-3)}
 html body #estudio .es-opt i{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:color-mix(in srgb,var(--line) 70%,transparent);font-size:.8rem}
 html body #estudio .es-opt.sel i{background:var(--orange);color:#fff}
-html body #estudio .es-opt.ok i{background:#1f9d6b;color:#fff}
+html body #estudio .es-opt.ok i{background:#1f739d;color:#fff}
 html body #estudio .es-opt.ko i{background:#c0392b;color:#fff}
 html body #estudio .es-q{font-size:1.12rem}
 html body #estudio .es-top{margin-bottom:8px}
 html body #estudio .es-clock{font-variant-numeric:tabular-nums}
 html body #estudio .es-bar{height:8px}
-html body #estudio .es-bar i{border-radius:9px;background:linear-gradient(90deg,var(--orange),#ffa364)}
+html body #estudio .es-bar i{border-radius:9px;background:linear-gradient(90deg,var(--orange),#ff648f)}
 
 /* Calificar tarjeta */
 html body #estudio .es-grades button{min-height:52px;border-radius:14px}
@@ -161,9 +161,9 @@ html[data-theme="dark"] body #estudio .es-tab[aria-selected="true"]{background:v
    ===================================================================== */
 html body #estudio .cal-body{background:radial-gradient(900px 340px at 50% -120px,color-mix(in srgb,var(--green-3) 10%,transparent),transparent 70%)}
 
-/* Títulos de cada tarjeta: barrita naranja y verde UDLAP */
+/* Títulos de cada tarjeta: barrita naranja y verde de la marca */
 html body #estudio .ccard>h3,html body #estudio .ccard summary h3,html body #estudio .es-akkey>h3{position:relative;padding-left:14px;color:var(--go);font-stretch:85%}
-html body #estudio .ccard>h3::before,html body #estudio .ccard summary h3::before,html body #estudio .es-akkey>h3::before{content:"";position:absolute;left:0;top:50%;width:4px;height:1.05em;border-radius:4px;transform:translateY(-50%);background:linear-gradient(var(--orange),#ffa364)}
+html body #estudio .ccard>h3::before,html body #estudio .ccard summary h3::before,html body #estudio .es-akkey>h3::before{content:"";position:absolute;left:0;top:50%;width:4px;height:1.05em;border-radius:4px;transform:translateY(-50%);background:linear-gradient(var(--orange),#ff648f)}
 
 /* Paneles desplegables con icono */
 html body #estudio details.ccard>summary{display:flex;align-items:center;gap:12px}
@@ -180,7 +180,7 @@ html body #estudio details.ccard:not([data-fold])>summary::before{display:none}
 html body #estudio details.ccard[open]{border-color:color-mix(in srgb,var(--green-3) 45%,var(--line))}
 
 /* Botón principal (Empezar, Guardar, Crear…) */
-html body #estudio .cbtn{background:linear-gradient(180deg,#ff8a45,var(--orange));box-shadow:0 8px 18px -10px var(--orange),inset 0 1px 0 rgba(255,255,255,.25);padding-inline:22px;font-size:.95rem}
+html body #estudio .cbtn{background:linear-gradient(180deg,#ff457f,var(--orange));box-shadow:0 8px 18px -10px var(--orange),inset 0 1px 0 rgba(255,255,255,.25);padding-inline:22px;font-size:.95rem}
 html body #estudio .cbtn:hover{filter:brightness(1.05)}
 html body #estudio .cbtn:disabled{opacity:.5;box-shadow:none}
 

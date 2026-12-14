@@ -14,7 +14,7 @@
   --muted:#9dbcbb;
   --accent:#ff8f7a;      /* mucosa */
   --gold:#f3c45a;        /* puntos */
-  --good:#5fd39a;
+  --good:#5fb7d3;
   --bad:#ff6b6b;
   --focus:#9fe7ff;
   --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
@@ -26,7 +26,7 @@
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.45;
   padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:14px 40px;
-  background-image:radial-gradient(1200px 500px at 85% -10%, rgba(255,143,122,.10), transparent 60%),radial-gradient(900px 500px at -10% 110%, rgba(95,211,154,.07), transparent 60%);
+  background-image:radial-gradient(1200px 500px at 85% -10%, rgba(255,143,122,.10), transparent 60%),radial-gradient(900px 500px at -10% 110%, rgba(95,183,211,.07), transparent 60%);
   background-attachment:fixed}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -193,7 +193,7 @@ const SRC = {
 const CATS = [
   {k:"da", n:"Diarrea aguda", s:"AFP 2022", c:"#ff8f7a"},
   {k:"dc", n:"Diarrea crónica", s:"RGMx 2021", c:"#f3c45a"},
-  {k:"cy", n:"Ciclosporiasis", s:"Lancet ID 2019", c:"#7fd6c2"},
+  {k:"cy", n:"Ciclosporiasis", s:"Lancet ID 2019", c:"#7faad6"},
   {k:"ce", n:"Celiaquía", s:"NEJM 2026", c:"#c9a6ff"},
   {k:"cr", n:"Crohn", s:"Lancet 2024", c:"#7ab8ff"},
   {k:"sii", n:"SII y Roma V", s:"Gastro 2026", c:"#ff9fcf"},
@@ -595,7 +595,7 @@ const FLASH = [
 /* =====================================================================
    ESTADO Y UTILIDADES
    ===================================================================== */
-const TEAM_COLORS = ["#ff8f7a","#7fd6c2","#f3c45a","#c9a6ff","#7ab8ff","#b6e36b"];
+const TEAM_COLORS = ["#ff8f7a","#7faad6","#f3c45a","#c9a6ff","#7ab8ff","#b6e36b"];
 const TEAM_NAMES = ["Íleon","Colon","Ciego","Yeyuno","Recto","Duodeno"];
 const LS = "duelo-gastro-v1";
 let S = load() || fresh();

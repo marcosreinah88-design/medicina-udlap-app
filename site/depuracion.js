@@ -1,4 +1,4 @@
-/* Medicina UDLAP · «Depuración de Estudio normal» (pestaña de Estudio).
+/* Carrera de Medicina · «Depuración de Estudio normal» (pestaña de Estudio).
    Resumen y registro de la depuración de las tarjetas de Estudio normal: tabla por mazo con tarjetas iniciales, las que quedan
    y la reducción neta; registro de correcciones, fusiones/eliminaciones (con la tarjeta que sustituye a cada una y su mazo),
    matices agregados y tarjetas pendientes de revisión manual. Datos: estudio-depuracion-registro.json (se baja al abrir la pestaña).

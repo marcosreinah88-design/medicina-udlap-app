@@ -7,11 +7,11 @@
 /* s6tema — Pase de visita (fuente: tools-s6/tema.css; lo mete tools-s6/patch_tema_s6.py).
    6º semestre como el piso de un hospital: pared de azulejo clínico con un reloj de pared que marca la hora real y el
    turno, un riel de acero con una tablilla colgada por materia (se mecen al pasar), el censo del piso y, abajo, cada
-   materia como un expediente en su tablilla (clip metálico, hoja con banda de color y casillas). Verde y naranja UDLAP.
+   materia como un expediente en su tablilla (clip metálico, hoja con banda de color y casillas). Verde y naranja de la marca.
    Conserva .folder/.swatch/.code/.mono/.open para los estilos por tarjeta de tools-s12/patch_s6.py. */
 :root{
-  --wall:#e6eeeb; --wall-2:#d7e4df; --tile:rgba(0,87,60,.075); --paper:#fffefa; --paper-2:#f4f1e8; --ink:#13221e; --muted:#5a6a65; --line:#d5ddd8;
-  --accent:#00573c; --accent-2:#0a6b4c; --orange:#f26b21; --marker:#d9541a;
+  --wall:#e6eeeb; --wall-2:#d7e4df; --tile:rgba(0,50,87,.075); --paper:#fffefa; --paper-2:#f4f1e8; --ink:#13221e; --muted:#5a6a65; --line:#d5ddd8;
+  --accent:#003257; --accent-2:#0a436b; --orange:#f22166; --marker:#d91a63;
   --board:#a87a4c; --board-2:#8a6038; --board-edge:#6e4b2a;
   --steel-1:#f3f5f6; --steel-2:#b9c1c6; --steel-3:#7d878e;
   --shadow:0 1px 2px rgba(19,34,30,.08),0 22px 36px -26px rgba(19,34,30,.55);
@@ -22,14 +22,14 @@
   --font-hand:"Caveat","Bradley Hand","Segoe Print",cursive;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --wall:#0d1715; --wall-2:#12201d; --tile:rgba(120,210,175,.05); --paper:#1a2421; --paper-2:#212d29; --ink:#e3ece8; --muted:#9db0aa; --line:#2b3a36;
-  --accent:#62c79d; --accent-2:#7fd6b0; --orange:#ff8a4c; --marker:#ff9a5c;
+  --wall:#0d1715; --wall-2:#12201d; --tile:rgba(120,179,210,.05); --paper:#1a2421; --paper-2:#212d29; --ink:#e3ece8; --muted:#9db0aa; --line:#2b3a36;
+  --accent:#62a7c7; --accent-2:#7fbcd6; --orange:#ff4c88; --marker:#ff5c8d;
   --board:#5e4430; --board-2:#4a3424; --board-edge:#33241a;
   --steel-1:#cfd6da; --steel-2:#8c969c; --steel-3:#56606a;
   --shadow:0 1px 2px rgba(0,0,0,.5),0 22px 36px -24px rgba(0,0,0,.9); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --wall:#0d1715; --wall-2:#12201d; --tile:rgba(120,210,175,.05); --paper:#1a2421; --paper-2:#212d29; --ink:#e3ece8; --muted:#9db0aa; --line:#2b3a36;
-  --accent:#62c79d; --accent-2:#7fd6b0; --orange:#ff8a4c; --marker:#ff9a5c;
+  --wall:#0d1715; --wall-2:#12201d; --tile:rgba(120,179,210,.05); --paper:#1a2421; --paper-2:#212d29; --ink:#e3ece8; --muted:#9db0aa; --line:#2b3a36;
+  --accent:#62a7c7; --accent-2:#7fbcd6; --orange:#ff4c88; --marker:#ff5c8d;
   --board:#5e4430; --board-2:#4a3424; --board-edge:#33241a;
   --steel-1:#cfd6da; --steel-2:#8c969c; --steel-3:#56606a;
   --shadow:0 1px 2px rgba(0,0,0,.5),0 22px 36px -24px rgba(0,0,0,.9); color-scheme:dark}
@@ -46,7 +46,7 @@ header.hero{position:relative;overflow:hidden;padding-block:44px 0;border-bottom
   linear-gradient(var(--tile) 1px,transparent 1px) 0 0/34px 34px,
   linear-gradient(90deg,var(--tile) 1px,transparent 1px) 0 0/34px 34px,
   radial-gradient(800px 380px at 85% 0%,color-mix(in srgb,var(--orange) 10%,transparent),transparent 70%),var(--wall)}
-/* franja de la pared (guardapolvo verde UDLAP) */
+/* franja de la pared (guardapolvo verde de la marca) */
 header.hero::after{content:"";position:absolute;left:0;right:0;bottom:46px;height:6px;background:linear-gradient(90deg,var(--accent),var(--accent-2));opacity:.85}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px 40px;align-items:end}
 .hero .txt{padding-bottom:70px}
@@ -76,7 +76,7 @@ h1 .hand{display:block;font-family:var(--font-hand);font-weight:700;letter-spaci
 .clock .tk.b{stroke-width:2.6}
 .clock .h,.clock .m{stroke:#1a2421;stroke-linecap:round}
 .clock .h{stroke-width:3.6}.clock .m{stroke-width:2.4}
-.clock .s{stroke:#f26b21;stroke-width:1.2;stroke-linecap:round}
+.clock .s{stroke:#f22166;stroke-width:1.2;stroke-linecap:round}
 .clock .lbl{font:600 .68rem/1.35 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .clock .lbl b{display:block;font:700 1.5rem/1 var(--font-hand);letter-spacing:0;text-transform:none;color:var(--ink)}
 .rail-w{width:100%;max-width:560px;overflow-x:auto;overflow-y:visible;scrollbar-width:none;padding:0 6px}
@@ -211,9 +211,9 @@ footer.s6f .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;
 </style>
 
 <style data-s6guias>
-.folder[data-id="dermatologia"] .swatch{background:radial-gradient(120% 150% at 100% 0%,#e7896b 0%,transparent 55%),linear-gradient(135deg,#c4634a 0%,#a24632 50%,#7a3326 100%)}
+.folder[data-id="dermatologia"] .swatch{background:radial-gradient(120% 150% at 100% 0%,#e76ba2 0%,transparent 55%),linear-gradient(135deg,#c4634a 0%,#a24632 50%,#7a3326 100%)}
 .folder[data-id="dermatologia"] .swatch::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,236,224,.32) 1.1px,transparent 1.7px),radial-gradient(rgba(255,236,224,.18) .7px,transparent 1.2px);background-size:15px 15px,7px 9px;background-position:0 0,3px 4px}
-.folder[data-id="dermatologia"] .swatch::after{content:"";position:absolute;right:8px;bottom:0;width:132px;height:72px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 70'%3E%3Cpath d='M8 28 L112 28 L124 16 L20 16Z' fill='%23fbe0cf'/%3E%3Cpath d='M112 28 L124 16 L124 70 L112 70Z' fill='%23d99278'/%3E%3Crect x='8' y='28' width='104' height='14' fill='%23f6cdb4'/%3E%3Cpath d='M8 42 Q16 50 24 42 T40 42 T56 42 T72 42 T88 42 T104 42 T112 42 V56 H8Z' fill='%23eaa88e'/%3E%3Crect x='8' y='56' width='104' height='14' fill='%23f6dc9f'/%3E%3Cg fill='%23fff4dc' stroke='%23e2b873' stroke-width='.8'%3E%3Ccircle cx='22' cy='63' r='5'/%3E%3Ccircle cx='40' cy='65' r='5'/%3E%3Ccircle cx='86' cy='63' r='5'/%3E%3Ccircle cx='102' cy='65' r='4'/%3E%3C/g%3E%3Cpath d='M62 28 C61 40 61 50 62 58 Q66 62 70 58 C71 50 71 40 70 28Z' fill='%23f7d3bd' stroke='%23a9644c' stroke-width='.9'/%3E%3Cpath d='M66 28 C67 16 72 8 80 2' fill='none' stroke='%234a2a1d' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M8 50 C40 46 70 54 112 49' fill='none' stroke='%23c0392b' stroke-width='1.4' opacity='.8'/%3E%3C/svg%3E") no-repeat right bottom/contain;filter:drop-shadow(0 6px 8px rgba(60,16,8,.35))}
+.folder[data-id="dermatologia"] .swatch::after{content:"";position:absolute;right:8px;bottom:0;width:132px;height:72px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 70'%3E%3Cpath d='M8 28 L112 28 L124 16 L20 16Z' fill='%23fbe0cf'/%3E%3Cpath d='M112 28 L124 16 L124 70 L112 70Z' fill='%23d978a0'/%3E%3Crect x='8' y='28' width='104' height='14' fill='%23f6cdb4'/%3E%3Cpath d='M8 42 Q16 50 24 42 T40 42 T56 42 T72 42 T88 42 T104 42 T112 42 V56 H8Z' fill='%23eaa88e'/%3E%3Crect x='8' y='56' width='104' height='14' fill='%23f6dc9f'/%3E%3Cg fill='%23fff4dc' stroke='%23e2b873' stroke-width='.8'%3E%3Ccircle cx='22' cy='63' r='5'/%3E%3Ccircle cx='40' cy='65' r='5'/%3E%3Ccircle cx='86' cy='63' r='5'/%3E%3Ccircle cx='102' cy='65' r='4'/%3E%3C/g%3E%3Cpath d='M62 28 C61 40 61 50 62 58 Q66 62 70 58 C71 50 71 40 70 28Z' fill='%23f7d3bd' stroke='%23a9644c' stroke-width='.9'/%3E%3Cpath d='M66 28 C67 16 72 8 80 2' fill='none' stroke='%234a2a1d' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M8 50 C40 46 70 54 112 49' fill='none' stroke='%23c0392b' stroke-width='1.4' opacity='.8'/%3E%3C/svg%3E") no-repeat right bottom/contain;filter:drop-shadow(0 6px 8px rgba(60,16,8,.35))}
 .folder[data-id="dermatologia"] .swatch .mono{left:14px;right:auto;top:-18px;opacity:.13}
 .folder[data-id="dermatologia"] .swatch .code{position:relative;z-index:1}
 .folder[data-id="dermatologia"]:hover{border-color:#b4533c}
@@ -239,7 +239,7 @@ footer.s6f .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;
       <div class="stats" id="stats"></div>
     </div>
     <div class="ward" aria-label="Materias del semestre">
-      <div class="clock" aria-hidden="true"><svg id="clock" viewBox="0 0 80 80"><circle class="face" cx="40" cy="40" r="37"/><g class="tks"></g><line class="h" x1="40" y1="42" x2="40" y2="22"/><line class="m" x1="40" y1="44" x2="40" y2="12"/><line class="s" x1="40" y1="47" x2="40" y2="9"/><circle cx="40" cy="40" r="2.6" fill="#f26b21"/></svg><span class="lbl" id="turno"></span></div>
+      <div class="clock" aria-hidden="true"><svg id="clock" viewBox="0 0 80 80"><circle class="face" cx="40" cy="40" r="37"/><g class="tks"></g><line class="h" x1="40" y1="42" x2="40" y2="22"/><line class="m" x1="40" y1="44" x2="40" y2="12"/><line class="s" x1="40" y1="47" x2="40" y2="9"/><circle cx="40" cy="40" r="2.6" fill="#f22166"/></svg><span class="lbl" id="turno"></span></div>
       <div class="rail-w"><div class="rail" id="rail"></div></div>
     </div>
   </div>

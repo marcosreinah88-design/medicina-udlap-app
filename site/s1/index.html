@@ -6,17 +6,17 @@
 /* Layout: mesa de laboratorio. Cada guía es un portaobjetos (etiqueta de color + muestra); al abrir una, ocupa toda la pantalla. */
 :root{
   --bg:#f3f1ec; --surface:#ffffff; --surface-2:#e9e5dc; --ink:#17201c; --muted:#5c6660; --line:#d9d3c6;
-  --accent:#00573c; --orange:#f26b21; --glass:#eef5f4;
+  --accent:#003257; --orange:#f22166; --glass:#eef5f4;
   --font-display:"Newsreader",Georgia,"Times New Roman",serif;
   --font-body:"Public Sans","Segoe UI",system-ui,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   color-scheme:light}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f1513; --surface:#171f1c; --surface-2:#202a26; --ink:#e6ede9; --muted:#9caba4; --line:#2d3a35;
-  --accent:#7fd3a8; --glass:#1a2724; color-scheme:dark}}
+  --accent:#7fc0d3; --glass:#1a2724; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1513; --surface:#171f1c; --surface-2:#202a26; --ink:#e6ede9; --muted:#9caba4; --line:#2d3a35;
-  --accent:#7fd3a8; --glass:#1a2724; color-scheme:dark}
+  --accent:#7fc0d3; --glass:#1a2724; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -150,7 +150,7 @@ body.notebook .cover .ctop,body.notebook .cover .tag{left:30px}
 <header class="hero">
   <div class="wrap">
     <svg class="deco" viewBox="0 0 190 150" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M74 14h22l-4 34H78z"/><path d="M85 48v14"/><path d="M80 62h10l-2 12h-6z"/><path d="M104 30c34 8 46 46 30 80"/><path d="M50 112h96"/><path d="M134 110v26M60 136h104"/></g><rect x="58" y="102" width="56" height="8" rx="2" fill="var(--orange)" opacity=".85"/><circle cx="85" cy="106" r="3" fill="#fff" opacity=".9"/></svg>
-    <p class="kicker">Medicina UDLAP · Plan 2014 · Primer semestre</p>
+    <p class="kicker">Medicina · Primer semestre</p>
     <h1>1er semestre</h1>
     <p class="lede">Ciencias básicas morfológicas y moleculares: histología, bioquímica, anatomofisiología, embriología y genética. Cada laminilla abre su guía con temario, conceptos de alto rendimiento, correlación clínica, tarjetas y examen.</p>
     <div class="stats" id="stats"></div>

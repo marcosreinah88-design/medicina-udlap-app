@@ -211,8 +211,8 @@
   function toast(msg,btn,fn){
     if(document.getElementById("syncToast"))return;
     const d=document.createElement("div");d.id="syncToast";
-    d.style.cssText="position:fixed;z-index:99998;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#002e54;color:#fff;font:600 14px system-ui;padding:10px 12px 10px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px)";
-    d.innerHTML='<span></span><button style="border:0;background:#f22166;color:#fff;font:700 13px system-ui;padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap"></button>';
+    d.style.cssText="position:fixed;z-index:99998;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#00543c;color:#fff;font:600 14px system-ui;padding:10px 12px 10px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px)";
+    d.innerHTML='<span></span><button style="border:0;background:#f26b21;color:#fff;font:700 13px system-ui;padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap"></button>';
     d.querySelector("span").textContent=msg;const b=d.querySelector("button");b.textContent=btn;b.onclick=()=>{d.remove();fn()};
     document.body.appendChild(d);
   }
@@ -220,16 +220,16 @@
   window.__medSyncRun=(manual,force)=>sync(manual,force);
 
   /* ===== botón y panel ===== */
-  const css=`#syncBtn{position:fixed;z-index:9990;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,33,59,.88);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);backdrop-filter:blur(6px)}
-#syncBtn svg{width:20px;height:20px}#syncBtn i{position:absolute;right:3px;top:3px;width:9px;height:9px;border-radius:50%;background:#9aa;border:2px solid #00213b}
-#syncBtn.ok i{background:#3dbfdc}#syncBtn.err i{background:#f22166}#syncBtn.run svg{animation:syncspin 1s linear infinite}@keyframes syncspin{to{transform:rotate(360deg)}}
+  const css=`#syncBtn{position:fixed;z-index:9990;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,59,42,.88);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);backdrop-filter:blur(6px)}
+#syncBtn svg{width:20px;height:20px}#syncBtn i{position:absolute;right:3px;top:3px;width:9px;height:9px;border-radius:50%;background:#9aa;border:2px solid #003b2a}
+#syncBtn.ok i{background:#3ddc84}#syncBtn.err i{background:#f26b21}#syncBtn.run svg{animation:syncspin 1s linear infinite}@keyframes syncspin{to{transform:rotate(360deg)}}
 #syncDlg{position:fixed;inset:0;z-index:99997;background:rgba(0,20,14,.55);display:grid;place-items:center;padding:16px}
 #syncDlg .card{background:#fffdf8;color:#1d2a24;max-width:440px;width:100%;border-radius:18px;padding:22px 20px;font:15px/1.5 system-ui;box-shadow:0 20px 60px rgba(0,0,0,.4);max-height:calc(100vh - 32px);overflow:auto}
-#syncDlg h3{margin:0 0 6px;font:700 19px system-ui;color:#002e54}#syncDlg p{margin:6px 0}#syncDlg ol{padding-left:20px;margin:8px 0}#syncDlg li{margin:6px 0}
-#syncDlg a{color:#c41a56;font-weight:600}#syncDlg input{width:100%;box-sizing:border-box;font:14px ui-monospace,monospace;padding:10px 12px;border:1px solid #c9d3cd;border-radius:10px;margin:6px 0;background:#fff;color:#1d2a24}
-#syncDlg .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#syncDlg button{border:0;border-radius:999px;padding:9px 16px;font:700 14px system-ui;cursor:pointer;background:#002e54;color:#fff}
-#syncDlg button.sec{background:#e8ece9;color:#1d2a24}#syncDlg .st{font-size:13px;color:#5b6b63}#syncDlg .bad{color:#b31a5d}
-@media (prefers-color-scheme:dark){#syncDlg .card{background:#13201b;color:#e7eee9}#syncDlg input{background:#0c1612;color:#e7eee9;border-color:#2c3d35}#syncDlg button.sec{background:#24332c;color:#e7eee9}#syncDlg .st{color:#9fb2a8}#syncDlg a{color:#ff5c8d}}`;
+#syncDlg h3{margin:0 0 6px;font:700 19px system-ui;color:#00543c}#syncDlg p{margin:6px 0}#syncDlg ol{padding-left:20px;margin:8px 0}#syncDlg li{margin:6px 0}
+#syncDlg a{color:#c4521a;font-weight:600}#syncDlg input{width:100%;box-sizing:border-box;font:14px ui-monospace,monospace;padding:10px 12px;border:1px solid #c9d3cd;border-radius:10px;margin:6px 0;background:#fff;color:#1d2a24}
+#syncDlg .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#syncDlg button{border:0;border-radius:999px;padding:9px 16px;font:700 14px system-ui;cursor:pointer;background:#00543c;color:#fff}
+#syncDlg button.sec{background:#e8ece9;color:#1d2a24}#syncDlg .st{font-size:13px;color:#5b6b63}#syncDlg .bad{color:#b3401a}
+@media (prefers-color-scheme:dark){#syncDlg .card{background:#13201b;color:#e7eee9}#syncDlg input{background:#0c1612;color:#e7eee9;border-color:#2c3d35}#syncDlg button.sec{background:#24332c;color:#e7eee9}#syncDlg .st{color:#9fb2a8}#syncDlg a{color:#ff9a5c}}`;
   const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2"/><path d="M3 12A9 9 0 0 1 18.5 5.8"/><path d="M18 2v4h-4"/><path d="M6 22v-4h4"/></svg>';
   const ago=t=>{if(!t)return "nunca";const m=Math.round((Date.now()-t)/6e4);return m<1?"hace un momento":m<60?"hace "+m+" min":m<1440?"hace "+Math.round(m/60)+" h":"hace "+Math.round(m/1440)+" días"};
   function paint(run){
@@ -245,7 +245,7 @@
     const c=d.querySelector(".card");
     if(token()){
       c.innerHTML=`<h3>Sincronización activa</h3><p>Tus exámenes, plan de estudio, material y avances de las guías se comparten entre todos los aparatos donde pegaste esta clave.</p>
-<p class="st ${lastErr?"bad":""}" style="${!lastErr&&Date.now()-flash<5000?"color:#0a537a;font-weight:700":""}">${lastErr||(Date.now()-flash<5000?"✓ Listo, todo está al día en este aparato":"Última sincronización: "+ago(lastOk))}</p>
+<p class="st ${lastErr?"bad":""}" style="${!lastErr&&Date.now()-flash<5000?"color:#0a7a4f;font-weight:700":""}">${lastErr||(Date.now()-flash<5000?"✓ Listo, todo está al día en este aparato":"Última sincronización: "+ago(lastOk))}</p>
 <div class="row"><button data-a="now">Sincronizar ahora</button><button class="sec" data-a="close">Cerrar</button></div>
 ${nokey?`<p>Tu otro aparato guardó la copia con una clave distinta, así que no la toqué. Si cambiaste de clave, pega la nueva también en el otro aparato. Si <b>este</b> aparato es el que está más al día, puedes reemplazar la copia con lo de aquí: lo del otro aparato no se borra, se junta cuando le pongas esta misma clave.</p><div class="row"><button class="sec" data-a="replace">Usar lo de este aparato</button></div>`:""}
 ${pushHTML()}

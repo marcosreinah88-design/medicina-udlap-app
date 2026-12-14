@@ -163,9 +163,17 @@ def recolor(s):
 def node(js, *args):
     subprocess.run(['node', '-e', js, *args], check=True, cwd=RAIZ)
 
-def render_logo(out):
-    """logo.svg → img/logo.jpg (300 px) e íconos 180/192/512 px."""
+LOGO_ORIGINAL = {'#0b4f7a': '#0a7a55', '#001726': '#002619', '#f22166': '#f26b21'}
+
+def render_logo(out, colores_originales=False):
+    """logo.svg → img/logo.jpg (300 px) e íconos 180/192/512 px (con la paleta original si se pide)."""
     svg = os.path.join(AQUI, 'logo.svg')
+    if colores_originales:
+        t = open(svg, encoding='utf-8').read()
+        for a, b in LOGO_ORIGINAL.items():
+            t = t.replace(a, b)
+        svg = os.path.join(tempfile.mkdtemp(), 'logo.svg')
+        open(svg, 'w', encoding='utf-8').write(t)
     js = r"""
 const {chromium}=require('playwright');const fs=require('fs');const [svg,out]=process.argv.slice(1);
 const src='data:image/svg+xml;base64,'+fs.readFileSync(svg).toString('base64');
@@ -211,6 +219,8 @@ def main():
     ap.add_argument('salida')
     ap.add_argument('--sitio', default=os.path.join(RAIZ, 'site'))
     ap.add_argument('--marca', default='Carrera de Medicina')
+    ap.add_argument('--colores-originales', action='store_true',
+                    help='Conserva la paleta verde #00573c y naranja #f26b21 (solo quita escudo y textos).')
     ap.add_argument('--personal', action='store_true',
                     help='Para la edición personal: conserva llaves internas de sincronización, cifrado de AnKing/Leal, '
                          'gist y avisos (si cambian, se pierde la sincronización entre aparatos).')
@@ -236,7 +246,7 @@ def main():
     escudo_b64 = open(os.path.join(RAIZ, 'tools-carga', 'escudo.b64')).read().strip()
     jpg_b64 = base64.b64encode(open(os.path.join(sitio, 'img', 'udlap.jpg'), 'rb').read()).decode()
 
-    render_logo(out)
+    render_logo(out, a.colores_originales)
     logo_b64 = base64.b64encode(open(os.path.join(out, 'img', 'logo.jpg'), 'rb').read()).decode()
 
     reps = reemplazos(a.marca)
@@ -258,7 +268,8 @@ def main():
             s = s.replace(viejo, nuevo)
         for pat, nuevo in QUITAR_RE:
             s = re.sub(pat, nuevo, s)
-        s = recolor(s)
+        if not a.colores_originales:
+            s = recolor(s)
         for g, k in guard.items():
             s = s.replace(g, k)
         return s

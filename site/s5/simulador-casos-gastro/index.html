@@ -16,18 +16,18 @@
 --line:light-dark(#dfe7e4,#22332e);
 --card:light-dark(#ffffff,#121f1b);
 --soft:light-dark(#f1f6f4,#16251f);
---scrub:light-dark(#0f2a4a,#0f243d);
---scrub2:light-dark(#163d62,#143554);
+--scrub:light-dark(#0f4a3f,#0f3d34);
+--scrub2:light-dark(#16624f,#145444);
 --onscrub:#eef7f3;
 --acc:#ff5a3c;
---ok:light-dark(#125e7a,#43b2d3);
---okbg:light-dark(#e4f6ec,#122a34);
+--ok:light-dark(#127a4a,#43d38a);
+--okbg:light-dark(#e4f6ec,#123425);
 --bad:light-dark(#c2361d,#ff7a62);
 --badbg:light-dark(#fdeae5,#3a1b15);
 --mid:light-dark(#9a6a00,#f2c14e);
 --midbg:light-dark(#fff4d6,#33290f);
 --ee:#d4452c;--int:#c08200;--hbp:#7a3db8;
---mon:#06100d;--trace:#39c0e5;--spo:#3fd4f0;--pa:#ff7b7b;--tmp:#ffcc4d}
+--mon:#06100d;--trace:#39e58c;--spo:#3fd4f0;--pa:#ff7b7b;--tmp:#ffcc4d}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -42,7 +42,7 @@ h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;letter-spacing:-.01em;l
 .top{position:sticky;top:0;z-index:20;background:var(--scrub);color:var(--onscrub);padding-top:env(safe-area-inset-top,0px)}
 .top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px))}
 .brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;color:var(--onscrub)}
-.brand svg{width:30px;height:30px;color:#7fd8f0}
+.brand svg{width:30px;height:30px;color:#7ff0b5}
 .top-r{display:flex;align-items:center;gap:10px}
 .pill{font-size:13px;background:rgba(255,255,255,.12);padding:5px 10px;border-radius:99px;white-space:nowrap}
 .icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;display:grid;place-items:center;color:var(--onscrub)}
@@ -60,7 +60,7 @@ h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;letter-spacing:-.01em;l
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1.5px solid rgba(255,255,255,.28);background:transparent;color:var(--onscrub);padding:8px 14px;border-radius:99px;font-size:15px;font-weight:500;min-height:40px;display:inline-flex;align-items:center;gap:8px}
 .chip .dot{width:10px;height:10px;border-radius:50%}
-.chip[aria-pressed=true]{background:#fff;color:#0f243d;border-color:#fff}
+.chip[aria-pressed=true]{background:#fff;color:#0f3d34;border-color:#fff}
 .sel{font:inherit;font-size:15px;background:rgba(255,255,255,.1);color:var(--onscrub);border:1.5px solid rgba(255,255,255,.28);border-radius:10px;padding:8px 10px;min-height:42px;max-width:100%}
 .sel option{color:#111}
 .go-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
@@ -118,8 +118,8 @@ h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;letter-spacing:-.01em;l
 .tagb{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap}
 .track{display:flex;gap:6px;flex-wrap:wrap}
 .track span{font-size:13px;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.1);color:#cfe6dd;white-space:nowrap}
-.track span.on{background:#fff;color:#0f243d;font-weight:600}
-.track span.done{background:rgba(127,216,240,.22);color:#c9f7df}
+.track span.on{background:#fff;color:#0f3d34;font-weight:600}
+.track span.done{background:rgba(127,240,181,.22);color:#c9f7df}
 .case{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(16px,2.4vw,32px);padding-block:22px 48px;align-items:start}
 .chart{position:sticky;top:76px;display:grid;gap:14px}
 .paper{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
@@ -432,12 +432,12 @@ function ptHallazgos(c) {
 function pacienteSVG(c, mini) {
   const ap = c.ap, k = new Set(ap.k), h = hashOf(c.id), e = ap.e, f = ap.s === 'f';
   const kid = e < 12, old = e >= 60, vold = e >= 75;
-  const tones = ['#f2cba8', '#e38aa1', '#cf708b', '#b47c56', '#93603f'];
+  const tones = ['#f2cba8', '#e3b08a', '#cf9670', '#b47c56', '#93603f'];
   let skin = tones[h % 5];
   if (k.has('pal') || k.has('cho')) skin = mixHex(skin, '#f1ece6', .45);
   if (k.has('ict')) skin = mixHex(skin, '#e7c53c', .5);
   const skinD = mixHex(skin, '#5a3a2a', .22);
-  const hairC = vold ? '#dcdcdc' : old ? '#9b9b9b' : ['#2a1c14', '#3b2618', '#1c1c1c', '#5a2230'][(h >> 3) % 4];
+  const hairC = vold ? '#dcdcdc' : old ? '#9b9b9b' : ['#2a1c14', '#3b2618', '#1c1c1c', '#5a3a22'][(h >> 3) % 4];
   const gown = ['#9cc3d5', '#a6c9bd', '#b3b8d9'][(h >> 5) % 3], gownD = mixHex(gown, '#2b3d48', .25);
   const W = k.has('obe') ? 1.22 : k.has('caq') ? .84 : 1;
   const cx = 160, hx = 160, hy = 94;

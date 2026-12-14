@@ -6,11 +6,11 @@
   function toast(msg,btn,fn,ms){
     if(!document.body)return;
     if(!box){box=document.createElement("div");box.setAttribute("role","status");
-      box.style.cssText="position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;max-width:calc(100% - 32px);display:flex;gap:12px;align-items:center;background:#003257;color:#fff;font:500 14px/1.3 system-ui,-apple-system,sans-serif;padding:10px 14px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25)";
+      box.style.cssText="position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;max-width:calc(100% - 32px);display:flex;gap:12px;align-items:center;background:#00573c;color:#fff;font:500 14px/1.3 system-ui,-apple-system,sans-serif;padding:10px 14px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25)";
       document.body.appendChild(box)}
     box.textContent=msg;box.style.display="flex";
     if(btn){const b=document.createElement("button");b.textContent=btn;
-      b.style.cssText="background:#f22166;color:#fff;border:0;border-radius:8px;padding:6px 10px;font:600 13px system-ui,-apple-system,sans-serif";
+      b.style.cssText="background:#f26b21;color:#fff;border:0;border-radius:8px;padding:6px 10px;font:600 13px system-ui,-apple-system,sans-serif";
       b.onclick=()=>{box.style.display="none";fn&&fn()};box.appendChild(b)}
     clearTimeout(box._t);if(ms)box._t=setTimeout(()=>{box.style.display="none"},ms);
   }

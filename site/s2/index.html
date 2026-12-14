@@ -6,17 +6,17 @@
 /* Layout: libreta de laboratorio. Cada guía es un cuaderno de espiral del color de su materia; al abrir una, ocupa toda la pantalla. */
 :root{
   --bg:#f3f1ec; --surface:#ffffff; --surface-2:#e9e5dc; --ink:#17201c; --muted:#5c6660; --line:#d9d3c6;
-  --accent:#003257; --orange:#f22166; --glass:#eef5f4;
+  --accent:#00573c; --orange:#f26b21; --glass:#eef5f4;
   --font-display:"Newsreader",Georgia,"Times New Roman",serif;
   --font-body:"Public Sans","Segoe UI",system-ui,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   color-scheme:light}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f1513; --surface:#171f1c; --surface-2:#202a26; --ink:#e6ede9; --muted:#9caba4; --line:#2d3a35;
-  --accent:#7fc0d3; --glass:#1a2724; color-scheme:dark}}
+  --accent:#7fd3a8; --glass:#1a2724; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1513; --surface:#171f1c; --surface-2:#202a26; --ink:#e6ede9; --muted:#9caba4; --line:#2d3a35;
-  --accent:#7fc0d3; --glass:#1a2724; color-scheme:dark}
+  --accent:#7fd3a8; --glass:#1a2724; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -192,7 +192,7 @@ const ARTEFACTOS = [
   "titulo": "Fisiología",
   "materia": "Fisiología",
   "codigo": "FIS",
-  "color": "#c20c53",
+  "color": "#c2410c",
   "descripcion": "Los mecanismos que más se preguntan, divididos en subtemas y con diagramas paso a paso: potenciales, ciclo cardiaco, Frank-Starling, ventilación-perfusión, filtración glomerular, ácido-base y ejes hormonales, siempre con su traducción clínica.",
   "temas": [
    "Membrana, transporte y potencial de reposo",
@@ -222,7 +222,7 @@ const ARTEFACTOS = [
   "titulo": "Biología Celular y Molecular",
   "materia": "Biología Celular y Molecular",
   "codigo": "BCM",
-  "color": "#2e717d",
+  "color": "#2e7d4f",
   "descripcion": "De la membrana al genoma, dividido en subtemas y con diagramas paso a paso: organelos, flujo de la información genética, ciclo celular, señales y muerte celular, con las enfermedades y técnicas de laboratorio que salen en examen.",
   "temas": [
    "Membrana plasmática y organelos",

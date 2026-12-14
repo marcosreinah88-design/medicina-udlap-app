@@ -2179,8 +2179,8 @@ ARTE["Neurología"]={
 };
 
 ARTE["Urgencias y terapia intensiva"]={
-  color:"#f22166",
-  tinta:"#7a0a34",
+  color:"#f26b21",
+  tinta:"#7a2d0a",
   suave:"#fdeee6",
   lema:"Atención inmediata y cuidado crítico",
   icono:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',
@@ -2249,8 +2249,8 @@ ARTE["Psiquiatría"]={
 };
 
 ARTE["Cirugía y trauma"]={
-  color:"#2e557d",
-  tinta:"#172b3f",
+  color:"#2e7d6b",
+  tinta:"#173f36",
   suave:"#e2f2ee",
   lema:"Quirófano, incisión y cierre",
   icono:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l8-8"/><path d="M11 9l4-5 3 3-5 4z"/></svg>',
@@ -2259,13 +2259,13 @@ ARTE["Cirugía y trauma"]={
 };
 
 ARTE["General"]={
-  color:"#003257",
-  tinta:"#001e30",
+  color:"#00573c",
+  tinta:"#00301f",
   suave:"#e6f1ec",
   lema:"Exploración, medición y herramientas básicas",
   icono:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3"/></svg>',
   patron:'<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140"><g stroke="#000" fill="none" stroke-linecap="round"><path d="M0 0V140M14 0V140M28 0V140M42 0V140M56 0V140M84 0V140M98 0V140M112 0V140M126 0V140M140 0V140M0 0H140M0 14H140M0 28H140M0 42H140M0 56H140M0 84H140M0 98H140M0 112H140M0 126H140M0 140H140" stroke-width=".5"/><path d="M70 0V140M0 70H140" stroke-width="1.2"/></g></svg>',
-  banner:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" preserveAspectRatio="xMaxYMid slice"><path d="M290 186H640" style="fill:none;stroke:var(--a2);stroke-width:2.5;stroke-linecap:round"/><g style="fill:var(--s);stroke:var(--a);stroke-width:2.2;stroke-linejoin:round"><rect x="440" y="160" width="180" height="18" rx="3"/></g><path d="M450 160v6M460 160v6M470 160v6M480 160v6M490 160v6M500 160v10M510 160v6M520 160v6M530 160v6M540 160v6M550 160v10M560 160v6M570 160v6M580 160v6M590 160v6M600 160v10M610 160v6" style="fill:none;stroke:var(--a2);stroke-width:1.4"/><path d="M372 152C392 166 410 170 440 168" style="fill:none;stroke:var(--a2);stroke-width:8;stroke-linecap:round"/><path d="M372 152C392 166 410 170 440 168" style="fill:none;stroke:var(--s);stroke-width:4.5;stroke-linecap:round"/><circle cx="350" cy="140" r="24" style="fill:var(--s);stroke:var(--a);stroke-width:2.5"/><circle cx="350" cy="140" r="14" style="fill:none;stroke:var(--a);stroke-width:1.5"/><circle cx="350" cy="140" r="4" style="fill:#f22166"/><path d="M410 56C410 104 452 96 452 132M446 56C446 104 452 96 452 132" style="fill:none;stroke:var(--a);stroke-width:2.5;stroke-linecap:round"/><g style="fill:var(--a2)"><circle cx="410" cy="52" r="3.5"/><circle cx="446" cy="52" r="3.5"/></g><circle cx="452" cy="140" r="9" style="fill:#fff;stroke:var(--a);stroke-width:2.5"/><path d="M470 125H500" style="fill:none;stroke:var(--a2);stroke-width:2;stroke-linecap:round"/><rect x="500" y="121" width="14" height="8" rx="2" style="fill:var(--a2)"/><rect x="514" y="117" width="86" height="16" rx="3" style="fill:var(--s);stroke:var(--a);stroke-width:2.5"/><path d="M530 117V123M546 117V123M562 117V123M578 117V123M594 117V123" style="fill:none;stroke:var(--a2);stroke-width:1.4"/><rect x="600" y="112" width="6" height="26" rx="2" style="fill:var(--a2)"/><path d="M606 125H636" style="fill:none;stroke:#f22166;stroke-width:4;stroke-linecap:round"/></svg>'
+  banner:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" preserveAspectRatio="xMaxYMid slice"><path d="M290 186H640" style="fill:none;stroke:var(--a2);stroke-width:2.5;stroke-linecap:round"/><g style="fill:var(--s);stroke:var(--a);stroke-width:2.2;stroke-linejoin:round"><rect x="440" y="160" width="180" height="18" rx="3"/></g><path d="M450 160v6M460 160v6M470 160v6M480 160v6M490 160v6M500 160v10M510 160v6M520 160v6M530 160v6M540 160v6M550 160v10M560 160v6M570 160v6M580 160v6M590 160v6M600 160v10M610 160v6" style="fill:none;stroke:var(--a2);stroke-width:1.4"/><path d="M372 152C392 166 410 170 440 168" style="fill:none;stroke:var(--a2);stroke-width:8;stroke-linecap:round"/><path d="M372 152C392 166 410 170 440 168" style="fill:none;stroke:var(--s);stroke-width:4.5;stroke-linecap:round"/><circle cx="350" cy="140" r="24" style="fill:var(--s);stroke:var(--a);stroke-width:2.5"/><circle cx="350" cy="140" r="14" style="fill:none;stroke:var(--a);stroke-width:1.5"/><circle cx="350" cy="140" r="4" style="fill:#f26b21"/><path d="M410 56C410 104 452 96 452 132M446 56C446 104 452 96 452 132" style="fill:none;stroke:var(--a);stroke-width:2.5;stroke-linecap:round"/><g style="fill:var(--a2)"><circle cx="410" cy="52" r="3.5"/><circle cx="446" cy="52" r="3.5"/></g><circle cx="452" cy="140" r="9" style="fill:#fff;stroke:var(--a);stroke-width:2.5"/><path d="M470 125H500" style="fill:none;stroke:var(--a2);stroke-width:2;stroke-linecap:round"/><rect x="500" y="121" width="14" height="8" rx="2" style="fill:var(--a2)"/><rect x="514" y="117" width="86" height="16" rx="3" style="fill:var(--s);stroke:var(--a);stroke-width:2.5"/><path d="M530 117V123M546 117V123M562 117V123M578 117V123M594 117V123" style="fill:none;stroke:var(--a2);stroke-width:1.4"/><rect x="600" y="112" width="6" height="26" rx="2" style="fill:var(--a2)"/><path d="M606 125H636" style="fill:none;stroke:#f26b21;stroke-width:4;stroke-linecap:round"/></svg>'
 };
 
 // Mapa del cuerpo (vista de frente) para la portada de Calculadoras. Generado por /home/user/scratch/cuerpo.py; editar con cuidado.
@@ -2281,7 +2281,7 @@ var TEMAS=/*TEMAS*/{"heart":[["s3/fisiologia-clinica/index.html","Cardiopatía i
    definiciones pasa por esc() antes de innerHTML. */
 (function(){
   var CATS=["Cardiología","Neumología","Gastroenterología y hepatología","Nefrología y electrolitos","Neurología","Urgencias y terapia intensiva","Obstetricia y ginecología","Pediatría y neonatología","Endocrinología","Hematología","Infectología","Psiquiatría","Cirugía y trauma","General"];
-  var FAVK="carrera-calc-fav",RECK="carrera-calc-rec",NREC=6,NIV=["#0a4d7a","#c99a06","#f22166","#c62828"],NIVT=["#0a4d7a","#8a6200","#b80c46","#b71c1c"],MATX={signos:"Signos vitales",triage:"Triage"},TITULO="Carrera de Medicina";
+  var FAVK="carrera-calc-fav",RECK="carrera-calc-rec",NREC=6,NIV=["#0a7a55","#c99a06","#f26b21","#c62828"],NIVT=["#0a7a55","#8a6200","#b8480c","#b71c1c"],MATX={signos:"Signos vitales",triage:"Triage"},TITULO="Carrera de Medicina";
   var HUB=null,HC=null,MOD=null,PILL=null,Q="",CAT="Todas";
   var ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg>';
   /* íconos de línea (viewBox 24) por nombre */
@@ -2305,7 +2305,7 @@ var TEMAS=/*TEMAS*/{"heart":[["s3/fisiologia-clinica/index.html","Cardiopatía i
     star:'<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>'
   };
   /* especialidad → [ícono, color de acento] (verdes, verde azulado, naranjas, ámbar, terracota) */
-  var ESP={"Cardiología":["heart","#0a4d7a"],"Neumología":["lungs","#17707a"],"Gastroenterología y hepatología":["stomach","#4d7a1c"],"Nefrología y electrolitos":["kidney","#0b6b5c"],"Neurología":["brain","#2f6a4a"],"Urgencias y terapia intensiva":["cross","#b81a5d"],"Obstetricia y ginecología":["uterus","#a42c59"],"Pediatría y neonatología":["baby","#b3143b"],"Endocrinología":["thyroid","#8f5f00"],"Hematología":["drop","#9c2f2a"],"Infectología":["microbe","#4f7a2a"],"Psiquiatría":["head","#1f6f6a"],"Cirugía y trauma":["scalpel","#7d4e12"],"General":["steth","#003257"]};
+  var ESP={"Cardiología":["heart","#0a7a55"],"Neumología":["lungs","#17707a"],"Gastroenterología y hepatología":["stomach","#4d7a1c"],"Nefrología y electrolitos":["kidney","#0b6b5c"],"Neurología":["brain","#2f6a4a"],"Urgencias y terapia intensiva":["cross","#b8431a"],"Obstetricia y ginecología":["uterus","#a4512c"],"Pediatría y neonatología":["baby","#b35a14"],"Endocrinología":["thyroid","#8f5f00"],"Hematología":["drop","#9c2f2a"],"Infectología":["microbe","#4f7a2a"],"Psiquiatría":["head","#1f6f6a"],"Cirugía y trauma":["scalpel","#7d4e12"],"General":["steth","#00573c"]};
   var $=function(s){return document.querySelector(s)};
   var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
   var norm=function(s){return String(s==null?"":s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()};
@@ -2348,19 +2348,19 @@ var TEMAS=/*TEMAS*/{"heart":[["s3/fisiologia-clinica/index.html","Cardiopatía i
   function etiqueta(t){var s=materia(t.p);if(t.tema)s+=" · "+t.tema;if(t.sub)s+=" › "+t.sub;return s}
 
   /* ===== estilos ===== */
-  var LTV="--mc-bg:#fff;--mc-ink:#0e2219;--mc-line:#d6dfd9;--mc-trk:#a3b3aa;--mc-mut:#55685f;--mc-acc:#003257;--mc-sel:#003257;--mc-pt:#b80c46;--mc-st:#c91252;--mc-lift:0%;--mc-sh:0 1px 2px rgba(14,34,25,.05),0 18px 34px -28px rgba(14,34,25,.5)";
-  var DKV="--mc-bg:#16211c;--mc-page:#0f1714;--mc-ink:#eef2ef;--mc-line:#2b3a33;--mc-trk:#4d5f57;--mc-mut:#a9b5ae;--mc-acc:#7fbcd6;--mc-sel:#1d587a;--mc-pt:#ff70a2;--mc-st:#ff4c88;--mc-lift:40%;--mc-sh:0 1px 2px rgba(0,0,0,.35),0 18px 34px -26px rgba(0,0,0,.8)";
+  var LTV="--mc-bg:#fff;--mc-ink:#0e2219;--mc-line:#d6dfd9;--mc-trk:#a3b3aa;--mc-mut:#55685f;--mc-acc:#00573c;--mc-sel:#00573c;--mc-pt:#b8480c;--mc-st:#c94f12;--mc-lift:0%;--mc-sh:0 1px 2px rgba(14,34,25,.05),0 18px 34px -28px rgba(14,34,25,.5)";
+  var DKV="--mc-bg:#16211c;--mc-page:#0f1714;--mc-ink:#eef2ef;--mc-line:#2b3a33;--mc-trk:#4d5f57;--mc-mut:#a9b5ae;--mc-acc:#7fd6b0;--mc-sel:#1d7a58;--mc-pt:#ffa070;--mc-st:#ff8a4c;--mc-lift:40%;--mc-sh:0 1px 2px rgba(0,0,0,.35),0 18px 34px -26px rgba(0,0,0,.8)";
   var CSS=`
 #calcBtn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:560px){#calcBtn span{display:none}}
-#calculadoras{--mc-page:var(--bg,#f3f5f2);--mc-bg:var(--paper,#fff);--mc-ink:var(--ink,#0e2219);--mc-line:var(--line,#d6dfd9);--mc-trk:#a3b3aa;--mc-mut:var(--muted,#55685f);--mc-acc:#003257;--mc-sel:#003257;--mc-pt:#b80c46;--mc-st:#c91252;--mc-lift:0%;--mc-sh:0 1px 2px rgba(14,34,25,.05),0 18px 34px -28px rgba(14,34,25,.5);background:var(--mc-page)}
+#calculadoras{--mc-page:var(--bg,#f3f5f2);--mc-bg:var(--paper,#fff);--mc-ink:var(--ink,#0e2219);--mc-line:var(--line,#d6dfd9);--mc-trk:#a3b3aa;--mc-mut:var(--muted,#55685f);--mc-acc:#00573c;--mc-sel:#00573c;--mc-pt:#b8480c;--mc-st:#c94f12;--mc-lift:0%;--mc-sh:0 1px 2px rgba(14,34,25,.05),0 18px 34px -28px rgba(14,34,25,.5);background:var(--mc-page)}
 .mc-ov{${LTV};--mc-page:#f4f7f5}
 html.dark .mc-ov,html[data-theme=dark] .mc-ov,body.dark .mc-ov,html.dark #calculadoras,html[data-theme=dark] #calculadoras,body.dark #calculadoras{${DKV}}
 @media (prefers-color-scheme:dark){html:not([data-theme=light]) .mc-ov,html:not([data-theme=light]) #calculadoras{${DKV}}}
 #mcIn{max-width:1040px;margin:0 auto;width:100%}
 
 /* fondo de la pantalla: papel con cuadrícula fina y luces suaves verde/naranja */
-#calculadoras{background:radial-gradient(900px 520px at -10% -10%,rgba(0,50,87,.13),transparent 65%),radial-gradient(760px 520px at 110% 8%,rgba(242,33,102,.12),transparent 62%),radial-gradient(700px 600px at 50% 120%,rgba(0,50,87,.08),transparent 70%),linear-gradient(rgba(0,50,87,.05) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(0,50,87,.05) 1px,transparent 1px) 0 0/26px 26px,var(--mc-page)}
+#calculadoras{background:radial-gradient(900px 520px at -10% -10%,rgba(0,87,60,.13),transparent 65%),radial-gradient(760px 520px at 110% 8%,rgba(242,107,33,.12),transparent 62%),radial-gradient(700px 600px at 50% 120%,rgba(0,87,60,.08),transparent 70%),linear-gradient(rgba(0,87,60,.05) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(0,87,60,.05) 1px,transparent 1px) 0 0/26px 26px,var(--mc-page)}
 
 /* temas por especialidad (variables puestas por mc-kN) */
 .mc-th{--s:var(--sl);--a2:var(--a2l)}
@@ -2370,40 +2370,40 @@ html.dark #calculadoras .mc-th,html[data-theme=dark] #calculadoras .mc-th,body.d
 .mc-th>.mc-sart svg{display:block;width:100%;height:100%}
 
 /* portada: texto a la izquierda, mapa del cuerpo a la derecha */
-.mc-hero{position:relative;overflow:hidden;isolation:isolate;display:grid;gap:10px;align-items:center;border-radius:28px;padding:clamp(20px,4vw,36px);margin-top:4px;color:var(--mc-ink);border:1px solid color-mix(in srgb,#003257 18%,transparent);
-  background:radial-gradient(380px 300px at 82% 46%,rgba(242,33,102,.20),transparent 70%),radial-gradient(520px 360px at 0% 0%,rgba(0,50,87,.18),transparent 70%),linear-gradient(rgba(0,50,87,.06) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,rgba(0,50,87,.06) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(150deg,#f6fbf8,#fff6ee);box-shadow:0 26px 50px -34px rgba(0,36,60,.6)}
-html.dark #calculadoras .mc-hero,html[data-theme=dark] #calculadoras .mc-hero,body.dark #calculadoras .mc-hero,html.dark .mc-ov .mc-hero,html[data-theme=dark] .mc-ov .mc-hero,body.dark .mc-ov .mc-hero{background:radial-gradient(380px 300px at 82% 46%,rgba(242,33,102,.16),transparent 70%),radial-gradient(520px 360px at 0% 0%,rgba(127,188,214,.14),transparent 70%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(150deg,#13241c,#1b1a14);border-color:#2b3a33}
-@media (prefers-color-scheme:dark){html:not([data-theme=light]) #calculadoras .mc-hero,html:not([data-theme=light]) .mc-ov .mc-hero{background:radial-gradient(380px 300px at 82% 46%,rgba(242,33,102,.16),transparent 70%),radial-gradient(520px 360px at 0% 0%,rgba(127,188,214,.14),transparent 70%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(150deg,#13241c,#1b1a14);border-color:#2b3a33}}
+.mc-hero{position:relative;overflow:hidden;isolation:isolate;display:grid;gap:10px;align-items:center;border-radius:28px;padding:clamp(20px,4vw,36px);margin-top:4px;color:var(--mc-ink);border:1px solid color-mix(in srgb,#00573c 18%,transparent);
+  background:radial-gradient(380px 300px at 82% 46%,rgba(242,107,33,.20),transparent 70%),radial-gradient(520px 360px at 0% 0%,rgba(0,87,60,.18),transparent 70%),linear-gradient(rgba(0,87,60,.06) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,rgba(0,87,60,.06) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(150deg,#f6fbf8,#fff6ee);box-shadow:0 26px 50px -34px rgba(0,60,40,.6)}
+html.dark #calculadoras .mc-hero,html[data-theme=dark] #calculadoras .mc-hero,body.dark #calculadoras .mc-hero,html.dark .mc-ov .mc-hero,html[data-theme=dark] .mc-ov .mc-hero,body.dark .mc-ov .mc-hero{background:radial-gradient(380px 300px at 82% 46%,rgba(242,107,33,.16),transparent 70%),radial-gradient(520px 360px at 0% 0%,rgba(127,214,176,.14),transparent 70%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(150deg,#13241c,#1b1a14);border-color:#2b3a33}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) #calculadoras .mc-hero,html:not([data-theme=light]) .mc-ov .mc-hero{background:radial-gradient(380px 300px at 82% 46%,rgba(242,107,33,.16),transparent 70%),radial-gradient(520px 360px at 0% 0%,rgba(127,214,176,.14),transparent 70%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(150deg,#13241c,#1b1a14);border-color:#2b3a33}}
 
 @media (min-width:820px){.mc-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
 .mc-hl{min-width:0}
-.mc-kick{margin:0 0 8px;font-family:var(--f-mono,ui-monospace,monospace);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b80c46}
-.mc-h1{margin:0;font-family:var(--f-display,system-ui,sans-serif);font-weight:900;font-size:clamp(2rem,5vw,3rem);line-height:1.02;letter-spacing:-.015em;color:#003257}
+.mc-kick{margin:0 0 8px;font-family:var(--f-mono,ui-monospace,monospace);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b8480c}
+.mc-h1{margin:0;font-family:var(--f-display,system-ui,sans-serif);font-weight:900;font-size:clamp(2rem,5vw,3rem);line-height:1.02;letter-spacing:-.015em;color:#00573c}
 .mc-sub{margin:12px 0 18px;max-width:48ch;font-size:1rem;line-height:1.5;color:var(--mc-mut)}
 html.dark #calculadoras .mc-h1,html[data-theme=dark] #calculadoras .mc-h1,body.dark #calculadoras .mc-h1,html.dark .mc-ov .mc-h1,html[data-theme=dark] .mc-ov .mc-h1,body.dark .mc-ov .mc-h1{color:#9fe3c3}
 @media (prefers-color-scheme:dark){html:not([data-theme=light]) #calculadoras .mc-h1,html:not([data-theme=light]) .mc-ov .mc-h1{color:#9fe3c3}}
-html.dark #calculadoras .mc-kick,html[data-theme=dark] #calculadoras .mc-kick,body.dark #calculadoras .mc-kick,html.dark .mc-ov .mc-kick,html[data-theme=dark] .mc-ov .mc-kick,body.dark .mc-ov .mc-kick{color:#ff70a2}
-@media (prefers-color-scheme:dark){html:not([data-theme=light]) #calculadoras .mc-kick,html:not([data-theme=light]) .mc-ov .mc-kick{color:#ff70a2}}
+html.dark #calculadoras .mc-kick,html[data-theme=dark] #calculadoras .mc-kick,body.dark #calculadoras .mc-kick,html.dark .mc-ov .mc-kick,html[data-theme=dark] .mc-ov .mc-kick,body.dark .mc-ov .mc-kick{color:#ffa070}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) #calculadoras .mc-kick,html:not([data-theme=light]) .mc-ov .mc-kick{color:#ffa070}}
 
 .mc-stats{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0;padding:0}
 .mc-stat{flex:1 1 90px;display:flex;flex-direction:column;gap:3px;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,var(--mc-bg) 80%,transparent);border:1px solid var(--mc-line);backdrop-filter:blur(4px)}
 .mc-stat b{font-family:var(--f-display,system-ui,sans-serif);font-size:1.5rem;font-weight:900;color:var(--mc-acc);line-height:1}
 .mc-stat span{font-size:.76rem;color:var(--mc-mut)}
-.mc-sbox{position:relative;display:flex;align-items:center;gap:10px;height:56px;padding:0 12px 0 16px;border-radius:18px;background:#fff;color:#0e2219;border:1px solid #cfe0d6;box-shadow:0 16px 32px -22px rgba(0,23,40,.6);cursor:text}
-.mc-sbox>svg{width:22px;height:22px;flex:none;fill:none;stroke:#003257;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mc-sbox{position:relative;display:flex;align-items:center;gap:10px;height:56px;padding:0 12px 0 16px;border-radius:18px;background:#fff;color:#0e2219;border:1px solid #cfe0d6;box-shadow:0 16px 32px -22px rgba(0,40,28,.6);cursor:text}
+.mc-sbox>svg{width:22px;height:22px;flex:none;fill:none;stroke:#00573c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .mc-sbox input{flex:1;min-width:0;height:100%;border:0;background:transparent;font:inherit;font-size:1.02rem;color:#0e2219;outline:none}
 .mc-sbox input::placeholder{color:#5c6d65;opacity:1}
-.mc-sbox:focus-within{outline:3px solid #f22166;outline-offset:2px}
+.mc-sbox:focus-within{outline:3px solid #f26b21;outline-offset:2px}
 .mc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.mc-kbd{flex:none;font-family:var(--f-mono,ui-monospace,monospace);font-size:.8rem;font-weight:700;color:#003257;border:1px solid #cfe0d6;border-bottom-width:2px;border-radius:8px;padding:2px 9px;background:#f4f8f6}
+.mc-kbd{flex:none;font-family:var(--f-mono,ui-monospace,monospace);font-size:.8rem;font-weight:700;color:#00573c;border:1px solid #cfe0d6;border-bottom-width:2px;border-radius:8px;padding:2px 9px;background:#f4f8f6}
 @media (max-width:560px){.mc-kbd{display:none}}
 
 /* mapa del cuerpo */
 .mc-mapa{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
 .mc-mapw{position:relative;width:100%;display:flex;justify-content:center}
 .mc-mapw::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(92%,420px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0))}
-html.dark #calculadoras .mc-mapw::before,html[data-theme=dark] #calculadoras .mc-mapw::before,body.dark #calculadoras .mc-mapw::before,html.dark .mc-ov .mc-mapw::before,html[data-theme=dark] .mc-ov .mc-mapw::before,body.dark .mc-ov .mc-mapw::before{background:radial-gradient(closest-side,rgba(127,188,214,.10),rgba(127,188,214,0))}
-@media (prefers-color-scheme:dark){html:not([data-theme=light]) #calculadoras .mc-mapw::before,html:not([data-theme=light]) .mc-ov .mc-mapw::before{background:radial-gradient(closest-side,rgba(127,188,214,.10),rgba(127,188,214,0))}}
+html.dark #calculadoras .mc-mapw::before,html[data-theme=dark] #calculadoras .mc-mapw::before,body.dark #calculadoras .mc-mapw::before,html.dark .mc-ov .mc-mapw::before,html[data-theme=dark] .mc-ov .mc-mapw::before,body.dark .mc-ov .mc-mapw::before{background:radial-gradient(closest-side,rgba(127,214,176,.10),rgba(127,214,176,0))}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) #calculadoras .mc-mapw::before,html:not([data-theme=light]) .mc-ov .mc-mapw::before{background:radial-gradient(closest-side,rgba(127,214,176,.10),rgba(127,214,176,0))}}
 
 .mc-mapw svg{width:auto;height:clamp(340px,52vh,470px);max-width:100%;overflow:visible}
 .mc-sil{fill:#fffdf8;stroke:#a9c2b5;stroke-width:2}
@@ -2416,7 +2416,7 @@ html.dark #calculadoras .mc-sil,html[data-theme=dark] #calculadoras .mc-sil,body
 .mc-zona .mc-zpunto{fill:var(--a);stroke:#fff;stroke-width:2.5}
 .mc-zn{fill:#fff;font:800 11px/1 var(--f-mono,ui-monospace,monospace);text-anchor:middle;pointer-events:none}
 .mc-zona:hover .o,.mc-zona:focus-visible .o{fill:color-mix(in srgb,var(--a) 45%,var(--s));stroke-width:3}
-.mc-zona:focus-visible .mc-zpunto{stroke:#f22166;stroke-width:4}
+.mc-zona:focus-visible .mc-zpunto{stroke:#f26b21;stroke-width:4}
 .mc-z0{opacity:.35;cursor:default}
 .mc-mcap{min-height:40px;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:color-mix(in srgb,var(--mc-bg) 85%,transparent);border:1px solid var(--mc-line);font-size:.88rem;color:var(--mc-mut)}
 .mc-mcap.on{color:var(--mc-ink)}
@@ -2485,7 +2485,7 @@ html.dark #calculadoras .mc-sil,html[data-theme=dark] #calculadoras .mc-sil,body
 .mc-empty{margin:18px 0;color:var(--mc-mut);font-size:.92rem}
 
 /* íconos */
-.mc-ico{--s:40px;display:inline-grid;place-items:center;flex:none;width:var(--s);height:var(--s);border-radius:calc(var(--s) * .3);background:color-mix(in srgb,var(--mc-c,#003257) 16%,transparent);color:color-mix(in srgb,var(--mc-c,#003257),#fff var(--mc-lift,0%))}
+.mc-ico{--s:40px;display:inline-grid;place-items:center;flex:none;width:var(--s);height:var(--s);border-radius:calc(var(--s) * .3);background:color-mix(in srgb,var(--mc-c,#00573c) 16%,transparent);color:color-mix(in srgb,var(--mc-c,#00573c),#fff var(--mc-lift,0%))}
 .mc-ico svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mc-ico-xs{--s:22px}.mc-ico-sm{--s:28px}.mc-ico-md{--s:40px}.mc-ico-lg{--s:56px}
 
@@ -2529,14 +2529,14 @@ html.dark #calculadoras .mc-sil,html[data-theme=dark] #calculadoras .mc-sil,body
 .mc-opt.on{background:var(--mc-sel);border-color:var(--mc-sel);color:#fff}
 .mc-opt.on small{color:#fff}
 .mc-nb{display:flex;align-items:stretch;border:1px solid var(--mc-trk);border-radius:14px;background:var(--mc-bg);overflow:hidden}
-.mc-nb:focus-within{outline:2px solid #f22166;outline-offset:2px}
+.mc-nb:focus-within{outline:2px solid #f26b21;outline-offset:2px}
 .mc-nb input{flex:1;min-width:0;border:0;background:transparent;padding:12px 14px;font:inherit;font-size:1.05rem;font-weight:700;color:var(--mc-ink);outline:none;font-variant-numeric:tabular-nums}
 .mc-u{flex:none;display:flex;align-items:center;padding:0 14px;font-family:var(--f-mono,ui-monospace,monospace);font-size:.82rem;font-weight:700;color:var(--mc-mut);border-left:1px solid var(--mc-line);background:color-mix(in srgb,var(--mc-line) 35%,transparent)}
 .mc-sel{flex:none;border:0;border-left:1px solid var(--mc-line);padding:0 10px;font:inherit;font-size:.85rem;font-weight:700;background:var(--mc-bg);color:var(--mc-ink);outline:none}
 
 /* resultado */
 .mc-resw{min-width:0}
-.mc-res{--nv:#003257;--nvt:#003257;position:relative;margin:4px 0 0;padding:16px 16px 14px;border-radius:18px;border:1px solid color-mix(in srgb,var(--nv) 40%,var(--mc-line));border-left:6px solid var(--nv);background:color-mix(in srgb,var(--nv) 10%,var(--mc-bg))}
+.mc-res{--nv:#00573c;--nvt:#00573c;position:relative;margin:4px 0 0;padding:16px 16px 14px;border-radius:18px;border:1px solid color-mix(in srgb,var(--nv) 40%,var(--mc-line));border-left:6px solid var(--nv);background:color-mix(in srgb,var(--nv) 10%,var(--mc-bg))}
 .mc-res.mc-off{--nv:var(--mc-line);border-style:dashed;border-left-width:1px;background:transparent}
 .mc-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .mc-big b{font-family:var(--f-display,system-ui,sans-serif);font-size:clamp(3rem,9vw,4.3rem);font-weight:900;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--nvt),#fff var(--mc-lift,0%))}
@@ -2567,11 +2567,11 @@ html.dark #calculadoras .mc-sil,html[data-theme=dark] #calculadoras .mc-sil,body
 .mc-note{margin:0;font-size:.8rem;line-height:1.4;color:var(--mc-mut)}
 .mc-glist{display:grid;gap:8px;margin-top:10px}
 .mc-glist button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:.9rem;font-weight:600;color:var(--mc-ink);background:var(--mc-bg);border:1px solid var(--mc-line);border-radius:14px;padding:10px 14px;cursor:pointer}
-.mc-glist button:hover{border-color:#f22166}
+.mc-glist button:hover{border-color:#f26b21}
 .mc-go{flex:none;font-size:1.1rem;font-weight:800;color:var(--mc-acc)}
 
 /* barra inferior (solo cel, hub) */
-.mc-pill{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:0;border-radius:18px;background:#003257;color:#fff;font:inherit;font-weight:800;text-align:left;box-shadow:0 16px 30px -10px rgba(0,0,0,.55);cursor:pointer}
+.mc-pill{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:0;border-radius:18px;background:#00573c;color:#fff;font:inherit;font-weight:800;text-align:left;box-shadow:0 16px 30px -10px rgba(0,0,0,.55);cursor:pointer}
 .mc-pill[hidden]{display:none!important}
 .mc-pv b{font-family:var(--f-display,system-ui,sans-serif);font-size:1.3rem;font-weight:900}
 .mc-pv small{font-weight:700;font-size:.9rem;color:#e6f3ec}
@@ -2585,7 +2585,7 @@ html.dark #calculadoras .mc-sil,html[data-theme=dark] #calculadoras .mc-sil,body
 }
 
 /* foco visible */
-.mc-sala:focus-visible,.mc-cath a:focus-visible,.mc-cat a:focus-visible,.mc-tlink:focus-visible,.mc-tstar:focus-visible,.mc-star:focus-visible,.mc-opt:focus-visible,.mc-btn:focus-visible,.mc-back:focus-visible,.mc-x:focus-visible,.mc-glist button:focus-visible,.mc-rc:focus-visible,.mc-tg input:focus-visible+.mc-trk,.mc-sel:focus-visible,.mc-det summary:focus-visible,.mc-sbox input:focus-visible,.mc-pill:focus-visible,#mcBack:focus-visible{outline:2px solid #f22166;outline-offset:2px}
+.mc-sala:focus-visible,.mc-cath a:focus-visible,.mc-cat a:focus-visible,.mc-tlink:focus-visible,.mc-tstar:focus-visible,.mc-star:focus-visible,.mc-opt:focus-visible,.mc-btn:focus-visible,.mc-back:focus-visible,.mc-x:focus-visible,.mc-glist button:focus-visible,.mc-rc:focus-visible,.mc-tg input:focus-visible+.mc-trk,.mc-sel:focus-visible,.mc-det summary:focus-visible,.mc-sbox input:focus-visible,.mc-pill:focus-visible,#mcBack:focus-visible{outline:2px solid #f26b21;outline-offset:2px}
 
 /* ventana en las guías */
 .mc-ov{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:16px;background:rgba(10,20,15,.6);font:inherit;text-align:left;color:var(--mc-ink)}

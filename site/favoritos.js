@@ -21,10 +21,10 @@ const STYLE=`
  border-radius:999px;color:#14202b;background:rgba(255,255,255,.93);box-shadow:0 4px 14px -6px rgba(0,0,0,.45);
  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .18s ease,background-color .18s ease,color .18s ease}
 .fav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;pointer-events:none}
-.fav[aria-pressed="true"]{background:#f22166;color:#fff}
+.fav[aria-pressed="true"]{background:#f26b21;color:#fff}
 .fav[aria-pressed="true"] svg{fill:currentColor}
 .fav:hover{transform:scale(1.08)}
-.fav:focus-visible{outline:2px solid #f22166;outline-offset:2px}
+.fav:focus-visible{outline:2px solid #f26b21;outline-offset:2px}
 .fav.pop{animation:favPop .38s cubic-bezier(.3,.7,.3,1.4)}
 @keyframes favPop{0%{transform:scale(.7)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
 .fav-w:hover>.fav{transform:translateY(var(--fav-lift,-2px))}
@@ -33,7 +33,7 @@ const STYLE=`
 .fav.fav--tab{border-radius:9px}
 /* carpeta de 4º: vidrio como la etiqueta de la portada */
 .fav.fav--glass{color:#fff;background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:none}
-.fav.fav--glass[aria-pressed="true"]{background:#f22166}
+.fav.fav--glass[aria-pressed="true"]{background:#f26b21}
 /* libreta y estante: separador de listón que cuelga del borde */
 .fav.fav--ribbon{top:0;right:18px;width:32px;height:46px;border-radius:0;padding-top:7px;place-items:start center;box-shadow:none;
  clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}

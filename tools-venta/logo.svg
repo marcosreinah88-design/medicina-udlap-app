@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <!-- Logo propio de la edición de venta (sin escudos ni marcas de terceros). -->
+  <defs>
+    <radialGradient id="f" cx="50%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#0b4f7a"/>
+      <stop offset="1" stop-color="#001726"/>
+    </radialGradient>
+  </defs>
+  <rect width="300" height="300" fill="#001726"/>
+  <circle cx="150" cy="150" r="146" fill="url(#f)"/>
+  <circle cx="150" cy="150" r="128" fill="none" stroke="#f22166" stroke-width="6"/>
+  <circle cx="150" cy="150" r="116" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="2"/>
+  <!-- libro abierto -->
+  <path d="M78 196 Q114 180 148 196 L148 226 Q114 210 78 226 Z" fill="#ffffff" fill-opacity=".92"/>
+  <path d="M222 196 Q186 180 152 196 L152 226 Q186 210 222 226 Z" fill="#ffffff" fill-opacity=".78"/>
+  <!-- corazón con trazo de ECG -->
+  <path d="M150 170 C112 140 92 118 104 96 C114 78 138 80 150 100 C162 80 186 78 196 96 C208 118 188 140 150 170 Z" fill="#f22166"/>
+  <path d="M62 128 H118 L128 108 L140 150 L152 88 L164 140 L172 128 H238" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

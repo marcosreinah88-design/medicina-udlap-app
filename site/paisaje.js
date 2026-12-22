@@ -209,6 +209,10 @@
     if(s.__h!==h){s.__h=h;s.innerHTML=h}
   }
   addEventListener("carrera-repaso-listo",plan);
+  /* barra de estado del iPhone: transparente mientras se ve la portada */
+  function alto(){root.classList.toggle("pj-alto",!root.classList.contains("pt-on")&&scrollY<hero.offsetHeight-90&&(!location.hash||location.hash==="#"))}
+  addEventListener("scroll",alto,{passive:true});for(const ev of ["hashchange","popstate","resize"])addEventListener(ev,()=>setTimeout(alto,60));alto();
+
 
   /* al ver todos los subtemas del semestre actual: erupción especial, una sola vez por semestre */
   function cumbre(){

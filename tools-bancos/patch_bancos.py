@@ -75,6 +75,11 @@ function abrirExtra(id){
 $("#vtabs").addEventListener("click", e => {
   const b = e.target.closest("[data-tab]"); if (b) location.hash = b.dataset.tab;
 });
+/* la página de la materia (sin guía) pide abrir su material extra */
+window.addEventListener("message", e => {
+  const id = e.source===$("#frame").contentWindow && e.data && e.data.s6extra;
+  if (id && materiaDeExtra(id)) location.hash = id;
+});
 /*/s6bancos:js*/
 """
 RUTA_V = '  if (id && ARTEFACTOS.some(a => a.id===id)) abrir(id); else cerrar(false);\n'

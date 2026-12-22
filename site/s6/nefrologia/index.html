@@ -30,10 +30,11 @@
   </a>
 </main></div>
 <script>
-/* dentro de «Pase de visita» abre la pestaña de Material extra de la materia; suelta, sigue el link */
+/* dentro de «Pase de visita» pide abrir la pestaña de Material extra; suelta, sigue el link.
+   Con postMessage y no parent.location: el visor de artefactos no deja que un marco navegue a su contenedor. */
 document.getElementById("extra").addEventListener("click", function (e) {
   try {
-    if (parent !== window && parent.document.getElementById("vtabs")) { e.preventDefault(); parent.location.hash = "examen-nefrologia"; }
+    if (parent !== window && parent.document.getElementById("vtabs")) { e.preventDefault(); parent.postMessage({ s6extra: "examen-nefrologia" }, "*"); }
   } catch (err) {}
 });
 </script>

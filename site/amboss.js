@@ -45,13 +45,15 @@ var IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.
 /* ===== notas ===== */
 var W=[];
 function lbl(b,has){b.classList.toggle("on",!!has);b.querySelector("span").textContent=has?"Mi nota":"Agregar nota";b.setAttribute("aria-label",(has?"Ver mi nota de ":"Agregar una nota a ")+(b.__s||b.__c))}
+var TIT={};
+function limpia(x){return String(x||"").replace(/\s+/g," ").replace(/^\s*(clase|tema)?\s*\d+(\.\d+)*\s*[·.\-:)]?\s*/i,"").replace(/[✓★†*]/g,"").trim()}
 function hook(w,h,key,s,c){
   var id=PAGE+"|"+key,b=document.createElement("button");b.type="button";b.className="mn-btn";b.innerHTML=IC+"<span></span>";
   b.__id=id;b.__s=s;b.__c=c;b.setAttribute("aria-expanded","false");
   w.insertBefore(b,w.firstChild);lbl(b,rd(NK)[id]);
   ["click","keydown","keyup","keypress","input","pointerdown","mousedown","touchstart"].forEach(function(t){w.addEventListener(t,function(e){e.stopPropagation()})});
   b.addEventListener("click",function(){toggle(w,b)});
-  W.push(b);seenEl(h,key)}
+  W.push(b);TIT[key]=[limpia(s),limpia(c),h];seenEl(h,key)}
 function toggle(w,b){
   var p=w.querySelector(".mn-p");
   if(p){p.remove();b.setAttribute("aria-expanded","false");return}
@@ -87,9 +89,13 @@ addEventListener("storage",function(e){if(e.key&&e.key!==NK)return;var a=rd(NK);
 var io=null,vis=new Map(),done=null;
 function mark(key){
   var a=rd(VK),pg=a[PAGE]||(a[PAGE]={});if(pg[key])return;pg[key]=ymd(new Date());wr(VK,a)}
+/* último subtema leído: la portada lo usa en «Seguir donde me quedé» */
+function ultimo(key){var u=rd("carrera-ultimo");if(u.p===PAGE&&u.k===key)return;var x=TIT[key]||[];wr("carrera-ultimo",{p:PAGE,k:key,s:x[0]||"",c:x[1]||"",t:Date.now()})}
+/* la portada pide ir directo a un subtema: abre lo que lo esconde y baja hasta él */
+function ir(key){var x=TIT[key],h=x&&x[2];if(!h||!h.isConnected)return false;for(var d=h.parentElement;d;d=d.parentElement)if(d.tagName==="DETAILS")d.open=true;if(!h.getClientRects().length)return false;h.style.scrollMarginTop="110px";h.scrollIntoView({block:"start"});return true}
 function seenEl(h,key){
   if(!("IntersectionObserver" in window))return;
-  if(!done)done=rd(VK)[PAGE]||{};if(done[key])return;
+  if(!done)done=rd(VK)[PAGE]||{};
   if(!io){io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)vis.set(e.target,vis.get(e.target)||Date.now());else vis.delete(e.target)})},{threshold:0});
     setInterval(tick,1500);
     document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.open)vis.forEach(function(v,el){if(d.contains(el))vis.set(el,Date.now())})},true)}
@@ -101,7 +107,7 @@ function tick(){
     var open=el.tagName!=="SUMMARY"||(el.parentElement&&el.parentElement.open);
     if(!open){vis.set(el,now);return}
     var r=el.getBoundingClientRect();if(!r.width&&!r.height){vis.set(el,now);return}
-    if(now-t0>=4000){mark(el.__mk);done[el.__mk]=1;vis.delete(el);io.unobserve(el)}})}
+    if(now-t0>=4000){if(!done[el.__mk]){mark(el.__mk);done[el.__mk]=1}ultimo(el.__mk);vis.set(el,Infinity)}})}
 
 var css=document.createElement("style");
 css.textContent='.amb-w{flex-wrap:wrap;gap:8px}'+
@@ -129,7 +135,7 @@ css.textContent='.amb-w{flex-wrap:wrap;gap:8px}'+
  '@media (prefers-reduced-motion:reduce){.mn-btn,.mn-b{transition:none}}'+
  '@media print{.mn-btn{display:none}.mn-p{border:0;background:none;padding:0}.mn-p textarea{border:0;resize:none}.mn-r{display:none}}';
 (document.head||document.documentElement).appendChild(css);
-window.__mn={hook:hook,page:PAGE,mat:MATN};
+window.__mn={hook:hook,ir:ir,page:PAGE,mat:MATN};
 })();
 /* Lectura en voz alta de los subtemas (gratis: usa las voces del propio aparato con speechSynthesis).
    Va dentro de site/amboss.js (build.py la junta entre notas.src.js y amboss.src.js) y usa los mismos subtemas:

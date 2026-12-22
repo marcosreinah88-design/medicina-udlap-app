@@ -1,0 +1,81 @@
+/* ===== portada «Paisaje de Puebla» (html.pj): Popo e Izta con relieve, cielo por hora, humo y lava ===== */
+.pj-cap{display:none}
+html.pj .pj-cap{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+html.pj .hero{min-height:560px;padding-bottom:104px!important;background:#003d2b;isolation:isolate}
+html.pj .hero::before{display:none}
+html.pj .hero>.sky{display:none}
+.pj-cielo i,.pj-tierra i{position:absolute;inset:0;transition:opacity 2.5s ease}
+.pj-cielo .d{background:linear-gradient(180deg,#003d2b 0,#00573c 48%,#2f8a6b 82%,#8cc0a4 100%)}
+.pj-cielo .a{opacity:var(--wd,0);background:linear-gradient(180deg,#16294f 0,#33406f 36%,#7d6286 58%,#dc9a86 78%,#fbdcae 100%)}
+.pj-cielo .t{opacity:var(--wk,0);background:linear-gradient(180deg,#141a3c 0,#3d2850 34%,#8a3f57 58%,#d9743f 78%,#f3b877 100%)}
+.pj-cielo .n{opacity:var(--wn,0);background:linear-gradient(180deg,#04081a 0,#0a1734 55%,#1b3358 100%)}
+.pj-tierra{position:absolute;left:var(--pjx,0);bottom:-1px;width:var(--pjw,100%);height:var(--pjh,60%)}
+.pj-tierra i{background-size:100% 100%;opacity:0;transition:opacity 2.5s ease}
+.pj-tierra .d{background-image:url(img/paisaje/A-day.webp)}
+html.pj .hero:not(.dawn):not(.dusk):not(.night) .pj-tierra .d,html.pj .hero.dawn .pj-tierra .a,html.pj .hero.dusk .pj-tierra .t,html.pj .hero.night .pj-tierra .n{opacity:1}
+html.pj .hero.dawn .pj-tierra .a{background-image:url(img/paisaje/A-dawn.webp)}
+html.pj .hero.dusk .pj-tierra .t{background-image:url(img/paisaje/A-dusk.webp)}
+html.pj .hero.night .pj-tierra .n{background-image:url(img/paisaje/A-night.webp)}
+.pj-cap canvas{position:absolute;inset:0;width:100%;height:100%}
+.pj-pico{position:absolute;bottom:14px;transform:translateX(-50%);text-align:center;font:700 .86rem/1.2 var(--f-display);color:#f3f8f5;text-shadow:0 1px 8px rgba(0,0,0,.8);white-space:nowrap}
+.pj-pico small{display:block;font-weight:500;font-size:.8rem;opacity:.9}
+html.pj .hero .sky-stars{z-index:auto}
+html.pj .pj-cap .luna{left:44%;top:74px}
+html.pj .hero>.horizon{display:none}
+/* encabezado: sello chico con el subtítulo y la hora; el nombre a todo lo ancho */
+html.pj .hero>.in:not(.horizon){position:relative;z-index:2;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-items:start}
+html.pj .hero>.in:not(.horizon)>div:first-child{display:contents}
+html.pj .hero .inst{display:none}
+html.pj .hero .seal{grid-area:1/1/3/2;width:116px;margin:0;order:0}
+html.pj .hero .seal::before,html.pj .hero .seal::after{display:none}
+html.pj .hero .seal img{padding:0;box-shadow:0 0 0 3px var(--orange),0 12px 30px -10px rgba(0,0,0,.65)}
+html.pj .hero .kicker{grid-area:1/2;margin:0;align-self:end;font-size:1.06rem;font-weight:600;font-stretch:100%;letter-spacing:0;text-transform:none}
+html.pj .hero .kicker::before{display:none}
+html.pj .hero .skylbl{position:static;grid-area:2/2;justify-self:start;font:600 .86rem var(--f-display);letter-spacing:0;background:rgba(0,0,0,.24)}
+html.pj .hero .skylbl .lg{display:none}html.pj .hero .skylbl .sm{display:inline}
+html.pj .hero h1{grid-column:1/-1;margin-top:14px;font-size:clamp(46px,6.2vw,92px);line-height:1}
+html.pj header.hero h1>span:last-child{margin-top:.2em}
+html.pj .hero .resume{display:none}
+@media(min-width:901px){html.pj header.hero.gut{padding-top:28px}}
+@media(max-width:900px){html.pj .hero{padding-top:calc(24px + var(--mv-top,0px))}}
+@media(max-width:700px){
+  html.pj .hero{min-height:0;padding-bottom:260px!important}
+  html.pj .hero>.in:not(.horizon){gap:4px 14px}
+  html.pj .hero .seal{width:74px}html.pj .hero .kicker{font-size:.95rem}
+  html.pj .hero .skylbl{font-size:.8rem}
+  html.pj .hero h1{font-size:min(12.6vw,76px)}
+  html.pj .pj-cap .luna{left:auto;right:18px;top:74px;width:40px;height:40px}
+  .pj-tierra .d{background-image:url(img/paisaje/M-day.webp)}
+  html.pj .hero.dawn .pj-tierra .a{background-image:url(img/paisaje/M-dawn.webp)}
+  html.pj .hero.dusk .pj-tierra .t{background-image:url(img/paisaje/M-dusk.webp)}
+  html.pj .hero.night .pj-tierra .n{background-image:url(img/paisaje/M-night.webp)}
+}
+@media(max-width:560px){html.pj .hero>.in{padding-top:46px}}
+html:not(.pj) .pj-tierra i{background-image:none!important}
+/* en el cel el botón Calendario ya no se sale por la izquierda */
+@media(max-width:430px){.topbtns .calbtn span{display:none}.topbtns .calbtn{padding:7px}}
+/* ===== Hoy de un vistazo: seguir donde me quedé y atajos ===== */
+.pj-sig{display:flex;align-items:center;gap:16px;width:100%;margin:0 0 10px;padding:14px 18px;border:0;border-radius:14px;background:#00573c;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.pj-sig[hidden]{display:none}
+.pj-sig>span:first-child{flex:1;min-width:0}
+.pj-sig small,.pj-sig em{display:block;font-style:normal;font-size:.86rem;color:#d5e8df}
+.pj-sig strong{display:block;font-weight:800;font-size:1.14rem;line-height:1.25;overflow-wrap:anywhere}
+.pj-sig .b{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 18px;border-radius:99px;background:#f26b21;color:#fff;font-weight:800}
+.pj-sig:hover .b{background:#d9580f}
+.pj-sig:focus-visible,.pj-ata a:focus-visible,.pj-ata button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.pj-ata{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pj-ata a,.pj-ata button{flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--green-3) 7%,var(--paper));color:var(--ink);font:700 .92rem var(--f-display);text-decoration:none;cursor:pointer}
+.pj-ata a:hover,.pj-ata button:hover{border-color:var(--orange)}
+/* ===== anillos de avance (subtemas vistos) en la línea de semestres ===== */
+.tnode.pj-an .dot{outline:0;box-shadow:none;position:relative;margin:5px}
+.tnode .dot .pj-r{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);transform:rotate(-90deg);pointer-events:none;overflow:visible}
+.tnode .dot .pj-r{fill:none;stroke-linecap:round;stroke-width:8}
+.tnode .pj-r circle:first-child{stroke:var(--line)}
+.tnode .pj-r circle:last-child{stroke:var(--orange)}
+.pj-an .dot{overflow:visible}
+.tnode .pj-p{font:700 .74rem var(--f-display);letter-spacing:0;text-transform:none;color:var(--ink);display:block!important}
+.pj-tl .tline::before,.pj-tl .tline::after{top:22px}
+.pj-ley{margin:12px 0 0;font-size:.84rem;color:var(--muted)}
+@media(max-width:560px){.tnode.pj-an .dot{margin:4px}.tnode .dot .pj-r{inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px)}.tnode .pj-p{font-size:.66rem}.pj-tl .tline::before,.pj-tl .tline::after{top:15px}.pj-sig{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.pj-cielo i,.pj-tierra i{transition:none}}
+/* ===== /paisaje ===== */

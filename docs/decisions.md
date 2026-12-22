@@ -33,3 +33,8 @@
 ## 22 dic 2026 · Logo personal MR
 - Marcos eligió el escudo donde la serpiente forma la R (sello con su nombre y lema «Disco ut curem»). Dibujo original, sin elementos del escudo de la UDLAP.
 - En chico (encabezado, pie, íconos) va solo el escudo, porque el sello no se lee. Fuente: `tools-venta/generar_logo.py`.
+
+## 22 dic 2026 · Portada Original = Paisaje de Puebla
+- Marcos la eligió entre 3 (las otras: trazos de ECG y volcán con corazón, en project-files/portada-propuestas). La anterior no se borra: es la opción «Clásica».
+- El relieve se calcula aparte y se guarda como imagen (8 archivos, menos de 300 KB en total): dibujarlo en el cel cada vez gastaría batería.
+- «Seguir donde me quedé» va por la llave del subtema y no por el buscador, porque títulos como «Tratamiento» se repiten entre temas.

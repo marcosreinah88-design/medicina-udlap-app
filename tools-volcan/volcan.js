@@ -249,7 +249,7 @@
   /* solo con la portada a la vista, la pestaña activa y sin "Reducir movimiento" */
   let seen=true;
   if("IntersectionObserver" in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting;hero.classList.toggle("v-off",!seen)}).observe(hero);
-  const can=()=>!RM.matches&&seen&&!document.hidden&&(typeof current==="undefined"||current===null);
+  const can=()=>!document.documentElement.classList.contains("pj")&&!RM.matches&&seen&&!document.hidden&&(typeof current==="undefined"||current===null);
   let timer=null;
   function next(ms){clearTimeout(timer);timer=setTimeout(()=>{
     if(can()&&!raf)(Math.random()<.5?ash:lava)();

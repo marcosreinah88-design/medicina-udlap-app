@@ -8,7 +8,7 @@ def sm(a,b,v):
 C=lambda s:np.array([int(s[i:i+2],16) for i in (1,3,5)],'f4')/255
 nz=fbm(x*2.2+9,z*2.2+4,4)
 slope=1-n[...,1]
-popo=x<(4.2 if N=='A' else 2.9)
+popo=x<{'A':4.2,'S':3.3}.get(N,2.9)
 line=np.where(popo,1.72,1.55)
 snow=sm(-.10,.10,h-line+(nz-.47)*1.1-slope*.55*(popo*.35+.4))
 tree=sm(.12,-.12,h-.98+(nz-.47)*.7)

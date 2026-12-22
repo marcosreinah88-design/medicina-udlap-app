@@ -5,6 +5,7 @@
 .t-sign .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .t-badge{width:70px;height:70px;border-radius:16px;background:#fff;color:var(--ln);display:grid;place-items:center;font:900 44px/1 "Overpass";flex:none;box-shadow:0 6px 0 rgba(0,0,0,.2)}
 .t-sign h1{margin:0;font:900 clamp(30px,4vw,52px)/1 "Overpass";letter-spacing:-.02em}
+.t-sign p i{font-style:normal}.t-sign p i::before{content:" · "}
 .t-sign p{margin:4px 0 0;font-size:16px;color:#cfe8dc;font-weight:600}
 .t-sign p .crw a{color:#ffb27f}
 .t-sign img{width:64px;height:64px;border-radius:50%;margin-left:auto;background:#fff}
@@ -13,8 +14,9 @@
 .t-board h2{margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;font:800 14px "Overpass";letter-spacing:.2em;color:#f7b500}
 .t-board h2 span{font:700 18px "JetBrains Mono",monospace;color:#fff;letter-spacing:0}
 .t-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid #222}
+.t-row .tm{font:800 14px "JetBrains Mono",monospace;color:#fff;min-width:3.2em}
 .t-cells{display:flex;gap:2px;flex-wrap:nowrap;overflow:hidden}
-.t-c{position:relative;width:clamp(13px,1.35vw,19px);height:clamp(22px,2.2vw,30px);background:linear-gradient(#232323 50%,#1a1a1a 50%);border-radius:3px;color:#ffd54a;font:700 clamp(13px,1.3vw,18px)/clamp(22px,2.2vw,30px) "JetBrains Mono",monospace;text-align:center;flex:none;overflow:hidden}
+.t-c{position:relative;flex:1 1 0;max-width:20px;height:clamp(22px,2.2vw,30px);background:linear-gradient(#232323 50%,#1a1a1a 50%);border-radius:3px;color:#ffd54a;font:700 clamp(13px,1.3vw,18px)/clamp(22px,2.2vw,30px) "JetBrains Mono",monospace;text-align:center;overflow:hidden}
 .t-c::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
 .t-c.f{animation:flap .12s linear}
 @keyframes flap{0%{transform:rotateX(0)}50%{transform:rotateX(80deg);filter:brightness(.6)}100%{transform:rotateX(0)}}
@@ -25,9 +27,10 @@
 .t-ticket::before{left:-12px}.t-ticket::after{right:-12px}
 .t-ticket small{font:800 12px "Overpass";letter-spacing:.18em;opacity:.9}
 .t-ticket b{display:block;font:900 26px/1.1 "Overpass"}
-.t-holes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 12px;padding:0 8px}
-.t-holes i{width:26px;height:26px;border-radius:50%;border:2px dashed rgba(255,255,255,.7)}
-.t-holes i.p{background:var(--mb);border:2px solid rgba(0,0,0,.15);animation:punch .4s ease}
+.t-holes{display:grid;grid-template-columns:repeat(7,34px);justify-content:space-between;max-width:330px;gap:8px;margin:12px 0 14px;padding:0 6px}
+.t-holes i{width:34px;height:34px;border-radius:50%;border:2px dashed rgba(255,255,255,.7);display:grid;place-items:center;font:800 13px "Overpass"}
+.t-holes i.h{border-style:solid;border-color:#fff}
+.t-holes i.p{background:var(--mb);color:light-dark(#8a4a1c,#ffb27f);border:2px solid rgba(0,0,0,.15);animation:punch .4s ease}
 @keyframes punch{0%{transform:scale(1.6)}}
 .t-ticket button{border:0;background:#fff;color:#c4500f;border-radius:999px;padding:8px 14px;font:800 14px "Overpass"}
 .t-ticket button[aria-pressed=true]{background:#0b2a20;color:#fff}
@@ -36,6 +39,8 @@
 .t-poster p{margin:8px 0 4px;font:italic 400 21px/1.3 "EB Garamond",serif}
 .t-poster cite{font-style:normal;font-weight:700;font-size:13px;color:#ffb27f}
 .t-q{display:block;}
+.t-hoy{--hb:var(--mc);--hf:"Overpass";margin-bottom:20px}
+.t-av{max-width:320px;margin-bottom:14px}.t-av .pgb{height:10px;border-radius:5px}.t-corr small{display:block;font-size:12px;color:var(--mut)}
 .t-map{background:var(--mc);border-radius:20px;padding:46px 20px 20px;position:relative;border:1px solid var(--line)}
 .t-map h2{position:absolute;top:14px;left:20px;margin:0;font:800 13px "Overpass";letter-spacing:.2em;color:var(--mut)}
 .t-line{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;padding-top:30px}
@@ -66,7 +71,7 @@
 .t-sec{padding-block:30px 8px}
 .t-sec h2{margin:0 0 14px;font:900 24px "Overpass";display:flex;gap:10px;align-items:center}
 .t-sec h2::before{content:"";width:12px;height:26px;border-radius:3px;background:var(--o)}
-.t-svc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.t-svc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .t-svc button{border:0;background:var(--mc);border-radius:16px;padding:16px 8px;display:grid;justify-items:center;gap:8px;font:800 14px "Overpass";color:var(--ink);box-shadow:0 1px 0 var(--line);transition:transform .2s}
 .t-svc button:hover{transform:translateY(-3px)}
 .t-svc i{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;color:#fff}
@@ -89,17 +94,21 @@
 .t-mat b{display:block;font:900 22px "Overpass"}
 .t-mat span{font-size:14px;opacity:.9}
 .t-mat i{width:50px;height:50px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
-@media(max-width:1000px){.t-svc{grid-template-columns:repeat(4,minmax(0,1fr))}.t-logros{grid-template-columns:repeat(3,minmax(0,1fr))}.t-pend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.t-svc{grid-template-columns:repeat(3,minmax(0,1fr))}.t-logros{grid-template-columns:repeat(3,minmax(0,1fr))}.t-pend{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){
 .t-top{grid-template-columns:1fr}
 .t-line{grid-template-columns:1fr;gap:0;padding-top:0;padding-left:4px}
 .t-track{left:34px;right:auto;width:14px;top:30px;bottom:30px;height:auto}
 .t-track i{width:auto;right:0;height:var(--doneV)}
+.t-line{padding-left:34px}
+.t-st::before{content:"";position:absolute;left:-26px;top:50%;width:18px;height:18px;margin:-9px 0 0 -2px;border-radius:50%;background:var(--mc);border:4px solid var(--ln)}.t-st.fut::before{border-color:light-dark(#cdd5d0,#2b3632)}.t-st.now::before{border-color:var(--o)}
+.t-sign p i{display:block}.t-sign p i::before{content:none}
+.t-top{gap:14px;padding-block:16px}
 .t-st{grid-template-columns:72px 1fr;justify-items:start;align-items:center;text-align:left;gap:2px 14px;padding:8px 0}
-.t-st b,.t-st small{grid-column:2}
+.t-st b,.t-st small{grid-column:2}.t-st b{align-self:end;font-size:16px}.t-st small{align-self:start;font-size:13px}
 .t-st .t-pic{grid-row:1/3}
 .t-train{top:0;left:41px;width:30px;height:86px;transform:translateY(-50%)}
 .t-panel{grid-template-columns:1fr}
 .t-mat{grid-template-columns:1fr}
 }
-@media(max-width:560px){.t-corr ul{grid-template-columns:1fr}.t-sign img{display:none}.t-svc{grid-template-columns:repeat(3,minmax(0,1fr))}.t-logros{grid-template-columns:repeat(2,minmax(0,1fr))}.t-row{grid-template-columns:1fr auto}.t-row .tm{display:none}}
+@media(max-width:560px){.t-corr ul{grid-template-columns:1fr}.t-sign img{display:none}.t-svc{grid-template-columns:repeat(3,minmax(0,1fr))}.t-logros{grid-template-columns:repeat(2,minmax(0,1fr))}.t-row{grid-template-columns:1fr auto;gap:6px 10px;padding:9px 0}.t-row .st{grid-row:1;grid-column:2}.t-cells{grid-column:1/-1;gap:1.5px}.t-c{font-size:13px;height:24px;line-height:24px}.t-badge{width:58px;height:58px;font-size:36px}}

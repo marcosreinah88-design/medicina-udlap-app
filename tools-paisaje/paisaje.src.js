@@ -142,27 +142,28 @@
     let ok=false;try{const m=f&&f.contentDocument.readyState==="complete"&&f.contentWindow.__mn;ok=!!(m&&m.ir&&m.ir(k))}catch(e){}
     if(ok){clearInterval(t);setTimeout(()=>{try{f.contentWindow.__mn.ir(k)}catch(e){}},700)}
     else if(++n>30){clearInterval(t);if(f&&titulo)try{Finder.run(f,titulo,id)}catch(e){}}},300)}
+  /* dónde se quedó: {t título, s tema, h ruta, k y c subtema} o null (también lo usan las otras portadas) */
+  function seguir(){
+    const u=J("carrera-ultimo",null),x=u&&guia(u.p);
+    if(x){const q=u.s||"";return {t:x.title+(q?": "+q:""),s:u.c&&u.c!==q?u.c:"",h:"guia-"+x.id,k:u.k||"",c:q}}
+    let s=null;try{s=semsWith.find(y=>String(y.n)===localStorage.getItem("carrera-last-sem"))}catch(e){}
+    return s?{t:s.name||s.n+"º semestre",s:"",h:"sem-"+s.n,k:"",c:""}:null}
+  function abrir(o){if(!o||!o.h||typeof go!=="function")return;go(o.h);if(o.k)irA(o.k,o.c,o.h.slice(5))}
   function hoy(){
     const hd=$("#homeToday");if(!hd)return;
     let b=$("#pjSig");
     if(!b){
       const k=hd.querySelector(".hd-k"),tt=hd.querySelector(".hd-h .mono");if(tt)tt.textContent="Hoy de un vistazo";hd.setAttribute("aria-label","Hoy de un vistazo");
       b=document.createElement("button");b.type="button";b.id="pjSig";b.className="pj-sig";hd.insertBefore(b,k);
-      b.addEventListener("click",()=>{const h=b.dataset.h;if(!h||typeof go!=="function")return;go(h);if(b.dataset.k)irA(b.dataset.k,b.dataset.c,h.slice(5))});
+      b.addEventListener("click",()=>abrir(b.__o));
       const n=document.createElement("nav");n.className="pj-ata";n.setAttribute("aria-label","Atajos");
       n.innerHTML=`${$("#repaso")||window.Repaso?'<a href="#repaso">Repaso de hoy</a>':""}<button type="button" data-ex>Exámenes</button><a href="#calculadoras">Calculadoras</a><button type="button" data-q>Buscar un tema</button>`;
       n.addEventListener("click",e=>{if(e.target.closest("[data-q]")){const q=$("#q");if(q){q.scrollIntoView({block:"center",behavior:RM.matches?"auto":"smooth"});q.focus({preventScroll:true})}}
         if(e.target.closest("[data-ex]")){if(window.Estudio)go("estudio");else go("otros")}});
       hd.appendChild(n);
     }
-    const u=J("carrera-ultimo",null),x=u&&guia(u.p);
-    if(x){const q=u.s||"",c=u.c&&u.c!==q?u.c:"";
-      b.innerHTML=`<span><small>Seguir donde me quedé</small><strong>${esc(x.title)}${q?": "+esc(q):""}</strong>${c?`<em>${esc(c)}</em>`:""}</span><span class="b">Continuar</span>`;
-      b.dataset.h="guia-"+x.id;b.dataset.k=u.k||"";b.dataset.c=u.s||"";b.hidden=false;return}
-    b.dataset.k="";
-    let s=null;try{s=semsWith.find(y=>String(y.n)===localStorage.getItem("carrera-last-sem"))}catch(e){}
-    if(!s){b.hidden=true;return}
-    b.innerHTML=`<span><small>Seguir donde me quedé</small><strong>${esc(s.name||s.n+"º semestre")}</strong></span><span class="b">Continuar</span>`;b.dataset.h="sem-"+s.n;b.hidden=false;
+    const o=b.__o=seguir();b.hidden=!o;if(!o)return;
+    b.innerHTML=`<span><small>Seguir donde me quedé</small><strong>${esc(o.t)}</strong>${o.s?`<em>${esc(o.s)}</em>`:""}</span><span class="b">Continuar</span>`;
   }
   /* si abre una guía desde el buscador o un enlace, queda como la última aunque todavía no vea ningún subtema */
   addEventListener("hashchange",()=>{const m=/^#guia-([^~]+)/.exec(location.hash);if(!m)return;let x;try{x=G.find(y=>y.id===decodeURIComponent(m[1]))}catch(e){}
@@ -203,7 +204,7 @@
     const hd=$("#homeToday"),b=$("#pjSig");if(!hd||!b||!window.Progreso||!Progreso.vistos)return;
     if(!SUB){subtemas().then(d=>{if(d)plan()});return}
     let s=$("#pjPlan");if(!s){s=document.createElement("section");s.id="pjPlan";s.className="pj-plan";s.setAttribute("aria-labelledby","pjPlanT");b.insertAdjacentElement("afterend",s);hd.classList.add("pj-cp");
-      s.addEventListener("click",e=>{const a=e.target.closest("[data-i]");if(!a)return;const o=s.__l[+a.dataset.i];if(!o)return;go(o.h);if(o.k)irA(o.k,o.c,o.h.slice(5))})}
+      s.addEventListener("click",e=>{const a=e.target.closest("[data-i]");if(!a)return;abrir(s.__l[+a.dataset.i])})}
     const L=s.__l=armaPlan(),n=L.filter(o=>o.ok).length,fin=L.length&&n===L.length;s.hidden=!L.length;
     const h=`<div class="pj-ph"><h3 id="pjPlanT">Plan para hoy</h3><span>${fin?"Listo por hoy":`${n} de ${L.length}`}</span></div><ol>${L.map((o,i)=>`<li class="${o.ok?"ok":""}"><button type="button" data-i="${i}"><i aria-hidden="true">${o.ok?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':""}</i><span><strong>${esc(o.t)}</strong><small>${esc(o.s)}</small></span>${o.ok?'<span class="sr">Hecho</span>':""}<svg class="f" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></li>`).join("")}</ol>`;
     if(s.__h!==h){s.__h=h;s.innerHTML=h}
@@ -236,7 +237,7 @@
   /* ---------- Original (paisaje) o Clásica ---------- */
   function modo(clasica){root.classList.toggle("pj",!clasica);mover();if(clasica){cancelAnimationFrame(raf);raf=0}else{W=0;acomodo();arranca()}
     if(window.__skyTick)__skyTick()}
-  window.Paisaje={modo,erupcion,refresh:()=>todo()};
+  window.Paisaje={modo,erupcion,refresh:()=>todo(),seguir,abrir,planHoy:()=>subtemas().then(d=>d&&window.Progreso&&Progreso.vistos?armaPlan():[])};
   const todo=()=>{hoy();plan();anillos();nieve();cumbre()};
   const listo=()=>{mover();acomodo();todo();arranca()};
   if(document.readyState==="complete")listo();else{mover();acomodo();addEventListener("load",listo)}

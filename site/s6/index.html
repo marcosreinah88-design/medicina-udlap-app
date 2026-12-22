@@ -249,24 +249,10 @@ footer.s6f .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;
 .folder[data-id="nefrologia"] .open{color:#0d6870}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .folder[data-id="nefrologia"] .open{color:#8fdbe2}}
 :root[data-theme="dark"] .folder[data-id="nefrologia"] .open{color:#8fdbe2}
-.folder[data-id="examen-dermatologia"] .swatch{background:radial-gradient(120% 150% at 100% 0%,#e7896b 0%,transparent 55%),linear-gradient(135deg,#c4634a 0%,#a24632 50%,#7a3326 100%)}
-.folder[data-id="examen-dermatologia"] .swatch::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 100% 100%,rgba(255,236,224,.3) 0 1.2px,transparent 1.2px 11px)}
-.folder[data-id="examen-dermatologia"] .swatch::after{content:"";position:absolute;right:8px;bottom:0;width:110px;height:90px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 90'><rect x='14' y='6' width='80' height='78' rx='6' fill='%23fff7f0' stroke='%23e9c7b5' stroke-width='2'/><path d='M24 24h60M24 34h48M24 44h56M24 54h30' stroke='%23e0b49c' stroke-width='3' stroke-linecap='round'/><circle cx='74' cy='66' r='12' fill='%23f3c3a6' stroke='%23b4533c' stroke-width='2'/><circle cx='70' cy='63' r='2' fill='%238a3b28'/><circle cx='78' cy='69' r='1.6' fill='%238a3b28'/><path d='M84 24l4 4 8-9' fill='none' stroke='%23b4533c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right bottom/contain;filter:drop-shadow(0 6px 8px rgba(60,16,8,.35))}
-.folder[data-id="examen-dermatologia"] .swatch .mono{left:14px;right:auto;top:-18px;opacity:.13}
-.folder[data-id="examen-dermatologia"] .swatch .code{position:relative;z-index:1}
-.folder[data-id="examen-dermatologia"]:hover{border-color:#c4634a}
-.folder[data-id="examen-dermatologia"] .open{color:#a24632}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .folder[data-id="examen-dermatologia"] .open{color:#f2a088}}
-:root[data-theme="dark"] .folder[data-id="examen-dermatologia"] .open{color:#f2a088}
-.folder[data-id="examen-obstetricia"] .swatch{background:radial-gradient(120% 150% at 100% 0%,#d97aa6 0%,transparent 55%),linear-gradient(135deg,#c2457f 0%,#a02e66 50%,#6e2a6b 100%)}
-.folder[data-id="examen-obstetricia"] .swatch::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 100% 100%,rgba(255,235,245,.16) 0 1.2px,transparent 1.2px 11px)}
-.folder[data-id="examen-obstetricia"] .swatch::after{content:"";position:absolute;right:8px;bottom:0;width:110px;height:90px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 90'><rect x='14' y='6' width='80' height='78' rx='6' fill='%23fdf0f6' stroke='%23e7b6cf' stroke-width='2'/><path d='M24 22h50M24 32h40M24 42h46' stroke='%23e0a6c3' stroke-width='3' stroke-linecap='round'/><path d='M56 48 C44 48 40 58 42 66 C44 74 52 76 56 80 C60 76 68 74 70 66 C72 58 68 48 56 48Z' fill='%23f2a5c8' stroke='%23b0336f' stroke-width='2'/><path d='M56 48 V40' stroke='%23b0336f' stroke-width='2'/><path d='M46 58 Q56 54 66 58' fill='none' stroke='%23b0336f' stroke-width='1.6'/></svg>") no-repeat right bottom/contain;filter:drop-shadow(0 6px 8px rgba(60,8,36,.35))}
-.folder[data-id="examen-obstetricia"] .swatch .mono{left:14px;right:auto;top:-18px;opacity:.13}
-.folder[data-id="examen-obstetricia"] .swatch .code{position:relative;z-index:1}
-.folder[data-id="examen-obstetricia"]:hover{border-color:#c2457f}
-.folder[data-id="examen-obstetricia"] .open{color:#a02e66}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .folder[data-id="examen-obstetricia"] .open{color:#f29cc4}}
-:root[data-theme="dark"] .folder[data-id="examen-obstetricia"] .open{color:#f29cc4}
+.vtabs{display:flex;gap:6px;overflow-x:auto;padding-block:8px;background:#0f1d19;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.vtabs button{flex:0 0 auto;min-height:36px;padding:6px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:transparent;color:#e8f1ed;font:600 .88rem var(--font-body);cursor:pointer}
+.vtabs button:hover{border-color:rgba(255,255,255,.5)}
+.vtabs button[aria-pressed="true"]{background:#e8f1ed;border-color:#e8f1ed;color:#0f1d19}
 </style>
 <header class="hero">
   <div class="wrap">
@@ -301,6 +287,7 @@ footer.s6f .wrap{border-top:1px solid var(--line);padding-top:14px;display:flex;
     <span class="vt" id="vtitle"></span>
     <a class="vbtn solo" id="solo" href="#" target="_blank" rel="noopener">Abrir solo ↗</a>
   </div>
+  <div class="vtabs" id="vtabs" role="group" aria-label="Partes de la materia" hidden></div><!--s6bancos-->
   <p class="vload" id="vload">Cargando…</p>
   <iframe id="frame" title="Artefacto"></iframe>
 </div>
@@ -316,10 +303,8 @@ const ARTEFACTOS = [
 
   /*s6guias:items*/
   /*s6bancos:items*/
-  {id:"neurologia",titulo:"Neurología",materia:"Neurología",codigo:"NEU",color:"#3b4a9e",descripcion:"Banco de preguntas de Neurología por parcial: tocas una opción y ves al momento si acertaste y por qué.",temas:["Semiología", "Cefalea", "EVC", "Epilepsia", "Conciencia y coma", "Demencia y Parkinson", "Desmielinizantes", "Infecciones", "Neuropatías"],modos:["Práctica", "Examen", "Repasar falladas"],src:"neurologia/index.html"},
-  {id:"nefrologia",titulo:"Nefrología",materia:"Nefrología",codigo:"NEF",color:"#0f7c86",descripcion:"Banco de preguntas de Nefrología por parcial: tocas una opción y ves al momento si acertaste y por qué.",temas:["Lesión renal aguda", "Electrolitos", "Calcio y vitamina D", "Litiasis", "Fisiología renal"],modos:["Práctica", "Examen", "Repasar falladas"],src:"nefrologia/index.html"},
-  {id:"examen-dermatologia",titulo:"Exámenes de Dermatología",materia:"Dermatología",codigo:"DER",color:"#b4533c",descripcion:"Exámenes de Dermatología por parcial, con fotos de lesiones cuando las hay: tocas una opción y ves al momento si acertaste y por qué.",temas:["Micosis", "Parasitosis", "Infecciones virales", "Infecciones bacterianas", "Reacciones cutáneas", "Pápulo-escamosas", "Tumores de piel", "Casos clínicos"],modos:["Práctica", "Examen", "Repasar falladas"],src:"examen-dermatologia/index.html"},
-  {id:"examen-obstetricia",titulo:"Exámenes de Obstetricia",materia:"Obstetricia",codigo:"OBS",color:"#b0336f",descripcion:"Exámenes de Obstetricia por parcial: tocas una opción y ves al momento si acertaste y por qué.",temas:["Control prenatal", "Pelvis", "Estática fetal", "Trabajo de parto", "Inducción y oxitocina", "Parto y desgarros", "Preeclampsia", "Diabetes gestacional", "Hemorragias", "Bienestar fetal", "Puerperio"],modos:["Práctica", "Examen", "Repasar falladas"],src:"examen-obstetricia/index.html"},
+  {id:"neurologia",titulo:"Neurología",materia:"Neurología",codigo:"NEU",color:"#3b4a9e",descripcion:"Tu materia de Neurología. La guía de estudio todavía no está lista; en Material extra ya están los exámenes por parcial, con explicación.",temas:["Semiología", "Cefalea", "EVC", "Epilepsia", "Conciencia y coma", "Demencia y Parkinson", "Desmielinizantes", "Infecciones", "Neuropatías"],modos:[],src:"neurologia/index.html",sinGuia:true},
+  {id:"nefrologia",titulo:"Nefrología",materia:"Nefrología",codigo:"NEF",color:"#0f7c86",descripcion:"Tu materia de Nefrología. La guía de estudio todavía no está lista; en Material extra ya están los exámenes por parcial, con explicación.",temas:["Lesión renal aguda", "Electrolitos", "Calcio y vitamina D", "Litiasis", "Fisiología renal"],modos:[],src:"nefrologia/index.html",sinGuia:true},
   /*/s6bancos:items*/
   {id:"dermatologia",titulo:"Dermatología",materia:"Dermatología",codigo:"DER",color:"#b4533c",descripcion:"Tus apuntes de Dermatología separados como en tu Drive. Primer parcial: anatomía y fisiología de la piel, lesiones elementales, cómo describir una dermatosis (plantilla de 17 pasos), síndromes reaccionales (eritema nudoso, púrpura, eritrodermia), micosis, verrugas y ectoparasitosis. Segundo parcial: urticaria, prurigo, dermatitis (contacto, pañal, atópica, seborreica), eritema polimorfo, farmacodermias (eritema fijo, Stevens-Johnson, NET, DRESS y PEGA), pitiriasis rosada y lupus cutáneo, psoriasis con artritis psoriásica (GRAPPA), acné, rosácea y cáncer de piel (CBC, queratosis actínica, CEC y melanoma), con fotos clínicas, esquemas propios, tarjetas y examen. Lo que no venía en tus apuntes va marcado con †.",temas:["Anatomía y fisiología de la piel", "Lesiones elementales primarias y secundarias", "Cómo estudiar y describir una dermatosis", "Síndromes reaccionales: generalidades", "Micosis superficiales", "Verrugas y VPH", "Ectoparasitosis y parasitosis cutáneas", "Urticaria", "Prurigo", "Dermatitis", "Eritema polimorfo", "Farmacodermias", "Enfermedades eritematoescamosas", "Psoriasis", "Acné", "Rosácea", "Cáncer de piel"],modos:["Estudiar", "Tarjetas", "Examen"],src:"dermatologia/index.html"},
   {id:"obstetricia",titulo:"Obstetricia",materia:"Obstetricia",codigo:"OBS",color:"#b0336f",descripcion:"Tus clases de Obstetricia (708 diapositivas) convertidas en una guía para jugar mientras estudias. Embarazo normal: pelvis y genitales, cambios fisiológicos, control prenatal (calendario de consultas y tamizajes) y pruebas de bienestar fetal. Parto y puerperio: amniotomía, manejo activo del tercer periodo y retención placentaria, episiotomía, episiorrafia y desgarros, puerperio y lactancia. Primera mitad: aborto, embarazo ectópico (metotrexato) y enfermedad trofoblástica. Segunda mitad: placenta previa, acretismo, DPPNI y ruptura uterina, RPM, parto pretérmino (tocólisis, maduración pulmonar), diabetes gestacional y cáncer en el embarazo. Con calculadoras interactivas, esquemas propios para «Ponme a prueba», mini casos clínicos, tarjetas y examen. Lo que no venía en tus clases va marcado con †.",temas:["Anatomía de la pelvis y genitales femeninos", "Cambios fisiológicos y anatómicos del embarazo", "Control prenatal", "Vigilancia del bienestar fetal", "Amniotomía (ruptura artificial de membranas)", "Tercer periodo del parto y retención placentaria", "Episiotomía, episiorrafia y desgarros perineales", "Puerperio fisiológico y lactancia", "Aborto", "Embarazo ectópico", "Enfermedad trofoblástica gestacional", "Hemorragias de la segunda mitad del embarazo", "Ruptura prematura de membranas", "Parto pretérmino", "Diabetes y embarazo", "Cáncer y embarazo"],modos:["Estudiar", "Tarjetas", "Examen"],src:"obstetricia/index.html"},
@@ -453,9 +438,38 @@ function cerrar(push=true){
   $("#frame").srcdoc = "";
   if (push && location.hash) history.replaceState(null, "", location.pathname + location.search);
 }
+/*s6bancos:js*/
+/* material extra de cada materia: se abre dentro de su expediente, no es un expediente aparte */
+const MATEXTRA = {"Neurología": [{"id": "examen-neurologia", "titulo": "Exámenes", "src": "examen-neurologia/index.html"}], "Nefrología": [{"id": "examen-nefrologia", "titulo": "Exámenes", "src": "examen-nefrologia/index.html"}], "Dermatología": [{"id": "examen-dermatologia", "titulo": "Exámenes", "src": "examen-dermatologia/index.html"}], "Obstetricia": [{"id": "examen-obstetricia", "titulo": "Exámenes", "src": "examen-obstetricia/index.html"}]};
+ARTEFACTOS.forEach(a => { if (MATEXTRA[a.materia]) a.modos = [...a.modos, "Material extra"]; });
+const materiaDeExtra = id => ARTEFACTOS.find(a => (MATEXTRA[a.materia] || []).some(x => x.id===id));
+function pestanas(a, activa){
+  const ex = MATEXTRA[a.materia] || [], t = $("#vtabs");
+  t.hidden = !ex.length;
+  t.innerHTML = [{id:a.id,titulo:a.sinGuia?"Materia":"Guía"}, ...ex.map(x => ({id:x.id,titulo:"Material extra: "+x.titulo}))]
+    .map(x => `<button type="button" data-tab="${esc(x.id)}" aria-pressed="${x.id===activa}">${esc(x.titulo)}</button>`).join("");
+}
+function abrirExtra(id){
+  const a = materiaDeExtra(id), x = MATEXTRA[a.materia].find(x => x.id===id), fr = $("#frame");
+  $("#vtitle").textContent = a.titulo;
+  $("#viewer").style.setProperty("--vsw", a.color);
+  $("#solo").href = x.src;
+  $("#viewer").hidden = false;
+  document.body.style.overflow = "hidden";
+  $("#vload").hidden = false;
+  pestanas(a, id);
+  fr.removeAttribute("srcdoc");
+  fr.onload = () => { $("#vload").hidden = true; };
+  fr.src = x.src;
+}
+$("#vtabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-tab]"); if (b) location.hash = b.dataset.tab;
+});
+/*/s6bancos:js*/
 function ruta(){
   const id = location.hash.slice(1);
-  if (id && ARTEFACTOS.some(a => a.id===id)) abrir(id); else cerrar(false);
+  if (id && materiaDeExtra(id)) abrirExtra(id); /*s6bancos*/
+  else if (id && ARTEFACTOS.some(a => a.id===id)) { abrir(id); pestanas(ARTEFACTOS.find(a => a.id===id), id); } else cerrar(false);
 }
 
 $("#chips").addEventListener("click", e => {

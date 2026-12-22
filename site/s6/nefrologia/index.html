@@ -6,11 +6,36 @@
 <title>Nefrología</title>
 <link rel="stylesheet" href="../../fonts/g973afc81ad.css">
 <link rel="stylesheet" href="../examenes/examen.css">
-<style>:root{--c:#0f7c86}</style>
+<style>:root{--c:#0f7c86}
+.mt{max-width:820px;margin:0 auto;padding:28px 16px 48px;display:flex;flex-direction:column;gap:18px}
+.mt h1,.mt h2{font-family:var(--bx-ff-d);margin:0;line-height:1.15}
+.mt h1{font-size:clamp(2rem,6vw,2.8rem)}.mt h2{font-size:1.35rem}.mt p{margin:0}
+.mt a.bx-card{color:inherit;text-decoration:none;border-left:5px solid var(--bx-acc)}
+.mt a.bx-card:hover{border-color:var(--bx-acc)}
+.mt a.bx-card:focus-visible{outline:3px solid var(--bx-acc);outline-offset:3px}
+.mt .ir{font-weight:700;color:var(--bx-acc)}</style>
 </head>
 <body>
-<div id="app"></div>
-<noscript><p>Para hacer este examen necesitas activar JavaScript.</p></noscript>
-<script src="../examenes/examen.js" data-m="nefrologia" data-n="Nefrología" defer></script>
+<div class="bx"><main class="mt">
+  <h1>Nefrología</h1>
+  <section class="bx-card">
+    <span class="bx-kick">Guía de estudio</span>
+    <p>Todavía no está lista. Se arma con tus apuntes de la materia y va a quedar aquí.</p>
+  </section>
+  <a class="bx-card" id="extra" href="../examen-nefrologia/index.html">
+    <span class="bx-kick">Material extra</span>
+    <h2>Exámenes de Nefrología</h2>
+    <p>Preguntas por parcial con explicación, para practicar o hacer examen con cronómetro.</p>
+    <span class="ir">Abrir exámenes →</span>
+  </a>
+</main></div>
+<script>
+/* dentro de «Pase de visita» abre la pestaña de Material extra de la materia; suelta, sigue el link */
+document.getElementById("extra").addEventListener("click", function (e) {
+  try {
+    if (parent !== window && parent.document.getElementById("vtabs")) { e.preventDefault(); parent.location.hash = "examen-nefrologia"; }
+  } catch (err) {}
+});
+</script>
 </body>
 </html>

@@ -31,7 +31,7 @@
 - [x] Nombres de materias y guías en inglés (98 nuevos, 51 frases corregidas) y letras del calendario (M T W T F S S).
 
 ## 22 dic 2026 · Exámenes interactivos de 6º (Neurología, Nefrología, Dermatología, Obstetricia)
-- [x] `tools-bancos/`: página de exámenes (`examen.js`/`examen.css`, worker Haiku), `build.py` (cifra los bancos con la clave de AnKing) y `patch_bancos.py` (tarjetas en 6º y Otros materiales). 353 preguntas: 89 de Neuro, 31 de Nefro, 64 de Derma y 169 de Obste.
+- [x] `tools-bancos/`: página de exámenes (`examen.js`/`examen.css`, worker Haiku), `build.py` (arma los bancos; sin cifrar desde el mismo 22 dic, a pedido de Marcos) y `patch_bancos.py` (tarjetas en 6º y Otros materiales). 353 preguntas: 89 de Neuro, 31 de Nefro, 64 de Derma y 169 de Obste.
 - [x] Neurología y Nefrología entran a «Pase de visita» solo con su banco de exámenes.
 - [x] Corrección de Marcos (mismo día): en 6º solo las materias son expediente. Los exámenes pasan a **Material extra** dentro de su materia (pestaña del visor y sección «Material extra de 6º semestre»). Quedan 7 expedientes.
 - [ ] Pendiente: guía de Neurología con los apuntes de Marcos (bóveda CASA) y la de Nefrología.

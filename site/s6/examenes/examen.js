@@ -3,9 +3,8 @@
      <div id="app"></div>
      <link rel=stylesheet href="../examenes/examen.css">
      <script src="../examenes/examen.js" data-m="neurologia" data-n="Neurología"></script>
-   Datos: ../examenes/<m>.txt = base64 de iv(12) + AES-256-GCM de un JSON comprimido con gzip (mismo cifrado que AnKing).
-   Clave: localStorage "carrera-anking-clave". Avance: localStorage "carrera-banco-<m>".
-   Pruebas: si existe window.__BANCO se usa en vez de descargar y descifrar. */
+   Datos: ../examenes/<m>.json (sin cifrar). Avance: localStorage "carrera-banco-<m>".
+   Pruebas: si existe window.__BANCO se usa en vez de descargar. */
 (function () {
   "use strict";
   var me = document.currentScript;
@@ -13,12 +12,10 @@
   var M = me.dataset.m || "banco";
   var MATERIA = me.dataset.n || "";
   var BASE = me.src.replace(/[^\/]*$/, "");
-  var CK = "carrera-anking-clave";
   var KEY = "carrera-banco-" + M;
-  var SALT = "medicina-udlap/anking/v1";
   var LET = "ABCDEFGH";
 
-  var root = null, scr = "", S = null, DATA = null, ALL = [], CIPH = null, TM = null, LB = null;
+  var root = null, scr = "", S = null, DATA = null, ALL = [], TM = null, LB = null;
   var UI = { parc: {}, cuan: 20, modo: "practica", dud: true, err: "", delAsk: false };
 
   /* ---------- utilidades DOM (sin innerHTML: todo texto va con textContent) ---------- */
@@ -121,28 +118,6 @@
       localStorage.setItem(KEY, JSON.stringify(cur));
     } catch (e) {}
   }
-  function getKey() { try { return (localStorage.getItem(CK) || "").trim(); } catch (e) { return ""; } }
-  function setKey(v) { try { localStorage.setItem(CK, v); } catch (e) {} }
-
-  /* ---------- descifrado (igual que site/anki/anki.js) ---------- */
-  function bytesOf(t) {
-    var s = atob(String(t).trim()), u = new Uint8Array(s.length);
-    for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
-    return u;
-  }
-  async function openBank(bytes, pass) {
-    if (!pass) throw new Error("nokey");
-    var te = new TextEncoder();
-    var ikm = await crypto.subtle.importKey("raw", te.encode(pass.trim()), "HKDF", false, ["deriveKey"]);
-    var key = await crypto.subtle.deriveKey(
-      { name: "HKDF", hash: "SHA-256", salt: te.encode(SALT), info: te.encode("mazo") },
-      ikm, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-    var pt;
-    try { pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes.slice(0, 12) }, key, bytes.slice(12)); }
-    catch (e) { throw new Error("badkey"); }
-    var txt = await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
-    return JSON.parse(txt);
-  }
 
   /* ---------- carga de datos ---------- */
   function useData(d) {
@@ -169,51 +144,17 @@
     c.appendChild(el("p", "bx-err", msg));
     wrap.appendChild(c); root.appendChild(wrap);
   }
-  function askKey(err) {
-    scr = "key"; clearRoot();
-    var wrap = el("div", "bx-wrap"), c = el("section", "bx-card");
-    c.appendChild(el("p", "bx-kick", "Banco de exámenes"));
-    var h = el("h1", "", MATERIA || M); h.tabIndex = -1; c.appendChild(h);
-    c.appendChild(el("p", "", "Este banco está cifrado porque trae preguntas de tus exámenes. Pega la misma clave que usas para AnKing."));
-    var id = "bx-clave-" + M;
-    var lab = el("label", "bx-lbl", "Clave de AnKing");
-    lab.htmlFor = id;
-    var inp = el("input", "bx-input");
-    inp.type = "password"; inp.id = id; inp.autocomplete = "off"; inp.spellcheck = false;
-    c.appendChild(lab); c.appendChild(inp);
-    if (err) { var e = el("p", "bx-err", err); e.setAttribute("role", "alert"); c.appendChild(e); }
-    var ab = btn("bx-btn p", "Abrir", function () {
-      var v = inp.value.trim();
-      if (!v) return askKey("Escribe la clave.");
-      submitKey(v);
-    });
-    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ab.click(); } });
-    c.appendChild(ab);
-    wrap.appendChild(c); root.appendChild(wrap);
-    inp.focus();
-  }
-  async function submitKey(v) {
-    var d;
-    try { d = await openBank(CIPH, v); }
-    catch (e) { return askKey(e.message === "badkey" ? "Esa clave no abre el banco. Revísala." : "No se pudo abrir el banco."); }
-    setKey(v);
-    try { useData(d); } catch (e) { fail("El banco no tiene el formato esperado."); }
-  }
   async function boot() {
     if (window.__BANCO) {
       try { useData(window.__BANCO); } catch (e) { fail("El banco no tiene el formato esperado."); }
       return;
     }
-    try {
-      var r = await fetch(BASE + M + ".txt", { cache: "no-cache" });
-      if (!r.ok) throw new Error("http");
-      CIPH = bytesOf(await r.text());
-    } catch (e) { return fail("No encontré el banco de esta materia. Recarga la página; si sigue igual, avisa."); }
-    var k = getKey();
-    if (!k) return askKey("");
     var d;
-    try { d = await openBank(CIPH, k); }
-    catch (e) { return askKey(e.message === "badkey" ? "Esa clave no abre el banco. Revísala." : "No se pudo abrir el banco."); }
+    try {
+      var r = await fetch(BASE + M + ".json", { cache: "no-cache" });
+      if (!r.ok) throw new Error("http");
+      d = await r.json();
+    } catch (e) { return fail("No encontré el banco de esta materia. Recarga la página; si sigue igual, avisa."); }
     try { useData(d); } catch (e) { fail("El banco no tiene el formato esperado."); }
   }
 

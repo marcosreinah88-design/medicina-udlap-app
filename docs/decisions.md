@@ -18,8 +18,9 @@
 - 13 dic 2026 (después): Marcos pidió quitar la UDLAP también de su app personal. Se aplica con `armar.py site --personal`, que conserva las llaves internas (gist, sal de cifrado) para no romper la sincronización ni AnKing/Leal. No se renombra el repo ni la URL de Pages (rompería las actualizaciones de la Mac).
 - 13 dic 2026 (más tarde): Marcos pidió conservar la paleta verde #00573c y naranja #f26b21 en su app; solo se quitan escudo y textos UDLAP. Opción `--colores-originales`.
 
-## 22 dic 2026 · Bancos de exámenes cifrados
-- Las preguntas salen de exámenes reales: en el repo público van cifradas con la misma clave que AnKing (`site/s6/examenes/*.txt`). El texto, las explicaciones y las imágenes en claro viven en project-files/bancos, nunca en el repo.
+## 22 dic 2026 · Bancos de exámenes sin contraseña
+- Primero salieron cifrados con la clave de AnKing. Marcos pidió quitarla el mismo día: las preguntas son propias y no son material sensible, aunque el repo sea público. Van en claro en `site/s6/examenes/*.json`.
+- La fuente (project-files/bancos) sigue fuera del repo porque trae calificaciones y notas de origen. `build.py` se detiene si algo de eso aparece en la salida.
 - Las fotos se recortan a la lesión o al trazo (sin caras ni nombres). Las preguntas sin clave se muestran, pero no se califican.
 - Edición de venta: quitar los bancos antes de armarla (contenido de terceros).
 - **Expediente = materia.** Exámenes, bancos, simuladores y demás van como material extra dentro de su materia, nunca como expediente aparte (Marcos, 22 dic 2026).

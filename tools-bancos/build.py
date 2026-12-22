@@ -1,18 +1,14 @@
-# Arma los bancos de examen (SITE/s6/examenes/<materia>.txt, cifrados) y sus páginas (SITE/s6/<pagina>/index.html).
-# Uso: python3 tools-bancos/build.py <carpeta privada> <archivo con la clave> [SITE=../site]
+# Arma los bancos de examen (SITE/s6/examenes/<materia>.json, sin cifrar) y sus páginas (SITE/s6/<pagina>/index.html).
+# Uso: python3 tools-bancos/build.py <carpeta privada> [SITE=../site]
 # La carpeta privada NO va al repo (es público): neurologia.json, nefrologia.json, dermatologia.json,
 # obstetricia.json, obstetricia-final.json, extras.txt e img/*.jpg.
-# Cifrado igual que tools-anki/anking_build.py: gzip + AES-256-GCM, llave = HKDF-SHA256(clave,
-# salt "medicina-udlap/anking/v1", info "mazo"); archivo = base64(iv(12) + ct).
+# Los bancos van en claro (Marcos, 22 dic 2026: no son material sensible). Lo que sigue privado es la fuente, porque
+# trae calificaciones y notas de origen: si algo de eso se cuela a la salida, el armado falla.
 # extras.txt (un registro por renglón, campos separados por "|"; vacías o con # se ignoran):
 #   E|id|explicación            O|id|correcta|d1|d2|d3   ("=" = usar la respuesta original)
 #   Q|id|enunciado nuevo        D|id   (dudosa)          K|id   (sin clave)
 #   X|id   (no incluir)         I|id|archivo1.jpg|...    (imágenes de img/)
-# Uso de prueba: nunca con la clave real dentro del repo; apunta SITE a una copia en /tmp.
-import sys, os, json, gzip, base64, hashlib, shutil, html
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-from cryptography.hazmat.primitives.kdf.hkdf import HKDF
-from cryptography.hazmat.primitives import hashes
+import sys, os, re, json, base64, hashlib, shutil, html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -22,11 +18,10 @@ def fail(msg):
     sys.exit(1)
 
 
-if len(sys.argv) < 3:
-    fail('uso: build.py <carpeta privada> <archivo con la clave> [SITE]')
+if len(sys.argv) < 2:
+    fail('uso: build.py <carpeta privada> [SITE]')
 PRIV = os.path.abspath(sys.argv[1])
-KEYF = sys.argv[2]
-SITE = os.path.abspath(sys.argv[3] if len(sys.argv) > 3 else os.path.join(HERE, '..', 'site'))
+SITE = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, '..', 'site'))
 
 # id de materia, archivos fuente, nombre de materia (fallback), color, título de la página, carpeta de la página
 MATERIAS = [
@@ -46,7 +41,6 @@ PARCIAL = {'1': ('p1', 'Parcial 1'), '2': ('p2', 'Parcial 2'), '1 (probable)': (
            'final': ('final', 'Final'), 'Final': ('final', 'Final'),
            'sin identificar': ('sin', 'Parcial sin identificar')}
 TIPOS_EXTRA = ('E', 'O', 'Q', 'D', 'K', 'X', 'I')
-SALT, INFO = b'medicina-udlap/anking/v1', b'mazo'
 
 
 def leer_json(path):
@@ -191,30 +185,21 @@ def construir(q, e, leyenda, todos_extra):
     return out
 
 
-def cifrar_si_cambia(path, plain, key):
-    """Escribe el .txt cifrado solo si el contenido cambió (compara el texto descifrado)."""
+# datos personales o de origen que no deben salir al repo público
+PRIVADO = re.compile(r'\b\d{1,2}/3[01]\b|calificaci[oó]n final|blackboard|matr[ií]cula|\bmarcos\b|\bdra?\. [A-ZÁÉÍÓÚ]|@', re.I)
+
+
+def escribir_si_cambia(path, plain):
     if os.path.exists(path):
-        try:
-            with open(path, encoding='utf-8') as f:
-                raw = base64.b64decode(f.read().strip())
-            viejo = gzip.decompress(AESGCM(key).decrypt(raw[:12], raw[12:], None))
-        except Exception:
-            fail('%s no descifra con esta clave; bórralo si quieres regenerarlo' % os.path.basename(path))
-        if viejo == plain:
-            return False
-    iv = os.urandom(12)
-    ct = AESGCM(key).encrypt(iv, gzip.compress(plain, 9), None)
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write(base64.b64encode(iv + ct).decode('ascii'))
+        with open(path, 'rb') as f:
+            if f.read() == plain:
+                return False
+    with open(path, 'wb') as f:
+        f.write(plain)
     return True
 
 
 def main():
-    with open(KEYF, encoding='utf-8') as f:
-        pw = f.read().strip().encode('utf-8')
-    if not pw:
-        fail('el archivo de clave está vacío')
-    key = HKDF(algorithm=hashes.SHA256(), length=32, salt=SALT, info=INFO).derive(pw)
     ext = leer_extras(os.path.join(PRIV, 'extras.txt'))
 
     # 1) cargar bancos
@@ -245,7 +230,7 @@ def main():
         if qid not in vistos:
             fail('extras.txt: el id «%s» no existe en los bancos' % qid)
 
-    # 3) construir y cifrar
+    # 3) construir
     resumen = []
     avisos = 0
     for cfg, nombre, parciales in materias:
@@ -264,20 +249,27 @@ def main():
         obj = {'v': 1, 'id': mid, 'n': nombre,
                'parciales': [{'id': pid, 'n': pname, 'nota': '', 'qs': outq} for pid, pname, outq, _ in pout]}
         plain = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
-        if '30/31' in plain.decode('utf-8'):
-            avisos += 1
-            print('AVISO: %s contiene «30/31» (calificación); revisa notas o extras' % mid)
+        for _, _, outq, _ in pout:
+            for x in outq:
+                for campo in ('q', 'o', 'e', 'n', 'conf', 't'):
+                    m = PRIVADO.search(json.dumps(x.get(campo, ''), ensure_ascii=False))
+                    if m:
+                        avisos += 1
+                        print('AVISO: %s, campo «%s»: posible dato privado «%s»' % (x['id'], campo, m.group(0)))
         resumen.append((mid, nombre, plain, pout))
 
-    # 4) escribir cifrado (solo después de construir todo, para no dejar mitad escrito)
+    if avisos:
+        fail('%d posible(s) dato(s) privado(s); corrige extras.txt o la leyenda. No se escribió nada.' % avisos)
+
+    # 4) escribir (solo después de construir todo, para no dejar mitad escrito)
     ex_dir = os.path.join(SITE, 's6', 'examenes')
     os.makedirs(ex_dir, exist_ok=True)
-    resumen = [(mid, nombre, cifrar_si_cambia(os.path.join(ex_dir, mid + '.txt'), plain, key), pout)
+    resumen = [(mid, nombre, escribir_si_cambia(os.path.join(ex_dir, mid + '.json'), plain), pout)
                for mid, nombre, plain, pout in resumen]
 
     # 5) imprimir conteos (sin preguntas ni claves)
     for mid, nombre, cambio, pout in resumen:
-        print('%s (%s): %s' % (mid, nombre, 'cifrado nuevo' if cambio else 'sin cambios'))
+        print('%s (%s): %s' % (mid, nombre, 'actualizado' if cambio else 'sin cambios'))
         for pid, pname, outq, excl in pout:
             dud = sum(1 for x in outq if x.get('dud'))
             sin_e = sum(1 for x in outq if 'e' not in x)
@@ -303,7 +295,7 @@ def main():
         with open(os.path.join(dst, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(pag)
         print('página: %s/index.html' % carpeta)
-    print('listo' + (' (con %d aviso(s))' % avisos if avisos else ''))
+    print('listo')
 
 
 if __name__ == '__main__':

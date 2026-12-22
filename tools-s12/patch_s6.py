@@ -3,7 +3,7 @@
 #   (mismos campos que las demás: id, titulo, materia, codigo, color, descripcion, temas, modos) más `src`.
 # - abrir(): una tarjeta con `src` abre su página directo en el marco (las guías no son artefactos srcdoc: cargan
 #   amboss.js, tablas, etc. con rutas relativas) y «Abrir solo» apunta a esa página.
-# - Estilo propio de la tarjeta de Dermatología (bloque <style data-s6guias>).
+# - Estilo propio de cada tarjeta (bloque <style data-s6guias>).
 # Idempotente. Correrlo después de tools-anki/patch_anki.py (que reescribe el bloque de Anki de este mismo archivo).
 # Uso: python3 tools-s12/patch_s6.py [ruta/a/s6/index.html ...]   (sin argumentos: site/s6/index.html)
 #      Para la copia del artefacto: python3 tools-s12/patch_s6.py <copia>/s6/index.html
@@ -14,7 +14,7 @@ SITE = os.path.join(HERE, '..', 'site')
 hub = json.load(open(os.path.join(HERE, 'hub.json'), encoding='utf-8'))
 js = lambda v: json.dumps(v, ensure_ascii=False)
 
-CODIGOS = {'dermatologia': 'DER', 'obstetricia': 'OBS'}  # guías de tools-s12 que van al anaquel de 6º
+CODIGOS = {'dermatologia': 'DER', 'obstetricia': 'OBS', 'neurologia': 'NEU', 'nefrologia': 'NEF'}  # guías de tools-s12 que van al anaquel de 6º
 
 def entries():
     out = []
@@ -55,6 +55,47 @@ UTERO = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
         "%3Cpath d='M51 30 q2 2 4 0 M58 30 q2 2 4 0' stroke='%238a4b62' stroke-width='1.4' fill='none'/%3E"
         "%3Cpath d='M58 50 l-3 -3 a2 2 0 0 1 3 -2 a2 2 0 0 1 3 2Z' fill='%23d6336c'/%3E%3C/svg%3E")
 
+# portadas de Neurología y Nefrología: dibujo propio y degradado por tarjeta
+SVG = {
+    # neurona con trazo de EEG
+    'neurologia': ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 70'>"
+                   "<g fill='none' stroke='#dfe6ff' stroke-linecap='round'>"
+                   "<path d='M36 30 C28 24 22 24 12 14 M24 22 C20 18 20 12 22 6 M34 38 C26 42 20 42 8 40 M22 42 C16 48 14 54 14 60 M40 44 C38 52 34 58 32 66 M42 26 C42 18 46 12 48 4 M45 14 C50 12 54 10 60 10' stroke-width='3'/>"
+                   "<path d='M52 37 C66 42 84 30 104 36' stroke-width='3'/>"
+                   "<path d='M104 36 C112 34 116 28 122 20 M104 36 C112 38 118 40 126 38 M104 36 C110 42 114 50 122 56' stroke-width='2.4'/></g>"
+                   "<g fill='#a9b7ff' stroke='#dfe6ff' stroke-width='1'><rect x='60' y='34' width='13' height='8' rx='4' transform='rotate(2 66 38)'/><rect x='77' y='30' width='13' height='8' rx='4' transform='rotate(-8 83 34)'/></g>"
+                   "<path d='M30 34 C31 26 38 23 44 26 C50 28 55 33 54 38 C52 45 45 47 39 46 C33 44 29 40 30 34Z' fill='#dfe6ff'/><circle cx='42' cy='36' r='5.5' fill='#3b4a9e'/><circle cx='43' cy='35' r='1.8' fill='#f26b21'/>"
+                   "<g fill='#f26b21'><circle cx='122' cy='19' r='2.8'/><circle cx='126' cy='38' r='2.8'/><circle cx='122' cy='57' r='2.8'/></g></svg>"),
+    # nefrona: riñón con túbulo
+    'nefrologia': ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'>"
+                   "<path d='M66 6 C90 2 106 20 105 42 C104 64 88 78 70 74 C56 70 56 58 62 52 C68 46 68 38 62 32 C54 24 54 10 66 6Z' fill='#d9f3f3' stroke='#8fd3d6' stroke-width='2.5'/>"
+                   "<g fill='#58b3b8'><path d='M76 14 L90 18 L78 28Z'/><path d='M92 26 L98 40 L82 36Z'/><path d='M97 48 L90 62 L81 48Z'/><path d='M82 68 L70 66 L76 55Z'/></g>"
+                   "<path d='M80 30 C74 36 72 38 64 41 M84 42 H64 M78 54 C74 48 72 45 64 43 M64 42 C50 42 46 50 44 78' fill='none' stroke='#ffe2b0' stroke-width='4.5' stroke-linecap='round'/>"
+                   "<path d='M20 34 H62' stroke='#ff9c8a' stroke-width='4' stroke-linecap='round'/><path d='M20 42 H56' stroke='#9cc4ff' stroke-width='4' stroke-linecap='round'/></svg>"),
+}
+# degradado, color oscuro del texto "Abrir" en modo oscuro, por tarjeta
+PAL = {
+    'neurologia': ('#6d7fd0', '#3b4a9e', '#2e3b85', '#1f2a63', '#2e3b85', '#a9b7ff', 'rgba(10,14,40,.4)', 'rgba(230,236,255,.22)', 124, 70),
+    'nefrologia': ('#4fb7bf', '#0f7c86', '#0d6870', '#0a5a61', '#0d6870', '#8fdbe2', 'rgba(4,40,44,.4)', 'rgba(220,250,250,.22)', 120, 80),
+}
+
+def css_portada(did):
+    hi, c, c2, c3, open_c, dark, sombra, puntos, w, h = PAL[did]
+    sel = '.folder[data-id="%s"]' % did
+    url = 'url("data:image/svg+xml,%s") no-repeat right bottom/contain' % SVG[did]
+    before = ('background-image:radial-gradient(%s 1px,transparent 1.6px);background-size:12px 12px' % puntos)
+    return (
+        '%s .swatch{background:radial-gradient(120%% 150%% at 100%% 0%%,%s 0%%,transparent 55%%),linear-gradient(135deg,%s 0%%,%s 50%%,%s 100%%)}\n'
+        '%s .swatch::before{content:"";position:absolute;inset:0;%s}\n'
+        '%s .swatch::after{content:"";position:absolute;right:8px;bottom:0;width:%dpx;height:%dpx;background:%s;filter:drop-shadow(0 6px 8px %s)}\n'
+        '%s .swatch .mono{left:14px;right:auto;top:-18px;opacity:.13}\n'
+        '%s .swatch .code{position:relative;z-index:1}\n'
+        '%s:hover{border-color:%s}\n'
+        '%s .open{color:%s}\n'
+        '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) %s .open{color:%s}}\n'
+        ':root[data-theme="dark"] %s .open{color:%s}\n'
+    ) % (sel, hi, c, c2, c3, sel, before, sel, w, h, url, sombra, sel, sel, sel, c, sel, open_c, sel, dark, sel, dark)
+
 STYLE = ('<style data-s6guias>\n'
          '.folder[data-id="dermatologia"] .swatch{background:radial-gradient(120% 150% at 100% 0%,#e7896b 0%,transparent 55%),linear-gradient(135deg,#c4634a 0%,#a24632 50%,#7a3326 100%)}\n'
          '.folder[data-id="dermatologia"] .swatch::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,236,224,.32) 1.1px,transparent 1.7px),radial-gradient(rgba(255,236,224,.18) .7px,transparent 1.2px);background-size:15px 15px,7px 9px;background-position:0 0,3px 4px}\n'
@@ -74,6 +115,7 @@ STYLE = ('<style data-s6guias>\n'
          '.folder[data-id="obstetricia"] .open{color:#a02e66}\n'
          '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .folder[data-id="obstetricia"] .open{color:#f29cc4}}\n'
          ':root[data-theme="dark"] .folder[data-id="obstetricia"] .open{color:#f29cc4}\n'
+         + css_portada('neurologia') + css_portada('nefrologia') +
          '</style>\n')
 
 def patch(path):

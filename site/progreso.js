@@ -136,6 +136,15 @@
 .pg-strip small{display:block;font:700 .6rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .pg-strip em{display:block;margin-top:2px;font-style:normal;font-weight:700;font-size:.9rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pg-strip>i{flex:none;font-style:normal;font:800 .82rem var(--f-display);color:var(--go,var(--green-3));white-space:nowrap}
+.pg-racha{padding:14px 18px;gap:16px}.pg-racha .pg-fl{min-width:62px;height:62px;font-size:1.7rem;border-radius:14px}.pg-racha .pg-fl svg{width:20px;height:20px}
+.pg-racha strong{display:block;font:800 1.08rem/1.2 var(--f-display)}.pg-racha em{white-space:normal;font-weight:600;font-size:.88rem}
+.pg-racha small{margin-top:4px;font:500 .8rem/1.3 var(--f-display);letter-spacing:0;text-transform:none}
+.pg-strip .pg-sem{flex:none!important;display:grid;grid-template-rows:repeat(7,9px);grid-auto-flow:column;grid-auto-columns:9px;gap:3px}
+.pg-sem i{border-radius:2.5px;background:color-mix(in srgb,var(--ink) 11%,transparent)}.pg-sem .no{background:none}
+.pg-sem .l1{background:color-mix(in srgb,var(--orange) 34%,var(--paper))}.pg-sem .l2{background:color-mix(in srgb,var(--orange) 58%,var(--paper))}.pg-sem .l3{background:color-mix(in srgb,var(--orange) 80%,var(--paper))}.pg-sem .l4{background:var(--orange)}
+.pg-sem .td{outline:1.5px solid var(--ink);outline-offset:1px}
+.pg-sem .dl{grid-row:1/8;display:grid;grid-template-rows:repeat(7,9px);gap:3px}.pg-sem .dl s{font:600 .56rem/9px var(--f-display);text-decoration:none;color:var(--muted)}
+@media (max-width:560px){.pg-racha{flex-wrap:wrap;padding:14px}.pg-racha .pg-fl{min-width:54px;height:54px;font-size:1.45rem}.pg-strip.pg-racha em{font-size:.86rem}.pg-strip .pg-sem{width:100%;grid-template-rows:repeat(7,1fr);grid-auto-columns:1fr;gap:4px;height:112px}.pg-sem .dl{grid-template-rows:repeat(7,1fr);gap:4px}.pg-sem .dl s{line-height:12px;font-size:.62rem}}
 .pg-exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
 .pg-ex{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;padding:10px 12px;border-radius:16px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--c);transition:border-color .15s,transform .15s}
 .pg-ex:hover{border-color:var(--c)}
@@ -207,7 +216,9 @@
     if(!w){w=document.createElement("div");w.id="pgHome";w.className="pg-home";hd.appendChild(w)}
     const A=activity(),S=streak(A),t=today(),x=A[t]||{},X=exams();
     const bits=[];if(x.t)bits.push(`${nf(x.t)} ${pl(x.t,"tarjeta","tarjetas")}`);if(x.p)bits.push(`${x.p} ${pl(x.p,"pregunta","preguntas")}`);if(x.c)bits.push(`${x.c} ${pl(x.c,"caso","casos")}`);if(x.v)bits.push(`${x.v} ${pl(x.v,"subtema visto","subtemas vistos")}`);
-    const st=`<a class="pg-strip" href="#progreso" aria-label="Mi progreso: racha de ${S.cur} ${pl(S.cur,"día","días")}"><span class="pg-fl${S.cur?"":" off"}">${FLAME}${S.cur}</span><span><small>Mi progreso · ${S.cur?`racha de ${S.cur} ${pl(S.cur,"día","días")}`:"empieza tu racha hoy"}${S.best>S.cur?` · mejor ${S.best}`:""}</small><em>${bits.length?"Hoy: "+bits.join(" · "):S.cur?"Estudia algo hoy para no perder tu racha":"Repasa unas tarjetas o lee un subtema para empezar"}</em></span><i><span>Ver </span>›</i></a>`;
+    const dl=["L","M","M","J","V","S","D"],cel=[],ini=addD(t,-(7*11+(parseD(t).getDay()+6)%7));let act=0;
+    for(let d=ini;d<=addD(ini,83);d=addD(d,1)){const y=A[d]||{},n=(y.t||0)+3*(y.p||0)+5*(y.c||0)+2*(y.v||0)+(y.m||0);if(n)act++;cel.push(`<i class="${d>t?"no":!n?"":n<15?"l1":n<50?"l2":n<120?"l3":"l4"}${d===t?" td":""}"></i>`)}
+    const st=`<a class="pg-strip pg-racha" href="#progreso" aria-label="Racha de ${S.cur} ${pl(S.cur,"día","días")}; estudiaste ${act} ${pl(act,"día","días")} en las últimas 12 semanas. Ver mi progreso"><span class="pg-fl${S.cur?"":" off"}">${FLAME}${S.cur}</span><span><strong>${S.cur?pl(S.cur,"día seguido","días seguidos"):"Empieza tu racha hoy"}</strong><em>${bits.length?"Hoy: "+bits.join(" · "):S.cur?"Estudia algo hoy para no perder tu racha":"Repasa unas tarjetas o lee un subtema para empezar"}</em>${S.best?`<small>Mejor racha: ${S.best} · ${act} ${pl(act,"día","días")} en 12 semanas</small>`:""}</span><span class="pg-sem" aria-hidden="true"><span class="dl">${dl.map(x=>`<s>${x}</s>`).join("")}</span>${cel.join("")}</span></a>`;
     const ex=X.slice(0,3).map(o=>{const e=o.e,c=esc(e.color||"#00543c"),h=o.d<=1?left(o):0;
       const big=o.d===0?"HOY":o.d===1&&h<=30?h+"<span style=\"font-size:.55em\"> h</span>":o.d,unit=o.d===0?"es el examen":o.d===1&&h<=30?"faltan":pl(o.d,"día","días");
       const plan=o.n?(o.hoy?(o.falta?`Hoy toca: <b>${o.falta} ${pl(o.falta,"tema","temas")}</b>${o.next[0]?" · "+esc(o.next[0]):""}`:`<b class="ok">Plan de hoy hecho ✓</b>`):`${o.hechos}/${o.n} temas estudiados`):"Agrega sus temas para armar tu plan";
@@ -317,6 +328,6 @@
   addEventListener("storage",ev=>{if(ev.key&&!/^(carrera-|examen-gastro|sim-gastro)/.test(ev.key))return;homeSoon();if(ready&&!$("#progreso").hidden){clearTimeout(drawT);drawT=setTimeout(draw,200)}});
   let drawT=0;
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){home();draw()}});
-  window.Progreso={open,close,porSemestre,refresh:()=>{home();draw()},exams,streak:()=>streak(activity())};
+  window.Progreso={open,close,porSemestre,vistos:()=>J("carrera-vistos",{})||{},refresh:()=>{home();draw()},exams,streak:()=>streak(activity())};
   if(document.readyState==="loading")addEventListener("DOMContentLoaded",boot);else boot();
 })();

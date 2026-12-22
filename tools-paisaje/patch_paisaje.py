@@ -7,7 +7,7 @@ CSS=open(os.path.join(A,'paisaje.css'),encoding='utf-8').read();JS=open(os.path.
 TEMA='<script>try{var t=localStorage.getItem("carrera-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>'
 MODO='<!--paisaje-modo--><script>try{if(localStorage.getItem("carrera-portada")!=="clasica")document.documentElement.classList.add("pj")}catch(e){document.documentElement.classList.add("pj")}</script><!--/paisaje-modo-->'
 CAPA=('<!--paisaje-capa--><div class="pj-cap" id="pjCap" aria-hidden="true"><div class="pj-cielo"><i class="d"></i><i class="a"></i><i class="t"></i><i class="n"></i></div>'
- '<div class="pj-tierra"><i class="d"></i><i class="a"></i><i class="t"></i><i class="n"></i></div><canvas id="pjCv"></canvas>'
+ '<div class="pj-tierra"><i class="d"></i><i class="a"></i><i class="t"></i><i class="n"></i><i class="pj-nieve" hidden></i></div><canvas id="pjCv"></canvas>'
  '<span class="pj-pico" id="pjPopo">Popocatépetl<small>5,393 m</small></span><span class="pj-pico" id="pjIzta">Iztaccíhuatl<small>5,230 m</small></span></div><!--/paisaje-capa-->')
 for f in sys.argv[1:] or [os.path.join(SITE,'index.html'),os.path.join(SITE,'app.html')]:
     s=open(f,encoding='utf-8').read()

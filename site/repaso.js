@@ -437,7 +437,7 @@
   }
 
   /* ===== tarjeta en la portada («Tu día») ===== */
-  let stripT=0;
+  let stripT=0,HOY=null;/* HOY: lo pendiente, para «Plan para hoy» (paisaje.js) */
   function strip(){
     clearTimeout(stripT);
     stripT=setTimeout(()=>{
@@ -459,6 +459,7 @@
     a.classList.toggle("ok",!all);
     a.innerHTML=(M.g?`<span class="rp-sr">${ring(M.pct,46).replace('class="rp-ring"','class="rp-ring'+(M.pct>=100?" ok":"")+'"')}<b>${M.pct>=100?"✓":M.pct+"%"}</b></span>`:`<b>${all>999?Math.round(all/100)/10+"k":all}</b>`)+
       `<span><small>Repaso de hoy${M.g?" · meta "+METAS[cfg().meta].n.toLowerCase()+(M.pct>=100?" cumplida":""):" · todas las materias"}</small><em>${all?bits.join(" · ")+(due?` · ≈ ${mins(due)}`:"")+(top.length&&!P.np&&!P.nc?" · "+esc(top.join(", ")):""):`Vas al día${T.n?` · ${nf(T.n)} nuevas disponibles`:""}`}</em></span><i><span>${all?"Repasar":"Ver"} </span>›</i>`;
+    HOY={due,np:P.np,nc:P.nc,g:M.g,d:M.d,pct:M.pct,parts:M.parts||0,mins:due?mins(due):""};try{dispatchEvent(new Event("carrera-repaso-listo"))}catch(e){}
     a.setAttribute("aria-label",all?`Repaso de hoy: ${bits.join(", ")}`+(M.g?`; meta al ${M.pct}%`:""):"Repaso de hoy: vas al día");
   }
 
@@ -478,6 +479,6 @@
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&loaded){if(window.SRS)SRS.reloadAll();compute();paintStrip();draw()}});
   window.Repaso={open,close,refresh:()=>{if(window.SRS)SRS.reloadAll();compute();paintStrip();draw()},
     /* para «Mi progreso» */
-    pend:()=>loadPQ().then(pend),metas:()=>J(MK,{})||{},openCasos,act};
+    pend:()=>loadPQ().then(pend),metas:()=>J(MK,{})||{},openCasos,act,hoy:()=>HOY};
   if(document.readyState==="loading")addEventListener("DOMContentLoaded",boot);else boot();
 })();

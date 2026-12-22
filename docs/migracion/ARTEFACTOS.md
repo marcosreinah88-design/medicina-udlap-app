@@ -84,7 +84,7 @@ Casi todos los parches son **idempotentes** y aceptan la copia del artefacto (ru
 | Farmacología (esquemas) | `tools-farmaco/patch_farmaco.py` | carpeta de la copia |
 | Gastro / Oftalmo (imágenes, diagnóstico) | `tools-gastro/patch.py`, `tools-oftalmo/patch.py`, `patch_diag.py` | ruta de la copia |
 | Guías de 5º (parches de contenido) | `tools-dev/patch_*.py` (pancreatitis, neuropsiq, adicciones, esquizofrenia, colangitis, Bloque III) | ruta de la guía en la copia |
-| Portada «Paisaje de Puebla» | `tools-volcan/patch_volcan.py`, `tools-portadas/patch_portadas.py --artefacto`, `tools-paisaje/patch_paisaje.py` (en ese orden) | `<copia>/index.html`; copiar también `paisaje.js`, `img/paisaje/`, `progreso.js`, `i18n-en.js` y `amboss.js` (con su propia tabla) |
+| Portada «Paisaje de Puebla» | `tools-volcan/patch_volcan.py`, `tools-portadas/patch_portadas.py --artefacto`, `tools-paisaje/patch_paisaje.py` (en ese orden) | `<copia>/index.html`; copiar también `paisaje.js`, `img/paisaje/`, `progreso.js`, `repaso.js`, `subtemas.json`, `i18n-en.js` y `amboss.js` (con su propia tabla) |
 
 Después de cambiar `site/`: `python3 tools-subrayar/firmar.py <clave-privada.pem>` y PR a `main`.
 

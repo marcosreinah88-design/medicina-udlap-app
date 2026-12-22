@@ -17,3 +17,8 @@
 - La edición de venta se ARMA desde `site/` con `tools-venta/armar.py` y se guarda fuera del repo (contenido privado; código abierto). Paso 1: quitar todo lo que la asocia a la UDLAP (nombre, escudo, colores, lema, Blackboard, calendario escolar, Aztecas). Se eligió un script en vez de editar `site/` para no tocar la app que ya usa ni tener que firmar.
 - 13 dic 2026 (después): Marcos pidió quitar la UDLAP también de su app personal. Se aplica con `armar.py site --personal`, que conserva las llaves internas (gist, sal de cifrado) para no romper la sincronización ni AnKing/Leal. No se renombra el repo ni la URL de Pages (rompería las actualizaciones de la Mac).
 - 13 dic 2026 (más tarde): Marcos pidió conservar la paleta verde #00573c y naranja #f26b21 en su app; solo se quitan escudo y textos UDLAP. Opción `--colores-originales`.
+
+## 22 dic 2026 · Bancos de exámenes cifrados
+- Las preguntas salen de exámenes reales: en el repo público van cifradas con la misma clave que AnKing (`site/s6/examenes/*.txt`). El texto, las explicaciones y las imágenes en claro viven en project-files/bancos, nunca en el repo.
+- Las fotos se recortan a la lesión o al trazo (sin caras ni nombres). Las preguntas sin clave se muestran, pero no se califican.
+- Edición de venta: quitar los bancos antes de armarla (contenido de terceros).

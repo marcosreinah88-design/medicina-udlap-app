@@ -45,6 +45,11 @@ async function adoptOld(cache,man,hashes){
     }
   }
 }
+/* versión de la portada guardada: cambia solo si cambió alguno de sus archivos. pwa.js la compara con la que tiene abierta */
+async function appVer(hashes){
+  const t=Object.keys(hashes).filter(basic).sort().map(f=>f+hashes[f]).join();
+  return t?hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t))).slice(0,16):"";
+}
 async function tell(msg){for(const c of await self.clients.matchAll({includeUncontrolled:true}))c.postMessage(msg)}
 
 /* baja lo que falte o haya cambiado; onlyBasic=true solo lo necesario para abrir */
@@ -64,15 +69,25 @@ function sync(onlyBasic){
     await adoptOld(cache,man,hashes);
     const want=Object.keys(man.files).filter(f=>!skip(f)&&(!onlyBasic||basic(f)));
     const todo=want.filter(f=>hashes[f]!==man.files[f]).sort((a,b)=>basic(b)-basic(a));
-    const appChanged=todo.some(f=>basic(f)&&hashes[f]);
     let done=0,failed=0,lastSave=Date.now();
     const save=()=>cache.put(H,new Response(JSON.stringify(hashes)));
-    const queue=todo.slice();
+    /* la portada va primero y completa: se baja todo y se guarda junto, para no mezclar archivos de dos versiones.
+       Si algo falla no se guarda nada de la portada y se intenta en la siguiente revisión; las guías sí avanzan. */
+    const port=todo.filter(basic),resto=todo.filter(f=>!basic(f)),listos=[];let portOk=true;
+    if(port.length){
+      const q=port.slice();
+      try{await Promise.all(Array.from({length:6},async()=>{while(q.length){const f=q.shift();listos.push([f,await fetchVerified(f,man.files[f])])}}));
+        for(const [f,r] of listos){await cache.put(urlOf(f),r);hashes[f]=man.files[f]}
+        done+=port.length;await save();
+      }catch(e){if(onlyBasic)throw e;portOk=false;failed+=port.length;q.length=0}
+    }
+    if(!onlyBasic&&portOk)tell({type:"med-app",v:await appVer(hashes)});
+    const queue=onlyBasic?[]:resto;
     await Promise.all(Array.from({length:4},async()=>{
       while(queue.length){
         const f=queue.shift();
         try{await cache.put(urlOf(f),await fetchVerified(f,man.files[f]));hashes[f]=man.files[f]}
-        catch(e){failed++;if(onlyBasic)throw e}
+        catch(e){failed++}
         done++;
         if(Date.now()-lastSave>3000){lastSave=Date.now();await save();if(!onlyBasic)tell({type:"med-progress",done,total:todo.length})}
       }
@@ -81,7 +96,7 @@ function sync(onlyBasic){
       for(const f of Object.keys(hashes))if(!(f in man.files)){delete hashes[f];await cache.delete(urlOf(f))}
     }
     await save();
-    const r={complete:!onlyBasic&&failed===0,downloaded:todo.length-failed,failed,appChanged:!onlyBasic&&appChanged&&failed===0};
+    const r={complete:!onlyBasic&&failed===0,downloaded:todo.length-failed,failed,portada:portOk};
     if(!onlyBasic)tell({type:"med-synced",...r});
     return r;
   })().finally(()=>{running=null;runningFull=false});
@@ -97,6 +112,7 @@ self.addEventListener("activate",ev=>ev.waitUntil((async()=>{
 })()));
 self.addEventListener("message",ev=>{
   if(ev.data==="sync")ev.waitUntil(sync(false).catch(()=>tell({type:"med-synced",offline:true})));
+  else if(ev.data==="version")ev.waitUntil(caches.open(C).then(readHashes).then(appVer).then(v=>ev.source&&ev.source.postMessage({type:"med-version",v})));
   else if(ev.data==="skip")self.skipWaiting();
 });
 self.addEventListener("fetch",ev=>{

@@ -3807,7 +3807,10 @@ html.pj .hero .resume{display:none}
 @media(max-width:560px){html.pj .hero>.in{padding-top:46px}}
 html:not(.pj) .pj-tierra i{background-image:none!important}
 /* en el cel el botón Calendario ya no se sale por la izquierda */
-@media(max-width:430px){.topbtns .calbtn span{display:none}.topbtns .calbtn{padding:7px}}
+@media(max-width:480px){.topbtns .calbtn span{display:none}.topbtns .calbtn{padding:7px}}
+@media(max-width:350px){.topbtns{gap:3px!important;right:10px!important}.topbtns>*{padding-left:6px!important;padding-right:6px!important}}
+/* iPhone: el cielo llega hasta arriba, detrás de la hora y la batería (la barra verde vuelve al bajar o al abrir algo) */
+html.pj-alto body::before{background:transparent}
 /* ===== Hoy de un vistazo: seguir donde me quedé y atajos ===== */
 .pj-sig{display:flex;align-items:center;gap:16px;width:100%;margin:0 0 10px;padding:14px 18px;border:0;border-radius:14px;background:#00573c;color:#fff;font:inherit;text-align:left;cursor:pointer}
 .pj-sig[hidden]{display:none}

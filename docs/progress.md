@@ -51,3 +51,6 @@
 ## 22 dic 2026 · Racha, plan para hoy, nieve y temporadas
 - [x] Racha con las últimas 12 semanas, Plan para hoy, nieve por avance del semestre con erupción al completarlo, temporadas.
 - [x] «Seguir donde me quedé» llega al subtema en las 38 guías (`tools-dev/test-seguir.js`: 266 subtemas).
+
+## 22 dic 2026 · Portada y actualización en el cel
+- [x] La versión nueva llega sola al cel (sw.js, pwa.js); barra de arriba sin cortes de 320 a 480 px; el cielo llega hasta la hora del iPhone.

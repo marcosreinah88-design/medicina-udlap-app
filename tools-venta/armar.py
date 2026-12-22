@@ -244,7 +244,9 @@ def main():
 
     # firmas del escudo viejo (para reemplazarlo donde va incrustado y para revisar al final)
     escudo_b64 = open(os.path.join(RAIZ, 'tools-carga', 'escudo.b64')).read().strip()
-    jpg_b64 = base64.b64encode(open(os.path.join(sitio, 'img', 'udlap.jpg'), 'rb').read()).decode()
+    # site/ ya va sin el escudo desde el 13 dic 2026: si el jpg no está, no hay nada que reemplazar
+    jpg = os.path.join(sitio, 'img', 'udlap.jpg')
+    jpg_b64 = base64.b64encode(open(jpg, 'rb').read()).decode() if os.path.exists(jpg) else None
 
     render_logo(out, a.colores_originales)
     logo_b64 = base64.b64encode(open(os.path.join(out, 'img', 'logo.jpg'), 'rb').read()).decode()
@@ -263,7 +265,9 @@ def main():
                 if k in s:
                     guard['\x00INT%d\x00' % i] = k
                     s = s.replace(k, '\x00INT%d\x00' % i)
-        s = s.replace(escudo_b64, logo_b64).replace(jpg_b64, logo_b64)
+        s = s.replace(escudo_b64, logo_b64)
+        if jpg_b64:
+            s = s.replace(jpg_b64, logo_b64)
         for viejo, nuevo in reps:
             s = s.replace(viejo, nuevo)
         for pat, nuevo in QUITAR_RE:
@@ -310,7 +314,7 @@ def main():
                 s = open(p, encoding='utf-8').read()
             except (UnicodeDecodeError, OSError):
                 continue
-            if escudo_b64[:200] in s or jpg_b64[:200] in s:
+            if escudo_b64[:200] in s or (jpg_b64 and jpg_b64[:200] in s):
                 restos.append((os.path.relpath(p, out), 'escudo incrustado'))
             if a.personal:
                 for k in INTERNAS:

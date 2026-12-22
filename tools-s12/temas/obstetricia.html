@@ -12,17 +12,17 @@
   --hy:#e0621c;--hy-soft:#fdeee4;--cl:#1e6a4e;--cl-soft:#e3f1ea;--ok:#1f7a45;--bad:#b3261e;
   --c-soft:color-mix(in srgb,var(--c) 9%,var(--paper));--c-ink:color-mix(in srgb,var(--c) 80%,#000);
   --f-d:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;--f-b:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;--f-m:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
-  --ob-p0:#c0476f;--ob-p1:#1e6a4e;--ob-p2:#c2611f;--ob-p3:#6a4c9c;
+  --ob-p0:#c0476f;--ob-p1:#1e6a4e;--ob-p2:#c2611f;--ob-p3:#6a4c9c;--ob-p4:#2b5f8f;
   --ob-sh:0 1px 2px rgba(40,20,28,.06),0 6px 18px -10px rgba(40,20,28,.2)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c:#ef8db5;--bg:#141012;--paper:#1d171a;--sunk:#271f23;--ink:#f1e8eb;--muted:#b6a6ad;--line:#3a2e33;
   --ob-lila:#b9a2e6;--ob-info:#b9a2e6;--ob-warn:#ebc066;--ob-skin:#e9c5b2;--ob-skin2:#d9a98f;
   --hy:#ff9a66;--hy-soft:#3a2117;--cl:#62c79d;--cl-soft:#16302a;--ok:#6bd39a;--bad:#f2988f;
-  --ob-p0:#ef8db5;--ob-p1:#62c79d;--ob-p2:#f2a36b;--ob-p3:#b9a2e6;--ob-sh:0 1px 0 rgba(255,255,255,.03);
+  --ob-p0:#ef8db5;--ob-p1:#62c79d;--ob-p2:#f2a36b;--ob-p3:#b9a2e6;--ob-p4:#8ab6ee;--ob-sh:0 1px 0 rgba(255,255,255,.03);
   --c-soft:color-mix(in srgb,var(--c) 16%,var(--paper));--c-ink:#f6b9d2}}
 :root[data-theme="dark"]{--c:#ef8db5;--bg:#141012;--paper:#1d171a;--sunk:#271f23;--ink:#f1e8eb;--muted:#b6a6ad;--line:#3a2e33;
   --ob-lila:#b9a2e6;--ob-info:#b9a2e6;--ob-warn:#ebc066;--ob-skin:#e9c5b2;--ob-skin2:#d9a98f;
   --hy:#ff9a66;--hy-soft:#3a2117;--cl:#62c79d;--cl-soft:#16302a;--ok:#6bd39a;--bad:#f2988f;
-  --ob-p0:#ef8db5;--ob-p1:#62c79d;--ob-p2:#f2a36b;--ob-p3:#b9a2e6;--ob-sh:0 1px 0 rgba(255,255,255,.03);
+  --ob-p0:#ef8db5;--ob-p1:#62c79d;--ob-p2:#f2a36b;--ob-p3:#b9a2e6;--ob-p4:#8ab6ee;--ob-sh:0 1px 0 rgba(255,255,255,.03);
   --c-soft:color-mix(in srgb,var(--c) 16%,var(--paper));--c-ink:#f6b9d2}
 body{background:var(--bg);font-size:17px;line-height:1.55}
 h1,h2,h3,h4{font-family:var(--f-d)}
@@ -117,7 +117,7 @@ nav.tabs button[aria-selected="true"]{background:var(--c);color:#fff}
 /* ---- bloques (parciales) con ícono, como los de Gastro ---- */
 .parc{--pt:var(--ob-p0);overflow:visible;border:1px solid color-mix(in srgb,var(--pt) 30%,var(--line));border-radius:14px;padding:14px 16px;
   background:color-mix(in srgb,var(--pt) 10%,var(--paper));box-shadow:none;margin:34px 0 16px;gap:2px 14px}
-.parc[data-p="1"]{--pt:var(--ob-p1)}.parc[data-p="2"]{--pt:var(--ob-p2)}.parc[data-p="3"]{--pt:var(--ob-p3)}
+.parc[data-p="1"]{--pt:var(--ob-p1)}.parc[data-p="2"]{--pt:var(--ob-p2)}.parc[data-p="3"]{--pt:var(--ob-p3)}.parc[data-p="4"]{--pt:var(--ob-p4)}
 .parc::before,.parc::after{display:none}
 .parc .pn{width:46px;height:46px;border-radius:12px;background:var(--pt);box-shadow:none;font:800 18px/1 var(--f-d);grid-row:span 3}
 .parc .pn svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
@@ -816,23 +816,26 @@ var PARC=[ /* en el orden de data-p de los parciales */
  {k:"normal",n:["Embarazo normal"],c:"--ob-p0"},
  {k:"parto",n:["Parto y puerperio"],c:"--ob-p1"},
  {k:"primera",n:["Complicaciones de la","primera mitad"],c:"--ob-p2"},
- {k:"segunda",n:["Complicaciones de la","segunda mitad"],c:"--ob-p3"}];
+ {k:"segunda",n:["Complicaciones de la","segunda mitad"],c:"--ob-p3"},
+ {k:"examen",n:["De tus exámenes"],c:"--ob-p4"}];
 var ICO={ /* íconos propios de 24x24 (trazo blanco) */
  normal:'<circle cx="10.2" cy="3.7" r="2.3"/><path d="M8.8 7.4C7.2 9.4 7.1 13.2 8.2 16.2v5.3M11 7.4c1 1.4 1.2 2.6 1 3.7 5.2.5 6.4 6.6.6 7.2l-.2 3.2M9.8 9.8l2.8 4"/>',
  parto:'<circle cx="12" cy="7.2" r="3.4"/><path d="M6.2 12.6c3.6-2 8-2 11.6 0 .8 4.4-1.8 8.2-5.8 8.4-4 .2-6.6-4-5.8-8.4z"/><path d="M8.6 15.6l6.8-1.8"/>',
  primera:'<path d="M12 3.2c0 0-6 6.8-6 11a6 6 0 0 0 12 0c0-4.2-6-11-6-11z"/><path d="M9.4 14.6a2.8 2.8 0 0 0 2.4 2.8"/>',
- segunda:'<path d="M2.6 13h4l2-5.4 3.2 10.4 2.6-7.4 1.6 2.4h5.4"/>'};
+ segunda:'<path d="M2.6 13h4l2-5.4 3.2 10.4 2.6-7.4 1.6 2.4h5.4"/>',
+ examen:'<path d="M6 3.6h9l3.4 3.4v13.4H6z"/><path d="M9 11.4l1.6 1.6 3-3.2M9 16.6h6"/>'};
 function sv(t,a,txt){var e=document.createElementNS(SVGNS,t);for(var n in a)e.setAttribute(n,a[n]);if(txt!=null)e.textContent=txt;return e}
-function parcInfo(){var g=document.getElementById("mgrid"),R=[0,1,2,3].map(function(){return{n:0,d:0}}),p=-1;if(!g)return R;
+function parcInfo(){var g=document.getElementById("mgrid"),R=PARC.map(function(){return{n:0,d:0}}),p=-1;if(!g)return R;
  [].forEach.call(g.children,function(c){if(c.classList.contains("mparc"))p=+c.dataset.p;else if(c.classList.contains("mc")&&R[p]){R[p].n++;if(c.classList.contains("ok"))R[p].d++}});return R}
 function Y(w){return 36+w*7.6}
 var STA=[ /* estaciones: parcial, posición y de dónde sale el desvío */
  {p:0,x:78,y:Y(4.5),side:"r"},
  {p:2,x:326,y:166,side:"l",from:Y(9)},
  {p:3,x:326,y:296,side:"l",from:Y(26)},
- {p:1,x:78,y:Y(40),side:"r"}];
+ {p:1,x:78,y:Y(40),side:"r"},
+ {p:4,x:326,y:386,side:"l"}];
 function route(){var f=el("figure",{class:"ob-route"});
- var s=sv("svg",{viewBox:"0 0 380 420",class:"obr",role:"group","aria-label":"Recorrido del embarazo: de la semana 0 al parto y el puerperio, con los cuatro parciales"});
+ var s=sv("svg",{viewBox:"0 0 380 420",class:"obr",role:"group","aria-label":"Recorrido del embarazo: de la semana 0 al parto y el puerperio, con los cinco parciales"});
  s.appendChild(sv("path",{class:"tk t1",d:"M78 "+Y(0)+"V"+Y(13.5)}));s.appendChild(sv("path",{class:"tk t2",d:"M78 "+Y(13.5)+"V"+Y(27.5)}));s.appendChild(sv("path",{class:"tk t3",d:"M78 "+Y(27.5)+"V"+Y(40)}));
  s.appendChild(sv("path",{class:"tk pp",d:"M78 "+(Y(40)+16)+"V398"}));
  STA.forEach(function(t){if(t.from)s.appendChild(sv("path",{class:"br",d:"M78 "+t.from+" C 84 "+(t.y-6)+", 200 "+t.y+", "+t.x+" "+t.y}))});

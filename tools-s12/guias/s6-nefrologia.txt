@@ -1,0 +1,475 @@
+@id nefrologia
+@sem 6
+@orden 8
+@plegado si
+@title Nefrología
+@materia Nefrología
+@codigo NEF
+@color #0f7c86
+@icon fisio
+@sub Fisiología de la nefrona · Lesión renal aguda: prerrenal, renal y posrenal · Nefritis intersticial y rabdomiólisis · Sodio y agua: SIADH y diabetes insípida · Potasio y ECG · Ácido-base · Síndrome nefrótico · Calcio y vitamina D · Litiasis renal
+@desc Guía de Nefrología armada con los temas de tu examen: qué hace cada parte de la nefrona, lesión renal aguda e índices urinarios, nefritis intersticial aguda, rabdomiólisis, hiponatremia e hipernatremia, hiper e hipopotasemia con su ECG, ácido-base, edema nefrótico, calcio, vitamina D y litiasis. Con calculadoras, tarjetas y preguntas tipo examen.
+@nota No sale de tus apuntes de clase: se armó con los **temas de tu examen de Nefrología (parcial 2, el único que está en tu banco)** y con guías públicas, así que **todo cuenta como complemento (†)**. «En tu examen» marca lo que ya te preguntaron. Fuentes: KDIGO 2012 de lesión renal aguda (la actualización 2026 sigue en revisión), KDIGO 2021 de enfermedades glomerulares, UK Kidney Association 2023 con actualización 2026 (hiperpotasemia), guía europea de hiponatremia 2014 y revisión de JAMA 2022, ADA 2024 (cetoacidosis), quinto taller internacional de hiperparatiroidismo primario 2022 y guías de litiasis de AUA y EAU.
+@kw nefrologia riñon nefrona tubulo proximal asa de henle distal colector anhidrasa carbonica bicarbonato aldosterona vasopresina adh lesion renal aguda insuficiencia renal ira lra prerrenal intrinseca posrenal necrosis tubular aguda fena fraccion excretada de sodio kdigo creatinina oliguria anuria hidronefrosis ecografia dialisis nefritis intersticial eosinofilia betalactamicos aine rabdomiolisis cpk mioglobina hiponatremia siadh hipernatremia diabetes insipida desmopresina hiperkalemia hiperpotasemia gluconato de calcio insulina salbutamol hipokalemia hipopotasemia onda u acidosis metabolica brecha anionica acidosis tubular renal sindrome nefrotico edema albumina hiperparatiroidismo pth vitamina d calcitriol hipercalcemia hipocalcemia litiasis calculo oxalato acido urico estruvita citrato
+
+# Parcial: El riñón por dentro :: Para entender los electrolitos hay que saber qué parte de la nefrona hace qué.
+# Fisiología renal
+> Se filtran unos **180 litros al día** y se orinan 1 o 2. Todo lo que se pregunta en nefrología sale de **qué se recupera y dónde**.
+## Filtración glomerular
+> La presión dentro del glomérulo depende de dos llaves: la arteriola que entra y la que sale.
+- **Aferente** (entra): la dilatan las **prostaglandinas**. Los **AINE** la cierran.
+- **Eferente** (sale): la cierra la **angiotensina II**. Los **IECA y ARA II** la abren.
+! **AINE + IECA o ARA II + diurético** = «triple golpe»: cae la presión de filtración y aparece lesión renal aguda.
+- La **creatinina** sube tarde: puede ser normal con la mitad de la función perdida. Un adulto mayor con poco músculo la tiene falsamente baja.
+% 90-120 mL/min :: Filtrado glomerular normal en un adulto joven
+% 0.5 mL/kg/h :: Volumen urinario mínimo; menos es oliguria
+## Qué hace cada segmento
+> Toca los números: cada uno es un segmento con su diurético y su enfermedad.
+^ nefrona.svg :: La nefrona: arriba la corteza, abajo la médula. Cada color es un segmento. :: Esquema propio
+^^ 18,23 :: Glomérulo: filtra. Aquí actúan AINE (aferente) e IECA/ARA II (eferente)
+^^ 38,17 :: Túbulo proximal: recupera 65 % del sodio, 80-90 % del bicarbonato, toda la glucosa. Acetazolamida, iSGLT2
+^^ 47.4,50 :: Asa gruesa ascendente: NKCC2, diluye la orina. Furosemida
+^^ 60,28 :: Túbulo distal: NCC y control fino del calcio (PTH). Tiazidas
+^^ 78,72 :: Colector: aldosterona (sodio y potasio) y vasopresina (agua). Espironolactona, amilorida
+| Segmento ¦ Recupera ¦ Hormona ¦ Diurético ¦ Si se daña
+| **Proximal** ¦ 65 % del Na, **80-90 % del HCO₃⁻**, glucosa, fosfato ¦ Angiotensina II; PTH (baja la del fosfato) ¦ **Acetazolamida**, iSGLT2 ¦ Síndrome de Fanconi
+| Asa ascendente gruesa ¦ 25 % del Na, K, Mg, Ca; **no deja pasar agua** ¦ ¦ **Furosemida** ¦ Bartter
+| **Distal** ¦ 5 % del Na; **Ca regulado por PTH** ¦ **PTH** ¦ **Tiazidas** ¦ Gitelman
+| **Colector** ¦ Na por ENaC, agua por AQP2; secreta K y H⁺ ¦ **Aldosterona, vasopresina** ¦ Espironolactona, amilorida ¦ Diabetes insípida nefrogénica, Liddle
+! **En tu examen:** el control de la reabsorción de calcio está en el **túbulo distal**. La mayor cantidad se recupera en el proximal, pero ahí no se regula con PTH.
++ La **furosemida tira calcio** (sirve de apoyo en hipercalcemia con sobrecarga); las **tiazidas lo guardan** (bajan el calcio en orina).
+## Bicarbonato y anhidrasa carbónica
+> El riñón hace dos trabajos: **recupera** el bicarbonato filtrado y **fabrica** el que se gastó neutralizando ácidos.
+= Recuperar bicarbonato en el túbulo proximal :: H⁺ sale a la luz → se une al HCO₃⁻ filtrado → **anhidrasa carbónica** luminal lo parte en CO₂ y agua → el CO₂ entra a la célula → **anhidrasa carbónica** intracelular rehace H⁺ y HCO₃⁻ → el HCO₃⁻ pasa a la sangre
+- El bicarbonato **nuevo** se forma al excretar **amonio (NH₄⁺)** y acidez titulable (fosfato).
+! **En tu examen:** la enzima para regenerar el bicarbonato es la **anhidrasa carbónica**. Al bloquearla (**acetazolamida**) se pierde bicarbonato y aparece acidosis metabólica hiperclorémica.
+## Aldosterona y vasopresina
+> Una maneja el **volumen** (sodio); la otra, la **concentración** (agua). Confundirlas es el origen de casi todos los errores con el sodio.
+| Hormona ¦ Se libera por ¦ Qué hace
+| **Aldosterona** ¦ Angiotensina II y **potasio alto** ¦ Guarda sodio; **tira potasio e hidrógeno**
+| **Vasopresina (ADH)** ¦ Osmolaridad alta; también **volumen bajo**, dolor, náusea, fármacos ¦ Guarda **agua libre** (acuaporina 2)
+| Péptidos natriuréticos ¦ Aurícula distendida ¦ Tiran sodio
++ Sodio sérico anormal = problema de **agua**. Edema o deshidratación = problema de **sodio total**.
+? Dónde se recupera la mayor parte del bicarbonato :: Túbulo proximal (80-90 %).
+? Enzima que regenera el bicarbonato :: Anhidrasa carbónica.
+? Dónde se regula la reabsorción de calcio :: Túbulo distal, por la PTH.
+? Efecto de los AINE en el glomérulo :: Cierran la arteriola aferente al bloquear prostaglandinas.
+? Efecto de IECA y ARA II en el glomérulo :: Abren la arteriola eferente y bajan la presión de filtración.
+? Triple golpe renal :: AINE + IECA o ARA II + diurético.
+? Qué diurético tira calcio y cuál lo guarda :: Furosemida lo tira; tiazidas lo guardan.
+? Aldosterona: qué guarda y qué tira :: Guarda sodio; tira potasio e hidrógeno.
+? Vasopresina: canal que usa :: Acuaporina 2, en el colector.
+Q Hombre de 72 años con losartán e hidroclorotiazida que toma naproxeno por lumbalgia. Su creatinina pasa de 1.0 a 2.1. ¿Qué mecanismo lo explica? :: *Aferente cerrada y eferente abierta :: Aferente abierta y eferente cerrada :: Obstrucción de los uréteres :: Daño del túbulo distal || El AINE quita las prostaglandinas y el ARA II quita la angiotensina: se cae la presión del glomérulo.
+Q Paciente que toma acetazolamida por glaucoma. ¿Qué alteración esperas? :: *Acidosis metabólica con cloro alto :: Alcalosis metabólica :: Acidosis respiratoria :: Hiperpotasemia || Se pierde bicarbonato en el túbulo proximal; el potasio tiende a bajar.
+Q ¿Qué diurético conviene en alguien con cálculos de calcio y calcio urinario alto? :: *Tiazida :: Furosemida :: Acetazolamida :: Manitol || Aumenta la reabsorción de calcio y baja la calciuria.
+Q ¿Qué estímulo libera aldosterona directamente, aparte de la angiotensina II? :: *Potasio alto :: Sodio alto :: Calcio alto :: Glucosa baja || Así se elimina la carga de potasio por el colector.
+
+# Parcial: El riñón que falla de golpe :: Lesión renal aguda y las dos causas intrínsecas que más preguntan.
+# Lesión renal aguda
+> Caída de la función en horas o días. Siempre la misma pregunta en este orden: **¿posrenal?** (se arregla rápido), **¿prerrenal?** (la más común), **¿intrínseca?**
+## Definición y etapas KDIGO
+> Basta **uno** de tres: creatinina **+0.3 mg/dL en 48 h**, creatinina **×1.5 en 7 días**, u orina **<0.5 mL/kg/h por 6 h**.
+| Etapa ¦ Creatinina ¦ Orina
+| 1 ¦ ×1.5-1.9 o +0.3 mg/dL ¦ <0.5 mL/kg/h por 6-12 h
+| 2 ¦ ×2.0-2.9 ¦ <0.5 mL/kg/h por ≥12 h
+| 3 ¦ ×3, o ≥4.0 mg/dL, o diálisis ¦ <0.3 mL/kg/h por ≥24 h, o anuria ≥12 h
+~ Oliguria :: Menos de 400 mL de orina al día en el adulto.
+~ Anuria :: Menos de 100 mL al día. Obliga a descartar **obstrucción**; también choque o necrosis cortical.
++ Creatinina en µmol/L ÷ 88.4 = mg/dL. En tu examen: 400 µmol/L son 4.5 mg/dL.
+- La actualización de KDIGO **2026** está en revisión pública; mientras no se publique, valen estos criterios.
+## Prerrenal o necrosis tubular: índices urinarios
+> En la prerrenal el túbulo está **sano** y guarda todo el sodio y el agua que puede. En la necrosis tubular ya no puede.
+| Índice ¦ **Prerrenal** ¦ **Necrosis tubular aguda**
+| Sodio urinario ¦ **<20 mEq/L** ¦ >40 mEq/L
+| Osmolaridad urinaria ¦ **>500 mOsm/kg** ¦ <350 (isostenuria)
+| **FENa** ¦ **<1 %** ¦ >2 %
+| BUN/creatinina ¦ **>20:1** ¦ <15:1
+| Sedimento ¦ Limpio o cilindros **hialinos** ¦ Cilindros **granulosos pardos**, células tubulares
+| Con volumen ¦ **Mejora en 24-72 h** ¦ No mejora
+- **FENa** = (Na orina × creatinina plasma) ÷ (Na plasma × creatinina orina) × 100.
+- Con **diuréticos** la FENa engaña: usa la fracción excretada de **urea** (<35 % = prerrenal).
+- La FENa también sale <1 % en contraste, rabdomiólisis y glomerulonefritis aguda.
+! **En tu examen (tres veces):** patrón prerrenal = **oliguria con sodio urinario bajo (<20) y osmolaridad alta**, y se revierte pronto al restablecer la perfusión.
++ **Causas prerrenales:** hemorragia, diarrea, sepsis, insuficiencia cardiaca, cirrosis (síndrome hepatorrenal), AINE e IECA. No todas se tratan con suero: en la cardiaca el tratamiento es **diurético**.
+## Necrosis tubular aguda
+> La causa **intrínseca** más común en el hospital. Es isquémica (choque, sepsis) o tóxica.
+- **Tóxicos:** aminoglucósidos (a los 5-7 días, no oligúrica), anfotericina, cisplatino, contraste, mioglobina, hemoglobina, cadenas ligeras.
+= Evolución :: **Inicio** (horas) → **Mantenimiento** (1-3 semanas: oliguria, **hiperpotasemia, acidosis**, sobrecarga) → **Recuperación** (poliuria; ahora se pierden potasio y agua)
+! **En tu examen:** en la fase temprana de la necrosis tubular = **hiperpotasemia y acidosis metabólica**. En la LRA oligúrica por sepsis, el potasio también **sube** porque no se excreta.
+## Posrenal y ecografía
+> Para que suba la creatinina tienen que obstruirse **los dos lados**, la salida de la vejiga o un **riñón único**.
+- **Causas:** próstata, cáncer de cérvix o vejiga, litos bilaterales, vejiga neurogénica, sonda tapada, fibrosis retroperitoneal.
+= Sospecha de obstrucción :: Palpar vejiga y medir residuo → **Ecografía renal y vesical** → **Hidronefrosis** → Sonda vesical, catéter doble J o nefrostomía → Vigilar **diuresis posobstructiva**
+! **En tu examen (dos veces):** el primer estudio es la **ecografía**, y el hallazgo es la **dilatación del sistema colector**.
+- La ecografía puede salir normal en las primeras horas, con deshidratación o con fibrosis retroperitoneal.
++ Tras destapar, el paciente puede orinar más de 200 mL por hora: repón parte del volumen y revisa sodio y potasio.
+## Tratamiento y cuándo dializar
+> No hay fármaco que cure la LRA. Se quita la causa y se evita más daño.
+- **Volumen** con cristaloide balanceado si falta; **no** dar más si está congestivo. PAM ≥65 mmHg.
+- **Suspender** AINE, IECA o ARA II, aminoglucósidos, metformina; ajustar dosis; evitar contraste si se puede.
+- La **furosemida** sirve para la sobrecarga, **no** para recuperar el riñón. La dopamina «renal» no sirve.
+& AEIOU :: Diálisis urgente: Acidosis (pH <7.1), Electrolitos (K que no cede), Intoxicación (litio, metanol, etilenglicol, salicilatos), Overload (edema pulmonar resistente), Uremia (pericarditis, encefalopatía)
+! Una creatinina alta **por sí sola** no es indicación de diálisis urgente.
+! **En tu examen:** en la obstrucción posrenal con hiperpotasemia grave la clave es **diálisis** si no responde al manejo médico. Recuerda que el tratamiento **de la causa** es **desobstruir**; muchas veces con eso el potasio baja solo.
+? Definición KDIGO de LRA :: Creatinina +0.3 mg/dL en 48 h, ×1.5 en 7 días, u orina <0.5 mL/kg/h por 6 h.
+? Tres tipos de LRA :: Prerrenal, intrínseca (renal) y posrenal.
+? FENa prerrenal y en NTA :: <1 % y >2 %.
+? Sodio y osmolaridad urinarios prerrenales :: Na <20 mEq/L y osmolaridad >500 mOsm/kg.
+? Índice que se usa si tomó diurético :: Fracción excretada de urea: <35 % es prerrenal.
+? Cilindros granulosos pardos :: Necrosis tubular aguda.
+? Cilindros hialinos :: Prerrenal, o personas sanas.
+? Primer estudio ante sospecha de obstrucción :: Ecografía renal y vesical.
+? Hallazgo de la LRA posrenal en la ecografía :: Hidronefrosis (sistema colector dilatado).
+? Electrolitos en la NTA oligúrica :: Potasio alto y acidosis metabólica.
+? Indicaciones de diálisis urgente :: AEIOU: acidosis, electrolitos, intoxicación, overload (sobrecarga) y uremia.
+? Nefrotoxicidad por aminoglucósidos :: A los 5-7 días, no oligúrica, con potasio y magnesio bajos.
+Q Hombre de 65 años con tres días de diarrea, hipotensión ortostática, creatinina de 4.5 y sodio urinario de 8. ¿Qué esperas al darle volumen? :: *Recuperación rápida de la función renal :: Necesidad de diálisis permanente :: Empeoramiento de la creatinina :: Aparición de proteinuria || Sodio urinario bajo = túbulo sano que está ahorrando: prerrenal y reversible.
+Q Paciente en terapia intensiva con choque séptico ya resuelto. Creatinina de 3.8, FENa de 3.5 % y cilindros granulosos. ¿Qué tiene? :: *Necrosis tubular aguda :: LRA prerrenal :: Obstrucción posrenal :: Glomerulonefritis || El túbulo dañado no recupera sodio.
+Q Hombre de 78 años con anuria de 12 horas y masa suprapúbica. ¿Qué haces primero? :: *Sonda vesical y ecografía :: Furosemida IV :: Tomografía con contraste :: Biopsia renal || Retención urinaria por próstata hasta demostrar lo contrario; la sonda diagnostica y trata.
+Q ¿Cuál de estos pacientes necesita diálisis urgente? :: *Creatinina de 5 con frote pericárdico :: Creatinina de 8 sin síntomas, K de 5.0 :: Creatinina de 3 con FENa de 0.5 % :: Potasio de 6.0 que baja con insulina || La pericarditis urémica es indicación; el número de creatinina no.
+Q Mujer con insuficiencia cardiaca, edema pulmonar y creatinina que sube de 1.1 a 1.9; sodio urinario de 10. ¿Qué tratamiento mejora el riñón? :: *Diurético de asa :: Dos litros de solución salina :: AINE :: Restringir la furosemida || Es prerrenal por congestión y bajo gasto (cardiorrenal): más volumen lo empeora.
+
+# Nefritis intersticial y rabdomiólisis
+> Dos causas intrínsecas que se sospechan por el **contexto**: un fármaco nuevo o un músculo destruido.
+## Nefritis intersticial aguda
+> Alergia del intersticio renal, casi siempre a un **fármaco**, días o semanas después de empezarlo.
+- **Tríada clásica:** **fiebre, exantema y eosinofilia**, con LRA y artralgias. Completa aparece en apenas 1 de cada 10: su ausencia no descarta.
+| Causa ¦ Pista
+| **Betalactámicos** (penicilinas, cefalosporinas) ¦ Los más ligados a la tríada; 1-3 semanas
+| **AINE** ¦ Tras meses de uso; poca fiebre; puede dar **síndrome nefrótico**
+| **Inhibidores de la bomba de protones** ¦ Adulto mayor, silenciosa
+| Rifampicina, sulfas, quinolonas, alopurinol, inhibidores de puntos de control ¦ Preguntar siempre
+| No fármacos ¦ Infecciones, sarcoidosis, Sjögren, lupus
+- **Orina:** piuria **estéril**, cilindros leucocitarios, proteinuria leve. Los eosinófilos en orina **no** son confiables. La **biopsia** confirma.
+- **Tratamiento:** **suspender el fármaco**. Si no mejora en 3-7 días, esteroide temprano, con biopsia si se puede.
+! **En tu examen (cinco preguntas):** LRA + fiebre + artralgias + exantema + eosinofilia = **nefritis intersticial aguda**; los fármacos más implicados son los **betalactámicos**; con AINE, lo primero es **suspenderlo**.
+## Nefropatía tubulointersticial crónica
+> El daño es en el **túbulo**, así que falla lo que el túbulo hace: concentrar la orina y eliminar ácido.
+- **Poliuria y nicturia**, **acidosis metabólica** hiperclorémica, alteraciones del potasio, anemia temprana; poca proteinuria (<1 g) y presión casi normal.
+- Causas: analgésicos por años, reflujo, litio, plomo, obstrucción crónica, mieloma.
+! **En tu examen:** el modo más habitual de presentarse una nefropatía intersticial es **poliuria y acidosis metabólica**.
++ Papilas necrosadas (hematuria y cólico): piensa en **analgésicos, diabetes, drepanocitosis** e infección con obstrucción.
+## Rabdomiólisis
+> El músculo se rompe y libera **CPK, mioglobina, potasio y fosfato**. La mioglobina tapa y envenena el túbulo.
+- **Causas:** aplastamiento, **inmovilidad prolongada** (alcohol, drogas, coma), convulsiones, ejercicio extremo, estatinas, cocaína, golpe de calor.
+- **Clínica:** dolor y tensión muscular, debilidad, **orina color refresco de cola**. Puede faltar la tríada.
+| Laboratorio ¦ Por qué
+| **CPK** >5 veces lo normal (riesgo renal con >5000 U/L) ¦ Es el estudio que confirma
+| Tira reactiva **«sangre +» sin eritrocitos** en el sedimento ¦ Es mioglobina
+| **K alto, P alto, ácido úrico alto** ¦ Salen del músculo
+| **Calcio bajo** al inicio ¦ Se deposita en el músculo; luego **rebota**
+= Manejo :: **Solución salina IV temprana y abundante** → Orina de 200-300 mL/h → **ECG y potasio** seriados → Buscar **síndrome compartimental** → Diálisis si hay AEIOU
+! No repongas el calcio si no hay síntomas o cambios en el ECG: después sube solo.
+! **En tu examen:** paciente hallado inconsciente, con dolor a la compresión muscular = pedir **CPK** por rabdomiólisis.
+? Tríada de la nefritis intersticial aguda :: Fiebre, exantema y eosinofilia (completa solo en ~10 %).
+? Fármacos clásicos de la nefritis intersticial aguda :: Betalactámicos; también AINE, inhibidores de la bomba de protones, rifampicina y sulfas.
+? Primer paso en la nefritis intersticial aguda :: Suspender el fármaco.
+? Sedimento de la nefritis intersticial :: Piuria estéril y cilindros leucocitarios.
+? Nefropatía intersticial: presentación habitual :: Poliuria y acidosis metabólica.
+? Rabdomiólisis: estudio que confirma :: CPK (más de 5 veces lo normal).
+? Tira con sangre pero sin eritrocitos :: Mioglobinuria o hemoglobinuria.
+? Electrolitos en la rabdomiólisis :: Potasio y fosfato altos, calcio bajo.
+? Tratamiento de la rabdomiólisis :: Solución salina IV temprana para orinar 200-300 mL/h.
+Q Mujer de 40 años en el día 12 de amoxicilina con fiebre, exantema y creatinina de 2.6. La orina tiene leucocitos y el cultivo es negativo. ¿Qué haces? :: *Suspender la amoxicilina :: Cambiar a cefalexina :: Aumentar la dosis :: Iniciar diálisis || Nefritis intersticial aguda. Otra betalactámica puede mantenerla.
+Q Hombre hallado en el piso después de una sobredosis, con muslo tenso y orina oscura. La tira marca sangre +++ y el sedimento 0-1 eritrocitos. ¿Qué urge revisar? :: *Potasio y ECG :: Antígeno prostático :: Cistoscopia :: Complemento || La rabdomiólisis mata primero por hiperpotasemia.
+Q Mujer de 68 años con omeprazol desde hace un año, creatinina que sube lento y piuria estéril, sin fiebre ni exantema. ¿Qué piensas? :: *Nefritis intersticial por omeprazol :: Infección urinaria :: Glomerulonefritis posestreptocócica :: LRA prerrenal || Con inhibidores de la bomba de protones casi nunca aparece la tríada.
+Q En la rabdomiólisis con calcio de 7.2 mg/dL, sin síntomas y con ECG normal, ¿qué haces con el calcio? :: *Vigilar sin reponer :: Gluconato de calcio en infusión :: Calcitriol :: Bifosfonato || Se corrige solo y en la recuperación suele haber hipercalcemia.
+
+# Parcial: Agua, sodio y potasio :: Los electrolitos son la mitad de tu examen. Primero la causa, luego la velocidad de corrección.
+# Trastornos del sodio y del agua
+> El sodio en sangre mide **cuánta agua hay por cada sodio**, no cuánto sodio tiene el cuerpo.
+## Hiponatremia: cómo se estudia
+> Sodio **<135 mEq/L**. Se contesta en tres pasos.
+= Tres preguntas :: **Osmolaridad sérica** (¿es hipotónica de verdad?) → **Osmolaridad urinaria** (>100: hay vasopresina actuando) → **Sodio urinario** (<30: el cuerpo cree que falta volumen; >30: no)
+| Volumen ¦ Na urinario ¦ Causas ¦ Tratamiento de base
+| **Bajo** ¦ **<30** ¦ Vómito, diarrea, sudor ¦ **Solución salina 0.9 %**
+| Bajo ¦ >30 ¦ **Tiazidas**, Addison, cerebro perdedor de sal ¦ Salina, quitar la causa
+| **Normal** ¦ **>30** ¦ **SIADH**, hipotiroidismo grave, déficit de cortisol ¦ **Restringir agua**
+| Normal, orina diluida (<100) ¦ Bajo ¦ Polidipsia, «té y pan», cerveza ¦ Menos agua, más solutos
+| **Alto** (edema) ¦ <30 ¦ Insuficiencia cardiaca, cirrosis, nefrótico ¦ Restringir agua y sal, diurético
+- **Falsas:** glucosa alta (el sodio baja unos **1.6-2.4 por cada 100 mg/dL** de glucosa sobre 100), triglicéridos o proteínas muy altos.
+! **En tu examen:** lo que separa SIADH de hipovolemia es el **sodio urinario**: **alto (>30) en SIADH**, bajo en hipovolemia.
+## SIADH
+> La vasopresina no se apaga aunque sobre agua. El paciente se ve **euvolémico**.
+- **Criterios:** hiponatremia hipotónica, orina **>100 mOsm/kg**, sodio urinario **>30**, sin edema ni deshidratación, con tiroides, suprarrenal y riñón normales y sin diuréticos. **Ácido úrico bajo** la apoya.
+- **Causas:** cáncer de **células pequeñas** de pulmón, neumonía, enfermedad del SNC, posoperatorio y fármacos: **ISRS, carbamazepina**, ciclofosfamida, desmopresina, éxtasis.
+- **Tratamiento:** restringir líquidos (<1 L/día); si no basta, urea, sal con furosemida o tolvaptán.
+! La **solución salina al 0.9 % puede bajar más el sodio** en SIADH: el paciente elimina la sal y se queda con el agua.
+## Corregir la hiponatremia sin dañar
+> Manda la **gravedad de los síntomas**, no el número.
+- **Síntomas graves** (crisis, coma, vómito, dificultad respiratoria): **solución salina al 3 %, bolo de 100-150 mL en 10-20 min**, hasta 3 veces. Meta: **subir 4-6 mEq/L** en las primeras horas.
+% 8-10 mEq/L :: Máximo que debe subir el sodio en 24 h; no pasar de 8 si hay alcoholismo, desnutrición, hepatopatía, K bajo o Na ≤105
+! Subir demasiado rápido una hiponatremia **crónica** (>48 h) causa **desmielinización osmótica**: a los 2-6 días aparecen disartria, tetraparesia y hasta cautiverio.
+! Bajar demasiado rápido una hipernatremia crónica causa **edema cerebral**.
+& De baja a alta, el puente se mata; de alta a baja, el cerebro se hincha :: Desmielinización y edema cerebral
++ Si el sodio sube de más, se puede **volver a bajar** con desmopresina y glucosa al 5 %.
+## Hipernatremia
+> Sodio **>145**: falta **agua**. Aparece en quien no puede pedirla: lactantes, adultos mayores, intubados.
+| Osmolaridad urinaria ¦ Qué significa
+| **>600-800** ¦ El riñón responde: pérdida extrarrenal (diarrea, sudor, no bebe)
+| **<300** ¦ **Diabetes insípida**
+| 300-600 ¦ Diuresis osmótica (glucosa, manitol, urea) o diabetes insípida parcial
+- **Déficit de agua libre** = agua corporal total × (Na ÷ 140 − 1). Agua corporal: 0.6 × peso en hombres, 0.5 en mujeres y adultos mayores.
+- **Con choque, primero salina al 0.9 %**; ya estable, agua por boca o sonda, glucosa al 5 % o salina al 0.45 %.
+- Bajar **10-12 mEq/L por día** como máximo si es crónica o no se sabe.
+## Diabetes insípida
+> Se pierde **agua libre**: orina abundante y diluida (>3 L al día, <300 mOsm/kg) con osmolaridad plasmática alta. Desde 2022 se llama **déficit de vasopresina** (central) y **resistencia a la vasopresina** (nefrogénica).
+| Dato ¦ Central ¦ Nefrogénica
+| Problema ¦ No se produce vasopresina ¦ El riñón no responde
+| Causas ¦ Cirugía hipofisaria, trauma, tumor, infiltración ¦ **Litio**, hipercalcemia, hipopotasemia, genética
+| Tras **desmopresina** ¦ La orina se concentra **>50 %** ¦ No cambia (<10 %)
+| Tratamiento ¦ **Desmopresina** ¦ Quitar la causa, poca sal, **tiazida**, amilorida si es por litio
+- Si el paciente tiene sed y acceso al agua, el **sodio puede ser normal**.
+- La **polidipsia primaria** también orina mucho, pero con sodio **bajo o normal bajo**.
+! **En tu examen (dos veces):** diabetes insípida = pérdida de **agua libre** con **osmolaridad plasmática alta y poliuria**. El lactante con Na de 159 y orina de 90 mOsm/kg la tiene: con esa deshidratación, un riñón sano concentraría la orina.
+? Tres pasos para estudiar la hiponatremia :: Osmolaridad sérica, osmolaridad urinaria y sodio urinario.
+? SIADH o hipovolemia: qué dato los separa :: Sodio urinario: >30 en SIADH y <30 en hipovolemia.
+? Tratamiento de base del SIADH :: Restringir agua; la salina isotónica puede empeorarlo.
+? Tumor clásico del SIADH :: Cáncer pulmonar de células pequeñas.
+? Hiponatremia con crisis convulsiva :: Salina al 3 %, bolo de 100-150 mL; subir 4-6 mEq/L.
+? Límite de corrección del sodio en 24 h :: 8-10 mEq/L.
+? Corregir rápido una hiponatremia crónica :: Desmielinización osmótica.
+? Corregir rápido una hipernatremia crónica :: Edema cerebral.
+? Hipernatremia con orina de 100 mOsm/kg :: Diabetes insípida.
+? Cómo separar central de nefrogénica :: Con desmopresina: la central concentra la orina.
+? Fármaco que causa diabetes insípida nefrogénica :: Litio.
+? Déficit de agua libre :: Agua corporal × (Na/140 − 1).
+Q Mujer de 70 años que inició sertralina hace 3 semanas. Na de 122, euvolémica, orina de 450 mOsm/kg y Na urinario de 55. ¿Qué haces? :: *Suspender sertralina y restringir agua :: Solución salina al 0.9 % :: Desmopresina :: Furosemida sola || SIADH por ISRS. La salina isotónica puede bajar más el sodio.
+Q Corredora de maratón confusa, que convulsiona, con Na de 116. ¿Qué das? :: *Bolo de salina al 3 % :: Restricción de agua :: Salina al 0.45 % :: Glucosa al 5 % || Hiponatremia aguda con síntomas graves: subir 4-6 mEq/L de inmediato.
+Q Hombre alcohólico con Na de 108 que sube a 126 en 24 h. Al tercer día no habla ni mueve las extremidades. ¿Qué pasó? :: *Desmielinización osmótica :: Edema cerebral :: Hemorragia subaracnoidea :: Encefalopatía hepática || Subió 18 mEq/L en un paciente de alto riesgo; el límite era 8.
+Q Paciente operado de hipófisis que orina 6 L al día, con Na de 152 y orina de 110 mOsm/kg. Tras desmopresina la orina sube a 480. ¿Qué tiene? :: *Diabetes insípida central :: Diabetes insípida nefrogénica :: SIADH :: Polidipsia primaria || El riñón responde a la hormona: lo que falta es la hormona.
+Q Hombre con vómito de 4 días, mucosas secas, Na de 128 y Na urinario de 9. ¿Qué tratamiento va? :: *Solución salina al 0.9 % :: Restricción de agua :: Tolvaptán :: Salina al 3 % || Hipovolemia: al recuperar volumen se apaga la vasopresina. Vigila que no suba demasiado rápido.
+
+# Trastornos del potasio
+> 98 % del potasio está **dentro** de las células. Lo que mata es el efecto en el corazón: **siempre ECG**.
+## El ECG del potasio
+^ ecg-potasio.svg :: De potasio bajo a potasio muy alto: mira la onda T y el ancho del QRS. :: Esquema propio
+| Potasio ¦ ECG
+| **Bajo** ¦ T **aplanada**, **onda U** prominente, ST bajo, extrasístoles, torsades de pointes
+| Alto, temprano ¦ **T picuda**, angosta y simétrica
+| Más alto ¦ PR largo, P que desaparece
+| Muy alto ¦ **QRS ancho**, onda sinusoidal, fibrilación ventricular o asistolia
+! **En tu examen:** hipopotasemia = **ondas U prominentes con T aplanada**.
+! El ECG **no siempre avisa**: puede ser normal con potasio de 7. Un ECG normal no autoriza a esperar.
+## Hiperpotasemia: causas
+> Primero descarta que sea **falsa** (muestra hemolizada, torniquete apretado, leucocitos o plaquetas muy altos).
+| Mecanismo ¦ Ejemplos
+| **No se elimina** ¦ **Lesión renal aguda o crónica**, IECA o ARA II, espironolactona, trimetoprima, heparina, Addison, AINE
+| **Sale de la célula** ¦ Acidosis, **falta de insulina** (cetoacidosis), rabdomiólisis, lisis tumoral, betabloqueador, succinilcolina
+| Entra de más ¦ Suplementos, transfusión masiva; solo si el riñón ya falla
+- **Qué tan grave es**, según la UK Kidney Association:
+| Grado ¦ Potasio (mmol/L)
+| Leve ¦ 5.5-5.9
+| Moderada ¦ 6.0-6.4
+| **Grave** ¦ **≥6.5**, o cualquier valor con cambios en el ECG
+## Hiperpotasemia: tratamiento
+> Tres tiempos: **proteger** el corazón, **meter** el potasio a la célula y **sacarlo** del cuerpo.
+| Paso ¦ Qué ¦ Dosis ¦ Efecto
+| **1. Proteger** ¦ **Calcio IV** ¦ Gluconato al 10 % **30 mL en 10 min** (o cloruro 10 mL) ¦ En minutos; dura 30-60 min; **no baja el potasio**
+| **2. Meter** ¦ **Insulina rápida + glucosa** ¦ **10 U + 25 g** de glucosa ¦ 15-30 min; dura 4-6 h; vigilar **hipoglucemia** 6 h
+| 2. Meter ¦ Salbutamol nebulizado ¦ 10-20 mg ¦ 30 min; nunca solo
+| 2. Meter ¦ Bicarbonato ¦ Solo con **acidosis metabólica** importante ¦ Lento; no es de rutina
+| **3. Sacar** ¦ Ciclosilicato de zirconio 10 g, patirómero ¦ ¦ Horas
+| 3. Sacar ¦ Furosemida ¦ Si orina ¦ Horas
+| **3. Sacar** ¦ **Diálisis** ¦ Si no cede, anuria o AEIOU ¦ Definitivo
+- Si la glucosa inicial es <126 mg/dL (7 mmol/L), dejar una infusión de glucosa al 10 % después.
+- Se repite el calcio a los 5-10 minutos si el ECG no mejora.
+! **En tu examen (dos veces):** con cambios en el ECG, **primero calcio IV**; luego insulina con glucosa, y después eliminarlo.
+! **En tu examen:** el **bicarbonato** es la medida complementaria cuando hay **acidosis metabólica**. Las guías ya no lo recomiendan de rutina sin acidosis.
++ **Cetoacidosis diabética:** el potasio sale **alto o normal**, pero el **total está bajo**. La insulina lo mete a la célula y cae rápido: si K es **<3.5**, se repone **antes** de dar insulina; entre 3.5 y 5, se agrega a los líquidos. En la cetoacidosis la glucosa se añade cuando la glucemia baja a **~250 mg/dL**, no desde el inicio.
+## Hipopotasemia
+> Potasio **<3.5**. Debilidad, calambres, íleo, arritmias; si es grave, parálisis y rabdomiólisis.
+| Causa ¦ Ácido-base ¦ K urinario
+| **Diarrea** ¦ **Acidosis** metabólica (se pierde bicarbonato) ¦ Bajo (<20 mEq/L)
+| **Vómito** ¦ **Alcalosis** metabólica ¦ Alto; cloro urinario **bajo**
+| Diuréticos ¦ Alcalosis ¦ Alto
+| Hiperaldosteronismo ¦ Alcalosis + **hipertensión** ¦ Alto
+| Acidosis tubular renal 1 y 2 ¦ Acidosis ¦ Alto
+| Entra a la célula ¦ Insulina, salbutamol, alcalosis, parálisis periódica ¦ Bajo
+- **Leve:** cloruro de potasio **oral**. **Grave (<2.5) o con ECG alterado:** IV, **10 mEq/h** por vía periférica; hasta 20 mEq/h con monitor y vía central. **Nunca en bolo.**
+- No diluir en solución glucosada: la insulina que se libera lo baja más.
+! **Si no sube, mide el magnesio.** Sin magnesio el riñón sigue tirando potasio.
+! **En tu examen:** diarrea profusa = **hipopotasemia** por pérdida gastrointestinal.
+? ECG de la hiperpotasemia, en orden :: T picuda, PR largo y P plana, QRS ancho, onda sinusoidal.
+? ECG de la hipopotasemia :: T aplanada y onda U.
+? Primer paso con ECG alterado por potasio alto :: Calcio IV (gluconato al 10 %, 30 mL).
+? Qué hace el calcio en la hiperpotasemia :: Estabiliza la membrana; no baja el potasio.
+? Dosis de insulina con glucosa :: 10 U de insulina rápida con 25 g de glucosa.
+? Qué medidas sí sacan el potasio del cuerpo :: Diálisis, diurético de asa y quelantes intestinales.
+? Cuándo sirve el bicarbonato en la hiperpotasemia :: Cuando hay acidosis metabólica importante.
+? Potasio en la cetoacidosis :: Sérico alto o normal, pero total bajo.
+? Cuándo no iniciar insulina en la cetoacidosis :: Con potasio <3.5: primero se repone.
+? Diarrea y vómito: ácido-base :: Diarrea da acidosis; vómito da alcalosis. Las dos bajan el potasio.
+? Hipopotasemia que no corrige :: Falta magnesio.
+? Velocidad segura del potasio IV :: 10 mEq/h por vía periférica.
+Q Paciente con enfermedad renal, K de 7.4 y QRS ancho. ¿Qué das primero? :: *Gluconato de calcio IV :: Insulina con glucosa :: Furosemida :: Bicarbonato || Protege al corazón en minutos mientras lo demás hace efecto.
+Q Hombre con cetoacidosis, glucosa de 480 y K de 3.1. ¿Qué haces primero? :: *Reponer potasio antes de la insulina :: Insulina en bolo :: Bicarbonato :: Gluconato de calcio || La insulina bajaría más el potasio y podría causar una arritmia.
+Q Mujer con vómito autoprovocado, K de 2.8 y bicarbonato de 36. ¿Cómo esperas el cloro en la orina? :: *Bajo :: Alto :: Normal alto :: No sirve medirlo || Se pierde ácido clorhídrico; el riñón ahorra cloro. Con diuréticos saldría alto.
+Q Hombre con K de 2.6 que recibe 80 mEq de potasio y sube solo a 2.7. ¿Qué falta medir? :: *Magnesio :: Calcio iónico :: Fósforo :: Cortisol || Sin magnesio persiste la pérdida renal de potasio.
+Q Mujer sana, asintomática, con K de 6.8 y laboratorio que reporta «suero hemolizado»; ECG normal. ¿Qué haces? :: *Repetir la muestra de inmediato :: Diálisis :: Ignorar el resultado :: Alta con dieta || Probable seudohiperpotasemia, pero se confirma ya, con la paciente vigilada.
+
+# Ácido-base
+> Orden fijo: **pH → bicarbonato y PCO₂ → compensación → brecha aniónica**.
+## Leer la gasometría
+| Trastorno ¦ pH ¦ Cambio inicial ¦ Compensación esperada
+| **Acidosis metabólica** ¦ Bajo ¦ HCO₃⁻ bajo ¦ PCO₂ = **1.5 × HCO₃⁻ + 8 (±2)** (Winter)
+| Alcalosis metabólica ¦ Alto ¦ HCO₃⁻ alto ¦ PCO₂ sube 0.7 por cada 1 de HCO₃⁻
+| Acidosis respiratoria ¦ Bajo ¦ PCO₂ alta ¦ HCO₃⁻ sube 1 (aguda) o 4 (crónica) por cada 10
+| Alcalosis respiratoria ¦ Alto ¦ PCO₂ baja ¦ HCO₃⁻ baja 2 (aguda) o 4-5 (crónica) por cada 10
+- Si la PCO₂ medida **no** es la esperada, hay **dos trastornos** a la vez.
+- La compensación nunca pasa el pH al otro lado.
+## Acidosis metabólica y brecha aniónica
+> **Brecha aniónica = Na − (Cl + HCO₃⁻).** Normal: 8 a 12. Se le suman 2.5 por cada gramo de albúmina que falte para 4.
+| Brecha ¦ Qué pasó ¦ Causas
+| **Alta** ¦ Se agregó un ácido ¦ **Lactato, cetoacidosis, uremia**, metanol, etilenglicol, salicilatos
+| **Normal** (cloro alto) ¦ Se perdió bicarbonato ¦ **Diarrea**, acidosis tubular renal, acetazolamida, exceso de solución salina
+- **Acidosis tubular renal:** el pulmón y la dieta están bien; el túbulo no maneja el ácido.
+| Acidosis tubular renal ¦ Falla ¦ K ¦ pH de la orina ¦ Pista
+| Tipo 1 (distal) ¦ No secreta H⁺ ¦ **Bajo** ¦ **>5.5** ¦ **Litiasis de fosfato de calcio**, Sjögren
+| Tipo 2 (proximal) ¦ No recupera HCO₃⁻ ¦ Bajo ¦ <5.5 ya estable ¦ Fanconi, mieloma
+| **Tipo 4** ¦ Falta o resistencia a aldosterona ¦ **Alto** ¦ <5.5 ¦ **Nefropatía diabética**, IECA
+! El **bicarbonato IV** se reserva para acidosis grave (pH ≤7.1) o pérdida de bicarbonato; en la LRA grave con pH ≤7.2 puede retrasar la diálisis.
+? Fórmula de la brecha aniónica :: Na − (Cl + HCO₃⁻); normal 8-12.
+? Fórmula de Winter :: PCO₂ esperada = 1.5 × HCO₃⁻ + 8 (±2).
+? Acidosis con brecha alta :: Lactato, cetoacidosis, uremia y tóxicos (metanol, etilenglicol, salicilatos).
+? Acidosis con brecha normal :: Diarrea, acidosis tubular renal y acetazolamida.
+? Acidosis tubular renal con potasio alto :: Tipo 4, típica del diabético.
+? Acidosis tubular renal con litiasis :: Tipo 1 (distal), con orina de pH >5.5.
+Q Na 140, Cl 100, HCO₃⁻ 10, PCO₂ 23. ¿Qué trastorno hay? :: *Acidosis metabólica con brecha alta, bien compensada :: Acidosis con brecha normal :: Acidosis metabólica y respiratoria :: Alcalosis respiratoria primaria || Brecha = 30. PCO₂ esperada = 23 ± 2: compensa bien.
+Q Mujer con diarrea de una semana, pH 7.28, HCO₃⁻ 14, Na 138, Cl 114. ¿Cuál es la brecha y la causa? :: *10; pérdida de bicarbonato por la diarrea :: 24; cetoacidosis :: 10; ingesta de metanol :: 24; uremia || Brecha normal con cloro alto.
+Q Hombre diabético con creatinina de 1.6, K de 5.9, HCO₃⁻ de 18 y brecha normal. ¿Qué tiene? :: *Acidosis tubular renal tipo 4 :: Acidosis tubular renal tipo 1 :: Acidosis láctica :: Diarrea || Hipoaldosteronismo con renina baja, típico de la nefropatía diabética.
+
+# Síndrome nefrótico y edema
+> El glomérulo deja pasar proteína. El cuerpo responde **guardando sodio y agua**.
+## Qué es y por qué se hincha
+> **Proteinuria >3.5 g/día, albúmina <3 g/dL, edema** e hiperlipidemia.
+= Dos mecanismos del edema :: Proteinuria → **Albúmina baja** → El líquido sale al intersticio → Baja el volumen efectivo → **Aldosterona y vasopresina** → Se retienen **sodio y agua** → Más edema
+- Además, el colector retiene sodio por su cuenta (se activa el canal ENaC); por eso muchos pacientes **no** están secos por dentro.
+- Se retiene **más agua que sodio**: el sodio **total está alto**, pero el **sérico sale normal o bajo** (dilución).
+! **En tu examen:** nefrótico con edema = **exceso relativo de agua** con retención de sodio y agua por **aldosterona y vasopresina**.
+| Complicación ¦ Por qué
+| **Trombosis** (vena renal, TEP) ¦ Se pierde antitrombina; más en la **membranosa**
+| **Infecciones** (neumococo) ¦ Se pierden inmunoglobulinas
+| Hiperlipidemia ¦ El hígado produce de más
+| Vitamina D baja ¦ Se pierde su proteína transportadora
+## Nefrótico o nefrítico
+| Dato ¦ **Nefrótico** ¦ **Nefrítico**
+| Proteinuria ¦ >3.5 g/día ¦ Menor
+| Orina ¦ Espumosa, cuerpos grasos ¦ **Hematuria**, eritrocitos dismórficos y **cilindros hemáticos**
+| Presión ¦ Normal o poco alta ¦ **Alta**
+| Función renal ¦ Conservada al inicio ¦ Baja, oliguria
+| Ejemplos ¦ **Cambios mínimos** (niños), **membranosa** (anti-PLA2R), focal y segmentaria, **diabetes**, amiloidosis ¦ Posestreptocócica, IgA, lupus, vasculitis ANCA, anti-membrana basal
+- **Tratamiento de base:** poca sal (<2 g de sodio), **diurético de asa**, **IECA o ARA II**, iSGLT2 si aplica, estatina, vacunas; anticoagular si hay trombosis o riesgo muy alto.
+- En el niño típico se da **prednisona sin biopsia**; en el adulto casi siempre se hace **biopsia**.
+? Definición de síndrome nefrótico :: Proteinuria >3.5 g/día, albúmina <3 g/dL y edema, con hiperlipidemia.
+? Hormonas del edema nefrótico :: Aldosterona y vasopresina.
+? Sodio en el síndrome nefrótico :: Total alto; sérico normal o bajo por dilución.
+? Causa más común en niños :: Enfermedad de cambios mínimos; responde a esteroide.
+? Anticuerpo de la nefropatía membranosa :: Anti-PLA2R.
+? Cilindros hemáticos :: Síndrome nefrítico (glomerulonefritis).
+? Por qué hay trombosis en el nefrótico :: Se pierde antitrombina por la orina.
+Q Niño de 4 años con edema de párpados, orina espumosa, presión normal y albúmina de 1.8. ¿Qué tratamiento inicias? :: *Prednisona :: Biopsia y ciclofosfamida :: Penicilina :: Solución salina || Cambios mínimos: se trata sin biopsia y suele remitir en semanas.
+Q Mujer con nefropatía membranosa que presenta dolor en el flanco, hematuria y subida de la creatinina. ¿Qué buscas? :: *Trombosis de la vena renal :: Litiasis :: Pielonefritis :: Nefritis intersticial || Es la complicación trombótica clásica; Doppler o angio-TC.
+Q Paciente nefrótico con anasarca y Na de 129. ¿Qué conviene? :: *Restringir agua y sal, con diurético :: Solución salina al 0.9 % :: Tabletas de sal :: Desmopresina || Le sobra sodio y le sobra todavía más agua.
+
+# Parcial: Calcio, vitamina D y piedras :: Una sola historia: la vitamina D absorbe el calcio, la PTH lo mueve y, si sobra en la orina, cristaliza.
+# Calcio, PTH y vitamina D
+> Tres órganos: **intestino** (absorbe), **hueso** (almacena) y **riñón** (decide cuánto se queda y activa la vitamina D).
+## Cómo se activa la vitamina D
+= Activación :: **Piel** (sol) o dieta: vitamina D3 → **Hígado: 25-hidroxilación** = 25(OH)D → **Riñón: 1-alfa-hidroxilasa** = **1,25(OH)₂D (calcitriol)** → Intestino: absorbe **calcio y fósforo**
+- La **1-alfa-hidroxilasa** la estimulan la **PTH** y el **fósforo bajo**; la frenan el FGF23 y el propio calcitriol.
+- Para saber si hay deficiencia se mide **25(OH)D**, no calcitriol. Deficiencia: **<20 ng/mL** (la Endocrine Society ya no recomienda medirla en gente sana).
+! **En tu examen (tres veces):** la 25-hidroxilación es en el **hígado**; la **PTH** estimula el paso a 1,25 en el riñón; sin vitamina D **baja la absorción de calcio y de fósforo**.
++ En la **enfermedad renal crónica** falta 1-alfa-hidroxilasa: calcitriol bajo, fósforo alto y **PTH alta** (hiperparatiroidismo secundario).
+## Qué hace cada hormona
+| Hormona ¦ Calcio ¦ Fósforo ¦ Cómo
+| **PTH** ¦ **Sube** ¦ **Baja** ¦ Resorción ósea, reabsorbe calcio en el **distal**, tira fosfato en el proximal, activa vitamina D
+| **Calcitriol** ¦ **Sube** ¦ **Sube** ¦ Absorción intestinal
+| Calcitonina ¦ Baja ¦ Baja ¦ Frena al osteoclasto
+| FGF23 ¦ ¦ Baja ¦ Tira fosfato y frena el calcitriol
+- **Leer el laboratorio** con calcio, fósforo y PTH juntos:
+| Cuadro ¦ Ca ¦ P ¦ PTH
+| **Hiperparatiroidismo primario** ¦ **Alto** ¦ **Bajo** ¦ **Alta o normal alta**
+| Secundario por falta de vitamina D ¦ Bajo o normal ¦ Bajo ¦ Alta
+| Secundario por enfermedad renal ¦ Bajo o normal ¦ **Alto** ¦ Alta
+| Cáncer (PTHrP, metástasis) ¦ Muy alto ¦ Variable ¦ **Suprimida**
+| Exceso de vitamina D, sarcoidosis ¦ Alto ¦ **Alto** ¦ Suprimida
+| Hipoparatiroidismo ¦ Bajo ¦ Alto ¦ Baja
+- **Calcio corregido** = Ca + 0.8 × (4 − albúmina). Si hay duda, medir **calcio iónico**.
+## Hipercalcemia
+> **Primero la PTH.** Alta o normal: primario. Suprimida: cáncer, vitamina D, granulomas.
+- **Clínica:** cálculos, dolor óseo, estreñimiento, depresión, **poliuria**; QT **corto**.
+- **Causa ambulatoria más común:** hiperparatiroidismo primario por **adenoma único**. En hospital: **cáncer**.
+= Hipercalcemia grave (>14 mg/dL o con síntomas) :: **Solución salina abundante** → **Calcitonina** (horas; se agota en 48 h) → **Ácido zoledrónico** (2-4 días) → Denosumab o diálisis si hay daño renal
+- **Cirugía en el primario** si hay: síntomas, **litiasis**, fractura u osteoporosis, filtrado <60, calcio >1 mg/dL sobre el límite, calcio urinario muy alto o **<50 años**.
+- Antes de operar se descarta la **hipercalcemia hipocalciúrica familiar** (calcio urinario muy bajo).
+## Hipocalcemia
+- **Clínica:** hormigueo en labios y dedos, espasmos, **Chvostek**, **Trousseau** (el más específico), crisis; QT **largo**.
+- **Causas:** cirugía de cuello, magnesio bajo, vitamina D baja, enfermedad renal, pancreatitis, rabdomiólisis.
+- **Aguda con síntomas:** gluconato de calcio al 10 %, 10-20 mL en 10 minutos, y corregir el **magnesio**.
+? Dónde se hace la 25-hidroxilación :: En el hígado.
+? Dónde y con qué estímulo se forma el calcitriol :: En el riñón (1-alfa-hidroxilasa), estimulado por la PTH.
+? Qué se mide para ver las reservas de vitamina D :: 25(OH)D.
+? Efecto de la falta de vitamina D en el intestino :: Baja la absorción de calcio y fósforo.
+? Efectos de la PTH :: Sube el calcio y baja el fósforo.
+? Laboratorio del hiperparatiroidismo primario :: Calcio alto, fósforo bajo y PTH alta o inapropiadamente normal.
+? Hipercalcemia con PTH suprimida :: Cáncer, exceso de vitamina D o granulomas.
+? Calcio corregido :: Ca + 0.8 × (4 − albúmina).
+? Primer tratamiento de la hipercalcemia grave :: Solución salina IV abundante.
+? Signos de hipocalcemia :: Chvostek, Trousseau y QT largo.
+? PTH en la enfermedad renal crónica :: Alta, por calcitriol bajo y fósforo alto.
+Q Mujer de 48 años con litiasis repetida, Ca de 11.4, P de 2.2 y PTH de 95 (alta). ¿Qué tratamiento resuelve la causa? :: *Paratiroidectomía :: Dieta sin calcio :: Ácido zoledrónico :: Furosemida diaria || Primario con litiasis y menor de 50 años: dos indicaciones de cirugía.
+Q Hombre fumador con Ca de 15, confusión y PTH indetectable. ¿Qué inicias primero? :: *Solución salina IV :: Paratiroidectomía :: Vitamina D :: Tiazida || Hipercalcemia por cáncer con deshidratación; después calcitonina y bifosfonato.
+Q Paciente con cirrosis. ¿Qué paso de la vitamina D se afecta más? :: *25-hidroxilación :: 1-alfa-hidroxilación :: Síntesis en la piel :: Unión al receptor intestinal || La 25-hidroxilasa es hepática.
+Q Mujer operada de tiroides ayer, con hormigueo en la boca y espasmo de la mano al inflar el brazalete. ¿Qué das? :: *Gluconato de calcio IV :: Potasio IV :: Benzodiacepina :: Calcitonina || Hipocalcemia por hipoparatiroidismo posquirúrgico; Trousseau positivo.
+
+# Litiasis renal
+> Piedra = orina **muy concentrada** de algo que cristaliza. Prevenir es **orinar más**.
+## Tipos de cálculo
+| Tipo ¦ Frecuencia ¦ Radiografía ¦ pH ¦ Pista
+| **Oxalato de calcio** ¦ ~75 % ¦ Se ve ¦ Cualquiera ¦ Calcio urinario alto, **citrato bajo**, oxalato alto
+| Fosfato de calcio ¦ 5-10 % ¦ Se ve ¦ **Alcalino** ¦ Acidosis tubular distal, **hiperparatiroidismo**
+| **Ácido úrico** ¦ ~10 % ¦ **No se ve** ¦ **Ácido (<5.5)** ¦ Gota, obesidad, diabetes; se **disuelve** al alcalinizar
+| **Estruvita** ¦ 5-10 % ¦ Se ve ¦ **Alcalino (>7)** ¦ **Proteus**, Klebsiella; **coraliforme**
+| Cistina ¦ 1 % ¦ Tenue ¦ Ácido ¦ Joven con historia familiar; **hexágonos**
+## Cólico renal: diagnóstico y manejo
+> Dolor de flanco a ingle que **no deja estar quieto**, con náusea y hematuria (falta en 1 de cada 10).
+- Estudio de elección: **TC sin contraste** de baja dosis. En embarazo y niños: **ecografía**.
+- **Analgesia: AINE** primero, si el riñón lo permite.
+| Tamaño ¦ Qué esperar
+| ≤5 mm ¦ La mayoría sale sola en semanas
+| 5-10 mm, uréter distal ¦ Puede ayudar **tamsulosina**
+| >10 mm ¦ Litotricia o ureteroscopia
+| Riñón, >20 mm o coraliforme ¦ **Nefrolitotomía percutánea**
+! **Fiebre + obstrucción = urgencia:** antibiótico y **descompresión inmediata** (doble J o nefrostomía). La piedra se quita después.
+- También urgen: riñón único, obstrucción bilateral, anuria y dolor o vómito incontrolables.
+## Prevención y vitamina D
+> La dieta sin calcio **empeora** la litiasis de oxalato.
+- **Líquidos** para orinar **>2.5 L al día**.
+- **Calcio normal en la dieta (1000-1200 mg)**, con las comidas: atrapa el oxalato en el intestino.
+- Menos **sal** y menos **proteína animal**; más fruta y verdura (citrato). Moderar espinaca, nuez, betabel.
+| Alteración ¦ Tratamiento
+| Calcio urinario alto ¦ Menos sal; **tiazida** (el ensayo NOSTONE 2023 puso en duda la hidroclorotiazida)
+| Citrato bajo ¦ **Citrato de potasio**
+| Ácido úrico ¦ **Alcalinizar a pH 6.5-7** con citrato; alopurinol si persiste
+| Estruvita ¦ **Retirarla completa** + antibiótico
+| **Hiperparatiroidismo** ¦ **Operar el adenoma** y corregir la vitamina D
+- **Vitamina D:** corregir la deficiencia está bien. **De más**, sube la absorción de calcio y el calcio en orina, y con eso el riesgo de cálculos. Se controla con calcio en sangre y en orina de 24 h.
+! **En tu examen (dos veces):** litiasis + hiperparatiroidismo + vitamina D baja = **tratar la causa y corregir la vitamina D**; el exceso de vitamina D **aumenta** la absorción de calcio y el riesgo de litiasis.
+! **En tu examen (distractores):** restringir todo el calcio, beber menos de 1 litro y comer más proteína animal son **errores**.
++ Primer cálculo con calcio sérico alto o normal alto: pide **PTH**.
+? Cálculo más común :: Oxalato de calcio.
+? Cálculo que no se ve en la radiografía :: Ácido úrico.
+? Cálculo coraliforme :: Estruvita, por bacterias con ureasa como Proteus.
+? Cristales hexagonales :: Cistina.
+? Estudio de elección en el cólico renal :: TC sin contraste; ecografía en el embarazo.
+? Fiebre con uréter obstruido :: Antibiótico y descompresión urgente.
+? Dieta en litiasis de oxalato de calcio :: Calcio normal, poca sal, poca proteína animal y muchos líquidos.
+? Por qué no se restringe el calcio :: Queda más oxalato libre para absorberse y sube en la orina.
+? Meta de orina para prevenir cálculos :: Más de 2.5 L al día.
+? Cómo se disuelve el cálculo de ácido úrico :: Alcalinizando la orina a pH 6.5-7 con citrato de potasio.
+? Exceso de vitamina D y litiasis :: Sube la absorción de calcio y la calciuria: más riesgo.
+Q Mujer de 35 años con cólico renal derecho, 39 °C y uréter dilatado por un lito de 7 mm. ¿Qué sigue? :: *Antibiótico y catéter doble J urgente :: Tamsulosina y alta :: Litotricia inmediata :: Esperar la expulsión || Pielonefritis obstructiva: primero drenar; la piedra después.
+Q Hombre con gota, pH urinario de 5.0 y un cálculo de 8 mm que no se ve en la radiografía. ¿Qué tratamiento puede disolverlo? :: *Citrato de potasio :: Tiazida :: Vitamina C :: Dieta sin calcio || Es de ácido úrico y se disuelve al alcalinizar la orina.
+Q Paciente con cálculos de oxalato que dejó los lácteos «para no hacer piedras». ¿Qué le dices? :: *Volver a una ingesta normal de calcio con las comidas :: Seguir sin lácteos :: Tomar vitamina C :: Aumentar la carne || El calcio en el intestino atrapa el oxalato y evita que se absorba.
+Q Mujer con infecciones urinarias por Proteus y un cálculo que ocupa toda la pelvis renal. ¿Qué tratamiento necesita? :: *Nefrolitotomía percutánea :: Alcalinizar la orina :: Tamsulosina :: Solo antibiótico || Estruvita coraliforme: si queda un fragmento, vuelve a crecer.

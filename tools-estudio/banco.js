@@ -39,6 +39,8 @@ const GUIAS=[
   ['otorrino','s5/otorrino/index.html','Otorrinolaringología',5],
   ['dermatologia','s6/dermatologia/index.html','Dermatología',6],
   ['obstetricia','s6/obstetricia/index.html','Obstetricia',6],
+  ['neurologia','s6/neurologia/index.html','Neurología',6],
+  ['nefrologia','s6/nefrologia/index.html','Nefrología',6],
   ['infectologia','s6/artefactos/infectologia.html','Infectología',6],
   ['salud-publica','s6/artefactos/salud-publica.html','Salud Pública',6],
   ['cardiologia','s7/cardiologia/index.html','Cardiología',7],

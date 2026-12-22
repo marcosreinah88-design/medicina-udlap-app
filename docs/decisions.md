@@ -24,3 +24,8 @@
 - Las fotos se recortan a la lesión o al trazo (sin caras ni nombres). Las preguntas sin clave se muestran, pero no se califican.
 - Edición de venta: quitar los bancos antes de armarla (contenido de terceros).
 - **Expediente = materia.** Exámenes, bancos, simuladores y demás van como material extra dentro de su materia, nunca como expediente aparte (Marcos, 22 dic 2026).
+
+## 22 dic 2026 · Guías escritas desde los exámenes
+- Marcos pidió armar los apuntes de cada materia con los temas de sus exámenes, en el formato de Gastro. El contenido se escribió desde guías públicas (citadas en cada tema) y se marca como complemento; no se copió de CTO ni de otros manuales.
+- Donde la clave del banco no coincide con la guía vigente, la guía dice las dos: lo que calificaron y lo que se recomienda hoy.
+- Se quitó la página provisional «materia sin guía» de `tools-bancos/`.

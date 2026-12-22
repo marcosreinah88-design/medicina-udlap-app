@@ -35,3 +35,9 @@
 - [x] Neurología y Nefrología entran a «Pase de visita» solo con su banco de exámenes.
 - [x] Corrección de Marcos (mismo día): en 6º solo las materias son expediente. Los exámenes pasan a **Material extra** dentro de su materia (pestaña del visor y sección «Material extra de 6º semestre»). Quedan 7 expedientes.
 - [ ] Pendiente: guía de Neurología con los apuntes de Marcos (bóveda CASA) y la de Nefrología.
+
+## 22 dic 2026 · Apuntes de 6º desde los temas de los exámenes
+- [x] Guías nuevas: Neurología (10 temas, 54 subtemas, 131 tarjetas, 52 preguntas, 5 calculadoras) y Nefrología (9 temas, 32 subtemas, 89 tarjetas, 37 preguntas, 6 calculadoras).
+- [x] Bloque «De tus exámenes †»: 6 temas en Obstetricia y 3 en Dermatología.
+- [x] Conectadas al anaquel de 6º, buscador, tablas, Estudio, AMBOSS (108 términos), notas y Mi progreso. Los exámenes siguen como Material extra.
+- [ ] Nefrología solo cubre el examen que hay (Parcial 2): faltan ERC, glomerulopatías a fondo y diálisis.

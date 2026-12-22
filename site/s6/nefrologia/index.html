@@ -1,42 +1,1135 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Nefrología</title>
 <link rel="stylesheet" href="../../fonts/g973afc81ad.css">
-<link rel="stylesheet" href="../examenes/examen.css">
-<style>:root{--c:#0f7c86}
-.mt{max-width:820px;margin:0 auto;padding:28px 16px 48px;display:flex;flex-direction:column;gap:18px}
-.mt h1,.mt h2{font-family:var(--bx-ff-d);margin:0;line-height:1.15}
-.mt h1{font-size:clamp(2rem,6vw,2.8rem)}.mt h2{font-size:1.35rem}.mt p{margin:0}
-.mt a.bx-card{color:inherit;text-decoration:none;border-left:5px solid var(--bx-acc)}
-.mt a.bx-card:hover{border-color:var(--bx-acc)}
-.mt a.bx-card:focus-visible{outline:3px solid var(--bx-acc);outline-offset:3px}
-.mt .ir{font-weight:700;color:var(--bx-acc)}</style>
-</head>
-<body>
-<div class="bx"><main class="mt">
-  <h1>Nefrología</h1>
-  <section class="bx-card">
-    <span class="bx-kick">Guía de estudio</span>
-    <p>Todavía no está lista. Se arma con tus apuntes de la materia y va a quedar aquí.</p>
-  </section>
-  <a class="bx-card" id="extra" href="../examen-nefrologia/index.html">
-    <span class="bx-kick">Material extra</span>
-    <h2>Exámenes de Nefrología</h2>
-    <p>Preguntas por parcial con explicación, para practicar o hacer examen con cronómetro.</p>
-    <span class="ir">Abrir exámenes →</span>
-  </a>
-</main></div>
+<style>
+/* Guía de estudio de 1º/2º semestre: temas divididos en subtemas con diagramas de flujo, cifras clave, conceptos para revelar,
+   mnemotecnias, tablas con autoexamen, alto rendimiento, correlación clínica, mini-quiz por tema y progreso; tarjetas y examen. */
+:root{
+  --bg:#f5f3ee; --paper:#fff; --sunk:#ece8df; --ink:#17201c; --muted:#5d6762; --line:#ddd7cb;
+  --c:#0f7c86; --c-soft:color-mix(in srgb,var(--c) 11%,var(--paper)); --c-ink:color-mix(in srgb,var(--c) 82%,#000);
+  --hy:#f26b21; --hy-soft:#fff1e8; --cl:#00573c; --cl-soft:#e6f2ec; --ok:#1d7a4c; --bad:#b3261e;
+  --f-d:"Newsreader",Georgia,serif; --f-b:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --f-m:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1412; --paper:#171e1b; --sunk:#1f2824; --ink:#e7eeea; --muted:#9daba4; --line:#2b3732;
+  --c-soft:color-mix(in srgb,var(--c) 22%,var(--paper)); --c-ink:color-mix(in srgb,var(--c) 45%,#fff);
+  --hy-soft:#3a2418; --cl:#7fd3a8; --cl-soft:#16302a; --ok:#6fd39c; --bad:#ff8a80; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1412; --paper:#171e1b; --sunk:#1f2824; --ink:#e7eeea; --muted:#9daba4; --line:#2b3732;
+  --c-soft:color-mix(in srgb,var(--c) 22%,var(--paper)); --c-ink:color-mix(in srgb,var(--c) 45%,#fff);
+  --hy-soft:#3a2418; --cl:#7fd3a8; --cl-soft:#16302a; --ok:#6fd39c; --bad:#ff8a80; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-b);-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--hy);outline-offset:2px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:1120px;margin:0 auto}
+b,strong{font-weight:700}
+/* encabezado */
+header.hero{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));color:#fff;padding-top:calc(40px + env(safe-area-inset-top,0px));padding-bottom:26px;position:relative;overflow:hidden}
+header.hero::after{content:attr(data-code);position:absolute;right:-6px;bottom:-34px;font:800 9rem/1 var(--f-d);opacity:.12;letter-spacing:-.04em;pointer-events:none}
+.kick{font:500 .74rem var(--f-m);letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin:0 0 10px}
+h1{font:700 clamp(2rem,5.4vw,3.2rem)/1.05 var(--f-d);margin:0;letter-spacing:-.015em;text-wrap:balance}
+.lede{margin:12px 0 0;max-width:62ch;opacity:.9}
+.stats{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:20px;font-size:.88rem;opacity:.92}
+.stats b{font:600 1.15rem var(--f-m);margin-right:6px}
+.nota{margin:18px 0 0;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:9px 13px;font-size:.88rem;max-width:80ch}
+/* pestañas */
+nav.tabs{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav.tabs .in{display:flex;gap:4px;overflow-x:auto}
+nav.tabs button{border:0;background:none;padding:13px 14px 11px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--c)}
+/* estudiar */
+.study{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;padding-block:22px 80px}
+.toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:.9rem}
+.toc p{font:600 .72rem var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.toc .tg{margin-bottom:2px}
+.toc a{display:flex;gap:8px;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none;line-height:1.3}
+.toc a span{font:500 .75rem var(--f-m);color:var(--c-ink);min-width:1.6em}
+.toc a:hover,.toc a.on{background:var(--c-soft)}
+.toc .tg.ok>a span{color:var(--ok)}
+.toc .tg.ok>a span::before{content:"✓"}
+.toc .tg.ok>a span i{display:none}
+.toc .sl{display:none;margin:2px 0 6px 30px;border-left:2px solid var(--c-soft)}
+.toc .tg.on .sl{display:block}
+.toc .sl a{font-size:.82rem;padding:3px 10px;color:var(--muted)}
+.toc .sl a:hover{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:20px}
+.tools .pg{flex:1 1 220px;display:flex;align-items:center;gap:10px;min-width:0;font-size:.85rem;color:var(--muted)}
+.tools .pg i{flex:1;height:8px;border-radius:9px;background:var(--sunk);overflow:hidden;min-width:60px}
+.tools .pg i b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--hy));border-radius:9px;transition:width .4s}
+.tools .pg strong{color:var(--ink);font-family:var(--f-m);font-weight:600}
+.tg-btn{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.tg-btn[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.tg-btn:hover{border-color:var(--c)}
+.tema{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-bottom:26px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden}
+.tema.ok{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.thead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:start;padding:22px 24px 18px;background:linear-gradient(135deg,var(--c-soft),var(--paper) 70%);border-bottom:1px solid var(--line)}
+.thead .bn{grid-row:span 3;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:var(--c);color:#fff;font:700 1.5rem var(--f-d);box-shadow:0 8px 18px -10px var(--c)}
+.tema.ok .thead .bn{background:var(--ok)}
+.tema .num{font:500 .72rem var(--f-m);letter-spacing:.1em;color:var(--c-ink);text-transform:uppercase}
+.tema h2{font:700 1.6rem/1.15 var(--f-d);margin:2px 0 4px;text-wrap:balance}
+.tema .intro{color:var(--muted);margin:0}
+.schips{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.schips a{font-size:.78rem;font-weight:600;text-decoration:none;color:var(--c-ink);background:var(--paper);border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));border-radius:999px;padding:3px 10px}
+.schips a:hover{background:var(--c);color:#fff;border-color:var(--c)}
+.tbody{padding:8px 24px 20px}
+details.sub{border-bottom:1px dashed var(--line);padding:6px 0}
+details.sub:last-of-type{border-bottom:0}
+details.sub>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;padding:10px 0 6px}
+details.sub>summary::-webkit-details-marker{display:none}
+details.sub>summary .sn{font:600 .8rem var(--f-m);color:#fff;background:var(--c);border-radius:7px;padding:2px 7px;flex:none}
+details.sub>summary h3{margin:0;font:700 1.18rem/1.25 var(--f-d);flex:1}
+details.sub>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 6px 3px;transition:transform .2s}
+details.sub:not([open])>summary::after{transform:rotate(-45deg)}
+.sub .si{color:var(--muted);margin:0 0 6px;font-style:italic}
+.sub ul{margin:6px 0;padding-left:1.15em}
+.sub li{margin:5px 0}
+.sub li::marker{color:var(--c)}
+.box{border-radius:12px;padding:12px 16px;margin:12px 0;border-left:4px solid}
+.box h4{margin:0 0 4px;font:700 .74rem var(--f-b);letter-spacing:.09em;text-transform:uppercase}
+.box ul{margin:0}
+.box.hy{background:var(--hy-soft);border-color:var(--hy)}
+.box.hy h4{color:var(--hy)}
+.box.cl{background:var(--cl-soft);border-color:var(--cl)}
+.box.cl h4{color:var(--cl)}
+.box h4::before{margin-right:6px}
+.box.hy h4::before{content:"★"}
+.box.cl h4::before{content:"✚"}
+/* tabla con autoexamen */
+.tblw{margin:12px 0}
+.tblw .tbar{display:flex;justify-content:flex-end;margin-bottom:6px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:420px}
+th,td{border-bottom:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:var(--c-soft);font-weight:700}
+tbody tr:hover td{background:color-mix(in srgb,var(--c) 6%,transparent)}
+td:first-child{font-weight:600}
+.tblw.quiz td:not(:first-child){cursor:pointer}
+.tblw.quiz td:not(:first-child):not(.shown){color:transparent;background:repeating-linear-gradient(-45deg,var(--sunk) 0 6px,transparent 6px 12px)}
+.tblw.quiz td:not(:first-child):not(.shown) *{color:transparent}
+.mini{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:600;cursor:pointer}
+.mini:hover{border-color:var(--c)}
+.mini[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+/* diagrama de flujo */
+.flow{margin:14px 0;padding:14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.flow .fh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.flow .fh b{font:700 .74rem var(--f-b);letter-spacing:.09em;text-transform:uppercase;color:var(--c-ink)}
+.flow ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:stretch;gap:8px 0;counter-reset:f}
+.flow li{counter-increment:f;display:flex;align-items:center}
+.flow li .st{position:relative;background:var(--paper);border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:12px;padding:8px 12px 8px 36px;font-size:.88rem;line-height:1.35;max-width:240px;min-height:100%;display:flex;align-items:center;transition:opacity .25s,transform .25s}
+.flow li .st::before{content:counter(f);position:absolute;left:9px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:var(--c);color:#fff;font:600 .7rem/20px var(--f-m);text-align:center}
+.flow li+li::before{content:"→";flex:none;width:26px;text-align:center;color:var(--c);font:700 1.1rem/1 var(--f-b)}
+.flow.step li.dim .st{opacity:.15;transform:scale(.97)}
+.flow.step li.dim::before{opacity:.2}
+.flow li.cur .st{box-shadow:0 0 0 3px color-mix(in srgb,var(--hy) 45%,transparent);border-color:var(--hy)}
+@media (max-width:640px){.flow ol{flex-direction:column;align-items:stretch;gap:0}.flow li{flex-direction:column;align-items:stretch}.flow li+li::before{content:"↓";width:auto;text-align:left;padding:2px 0 2px 14px}.flow li .st{max-width:none}}
+/* cifras clave */
+.stats-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:linear-gradient(160deg,var(--c-soft),var(--paper));border:1px solid color-mix(in srgb,var(--c) 25%,var(--line));border-radius:14px;padding:12px 14px}
+.stat .v{display:block;font:700 1.5rem/1.1 var(--f-d);color:var(--c-ink)}
+.stat .l{display:block;font-size:.82rem;color:var(--muted);margin-top:4px;line-height:1.35}
+/* conceptos para revelar */
+.terms{margin:14px 0}
+.terms .th{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.terms .th b{font:700 .74rem var(--f-b);letter-spacing:.09em;text-transform:uppercase;color:var(--c-ink)}
+.terms .tgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.term{border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:84px;transition:border-color .2s,background .2s}
+.term:hover{border-color:var(--c)}
+.term .w{font:700 1.02rem/1.25 var(--f-d)}
+.term .d{font-size:.86rem;line-height:1.4;color:var(--ink)}
+.term .h{font:500 .68rem var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:auto}
+.term[aria-expanded="false"] .d{display:none}
+.term[aria-expanded="true"]{background:var(--c-soft);border-color:var(--c)}
+.term[aria-expanded="true"] .h{display:none}
+/* mnemotecnia */
+.mn{margin:12px 0;display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:14px;border:2px dashed color-mix(in srgb,var(--hy) 55%,var(--line));background:color-mix(in srgb,var(--hy) 6%,var(--paper))}
+.mn .mi{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--hy);color:#fff;font:700 1rem var(--f-d)}
+.mn b.mm{display:block;font:700 1.08rem/1.3 var(--f-d);color:var(--ink)}
+.mn span{font-size:.88rem;color:var(--muted)}
+/* palabras clave ocultas */
+body.hidekw .sub li b:not(.shown),body.hidekw .sub td b:not(.shown){color:transparent;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--c) 30%,transparent) 0 5px,color-mix(in srgb,var(--c) 14%,transparent) 5px 10px);border-radius:4px;cursor:pointer}
+/* ponte a prueba */
+.pp{margin:6px 24px 0;padding:16px 18px;border-radius:14px;background:var(--sunk)}
+.pp h4{margin:0 0 10px;font:700 .78rem var(--f-b);letter-spacing:.09em;text-transform:uppercase;color:var(--c-ink)}
+.pq+.pq{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.pq p{margin:0 0 8px;font-weight:600}
+.pq .po{display:grid;gap:6px}
+.pq .po button{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 12px;text-align:left;cursor:pointer;font-size:.92rem}
+.pq .po button:hover:not(:disabled){border-color:var(--c)}
+.pq .po button.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,var(--paper))}
+.pq .po button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--paper))}
+.pq .po button:disabled{cursor:default}
+.pq .pe{margin-top:8px;font-size:.9rem;padding:8px 12px;border-radius:10px;background:var(--cl-soft)}
+.tfoot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:16px 24px 22px}
+.tfoot button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 13px;font-size:.85rem;font-weight:600;cursor:pointer}
+.tfoot button:hover{border-color:var(--c)}
+.tfoot .dom{margin-left:auto;background:var(--paper);border-color:var(--ok);color:var(--ok)}
+.tfoot .dom[aria-pressed="true"]{background:var(--ok);color:#fff}
+.dag{color:var(--hy);font-weight:700}
+/* tarjetas */
+.pane{padding-block:26px 80px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.bar select{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 10px;max-width:100%}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer}
+.btn.pri{background:var(--c);border-color:var(--c);color:#fff}
+.btn:hover{border-color:var(--c)}
+.count{margin-left:auto;font:500 .85rem var(--f-m);color:var(--muted)}
+.card{perspective:1200px;max-width:720px;margin:0 auto;cursor:pointer}
+.card .face{min-height:260px;border-radius:18px;background:var(--paper);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.card .lbl{font:500 .72rem var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--c-ink);margin-bottom:10px}
+.card .txt{font:600 1.3rem/1.35 var(--f-d)}
+.card .back{border-top:5px solid var(--c)}
+.card .back .txt{font:400 1.05rem/1.55 var(--f-b)}
+.cnav{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn.ok{border-color:var(--ok);color:var(--ok)}.btn.no{border-color:var(--bad);color:var(--bad)}
+.hint{text-align:center;color:var(--muted);font-size:.85rem;margin-top:10px}
+/* examen */
+.qbox{max-width:760px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px}
+.qtop{display:flex;justify-content:space-between;gap:10px;font:500 .8rem var(--f-m);color:var(--muted);margin-bottom:8px}
+.prog{height:5px;background:var(--sunk);border-radius:9px;overflow:hidden;margin-bottom:18px}.prog i{display:block;height:100%;background:var(--c);width:0}
+.qtxt{font:600 1.2rem/1.4 var(--f-d);margin:0 0 16px}
+.opts{display:grid;gap:9px}
+.opt{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 14px;text-align:left;cursor:pointer;display:flex;gap:10px}
+.opt span{font:600 .85rem var(--f-m);color:var(--c-ink)}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--paper))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--paper))}
+.opt:disabled{cursor:default}
+.exp{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--cl-soft);font-size:.95rem}
+.res{text-align:center}
+.res .big{font:700 3.4rem/1 var(--f-d);color:var(--c-ink)}
+.res ul{text-align:left;margin:16px auto 0;max-width:620px}
+footer{color:var(--muted);font-size:.82rem;padding-block:0 40px}
+@media (max-width:820px){.study{grid-template-columns:minmax(0,1fr)}.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--paper)}
+  .toc .lst{display:grid;grid-template-columns:1fr 1fr;gap:2px}.toc .sl{display:none!important}.thead{padding:18px 16px 14px;gap:4px 12px}.thead .bn{width:42px;height:42px;font-size:1.2rem;border-radius:12px}.schips{grid-column:1/-1}.tbody{padding:4px 16px 16px}.pp{margin:6px 16px 0}.tfoot{padding:14px 16px 18px}}
+@media (max-width:480px){.toc .lst{grid-template-columns:1fr}.card .face{min-height:220px;padding:20px}.card .txt{font-size:1.15rem}}
+@media (prefers-reduced-motion:no-preference){.opt,.btn,.toc a{transition:background .15s,border-color .15s}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== v3: portada de la guía, mapa del temario, color por tema, buscador ===== */
+.readbar{position:fixed;top:0;left:0;height:3px;width:0;z-index:30;background:linear-gradient(90deg,var(--c),var(--hy));transition:width .1s linear}
+header.hero{padding-bottom:34px}
+header.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.4px);background-size:22px 22px;mask-image:linear-gradient(120deg,transparent 30%,#000 90%);-webkit-mask-image:linear-gradient(120deg,transparent 30%,#000 90%)}
+.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px 48px;align-items:center}
+.sbox4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;border-top:1px solid rgba(255,255,255,.28);border-bottom:1px solid rgba(255,255,255,.28)}
+.sbox4 div{padding:10px 12px 9px;border-left:1px solid rgba(255,255,255,.28)}
+.sbox4 div:first-child{border-left:0;padding-left:0}
+.sbox4 small{display:block;font:500 .66rem var(--f-m);letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.sbox4 b{display:block;font:600 1.7rem/1.15 var(--f-m)}
+.hact{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hact button{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:.9rem;cursor:pointer;transition:background .15s,transform .15s}
+.hact button:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+.hact button.pri{background:#fff;color:color-mix(in srgb,var(--c) 80%,#000);border-color:#fff}
+.hact button.pri:hover{background:#fff}
+.avance{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:20px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+.avance .ring{display:flex;align-items:center;gap:16px}
+.avance svg{width:96px;height:96px;flex:none;transform:rotate(-90deg)}
+.avance circle{fill:none;stroke-width:9;stroke-linecap:round}
+.avance .trk{stroke:rgba(255,255,255,.18)}
+.avance .val{stroke:#fff;transition:stroke-dasharray .6s cubic-bezier(.2,.8,.2,1)}
+.avance .rt b{display:block;font:700 2rem/1 var(--f-d)}
+.avance .rt small{display:block;font-size:.8rem;opacity:.85;margin-top:4px}
+.avance .nx{display:block;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-size:.85rem}
+.avance .nx small{display:block;font:500 .66rem var(--f-m);letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.avance .nx b{font:700 1.08rem/1.25 var(--f-d)}
+.avance .nx:hover b{text-decoration:underline}
+.avance .ex{margin-top:10px;font-size:.8rem;opacity:.85}
+nav.tabs .in{align-items:center}
+nav.tabs .brand{display:flex;align-items:center;gap:8px;font:700 .95rem var(--f-d);margin-right:14px;white-space:nowrap}
+nav.tabs .brand i{width:14px;height:14px;border-radius:50% 50% 50% 0;background:linear-gradient(135deg,var(--c),var(--hy));transform:rotate(-45deg)}
+/* mapa */
+.mapa{margin-bottom:26px}
+.mapa .mh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 12px}
+.mapa h2{margin:0;font:700 1.45rem var(--f-d)}
+.mapa .mh span{font:500 .74rem var(--f-m);color:var(--muted);letter-spacing:.06em}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.mc:hover{transform:translateY(-2px);border-color:var(--tc);box-shadow:0 14px 26px -20px var(--tc)}
+.mc .n{grid-row:span 2;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--tc);color:#fff;font:600 .95rem var(--f-m)}
+.mc b{font-weight:700;line-height:1.25;font-size:.95rem}
+.mc small{grid-column:2;color:var(--muted);font-size:.76rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc .ck{grid-row:1/span 2;grid-column:3;width:20px;height:20px;border-radius:50%;border:2px solid var(--line)}
+.mc.ok .ck{background:var(--ok);border-color:var(--ok);display:grid;place-items:center}
+.mc.ok .ck::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+/* color por tema */
+.tema{--tc:var(--c);--c:var(--tc);--c-soft:color-mix(in srgb,var(--tc) 11%,var(--paper));--c-ink:color-mix(in srgb,var(--tc) 82%,#000);position:relative}
+.tema::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--tc)}
+.thead{background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 13%,var(--paper)),var(--paper) 72%)}
+.thead .bn{background:var(--tc);box-shadow:0 10px 22px -10px var(--tc)}
+.tema .num{color:color-mix(in srgb,var(--tc) 80%,var(--ink))}
+.schips a{color:color-mix(in srgb,var(--tc) 80%,var(--ink));border-color:color-mix(in srgb,var(--tc) 30%,var(--line))}
+.schips a:hover{background:var(--tc);border-color:var(--tc)}
+details.sub>summary .sn{background:var(--tc)}
+.sub li::marker{color:var(--tc)}
+details.sub>summary .kd{display:flex;gap:4px;flex:none;align-self:center}
+details.sub>summary .kd i{font:600 .6rem var(--f-m);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+details.sub>summary:hover h3{color:color-mix(in srgb,var(--tc) 75%,var(--ink))}
+/* buscador */
+.sfind{flex:1 1 100%;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 10px}
+.sfind svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round}
+.sfind input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:.92rem;padding:9px 0;outline:none}
+.sfind span{font:500 .74rem var(--f-m);color:var(--muted);white-space:nowrap}
+.sfind:focus-within{border-color:var(--c)}
+.nores{padding:26px;border:1.5px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted)}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;width:44px;height:44px;border-radius:50%;border:0;background:var(--c);color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tema{--tc:var(--tcd)}:root:not([data-theme="light"]) .mc{--tc:var(--tcd)}}
+:root[data-theme="dark"] .tema,:root[data-theme="dark"] .mc{--tc:var(--tcd)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tema{--c-soft:color-mix(in srgb,var(--tc) 18%,var(--paper));--c-ink:color-mix(in srgb,var(--tc) 55%,#fff)}}
+:root[data-theme="dark"] .tema{--c-soft:color-mix(in srgb,var(--tc) 18%,var(--paper));--c-ink:color-mix(in srgb,var(--tc) 55%,#fff)}
+.avance .val.z{opacity:0}
+@media (max-width:820px){.study>.toc{display:none}.mapa .mh span{display:none}}
+@media (max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.avance{max-width:420px}header.hero::after{display:none}}
+@media (max-width:560px){.sbox4{grid-template-columns:repeat(2,minmax(0,1fr))}.sbox4 div:nth-child(3){border-left:0;padding-left:0}.sbox4 div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.28)}nav.tabs .brand span{display:none}details.sub>summary .kd{display:none}.mgrid{grid-template-columns:minmax(0,1fr)}}
+/* imágenes reales (^ en el .txt): figura con pie, crédito, marcadores numerados, "ponme a prueba" y visor */
+.figs{display:grid;gap:14px;margin:14px 0}
+.figs.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.fig{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.fw{position:relative;line-height:0;background:#111}
+.fw img{display:block;width:100%;height:auto}
+.fz{position:absolute;inset:0;border:0;padding:0;margin:0;background:none;cursor:zoom-in}
+.fz::after{content:"⤢ Ampliar";position:absolute;right:8px;bottom:8px;font:600 .72rem/1 var(--f-b);color:#fff;background:rgba(0,0,0,.55);border-radius:999px;padding:5px 9px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:var(--hy);color:#fff;font:700 .72rem/20px var(--f-m);text-align:center;padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.55);z-index:1}
+.pin.on{background:var(--cl);transform:translate(-50%,-50%) scale(1.15)}
+.pin .pl{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:rgba(0,0,0,.82);color:#fff;font:600 .74rem/1.3 var(--f-b);padding:4px 8px;border-radius:8px;display:none;pointer-events:none}
+.pin.on .pl{display:block}
+.pin.lo .pl{bottom:auto;top:calc(100% + 6px)}.pin.le .pl{left:-4px;transform:none}.pin.ri .pl{left:auto;right:-4px;transform:none}
+.fig.fq .pin .pl{display:none}
+.fig figcaption{padding:10px 13px 12px;font-size:.88rem;line-height:1.45;display:flex;flex-direction:column;gap:6px}
+.fig .cr{color:var(--muted);font-size:.72rem;line-height:1.35}
+.fig .fbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.leg{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px 6px;counter-reset:lg}
+.leg li{counter-increment:lg;display:inline-flex;align-items:center;gap:6px;font-size:.8rem;line-height:1.25;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 3px;cursor:pointer}
+.leg li::before{content:counter(lg);flex:none;width:18px;height:18px;border-radius:50%;background:var(--hy);color:#fff;font:700 .66rem/18px var(--f-m);text-align:center}
+.leg li.on{border-color:var(--cl)}
+.fig.fq .leg li:not(.shown) span{filter:blur(5px);opacity:.55;user-select:none}
+.fig.fq .leg li.shown{border-color:var(--ok)}
+body.hidekw .fig b{color:inherit;background:none}
+.lbx{position:fixed;inset:0;z-index:60;background:#0b0d0c;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+.lbx .lt{display:flex;gap:8px;justify-content:flex-end;align-items:center;color:#fff;padding-bottom:8px}
+.lbx .lt .mini{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.lbx .lt .x{font-size:1.1rem;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.lbx .ls{flex:1;overflow:auto;display:grid;place-items:center;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.lbx .fig{background:transparent;border:0;border-radius:0;max-width:100%}
+.lbx .fw{background:transparent;width:min(100%,calc((100vh - 190px) * var(--ar,1.4)));margin:0 auto}
+.lbx.big .fw{width:min(1800px,220vw)}
+.lbx .fz{cursor:zoom-in}.lbx.big .fz{cursor:zoom-out}
+.lbx .fz::after{content:none}
+.lbx figcaption{color:#e9efec;max-width:820px;margin:0 auto}
+.lbx .leg li{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.lbx .cr{color:#aab6b0}
+</style><!-- Módulo opcional «parciales» (tools-s12/build.py lo mete solo en las guías con líneas «# Parcial: …» en su .txt).
+     Agrupa los temas por parcial: separadores en el mapa, el temario lateral y el contenido; filtro «Ver» (todo o un
+     parcial; se guarda en s12-parcial-<id>) y tarjetas/examen de un parcial completo. Lo de antes de cuerpo va en <head>. -->
+<style>
+.parc{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 18px;align-items:center;margin:34px 0 18px;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,var(--c-soft),var(--paper) 75%);border:1px solid var(--line)}
+.parc:first-child{margin-top:0}
+.parc .pn{grid-row:span 3;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:700 1.45rem/1 var(--f-d)}
+.parc .pk{font:500 .7rem var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.parc h2{margin:0;font:700 clamp(1.5rem,3.4vw,2rem)/1.1 var(--f-d);letter-spacing:-.01em}
+.parc .pd{margin:0;color:var(--muted);font-size:.9rem;max-width:70ch}
+.parc .pa{grid-column:3;grid-row:1/span 3;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.parc .pc{font:500 .74rem var(--f-m);color:var(--muted);white-space:nowrap}
+.mparc{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:10px 2px 0;font:700 1.05rem var(--f-d)}
+.mparc:first-child{margin-top:0}
+.mparc small{font:500 .72rem var(--f-m);color:var(--muted);letter-spacing:.06em}
+.mparc::after{content:"";flex:1;height:1px;background:var(--line);align-self:center}
+.tparc{grid-column:1/-1;margin:12px 0 4px!important}
+.tparc:first-child{margin-top:0!important}
+.pver{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:.8rem}
+.pver span{font:500 .72rem var(--f-m);color:var(--muted);letter-spacing:.06em;margin-right:2px}
+.pver button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 11px;font-size:.8rem;font-weight:600;cursor:pointer}
+.pver button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.pver button:hover{border-color:var(--c)}
+.pfo{display:none!important}
+#temas.srch .tema.pfo{display:block!important}
+#temas.srch .parc.pfo{display:grid!important}
+.mapa .mh{flex-wrap:wrap}
+@media (max-width:640px){.parc{grid-template-columns:auto minmax(0,1fr);padding:16px}.parc .pn{width:44px;height:44px;font-size:1.1rem;grid-row:span 2}.parc .pd{grid-column:1/-1}.parc .pa{grid-column:1/-1;grid-row:auto;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}}
+</style>
 <script>
-/* dentro de «Pase de visita» pide abrir la pestaña de Material extra; suelta, sigue el link.
-   Con postMessage y no parent.location: el visor de artefactos no deja que un marco navegue a su contenedor. */
-document.getElementById("extra").addEventListener("click", function (e) {
-  try {
-    if (parent !== window && parent.document.getElementById("vtabs")) { e.preventDefault(); parent.postMessage({ s6extra: "examen-nefrologia" }, "*"); }
-  } catch (err) {}
-});
+/* tarjetas y examen: «p0», «p1»… = todos los temas de ese parcial (build.py cambia el filtro de guia.html para usar esto) */
+function __enSel(ti,v){v=String(v);return v.charAt(0)==="p"?GUIA.temas[ti].p===+v.slice(1):ti===+v}
 </script>
-</body>
-</html>
+<!-- Módulo opcional «plegado» (tools-s12/build.py lo mete solo en las guías con «@plegado si» en su .txt).
+     Cada subtema (details.sub) se pliega y despliega con clic, Enter o Espacio en su título; plegado muestra un resumen corto.
+     Por defecto: temas abiertos con subtemas plegados. Botones «Abrir todo / Cerrar todo»: general (barra de arriba),
+     por parcial (si la guía usa parciales) y por tema. Guarda qué subtemas dejaste abiertos en s12-plegado-<id>.
+     Funciona con el buscador de la guía (abre lo que coincide y al borrar regresa como estaba), con los enlaces del
+     buscador de la portada (al saltar a un subtema plegado, lo abre), con #t3-2 en la dirección y con AMBOSS/notas/voz. -->
+<style>
+details.sub>summary{flex-wrap:wrap;border-radius:10px;outline-offset:3px}
+details.sub>summary::after{order:1}
+details.sub>summary .rs{order:2;flex:1 0 100%;display:block;margin:2px 0 0;padding-left:calc(2.6em + 10px);font-size:.86rem;line-height:1.4;color:var(--muted);font-weight:400}
+details.sub>summary .rs::before{content:attr(data-rs)}
+details.sub[open]>summary .rs{display:none}
+details.sub:not([open])>summary:hover{background:color-mix(in srgb,var(--tc,var(--c)) 6%,transparent)}
+nav.tabs .pl-all,.pl-all{margin-left:auto;user-select:none;flex:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+nav.tabs .pl-all:hover,.pl-t:hover{border-color:var(--c)}
+.pl-all::before,.pl-t::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);transition:transform .2s}
+.pl-all[aria-expanded="true"]::before,.pl-t[aria-expanded="true"]::before{transform:rotate(-135deg) translate(-1px,-1px)}
+.pl-tw{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.pl-t{border:1px solid color-mix(in srgb,var(--tc,var(--c)) 35%,var(--line));background:var(--paper);color:color-mix(in srgb,var(--tc,var(--c)) 80%,var(--ink));border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pl-t small{font-weight:500;color:var(--muted)}
+.parc .pl-t{background:var(--paper)}
+@media (max-width:820px){.pl-tw{grid-column:1/-1}}
+@media (max-width:560px){nav.tabs .brand{display:none}nav.tabs [role=tab]{padding-left:9px;padding-right:9px}nav.tabs .pl-all{padding:5px 10px;font-size:.78rem}details.sub>summary .rs{padding-left:0}}
+</style>
+<!-- Tema visual de nefrologia: lo arma tools-s12/temas/armar_neuro_nefro.py (no editar aquí; fuente: temas/fuentes/nefrologia.js). -->
+<link rel="stylesheet" href="../../fonts/gd3a0505237.css">
+<style>
+:root{--c:#0f7c86;--cd-lila:#4f7f86;--cd-info:#2f6db0;--cd-warn:#9a6200;
+  --bg:#f1f6f6;--paper:#fff;--sunk:#e3eeee;--ink:#14262a;--muted:#516b70;--line:#d2e1e2;
+  --hy:#e0621c;--hy-soft:#fdeee4;--cl:#1e6a4e;--cl-soft:#e3f1ea;--ok:#1f7a45;--bad:#b3261e;
+  --c-soft:color-mix(in srgb,var(--c) 9%,var(--paper));--c-ink:color-mix(in srgb,var(--c) 80%,#000);
+  --f-d:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;--f-b:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;--f-m:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --cd-p0:#0f7c86;--cd-p1:#b3392f;--cd-p2:#2f6db0;--cd-p3:#9a6200;
+  --cd-sh:0 1px 2px rgba(20,30,50,.06),0 6px 18px -10px rgba(20,30,50,.2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c:#5fd0da;--bg:#0d1617;--paper:#142123;--sunk:#1c2d30;--ink:#eceef6;--muted:#a9b0c0;--line:#2a4043;--cd-lila:#a5d3d8;--cd-info:#8ab8ef;--cd-warn:#ebc066;--hy:#ff9a66;--hy-soft:#3a2117;--cl:#62c79d;--cl-soft:#16302a;--ok:#6bd39a;--bad:#f2988f;--cd-p0:#5fd0da;--cd-p1:#f29a90;--cd-p2:#8ab8ef;--cd-p3:#ebc066;--cd-sh:0 1px 0 rgba(255,255,255,.03);--c-soft:color-mix(in srgb,var(--c) 16%,var(--paper));--c-ink:#b4ecf0}}
+:root[data-theme="dark"]{--c:#5fd0da;--bg:#0d1617;--paper:#142123;--sunk:#1c2d30;--ink:#eceef6;--muted:#a9b0c0;--line:#2a4043;--cd-lila:#a5d3d8;--cd-info:#8ab8ef;--cd-warn:#ebc066;--hy:#ff9a66;--hy-soft:#3a2117;--cl:#62c79d;--cl-soft:#16302a;--ok:#6bd39a;--bad:#f2988f;--cd-p0:#5fd0da;--cd-p1:#f29a90;--cd-p2:#8ab8ef;--cd-p3:#ebc066;--cd-sh:0 1px 0 rgba(255,255,255,.03);--c-soft:color-mix(in srgb,var(--c) 16%,var(--paper));--c-ink:#b4ecf0}
+body{background:var(--bg);font-size:17px;line-height:1.55}
+h1,h2,h3,h4{font-family:var(--f-d)}
+/* ---- portada clara ---- */
+header.hero{background:var(--bg);color:var(--ink);padding-top:calc(30px + env(safe-area-inset-top,0px));padding-bottom:10px;overflow:visible}
+header.hero::before,header.hero::after{display:none!important}
+header.hero .hgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 40px;align-items:center}
+header.hero .kick{font:600 12px/1.2 var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);opacity:1;margin:0 0 12px}
+header.hero h1{font:800 clamp(32px,5.2vw,52px)/1.02 var(--f-d);letter-spacing:-.025em;color:var(--ink)}
+header.hero h1 em{font-style:normal;color:var(--c)}
+header.hero .lede{color:var(--muted);opacity:1;font-size:18px;max-width:52ch;margin-top:14px}
+.sbox4{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:18px}
+.sbox4 div{border-left:1px solid var(--line)}
+.sbox4 small{font:600 11px var(--f-m);letter-spacing:.08em;color:var(--muted);opacity:1}
+.sbox4 b{font:800 clamp(22px,3.2vw,30px)/1.1 var(--f-d);font-variant-numeric:tabular-nums;color:var(--ink)}
+.hact{margin-top:16px}
+.hact button{border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:15px;padding:9px 16px}
+.hact button:hover{background:var(--paper);border-color:var(--c)}
+.hact button.pri,.hact button.pri:hover{background:var(--c);border-color:var(--c);color:#fff}
+:root[data-theme="dark"] .hact button.pri{color:#06201f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hact button.pri{color:#06201f}}
+header.hero .nota{background:var(--paper);border:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.45;border-radius:10px}
+header.hero .nota b{color:var(--ink)}
+.avance{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;max-width:none}
+.avance svg{width:62px;height:62px}
+.avance .trk{stroke:var(--sunk)}
+.avance .val{stroke:var(--c)}
+.avance .rt b{font:800 26px/1 var(--f-d);color:var(--ink)}
+.avance .rt small{color:var(--muted);opacity:1;font-size:13.5px}
+.avance .nx{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink)}
+.avance .nx small{color:var(--c-ink);opacity:1;font:600 11px var(--f-m);letter-spacing:.08em}
+.avance .nx b{font:700 17px/1.25 var(--f-d);color:var(--ink)}
+.avance .ex{margin-top:6px;color:var(--muted);opacity:1;font-size:13px}
+/* ---- barra de pestañas como la de Gastro ---- */
+nav.tabs{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
+nav.tabs .in{align-items:center;padding:8px 0;gap:2px}
+nav.tabs .brand{font-family:var(--f-d);font-size:18px;margin-right:auto}
+nav.tabs .brand i{width:22px;height:22px;border-radius:50% 50% 50% 14%;background:conic-gradient(from 200deg,var(--cd-p0),var(--cd-p2),var(--cd-p0));transform:rotate(-20deg)}
+nav.tabs button{padding:7px 14px;border-radius:999px;border-bottom:0;font-size:15px}
+nav.tabs button:hover{background:var(--sunk);color:var(--ink)}
+nav.tabs button[aria-selected="true"]{background:var(--c);color:#fff}
+:root[data-theme="dark"] nav.tabs button[aria-selected="true"]{color:#06201f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.tabs button[aria-selected="true"]{color:#06201f}}
+/* ---- temario lateral, mapa y herramientas ---- */
+.toc p,.toc .tparc{font-family:var(--f-m)}
+.toc .tparc{color:var(--muted)!important;border-top:1px solid var(--line);padding-top:10px;display:flex;align-items:center;gap:8px}
+.toc .tparc::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--cd-pc,var(--c));flex:none}
+.toc .tparc:first-child{border-top:0;padding-top:0}
+.toc a:hover,.toc a.on{background:var(--c-soft)}
+.mapa .mh h2{font:800 clamp(21px,3vw,26px) var(--f-d);letter-spacing:-.01em}
+.mapa h2::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.4em;border-radius:50% 50% 50% 14%;background:conic-gradient(from 200deg,var(--cd-p0),var(--cd-p2),var(--cd-p0));vertical-align:-.02em}
+.mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mparc{margin:20px 0 2px!important;font:700 12.5px var(--f-m)!important;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)!important;gap:10px}
+.mparc:first-child{margin-top:0!important}
+.mparc::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--cd-pc,var(--c));align-self:center;flex:none}
+.mparc small{text-transform:none;letter-spacing:0}
+.mc{grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;padding:10px 12px;border-radius:12px;background:var(--paper)}
+.mc:hover{transform:none;box-shadow:var(--cd-sh)}
+.mc .n{border-radius:10px;font:700 14px var(--f-m)}
+.mc b{font:700 16.5px/1.25 var(--f-d)}
+.mc small{font:500 12px var(--f-m)}
+.mc .ck{width:22px;height:22px}
+.mc.ok .ck{background:var(--ok);border-color:var(--ok)}
+.tools{border-radius:12px;box-shadow:none}
+.tg-btn{background:var(--paper);font-size:14px}
+.tools .pg i b{background:var(--c)}
+.readbar{background:var(--c)}
+/* ---- bloques (parciales) con ícono, como los de Gastro ---- */
+.parc{--pt:var(--cd-p0);overflow:visible;border:1px solid color-mix(in srgb,var(--pt) 30%,var(--line));border-radius:14px;padding:14px 16px;
+  background:color-mix(in srgb,var(--pt) 10%,var(--paper));box-shadow:none;margin:34px 0 16px;gap:2px 14px}
+.parc[data-p="1"]{--pt:var(--cd-p1)}.parc[data-p="2"]{--pt:var(--cd-p2)}.parc[data-p="3"]{--pt:var(--cd-p3)}.parc[data-p="4"]{--pt:var(--cd-p4)}
+.parc::before,.parc::after{display:none}
+.parc .pn{width:46px;height:46px;border-radius:12px;background:var(--pt);box-shadow:none;font:800 18px/1 var(--f-d);grid-row:span 3}
+.parc .pn svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.parc .pn svg .f{fill:#fff;stroke:none}
+:root[data-theme="dark"] .parc .pn svg{stroke:#06201f}:root[data-theme="dark"] .parc .pn svg .f{fill:#06201f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .parc .pn svg{stroke:#06201f}:root:not([data-theme="light"]) .parc .pn svg .f{fill:#06201f}}
+.parc .pk{font:600 11.5px var(--f-m);letter-spacing:.08em;color:color-mix(in srgb,var(--pt) 75%,var(--ink))}
+.parc h2{font:800 clamp(21px,3vw,27px)/1.1 var(--f-d);letter-spacing:-.01em;color:var(--ink)}
+.parc .pd{font-size:15px}
+.parc .pc{font:500 12.5px var(--f-m)}
+.parc .pl-t{background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:999px;font-weight:600}
+.parc .pl-t:hover{border-color:var(--pt)}
+.pver button[aria-pressed="true"]{background:var(--c);color:#fff}
+/* ---- temas ---- */
+.tema{border-radius:16px;background:var(--paper);box-shadow:none;--tint:color-mix(in srgb,var(--tc,var(--c)) 9%,var(--paper))}
+.tema::before{display:none}
+.tema .thead{background:var(--tint);border-bottom:1px solid color-mix(in srgb,var(--tc,var(--c)) 24%,var(--line));padding:18px 22px 16px}
+.thead .bn{width:auto;height:auto;min-width:1.1em;background:none!important;box-shadow:none;border-radius:0;color:var(--tc,var(--c));font:800 clamp(44px,6vw,64px)/.85 var(--f-d);letter-spacing:-.04em;font-variant-numeric:tabular-nums;padding-top:4px;place-items:start}
+.tema.ok .thead .bn{color:var(--ok)}
+.tema .num{font:600 11.5px var(--f-m);letter-spacing:.08em;color:color-mix(in srgb,var(--tc,var(--c)) 75%,var(--ink))}
+.tema h2{font:800 clamp(23px,3.4vw,30px)/1.12 var(--f-d);letter-spacing:-.015em}
+.tema .intro{font-size:16.5px}
+.schips a{border-radius:999px;font-weight:600;color:var(--ink);border-color:var(--line);background:var(--paper)}
+.schips a:hover{background:var(--tc,var(--c));border-color:var(--tc,var(--c));color:#fff}
+details.sub>summary .sn{background:var(--tc,var(--c));border-radius:7px;font:700 12.5px var(--f-m)}
+details.sub>summary h3{font:700 18.5px/1.25 var(--f-d)}
+details.sub>summary:hover h3{color:color-mix(in srgb,var(--tc,var(--c)) 75%,var(--ink))}
+.flow{background:var(--bg)}
+.fig{background:var(--paper)}
+@media (max-width:900px){header.hero .hgrid{grid-template-columns:minmax(0,1fr)}.cd-side{max-width:560px}}
+@media (max-width:640px){.mgrid{grid-template-columns:minmax(0,1fr)}.parc{padding:14px}.parc .pn{width:40px;height:40px}.parc .pn svg{width:24px;height:24px}
+  header.hero{padding-top:calc(20px + env(safe-area-inset-top,0px))}header.hero .lede{font-size:16.5px}header.hero .nota{font-size:13px}body{font-size:16px}}
+@media (max-width:560px){.sbox4{grid-template-columns:repeat(2,minmax(0,1fr))}.sbox4 div:nth-child(3){border-left:0;padding-left:0}.sbox4 div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* ============ tarjeta «Pruébalo» ============ */
+.cdw{--cd-a:var(--c);margin:20px 0 8px;border:1.5px solid color-mix(in srgb,var(--cd-lila) 38%,var(--line));border-radius:18px;background:linear-gradient(165deg,color-mix(in srgb,var(--cd-lila) 9%,var(--paper)),var(--paper) 60%);overflow:hidden;position:relative;font-size:.94rem;line-height:1.5;color:var(--ink);box-shadow:0 14px 30px -26px var(--cd-a)}
+.cdw *{box-sizing:border-box}
+.cdw .cd-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:10px 16px;background:linear-gradient(90deg,color-mix(in srgb,var(--cd-a) 15%,var(--paper)),color-mix(in srgb,var(--cd-lila) 10%,var(--paper)));border-bottom:1px dashed color-mix(in srgb,var(--cd-lila) 35%,var(--line))}
+.cdw .cd-bd{font:700 .72rem var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,var(--cd-a),color-mix(in srgb,var(--cd-lila) 70%,var(--cd-a)));border-radius:999px;padding:3px 11px}
+.cdw .cd-t{font:700 1rem var(--f-d);color:color-mix(in srgb,var(--cd-a) 70%,var(--ink))}
+.cdw .cd-b{padding:14px 16px 6px}
+.cdw .cd-in{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.cdw .cd-ft{margin:8px 16px 12px;font-size:.76rem;color:var(--muted)}
+.cd-dg{color:var(--hy);font-weight:800;cursor:help;margin-left:1px;font-size:.8em}
+.cdw b{color:inherit}
+.cd-two{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px 20px;align-items:start}
+.cd-two>*{min-width:0}
+@media (max-width:640px){.cd-two{grid-template-columns:minmax(0,1fr)}}
+.cd-fld{display:block;margin:0 0 12px}
+.cd-fld>label,.cd-lb{display:block;font:600 .8rem var(--f-b);color:var(--muted);margin:0 0 4px}
+.cd-rngw{position:relative}
+.cd-rngw>label{display:inline}
+.cd-rngw output.cd-out{float:right;font:700 1.05rem var(--f-d);color:color-mix(in srgb,var(--cd-a) 75%,var(--ink))}
+.cd-rngw::after{content:"";display:block;clear:both}
+input.cd-rng{display:block;width:100%;height:30px;margin:2px 0 0;background:transparent;accent-color:var(--cd-a);cursor:pointer;-webkit-appearance:none;appearance:none}
+input.cd-rng::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--cd-a) var(--p,0%),color-mix(in srgb,var(--cd-lila) 22%,var(--sunk)) var(--p,0%))}
+input.cd-rng::-moz-range-track{height:8px;border-radius:9px;background:color-mix(in srgb,var(--cd-lila) 22%,var(--sunk))}
+input.cd-rng::-moz-range-progress{height:8px;border-radius:9px;background:var(--cd-a)}
+input.cd-rng::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50% 50% 50% 18%;border:3px solid #fff;background:var(--cd-a);box-shadow:0 3px 10px -2px rgba(0,0,0,.45);transform:rotate(-45deg)}
+input.cd-rng::-moz-range-thumb{width:20px;height:20px;border-radius:50% 50% 50% 18%;border:3px solid #fff;background:var(--cd-a);box-shadow:0 3px 10px -2px rgba(0,0,0,.45);transform:rotate(-45deg)}
+.cdw input[type=number],.cdw input[type=date],.cdw select{width:100%;min-height:42px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;padding:6px 10px}
+.cdw input[type=number]:focus,.cdw input[type=date]:focus,.cdw select:focus{border-color:var(--cd-a)}
+.cdw input:invalid{border-color:var(--bad)}
+.cd-row{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0 0 10px}
+.cd-row>.cd-fld{flex:1 1 130px;margin:0}
+.cd-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.cd-chip{border:1.5px solid color-mix(in srgb,var(--cd-a) 32%,var(--line));background:var(--paper);color:color-mix(in srgb,var(--cd-a) 75%,var(--ink));border-radius:999px;padding:5px 12px;min-height:34px;font:600 .8rem var(--f-b);cursor:pointer;transition:background .18s,color .18s,transform .18s,border-color .18s}
+.cd-chip:hover{border-color:var(--cd-a);transform:translateY(-1px)}
+.cd-chip[aria-pressed="true"]{background:var(--cd-a);border-color:var(--cd-a);color:#fff}
+.cd-chip.ghost{border-style:dashed}
+.cd-btn{border:0;border-radius:12px;background:linear-gradient(135deg,var(--cd-a),color-mix(in srgb,var(--cd-lila) 60%,var(--cd-a)));color:#fff;font:700 .9rem var(--f-b);padding:10px 16px;min-height:42px;cursor:pointer;transition:transform .15s,filter .15s}
+.cd-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.cd-btn.alt{background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
+/* interruptores con casilla nativa */
+.cd-sw{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;font-size:.9rem;transition:border-color .2s,background .2s}
+.cd-sw:hover{border-color:color-mix(in srgb,var(--cd-a) 50%,var(--line))}
+.cd-sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.cd-tr{flex:none;width:40px;height:23px;border-radius:99px;background:color-mix(in srgb,var(--muted) 38%,var(--sunk));position:relative;transition:background .2s}
+.cd-tr::after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+.cd-sw input:checked~.cd-tr{background:var(--cd-a)}
+.cd-sw input:checked~.cd-tr::after{transform:translateX(17px)}
+.cd-sw input:focus-visible~.cd-tr{outline:2px solid var(--hy);outline-offset:2px}
+.cd-sw:has(input:checked){border-color:color-mix(in srgb,var(--cd-a) 60%,var(--line));background:color-mix(in srgb,var(--cd-a) 8%,var(--paper))}
+.cd-sw .cd-lt{flex:1;min-width:0;line-height:1.3}
+.cd-sw .cd-st{flex:none;font:700 .78rem var(--f-m);color:var(--muted)}
+.cd-sw.bad:has(input:checked){border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--paper))}
+.cd-sw.bad input:checked~.cd-tr{background:var(--bad)}
+.cd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:0 0 12px}
+.cd-grid.one{grid-template-columns:minmax(0,1fr)}
+.cd-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cd-grid.wide{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+@media (max-width:560px){.cd-grid.two{grid-template-columns:minmax(0,1fr)}}
+.cd-seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:var(--sunk);margin:0 0 12px}
+.cd-seg button{border:0;background:transparent;border-radius:10px;padding:7px 14px;min-height:38px;font:700 .84rem var(--f-b);color:var(--muted);cursor:pointer}
+.cd-seg button[aria-pressed="true"]{background:var(--paper);color:color-mix(in srgb,var(--cd-a) 80%,var(--ink));box-shadow:0 2px 8px -3px rgba(0,0,0,.35)}
+/* resultado */
+.cd-res{--st:var(--cd-info);border:1.5px solid var(--st);border-radius:14px;padding:12px 14px;margin:2px 0 12px;background:color-mix(in srgb,var(--st) 9%,var(--paper));transition:border-color .3s,background .3s}
+.cd-res[data-s="ok"]{--st:var(--ok)}.cd-res[data-s="warn"]{--st:var(--cd-warn)}.cd-res[data-s="bad"]{--st:var(--bad)}
+.cd-res .rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:700 1.12rem/1.25 var(--f-d);color:color-mix(in srgb,var(--st) 78%,var(--ink));margin:0 0 4px}
+.cd-res .rh .big{font:800 1.9rem/1 var(--f-d)}
+.cd-res p{margin:4px 0}
+.cd-res ul{margin:4px 0 2px;padding-left:1.15em}
+.cd-res li{margin:3px 0}
+.cd-res li::marker{color:var(--st)}
+.cd-res .sm{font-size:.84rem;color:var(--muted)}
+.cd-res.pop{animation:cdPop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes cdPop{0%{transform:scale(.97)}60%{transform:scale(1.015)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.cd-res.pop,.cdw *{animation:none!important;transition:none!important}}
+.cd-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font:700 .76rem var(--f-b);background:color-mix(in srgb,var(--st,var(--cd-info)) 15%,var(--paper));color:color-mix(in srgb,var(--st,var(--cd-info)) 80%,var(--ink));border:1px solid color-mix(in srgb,var(--st,var(--cd-info)) 40%,var(--line))}
+.cd-pill.ok{--st:var(--ok)}.cd-pill.warn{--st:var(--cd-warn)}.cd-pill.bad{--st:var(--bad)}
+.cd-box{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 10px;background:var(--paper)}
+.cd-box h5{margin:0 0 3px;font:700 .72rem var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--cd-a) 70%,var(--ink))}
+.cd-box ul{margin:2px 0;padding-left:1.1em}.cd-box li{margin:2px 0}
+.cd-box p{margin:2px 0}
+/* meter / barra */
+.cd-meter{position:relative;height:12px;border-radius:9px;background:color-mix(in srgb,var(--cd-lila) 18%,var(--sunk));overflow:hidden}
+.cd-meter>i{display:block;height:100%;width:0;border-radius:9px;background:var(--ok);transition:width .45s cubic-bezier(.2,.8,.2,1),background .3s}
+.cd-meter>i.warn{background:var(--cd-warn)}.cd-meter>i.bad{background:var(--bad)}
+.cd-meter>u{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink);opacity:.75;text-decoration:none}
+.cd-scale{display:flex;justify-content:space-between;font:600 .68rem var(--f-m);color:var(--muted);margin:3px 0 0}
+/* ---- portada: monitor de cabecera con el trazo de ECG y una «derivación» por parcial ---- */
+.cd-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cd-mon{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 12px 8px;box-shadow:var(--cd-sh);color:var(--ink)}
+.cd-mon .mtop{display:flex;justify-content:space-between;align-items:baseline;font:600 10.5px var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cd-mon svg{display:block;width:100%;height:auto;margin:4px 0 2px}
+.cd-mon .grid{stroke:color-mix(in srgb,var(--c) 11%,var(--paper));stroke-width:1}
+.cd-mon .tr{fill:none;stroke:#f26b21;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.cd-mon .cur{fill:var(--paper)}
+.cd-leads{display:grid;gap:2px;margin:6px 0 0;padding:0;list-style:none}
+.cd-leads li{margin:0;padding:0}
+.cd-leads .nm{display:block}
+.cd-leads button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:6px 8px;border-radius:9px;cursor:pointer;font:500 13px var(--f-b);color:var(--ink)}
+.cd-leads button:hover,.cd-leads button:focus-visible{background:var(--sunk)}
+.cd-leads button:focus-visible{outline:2px solid var(--c)}
+.cd-leads .ld{font:700 11px var(--f-m);letter-spacing:.06em;color:var(--lc);text-transform:uppercase}
+.cd-leads .bar{display:block;height:6px;border-radius:9px;background:var(--sunk);overflow:hidden;margin:4px 0 0}
+.cd-leads .bar i{display:block;height:100%;width:0;background:var(--lc);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.cd-leads .ct{font:600 11px var(--f-m);color:var(--muted);white-space:nowrap}
+.cd-mon figcaption{font:600 10px var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding:6px 0 0}
+@media (prefers-reduced-motion:reduce){.cd-leads .bar i{transition:none}}
+/* figura de ECG de los bloqueos */
+.cd-ecg{border-radius:14px;background:#fffaf6;border:1px solid var(--line);padding:6px 4px;margin:0 0 12px;overflow:hidden}
+.cd-ecg svg{display:block;width:100%;height:auto}
+.cd-ecg .g1{stroke:#f6d7c6;stroke-width:.6}.cd-ecg .g5{stroke:#efbda4;stroke-width:1}
+.cd-ecg .tr{fill:none;stroke:#3b2a22;stroke-width:1.8;stroke-linejoin:round}
+.cd-ecg .pm{font:700 9px var(--f-m);fill:var(--cd-a)}
+.cd-ecg .pw{fill:var(--cd-a);opacity:.85}
+:root[data-theme="dark"] .cd-ecg{background:#241c19}:root[data-theme="dark"] .cd-ecg .tr{stroke:#f3e6dc}
+:root[data-theme="dark"] .cd-ecg .g1{stroke:#3a2c26}:root[data-theme="dark"] .cd-ecg .g5{stroke:#4a3830}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cd-ecg{background:#241c19}:root:not([data-theme="light"]) .cd-ecg .tr{stroke:#f3e6dc}
+ :root:not([data-theme="light"]) .cd-ecg .g1{stroke:#3a2c26}:root:not([data-theme="light"]) .cd-ecg .g5{stroke:#4a3830}}
+@media print{.cdw,.cd-mon{display:none}}
+.cd-mon.nef text{font:600 8.5px var(--f-m);letter-spacing:.08em;fill:var(--muted)}.cd-mon.nef .med{fill:color-mix(in srgb,#c2611f 9%,var(--paper))}
+.cd-mon.nef .tb0{fill:none;stroke:var(--c);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}.cd-mon.nef .tb{fill:none;stroke:color-mix(in srgb,var(--c) 22%,var(--paper));stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.cd-mon.nef .gl{fill:var(--paper);stroke:var(--c);stroke-width:4}.cd-mon.nef .cap{fill:none;stroke:var(--cd-p1);stroke-width:3;stroke-linecap:round}.cd-mon.nef .gota{fill:#f2b32c;stroke:var(--paper);stroke-width:1.5}
+</style>
+<script>
+(function(){
+"use strict";
+if(window.__cdw)return;window.__cdw=1;
+var RM=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
+var N=0;function uid(p){return(p||"ob")+"-"+(++N)}
+function el(t,a,k){var e=document.createElement(t);
+ if(a)for(var n in a){var v=a[n];if(v==null||v===false)continue;
+  if(n==="class")e.className=v;else if(n==="html")e.innerHTML=v;else if(n==="text")e.textContent=v;
+  else if(n==="value")e.value=v;else if(n==="checked")e.checked=!!v;
+  else if(n.slice(0,2)==="on")e.addEventListener(n.slice(2),v);else e.setAttribute(n,v===true?"":v)}
+ if(k)(Array.isArray(k)?k:[k]).forEach(function(c){if(c==null)return;e.appendChild(typeof c==="string"?document.createTextNode(c):c)});
+ return e}
+function $$(r,s){return[].slice.call(r.querySelectorAll(s))}
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+function md(s){return s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}
+function fmt(n,d){return(+n).toLocaleString("es-MX",{maximumFractionDigits:d==null?1:d})}
+var DG='<sup class="cd-dg" title="&#8224; Dato agregado para completar la guía (no venía en tus apuntes)">&#8224;</sup>';
+function dg(s){return s.replace(/†/g,DG)}
+function H(s){return dg(md(s))}
+function list(a){return"<ul>"+a.map(function(x){return"<li>"+H(x)+"</li>"}).join("")+"</ul>"}
+function tween(o,to,ms,fn){if(o.raf)cancelAnimationFrame(o.raf);var from=o.v;
+ if(RM.matches||from===to||!ms){o.v=to;fn(to);return}
+ var t0=performance.now();(function st(t){var k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);o.v=from+(to-from)*e;fn(o.v);o.raf=k<1?requestAnimationFrame(st):0})(t0)}
+function pop(e){if(RM.matches)return;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")}
+function mkRes(){return el("div",{class:"cd-res",role:"status","aria-live":"polite","aria-atomic":"true"})}
+function setRes(r,s,html){var ch=r.dataset.s!==s;r.dataset.s=s;r.innerHTML=html;if(ch)pop(r)}
+function rng(o){var id=uid("rg"),out=el("output",{class:"cd-out","for":id}),inp=el("input",{type:"range",id:id,min:o.min,max:o.max,step:o.step||1,value:o.value,class:"cd-rng"});
+ function upd(){var v=+inp.value,t=o.fmt?o.fmt(v):String(v);out.textContent=t;inp.setAttribute("aria-valuetext",t);inp.style.setProperty("--p",((v-o.min)/(o.max-o.min)*100)+"%");if(o.on)o.on(v)}
+ inp.addEventListener("input",upd);
+ var w=el("div",{class:"cd-fld cd-rngw"},[el("label",{for:id,html:o.label}),out,inp]);
+ return{w:w,inp:inp,get:function(){return+inp.value},set:function(v){inp.value=v;upd()},upd:upd}}
+function num(o){var id=uid("nm"),inp=el("input",{type:"number",id:id,min:o.min,max:o.max,step:o.step||"any",value:o.value==null?"":o.value,inputmode:"decimal",placeholder:o.ph||""});
+ if(o.on)inp.addEventListener("input",o.on);
+ return{w:el("div",{class:"cd-fld"},[el("label",{for:id,html:o.label}),inp]),inp:inp,get:function(){var v=parseFloat(inp.value);return isNaN(v)?null:v}}}
+function sel(o){var id=uid("sl"),s=el("select",{id:id});o.opts.forEach(function(x,i){s.appendChild(el("option",{value:i,text:x.t}))});s.value=o.value||0;if(o.on)s.addEventListener("change",o.on);
+ return{w:el("div",{class:"cd-fld"},[el("label",{for:id,html:o.label}),s]),s:s,get:function(){return+s.value}}}
+function sw(text,o){o=o||{};var id=uid("sw"),i=el("input",{type:"checkbox",id:id,checked:o.on}),st=el("span",{class:"cd-st","aria-hidden":"true"});
+ var l=el("label",{class:"cd-sw"+(o.cls?" "+o.cls:""),for:id},[i,el("span",{class:"cd-tr","aria-hidden":"true"}),el("span",{class:"cd-lt",html:H(text)}),o.st?st:null]);
+ if(o.on_)i.addEventListener("change",o.on_);return{l:l,i:i,st:st}}
+function chips(items,cur,on){var box=el("div",{class:"cd-chips",role:"group"});var bs=items.map(function(it){var b=el("button",{type:"button",class:"cd-chip","aria-pressed":"false",text:it.t,onclick:function(){on(it.v)}});box.appendChild(b);return{b:b,v:it.v}});
+ box.mark=function(v){bs.forEach(function(x){x.b.setAttribute("aria-pressed",x.v===v?"true":"false")})};return box}
+function card(key,title,intro,acc){var root=el("div",{class:"cdw","data-cdw":key,role:"group","aria-label":"Pruébalo: "+title});
+ if(acc)root.style.setProperty("--cd-a",acc);
+ root.addEventListener("click",function(e){e.stopPropagation()});
+ var b=el("div",{class:"cd-b"});if(intro)b.appendChild(el("p",{class:"cd-in",html:H(intro)}));
+ root.append(el("div",{class:"cd-h"},[el("span",{class:"cd-bd",text:"🧪 Pruébalo"}),el("span",{class:"cd-t",text:title})]),b,
+  el("p",{class:"cd-ft",html:DG+" = dato agregado. Es una ayuda para estudiar, no sustituye el juicio clínico."}));
+ return{root:root,b:b}}
+
+var ID="nefrologia";
+/* ============ 1. FENa ============ */
+function wFENa(){
+ var C=card("fena","¿Prerrenal o necrosis tubular?","Escribe los valores de sangre y orina.","#0f7c86"),res=mkRes();
+ var a=num({label:"Na en orina (mEq/L)",min:1,max:300,value:12,on:calc}),b=num({label:"Na en sangre (mEq/L)",min:90,max:190,value:138,on:calc}),c=num({label:"Creatinina en orina (mg/dL)",min:1,max:500,value:110,on:calc}),d=num({label:"Creatinina en sangre (mg/dL)",min:.1,max:30,value:2.4,on:calc});
+ var u=num({label:"Urea o BUN en orina (opcional)",min:0,max:5000,on:calc}),v=num({label:"Urea o BUN en sangre (opcional)",min:0,max:500,on:calc}),di=sw("Tomó **diurético**",{on_:calc});
+ function calc(){var A=a.get(),B=b.get(),K=c.get(),D=d.get();if(!(A>0&&B>0&&K>0&&D>0)){setRes(res,"info",'<p class="rh">Faltan datos</p><p class="sm">Se necesitan los cuatro primeros.</p>');return}
+  var f=A*D/(B*K)*100,U=u.get(),V=v.get(),fu=U>0&&V>0?U*D/(V*K)*100:null,use=di.i.checked;
+  var s,t;if(use){if(fu==null){s="warn";t="Con diurético usa la urea"}else{s=fu<35?"ok":"bad";t=fu<35?"Orienta a prerrenal":"Orienta a daño tubular"}}
+  else{s=f<1?"ok":f>2?"bad":"warn";t=f<1?"Orienta a prerrenal":f>2?"Orienta a necrosis tubular":"Zona gris (1-2 %)"}
+  setRes(res,s,'<p class="rh"><span class="big">'+fmt(f,2)+' %</span> '+t+'</p>'+(fu!=null?'<p>Fracción excretada de urea: <b>'+fmt(fu,1)+' %</b> (&lt;35 % = prerrenal).</p>':"")+(use&&fu==null?"<p>La FENa sube con furosemida o tiazida. Llena urea o BUN de orina y sangre, las dos en la misma unidad.</p>":"")+'<p class="sm">También sale &lt;1 % con contraste, rabdomiólisis y glomerulonefritis: siempre ve el sedimento.</p>')}
+ C.b.append(el("div",{class:"cd-row"},[a.w,b.w]),el("div",{class:"cd-row"},[c.w,d.w]),el("div",{class:"cd-row"},[u.w,v.w]),el("div",{class:"cd-grid one"},[di.l]),res);calc();return C.root}
+
+/* ============ 2. Hiponatremia en tres pasos ============ */
+function wHipoNa(){
+ var C=card("hipona","Tres pasos de la hiponatremia","Corrige por glucosa y sigue la orina.","#2f6db0"),res=mkRes();
+ var n=rng({label:"Sodio sérico",min:105,max:134,value:122,fmt:function(v){return v+" mEq/L"},on:function(){calc()}}),g=rng({label:"Glucosa",min:70,max:900,step:10,value:100,fmt:function(v){return v+" mg/dL"},on:function(){calc()}});
+ var o=rng({label:"Osmolaridad urinaria",min:50,max:900,step:10,value:450,fmt:function(v){return v+" mOsm/kg"},on:function(){calc()}}),u=rng({label:"Sodio urinario",min:5,max:120,value:55,fmt:function(v){return v+" mEq/L"},on:function(){calc()}});
+ var e=sw("Tiene **edema**",{on_:calc}),gr=sw("**Convulsiona** o está en coma",{on_:calc,cls:"bad"});
+ function calc(){var N=n.get(),G=g.get(),cor=G>100?N+1.6*(G-100)/100:N,h="";
+  if(gr.i.checked){setRes(res,"bad",'<p class="rh">Salina al 3 % ya</p><p>Bolo de <b>100-150 mL</b> en 10-20 min; se repite hasta 3 veces. Meta: subir <b>4-6 mEq/L</b> en las primeras horas y no más de <b>8-10 en 24 h</b>. La causa se busca después.</p>');return}
+  if(cor>=135){setRes(res,"info",'<p class="rh">Es por la glucosa</p><p>Sodio corregido: <b>'+fmt(cor)+'</b>. Trata la hiperglucemia.</p>');return}
+  if(o.get()<=100)h='<p class="rh">Vasopresina apagada</p><p>Orina diluida: <b>polidipsia</b> o pocos solutos («té y pan», cerveza). Menos agua y mejor dieta.</p>';
+  else if(u.get()<30)h=e.i.checked?'<p class="rh">Hipervolémica</p><p>Insuficiencia cardiaca, cirrosis o nefrótico: restringir agua y sal, diurético.</p>':'<p class="rh">Hipovolémica</p><p>Vómito, diarrea, sudor: <b>solución salina 0.9 %</b>. Vigila que no suba de golpe.</p>';
+  else h=e.i.checked?'<p class="rh">Edema con sodio urinario alto</p><p>Diurético o enfermedad renal.</p>':'<p class="rh">SIADH, si está euvolémico</p><p>Descarta <b>tiazidas</b>, hipotiroidismo y falta de cortisol. <b>Restringe agua</b>; la salina 0.9 % puede empeorarlo.</p>';
+  setRes(res,"warn",h+(G>100?'<p class="sm">Sodio corregido por glucosa: '+fmt(cor)+' mEq/L.</p>':""))}
+ C.b.append(el("div",{class:"cd-two"},[el("div",{},[n.w,g.w]),el("div",{},[o.w,u.w])]),el("div",{class:"cd-grid wide"},[e.l,gr.l]),res);[n,g,o,u].forEach(function(x){x.upd()});return C.root}
+
+/* ============ 3. Déficit de agua libre ============ */
+function wAgua(){
+ var C=card("agua","Cuánta agua le falta","Para hipernatremia, ya sin choque.","#2f6db0"),res=mkRes();
+ var n=rng({label:"Sodio sérico",min:146,max:185,value:160,fmt:function(v){return v+" mEq/L"},on:function(){calc()}}),p=rng({label:"Peso",min:35,max:140,value:70,fmt:function(v){return v+" kg"},on:function(){calc()}});
+ var q=sel({label:"Agua corporal",opts:[{t:"Hombre · 60 %"},{t:"Mujer u hombre mayor · 50 %"},{t:"Mujer mayor · 45 %"}],on:function(){calc()}});
+ function calc(){var N=n.get(),k=[.6,.5,.45][q.get()],d=p.get()*k*(N/140-1),dias=Math.max(1,Math.ceil((N-140)/10));
+  setRes(res,N>=160?"bad":"warn",'<p class="rh"><span class="big">'+fmt(d)+' L</span> de déficit</p><p>Repártelo en unos <b>'+dias+' día'+(dias>1?"s":"")+'</b> (bajar máximo 10 mEq/L por día) y <b>súmale</b> lo que sigue perdiendo en orina, evacuaciones y piel.</p><p class="sm">Se da como agua por boca o sonda, o glucosa al 5 %. Revisa el sodio cada 4-6 h.</p>')}
+ C.b.append(el("div",{class:"cd-two"},[el("div",{},[n.w,p.w]),el("div",{},[q.w])]),res);n.upd();p.upd();return C.root}
+
+/* ============ 4. Potasio y ECG ============ */
+function wK(){
+ var C=card("k","Mueve el potasio y mira el corazón","Es un trazo de estudio: en la vida real el ECG puede salir normal con potasio muy alto.","#c2611f"),res=mkRes(),fig=el("div",{class:"cd-ecg"});
+ var k=rng({label:"Potasio sérico",min:2,max:9,step:.1,value:4.2,fmt:function(v){return fmt(v)+" mEq/L"},on:function(){draw()}});
+ function g(x,m,s){return Math.exp(-((x-m)*(x-m))/(2*s*s))}
+ function draw(){var K=k.get(),W=600,H=130,B=84,d="",sen=clamp((K-7.6)/1,0,1),hi=clamp((K-5.4)/1.6,0,1),lo=clamp((3.6-K)/1.2,0,1),an=1+clamp((K-6.5)/1.3,0,1)*2.2;
+  for(var i=0;i<=W;i++){var x=(i%150)/150,v=7*(1-clamp((K-5.8)/1.4,0,1))*g(x,.16,.032)-7*g(x,.33,.012*an)+56*(1-.3*sen)*g(x,.37,.014*an)-15*g(x,.41,.014*an)+(15*(1-.75*lo)+34*hi)*g(x,.66,.055-.022*hi)+14*lo*g(x,.82,.04)-5*lo*g(x,.52,.05);
+   v=v*(1-sen)+34*Math.sin(i/150*2*Math.PI-1.2)*sen;d+=(i?"L":"M")+i+" "+(B-v).toFixed(1)}
+  var s="";for(var gx=0;gx<=W;gx+=10)s+='<line class="'+(gx%50?"g1":"g5")+'" x1="'+gx+'" y1="0" x2="'+gx+'" y2="'+H+'"/>';for(var gy=0;gy<=H;gy+=10)s+='<line class="'+(gy%50?"g1":"g5")+'" x1="0" y1="'+gy+'" x2="'+W+'" y2="'+gy+'"/>';
+  fig.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Trazo de ECG con potasio de '+fmt(K)+'">'+s+'<path class="tr" d="'+d+'"/></svg>';
+  var t,x2,st;
+  if(K<2.5){st="bad";t="Hipopotasemia grave";x2="T aplanada y <b>onda U</b>. Potasio IV con monitor (10 mEq/h periférico) y mide <b>magnesio</b>."}
+  else if(K<3.5){st="warn";t="Hipopotasemia";x2="Cloruro de potasio oral. Busca diarrea, vómito o diurético."}
+  else if(K<5.5){st="ok";t=K>5?"Límite alto":"Normal";x2="T asimétrica y sin onda U."}
+  else if(K<6){st="warn";t="Hiperpotasemia leve";x2="Repite la muestra, revisa fármacos y dieta."}
+  else if(K<6.5){st="warn";t="Hiperpotasemia moderada";x2="<b>ECG urgente.</b> Si cambió: calcio IV. Valora insulina con glucosa y quelante."}
+  else{st="bad";t="Hiperpotasemia grave";x2="<b>Calcio IV</b> si el ECG cambió → <b>insulina 10 U + glucosa 25 g</b> ± salbutamol → sacarlo: quelante, furosemida si orina o <b>diálisis</b>."}
+  setRes(res,st,'<p class="rh">'+t+'</p><p>'+x2+'</p>')}
+ C.b.append(k.w,fig,res);k.upd();return C.root}
+
+/* ============ 5. Gasometría ============ */
+function wGaso(){
+ var C=card("gaso","Brecha aniónica y Winter","Para una acidosis metabólica (bicarbonato bajo).","#6a4c9c"),res=mkRes();
+ var na=num({label:"Na",min:100,max:180,value:140,on:calc}),cl=num({label:"Cl",min:60,max:150,value:100,on:calc}),h=num({label:"HCO₃⁻",min:1,max:50,value:10,on:calc}),p=num({label:"PCO₂ (mmHg)",min:5,max:120,value:23,on:calc}),al=num({label:"Albúmina (g/dL)",min:.5,max:6,step:.1,value:4,on:calc});
+ function calc(){var N=na.get(),K=cl.get(),H=h.get(),P=p.get(),A=al.get();if([N,K,H,P].some(function(x){return x==null})){setRes(res,"info",'<p class="rh">Faltan datos</p>');return}
+  var b=N-K-H,bc=b+(A!=null&&A<4?2.5*(4-A):0),w=1.5*H+8;
+  if(H>=22){setRes(res,"info",'<p class="rh">No hay acidosis metabólica evidente</p><p>Brecha: <b>'+fmt(bc)+'</b>.'+(bc>12?" Está alta: puede haber una acidosis escondida por una alcalosis.":"")+'</p>');return}
+  setRes(res,bc>12?"bad":"warn",'<p class="rh"><span class="big">'+fmt(bc)+'</span> Brecha '+(bc>12?"alta":"normal")+'</p><p>'+(bc>12?"Lactato, cetoacidosis, uremia o tóxicos.":"Diarrea, acidosis tubular renal, acetazolamida o mucha salina.")+'</p><p>PCO₂ esperada: <b>'+fmt(w-2)+'-'+fmt(w+2)+'</b>. '+(P>w+2?"La tuya es más alta: se suma una <b>acidosis respiratoria</b>.":P<w-2?"La tuya es más baja: se suma una <b>alcalosis respiratoria</b>.":"Compensa bien.")+'</p>'+(bc!==b?'<p class="sm">Corregida por albúmina (sin corregir: '+fmt(b)+').</p>':""))}
+ C.b.append(el("div",{class:"cd-row"},[na.w,cl.w,h.w]),el("div",{class:"cd-row"},[p.w,al.w]),res);calc();return C.root}
+
+/* ============ 6. Calcio, fósforo y PTH ============ */
+function wCa(){
+ var C=card("ca","Lee calcio, fósforo y PTH","Corrige el calcio por albúmina y mira el patrón.","#9a6200"),res=mkRes();
+ var c=rng({label:"Calcio total",min:5,max:17,step:.1,value:11.6,fmt:function(v){return fmt(v)+" mg/dL"},on:function(){calc()}}),a=rng({label:"Albúmina",min:1,max:5,step:.1,value:4,fmt:function(v){return fmt(v)+" g/dL"},on:function(){calc()}}),f=rng({label:"Fósforo",min:1,max:9,step:.1,value:2.2,fmt:function(v){return fmt(v)+" mg/dL"},on:function(){calc()}});
+ var p=sel({label:"PTH",value:2,opts:[{t:"Baja"},{t:"Normal"},{t:"Alta"}],on:function(){calc()}});
+ function calc(){var k=c.get()+.8*(4-a.get()),F=f.get(),P=p.get(),t,x,s="warn";
+  if(k>10.5){if(P>0){t="Hiperparatiroidismo primario";x="Calcio alto con PTH que no se apaga. Mide calcio en orina de 24 h y busca litiasis y osteoporosis: son razones para operar."}
+   else{t="Hipercalcemia sin PTH";x=F>4.5?"Exceso de vitamina D, sarcoidosis u otro granuloma.":"Piensa en <b>cáncer</b> (PTHrP o metástasis)."}if(k>=14){s="bad";x+=" <b>Urgente: solución salina IV</b>, calcitonina y ácido zoledrónico."}}
+  else if(k<8.5){if(P===2){t="Hiperparatiroidismo secundario";x=F>4.5?"Con fósforo alto: <b>enfermedad renal crónica</b>.":"Con fósforo bajo o normal: <b>falta de vitamina D</b>. Pide 25(OH)D."}else{t="Hipoparatiroidismo";x="La PTH debería estar alta. Revisa cirugía de cuello y <b>magnesio</b>."}}
+  else if(P===2){t="PTH alta con calcio normal";x="Casi siempre secundario: revisa <b>25(OH)D</b> y función renal."}
+  else{t="Sin patrón anormal";x="Calcio dentro de lo normal.";s="ok"}
+  setRes(res,s,'<p class="rh">'+t+'</p><p>'+x+'</p><p class="sm">Calcio corregido: <b>'+fmt(k)+' mg/dL</b>.</p>')}
+ C.b.append(el("div",{class:"cd-two"},[el("div",{},[c.w,a.w]),el("div",{},[f.w,p.w])]),res);[c,a,f].forEach(function(x){x.upd()});return C.root}
+
+var W={"Prerrenal o necrosis tubular: índices urinarios":["fena",wFENa],"Hiponatremia: cómo se estudia":["hipona",wHipoNa],"Hipernatremia":["agua",wAgua],"El ECG del potasio":["k",wK],"Acidosis metabólica y brecha aniónica":["gaso",wGaso],"Qué hace cada hormona":["ca",wCa]};
+
+/* ---- portada: una nefrona con una gota que la recorre; cada parcial es un segmento ---- */
+var PARC=[{k:"den",n:"El riñón por dentro",c:"--cd-p0",ld:"Glom."},{k:"lra",n:"El riñón que falla de golpe",c:"--cd-p1",ld:"Prox."},{k:"ele",n:"Agua, sodio y potasio",c:"--cd-p2",ld:"Asa"},{k:"cal",n:"Calcio, vitamina D y piedras",c:"--cd-p3",ld:"Distal"}];
+var RIN='<path d="M15.5 3.6c4 .4 5.6 4.4 5 8.6-.7 4.6-4 8.4-8 8.2-3.4-.2-4.6-3-3-5.2 1-1.4 1.2-2 .2-3.6C8 8.8 10 3 15.5 3.6z"/><path d="M8.8 13.4c-2.6.2-4 2.4-4.2 7"/>';
+var ICO={den:RIN,lra:'<path d="M12 3s-6.4 7-6.4 11.4a6.4 6.4 0 0 0 12.8 0C18.4 10 12 3 12 3z"/><path d="M12 9.6v4.6"/><circle class="f" cx="12" cy="17" r="1.2"/>',
+ ele:'<path d="M2.6 14h4l1.8-3 2.6 8 3-14 2.2 9h5.2"/>',cal:'<path d="M7 4.4l7-1.2 5.6 5-1.2 7.6-7.2 4.8-6.8-4.4.4-7z"/><path d="M7 4.4l4.4 6 8.2-2.2M11.4 10.4l-.2 10.2M11.4 10.4L4.4 16.2"/>'};
+var TUB="M74 46C92 14 108 24 116 42S140 58 142 36S164 20 164 44S146 66 150 82V136C150 156 178 156 178 136V72C178 52 190 44 198 52S212 66 220 46S242 34 246 54S258 60 264 60V158";
+function monitor(){var f=el("figure",{class:"cd-mon nef"});
+ f.innerHTML='<div class="mtop"><span>Nefrona</span><span>180 L filtrados · 1.5 L de orina</span></div><svg viewBox="0 0 320 168" aria-hidden="true"><rect class="med" x="0" y="86" width="320" height="82" rx="8"/><text x="8" y="80">CORTEZA</text><text x="8" y="100">MÉDULA</text><path class="tb0" d="'+TUB+'"/><path class="tb" d="'+TUB+'"/>'+
+  '<circle class="gl" cx="54" cy="46" r="21"/><path class="cap" d="M42 40q6-12 12 0t12 0M42 50q6 12 12 0t12 0M26 26L42 40M26 66L42 50"/><circle class="gota" r="5" cx="74" cy="46"/></svg>';
+ var tb=f.querySelector(".tb"),go=f.querySelector(".gota"),L=0;
+ f.append(canales(),el("figcaption",{text:"Un segmento por parcial · toca para ir"}));
+ anima(f,function(t){if(!L)L=tb.getTotalLength();var p=tb.getPointAtLength(t/1000*46%L);go.setAttribute("cx",p.x.toFixed(1));go.setAttribute("cy",p.y.toFixed(1))},function(){go.setAttribute("cx",74);go.setAttribute("cy",46)});
+ return f}
+var TXT={k:"Nefrología · 6.º semestre",h:"El riñón, <em>gota a gota</em>",l:"Los temas de tu examen de Nefrología en una guía: nefrona, lesión renal aguda, nefritis intersticial, sodio, potasio, ácido-base, calcio, vitamina D y litiasis, con calculadoras, tarjetas y preguntas tipo examen."};
+var PAL=[["#0f7c86","#5fd0da"],["#b3392f","#f29a90"],["#a8325e","#f08ab8"],["#2f6db0","#8ab8ef"],["#c2611f","#f2a36b"],["#6a4c9c","#b9a2e6"],["#5b54a8","#aaa4ee"],["#9a6200","#ebc066"],["#4b6b2f","#a9cf86"]];
+
+/* ============ lo común: canales de la portada, animación y pegado en el DOM ============ */
+function canales(){var ul=el("ul",{class:"cd-leads"});
+ PARC.forEach(function(P,i){var b=el("button",{type:"button",style:"--lc:var("+P.c+")",html:'<span class="ld">'+P.ld+'</span><span><span class="nm">'+P.n+'</span><span class="bar"><i></i></span></span><span class="ct"></span>'});
+  b.addEventListener("click",function(){var d=document.getElementById("parcial-"+(i+1));if(d)d.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"})});
+  ul.appendChild(el("li",{},[b]))});return ul}
+function anima(f,paso,quieto){var vis=true,raf=0,t0=0;
+ function step(t){if(!t0)t0=t;paso(t-t0);raf=requestAnimationFrame(step)}
+ function go(){cancelAnimationFrame(raf);raf=0;if(!RM.matches&&vis&&!document.hidden)raf=requestAnimationFrame(step);else if(RM.matches)quieto()}
+ if("IntersectionObserver"in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;go()}).observe(f);
+ document.addEventListener("visibilitychange",go);if(RM.addEventListener)RM.addEventListener("change",go);go()}
+var fallo=typeof WeakSet==="function"?new WeakSet():null;
+function scan(){$$(document,"details.sub").forEach(function(d){var h=d.querySelector("summary h3"),def=h&&W[h.textContent.replace(/\s+/g," ").trim()];if(!def)return;
+  if(d.querySelector('[data-cdw="'+def[0]+'"]')||(fallo&&fallo.has(d)))return;
+  try{d.appendChild(def[1]())}catch(e){if(fallo)fallo.add(d);console.error("["+ID+"] "+def[0],e)}})}
+function parcInfo(){var g=document.getElementById("mgrid"),R=PARC.map(function(){return{n:0,d:0}}),p=-1;if(!g)return R;
+ [].forEach.call(g.children,function(c){if(c.classList.contains("mparc"))p=+c.dataset.p;else if(c.classList.contains("mc")&&R[p]){R[p].n++;if(c.classList.contains("ok"))R[p].d++}});return R}
+function upMon(){var I=parcInfo();$$(document,".cd-leads button").forEach(function(b,i){var x=I[i];if(!x)return;var t=x.n+(x.n===1?" tema · ":" temas · ")+x.d+" ✓",ct=b.querySelector(".ct");if(ct.textContent!==t)ct.textContent=t;
+  b.querySelector(".bar i").style.width=(x.n?x.d/x.n*100:0)+"%";b.setAttribute("aria-label",PARC[i].n+": "+x.n+" temas, "+x.d+" dominados")})}
+function hero(){var av=document.querySelector(".hgrid>.avance");if(!av||document.querySelector(".cd-side"))return;
+ var k=document.getElementById("kick"),h=document.getElementById("ttl"),l=document.getElementById("lede");
+ if(k)k.textContent=TXT.k;if(h)h.innerHTML=TXT.h;if(l)l.textContent=TXT.l;
+ var w=el("div",{class:"cd-side"});av.before(w);w.append(monitor(),av);upMon()}
+function iconos(){$$(document,".parc").forEach(function(p){var pn=p.querySelector(".pn"),P=PARC[+p.dataset.p];if(!pn||!P||pn.querySelector("svg"))return;
+  pn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[P.k]+'</svg>'});
+ $$(document,".mparc,.toc .tparc").forEach(function(m){var P=PARC[+m.dataset.p];if(P&&!m.style.getPropertyValue("--cd-pc"))m.style.setProperty("--cd-pc","var("+P.c+")")})}
+function paleta(){$$(document,".tema,.mc").forEach(function(a){var i=+a.dataset.i;if(isNaN(i)||a.__cd)return;a.__cd=1;var c=PAL[i%PAL.length];a.style.setProperty("--tc",c[0]);a.style.setProperty("--tcd",c[1])})}
+var q=0;function sched(){if(q)return;q=requestAnimationFrame(function(){q=0;scan();iconos();upMon()})}
+function init(){hero();paleta();iconos();scan();
+ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target,e=t.nodeType===1?t:t.parentElement;if(e&&e.closest&&(e.closest(".cdw")||e.closest(".cd-mon")))continue;sched();break}}).observe(document.body,{childList:true,subtree:true});
+ var g=document.getElementById("mgrid");if(g)new MutationObserver(sched).observe(g,{attributes:true,subtree:true,attributeFilter:["class"]})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+addEventListener("load",function(){hero();paleta();iconos();scan();upMon()});
+})();
+</script>
+</head><body>
+<div class="readbar" id="readbar"></div>
+<header class="hero gut" data-code="NEF"><div class="in hgrid">
+  <div>
+  <p class="kick" id="kick"></p>
+  <h1 id="ttl"></h1>
+  <p class="lede" id="lede"></p>
+  <div class="sbox4" id="stats"></div>
+  <div class="hact"><button class="pri" type="button" data-go="estudiar">Empezar a estudiar</button><button type="button" data-go="tarjetas">Tarjetas</button><button type="button" data-go="examen">Examen</button></div>
+  <p class="nota" id="nota" hidden></p>
+  </div>
+  <aside class="avance" aria-label="Tu avance"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="42"/><circle class="val" id="ringV" cx="50" cy="50" r="42" stroke-dasharray="0 264"/></svg><div class="rt"><b id="ringN">0%</b><small id="ringT"></small></div></div><a class="nx" id="nextT" href="#t1"></a><div class="ex" id="lastEx"></div></aside>
+</div></header>
+<nav class="tabs gut" role="tablist" aria-label="Modos"><div class="in">
+  <div class="brand"><i></i><span id="brand"></span></div>
+  <button role="tab" id="tab-estudiar" aria-controls="panel-estudiar" aria-selected="true">Estudiar</button>
+  <button role="tab" id="tab-tarjetas" aria-controls="panel-tarjetas" aria-selected="false">Tarjetas</button>
+  <button role="tab" id="tab-examen" aria-controls="panel-examen" aria-selected="false">Examen</button>
+</div></nav>
+<main class="gut"><div class="in">
+  <section id="panel-estudiar" role="tabpanel" class="study">
+    <aside class="toc"><p>Temario</p><div class="lst" id="toc"></div></aside>
+    <div>
+      <section class="mapa" id="mapa" aria-label="Mapa del temario"><div class="mh"><h2>Mapa del temario</h2><span id="mapaN"></span></div><div class="mgrid" id="mgrid"></div></section>
+      <div class="tools" role="toolbar" aria-label="Herramientas de estudio">
+        <label class="sfind"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="find" type="search" placeholder="Buscar en esta guía: un término, una enfermedad…" aria-label="Buscar en esta guía"><span id="findN"></span></label>
+        <div class="pg"><span>Dominados</span><i><b id="pgBar"></b></i><strong id="pgTxt"></strong></div>
+        <button class="tg-btn" id="kwBtn" type="button" aria-pressed="false" title="Oculta las palabras en negritas; tócalas para revelarlas">Ocultar palabras clave</button>
+        <button class="tg-btn" id="foldBtn" type="button" aria-pressed="false">Contraer subtemas</button>
+      </div>
+      <div id="temas"></div>
+      <p class="nores" id="nores" hidden>No encontré ese término en la guía.</p>
+    </div>
+  </section>
+  <section id="panel-tarjetas" role="tabpanel" class="pane" hidden>
+    <div class="bar"><select id="cSel" aria-label="Tema de las tarjetas"></select><button class="btn" id="cMix" type="button">Revolver</button><button class="btn" id="cRep" type="button">Solo las de repasar</button><span class="count" id="cCount"></span></div>
+    <div class="card" id="card" role="button" tabindex="0" aria-label="Voltear tarjeta">
+      <div class="face front" id="cFront"><div class="lbl" id="cLbl"></div><div class="txt" id="cF"></div></div>
+      <div class="face back" id="cBack" hidden><div class="lbl">Respuesta</div><div class="txt" id="cB"></div></div>
+    </div>
+    <p class="hint">Toca la tarjeta o la barra espaciadora para voltearla.</p>
+    <div class="cnav"><button class="btn" id="cPrev" type="button">← Anterior</button><button class="btn no" id="cNo" type="button">Repasar</button><button class="btn ok" id="cOk" type="button">Me la sé</button><button class="btn" id="cNext" type="button">Siguiente →</button></div>
+  </section>
+  <section id="panel-examen" role="tabpanel" class="pane" hidden>
+    <div id="qStart" class="qbox">
+      <p class="qtxt">Examen de práctica</p>
+      <div class="bar"><select id="qSel" aria-label="Tema del examen"></select><select id="qN" aria-label="Número de preguntas"><option value="10">10 preguntas</option><option value="20">20 preguntas</option><option value="0">Todas</option></select><button class="btn pri" id="qGo" type="button">Comenzar</button></div>
+      <p class="hint" style="text-align:left">Opción múltiple con explicación de cada respuesta. Las preguntas y opciones salen en otro orden cada vez.</p>
+    </div>
+    <div id="qRun" class="qbox" hidden>
+      <div class="qtop"><span id="qPos"></span><span id="qTema"></span></div><div class="prog"><i id="qBar"></i></div>
+      <p class="qtxt" id="qQ"></p><div class="opts" id="qO"></div><div class="exp" id="qE" hidden></div>
+      <div class="cnav"><button class="btn pri" id="qNext" type="button" hidden>Siguiente →</button></div>
+    </div>
+    <div id="qEnd" class="qbox res" hidden></div>
+  </section>
+</div></main>
+<button class="totop" id="totop" type="button" aria-label="Volver arriba">↑</button>
+<footer class="gut"><div class="in" id="foot"></div></footer>
+<script>
+const GUIA={"id":"nefrologia","title":"Nefrología","kicker":"Sexto semestre · Nefrología","desc":"Guía de Nefrología armada con los temas de tu examen: qué hace cada parte de la nefrona, lesión renal aguda e índices urinarios, nefritis intersticial aguda, rabdomiólisis, hiponatremia e hipernatremia, hiper e hipopotasemia con su ECG, ácido-base, edema nefrótico, calcio, vitamina D y litiasis. Con calculadoras, tarjetas y preguntas tipo examen.","nota":"No sale de tus apuntes de clase: se armó con los <b>temas de tu examen de Nefrología (parcial 2, el único que está en tu banco)<\/b> y con guías públicas, así que <b>todo cuenta como complemento (†)<\/b>. «En tu examen» marca lo que ya te preguntaron. Fuentes: KDIGO 2012 de lesión renal aguda (la actualización 2026 sigue en revisión), KDIGO 2021 de enfermedades glomerulares, UK Kidney Association 2023 con actualización 2026 (hiperpotasemia), guía europea de hiponatremia 2014 y revisión de JAMA 2022, ADA 2024 (cetoacidosis), quinto taller internacional de hiperparatiroidismo primario 2022 y guías de litiasis de AUA y EAU.","temas":[{"t":"Fisiología renal","subs":[{"t":"Filtración glomerular","b":[{"k":"ul","x":["<b>Aferente<\/b> (entra): la dilatan las <b>prostaglandinas<\/b>. Los <b>AINE<\/b> la cierran.","<b>Eferente<\/b> (sale): la cierra la <b>angiotensina II<\/b>. Los <b>IECA y ARA II<\/b> la abren."]},{"k":"hy","x":["<b>AINE + IECA o ARA II + diurético<\/b> = «triple golpe»: cae la presión de filtración y aparece lesión renal aguda."]},{"k":"ul","x":["La <b>creatinina<\/b> sube tarde: puede ser normal con la mitad de la función perdida. Un adulto mayor con poco músculo la tiene falsamente baja."]},{"k":"st","x":[{"v":"90-120 mL/min","l":"Filtrado glomerular normal en un adulto joven"},{"v":"0.5 mL/kg/h","l":"Volumen urinario mínimo; menos es oliguria"}]}],"i":"La presión dentro del glomérulo depende de dos llaves: la arteriola que entra y la que sale."},{"t":"Qué hace cada segmento","b":[{"k":"im","x":[{"src":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NjAgNTAwIiB3aWR0aD0iNjYwIiBoZWlnaHQ9IjUwMCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxBcmlhbCxzYW5zLXNlcmlmIj48cmVjdCB3aWR0aD0iNjYwIiBoZWlnaHQ9IjUwMCIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI2NjAiIGhlaWdodD0iMjM1IiBmaWxsPSIjZTlmNWY1Ii8+PHJlY3QgeD0iMCIgeT0iMjM1IiB3aWR0aD0iNjYwIiBoZWlnaHQ9IjI2NSIgZmlsbD0iI2Y4ZWZlNiIvPjx0ZXh0IHg9IjE2IiB5PSIyNCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzU1NSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LXdlaWdodD0ibm9ybWFsIj5Db3J0ZXphPC90ZXh0Pjx0ZXh0IHg9IjE2IiB5PSIyNTgiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM1NTUiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9Im5vcm1hbCI+TcOpZHVsYTwvdGV4dD48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMTUiIHI9IjQ0IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMwZjdjODYiIHN0cm9rZS13aWR0aD0iNyIvPjxwYXRoIGQ9Ik05NiAxMDBxMTIgLTIyIDI0IDB0MjQgME05NCAxMjJxMTMgMjIgMjYgMHQyNiAwIiBzdHJva2U9IiNiMzI2MWUiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIGQ9Ik02MCA3OEw5NiA5OE02MCAxNTBMOTQgMTI0IiBzdHJva2U9IiNiMzI2MWUiIHN0cm9rZS13aWR0aD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIGQ9Ik0xNjMgMTE1cTI2IC00NiA1MCAtMTB0NDQgLTh0MzQgMzRxLTYgMzAgLTM0IDIwdC0xMiA0MHE4IDE0IDggNDQiIHN0cm9rZT0iIzBmN2M4NiIgc3Ryb2tlLXdpZHRoPSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIGQ9Ik0yNTMgMjM1VjQzMHEwIDM0IDMwIDM0dDMwIC0zNFYzMzAiIHN0cm9rZT0iIzY5YjNiYSIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggZD0iTTMxMyAzMzBWMjAwcTAgLTQwIDM0IC00NiIgc3Ryb2tlPSIjMGI1YTYyIiBzdHJva2Utd2lkdGg9IjEzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggZD0iTTM0NyAxNTRxMjYgLTUyIDQ4IC0xNHQ0NiAtNHQ0MCAyNCIgc3Ryb2tlPSIjZDk4YTJiIiBzdHJva2Utd2lkdGg9IjEyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggZD0iTTQ4MSAxNjBxMzQgNiAzNCA0NFY0ODAiIHN0cm9rZT0iIzhjNGZhMCIgc3Ryb2tlLXdpZHRoPSIxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjwvc3ZnPg==","c":"La nefrona: arriba la corteza, abajo la médula. Cada color es un segmento.","a":"Esquema propio","p":[{"x":18.0,"y":23.0,"l":"Glomérulo: filtra. Aquí actúan AINE (aferente) e IECA/ARA II (eferente)"},{"x":38.0,"y":17.0,"l":"Túbulo proximal: recupera 65 % del sodio, 80-90 % del bicarbonato, toda la glucosa. Acetazolamida, iSGLT2"},{"x":47.4,"y":50.0,"l":"Asa gruesa ascendente: NKCC2, diluye la orina. Furosemida"},{"x":60.0,"y":28.0,"l":"Túbulo distal: NCC y control fino del calcio (PTH). Tiazidas"},{"x":78.0,"y":72.0,"l":"Colector: aldosterona (sodio y potasio) y vasopresina (agua). Espironolactona, amilorida"}]}]},{"k":"tb","x":["Segmento¦Recupera¦Hormona¦Diurético¦Si se daña","<b>Proximal<\/b>¦65 % del Na, <b>80-90 % del HCO₃⁻<\/b>, glucosa, fosfato¦Angiotensina II; PTH (baja la del fosfato)¦<b>Acetazolamida<\/b>, iSGLT2¦Síndrome de Fanconi","Asa ascendente gruesa¦25 % del Na, K, Mg, Ca; <b>no deja pasar agua<\/b>¦¦<b>Furosemida<\/b>¦Bartter","<b>Distal<\/b>¦5 % del Na; <b>Ca regulado por PTH<\/b>¦<b>PTH<\/b>¦<b>Tiazidas<\/b>¦Gitelman","<b>Colector<\/b>¦Na por ENaC, agua por AQP2; secreta K y H⁺¦<b>Aldosterona, vasopresina<\/b>¦Espironolactona, amilorida¦Diabetes insípida nefrogénica, Liddle"]},{"k":"hy","x":["<b>En tu examen:<\/b> el control de la reabsorción de calcio está en el <b>túbulo distal<\/b>. La mayor cantidad se recupera en el proximal, pero ahí no se regula con PTH."]},{"k":"cl","x":["La <b>furosemida tira calcio<\/b> (sirve de apoyo en hipercalcemia con sobrecarga); las <b>tiazidas lo guardan<\/b> (bajan el calcio en orina)."]}],"i":"Toca los números: cada uno es un segmento con su diurético y su enfermedad."},{"t":"Bicarbonato y anhidrasa carbónica","b":[{"k":"fl","x":["Recuperar bicarbonato en el túbulo proximal","H⁺ sale a la luz","se une al HCO₃⁻ filtrado","<b>anhidrasa carbónica<\/b> luminal lo parte en CO₂ y agua","el CO₂ entra a la célula","<b>anhidrasa carbónica<\/b> intracelular rehace H⁺ y HCO₃⁻","el HCO₃⁻ pasa a la sangre"]},{"k":"ul","x":["El bicarbonato <b>nuevo<\/b> se forma al excretar <b>amonio (NH₄⁺)<\/b> y acidez titulable (fosfato)."]},{"k":"hy","x":["<b>En tu examen:<\/b> la enzima para regenerar el bicarbonato es la <b>anhidrasa carbónica<\/b>. Al bloquearla (<b>acetazolamida<\/b>) se pierde bicarbonato y aparece acidosis metabólica hiperclorémica."]}],"i":"El riñón hace dos trabajos: <b>recupera<\/b> el bicarbonato filtrado y <b>fabrica<\/b> el que se gastó neutralizando ácidos."},{"t":"Aldosterona y vasopresina","b":[{"k":"tb","x":["Hormona¦Se libera por¦Qué hace","<b>Aldosterona<\/b>¦Angiotensina II y <b>potasio alto<\/b>¦Guarda sodio; <b>tira potasio e hidrógeno<\/b>","<b>Vasopresina (ADH)<\/b>¦Osmolaridad alta; también <b>volumen bajo<\/b>, dolor, náusea, fármacos¦Guarda <b>agua libre<\/b> (acuaporina 2)","Péptidos natriuréticos¦Aurícula distendida¦Tiran sodio"]},{"k":"cl","x":["Sodio sérico anormal = problema de <b>agua<\/b>. Edema o deshidratación = problema de <b>sodio total<\/b>."]}],"i":"Una maneja el <b>volumen<\/b> (sodio); la otra, la <b>concentración<\/b> (agua). Confundirlas es el origen de casi todos los errores con el sodio."}],"cards":[{"f":"Dónde se recupera la mayor parte del bicarbonato","b":"Túbulo proximal (80-90 %)."},{"f":"Enzima que regenera el bicarbonato","b":"Anhidrasa carbónica."},{"f":"Dónde se regula la reabsorción de calcio","b":"Túbulo distal, por la PTH."},{"f":"Efecto de los AINE en el glomérulo","b":"Cierran la arteriola aferente al bloquear prostaglandinas."},{"f":"Efecto de IECA y ARA II en el glomérulo","b":"Abren la arteriola eferente y bajan la presión de filtración."},{"f":"Triple golpe renal","b":"AINE + IECA o ARA II + diurético."},{"f":"Qué diurético tira calcio y cuál lo guarda","b":"Furosemida lo tira; tiazidas lo guardan."},{"f":"Aldosterona: qué guarda y qué tira","b":"Guarda sodio; tira potasio e hidrógeno."},{"f":"Vasopresina: canal que usa","b":"Acuaporina 2, en el colector."}],"quiz":[{"q":"Hombre de 72 años con losartán e hidroclorotiazida que toma naproxeno por lumbalgia. Su creatinina pasa de 1.0 a 2.1. ¿Qué mecanismo lo explica?","o":["Obstrucción de los uréteres","Daño del túbulo distal","Aferente cerrada y eferente abierta","Aferente abierta y eferente cerrada"],"a":2,"e":"El AINE quita las prostaglandinas y el ARA II quita la angiotensina: se cae la presión del glomérulo."},{"q":"Paciente que toma acetazolamida por glaucoma. ¿Qué alteración esperas?","o":["Alcalosis metabólica","Hiperpotasemia","Acidosis respiratoria","Acidosis metabólica con cloro alto"],"a":3,"e":"Se pierde bicarbonato en el túbulo proximal; el potasio tiende a bajar."},{"q":"¿Qué diurético conviene en alguien con cálculos de calcio y calcio urinario alto?","o":["Acetazolamida","Manitol","Tiazida","Furosemida"],"a":2,"e":"Aumenta la reabsorción de calcio y baja la calciuria."},{"q":"¿Qué estímulo libera aldosterona directamente, aparte de la angiotensina II?","o":["Calcio alto","Glucosa baja","Potasio alto","Sodio alto"],"a":2,"e":"Así se elimina la carga de potasio por el colector."}],"p":0,"intro":"Se filtran unos <b>180 litros al día<\/b> y se orinan 1 o 2. Todo lo que se pregunta en nefrología sale de <b>qué se recupera y dónde<\/b>."},{"t":"Lesión renal aguda","subs":[{"t":"Definición y etapas KDIGO","b":[{"k":"tb","x":["Etapa¦Creatinina¦Orina","1¦×1.5-1.9 o +0.3 mg/dL¦&lt;0.5 mL/kg/h por 6-12 h","2¦×2.0-2.9¦&lt;0.5 mL/kg/h por ≥12 h","3¦×3, o ≥4.0 mg/dL, o diálisis¦&lt;0.3 mL/kg/h por ≥24 h, o anuria ≥12 h"]},{"k":"tm","x":[{"w":"Oliguria","d":"Menos de 400 mL de orina al día en el adulto."},{"w":"Anuria","d":"Menos de 100 mL al día. Obliga a descartar <b>obstrucción<\/b>; también choque o necrosis cortical."}]},{"k":"cl","x":["Creatinina en µmol/L ÷ 88.4 = mg/dL. En tu examen: 400 µmol/L son 4.5 mg/dL."]},{"k":"ul","x":["La actualización de KDIGO <b>2026<\/b> está en revisión pública; mientras no se publique, valen estos criterios."]}],"i":"Basta <b>uno<\/b> de tres: creatinina <b>+0.3 mg/dL en 48 h<\/b>, creatinina <b>×1.5 en 7 días<\/b>, u orina <b>&lt;0.5 mL/kg/h por 6 h<\/b>."},{"t":"Prerrenal o necrosis tubular: índices urinarios","b":[{"k":"tb","x":["Índice¦<b>Prerrenal<\/b>¦<b>Necrosis tubular aguda<\/b>","Sodio urinario¦<b>&lt;20 mEq/L<\/b>¦&gt;40 mEq/L","Osmolaridad urinaria¦<b>&gt;500 mOsm/kg<\/b>¦&lt;350 (isostenuria)","<b>FENa<\/b>¦<b>&lt;1 %<\/b>¦&gt;2 %","BUN/creatinina¦<b>&gt;20:1<\/b>¦&lt;15:1","Sedimento¦Limpio o cilindros <b>hialinos<\/b>¦Cilindros <b>granulosos pardos<\/b>, células tubulares","Con volumen¦<b>Mejora en 24-72 h<\/b>¦No mejora"]},{"k":"ul","x":["<b>FENa<\/b> = (Na orina × creatinina plasma) ÷ (Na plasma × creatinina orina) × 100.","Con <b>diuréticos<\/b> la FENa engaña: usa la fracción excretada de <b>urea<\/b> (&lt;35 % = prerrenal).","La FENa también sale &lt;1 % en contraste, rabdomiólisis y glomerulonefritis aguda."]},{"k":"hy","x":["<b>En tu examen (tres veces):<\/b> patrón prerrenal = <b>oliguria con sodio urinario bajo (&lt;20) y osmolaridad alta<\/b>, y se revierte pronto al restablecer la perfusión."]},{"k":"cl","x":["<b>Causas prerrenales:<\/b> hemorragia, diarrea, sepsis, insuficiencia cardiaca, cirrosis (síndrome hepatorrenal), AINE e IECA. No todas se tratan con suero: en la cardiaca el tratamiento es <b>diurético<\/b>."]}],"i":"En la prerrenal el túbulo está <b>sano<\/b> y guarda todo el sodio y el agua que puede. En la necrosis tubular ya no puede."},{"t":"Necrosis tubular aguda","b":[{"k":"ul","x":["<b>Tóxicos:<\/b> aminoglucósidos (a los 5-7 días, no oligúrica), anfotericina, cisplatino, contraste, mioglobina, hemoglobina, cadenas ligeras."]},{"k":"fl","x":["Evolución","<b>Inicio<\/b> (horas)","<b>Mantenimiento<\/b> (1-3 semanas: oliguria, <b>hiperpotasemia, acidosis<\/b>, sobrecarga)","<b>Recuperación<\/b> (poliuria; ahora se pierden potasio y agua)"]},{"k":"hy","x":["<b>En tu examen:<\/b> en la fase temprana de la necrosis tubular = <b>hiperpotasemia y acidosis metabólica<\/b>. En la LRA oligúrica por sepsis, el potasio también <b>sube<\/b> porque no se excreta."]}],"i":"La causa <b>intrínseca<\/b> más común en el hospital. Es isquémica (choque, sepsis) o tóxica."},{"t":"Posrenal y ecografía","b":[{"k":"ul","x":["<b>Causas:<\/b> próstata, cáncer de cérvix o vejiga, litos bilaterales, vejiga neurogénica, sonda tapada, fibrosis retroperitoneal."]},{"k":"fl","x":["Sospecha de obstrucción","Palpar vejiga y medir residuo","<b>Ecografía renal y vesical<\/b>","<b>Hidronefrosis<\/b>","Sonda vesical, catéter doble J o nefrostomía","Vigilar <b>diuresis posobstructiva<\/b>"]},{"k":"hy","x":["<b>En tu examen (dos veces):<\/b> el primer estudio es la <b>ecografía<\/b>, y el hallazgo es la <b>dilatación del sistema colector<\/b>."]},{"k":"ul","x":["La ecografía puede salir normal en las primeras horas, con deshidratación o con fibrosis retroperitoneal."]},{"k":"cl","x":["Tras destapar, el paciente puede orinar más de 200 mL por hora: repón parte del volumen y revisa sodio y potasio."]}],"i":"Para que suba la creatinina tienen que obstruirse <b>los dos lados<\/b>, la salida de la vejiga o un <b>riñón único<\/b>."},{"t":"Tratamiento y cuándo dializar","b":[{"k":"ul","x":["<b>Volumen<\/b> con cristaloide balanceado si falta; <b>no<\/b> dar más si está congestivo. PAM ≥65 mmHg.","<b>Suspender<\/b> AINE, IECA o ARA II, aminoglucósidos, metformina; ajustar dosis; evitar contraste si se puede.","La <b>furosemida<\/b> sirve para la sobrecarga, <b>no<\/b> para recuperar el riñón. La dopamina «renal» no sirve."]},{"k":"mn","x":[{"m":"AEIOU","s":"Diálisis urgente: Acidosis (pH &lt;7.1), Electrolitos (K que no cede), Intoxicación (litio, metanol, etilenglicol, salicilatos), Overload (edema pulmonar resistente), Uremia (pericarditis, encefalopatía)"}]},{"k":"hy","x":["Una creatinina alta <b>por sí sola<\/b> no es indicación de diálisis urgente.","<b>En tu examen:<\/b> en la obstrucción posrenal con hiperpotasemia grave la clave es <b>diálisis<\/b> si no responde al manejo médico. Recuerda que el tratamiento <b>de la causa<\/b> es <b>desobstruir<\/b>; muchas veces con eso el potasio baja solo."]}],"i":"No hay fármaco que cure la LRA. Se quita la causa y se evita más daño."}],"cards":[{"f":"Definición KDIGO de LRA","b":"Creatinina +0.3 mg/dL en 48 h, ×1.5 en 7 días, u orina &lt;0.5 mL/kg/h por 6 h."},{"f":"Tres tipos de LRA","b":"Prerrenal, intrínseca (renal) y posrenal."},{"f":"FENa prerrenal y en NTA","b":"&lt;1 % y &gt;2 %."},{"f":"Sodio y osmolaridad urinarios prerrenales","b":"Na &lt;20 mEq/L y osmolaridad &gt;500 mOsm/kg."},{"f":"Índice que se usa si tomó diurético","b":"Fracción excretada de urea: &lt;35 % es prerrenal."},{"f":"Cilindros granulosos pardos","b":"Necrosis tubular aguda."},{"f":"Cilindros hialinos","b":"Prerrenal, o personas sanas."},{"f":"Primer estudio ante sospecha de obstrucción","b":"Ecografía renal y vesical."},{"f":"Hallazgo de la LRA posrenal en la ecografía","b":"Hidronefrosis (sistema colector dilatado)."},{"f":"Electrolitos en la NTA oligúrica","b":"Potasio alto y acidosis metabólica."},{"f":"Indicaciones de diálisis urgente","b":"AEIOU: acidosis, electrolitos, intoxicación, overload (sobrecarga) y uremia."},{"f":"Nefrotoxicidad por aminoglucósidos","b":"A los 5-7 días, no oligúrica, con potasio y magnesio bajos."}],"quiz":[{"q":"Hombre de 65 años con tres días de diarrea, hipotensión ortostática, creatinina de 4.5 y sodio urinario de 8. ¿Qué esperas al darle volumen?","o":["Necesidad de diálisis permanente","Empeoramiento de la creatinina","Recuperación rápida de la función renal","Aparición de proteinuria"],"a":2,"e":"Sodio urinario bajo = túbulo sano que está ahorrando: prerrenal y reversible."},{"q":"Paciente en terapia intensiva con choque séptico ya resuelto. Creatinina de 3.8, FENa de 3.5 % y cilindros granulosos. ¿Qué tiene?","o":["LRA prerrenal","Obstrucción posrenal","Necrosis tubular aguda","Glomerulonefritis"],"a":2,"e":"El túbulo dañado no recupera sodio."},{"q":"Hombre de 78 años con anuria de 12 horas y masa suprapúbica. ¿Qué haces primero?","o":["Biopsia renal","Sonda vesical y ecografía","Tomografía con contraste","Furosemida IV"],"a":1,"e":"Retención urinaria por próstata hasta demostrar lo contrario; la sonda diagnostica y trata."},{"q":"¿Cuál de estos pacientes necesita diálisis urgente?","o":["Creatinina de 5 con frote pericárdico","Creatinina de 3 con FENa de 0.5 %","Creatinina de 8 sin síntomas, K de 5.0","Potasio de 6.0 que baja con insulina"],"a":0,"e":"La pericarditis urémica es indicación; el número de creatinina no."},{"q":"Mujer con insuficiencia cardiaca, edema pulmonar y creatinina que sube de 1.1 a 1.9; sodio urinario de 10. ¿Qué tratamiento mejora el riñón?","o":["Dos litros de solución salina","AINE","Diurético de asa","Restringir la furosemida"],"a":2,"e":"Es prerrenal por congestión y bajo gasto (cardiorrenal): más volumen lo empeora."}],"p":1,"intro":"Caída de la función en horas o días. Siempre la misma pregunta en este orden: <b>¿posrenal?<\/b> (se arregla rápido), <b>¿prerrenal?<\/b> (la más común), <b>¿intrínseca?<\/b>"},{"t":"Nefritis intersticial y rabdomiólisis","subs":[{"t":"Nefritis intersticial aguda","b":[{"k":"ul","x":["<b>Tríada clásica:<\/b> <b>fiebre, exantema y eosinofilia<\/b>, con LRA y artralgias. Completa aparece en apenas 1 de cada 10: su ausencia no descarta."]},{"k":"tb","x":["Causa¦Pista","<b>Betalactámicos<\/b> (penicilinas, cefalosporinas)¦Los más ligados a la tríada; 1-3 semanas","<b>AINE<\/b>¦Tras meses de uso; poca fiebre; puede dar <b>síndrome nefrótico<\/b>","<b>Inhibidores de la bomba de protones<\/b>¦Adulto mayor, silenciosa","Rifampicina, sulfas, quinolonas, alopurinol, inhibidores de puntos de control¦Preguntar siempre","No fármacos¦Infecciones, sarcoidosis, Sjögren, lupus"]},{"k":"ul","x":["<b>Orina:<\/b> piuria <b>estéril<\/b>, cilindros leucocitarios, proteinuria leve. Los eosinófilos en orina <b>no<\/b> son confiables. La <b>biopsia<\/b> confirma.","<b>Tratamiento:<\/b> <b>suspender el fármaco<\/b>. Si no mejora en 3-7 días, esteroide temprano, con biopsia si se puede."]},{"k":"hy","x":["<b>En tu examen (cinco preguntas):<\/b> LRA + fiebre + artralgias + exantema + eosinofilia = <b>nefritis intersticial aguda<\/b>; los fármacos más implicados son los <b>betalactámicos<\/b>; con AINE, lo primero es <b>suspenderlo<\/b>."]}],"i":"Alergia del intersticio renal, casi siempre a un <b>fármaco<\/b>, días o semanas después de empezarlo."},{"t":"Nefropatía tubulointersticial crónica","b":[{"k":"ul","x":["<b>Poliuria y nicturia<\/b>, <b>acidosis metabólica<\/b> hiperclorémica, alteraciones del potasio, anemia temprana; poca proteinuria (&lt;1 g) y presión casi normal.","Causas: analgésicos por años, reflujo, litio, plomo, obstrucción crónica, mieloma."]},{"k":"hy","x":["<b>En tu examen:<\/b> el modo más habitual de presentarse una nefropatía intersticial es <b>poliuria y acidosis metabólica<\/b>."]},{"k":"cl","x":["Papilas necrosadas (hematuria y cólico): piensa en <b>analgésicos, diabetes, drepanocitosis<\/b> e infección con obstrucción."]}],"i":"El daño es en el <b>túbulo<\/b>, así que falla lo que el túbulo hace: concentrar la orina y eliminar ácido."},{"t":"Rabdomiólisis","b":[{"k":"ul","x":["<b>Causas:<\/b> aplastamiento, <b>inmovilidad prolongada<\/b> (alcohol, drogas, coma), convulsiones, ejercicio extremo, estatinas, cocaína, golpe de calor.","<b>Clínica:<\/b> dolor y tensión muscular, debilidad, <b>orina color refresco de cola<\/b>. Puede faltar la tríada."]},{"k":"tb","x":["Laboratorio¦Por qué","<b>CPK<\/b> &gt;5 veces lo normal (riesgo renal con &gt;5000 U/L)¦Es el estudio que confirma","Tira reactiva <b>«sangre +» sin eritrocitos<\/b> en el sedimento¦Es mioglobina","<b>K alto, P alto, ácido úrico alto<\/b>¦Salen del músculo","<b>Calcio bajo<\/b> al inicio¦Se deposita en el músculo; luego <b>rebota<\/b>"]},{"k":"fl","x":["Manejo","<b>Solución salina IV temprana y abundante<\/b>","Orina de 200-300 mL/h","<b>ECG y potasio<\/b> seriados","Buscar <b>síndrome compartimental<\/b>","Diálisis si hay AEIOU"]},{"k":"hy","x":["No repongas el calcio si no hay síntomas o cambios en el ECG: después sube solo.","<b>En tu examen:<\/b> paciente hallado inconsciente, con dolor a la compresión muscular = pedir <b>CPK<\/b> por rabdomiólisis."]}],"i":"El músculo se rompe y libera <b>CPK, mioglobina, potasio y fosfato<\/b>. La mioglobina tapa y envenena el túbulo."}],"cards":[{"f":"Tríada de la nefritis intersticial aguda","b":"Fiebre, exantema y eosinofilia (completa solo en ~10 %)."},{"f":"Fármacos clásicos de la nefritis intersticial aguda","b":"Betalactámicos; también AINE, inhibidores de la bomba de protones, rifampicina y sulfas."},{"f":"Primer paso en la nefritis intersticial aguda","b":"Suspender el fármaco."},{"f":"Sedimento de la nefritis intersticial","b":"Piuria estéril y cilindros leucocitarios."},{"f":"Nefropatía intersticial: presentación habitual","b":"Poliuria y acidosis metabólica."},{"f":"Rabdomiólisis: estudio que confirma","b":"CPK (más de 5 veces lo normal)."},{"f":"Tira con sangre pero sin eritrocitos","b":"Mioglobinuria o hemoglobinuria."},{"f":"Electrolitos en la rabdomiólisis","b":"Potasio y fosfato altos, calcio bajo."},{"f":"Tratamiento de la rabdomiólisis","b":"Solución salina IV temprana para orinar 200-300 mL/h."}],"quiz":[{"q":"Mujer de 40 años en el día 12 de amoxicilina con fiebre, exantema y creatinina de 2.6. La orina tiene leucocitos y el cultivo es negativo. ¿Qué haces?","o":["Suspender la amoxicilina","Aumentar la dosis","Iniciar diálisis","Cambiar a cefalexina"],"a":0,"e":"Nefritis intersticial aguda. Otra betalactámica puede mantenerla."},{"q":"Hombre hallado en el piso después de una sobredosis, con muslo tenso y orina oscura. La tira marca sangre +++ y el sedimento 0-1 eritrocitos. ¿Qué urge revisar?","o":["Complemento","Antígeno prostático","Potasio y ECG","Cistoscopia"],"a":2,"e":"La rabdomiólisis mata primero por hiperpotasemia."},{"q":"Mujer de 68 años con omeprazol desde hace un año, creatinina que sube lento y piuria estéril, sin fiebre ni exantema. ¿Qué piensas?","o":["LRA prerrenal","Infección urinaria","Glomerulonefritis posestreptocócica","Nefritis intersticial por omeprazol"],"a":3,"e":"Con inhibidores de la bomba de protones casi nunca aparece la tríada."},{"q":"En la rabdomiólisis con calcio de 7.2 mg/dL, sin síntomas y con ECG normal, ¿qué haces con el calcio?","o":["Bifosfonato","Calcitriol","Vigilar sin reponer","Gluconato de calcio en infusión"],"a":2,"e":"Se corrige solo y en la recuperación suele haber hipercalcemia."}],"p":1,"intro":"Dos causas intrínsecas que se sospechan por el <b>contexto<\/b>: un fármaco nuevo o un músculo destruido."},{"t":"Trastornos del sodio y del agua","subs":[{"t":"Hiponatremia: cómo se estudia","b":[{"k":"fl","x":["Tres preguntas","<b>Osmolaridad sérica<\/b> (¿es hipotónica de verdad?)","<b>Osmolaridad urinaria<\/b> (&gt;100: hay vasopresina actuando)","<b>Sodio urinario<\/b> (&lt;30: el cuerpo cree que falta volumen; &gt;30: no)"]},{"k":"tb","x":["Volumen¦Na urinario¦Causas¦Tratamiento de base","<b>Bajo<\/b>¦<b>&lt;30<\/b>¦Vómito, diarrea, sudor¦<b>Solución salina 0.9 %<\/b>","Bajo¦&gt;30¦<b>Tiazidas<\/b>, Addison, cerebro perdedor de sal¦Salina, quitar la causa","<b>Normal<\/b>¦<b>&gt;30<\/b>¦<b>SIADH<\/b>, hipotiroidismo grave, déficit de cortisol¦<b>Restringir agua<\/b>","Normal, orina diluida (&lt;100)¦Bajo¦Polidipsia, «té y pan», cerveza¦Menos agua, más solutos","<b>Alto<\/b> (edema)¦&lt;30¦Insuficiencia cardiaca, cirrosis, nefrótico¦Restringir agua y sal, diurético"]},{"k":"ul","x":["<b>Falsas:<\/b> glucosa alta (el sodio baja unos <b>1.6-2.4 por cada 100 mg/dL<\/b> de glucosa sobre 100), triglicéridos o proteínas muy altos."]},{"k":"hy","x":["<b>En tu examen:<\/b> lo que separa SIADH de hipovolemia es el <b>sodio urinario<\/b>: <b>alto (&gt;30) en SIADH<\/b>, bajo en hipovolemia."]}],"i":"Sodio <b>&lt;135 mEq/L<\/b>. Se contesta en tres pasos."},{"t":"SIADH","b":[{"k":"ul","x":["<b>Criterios:<\/b> hiponatremia hipotónica, orina <b>&gt;100 mOsm/kg<\/b>, sodio urinario <b>&gt;30<\/b>, sin edema ni deshidratación, con tiroides, suprarrenal y riñón normales y sin diuréticos. <b>Ácido úrico bajo<\/b> la apoya.","<b>Causas:<\/b> cáncer de <b>células pequeñas<\/b> de pulmón, neumonía, enfermedad del SNC, posoperatorio y fármacos: <b>ISRS, carbamazepina<\/b>, ciclofosfamida, desmopresina, éxtasis.","<b>Tratamiento:<\/b> restringir líquidos (&lt;1 L/día); si no basta, urea, sal con furosemida o tolvaptán."]},{"k":"hy","x":["La <b>solución salina al 0.9 % puede bajar más el sodio<\/b> en SIADH: el paciente elimina la sal y se queda con el agua."]}],"i":"La vasopresina no se apaga aunque sobre agua. El paciente se ve <b>euvolémico<\/b>."},{"t":"Corregir la hiponatremia sin dañar","b":[{"k":"ul","x":["<b>Síntomas graves<\/b> (crisis, coma, vómito, dificultad respiratoria): <b>solución salina al 3 %, bolo de 100-150 mL en 10-20 min<\/b>, hasta 3 veces. Meta: <b>subir 4-6 mEq/L<\/b> en las primeras horas."]},{"k":"st","x":[{"v":"8-10 mEq/L","l":"Máximo que debe subir el sodio en 24 h; no pasar de 8 si hay alcoholismo, desnutrición, hepatopatía, K bajo o Na ≤105"}]},{"k":"hy","x":["Subir demasiado rápido una hiponatremia <b>crónica<\/b> (&gt;48 h) causa <b>desmielinización osmótica<\/b>: a los 2-6 días aparecen disartria, tetraparesia y hasta cautiverio.","Bajar demasiado rápido una hipernatremia crónica causa <b>edema cerebral<\/b>."]},{"k":"mn","x":[{"m":"De baja a alta, el puente se mata; de alta a baja, el cerebro se hincha","s":"Desmielinización y edema cerebral"}]},{"k":"cl","x":["Si el sodio sube de más, se puede <b>volver a bajar<\/b> con desmopresina y glucosa al 5 %."]}],"i":"Manda la <b>gravedad de los síntomas<\/b>, no el número."},{"t":"Hipernatremia","b":[{"k":"tb","x":["Osmolaridad urinaria¦Qué significa","<b>&gt;600-800<\/b>¦El riñón responde: pérdida extrarrenal (diarrea, sudor, no bebe)","<b>&lt;300<\/b>¦<b>Diabetes insípida<\/b>","300-600¦Diuresis osmótica (glucosa, manitol, urea) o diabetes insípida parcial"]},{"k":"ul","x":["<b>Déficit de agua libre<\/b> = agua corporal total × (Na ÷ 140 − 1). Agua corporal: 0.6 × peso en hombres, 0.5 en mujeres y adultos mayores.","<b>Con choque, primero salina al 0.9 %<\/b>; ya estable, agua por boca o sonda, glucosa al 5 % o salina al 0.45 %.","Bajar <b>10-12 mEq/L por día<\/b> como máximo si es crónica o no se sabe."]}],"i":"Sodio <b>&gt;145<\/b>: falta <b>agua<\/b>. Aparece en quien no puede pedirla: lactantes, adultos mayores, intubados."},{"t":"Diabetes insípida","b":[{"k":"tb","x":["Dato¦Central¦Nefrogénica","Problema¦No se produce vasopresina¦El riñón no responde","Causas¦Cirugía hipofisaria, trauma, tumor, infiltración¦<b>Litio<\/b>, hipercalcemia, hipopotasemia, genética","Tras <b>desmopresina<\/b>¦La orina se concentra <b>&gt;50 %<\/b>¦No cambia (&lt;10 %)","Tratamiento¦<b>Desmopresina<\/b>¦Quitar la causa, poca sal, <b>tiazida<\/b>, amilorida si es por litio"]},{"k":"ul","x":["Si el paciente tiene sed y acceso al agua, el <b>sodio puede ser normal<\/b>.","La <b>polidipsia primaria<\/b> también orina mucho, pero con sodio <b>bajo o normal bajo<\/b>."]},{"k":"hy","x":["<b>En tu examen (dos veces):<\/b> diabetes insípida = pérdida de <b>agua libre<\/b> con <b>osmolaridad plasmática alta y poliuria<\/b>. El lactante con Na de 159 y orina de 90 mOsm/kg la tiene: con esa deshidratación, un riñón sano concentraría la orina."]}],"i":"Se pierde <b>agua libre<\/b>: orina abundante y diluida (&gt;3 L al día, &lt;300 mOsm/kg) con osmolaridad plasmática alta. Desde 2022 se llama <b>déficit de vasopresina<\/b> (central) y <b>resistencia a la vasopresina<\/b> (nefrogénica)."}],"cards":[{"f":"Tres pasos para estudiar la hiponatremia","b":"Osmolaridad sérica, osmolaridad urinaria y sodio urinario."},{"f":"SIADH o hipovolemia: qué dato los separa","b":"Sodio urinario: &gt;30 en SIADH y &lt;30 en hipovolemia."},{"f":"Tratamiento de base del SIADH","b":"Restringir agua; la salina isotónica puede empeorarlo."},{"f":"Tumor clásico del SIADH","b":"Cáncer pulmonar de células pequeñas."},{"f":"Hiponatremia con crisis convulsiva","b":"Salina al 3 %, bolo de 100-150 mL; subir 4-6 mEq/L."},{"f":"Límite de corrección del sodio en 24 h","b":"8-10 mEq/L."},{"f":"Corregir rápido una hiponatremia crónica","b":"Desmielinización osmótica."},{"f":"Corregir rápido una hipernatremia crónica","b":"Edema cerebral."},{"f":"Hipernatremia con orina de 100 mOsm/kg","b":"Diabetes insípida."},{"f":"Cómo separar central de nefrogénica","b":"Con desmopresina: la central concentra la orina."},{"f":"Fármaco que causa diabetes insípida nefrogénica","b":"Litio."},{"f":"Déficit de agua libre","b":"Agua corporal × (Na/140 − 1)."}],"quiz":[{"q":"Mujer de 70 años que inició sertralina hace 3 semanas. Na de 122, euvolémica, orina de 450 mOsm/kg y Na urinario de 55. ¿Qué haces?","o":["Solución salina al 0.9 %","Suspender sertralina y restringir agua","Desmopresina","Furosemida sola"],"a":1,"e":"SIADH por ISRS. La salina isotónica puede bajar más el sodio."},{"q":"Corredora de maratón confusa, que convulsiona, con Na de 116. ¿Qué das?","o":["Bolo de salina al 3 %","Restricción de agua","Glucosa al 5 %","Salina al 0.45 %"],"a":0,"e":"Hiponatremia aguda con síntomas graves: subir 4-6 mEq/L de inmediato."},{"q":"Hombre alcohólico con Na de 108 que sube a 126 en 24 h. Al tercer día no habla ni mueve las extremidades. ¿Qué pasó?","o":["Desmielinización osmótica","Encefalopatía hepática","Edema cerebral","Hemorragia subaracnoidea"],"a":0,"e":"Subió 18 mEq/L en un paciente de alto riesgo; el límite era 8."},{"q":"Paciente operado de hipófisis que orina 6 L al día, con Na de 152 y orina de 110 mOsm/kg. Tras desmopresina la orina sube a 480. ¿Qué tiene?","o":["Polidipsia primaria","Diabetes insípida central","SIADH","Diabetes insípida nefrogénica"],"a":1,"e":"El riñón responde a la hormona: lo que falta es la hormona."},{"q":"Hombre con vómito de 4 días, mucosas secas, Na de 128 y Na urinario de 9. ¿Qué tratamiento va?","o":["Solución salina al 0.9 %","Restricción de agua","Salina al 3 %","Tolvaptán"],"a":0,"e":"Hipovolemia: al recuperar volumen se apaga la vasopresina. Vigila que no suba demasiado rápido."}],"p":2,"intro":"El sodio en sangre mide <b>cuánta agua hay por cada sodio<\/b>, no cuánto sodio tiene el cuerpo."},{"t":"Trastornos del potasio","subs":[{"t":"El ECG del potasio","b":[{"k":"im","x":[{"src":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MDIgMjQwIiB3aWR0aD0iNzAyIiBoZWlnaHQ9IjI0MCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxBcmlhbCxzYW5zLXNlcmlmIj48cmVjdCB3aWR0aD0iNzAyIiBoZWlnaHQ9IjI0MCIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjE0IiB5PSIxMiIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxNzAiIHJ4PSIxMCIgZmlsbD0iI2ZmZmFmNiIgc3Ryb2tlPSIjZWFkZmQ2Ii8+PHBhdGggZD0iTTM0IDEyVjE4Mk0xNCAzM0gxNzQiIHN0cm9rZT0iI2YzZTNkOCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTU0IDEyVjE4Mk0xNCA1NEgxNzQiIHN0cm9rZT0iI2YzZTNkOCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTc0IDEyVjE4Mk0xNCA3NUgxNzQiIHN0cm9rZT0iI2YzZTNkOCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTk0IDEyVjE4Mk0xNCA5NkgxNzQiIHN0cm9rZT0iI2YzZTNkOCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTExNCAxMlYxODJNMTQgMTE3SDE3NCIgc3Ryb2tlPSIjZjNlM2Q4IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMTM0IDEyVjE4Mk0xNCAxMzhIMTc0IiBzdHJva2U9IiNmM2UzZDgiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0xNTQgMTJWMTgyTTE0IDE1OUgxNzQiIHN0cm9rZT0iI2YzZTNkOCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTE4LjAgMTE4LjBMMTguOSAxMTguMEwxOS45IDExOC4wTDIwLjkgMTE4LjBMMjEuOCAxMTguMEwyMi44IDExOC4wTDIzLjcgMTE4LjBMMjQuNiAxMTguMEwyNS42IDExOC4wTDI2LjYgMTE4LjBMMjcuNSAxMTguMEwyOC40IDExOC4wTDI5LjQgMTE3LjlMMzAuNCAxMTcuOUwzMS4zIDExNy44TDMyLjIgMTE3LjdMMzMuMiAxMTcuNUwzNC4xIDExNy4yTDM1LjEgMTE2LjlMMzYuMCAxMTYuNUwzNy4wIDExNi4wTDM4LjAgMTE1LjNMMzguOSAxMTQuN0wzOS45IDExMy45TDQwLjggMTEzLjJMNDEuOCAxMTIuNEw0Mi43IDExMS44TDQzLjYgMTExLjRMNDQuNiAxMTEuMUw0NS41IDExMS4wTDQ2LjUgMTExLjJMNDcuNSAxMTEuNUw0OC40IDExMi4xTDQ5LjQgMTEyLjdMNTAuMyAxMTMuNUw1MS4yIDExNC4yTDUyLjIgMTE0LjlMNTMuMSAxMTUuNkw1NC4xIDExNi4yTDU1LjAgMTE2LjdMNTYuMCAxMTcuMUw1Ny4wIDExNy4zTDU3LjkgMTE3LjZMNTguOSAxMTcuN0w1OS44IDExNy44TDYwLjggMTE3LjlMNjEuNyAxMTcuOUw2Mi42IDExOC4wTDYzLjYgMTE4LjFMNjQuNSAxMTguNEw2NS41IDExOS40TDY2LjUgMTIxLjFMNjcuNCAxMjMuM0w2OC4zIDEyNC4zTDY5LjMgMTIxLjdMNzAuMiAxMTMuNUw3MS4yIDk5LjRMNzIuMiA4MS41TDczLjEgNjUuMUw3NC4wIDU2LjlMNzUuMCA2MS4yTDc2LjAgNzYuNEw3Ni45IDk2LjVMNzcuOCAxMTQuOEw3OC44IDEyNy4zTDc5LjggMTMyLjZMODAuNyAxMzIuMEw4MS43IDEyOC4zTDgyLjYgMTI0LjVMODMuNSAxMjIuMEw4NC41IDEyMS4wTDg1LjUgMTIwLjhMODYuNCAxMjEuMUw4Ny4zIDEyMS40TDg4LjMgMTIxLjdMODkuMiAxMjIuMUw5MC4yIDEyMi4zTDkxLjIgMTIyLjZMOTIuMSAxMjIuN0w5My4wIDEyMi44TDk0LjAgMTIyLjdMOTUuMCAxMjIuNkw5NS45IDEyMi40TDk2LjggMTIyLjBMOTcuOCAxMjEuNkw5OC44IDEyMS4xTDk5LjcgMTIwLjVMMTAwLjcgMTE5LjhMMTAxLjYgMTE5LjJMMTAyLjUgMTE4LjRMMTAzLjUgMTE3LjdMMTA0LjUgMTE3LjBMMTA1LjQgMTE2LjNMMTA2LjMgMTE1LjZMMTA3LjMgMTE1LjBMMTA4LjIgMTE0LjVMMTA5LjIgMTE0LjFMMTEwLjIgMTEzLjdMMTExLjEgMTEzLjRMMTEyLjAgMTEzLjNMMTEzLjAgMTEzLjJMMTE0LjAgMTEzLjJMMTE0LjkgMTEzLjNMMTE1LjggMTEzLjVMMTE2LjggMTEzLjZMMTE3LjggMTEzLjhMMTE4LjcgMTE0LjBMMTE5LjcgMTE0LjJMMTIwLjYgMTE0LjJMMTIxLjUgMTE0LjJMMTIyLjUgMTE0LjFMMTIzLjUgMTEzLjhMMTI0LjQgMTEzLjNMMTI1LjMgMTEyLjdMMTI2LjMgMTExLjlMMTI3LjIgMTExLjBMMTI4LjIgMTA5LjlMMTI5LjIgMTA4LjdMMTMwLjEgMTA3LjRMMTMxLjEgMTA2LjJMMTMyLjAgMTA1LjBMMTMyLjkgMTA0LjBMMTMzLjkgMTAzLjFMMTM0LjggMTAyLjRMMTM1LjggMTAyLjFMMTM2LjggMTAyLjBMMTM3LjcgMTAyLjJMMTM4LjcgMTAyLjdMMTM5LjYgMTAzLjVMMTQwLjYgMTA0LjVMMTQxLjUgMTA1LjdMMTQyLjQgMTA3LjBMMTQzLjQgMTA4LjNMMTQ0LjMgMTA5LjZMMTQ1LjMgMTEwLjlMMTQ2LjIgMTEyLjFMMTQ3LjIgMTEzLjJMMTQ4LjIgMTE0LjJMMTQ5LjEgMTE1LjBMMTUwLjEgMTE1LjdMMTUxLjAgMTE2LjNMMTUxLjkgMTE2LjdMMTUyLjkgMTE3LjFMMTUzLjggMTE3LjNMMTU0LjggMTE3LjVMMTU1LjggMTE3LjdMMTU2LjcgMTE3LjhMMTU3LjcgMTE3LjlMMTU4LjYgMTE3LjlMMTU5LjYgMTE3LjlMMTYwLjUgMTE4LjBMMTYxLjQgMTE4LjBMMTYyLjQgMTE4LjBMMTYzLjMgMTE4LjBMMTY0LjMgMTE4LjBMMTY1LjIgMTE4LjBMMTY2LjIgMTE4LjBMMTY3LjIgMTE4LjBMMTY4LjEgMTE4LjBMMTY5LjEgMTE4LjBMMTcwLjAgMTE4LjAiIHN0cm9rZT0iIzJmNmRiMCIgc3Ryb2tlLXdpZHRoPSIyLjYiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48dGV4dCB4PSI5NCIgeT0iMjA2IiBmb250LXNpemU9IjE1IiBmaWxsPSIjMmY2ZGIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCI+SyBiYWpvICgmbHQ7Myk8L3RleHQ+PHRleHQgeD0iOTQiIHk9IjIyNiIgZm9udC1zaXplPSIxMi41IiBmaWxsPSIjNTU1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0ibm9ybWFsIj5UIGFwbGFuYWRhLCBvbmRhIFU8L3RleHQ+PHJlY3QgeD0iMTg2IiB5PSIxMiIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxNzAiIHJ4PSIxMCIgZmlsbD0iI2ZmZmFmNiIgc3Ryb2tlPSIjZWFkZmQ2Ii8+PHBhdGggZD0iTTIwNiAxMlYxODJNMTg2IDMzSDM0NiIgc3Ryb2tlPSIjZjNlM2Q4IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMjI2IDEyVjE4Mk0xODYgNTRIMzQ2IiBzdHJva2U9IiNmM2UzZDgiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0yNDYgMTJWMTgyTTE4NiA3NUgzNDYiIHN0cm9rZT0iI2YzZTNkOCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTI2NiAxMlYxODJNMTg2IDk2SDM0NiIgc3Ryb2tlPSIjZjNlM2Q4IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMjg2IDEyVjE4Mk0xODYgMTE3SDM0NiIgc3Ryb2tlPSIjZjNlM2Q4IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMzA2IDEyVjE4Mk0xODYgMTM4SDM0NiIgc3Ryb2tlPSIjZjNlM2Q4IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMzI2IDEyVjE4Mk0xODYgMTU5SDM0NiIgc3Ryb2tlPSIjZjNlM2Q4IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMTkwLjAgMTE4LjBMMTkwLjkgMTE4LjBMMTkxLjkgMTE4LjBMMTkyLjggMTE4LjBMMTkzLjggMTE4LjBMMTk0LjggMTE4LjBMMTk1LjcgMTE4LjBMMTk2LjcgMTE4LjBMMTk3LjYgMTE4LjBMMTk4LjYgMTE4LjBMMTk5LjUgMTE4LjBMMjAwLjQgMTE3LjlMMjAxLjQgMTE3LjlMMjAyLjMgMTE3LjlMMjAzLjMgMTE3LjhMMjA0LjIgMTE3LjZMMjA1LjIgMTE3LjRMMjA2LjIgMTE3LjFMMjA3LjEgMTE2LjhMMjA4LjEgMTE2LjNMMjA5LjAgMTE1LjdMMjA5LjkgMTE1LjBMMjEwLjkgMTE0LjJMMjExLjggMTEzLjNMMjEyLjggMTEyLjVMMjEzLjggMTExLjZMMjE0LjcgMTEwLjlMMjE1LjcgMTEwLjRMMjE2LjYgMTEwLjFMMjE3LjYgMTEwLjBMMjE4LjUgMTEwLjJMMjE5LjQgMTEwLjZMMjIwLjQgMTExLjJMMjIxLjMgMTEyLjBMMjIyLjMgMTEyLjhMMjIzLjIgMTEzLjdMMjI0LjIgMTE0LjVMMjI1LjIgMTE1LjNMMjI2LjEgMTE1LjlMMjI3LjEgMTE2LjVMMjI4LjAgMTE2LjlMMjI4LjkgMTE3LjNMMjI5LjkgMTE3LjVMMjMwLjggMTE3LjdMMjMxLjggMTE3LjhMMjMyLjggMTE3LjlMMjMzLjcgMTE3LjlMMjM0LjcgMTE4LjBMMjM1LjYgMTE4LjFMMjM2LjYgMTE4LjRMMjM3LjUgMTE5LjRMMjM4LjQgMTIxLjFMMjM5LjQgMTIzLjNMMjQwLjMgMTI0LjNMMjQxLjMgMTIxLjZMMjQyLjIgMTEzLjRMMjQzLjIgOTkuM0wyNDQuMiA4MS40TDI0NS4xIDY0LjlMMjQ2LjEgNTYuN0wyNDcuMCA2MS4wTDI0Ny45IDc2LjFMMjQ4LjkgOTYuMUwyNDkuOCAxMTQuM0wyNTAuOCAxMjYuNkwyNTEuOCAxMzEuOEwyNTIuNyAxMzAuOUwyNTMuNyAxMjcuMEwyNTQuNiAxMjIuOUwyNTUuNiAxMjAuMUwyNTYuNSAxMTguN0wyNTcuNCAxMTguMkwyNTguNCAxMTguMEwyNTkuNCAxMTguMEwyNjAuMyAxMTguMEwyNjEuMiAxMTguMEwyNjIuMiAxMTcuOUwyNjMuMSAxMTcuOUwyNjQuMSAxMTcuOUwyNjUuMSAxMTcuOEwyNjYuMCAxMTcuOEwyNjYuOSAxMTcuN0wyNjcuOSAxMTcuNUwyNjguOSAxMTcuNEwyNjkuOCAxMTcuMkwyNzAuOCAxMTYuOUwyNzEuNyAxMTYuNkwyNzIuNiAxMTYuMkwyNzMuNiAxMTUuN0wyNzQuNiAxMTUuMUwyNzUuNSAxMTQuNUwyNzYuNCAxMTMuN0wyNzcuNCAxMTIuOEwyNzguNCAxMTEuOUwyNzkuMyAxMTAuOUwyODAuMiAxMDkuOEwyODEuMiAxMDguNkwyODIuMSAxMDcuNUwyODMuMSAxMDYuM0wyODQuMSAxMDUuMkwyODUuMCAxMDQuMUwyODUuOSAxMDMuMkwyODYuOSAxMDIuNEwyODcuOSAxMDEuN0wyODguOCAxMDEuM0wyODkuOCAxMDEuMEwyOTAuNyAxMDEuMEwyOTEuNiAxMDEuMkwyOTIuNiAxMDEuNkwyOTMuNiAxMDIuMkwyOTQuNSAxMDMuMEwyOTUuNCAxMDMuOUwyOTYuNCAxMDUuMEwyOTcuNCAxMDYuMUwyOTguMyAxMDcuMkwyOTkuMiAxMDguNEwzMDAuMiAxMDkuNUwzMDEuMSAxMTAuN0wzMDIuMSAxMTEuN0wzMDMuMSAxMTIuN0wzMDQuMCAxMTMuNUwzMDQuOSAxMTQuM0wzMDUuOSAxMTUuMEwzMDYuOSAxMTUuNkwzMDcuOCAxMTYuMUwzMDguOCAxMTYuNUwzMDkuNyAxMTYuOEwzMTAuNiAxMTcuMUwzMTEuNiAxMTcuM0wzMTIuNiAxMTcuNUwzMTMuNSAxMTcuNkwzMTQuNCAxMTcuN0wzMTUuNCAxMTcuOEwzMTYuNCAxMTcuOUwzMTcuMyAxMTcuOUwzMTguMiAxMTcuOUwzMTkuMiAxMTguMEwzMjAuMSAxMTguMEwzMjEuMSAxMTguMEwzMjIuMSAxMTguMEwzMjMuMCAxMTguMEwzMjMuOSAxMTguMEwzMjQuOSAxMTguMEwzMjUuOSAxMTguMEwzMjYuOCAxMTguMEwzMjcuOCAxMTguMEwzMjguNyAxMTguMEwzMjkuNiAxMTguMEwzMzAuNiAxMTguMEwzMzEuNiAxMTguMEwzMzIuNSAxMTguMEwzMzMuNCAxMTguMEwzMzQuNCAxMTguMEwzMzUuNCAxMTguMEwzMzYuMyAxMTguMEwzMzcuMiAxMTguMEwzMzguMiAxMTguMEwzMzkuMSAxMTguMEwzNDAuMSAxMTguMEwzNDEuMSAxMTguMEwzNDIuMCAxMTguMCIgc3Ryb2tlPSIjMWY3YTQ1IiBzdHJva2Utd2lkdGg9IjIuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjx0ZXh0IHg9IjI2NiIgeT0iMjA2IiBmb250LXNpemU9IjE1IiBmaWxsPSIjMWY3YTQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCI+Tm9ybWFsPC90ZXh0Pjx0ZXh0IHg9IjI2NiIgeT0iMjI2IiBmb250LXNpemU9IjEyLjUiIGZpbGw9IiM1NTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJub3JtYWwiPjwvdGV4dD48cmVjdCB4PSIzNTgiIHk9IjEyIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE3MCIgcng9IjEwIiBmaWxsPSIjZmZmYWY2IiBzdHJva2U9IiNlYWRmZDYiLz48cGF0aCBkPSJNMzc4IDEyVjE4Mk0zNTggMzNINTE4IiBzdHJva2U9IiNmM2UzZDgiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0zOTggMTJWMTgyTTM1OCA1NEg1MTgiIHN0cm9rZT0iI2YzZTNkOCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTQxOCAxMlYxODJNMzU4IDc1SDUxOCIgc3Ryb2tlPSIjZjNlM2Q4IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNNDM4IDEyVjE4Mk0zNTggOTZINTE4IiBzdHJva2U9IiNmM2UzZDgiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik00NTggMTJWMTgyTTM1OCAxMTdINTE4IiBzdHJva2U9IiNmM2UzZDgiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik00NzggMTJWMTgyTTM1OCAxMzhINTE4IiBzdHJva2U9IiNmM2UzZDgiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik00OTggMTJWMTgyTTM1OCAxNTlINTE4IiBzdHJva2U9IiNmM2UzZDgiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik0zNjIuMCAxMTguMEwzNjIuOSAxMTguMEwzNjMuOSAxMTguMEwzNjQuOSAxMTguMEwzNjUuOCAxMTguMEwzNjYuOCAxMTguMEwzNjcuNyAxMTguMEwzNjguNiAxMTguMEwzNjkuNiAxMTguMEwzNzAuNiAxMTguMEwzNzEuNSAxMTcuOUwzNzIuNCAxMTcuOUwzNzMuNCAxMTcuOEwzNzQuNCAxMTcuOEwzNzUuMyAxMTcuNkwzNzYuMiAxMTcuNUwzNzcuMiAxMTcuM0wzNzguMSAxMTcuMUwzNzkuMSAxMTYuOEwzODAuMSAxMTYuNUwzODEuMCAxMTYuMkwzODEuOSAxMTUuOUwzODIuOSAxMTUuNkwzODMuOSAxMTUuM0wzODQuOCAxMTUuMUwzODUuOCAxMTUuMEwzODYuNyAxMTUuMEwzODcuNiAxMTUuMUwzODguNiAxMTUuM0wzODkuNiAxMTUuNUwzOTAuNSAxMTUuOEwzOTEuNCAxMTYuMUwzOTIuNCAxMTYuNEwzOTMuNCAxMTYuN0wzOTQuMyAxMTcuMEwzOTUuMiAxMTcuM0wzOTYuMiAxMTcuNUwzOTcuMSAxMTcuNkwzOTguMSAxMTcuN0wzOTkuMSAxMTcuOEw0MDAuMCAxMTcuOUw0MDAuOSAxMTcuOUw0MDEuOSAxMTguMEw0MDIuOSAxMTguMEw0MDMuOCAxMTguMEw0MDQuOCAxMTguMEw0MDUuNyAxMTguMEw0MDYuNiAxMTguMUw0MDcuNiAxMTguNEw0MDguNiAxMTkuMEw0MDkuNSAxMjAuMkw0MTAuNCAxMjEuN0w0MTEuNCAxMjIuN0w0MTIuNCAxMjEuOEw0MTMuMyAxMTcuM0w0MTQuMiAxMDguMkw0MTUuMiA5NS4yTDQxNi4xIDgwLjlMNDE3LjEgNjkuMkw0MTguMSA2My45TDQxOS4wIDY3LjNMNDE5LjkgNzguNUw0MjAuOSA5NC4xTDQyMS45IDEwOS44TDQyMi44IDEyMS45TDQyMy44IDEyOC41TDQyNC43IDEzMC4wTDQyNS42IDEyOC4wTDQyNi42IDEyNC44TDQyNy42IDEyMS44TDQyOC41IDExOS44TDQyOS40IDExOC43TDQzMC40IDExOC4yTDQzMS40IDExOC4xTDQzMi4zIDExOC4wTDQzMy4yIDExOC4wTDQzNC4yIDExOC4wTDQzNS4xIDExOC4wTDQzNi4xIDExOC4wTDQzNy4xIDExOC4wTDQzOC4wIDExOC4wTDQzOC45IDExOC4wTDQzOS45IDExOC4wTDQ0MC45IDExOC4wTDQ0MS44IDExNy45TDQ0Mi44IDExNy44TDQ0My43IDExNy43TDQ0NC42IDExNy40TDQ0NS42IDExNy4wTDQ0Ni42IDExNi4zTDQ0Ny41IDExNS4yTDQ0OC40IDExMy42TDQ0OS40IDExMS40TDQ1MC40IDEwOC40TDQ1MS4zIDEwNC41TDQ1Mi4yIDk5LjdMNDUzLjIgOTQuMkw0NTQuMSA4OC4yTDQ1NS4xIDgyLjFMNDU2LjEgNzYuM0w0NTcuMCA3MS40TDQ1Ny45IDY3LjlMNDU4LjkgNjYuMkw0NTkuOSA2Ni40TDQ2MC44IDY4LjVMNDYxLjggNzIuM0w0NjIuNyA3Ny40TDQ2My42IDgzLjNMNDY0LjYgODkuNEw0NjUuNiA5NS4zTDQ2Ni41IDEwMC43TDQ2Ny40IDEwNS4zTDQ2OC40IDEwOS4wTDQ2OS40IDExMS45TDQ3MC4zIDExNC4wTDQ3MS4yIDExNS41TDQ3Mi4yIDExNi41TDQ3My4xIDExNy4xTDQ3NC4xIDExNy41TDQ3NS4xIDExNy43TDQ3Ni4wIDExNy45TDQ3Ni45IDExNy45TDQ3Ny45IDExOC4wTDQ3OC45IDExOC4wTDQ3OS44IDExOC4wTDQ4MC44IDExOC4wTDQ4MS43IDExOC4wTDQ4Mi42IDExOC4wTDQ4My42IDExOC4wTDQ4NC42IDExOC4wTDQ4NS41IDExOC4wTDQ4Ni40IDExOC4wTDQ4Ny40IDExOC4wTDQ4OC40IDExOC4wTDQ4OS4zIDExOC4wTDQ5MC4yIDExOC4wTDQ5MS4yIDExOC4wTDQ5Mi4xIDExOC4wTDQ5My4xIDExOC4wTDQ5NC4xIDExOC4wTDQ5NS4wIDExOC4wTDQ5NS45IDExOC4wTDQ5Ni45IDExOC4wTDQ5Ny45IDExOC4wTDQ5OC44IDExOC4wTDQ5OS44IDExOC4wTDUwMC43IDExOC4wTDUwMS42IDExOC4wTDUwMi42IDExOC4wTDUwMy42IDExOC4wTDUwNC41IDExOC4wTDUwNS40IDExOC4wTDUwNi40IDExOC4wTDUwNy40IDExOC4wTDUwOC4zIDExOC4wTDUwOS4yIDExOC4wTDUxMC4yIDExOC4wTDUxMS4xIDExOC4wTDUxMi4xIDExOC4wTDUxMy4wIDExOC4wTDUxNC4wIDExOC4wIiBzdHJva2U9IiNlMDYyMWMiIHN0cm9rZS13aWR0aD0iMi42IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHRleHQgeD0iNDM4IiB5PSIyMDYiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiNlMDYyMWMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIj5LIGFsdG8gKCZndDs2KTwvdGV4dD48dGV4dCB4PSI0MzgiIHk9IjIyNiIgZm9udC1zaXplPSIxMi41IiBmaWxsPSIjNTU1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0ibm9ybWFsIj5UIHBpY3VkYSwgUCBiYWphPC90ZXh0PjxyZWN0IHg9IjUzMCIgeT0iMTIiIHdpZHRoPSIxNjAiIGhlaWdodD0iMTcwIiByeD0iMTAiIGZpbGw9IiNmZmZhZjYiIHN0cm9rZT0iI2VhZGZkNiIvPjxwYXRoIGQ9Ik01NTAgMTJWMTgyTTUzMCAzM0g2OTAiIHN0cm9rZT0iI2YzZTNkOCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTU3MCAxMlYxODJNNTMwIDU0SDY5MCIgc3Ryb2tlPSIjZjNlM2Q4IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNNTkwIDEyVjE4Mk01MzAgNzVINjkwIiBzdHJva2U9IiNmM2UzZDgiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoIGQ9Ik02MTAgMTJWMTgyTTUzMCA5Nkg2OTAiIHN0cm9rZT0iI2YzZTNkOCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTYzMCAxMlYxODJNNTMwIDExN0g2OTAiIHN0cm9rZT0iI2YzZTNkOCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTY1MCAxMlYxODJNNTMwIDEzOEg2OTAiIHN0cm9rZT0iI2YzZTNkOCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTY3MCAxMlYxODJNNTMwIDE1OUg2OTAiIHN0cm9rZT0iI2YzZTNkOCIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTUzNC4wIDE1NS4zTDUzNS4wIDE1NC43TDUzNS45IDE1My44TDUzNi45IDE1Mi42TDUzNy44IDE1MS4zTDUzOC44IDE0OS44TDUzOS43IDE0OC4wTDU0MC42IDE0Ni4xTDU0MS42IDE0NC4wTDU0Mi41IDE0MS44TDU0My41IDEzOS40TDU0NC41IDEzNi44TDU0NS40IDEzNC4yTDU0Ni40IDEzMS40TDU0Ny4zIDEyOC42TDU0OC4yIDEyNS43TDU0OS4yIDEyMi44TDU1MC4xIDExOS44TDU1MS4xIDExNi44TDU1Mi4wIDExMy44TDU1My4wIDExMC45TDU1NC4wIDEwOC4wTDU1NC45IDEwNS4xTDU1NS45IDEwMi40TDU1Ni44IDk5LjdMNTU3LjggOTcuMUw1NTguNyA5NC43TDU1OS42IDkyLjRMNTYwLjYgOTAuM0w1NjEuNSA4OC4zTDU2Mi41IDg2LjZMNTYzLjUgODUuMEw1NjQuNCA4My42TDU2NS40IDgyLjVMNTY2LjMgODEuNUw1NjcuMiA4MC44TDU2OC4yIDgwLjNMNTY5LjEgODAuMEw1NzAuMSA4MC4wTDU3MS4wIDgwLjJMNTcyLjAgODAuN0w1NzMuMCA4MS4zTDU3My45IDgyLjJMNTc0LjkgODMuNEw1NzUuOCA4NC43TDU3Ni44IDg2LjJMNTc3LjcgODguMEw1NzguNiA4OS45TDU3OS42IDkyLjBMNTgwLjUgOTQuMkw1ODEuNSA5Ni42TDU4Mi41IDk5LjJMNTgzLjQgMTAxLjhMNTg0LjQgMTA0LjZMNTg1LjMgMTA3LjRMNTg2LjIgMTEwLjNMNTg3LjIgMTEzLjJMNTg4LjEgMTE2LjJMNTg5LjEgMTE5LjJMNTkwLjAgMTIyLjJMNTkxLjAgMTI1LjFMNTkyLjAgMTI4LjBMNTkyLjkgMTMwLjlMNTkzLjkgMTMzLjZMNTk0LjggMTM2LjNMNTk1LjggMTM4LjlMNTk2LjcgMTQxLjNMNTk3LjYgMTQzLjZMNTk4LjYgMTQ1LjdMNTk5LjUgMTQ3LjdMNjAwLjUgMTQ5LjRMNjAxLjUgMTUxLjBMNjAyLjQgMTUyLjRMNjAzLjQgMTUzLjVMNjA0LjMgMTU0LjVMNjA1LjIgMTU1LjJMNjA2LjIgMTU1LjdMNjA3LjEgMTU2LjBMNjA4LjEgMTU2LjBMNjA5LjAgMTU1LjhMNjEwLjAgMTU1LjNMNjExLjAgMTU0LjdMNjExLjkgMTUzLjhMNjEyLjkgMTUyLjZMNjEzLjggMTUxLjNMNjE0LjggMTQ5LjhMNjE1LjcgMTQ4LjBMNjE2LjYgMTQ2LjFMNjE3LjYgMTQ0LjBMNjE4LjUgMTQxLjhMNjE5LjUgMTM5LjRMNjIwLjUgMTM2LjhMNjIxLjQgMTM0LjJMNjIyLjQgMTMxLjRMNjIzLjMgMTI4LjZMNjI0LjIgMTI1LjdMNjI1LjIgMTIyLjhMNjI2LjEgMTE5LjhMNjI3LjEgMTE2LjhMNjI4LjAgMTEzLjhMNjI5LjAgMTEwLjlMNjMwLjAgMTA4LjBMNjMwLjkgMTA1LjFMNjMxLjkgMTAyLjRMNjMyLjggOTkuN0w2MzMuOCA5Ny4xTDYzNC43IDk0LjdMNjM1LjYgOTIuNEw2MzYuNiA5MC4zTDYzNy41IDg4LjNMNjM4LjUgODYuNkw2MzkuNSA4NS4wTDY0MC40IDgzLjZMNjQxLjQgODIuNUw2NDIuMyA4MS41TDY0My4yIDgwLjhMNjQ0LjIgODAuM0w2NDUuMSA4MC4wTDY0Ni4xIDgwLjBMNjQ3LjAgODAuMkw2NDguMCA4MC43TDY0OS4wIDgxLjNMNjQ5LjkgODIuMkw2NTAuOSA4My40TDY1MS44IDg0LjdMNjUyLjggODYuMkw2NTMuNyA4OC4wTDY1NC42IDg5LjlMNjU1LjYgOTIuMEw2NTYuNSA5NC4yTDY1Ny41IDk2LjZMNjU4LjUgOTkuMkw2NTkuNCAxMDEuOEw2NjAuNCAxMDQuNkw2NjEuMyAxMDcuNEw2NjIuMiAxMTAuM0w2NjMuMiAxMTMuMkw2NjQuMSAxMTYuMkw2NjUuMSAxMTkuMkw2NjYuMCAxMjIuMkw2NjcuMCAxMjUuMUw2NjguMCAxMjguMEw2NjguOSAxMzAuOUw2NjkuOSAxMzMuNkw2NzAuOCAxMzYuM0w2NzEuOCAxMzguOUw2NzIuNyAxNDEuM0w2NzMuNiAxNDMuNkw2NzQuNiAxNDUuN0w2NzUuNSAxNDcuN0w2NzYuNSAxNDkuNEw2NzcuNSAxNTEuMEw2NzguNCAxNTIuNEw2NzkuNCAxNTMuNUw2ODAuMyAxNTQuNUw2ODEuMiAxNTUuMkw2ODIuMiAxNTUuN0w2ODMuMSAxNTYuMEw2ODQuMSAxNTYuMEw2ODUuMCAxNTUuOEw2ODYuMCAxNTUuMyIgc3Ryb2tlPSIjYjMyNjFlIiBzdHJva2Utd2lkdGg9IjIuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjx0ZXh0IHg9IjYxMCIgeT0iMjA2IiBmb250LXNpemU9IjE1IiBmaWxsPSIjYjMyNjFlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCI+TXV5IGFsdG8gKCZndDs4KTwvdGV4dD48dGV4dCB4PSI2MTAiIHk9IjIyNiIgZm9udC1zaXplPSIxMi41IiBmaWxsPSIjNTU1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0ibm9ybWFsIj5RUlMgYW5jaG8sIHNpbnVzb2lkYWw8L3RleHQ+PC9zdmc+","c":"De potasio bajo a potasio muy alto: mira la onda T y el ancho del QRS.","a":"Esquema propio","p":[]}]},{"k":"tb","x":["Potasio¦ECG","<b>Bajo<\/b>¦T <b>aplanada<\/b>, <b>onda U<\/b> prominente, ST bajo, extrasístoles, torsades de pointes","Alto, temprano¦<b>T picuda<\/b>, angosta y simétrica","Más alto¦PR largo, P que desaparece","Muy alto¦<b>QRS ancho<\/b>, onda sinusoidal, fibrilación ventricular o asistolia"]},{"k":"hy","x":["<b>En tu examen:<\/b> hipopotasemia = <b>ondas U prominentes con T aplanada<\/b>.","El ECG <b>no siempre avisa<\/b>: puede ser normal con potasio de 7. Un ECG normal no autoriza a esperar."]}]},{"t":"Hiperpotasemia: causas","b":[{"k":"tb","x":["Mecanismo¦Ejemplos","<b>No se elimina<\/b>¦<b>Lesión renal aguda o crónica<\/b>, IECA o ARA II, espironolactona, trimetoprima, heparina, Addison, AINE","<b>Sale de la célula<\/b>¦Acidosis, <b>falta de insulina<\/b> (cetoacidosis), rabdomiólisis, lisis tumoral, betabloqueador, succinilcolina","Entra de más¦Suplementos, transfusión masiva; solo si el riñón ya falla"]},{"k":"ul","x":["<b>Qué tan grave es<\/b>, según la UK Kidney Association:"]},{"k":"tb","x":["Grado¦Potasio (mmol/L)","Leve¦5.5-5.9","Moderada¦6.0-6.4","<b>Grave<\/b>¦<b>≥6.5<\/b>, o cualquier valor con cambios en el ECG"]}],"i":"Primero descarta que sea <b>falsa<\/b> (muestra hemolizada, torniquete apretado, leucocitos o plaquetas muy altos)."},{"t":"Hiperpotasemia: tratamiento","b":[{"k":"tb","x":["Paso¦Qué¦Dosis¦Efecto","<b>1. Proteger<\/b>¦<b>Calcio IV<\/b>¦Gluconato al 10 % <b>30 mL en 10 min<\/b> (o cloruro 10 mL)¦En minutos; dura 30-60 min; <b>no baja el potasio<\/b>","<b>2. Meter<\/b>¦<b>Insulina rápida + glucosa<\/b>¦<b>10 U + 25 g<\/b> de glucosa¦15-30 min; dura 4-6 h; vigilar <b>hipoglucemia<\/b> 6 h","2. Meter¦Salbutamol nebulizado¦10-20 mg¦30 min; nunca solo","2. Meter¦Bicarbonato¦Solo con <b>acidosis metabólica<\/b> importante¦Lento; no es de rutina","<b>3. Sacar<\/b>¦Ciclosilicato de zirconio 10 g, patirómero¦¦Horas","3. Sacar¦Furosemida¦Si orina¦Horas","<b>3. Sacar<\/b>¦<b>Diálisis<\/b>¦Si no cede, anuria o AEIOU¦Definitivo"]},{"k":"ul","x":["Si la glucosa inicial es &lt;126 mg/dL (7 mmol/L), dejar una infusión de glucosa al 10 % después.","Se repite el calcio a los 5-10 minutos si el ECG no mejora."]},{"k":"hy","x":["<b>En tu examen (dos veces):<\/b> con cambios en el ECG, <b>primero calcio IV<\/b>; luego insulina con glucosa, y después eliminarlo.","<b>En tu examen:<\/b> el <b>bicarbonato<\/b> es la medida complementaria cuando hay <b>acidosis metabólica<\/b>. Las guías ya no lo recomiendan de rutina sin acidosis."]},{"k":"cl","x":["<b>Cetoacidosis diabética:<\/b> el potasio sale <b>alto o normal<\/b>, pero el <b>total está bajo<\/b>. La insulina lo mete a la célula y cae rápido: si K es <b>&lt;3.5<\/b>, se repone <b>antes<\/b> de dar insulina; entre 3.5 y 5, se agrega a los líquidos. En la cetoacidosis la glucosa se añade cuando la glucemia baja a <b>~250 mg/dL<\/b>, no desde el inicio."]}],"i":"Tres tiempos: <b>proteger<\/b> el corazón, <b>meter<\/b> el potasio a la célula y <b>sacarlo<\/b> del cuerpo."},{"t":"Hipopotasemia","b":[{"k":"tb","x":["Causa¦Ácido-base¦K urinario","<b>Diarrea<\/b>¦<b>Acidosis<\/b> metabólica (se pierde bicarbonato)¦Bajo (&lt;20 mEq/L)","<b>Vómito<\/b>¦<b>Alcalosis<\/b> metabólica¦Alto; cloro urinario <b>bajo<\/b>","Diuréticos¦Alcalosis¦Alto","Hiperaldosteronismo¦Alcalosis + <b>hipertensión<\/b>¦Alto","Acidosis tubular renal 1 y 2¦Acidosis¦Alto","Entra a la célula¦Insulina, salbutamol, alcalosis, parálisis periódica¦Bajo"]},{"k":"ul","x":["<b>Leve:<\/b> cloruro de potasio <b>oral<\/b>. <b>Grave (&lt;2.5) o con ECG alterado:<\/b> IV, <b>10 mEq/h<\/b> por vía periférica; hasta 20 mEq/h con monitor y vía central. <b>Nunca en bolo.<\/b>","No diluir en solución glucosada: la insulina que se libera lo baja más."]},{"k":"hy","x":["<b>Si no sube, mide el magnesio.<\/b> Sin magnesio el riñón sigue tirando potasio.","<b>En tu examen:<\/b> diarrea profusa = <b>hipopotasemia<\/b> por pérdida gastrointestinal."]}],"i":"Potasio <b>&lt;3.5<\/b>. Debilidad, calambres, íleo, arritmias; si es grave, parálisis y rabdomiólisis."}],"cards":[{"f":"ECG de la hiperpotasemia, en orden","b":"T picuda, PR largo y P plana, QRS ancho, onda sinusoidal."},{"f":"ECG de la hipopotasemia","b":"T aplanada y onda U."},{"f":"Primer paso con ECG alterado por potasio alto","b":"Calcio IV (gluconato al 10 %, 30 mL)."},{"f":"Qué hace el calcio en la hiperpotasemia","b":"Estabiliza la membrana; no baja el potasio."},{"f":"Dosis de insulina con glucosa","b":"10 U de insulina rápida con 25 g de glucosa."},{"f":"Qué medidas sí sacan el potasio del cuerpo","b":"Diálisis, diurético de asa y quelantes intestinales."},{"f":"Cuándo sirve el bicarbonato en la hiperpotasemia","b":"Cuando hay acidosis metabólica importante."},{"f":"Potasio en la cetoacidosis","b":"Sérico alto o normal, pero total bajo."},{"f":"Cuándo no iniciar insulina en la cetoacidosis","b":"Con potasio &lt;3.5: primero se repone."},{"f":"Diarrea y vómito: ácido-base","b":"Diarrea da acidosis; vómito da alcalosis. Las dos bajan el potasio."},{"f":"Hipopotasemia que no corrige","b":"Falta magnesio."},{"f":"Velocidad segura del potasio IV","b":"10 mEq/h por vía periférica."}],"quiz":[{"q":"Paciente con enfermedad renal, K de 7.4 y QRS ancho. ¿Qué das primero?","o":["Furosemida","Bicarbonato","Gluconato de calcio IV","Insulina con glucosa"],"a":2,"e":"Protege al corazón en minutos mientras lo demás hace efecto."},{"q":"Hombre con cetoacidosis, glucosa de 480 y K de 3.1. ¿Qué haces primero?","o":["Bicarbonato","Gluconato de calcio","Reponer potasio antes de la insulina","Insulina en bolo"],"a":2,"e":"La insulina bajaría más el potasio y podría causar una arritmia."},{"q":"Mujer con vómito autoprovocado, K de 2.8 y bicarbonato de 36. ¿Cómo esperas el cloro en la orina?","o":["No sirve medirlo","Alto","Bajo","Normal alto"],"a":2,"e":"Se pierde ácido clorhídrico; el riñón ahorra cloro. Con diuréticos saldría alto."},{"q":"Hombre con K de 2.6 que recibe 80 mEq de potasio y sube solo a 2.7. ¿Qué falta medir?","o":["Magnesio","Cortisol","Fósforo","Calcio iónico"],"a":0,"e":"Sin magnesio persiste la pérdida renal de potasio."},{"q":"Mujer sana, asintomática, con K de 6.8 y laboratorio que reporta «suero hemolizado»; ECG normal. ¿Qué haces?","o":["Repetir la muestra de inmediato","Diálisis","Ignorar el resultado","Alta con dieta"],"a":0,"e":"Probable seudohiperpotasemia, pero se confirma ya, con la paciente vigilada."}],"p":2,"intro":"98 % del potasio está <b>dentro<\/b> de las células. Lo que mata es el efecto en el corazón: <b>siempre ECG<\/b>."},{"t":"Ácido-base","subs":[{"t":"Leer la gasometría","b":[{"k":"tb","x":["Trastorno¦pH¦Cambio inicial¦Compensación esperada","<b>Acidosis metabólica<\/b>¦Bajo¦HCO₃⁻ bajo¦PCO₂ = <b>1.5 × HCO₃⁻ + 8 (±2)<\/b> (Winter)","Alcalosis metabólica¦Alto¦HCO₃⁻ alto¦PCO₂ sube 0.7 por cada 1 de HCO₃⁻","Acidosis respiratoria¦Bajo¦PCO₂ alta¦HCO₃⁻ sube 1 (aguda) o 4 (crónica) por cada 10","Alcalosis respiratoria¦Alto¦PCO₂ baja¦HCO₃⁻ baja 2 (aguda) o 4-5 (crónica) por cada 10"]},{"k":"ul","x":["Si la PCO₂ medida <b>no<\/b> es la esperada, hay <b>dos trastornos<\/b> a la vez.","La compensación nunca pasa el pH al otro lado."]}]},{"t":"Acidosis metabólica y brecha aniónica","b":[{"k":"tb","x":["Brecha¦Qué pasó¦Causas","<b>Alta<\/b>¦Se agregó un ácido¦<b>Lactato, cetoacidosis, uremia<\/b>, metanol, etilenglicol, salicilatos","<b>Normal<\/b> (cloro alto)¦Se perdió bicarbonato¦<b>Diarrea<\/b>, acidosis tubular renal, acetazolamida, exceso de solución salina"]},{"k":"ul","x":["<b>Acidosis tubular renal:<\/b> el pulmón y la dieta están bien; el túbulo no maneja el ácido."]},{"k":"tb","x":["Acidosis tubular renal¦Falla¦K¦pH de la orina¦Pista","Tipo 1 (distal)¦No secreta H⁺¦<b>Bajo<\/b>¦<b>&gt;5.5<\/b>¦<b>Litiasis de fosfato de calcio<\/b>, Sjögren","Tipo 2 (proximal)¦No recupera HCO₃⁻¦Bajo¦&lt;5.5 ya estable¦Fanconi, mieloma","<b>Tipo 4<\/b>¦Falta o resistencia a aldosterona¦<b>Alto<\/b>¦&lt;5.5¦<b>Nefropatía diabética<\/b>, IECA"]},{"k":"hy","x":["El <b>bicarbonato IV<\/b> se reserva para acidosis grave (pH ≤7.1) o pérdida de bicarbonato; en la LRA grave con pH ≤7.2 puede retrasar la diálisis."]}],"i":"<b>Brecha aniónica = Na − (Cl + HCO₃⁻).<\/b> Normal: 8 a 12. Se le suman 2.5 por cada gramo de albúmina que falte para 4."}],"cards":[{"f":"Fórmula de la brecha aniónica","b":"Na − (Cl + HCO₃⁻); normal 8-12."},{"f":"Fórmula de Winter","b":"PCO₂ esperada = 1.5 × HCO₃⁻ + 8 (±2)."},{"f":"Acidosis con brecha alta","b":"Lactato, cetoacidosis, uremia y tóxicos (metanol, etilenglicol, salicilatos)."},{"f":"Acidosis con brecha normal","b":"Diarrea, acidosis tubular renal y acetazolamida."},{"f":"Acidosis tubular renal con potasio alto","b":"Tipo 4, típica del diabético."},{"f":"Acidosis tubular renal con litiasis","b":"Tipo 1 (distal), con orina de pH &gt;5.5."}],"quiz":[{"q":"Na 140, Cl 100, HCO₃⁻ 10, PCO₂ 23. ¿Qué trastorno hay?","o":["Alcalosis respiratoria primaria","Acidosis metabólica con brecha alta, bien compensada","Acidosis metabólica y respiratoria","Acidosis con brecha normal"],"a":1,"e":"Brecha = 30. PCO₂ esperada = 23 ± 2: compensa bien."},{"q":"Mujer con diarrea de una semana, pH 7.28, HCO₃⁻ 14, Na 138, Cl 114. ¿Cuál es la brecha y la causa?","o":["24; cetoacidosis","10; pérdida de bicarbonato por la diarrea","24; uremia","10; ingesta de metanol"],"a":1,"e":"Brecha normal con cloro alto."},{"q":"Hombre diabético con creatinina de 1.6, K de 5.9, HCO₃⁻ de 18 y brecha normal. ¿Qué tiene?","o":["Acidosis láctica","Acidosis tubular renal tipo 1","Diarrea","Acidosis tubular renal tipo 4"],"a":3,"e":"Hipoaldosteronismo con renina baja, típico de la nefropatía diabética."}],"p":2,"intro":"Orden fijo: <b>pH → bicarbonato y PCO₂ → compensación → brecha aniónica<\/b>."},{"t":"Síndrome nefrótico y edema","subs":[{"t":"Qué es y por qué se hincha","b":[{"k":"fl","x":["Dos mecanismos del edema","Proteinuria","<b>Albúmina baja<\/b>","El líquido sale al intersticio","Baja el volumen efectivo","<b>Aldosterona y vasopresina<\/b>","Se retienen <b>sodio y agua<\/b>","Más edema"]},{"k":"ul","x":["Además, el colector retiene sodio por su cuenta (se activa el canal ENaC); por eso muchos pacientes <b>no<\/b> están secos por dentro.","Se retiene <b>más agua que sodio<\/b>: el sodio <b>total está alto<\/b>, pero el <b>sérico sale normal o bajo<\/b> (dilución)."]},{"k":"hy","x":["<b>En tu examen:<\/b> nefrótico con edema = <b>exceso relativo de agua<\/b> con retención de sodio y agua por <b>aldosterona y vasopresina<\/b>."]},{"k":"tb","x":["Complicación¦Por qué","<b>Trombosis<\/b> (vena renal, TEP)¦Se pierde antitrombina; más en la <b>membranosa<\/b>","<b>Infecciones<\/b> (neumococo)¦Se pierden inmunoglobulinas","Hiperlipidemia¦El hígado produce de más","Vitamina D baja¦Se pierde su proteína transportadora"]}],"i":"<b>Proteinuria &gt;3.5 g/día, albúmina &lt;3 g/dL, edema<\/b> e hiperlipidemia."},{"t":"Nefrótico o nefrítico","b":[{"k":"tb","x":["Dato¦<b>Nefrótico<\/b>¦<b>Nefrítico<\/b>","Proteinuria¦&gt;3.5 g/día¦Menor","Orina¦Espumosa, cuerpos grasos¦<b>Hematuria<\/b>, eritrocitos dismórficos y <b>cilindros hemáticos<\/b>","Presión¦Normal o poco alta¦<b>Alta<\/b>","Función renal¦Conservada al inicio¦Baja, oliguria","Ejemplos¦<b>Cambios mínimos<\/b> (niños), <b>membranosa<\/b> (anti-PLA2R), focal y segmentaria, <b>diabetes<\/b>, amiloidosis¦Posestreptocócica, IgA, lupus, vasculitis ANCA, anti-membrana basal"]},{"k":"ul","x":["<b>Tratamiento de base:<\/b> poca sal (&lt;2 g de sodio), <b>diurético de asa<\/b>, <b>IECA o ARA II<\/b>, iSGLT2 si aplica, estatina, vacunas; anticoagular si hay trombosis o riesgo muy alto.","En el niño típico se da <b>prednisona sin biopsia<\/b>; en el adulto casi siempre se hace <b>biopsia<\/b>."]}]}],"cards":[{"f":"Definición de síndrome nefrótico","b":"Proteinuria &gt;3.5 g/día, albúmina &lt;3 g/dL y edema, con hiperlipidemia."},{"f":"Hormonas del edema nefrótico","b":"Aldosterona y vasopresina."},{"f":"Sodio en el síndrome nefrótico","b":"Total alto; sérico normal o bajo por dilución."},{"f":"Causa más común en niños","b":"Enfermedad de cambios mínimos; responde a esteroide."},{"f":"Anticuerpo de la nefropatía membranosa","b":"Anti-PLA2R."},{"f":"Cilindros hemáticos","b":"Síndrome nefrítico (glomerulonefritis)."},{"f":"Por qué hay trombosis en el nefrótico","b":"Se pierde antitrombina por la orina."}],"quiz":[{"q":"Niño de 4 años con edema de párpados, orina espumosa, presión normal y albúmina de 1.8. ¿Qué tratamiento inicias?","o":["Prednisona","Biopsia y ciclofosfamida","Solución salina","Penicilina"],"a":0,"e":"Cambios mínimos: se trata sin biopsia y suele remitir en semanas."},{"q":"Mujer con nefropatía membranosa que presenta dolor en el flanco, hematuria y subida de la creatinina. ¿Qué buscas?","o":["Nefritis intersticial","Litiasis","Trombosis de la vena renal","Pielonefritis"],"a":2,"e":"Es la complicación trombótica clásica; Doppler o angio-TC."},{"q":"Paciente nefrótico con anasarca y Na de 129. ¿Qué conviene?","o":["Tabletas de sal","Restringir agua y sal, con diurético","Desmopresina","Solución salina al 0.9 %"],"a":1,"e":"Le sobra sodio y le sobra todavía más agua."}],"p":2,"intro":"El glomérulo deja pasar proteína. El cuerpo responde <b>guardando sodio y agua<\/b>."},{"t":"Calcio, PTH y vitamina D","subs":[{"t":"Cómo se activa la vitamina D","b":[{"k":"fl","x":["Activación","<b>Piel<\/b> (sol) o dieta: vitamina D3","<b>Hígado: 25-hidroxilación<\/b> = 25(OH)D","<b>Riñón: 1-alfa-hidroxilasa<\/b> = <b>1,25(OH)₂D (calcitriol)<\/b>","Intestino: absorbe <b>calcio y fósforo<\/b>"]},{"k":"ul","x":["La <b>1-alfa-hidroxilasa<\/b> la estimulan la <b>PTH<\/b> y el <b>fósforo bajo<\/b>; la frenan el FGF23 y el propio calcitriol.","Para saber si hay deficiencia se mide <b>25(OH)D<\/b>, no calcitriol. Deficiencia: <b>&lt;20 ng/mL<\/b> (la Endocrine Society ya no recomienda medirla en gente sana)."]},{"k":"hy","x":["<b>En tu examen (tres veces):<\/b> la 25-hidroxilación es en el <b>hígado<\/b>; la <b>PTH<\/b> estimula el paso a 1,25 en el riñón; sin vitamina D <b>baja la absorción de calcio y de fósforo<\/b>."]},{"k":"cl","x":["En la <b>enfermedad renal crónica<\/b> falta 1-alfa-hidroxilasa: calcitriol bajo, fósforo alto y <b>PTH alta<\/b> (hiperparatiroidismo secundario)."]}]},{"t":"Qué hace cada hormona","b":[{"k":"tb","x":["Hormona¦Calcio¦Fósforo¦Cómo","<b>PTH<\/b>¦<b>Sube<\/b>¦<b>Baja<\/b>¦Resorción ósea, reabsorbe calcio en el <b>distal<\/b>, tira fosfato en el proximal, activa vitamina D","<b>Calcitriol<\/b>¦<b>Sube<\/b>¦<b>Sube<\/b>¦Absorción intestinal","Calcitonina¦Baja¦Baja¦Frena al osteoclasto","FGF23¦¦Baja¦Tira fosfato y frena el calcitriol"]},{"k":"ul","x":["<b>Leer el laboratorio<\/b> con calcio, fósforo y PTH juntos:"]},{"k":"tb","x":["Cuadro¦Ca¦P¦PTH","<b>Hiperparatiroidismo primario<\/b>¦<b>Alto<\/b>¦<b>Bajo<\/b>¦<b>Alta o normal alta<\/b>","Secundario por falta de vitamina D¦Bajo o normal¦Bajo¦Alta","Secundario por enfermedad renal¦Bajo o normal¦<b>Alto<\/b>¦Alta","Cáncer (PTHrP, metástasis)¦Muy alto¦Variable¦<b>Suprimida<\/b>","Exceso de vitamina D, sarcoidosis¦Alto¦<b>Alto<\/b>¦Suprimida","Hipoparatiroidismo¦Bajo¦Alto¦Baja"]},{"k":"ul","x":["<b>Calcio corregido<\/b> = Ca + 0.8 × (4 − albúmina). Si hay duda, medir <b>calcio iónico<\/b>."]}]},{"t":"Hipercalcemia","b":[{"k":"ul","x":["<b>Clínica:<\/b> cálculos, dolor óseo, estreñimiento, depresión, <b>poliuria<\/b>; QT <b>corto<\/b>.","<b>Causa ambulatoria más común:<\/b> hiperparatiroidismo primario por <b>adenoma único<\/b>. En hospital: <b>cáncer<\/b>."]},{"k":"fl","x":["Hipercalcemia grave (&gt;14 mg/dL o con síntomas)","<b>Solución salina abundante<\/b>","<b>Calcitonina<\/b> (horas; se agota en 48 h)","<b>Ácido zoledrónico<\/b> (2-4 días)","Denosumab o diálisis si hay daño renal"]},{"k":"ul","x":["<b>Cirugía en el primario<\/b> si hay: síntomas, <b>litiasis<\/b>, fractura u osteoporosis, filtrado &lt;60, calcio &gt;1 mg/dL sobre el límite, calcio urinario muy alto o <b>&lt;50 años<\/b>.","Antes de operar se descarta la <b>hipercalcemia hipocalciúrica familiar<\/b> (calcio urinario muy bajo)."]}],"i":"<b>Primero la PTH.<\/b> Alta o normal: primario. Suprimida: cáncer, vitamina D, granulomas."},{"t":"Hipocalcemia","b":[{"k":"ul","x":["<b>Clínica:<\/b> hormigueo en labios y dedos, espasmos, <b>Chvostek<\/b>, <b>Trousseau<\/b> (el más específico), crisis; QT <b>largo<\/b>.","<b>Causas:<\/b> cirugía de cuello, magnesio bajo, vitamina D baja, enfermedad renal, pancreatitis, rabdomiólisis.","<b>Aguda con síntomas:<\/b> gluconato de calcio al 10 %, 10-20 mL en 10 minutos, y corregir el <b>magnesio<\/b>."]}]}],"cards":[{"f":"Dónde se hace la 25-hidroxilación","b":"En el hígado."},{"f":"Dónde y con qué estímulo se forma el calcitriol","b":"En el riñón (1-alfa-hidroxilasa), estimulado por la PTH."},{"f":"Qué se mide para ver las reservas de vitamina D","b":"25(OH)D."},{"f":"Efecto de la falta de vitamina D en el intestino","b":"Baja la absorción de calcio y fósforo."},{"f":"Efectos de la PTH","b":"Sube el calcio y baja el fósforo."},{"f":"Laboratorio del hiperparatiroidismo primario","b":"Calcio alto, fósforo bajo y PTH alta o inapropiadamente normal."},{"f":"Hipercalcemia con PTH suprimida","b":"Cáncer, exceso de vitamina D o granulomas."},{"f":"Calcio corregido","b":"Ca + 0.8 × (4 − albúmina)."},{"f":"Primer tratamiento de la hipercalcemia grave","b":"Solución salina IV abundante."},{"f":"Signos de hipocalcemia","b":"Chvostek, Trousseau y QT largo."},{"f":"PTH en la enfermedad renal crónica","b":"Alta, por calcitriol bajo y fósforo alto."}],"quiz":[{"q":"Mujer de 48 años con litiasis repetida, Ca de 11.4, P de 2.2 y PTH de 95 (alta). ¿Qué tratamiento resuelve la causa?","o":["Ácido zoledrónico","Paratiroidectomía","Dieta sin calcio","Furosemida diaria"],"a":1,"e":"Primario con litiasis y menor de 50 años: dos indicaciones de cirugía."},{"q":"Hombre fumador con Ca de 15, confusión y PTH indetectable. ¿Qué inicias primero?","o":["Paratiroidectomía","Tiazida","Solución salina IV","Vitamina D"],"a":2,"e":"Hipercalcemia por cáncer con deshidratación; después calcitonina y bifosfonato."},{"q":"Paciente con cirrosis. ¿Qué paso de la vitamina D se afecta más?","o":["25-hidroxilación","Unión al receptor intestinal","Síntesis en la piel","1-alfa-hidroxilación"],"a":0,"e":"La 25-hidroxilasa es hepática."},{"q":"Mujer operada de tiroides ayer, con hormigueo en la boca y espasmo de la mano al inflar el brazalete. ¿Qué das?","o":["Benzodiacepina","Calcitonina","Potasio IV","Gluconato de calcio IV"],"a":3,"e":"Hipocalcemia por hipoparatiroidismo posquirúrgico; Trousseau positivo."}],"p":3,"intro":"Tres órganos: <b>intestino<\/b> (absorbe), <b>hueso<\/b> (almacena) y <b>riñón<\/b> (decide cuánto se queda y activa la vitamina D)."},{"t":"Litiasis renal","subs":[{"t":"Tipos de cálculo","b":[{"k":"tb","x":["Tipo¦Frecuencia¦Radiografía¦pH¦Pista","<b>Oxalato de calcio<\/b>¦~75 %¦Se ve¦Cualquiera¦Calcio urinario alto, <b>citrato bajo<\/b>, oxalato alto","Fosfato de calcio¦5-10 %¦Se ve¦<b>Alcalino<\/b>¦Acidosis tubular distal, <b>hiperparatiroidismo<\/b>","<b>Ácido úrico<\/b>¦~10 %¦<b>No se ve<\/b>¦<b>Ácido (&lt;5.5)<\/b>¦Gota, obesidad, diabetes; se <b>disuelve<\/b> al alcalinizar","<b>Estruvita<\/b>¦5-10 %¦Se ve¦<b>Alcalino (&gt;7)<\/b>¦<b>Proteus<\/b>, Klebsiella; <b>coraliforme<\/b>","Cistina¦1 %¦Tenue¦Ácido¦Joven con historia familiar; <b>hexágonos<\/b>"]}]},{"t":"Cólico renal: diagnóstico y manejo","b":[{"k":"ul","x":["Estudio de elección: <b>TC sin contraste<\/b> de baja dosis. En embarazo y niños: <b>ecografía<\/b>.","<b>Analgesia: AINE<\/b> primero, si el riñón lo permite."]},{"k":"tb","x":["Tamaño¦Qué esperar","≤5 mm¦La mayoría sale sola en semanas","5-10 mm, uréter distal¦Puede ayudar <b>tamsulosina<\/b>","&gt;10 mm¦Litotricia o ureteroscopia","Riñón, &gt;20 mm o coraliforme¦<b>Nefrolitotomía percutánea<\/b>"]},{"k":"hy","x":["<b>Fiebre + obstrucción = urgencia:<\/b> antibiótico y <b>descompresión inmediata<\/b> (doble J o nefrostomía). La piedra se quita después."]},{"k":"ul","x":["También urgen: riñón único, obstrucción bilateral, anuria y dolor o vómito incontrolables."]}],"i":"Dolor de flanco a ingle que <b>no deja estar quieto<\/b>, con náusea y hematuria (falta en 1 de cada 10)."},{"t":"Prevención y vitamina D","b":[{"k":"ul","x":["<b>Líquidos<\/b> para orinar <b>&gt;2.5 L al día<\/b>.","<b>Calcio normal en la dieta (1000-1200 mg)<\/b>, con las comidas: atrapa el oxalato en el intestino.","Menos <b>sal<\/b> y menos <b>proteína animal<\/b>; más fruta y verdura (citrato). Moderar espinaca, nuez, betabel."]},{"k":"tb","x":["Alteración¦Tratamiento","Calcio urinario alto¦Menos sal; <b>tiazida<\/b> (el ensayo NOSTONE 2023 puso en duda la hidroclorotiazida)","Citrato bajo¦<b>Citrato de potasio<\/b>","Ácido úrico¦<b>Alcalinizar a pH 6.5-7<\/b> con citrato; alopurinol si persiste","Estruvita¦<b>Retirarla completa<\/b> + antibiótico","<b>Hiperparatiroidismo<\/b>¦<b>Operar el adenoma<\/b> y corregir la vitamina D"]},{"k":"ul","x":["<b>Vitamina D:<\/b> corregir la deficiencia está bien. <b>De más<\/b>, sube la absorción de calcio y el calcio en orina, y con eso el riesgo de cálculos. Se controla con calcio en sangre y en orina de 24 h."]},{"k":"hy","x":["<b>En tu examen (dos veces):<\/b> litiasis + hiperparatiroidismo + vitamina D baja = <b>tratar la causa y corregir la vitamina D<\/b>; el exceso de vitamina D <b>aumenta<\/b> la absorción de calcio y el riesgo de litiasis.","<b>En tu examen (distractores):<\/b> restringir todo el calcio, beber menos de 1 litro y comer más proteína animal son <b>errores<\/b>."]},{"k":"cl","x":["Primer cálculo con calcio sérico alto o normal alto: pide <b>PTH<\/b>."]}],"i":"La dieta sin calcio <b>empeora<\/b> la litiasis de oxalato."}],"cards":[{"f":"Cálculo más común","b":"Oxalato de calcio."},{"f":"Cálculo que no se ve en la radiografía","b":"Ácido úrico."},{"f":"Cálculo coraliforme","b":"Estruvita, por bacterias con ureasa como Proteus."},{"f":"Cristales hexagonales","b":"Cistina."},{"f":"Estudio de elección en el cólico renal","b":"TC sin contraste; ecografía en el embarazo."},{"f":"Fiebre con uréter obstruido","b":"Antibiótico y descompresión urgente."},{"f":"Dieta en litiasis de oxalato de calcio","b":"Calcio normal, poca sal, poca proteína animal y muchos líquidos."},{"f":"Por qué no se restringe el calcio","b":"Queda más oxalato libre para absorberse y sube en la orina."},{"f":"Meta de orina para prevenir cálculos","b":"Más de 2.5 L al día."},{"f":"Cómo se disuelve el cálculo de ácido úrico","b":"Alcalinizando la orina a pH 6.5-7 con citrato de potasio."},{"f":"Exceso de vitamina D y litiasis","b":"Sube la absorción de calcio y la calciuria: más riesgo."}],"quiz":[{"q":"Mujer de 35 años con cólico renal derecho, 39 °C y uréter dilatado por un lito de 7 mm. ¿Qué sigue?","o":["Esperar la expulsión","Tamsulosina y alta","Antibiótico y catéter doble J urgente","Litotricia inmediata"],"a":2,"e":"Pielonefritis obstructiva: primero drenar; la piedra después."},{"q":"Hombre con gota, pH urinario de 5.0 y un cálculo de 8 mm que no se ve en la radiografía. ¿Qué tratamiento puede disolverlo?","o":["Vitamina C","Tiazida","Dieta sin calcio","Citrato de potasio"],"a":3,"e":"Es de ácido úrico y se disuelve al alcalinizar la orina."},{"q":"Paciente con cálculos de oxalato que dejó los lácteos «para no hacer piedras». ¿Qué le dices?","o":["Volver a una ingesta normal de calcio con las comidas","Tomar vitamina C","Aumentar la carne","Seguir sin lácteos"],"a":0,"e":"El calcio en el intestino atrapa el oxalato y evita que se absorba."},{"q":"Mujer con infecciones urinarias por Proteus y un cálculo que ocupa toda la pelvis renal. ¿Qué tratamiento necesita?","o":["Nefrolitotomía percutánea","Solo antibiótico","Tamsulosina","Alcalinizar la orina"],"a":0,"e":"Estruvita coraliforme: si queda un fragmento, vuelve a crecer."}],"p":3,"intro":"Piedra = orina <b>muy concentrada<\/b> de algo que cristaliza. Prevenir es <b>orinar más<\/b>."}],"parciales":[{"t":"El riñón por dentro","d":"Para entender los electrolitos hay que saber qué parte de la nefrona hace qué."},{"t":"El riñón que falla de golpe","d":"Lesión renal aguda y las dos causas intrínsecas que más preguntan."},{"t":"Agua, sodio y potasio","d":"Los electrolitos son la mitad de tu examen. Primero la causa, luego la velocidad de corrección."},{"t":"Calcio, vitamina D y piedras","d":"Una sola historia: la vitamina D absorbe el calcio, la PTH lo mueve y, si sobra en la orina, cristaliza."}],"plegado":1};
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=GUIA.temas,LS="s12-repasar-"+GUIA.id;
+const allC=[],allQ=[];T.forEach((t,i)=>{(t.cards||[]).forEach(c=>allC.push({...c,ti:i}));(t.quiz||[]).forEach(q=>allQ.push({...q,ti:i}))});
+document.title=GUIA.title;
+$("#kick").textContent=GUIA.kicker;$("#ttl").textContent=GUIA.title;$("#lede").textContent=GUIA.desc;
+$("#stats").innerHTML=[[T.length,"Temas"],[T.reduce((n,t)=>n+t.subs.filter(s=>s.t).length,0),"Subtemas"],[allC.length,"Tarjetas"],[allQ.length,"Preguntas"]].map(([n,l])=>`<div><small>${l}</small><b>${n}</b></div>`).join("");
+$("#brand").textContent=GUIA.title;
+const PAL=[["#c2410c","#fb8a5a"],["#6d28d9","#b69cff"],["#0f766e","#4fd1c0"],["#b45309","#f2b14c"],["#be123c","#ff7c98"],["#1d4ed8","#7aa7ff"],["#15803d","#6edb8f"],["#a21caf","#ec8cf6"],["#0e7490","#5cc9e6"],["#9a3412","#ff9f6e"],["#4d7c0f","#a7d65a"],["#7c3aed","#c4a8ff"]];
+const tcol=i=>`--tc:${PAL[i%PAL.length][0]};--tcd:${PAL[i%PAL.length][1]}`;
+if(GUIA.nota){$("#nota").hidden=false;$("#nota").innerHTML=GUIA.nota}
+$("#foot").innerHTML=`Repositorio de Marcos David Reinah Guzmán · Médico Cirujano · ${esc(GUIA.kicker)}. <span class="dag">†</span> = dato agregado para completar el tema.`;
+/* estudiar */
+const LSD="s12-dominado-"+GUIA.id;let dom=new Set();try{dom=new Set(JSON.parse(localStorage.getItem(LSD)||"[]"))}catch(e){}
+const saveDom=()=>{try{localStorage.setItem(LSD,JSON.stringify([...dom]))}catch(e){}};
+const named=t=>t.subs.filter(s=>s.t);
+$("#toc").innerHTML=T.map((t,i)=>`<div class="tg" data-i="${i}"><a href="#t${i+1}"><span><i>${String(i+1).padStart(2,"0")}</i></span>${esc(t.t)}</a>${named(t).length?`<div class="sl">${named(t).map((s,j)=>`<a href="#t${i+1}-${j+1}">${s.t}</a>`).join("")}</div>`:""}</div>`).join("");
+const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const R={
+ ul:x=>list(x),
+ hy:x=>`<div class="box hy"><h4>Alto rendimiento para examen</h4>${list(x)}</div>`,
+ cl:x=>`<div class="box cl"><h4>Correlación clínica</h4>${list(x)}</div>`,
+ tb:x=>{const rows=x.map(r=>r.split("¦"));return `<div class="tblw"><div class="tbar"><button class="mini" type="button" data-tq aria-pressed="false">Ponme a prueba con la tabla</button></div><div class="tbl"><table><thead><tr>${rows[0].map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`},
+ fl:x=>`<div class="flow"><div class="fh"><b>${x[0]||"Secuencia"}</b><button class="mini" type="button" data-fl>Paso a paso ▶</button></div><ol>${x.slice(1).map(p=>`<li><div class="st">${p}</div></li>`).join("")}</ol></div>`,
+ st:x=>`<div class="stats-g">${x.map(o=>`<div class="stat"><span class="v">${o.v}</span><span class="l">${o.l}</span></div>`).join("")}</div>`,
+ tm:x=>`<div class="terms"><div class="th"><b>Conceptos clave · toca para revelar</b><button class="mini" type="button" data-tm>Mostrar todos</button></div><div class="tgr">${x.map(o=>`<button class="term" type="button" aria-expanded="false"><span class="w">${o.w}</span><span class="d">${o.d}</span><span class="h">¿Qué es? →</span></button>`).join("")}</div></div>`,
+ mn:x=>x.map(o=>`<div class="mn"><div class="mi">M</div><div><b class="mm">${o.m}</b><span>${o.s}</span></div></div>`).join(""),
+ im:x=>`<div class="figs${x.length>1?" g2":""}">${x.map(fig).join("")}</div>`
+};
+function fig(o){const p=o.p||[];return `<figure class="fig"><div class="fw"><img src="${o.src}" alt="${esc(o.c.replace(/<[^>]+>/g,""))}" loading="lazy" decoding="async"><button class="fz" type="button" aria-label="Ampliar imagen"></button>${p.map((q,n)=>`<button class="pin${q.y<22?" lo":""}${q.x<22?" le":q.x>78?" ri":""}" type="button" data-pn="${n}" style="left:${q.x}%;top:${q.y}%" aria-label="Marcador ${n+1}">${n+1}<span class="pl">${q.l}</span></button>`).join("")}</div><figcaption><span>${o.c}</span>${p.length?`<div class="fbar"><button class="mini" type="button" data-fq aria-pressed="false">Ponme a prueba</button></div><ol class="leg">${p.map((q,n)=>`<li data-pn="${n}"><span>${q.l}</span></li>`).join("")}</ol>`:""}<small class="cr">${o.a}</small></figcaption></figure>`}
+const ppQ=(q,i,k)=>`<div class="pq" data-a="${q.a}"><p>${q.q}</p><div class="po">${q.o.map((o,n)=>`<button type="button" data-n="${n}">${o}</button>`).join("")}</div><div class="pe" hidden>${q.e||""}</div></div>`;
+const KD={im:"Imágenes",fl:"Diagrama",tb:"Tabla",tm:"Conceptos",mn:"Mnemotecnia",st:"Cifras"};
+const kinds=s=>[...new Set(s.b.map(b=>b.k))].filter(k=>KD[k]).map(k=>`<i>${KD[k]}</i>`).join("");
+$("#mapaN").textContent=`${T.length} temas · toca uno para ir`;
+$("#mgrid").innerHTML=T.map((t,i)=>`<a class="mc${dom.has(i)?" ok":""}" href="#t${i+1}" data-i="${i}" style="${tcol(i)}"><span class="n">${i+1}</span><b>${esc(t.t)}</b><small>${named(t).length} subtemas · ${(t.quiz||[]).length} preguntas</small><span class="ck" aria-label="${dom.has(i)?"dominado":"pendiente"}"></span></a>`).join("");
+$("#temas").innerHTML=T.map((t,i)=>{let j=0;const ns=named(t);return `<article class="tema${dom.has(i)?" ok":""}" id="t${i+1}" data-i="${i}" style="${tcol(i)}">
+ <div class="thead"><div class="bn">${i+1}</div><span class="num">Tema ${i+1} de ${T.length}${ns.length?` · ${ns.length} subtemas`:""}</span><h2>${esc(t.t)}</h2>${t.intro?`<p class="intro">${t.intro}</p>`:""}
+ ${ns.length?`<div class="schips">${ns.map((s,k)=>`<a href="#t${i+1}-${k+1}">${i+1}.${k+1} ${s.t}</a>`).join("")}</div>`:""}</div>
+ <div class="tbody">${t.subs.map(s=>{const body=(s.i?`<p class="si">${s.i}</p>`:"")+s.b.map(b=>R[b.k](b.x)).join("");if(!s.t)return `<div class="sub lead">${body}</div>`;j++;return `<details class="sub" open id="t${i+1}-${j}"><summary><span class="sn">${i+1}.${j}</span><h3>${s.t}</h3><span class="kd">${kinds(s)}</span></summary>${body}</details>`}).join("")}</div>
+ ${(t.quiz||[]).length?`<div class="pp"><h4>Ponte a prueba</h4>${t.quiz.slice(0,2).map((q,k)=>ppQ(q,i,k)).join("")}</div>`:""}
+ <div class="tfoot">${(t.cards||[]).length?`<button type="button" data-c="${i}">${t.cards.length} tarjetas</button>`:""}${(t.quiz||[]).length?`<button type="button" data-q="${i}">Examen del tema (${t.quiz.length})</button>`:""}<button type="button" class="dom" data-d="${i}" aria-pressed="${dom.has(i)}">${dom.has(i)?"✓ Dominado":"Marcar como dominado"}</button></div>
+</article>`}).join("");
+const LSE="s12-examen-"+GUIA.id;
+function prog(){const n=dom.size,p=Math.round(n/T.length*100);$("#pgBar").style.width=p+"%";$("#pgTxt").textContent=n+" / "+T.length;document.querySelectorAll(".toc .tg").forEach(g=>g.classList.toggle("ok",dom.has(+g.dataset.i)));
+ document.querySelectorAll(".mc").forEach(m=>m.classList.toggle("ok",dom.has(+m.dataset.i)));
+ $("#ringV").classList.toggle("z",!p);$("#ringV").setAttribute("stroke-dasharray",`${(p/100*263.9).toFixed(1)} 264`);$("#ringN").textContent=p+"%";$("#ringT").textContent=`${n} de ${T.length} temas dominados`;
+ const nx=T.findIndex((t,i)=>!dom.has(i));$("#nextT").innerHTML=nx<0?`<small>¡Terminaste!</small><b>Haz un examen de toda la materia →</b>`:`<small>${n?"Sigue con":"Empieza por"}</small><b>${nx+1}. ${esc(T[nx].t)} →</b>`;$("#nextT").setAttribute("href",nx<0?"#":"#t"+(nx+1));$("#nextT").dataset.nx=nx;
+ let le=null;try{le=JSON.parse(localStorage.getItem(LSE)||"null")}catch(e){}$("#lastEx").textContent=le?`Último examen: ${le.p}% (${le.g} de ${le.n})`:"Aún no haces un examen de esta materia."}
+prog();
+$("#nextT").addEventListener("click",e=>{if(+e.currentTarget.dataset.nx<0){e.preventDefault();$("#qSel").value="all";tab("examen")}});
+document.querySelectorAll(".hact button").forEach(b=>b.addEventListener("click",()=>{tab(b.dataset.go);if(b.dataset.go==="estudiar"){const m=$("#mapa");window.scrollTo({top:m.getBoundingClientRect().top+scrollY-70,behavior:"smooth"})}}));
+/* lectura y volver arriba */
+const onScroll=()=>{const h=document.documentElement,max=h.scrollHeight-h.clientHeight;$("#readbar").style.width=(max>0?scrollY/max*100:0)+"%";$("#totop").classList.toggle("on",scrollY>900)};
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+$("#totop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+/* buscador */
+const norm=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const subsEl=[...document.querySelectorAll("#temas .sub")];subsEl.forEach(d=>d.dataset.tx=norm(d.textContent));
+let fT;$("#find").addEventListener("input",e=>{clearTimeout(fT);fT=setTimeout(()=>{const q=norm(e.target.value.trim());let hits=0;
+ document.querySelectorAll("#temas .tema").forEach(a=>{let any=false;a.querySelectorAll(".sub").forEach(d=>{const ok=!q||q.length<2||d.dataset.tx.includes(q);d.hidden=!ok;if(ok&&q.length>=2){any=true;hits++;if(d.tagName==="DETAILS")d.open=true}});a.hidden=q.length>=2&&!any;a.querySelectorAll(".pp,.tfoot").forEach(x=>x.hidden=q.length>=2)});
+ $("#mapa").hidden=q.length>=2;$("#findN").textContent=q.length>=2?`${hits} ${hits===1?"subtema":"subtemas"}`:"";$("#nores").hidden=!(q.length>=2&&!hits)},150)});
+const io=("IntersectionObserver" in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=e.target.dataset.i;document.querySelectorAll(".toc .tg").forEach(g=>{const on=g.dataset.i===i;g.classList.toggle("on",on);g.firstElementChild.classList.toggle("on",on)})}})},{rootMargin:"-30% 0px -60% 0px"}):null;
+if(io)document.querySelectorAll(".tema").forEach(a=>io.observe(a));
+$("#kwBtn").addEventListener("click",e=>{const on=!document.body.classList.contains("hidekw");document.body.classList.toggle("hidekw",on);e.currentTarget.setAttribute("aria-pressed",on);document.querySelectorAll(".sub b.shown").forEach(b=>b.classList.remove("shown"))});
+$("#foldBtn").addEventListener("click",e=>{const fold=e.currentTarget.getAttribute("aria-pressed")!=="true";e.currentTarget.setAttribute("aria-pressed",fold);e.currentTarget.textContent=fold?"Expandir subtemas":"Contraer subtemas";document.querySelectorAll("details.sub").forEach(d=>d.open=!fold)});
+document.querySelectorAll('.toc a[href*="-"],.schips a').forEach(a=>a.addEventListener("click",()=>{const d=document.querySelector(a.getAttribute("href"));if(d&&d.tagName==="DETAILS")d.open=true}));
+/* imágenes: marcadores, ponme a prueba y visor a pantalla completa */
+function figClick(e){const f=e.target.closest(".fig");if(!f)return false;
+ const pin=e.target.closest(".pin,.leg li");
+ if(pin){const n=pin.dataset.pn,quiz=f.classList.contains("fq");
+  if(quiz){const li=f.querySelector(`.leg li[data-pn="${n}"]`);li.classList.add("shown");f.querySelectorAll(".pin").forEach(x=>x.classList.toggle("on",x.dataset.pn===n));return true}
+  const was=f.querySelector(`.pin[data-pn="${n}"]`).classList.contains("on");
+  f.querySelectorAll(".pin,.leg li").forEach(x=>x.classList.toggle("on",!was&&x.dataset.pn===n));return true}
+ const q=e.target.closest("[data-fq]");
+ if(q){const on=!f.classList.contains("fq");f.classList.toggle("fq",on);q.setAttribute("aria-pressed",on);q.textContent=on?"Mostrar nombres":"Ponme a prueba";f.querySelectorAll(".shown,.on").forEach(x=>x.classList.remove("shown","on"));return true}
+ if(e.target.closest(".fz")){const L=f.closest(".lbx");if(L){L.classList.toggle("big");return true}openLbx(f);return true}
+ return false}
+let lbx=null,lbxFrom=null;
+function closeLbx(){if(!lbx)return;lbx.remove();lbx=null;document.body.style.overflow="";if(lbxFrom)lbxFrom.focus({preventScroll:true})}
+function openLbx(f){closeLbx();lbxFrom=f.querySelector(".fz");const im=f.querySelector("img");
+ lbx=document.createElement("div");lbx.className="lbx";lbx.setAttribute("role","dialog");lbx.setAttribute("aria-modal","true");lbx.setAttribute("aria-label","Imagen ampliada");
+ lbx.innerHTML=`<div class="lt"><button class="mini" type="button" data-zz>Acercar</button><button class="x" type="button" aria-label="Cerrar">✕</button></div><div class="ls"></div>`;
+ const c=f.cloneNode(true);c.querySelectorAll(".on,.shown").forEach(x=>x.classList.remove("on","shown"));lbx.querySelector(".ls").appendChild(c);
+ if(im.naturalWidth)c.style.setProperty("--ar",(im.naturalWidth/im.naturalHeight).toFixed(3));
+ lbx.addEventListener("click",e=>{if(figClick(e)){lbx&&(lbx.querySelector("[data-zz]").textContent=lbx.classList.contains("big")?"Alejar":"Acercar");return}
+  if(e.target.closest("[data-zz]")){lbx.classList.toggle("big");e.target.textContent=lbx.classList.contains("big")?"Alejar":"Acercar";return}
+  if(e.target.closest(".x")||e.target.classList.contains("ls")||e.target===lbx)closeLbx()});
+ document.body.appendChild(lbx);document.body.style.overflow="hidden";lbx.querySelector(".x").focus()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&lbx)closeLbx()});
+$("#temas").addEventListener("click",e=>{
+ if(figClick(e))return;
+ const kw=e.target.closest("b");if(kw&&document.body.classList.contains("hidekw")&&kw.closest(".sub")&&!kw.closest("summary")){kw.classList.add("shown");return}
+ const td=e.target.closest(".tblw.quiz td");if(td){td.classList.toggle("shown");return}
+ const term=e.target.closest(".term");if(term){term.setAttribute("aria-expanded",term.getAttribute("aria-expanded")!=="true");return}
+ const b=e.target.closest("button");if(!b)return;
+ if(b.hasAttribute("data-tq")){const w=b.closest(".tblw"),on=!w.classList.contains("quiz");w.classList.toggle("quiz",on);b.setAttribute("aria-pressed",on);b.textContent=on?"Mostrar la tabla":"Ponme a prueba con la tabla";w.querySelectorAll("td.shown").forEach(x=>x.classList.remove("shown"));return}
+ if(b.hasAttribute("data-tm")){const g=b.closest(".terms"),all=[...g.querySelectorAll(".term")],open=all.some(x=>x.getAttribute("aria-expanded")!=="true");all.forEach(x=>x.setAttribute("aria-expanded",open));b.textContent=open?"Ocultar todos":"Mostrar todos";return}
+ if(b.hasAttribute("data-fl")){const f=b.closest(".flow"),li=[...f.querySelectorAll("li")];
+   if(!f.classList.contains("step")){f.classList.add("step");f.dataset.k=0}else f.dataset.k=+f.dataset.k+1;
+   const k=+f.dataset.k;if(k>=li.length){f.classList.remove("step");li.forEach(x=>x.classList.remove("dim","cur"));b.textContent="Paso a paso ▶";return}
+   li.forEach((x,n)=>{x.classList.toggle("dim",n>k);x.classList.toggle("cur",n===k)});b.textContent=k+1<li.length?`Siguiente (${k+1}/${li.length}) ▶`:"Ver todo ✓";return}
+ if(b.parentElement.classList.contains("po")){const q=b.closest(".pq"),a=+q.dataset.a,ok=+b.dataset.n===a;q.querySelectorAll(".po button").forEach(x=>{x.disabled=true;if(+x.dataset.n===a)x.classList.add("good")});if(!ok)b.classList.add("wrong");const pe=q.querySelector(".pe");pe.hidden=false;pe.innerHTML=(ok?"<b>Correcto.</b> ":"<b>Incorrecto.</b> ")+pe.innerHTML;return}
+ if(b.dataset.d!==undefined){const i=+b.dataset.d,on=!dom.has(i);on?dom.add(i):dom.delete(i);saveDom();b.setAttribute("aria-pressed",on);b.textContent=on?"✓ Dominado":"Marcar como dominado";b.closest(".tema").classList.toggle("ok",on);prog();return}
+ if(b.dataset.c){$("#cSel").value=b.dataset.c;tab("tarjetas");deck()}else if(b.dataset.q){$("#qSel").value=b.dataset.q;tab("examen")}
+});
+/* pestañas */
+function tab(id){document.querySelectorAll("nav.tabs button").forEach(b=>{const on=b.id==="tab-"+id;b.setAttribute("aria-selected",on);$("#"+b.getAttribute("aria-controls")).hidden=!on});window.scrollTo(0,0)}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>tab(b.id.slice(4))));
+const opts='<option value="all">Todos los temas</option>'+T.map((t,i)=>`<option value="${i}">${i+1}. ${esc(t.t)}</option>`).join("");
+$("#cSel").innerHTML=opts;$("#qSel").innerHTML=opts;
+/* tarjetas */
+let rep=new Set();try{rep=new Set(JSON.parse(localStorage.getItem(LS)||"[]"))}catch(e){}
+const key=c=>c.f.slice(0,60);
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify([...rep]))}catch(e){}};
+let D=[],ci=0,onlyRep=false;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function deck(mix){const v=$("#cSel").value;D=allC.filter(c=>(v==="all"||__enSel(c.ti,v))&&(!onlyRep||rep.has(key(c))));if(mix)D=shuf(D);ci=0;showC()}
+function showC(){const c=D[ci];$("#cBack").hidden=true;$("#cFront").hidden=false;
+  if(!c){$("#cLbl").textContent="";$("#cF").textContent=onlyRep?"No hay tarjetas marcadas para repasar.":"Sin tarjetas.";$("#cCount").textContent="0 / 0";return}
+  $("#cLbl").textContent=T[c.ti].t+(rep.has(key(c))?" · repasar":"");$("#cF").innerHTML=c.f;$("#cB").innerHTML=c.b;$("#cCount").textContent=(ci+1)+" / "+D.length}
+function flip(){if(!D[ci])return;const b=$("#cBack").hidden;$("#cBack").hidden=!b;$("#cFront").hidden=b}
+$("#card").addEventListener("click",flip);
+$("#card").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}});
+$("#cSel").addEventListener("change",()=>deck());
+$("#cMix").addEventListener("click",()=>deck(true));
+$("#cRep").addEventListener("click",()=>{onlyRep=!onlyRep;$("#cRep").classList.toggle("pri",onlyRep);deck()});
+$("#cPrev").addEventListener("click",()=>{if(D.length){ci=(ci-1+D.length)%D.length;showC()}});
+$("#cNext").addEventListener("click",()=>{if(D.length){ci=(ci+1)%D.length;showC()}});
+$("#cOk").addEventListener("click",()=>{const c=D[ci];if(!c)return;rep.delete(key(c));save();if(onlyRep){deck()}else{ci=(ci+1)%D.length;showC()}});
+$("#cNo").addEventListener("click",()=>{const c=D[ci];if(!c)return;rep.add(key(c));save();ci=(ci+1)%D.length;showC()});
+document.addEventListener("keydown",e=>{if($("#panel-tarjetas").hidden||e.target.closest("select"))return;if(e.key==="ArrowRight")$("#cNext").click();if(e.key==="ArrowLeft")$("#cPrev").click()});
+deck();
+/* examen */
+let Q=[],qi=0,good=0,miss=[];
+$("#qGo").addEventListener("click",()=>{const v=$("#qSel").value,n=+$("#qN").value;Q=shuf(allQ.filter(q=>v==="all"||__enSel(q.ti,v)));if(n)Q=Q.slice(0,n);qi=0;good=0;miss=[];if(!Q.length)return;$("#qStart").hidden=true;$("#qEnd").hidden=true;$("#qRun").hidden=false;showQ()});
+function showQ(){const q=Q[qi];$("#qPos").textContent=`Pregunta ${qi+1} de ${Q.length}`;$("#qTema").textContent=T[q.ti].t;$("#qBar").style.width=(qi/Q.length*100)+"%";
+  $("#qQ").innerHTML=q.q;$("#qE").hidden=true;$("#qNext").hidden=true;
+  const ord=shuf(q.o.map((t,i)=>({t,i})));$("#qO").innerHTML=ord.map((o,k)=>`<button class="opt" type="button" data-i="${o.i}"><span>${"ABCDE"[k]}</span><div>${o.t}</div></button>`).join("")}
+$("#qO").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;const q=Q[qi],ok=+b.dataset.i===q.a;
+  document.querySelectorAll("#qO .opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add("good")});if(!ok){b.classList.add("wrong");miss.push(q)}else good++;
+  $("#qE").hidden=false;$("#qE").innerHTML=(ok?"<b>Correcto.</b> ":"<b>Incorrecto.</b> ")+(q.e||"");$("#qNext").hidden=false;$("#qNext").textContent=qi+1<Q.length?"Siguiente →":"Ver resultado";$("#qNext").focus()});
+$("#qNext").addEventListener("click",()=>{qi++;if(qi<Q.length)return showQ();$("#qRun").hidden=true;const p=Math.round(good/Q.length*100);
+  try{localStorage.setItem(LSE,JSON.stringify({p,g:good,n:Q.length}))}catch(e){}prog();
+  $("#qEnd").hidden=false;$("#qEnd").innerHTML=`<div class="big">${p}%</div><p>${good} de ${Q.length} correctas · ${p>=75?"aprobado con la mínima (7.5)":"aún por debajo de 7.5: repasa los temas de abajo"}</p>${miss.length?`<h3 style="font-family:var(--f-d)">Para repasar</h3><ul>${miss.map(q=>`<li><b>${esc(T[q.ti].t)}:</b> ${q.q}<br><small>Respuesta: ${q.o[q.a]}</small></li>`).join("")}</ul>`:""}<div class="cnav"><button class="btn pri" type="button" id="qAgain">Otro examen</button></div>`;
+  $("#qAgain").addEventListener("click",()=>{$("#qEnd").hidden=true;$("#qStart").hidden=false})});
+})();
+</script>
+<script>
+(function(){
+var P=GUIA.parciales||[],T=GUIA.temas;if(!P.length)return;
+var $=function(s){return document.querySelector(s)},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var ROM=["I","II","III","IV","V","VI"],ORD=["Primer","Segundo","Tercer","Cuarto","Quinto","Sexto"];
+var LS="s12-parcial-"+GUIA.id;
+function first(p){for(var i=0;i<T.length;i++)if(T[i].p===p)return i;return -1}
+function nums(p){var t=0,s=0,q=0;T.forEach(function(x){if(x.p!==p)return;t++;s+=x.subs.filter(function(y){return y.t}).length;q+=(x.quiz||[]).length});return {t:t,s:s,q:q}}
+function corto(p){return P[p].t.replace(/^(\S+)\s+parcial$/i,function(m,a){return a.toLowerCase()+" parcial"})}
+P.forEach(function(x,p){
+ var i=first(p);if(i<0)return;var n=nums(p);
+ /* contenido */
+ var art=document.getElementById("t"+(i+1));
+ if(art){var h=document.createElement("section");h.className="parc";h.id="parcial-"+(p+1);h.dataset.p=p;h.setAttribute("aria-label",x.t);
+  h.innerHTML='<span class="pn" aria-hidden="true">'+(ROM[p]||p+1)+'</span><span class="pk">Parcial '+(p+1)+' de '+P.length+'</span><h2>'+esc(x.t)+'</h2>'+(x.d?'<p class="pd">'+x.d+'</p>':'')+
+   '<div class="pa"><span class="pc">'+n.t+' temas · '+n.s+' subtemas · '+n.q+' preguntas</span></div>';
+  art.before(h)}
+ /* mapa */
+ var mc=document.querySelector('#mgrid .mc[data-i="'+i+'"]');
+ if(mc){var m=document.createElement("div");m.className="mparc";m.dataset.p=p;m.innerHTML=esc(x.t)+' <small>'+n.t+' temas</small>';mc.before(m)}
+ /* temario lateral */
+ var tg=document.querySelector('#toc .tg[data-i="'+i+'"]');
+ if(tg){var tp=document.createElement("p");tp.className="tparc";tp.dataset.p=p;tp.textContent=x.t;tg.before(tp)}
+});
+$("#mapaN").textContent=T.length+" temas en "+P.length+" parciales · toca uno para ir";
+/* filtro «Ver»: todo o un parcial */
+var ver=document.createElement("div");ver.className="pver";ver.setAttribute("role","group");ver.setAttribute("aria-label","Ver por parcial");
+ver.innerHTML='<span>Ver</span><button type="button" data-v="all">Todo</button>'+P.map(function(x,p){return '<button type="button" data-v="'+p+'">'+esc(x.t)+'</button>'}).join("");
+var mh=document.querySelector("#mapa .mh");if(mh)mh.appendChild(ver);
+function aplica(v){
+ ver.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===String(v))});
+ var off=function(p){return v!=="all"&&String(p)!==String(v)};
+ document.querySelectorAll("#temas .tema").forEach(function(a){a.classList.toggle("pfo",off(T[+a.dataset.i].p))});
+ document.querySelectorAll("#temas .parc,#mgrid .mparc,#toc .tparc").forEach(function(e){e.classList.toggle("pfo",off(+e.dataset.p))});
+ document.querySelectorAll("#mgrid .mc,#toc .tg").forEach(function(e){e.classList.toggle("pfo",off(T[+e.dataset.i].p))});
+ try{v==="all"?localStorage.removeItem(LS):localStorage.setItem(LS,v)}catch(e){}}
+ver.addEventListener("click",function(e){var b=e.target.closest("button");if(b)aplica(b.dataset.v)});
+var v0="all";try{v0=localStorage.getItem(LS)||"all"}catch(e){}if(v0!=="all"&&!P[+v0])v0="all";aplica(v0);
+/* al buscar dentro de la guía se ven los resultados de todos los parciales */
+var fi=$("#find");if(fi)fi.addEventListener("input",function(){setTimeout(function(){var on=fi.value.trim().length>=2;$("#temas").classList.toggle("srch",on);
+ document.querySelectorAll("#temas .parc").forEach(function(h){var any=false;document.querySelectorAll("#temas .tema").forEach(function(a){if(T[+a.dataset.i].p===+h.dataset.p&&!a.hidden&&(on||!a.classList.contains("pfo")))any=true});h.hidden=on&&!any})},200)});
+/* un enlace a un tema de un parcial oculto (mapa, avance, #t5) enseña todo */
+addEventListener("click",function(e){var a=e.target.closest('a[href^="#t"]');if(!a)return;var el=document.querySelector(a.getAttribute("href"));if(el&&el.closest(".pfo"))aplica("all")},true);
+/* tarjetas y examen: elegir un parcial completo o un tema agrupado por parcial */
+function opts(){return '<option value="all">Todos los temas</option>'+P.map(function(x,p){return '<option value="p'+p+'">Todo el '+esc(corto(p))+' ('+nums(p).t+' temas)</option>'}).join("")+
+ P.map(function(x,p){return '<optgroup label="'+esc(x.t)+'">'+T.map(function(t,i){return t.p===p?'<option value="'+i+'">'+(i+1)+'. '+esc(t.t)+'</option>':""}).join("")+'</optgroup>'}).join("")}
+["#cSel","#qSel"].forEach(function(s){var el=$(s);if(el){var v=el.value;el.innerHTML=opts();el.value=v}});
+})();
+</script>
+<script>
+(function(){
+if(!GUIA.plegado)return;
+var K="s12-plegado-"+GUIA.id,D=[].slice.call(document.querySelectorAll("#temas details.sub"));if(!D.length)return;
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var abiertos=null;try{var o=JSON.parse(localStorage.getItem(K)||"null");if(o&&Array.isArray(o.a))abiertos=o.a}catch(e){}
+var S=new Set(abiertos||[]),quieto=false;
+function fold(x){return String(x).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}
+function buscando(){var f=document.getElementById("find");return !!(f&&f.value.trim().length>=2)}
+function guarda(){if(buscando()||quieto)return;S=new Set(D.filter(function(d){return d.open}).map(function(d){return d.id}));try{localStorage.setItem(K,JSON.stringify({a:[...S]}))}catch(e){}}
+/* resumen corto (va en un atributo y se pinta con CSS: no estorba al buscador de la portada ni a la lectura en voz alta) */
+function resumen(d){var x=d.querySelector(":scope>.si")||d.querySelector(":scope>ul>li,:scope>.box li,:scope>.tblw td,:scope>.flow .st,:scope>.terms .w,:scope .fig figcaption>span");
+ var t=x?x.textContent.replace(/\s+/g," ").trim():"";
+ /* sin la etiqueta en negritas del principio («Definición (2.º parcial):») */
+ var f=x&&x.firstChild;if(f&&f.nodeType===1&&f.tagName==="B"&&/:\s*$/.test(f.textContent)&&t.length-f.textContent.length>40){t=t.slice(f.textContent.trim().length).trim();t=t.charAt(0).toUpperCase()+t.slice(1)}
+ if(t.length>150){t=t.slice(0,150);t=t.slice(0,t.lastIndexOf(" "))+"…"}return t}
+D.forEach(function(d){var s=d.querySelector("summary");if(!s)return;
+ var r=resumen(d);if(r){var sp=document.createElement("span");sp.className="rs";sp.setAttribute("data-rs",r);sp.setAttribute("aria-hidden","true");s.appendChild(sp)}
+ d.open=S.has(d.id);s.setAttribute("aria-expanded",d.open)});
+/* animación de apertura: solo altura y opacidad, nada si se pide reducir movimiento */
+function anima(d){if(RM||!d.animate)return;var s=d.querySelector("summary"),h0=s.offsetHeight,h1=d.offsetHeight;if(h1-h0<4)return;
+ d.style.overflow="hidden";var a=d.animate([{height:h0+"px"},{height:h1+"px"}],{duration:Math.min(420,180+h1/20),easing:"cubic-bezier(.2,.8,.2,1)"});
+ [].slice.call(d.children).forEach(function(c){if(c!==s&&c.animate)c.animate([{opacity:0},{opacity:1}],{duration:260,easing:"ease-out"})});
+ a.onfinish=a.oncancel=function(){d.style.overflow=""}}
+document.getElementById("temas").addEventListener("click",function(e){var s=e.target.closest("details.sub>summary");if(!s)return;var d=s.parentElement;
+ if(!d.open){e.preventDefault();d.open=true;anima(d)}},false);
+document.addEventListener("toggle",function(e){var d=e.target;if(!d.matches||!d.matches("details.sub"))return;var s=d.querySelector("summary");s&&s.setAttribute("aria-expanded",d.open);guarda();pinta()},true);
+/* botones Abrir todo / Cerrar todo */
+function pone(lst,on){quieto=true;lst.forEach(function(d){d.open=on});quieto=false;setTimeout(function(){guarda();pinta()},0)}
+function todosAbiertos(lst){return lst.length&&lst.every(function(d){return d.open})}
+var btns=[];
+function boton(cls,lst,txt,tag){var b=document.createElement(tag||"button");if(tag){b.setAttribute("role","button");b.tabIndex=0;b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();b.click()}})}else b.type="button";b.className=cls;b._l=lst;b._t=txt;b.addEventListener("click",function(){pone(lst(),!todosAbiertos(lst()))});btns.push(b);return b}
+function pinta(){btns.forEach(function(b){var l=b._l(),on=todosAbiertos(l);b.setAttribute("aria-expanded",on);b.innerHTML=b._t(on,l.length)})}
+var visibles=function(){return D.filter(function(d){var a=d.closest(".tema");return !(a&&(a.hidden||a.classList.contains("pfo")))})};
+/* el general va en la barra de pestañas; es un <span role="button"> porque guia.html recorre todos los <button> de esa barra como pestañas */
+var g=boton("pl-all",visibles,function(on){return on?"Cerrar todo":"Abrir todo"},"span");
+g.title="Abre o cierra todos los subtemas que estás viendo";
+var nav=document.querySelector("nav.tabs .in");if(nav)nav.appendChild(g);
+var fb=document.getElementById("foldBtn");if(fb)fb.hidden=true;
+var pe=document.getElementById("panel-estudiar");if(pe){var vis=function(){g.hidden=pe.hidden};new MutationObserver(vis).observe(pe,{attributes:true,attributeFilter:["hidden"]});vis()}
+document.querySelectorAll("#temas .tema").forEach(function(a){var l=[].slice.call(a.querySelectorAll("details.sub"));if(!l.length)return;
+ var w=document.createElement("div");w.className="pl-tw";
+ w.appendChild(boton("pl-t",function(){return l},function(on,n){return (on?"Cerrar":"Abrir")+" los "+n+" subtemas"}));
+ var h=a.querySelector(".thead");h&&h.appendChild(w)});
+document.querySelectorAll("#temas .parc").forEach(function(h){var p=+h.dataset.p;
+ var l=D.filter(function(d){var a=d.closest(".tema");return a&&GUIA.temas[+a.dataset.i].p===p});
+ var pa=h.querySelector(".pa")||h;pa.appendChild(boton("pl-t",function(){return l},function(on,n){return (on?"Cerrar":"Abrir")+" todo el parcial <small>"+n+"</small>"}))});
+pinta();
+/* buscador de la guía: abre lo que coincide; al borrar la búsqueda regresa como lo tenías */
+var fi=document.getElementById("find");
+if(fi)fi.addEventListener("input",function(){setTimeout(function(){if(!buscando()){quieto=true;D.forEach(function(d){d.open=S.has(d.id)});quieto=false;setTimeout(pinta,0)}},200)});
+/* #t3-2 en la dirección o enlaces internos a un subtema: abrirlo */
+function abreHash(){var h=location.hash.slice(1);if(!/^t\d+-\d+$/.test(h))return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS"&&!d.open){d.open=true}}
+addEventListener("hashchange",abreHash);abreHash();
+/* buscador de la portada (marca <mark class="hubhit">): si cae en el título de un subtema plegado, lo abre; si cae fuera
+   de los subtemas (portada, mapa), salta al primer subtema que trate ese término y lo abre */
+function envuelve(n,i,len){try{var r=document.createRange();r.setStart(n,i);r.setEnd(n,Math.min(n.data.length,i+len));var m=document.createElement("mark");m.className="hubhit cur";r.surroundContents(m);return m}catch(e){return null}}
+function enTexto(root,t,skip){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);for(var n;(n=w.nextNode());){if(skip&&skip(n))continue;var i=fold(n.data).indexOf(t);if(i>-1)return {n:n,i:i}}return null}
+var ya=0;
+function salta(m){var t=fold(m.textContent);if(t.length<3)return;
+ var d=m.closest("details.sub");
+ if(d){if(!d.open&&m.closest("summary")){d.open=true;setTimeout(function(){m.scrollIntoView({block:"center"})},30)}return}
+ if(Date.now()-ya<4000||!m.closest("header,.mapa,.toc,.parc,.thead"))return;ya=Date.now();
+ var dest=null,hit=null;
+ for(var k=0;k<D.length&&!dest;k++){var h3=D[k].querySelector("summary h3");if(h3&&fold(h3.textContent).indexOf(t)>-1){dest=D[k];hit=enTexto(h3,t)}}
+ if(!dest)document.querySelectorAll("#temas .tema").forEach(function(a){if(dest)return;var h2=a.querySelector(".thead h2");if(h2&&fold(h2.textContent).indexOf(t)>-1){dest=a.querySelector("details.sub");hit=enTexto(h2,t)}});
+ if(!dest)for(var j=0;j<D.length&&!dest;j++){var x=enTexto(D[j],t,function(n){return n.parentElement.closest("summary,.amb-w,button")});if(x){dest=D[j];hit=x}}
+ if(!dest)return;
+ dest.open=true;var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();
+ if(hit&&hit.n.isConnected){var nm=envuelve(hit.n,hit.i,t.length);(nm||dest).scrollIntoView({block:"center"})}else dest.scrollIntoView({block:"start"})}
+new MutationObserver(function(ms){ms.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType===1&&n.matches("mark.hubhit.cur"))setTimeout(function(){n.isConnected&&salta(n)},60)})})}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<script src="../../amboss.js" data-amb-g="s6-nefrologia" data-amb-p="s6/nefrologia/index.html" defer></script><!--amboss--></body></html>

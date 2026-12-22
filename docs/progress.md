@@ -41,3 +41,9 @@
 - [x] Bloque «De tus exámenes †»: 6 temas en Obstetricia y 3 en Dermatología.
 - [x] Conectadas al anaquel de 6º, buscador, tablas, Estudio, AMBOSS (108 términos), notas y Mi progreso. Los exámenes siguen como Material extra.
 - [ ] Nefrología solo cubre el examen que hay (Parcial 2): faltan ERC, glomerulopatías a fondo y diálisis.
+
+## 22 dic 2026 · Portada «Paisaje de Puebla»
+- [x] 3 propuestas en maqueta; Marcos eligió el paisaje y pidió que se viera el Iztaccíhuatl (redibujado como la mujer dormida, con versión propia para el cel).
+- [x] `tools-paisaje/`: portada Original nueva; la anterior queda como «Clásica» en Configuración.
+- [x] «Hoy de un vistazo» con «Seguir donde me quedé», atajos, anillos por semestre y pantalla de carga con el trazo que se vuelve volcán.
+- [x] Firmado, PR y artefacto.

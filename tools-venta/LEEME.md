@@ -25,8 +25,10 @@ Marcos pidió (13 dic 2026) **conservar la paleta verde y naranja** en su app: p
   sincronización y en `i18n-en.js`.
 - Portada: sin banda «UDLAP · Cholula, Puebla», sin la palabra UDLAP dibujada en el trazo de ECG, sin lema.
 - Blackboard, calendario escolar UDLAP y partidos de los Aztecas: datos vacíos y tarjetas escondidas.
-- Escudo → logo propio (`logo.svg`): `img/logo.jpg`, íconos 180/192/512, pantalla de carga y
-  pantallas de arranque del iPhone.
+- Escudo → logo propio: `logo.svg` (sello) → `img/logo.jpg`, pantalla de carga y arranque del iPhone; `logo-icono.svg` →
+  íconos 180/192/512; `logo-chico.svg` → `img/logo-chico.jpg` (encabezado de guías y pie).
+- Logo desde el 22 dic 2026: escudo con la M y la serpiente que forma la R. Se redibuja con `generar_logo.py`;
+  ícono de la app de Mac (`icon.png`, `icon.icns`) con `icono_mac.py`.
 - Colores: verde UDLAP → azul marino, naranja UDLAP → frambuesa (solo tonos intensos; el cielo y el
   volcán no cambian).
 - `manifest.json` nuevo **sin firma** (no es la app de Marcos). Sin `manifest.sig` ni `img/udlap.jpg`.

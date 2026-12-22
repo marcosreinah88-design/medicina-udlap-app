@@ -1,10 +1,14 @@
 # Conecta los bancos de examen (s6/examenes/, armados por tools-bancos/build.py) al sitio. Idempotente.
-#  a) s6/index.html: 4 tarjetas en el anaquel de 6º (bloque /*s6bancos:items*/, justo después de /*s6guias:items*/)
-#     y su estilo de portada (<style data-s6bancos>, antes de <header class="hero">).
+# Regla de Marcos (22 dic 2026): en 6º solo las materias son expediente; los exámenes van como material extra
+# dentro de su materia.
+#  a) s6/index.html: expedientes de Neurología y Nefrología (bloque /*s6bancos:items*/, después de /*s6guias:items*/),
+#     su portada (<style data-s6bancos>) y las pestañas «Guía | Material extra» del visor (bloque /*s6bancos:js*/).
 #     OJO: tools-s12/patch_s6.py borra todo lo que hay entre /*s6guias:items*/ y su cierre; correr patch_bancos.py
 #     después de patch_s6.py.
-#  b) index.html y app.html (con --artefacto solo index.html): 4 entradas en la lista MAT (bloque /*bancos:mat*/)
-#     después de la de simulador-casos-gastro, y la nota del 6º de SEMS.
+#  b) s6/neurologia y s6/nefrologia: página de la materia mientras no tenga guía (materia.html). Cuando haya guía,
+#     quitar la materia de TARJETAS/PAL/SVG y de SIN_GUIA.
+#  c) index.html y app.html (con --artefacto solo index.html): 4 entradas en MAT (bloque /*bancos:mat*/), la nota del
+#     6º de SEMS y que «Material extra de 6º semestre» incluya los exámenes en su materia (marcas /*bancos:extra*/).
 # Uso: python3 tools-bancos/patch_bancos.py [--artefacto] [ruta del sitio, por defecto site/]
 import os, re, sys, json
 
@@ -14,33 +18,74 @@ ARTEFACTO = '--artefacto' in ARGS
 ARGS = [a for a in ARGS if a != '--artefacto']
 ROOT = os.path.abspath(ARGS[0] if ARGS else os.path.join(HERE, '..', 'site'))
 
-MODOS = ['Práctica', 'Examen', 'Repasar falladas']
+MODOS = []  # «Material extra» lo agrega el bloque s6bancos:js a toda materia que tenga exámenes
 TEMAS = {
     'neurologia': ['Semiología', 'Cefalea', 'EVC', 'Epilepsia', 'Conciencia y coma', 'Demencia y Parkinson',
                    'Desmielinizantes', 'Infecciones', 'Neuropatías'],
     'nefrologia': ['Lesión renal aguda', 'Electrolitos', 'Calcio y vitamina D', 'Litiasis', 'Fisiología renal'],
-    'examen-dermatologia': ['Micosis', 'Parasitosis', 'Infecciones virales', 'Infecciones bacterianas',
-                            'Reacciones cutáneas', 'Pápulo-escamosas', 'Tumores de piel', 'Casos clínicos'],
-    'examen-obstetricia': ['Control prenatal', 'Pelvis', 'Estática fetal', 'Trabajo de parto', 'Inducción y oxitocina',
-                           'Parto y desgarros', 'Preeclampsia', 'Diabetes gestacional', 'Hemorragias',
-                           'Bienestar fetal', 'Puerperio'],
 }
-TAIL = ' tocas una opción y ves al momento si acertaste y por qué.'
 TARJETAS = [  # id, título, materia, código, color, descripción, carpeta bajo s6/
     ('neurologia', 'Neurología', 'Neurología', 'NEU', '#3b4a9e',
-     'Banco de preguntas de Neurología por parcial:' + TAIL, 'neurologia'),
+     'Tu materia de Neurología. La guía de estudio todavía no está lista; en Material extra ya están los exámenes por parcial, con explicación.', 'neurologia'),
     ('nefrologia', 'Nefrología', 'Nefrología', 'NEF', '#0f7c86',
-     'Banco de preguntas de Nefrología por parcial:' + TAIL, 'nefrologia'),
-    ('examen-dermatologia', 'Exámenes de Dermatología', 'Dermatología', 'DER', '#b4533c',
-     'Exámenes de Dermatología por parcial, con fotos de lesiones cuando las hay:' + TAIL, 'examen-dermatologia'),
-    ('examen-obstetricia', 'Exámenes de Obstetricia', 'Obstetricia', 'OBS', '#b0336f',
-     'Exámenes de Obstetricia por parcial:' + TAIL, 'examen-obstetricia'),
+     'Tu materia de Nefrología. La guía de estudio todavía no está lista; en Material extra ya están los exámenes por parcial, con explicación.', 'nefrologia'),
 ]
 MAT = [  # id, título, materia, carpeta bajo site/
-    ('banco-neurologia', 'Exámenes de Neurología', 'Neurología', 'neurologia'),
-    ('banco-nefrologia', 'Exámenes de Nefrología', 'Nefrología', 'nefrologia'),
+    ('banco-neurologia', 'Exámenes de Neurología', 'Neurología', 'examen-neurologia'),
+    ('banco-nefrologia', 'Exámenes de Nefrología', 'Nefrología', 'examen-nefrologia'),
     ('banco-dermatologia', 'Exámenes de Dermatología', 'Dermatología', 'examen-dermatologia'),
     ('banco-obstetricia', 'Exámenes de Obstetricia', 'Obstetricia', 'examen-obstetricia'),
+]
+
+FUENTES_GOOGLE = ('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Public+Sans:wght@400;600;700'
+                  '&family=IBM+Plex+Mono:wght@500&display=swap')
+SIN_GUIA = [t[2] for t in TARJETAS]
+
+# pestañas del visor de 6º: la guía de la materia y su material extra
+CSS_TABS = """.vtabs{display:flex;gap:6px;overflow-x:auto;padding-block:8px;background:#0f1d19;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.vtabs button{flex:0 0 auto;min-height:36px;padding:6px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:transparent;color:#e8f1ed;font:600 .88rem var(--font-body);cursor:pointer}
+.vtabs button:hover{border-color:rgba(255,255,255,.5)}
+.vtabs button[aria-pressed="true"]{background:#e8f1ed;border-color:#e8f1ed;color:#0f1d19}
+"""
+HTML_TABS = '  <div class="vtabs" id="vtabs" role="group" aria-label="Partes de la materia" hidden></div><!--s6bancos-->\n'
+JS_TABS = """/*s6bancos:js*/
+/* material extra de cada materia: se abre dentro de su expediente, no es un expediente aparte */
+const MATEXTRA = %s;
+ARTEFACTOS.forEach(a => { if (MATEXTRA[a.materia]) a.modos = [...a.modos, "Material extra"]; });
+const materiaDeExtra = id => ARTEFACTOS.find(a => (MATEXTRA[a.materia] || []).some(x => x.id===id));
+function pestanas(a, activa){
+  const ex = MATEXTRA[a.materia] || [], t = $("#vtabs");
+  t.hidden = !ex.length;
+  t.innerHTML = [{id:a.id,titulo:a.sinGuia?"Materia":"Guía"}, ...ex.map(x => ({id:x.id,titulo:"Material extra: "+x.titulo}))]
+    .map(x => `<button type="button" data-tab="${esc(x.id)}" aria-pressed="${x.id===activa}">${esc(x.titulo)}</button>`).join("");
+}
+function abrirExtra(id){
+  const a = materiaDeExtra(id), x = MATEXTRA[a.materia].find(x => x.id===id), fr = $("#frame");
+  $("#vtitle").textContent = a.titulo;
+  $("#viewer").style.setProperty("--vsw", a.color);
+  $("#solo").href = x.src;
+  $("#viewer").hidden = false;
+  document.body.style.overflow = "hidden";
+  $("#vload").hidden = false;
+  pestanas(a, id);
+  fr.removeAttribute("srcdoc");
+  fr.onload = () => { $("#vload").hidden = true; };
+  fr.src = x.src;
+}
+$("#vtabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-tab]"); if (b) location.hash = b.dataset.tab;
+});
+/*/s6bancos:js*/
+"""
+RUTA_V = '  if (id && ARTEFACTOS.some(a => a.id===id)) abrir(id); else cerrar(false);\n'
+RUTA_N = '  if (id && materiaDeExtra(id)) abrirExtra(id); /*s6bancos*/\n  else if (id && ARTEFACTOS.some(a => a.id===id)) { abrir(id); pestanas(ARTEFACTOS.find(a => a.id===id), id); } else cerrar(false);\n'
+
+# «Material extra de 6º semestre» de la portada
+EXTRA_REP = [
+    ('const gs=G.filter(g=>String(g.sem)===String(n));const sub=',
+     'const gs=G.filter(g=>String(g.sem)===String(n)).concat(((/*bancos:extra*/%s)[n]||[]).map(a=>({area:a,title:a})));const sub='),
+    ('for(const it of items)if(String(it.fromSem)!==String(n)){const a=areaIn(it,n)',
+     'for(const it of items)if(it.enMateria/*bancos:extra*/||String(it.fromSem)!==String(n)){const a=areaIn(it,n)'),
 ]
 
 NOTA_VIEJA = 'note:"Infectología, Salud Pública, Dermatología y Obstetricia: agentes, LCR,'
@@ -63,29 +108,11 @@ SVG = {
                    "<g fill='#58b3b8'><path d='M76 14 L90 18 L78 28Z'/><path d='M92 26 L98 40 L82 36Z'/><path d='M97 48 L90 62 L81 48Z'/><path d='M82 68 L70 66 L76 55Z'/></g>"
                    "<path d='M80 30 C74 36 72 38 64 41 M84 42 H64 M78 54 C74 48 72 45 64 43 M64 42 C50 42 46 50 44 78' fill='none' stroke='#ffe2b0' stroke-width='4.5' stroke-linecap='round'/>"
                    "<path d='M20 34 H62' stroke='#ff9c8a' stroke-width='4' stroke-linecap='round'/><path d='M20 42 H56' stroke='#9cc4ff' stroke-width='4' stroke-linecap='round'/></svg>"),
-    # hoja de examen con piel
-    'examen-dermatologia': ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 90'>"
-                            "<rect x='14' y='6' width='80' height='78' rx='6' fill='%23fff7f0' stroke='%23e9c7b5' stroke-width='2'/>"
-                            "<path d='M24 24h60M24 34h48M24 44h56M24 54h30' stroke='%23e0b49c' stroke-width='3' stroke-linecap='round'/>"
-                            "<circle cx='74' cy='66' r='12' fill='%23f3c3a6' stroke='%23b4533c' stroke-width='2'/>"
-                            "<circle cx='70' cy='63' r='2' fill='%238a3b28'/><circle cx='78' cy='69' r='1.6' fill='%238a3b28'/>"
-                            "<path d='M84 24l4 4 8-9' fill='none' stroke='%23b4533c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/>"
-                            "</svg>"),
-    # hoja de examen con pelvis/útero
-    'examen-obstetricia': ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 90'>"
-                           "<rect x='14' y='6' width='80' height='78' rx='6' fill='%23fdf0f6' stroke='%23e7b6cf' stroke-width='2'/>"
-                           "<path d='M24 22h50M24 32h40M24 42h46' stroke='%23e0a6c3' stroke-width='3' stroke-linecap='round'/>"
-                           "<path d='M56 48 C44 48 40 58 42 66 C44 74 52 76 56 80 C60 76 68 74 70 66 C72 58 68 48 56 48Z' fill='%23f2a5c8' stroke='%23b0336f' stroke-width='2'/>"
-                           "<path d='M56 48 V40' stroke='%23b0336f' stroke-width='2'/>"
-                           "<path d='M46 58 Q56 54 66 58' fill='none' stroke='%23b0336f' stroke-width='1.6'/>"
-                           "</svg>"),
 }
 # degradado, color oscuro del texto "Abrir" en modo oscuro, por tarjeta
 PAL = {
     'neurologia': ('#6d7fd0', '#3b4a9e', '#2e3b85', '#1f2a63', '#2e3b85', '#a9b7ff', 'rgba(10,14,40,.4)', 'rgba(230,236,255,.22)', 124, 70),
     'nefrologia': ('#4fb7bf', '#0f7c86', '#0d6870', '#0a5a61', '#0d6870', '#8fdbe2', 'rgba(4,40,44,.4)', 'rgba(220,250,250,.22)', 120, 80),
-    'examen-dermatologia': ('#e7896b', '#c4634a', '#a24632', '#7a3326', '#a24632', '#f2a088', 'rgba(60,16,8,.35)', 'rgba(255,236,224,.3)', 110, 90),
-    'examen-obstetricia': ('#d97aa6', '#c2457f', '#a02e66', '#6e2a6b', '#a02e66', '#f29cc4', 'rgba(60,8,36,.35)', 'rgba(255,235,245,.16)', 110, 90),
 }
 
 
@@ -98,10 +125,7 @@ def css_portada(did):
     hi, c, c2, c3, open_c, dark, sombra, puntos, w, h = PAL[did]
     sel = '.folder[data-id="%s"]' % did
     url = 'url("data:image/svg+xml,%s") no-repeat right bottom/contain' % SVG[did]
-    if did in ('neurologia', 'nefrologia'):
-        before = 'background-image:radial-gradient(%s 1px,transparent 1.6px);background-size:12px 12px' % puntos
-    else:
-        before = 'background:repeating-radial-gradient(circle at 100%% 100%%,%s 0 1.2px,transparent 1.2px 11px)' % puntos
+    before = ('background-image:radial-gradient(%s 1px,transparent 1.6px);background-size:12px 12px' % puntos)
     return (
         '%s .swatch{background:radial-gradient(120%% 150%% at 100%% 0%%,%s 0%%,transparent 55%%),linear-gradient(135deg,%s 0%%,%s 50%%,%s 100%%)}\n'
         '%s .swatch::before{content:"";position:absolute;inset:0;%s}\n'
@@ -116,14 +140,14 @@ def css_portada(did):
 
 
 def estilo_portada():
-    return '<style data-s6bancos>\n' + ''.join(css_portada(t[0]) for t in TARJETAS) + '</style>\n'
+    return '<style data-s6bancos>\n' + ''.join(css_portada(t[0]) for t in TARJETAS) + CSS_TABS + '</style>\n'
 
 
 def tarjetas():
     out = []
     for tid, titulo, materia, cod, color, desc, carpeta in TARJETAS:
         temas = TEMAS[tid]
-        out.append('  {id:%s,titulo:%s,materia:%s,codigo:%s,color:%s,descripcion:%s,temas:%s,modos:%s,src:%s},' % (
+        out.append('  {id:%s,titulo:%s,materia:%s,codigo:%s,color:%s,descripcion:%s,temas:%s,modos:%s,src:%s,sinGuia:true},' % (
             json.dumps(tid, ensure_ascii=False), json.dumps(titulo, ensure_ascii=False),
             json.dumps(materia, ensure_ascii=False), json.dumps(cod, ensure_ascii=False),
             json.dumps(color), json.dumps(desc, ensure_ascii=False),
@@ -133,7 +157,7 @@ def tarjetas():
 
 
 def mat_bloque():
-    out = ['    {id:"%s",title:"%s",kind:"artifact",subject:"%s",fromSem:6,src:"s6/%s/index.html"},' % (
+    out = ['    {id:"%s",title:"%s",kind:"artifact",subject:"%s",fromSem:6,enMateria:true,src:"s6/%s/index.html"},' % (
         mid, titulo, materia, carpeta) for mid, titulo, materia, carpeta in MAT]
     return '    /*bancos:mat*/\n' + '\n'.join(out) + '\n    /*/bancos:mat*/\n'
 
@@ -154,6 +178,18 @@ def parchar_s6(s, ruta):
     s = re.sub(r'<style data-s6bancos>\n.*?</style>\n', '', s, flags=re.S)
     unico(s, '<header class="hero">', ruta)
     s = s.replace('<header class="hero">', estilo_portada() + '<header class="hero">', 1)
+    # pestañas del visor
+    s = s.replace(HTML_TABS, '')
+    ancla = '  <p class="vload" id="vload">'
+    unico(s, ancla, ruta)
+    s = s.replace(ancla, HTML_TABS + ancla, 1)
+    s = re.sub(r'/\*s6bancos:js\*/\n.*?/\*/s6bancos:js\*/\n', '', s, flags=re.S)
+    extra = {m: [{'id': c, 'titulo': 'Exámenes', 'src': c + '/index.html'}] for _, _, m, c in MAT}
+    unico(s, 'function ruta(){\n', ruta)
+    s = s.replace('function ruta(){\n', JS_TABS % json.dumps(extra, ensure_ascii=False) + 'function ruta(){\n', 1)
+    if RUTA_N not in s:
+        unico(s, RUTA_V, ruta)
+        s = s.replace(RUTA_V, RUTA_N, 1)
     return s
 
 
@@ -164,6 +200,12 @@ def parchar_mat(s, ruta, nota=True):
         fail('%s: la línea de simulador-casos-gastro en MAT aparece %d veces (debe ser 1)' % (ruta, len(m)))
     i = m[0].end()
     s = s[:i] + mat_bloque() + s[i:]
+    # material extra del semestre, dentro de su materia
+    for viejo, nuevo in EXTRA_REP:
+        nuevo = nuevo.replace('%s', '{6:%s}' % json.dumps(SIN_GUIA, ensure_ascii=False))
+        if nuevo not in s:
+            unico(s, viejo, ruta)
+            s = s.replace(viejo, nuevo, 1)
     # nota del 6º (SEMS)
     if NOTA_VIEJA in s:
         if s.count(NOTA_VIEJA) != 1:
@@ -198,8 +240,20 @@ def main():
         with open(ruta, encoding='utf-8') as f:
             escribir_si_cambia(ruta, parchar_mat(f.read(), ruta), cambios)
 
+    # página de cada materia sin guía
+    with open(os.path.join(HERE, 'materia.html'), encoding='utf-8') as f:
+        plantilla = f.read()
+    for tid, titulo, _, _, color, _, carpeta in TARJETAS:
+        pag = plantilla.replace('{{titulo}}', titulo).replace('{{color}}', color).replace('{{extra}}', 'examen-' + tid)
+        if ARTEFACTO:
+            pag = pag.replace('../../fonts/g973afc81ad.css', FUENTES_GOOGLE)
+        ruta = os.path.join(ROOT, 's6', carpeta, 'index.html')
+        if not os.path.isfile(ruta) or open(ruta, encoding='utf-8').read() != pag:
+            cambios.append((ruta, pag))
+
     # todo validado en memoria; ahora sí se escribe
     for ruta, nuevo in cambios:
+        os.makedirs(os.path.dirname(ruta), exist_ok=True)
         with open(ruta, 'w', encoding='utf-8', newline='') as f:
             f.write(nuevo)
     print('bancos: %d archivo(s) actualizado(s)%s' % (len(cambios), ' (ya estaban al día)' if not cambios else ''))

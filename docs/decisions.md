@@ -22,3 +22,4 @@
 - Las preguntas salen de exámenes reales: en el repo público van cifradas con la misma clave que AnKing (`site/s6/examenes/*.txt`). El texto, las explicaciones y las imágenes en claro viven en project-files/bancos, nunca en el repo.
 - Las fotos se recortan a la lesión o al trazo (sin caras ni nombres). Las preguntas sin clave se muestran, pero no se califican.
 - Edición de venta: quitar los bancos antes de armarla (contenido de terceros).
+- **Expediente = materia.** Exámenes, bancos, simuladores y demás van como material extra dentro de su materia, nunca como expediente aparte (Marcos, 22 dic 2026).

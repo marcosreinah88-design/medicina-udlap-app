@@ -30,8 +30,8 @@ SITE = os.path.abspath(sys.argv[3] if len(sys.argv) > 3 else os.path.join(HERE, 
 
 # id de materia, archivos fuente, nombre de materia (fallback), color, título de la página, carpeta de la página
 MATERIAS = [
-    ('neurologia', ['neurologia.json'], 'Neurología', '#3b4a9e', 'Neurología', 's6/neurologia'),
-    ('nefrologia', ['nefrologia.json'], 'Nefrología', '#0f7c86', 'Nefrología', 's6/nefrologia'),
+    ('neurologia', ['neurologia.json'], 'Neurología', '#3b4a9e', 'Exámenes de Neurología', 's6/examen-neurologia'),
+    ('nefrologia', ['nefrologia.json'], 'Nefrología', '#0f7c86', 'Exámenes de Nefrología', 's6/examen-nefrologia'),
     ('dermatologia', ['dermatologia.json'], 'Dermatología', '#b4533c', 'Exámenes de Dermatología', 's6/examen-dermatologia'),
     ('obstetricia', ['obstetricia.json', 'obstetricia-final.json'], 'Obstetricia', '#b0336f', 'Exámenes de Obstetricia', 's6/examen-obstetricia'),
 ]

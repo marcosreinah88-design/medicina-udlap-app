@@ -3276,6 +3276,7 @@ const ID={
   "esofago":"repaso","hepatobiliar":"repaso","duelo":"juego","quiz-hepatico":"quiz",
   "examen-gastro-dx-tx":"examen","examen-bloque-iii":"examen","examenes-por-articulo":"articulos","simulacros-bloque-iii":"simulacro",
   "simulador-casos-gastro":"simulador",
+  "banco-neurologia":"examen","banco-nefrologia":"examen","banco-dermatologia":"examen","banco-obstetricia":"examen",
   "bioetica":"tarjetas","campos-clinicos-i":"tarjetas","casos-clinicos-i":"tarjetas",
   "anki-ecosofia":"tarjetas","anki-examen-basicos":"tarjetas","anki-bioetica":"tarjetas","anki-campos-clinicos-i":"tarjetas",
   "anki-casos-clinicos-i":"tarjetas","anki-casos-clinicos-ii":"tarjetas","enarm":"tarjetas","anking":"tarjetas",
@@ -3471,10 +3472,10 @@ window.OtrosLib=(()=>{
     {id:"simulacros-bloque-iii",title:"Simulacros del Bloque III",kind:"artifact",subject:"Gastroenterología",fromSem:5,src:"s5/simulacros-bloque-iii/index.html"},
     {id:"simulador-casos-gastro",title:"Simulador de casos clínicos de Gastro",kind:"artifact",subject:"Gastroenterología",fromSem:5,src:"s5/simulador-casos-gastro/index.html"},
     /*bancos:mat*/
-    {id:"banco-neurologia",title:"Exámenes de Neurología",kind:"artifact",subject:"Neurología",fromSem:6,src:"s6/neurologia/index.html"},
-    {id:"banco-nefrologia",title:"Exámenes de Nefrología",kind:"artifact",subject:"Nefrología",fromSem:6,src:"s6/nefrologia/index.html"},
-    {id:"banco-dermatologia",title:"Exámenes de Dermatología",kind:"artifact",subject:"Dermatología",fromSem:6,src:"s6/examen-dermatologia/index.html"},
-    {id:"banco-obstetricia",title:"Exámenes de Obstetricia",kind:"artifact",subject:"Obstetricia",fromSem:6,src:"s6/examen-obstetricia/index.html"},
+    {id:"banco-neurologia",title:"Exámenes de Neurología",kind:"artifact",subject:"Neurología",fromSem:6,enMateria:true,src:"s6/examen-neurologia/index.html"},
+    {id:"banco-nefrologia",title:"Exámenes de Nefrología",kind:"artifact",subject:"Nefrología",fromSem:6,enMateria:true,src:"s6/examen-nefrologia/index.html"},
+    {id:"banco-dermatologia",title:"Exámenes de Dermatología",kind:"artifact",subject:"Dermatología",fromSem:6,enMateria:true,src:"s6/examen-dermatologia/index.html"},
+    {id:"banco-obstetricia",title:"Exámenes de Obstetricia",kind:"artifact",subject:"Obstetricia",fromSem:6,enMateria:true,src:"s6/examen-obstetricia/index.html"},
     /*/bancos:mat*/
   ].map(m=>({src:"x/"+m.id+"/index.html",...m,sec:"otros",builtin:true,href:"#mat-"+m.id,size:0,url:""}));
   const SEMNAME={1:"1er semestre",2:"2do semestre",3:"3er semestre",4:"4º semestre",5:"5º semestre",6:"6º semestre"};
@@ -3554,13 +3555,13 @@ window.OtrosLib=(()=>{
   /* al final de cada semestre: materiales de "Otros" cuya materia existe en ese semestre */
   /* materia del semestre n a la que pertenece un material (por nombre de materia o por especialidad) */
   const gKey=g=>spec({title:(g.area||"")+" "+g.title})[0];
-  function areaIn(it,n){const gs=G.filter(g=>String(g.sem)===String(n));const sub=norm(it.subject||"");
+  function areaIn(it,n){const gs=G.filter(g=>String(g.sem)===String(n)).concat(((/*bancos:extra*/{6:["Neurología", "Nefrología"]})[n]||[]).map(a=>({area:a,title:a})));const sub=norm(it.subject||"");
     let g=sub&&gs.find(g=>norm(g.area||"")===sub||norm(g.title)===sub);
     if(!g){const k=spec(it)[0];if(k!=="otro")g=gs.find(g=>gKey(g)===k)}
     return g?g.area||g.title:null}
   function forSem(n){
     const out=[];
-    for(const it of items)if(String(it.fromSem)!==String(n)){const a=areaIn(it,n);if(a)out.push({it,a})}
+    for(const it of items)if(it.enMateria/*bancos:extra*/||String(it.fromSem)!==String(n)){const a=areaIn(it,n);if(a)out.push({it,a})}
     const ctos=window.CtoLib&&CtoLib.items?(CtoLib.dedup||(x=>x))(CtoLib.items()):[];/*xmat*/
     for(const it of ctos){const a=areaIn(it,n);if(a)out.push({it:{...it,cto:true},a})}
     return out}

@@ -42,3 +42,7 @@
 ## 22 dic 2026 · Plan para hoy sin datos propios
 - El plan se calcula cada vez con lo que ya guarda la app; así no hay otra lista que sincronizar ni que se atrase. En la portada sustituye a la tira «Repaso de hoy».
 - La nieve parte de donde siempre ha estado (0 %) y baja hasta el pie de los volcanes (100 %); nunca se quita.
+
+## 22 dic 2026 · Las otras portadas usan los mismos datos que la Original
+- Racha, plan, última lección y % visto salen de `Progreso` y `Paisaje`, no de cuentas propias de cada portada. Los temas marcados a mano se suman a los subtemas vistos hoy.
+- La alarma del Monitor solo suena por algo real: examen en 3 días o menos, o el pendiente más urgente.

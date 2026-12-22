@@ -50,7 +50,7 @@ function placeSearch(id){if(!SEARCH)return;if(id==="original"){if(SEARCH.parentN
  SEARCH.classList.remove("an-r","an-v");SEARCH.setAttribute("slot","q-"+id);if(SEARCH.parentNode!==HOST)HOST.appendChild(SEARCH)}
 /* portadas con cielo: la barra va encima y el cielo llega hasta la hora del iPhone (como en la Original) */
 const SOBRE=["ascenso","cielo","hospital"];
-function franja(){const r=document.documentElement,h=CUR&&SOBRE.includes(CUR)&&$("#op-"+CUR+" .pt-cielo");r.classList.toggle("pt-alto",!!h&&r.classList.contains("pt-on")&&scrollY<h.offsetHeight-90&&location.hash.length<2)}
+function franja(){const r=document.documentElement,h=CUR&&SOBRE.includes(CUR)&&$("#op-"+CUR+" .pt-cielo");r.classList.toggle("pt-alto",!!h&&r.classList.contains("pt-on")&&scrollY<h.offsetHeight-90&&HOST.getBoundingClientRect().top+scrollY<2&&location.hash.length<2)}
 function apply(id,first){const root=document.documentElement;
  if(window.Paisaje)Paisaje.modo(id==="clasica");
  if(id==="original"||id==="clasica"){root.classList.remove("pt-on");id="original";HOST.hidden=true;CUR=null;placeSearch(id);franja();return}

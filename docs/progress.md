@@ -54,3 +54,8 @@
 
 ## 22 dic 2026 · Portada y actualización en el cel
 - [x] La versión nueva llega sola al cel (sw.js, pwa.js); barra de arriba sin cortes de 320 a 480 px; el cielo llega hasta la hora del iPhone.
+
+## 22 dic 2026 · Las otras portadas
+- [x] Ascenso con relieve real, Monitor, Constelaciones, Hospital en isla, Juego con camino y Metro con tablero que ya no corta palabras.
+- [x] Las 6 con «Seguir donde me quedé», «Plan para hoy» y % visto real; en inglés también.
+- [x] Revisadas de 320 a 1920 px, modo oscuro, Reducir movimiento y sin datos guardados.

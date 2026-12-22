@@ -3,6 +3,7 @@
 # Uso (en una carpeta de trabajo; pide numpy y Pillow):
 #   python3 relieve.py d && python3 luz.py A      → A-<escena>.webp (computadora)
 #   python3 relieve.py m && python3 luz.py M      → M-<escena>.webp (celular)
+#   python3 relieve.py s && python3 luz.py S      → S-<escena>.webp (portada «Ascenso al volcán», Popo de cerca; no usa -nieve)
 # Copiar los .webp a site/img/paisaje/. luz.py imprime dónde quedaron las cumbres (van en paisaje.src.js).
 import numpy as np, json
 from PIL import Image
@@ -75,4 +76,6 @@ if __name__=='__main__':
     import sys
     if sys.argv[1]=='m':
         ISH=2.3; render(1170,560,-4.9,10.1,1170/15*1.95,395,'M')
+    elif sys.argv[1]=='s':
+        ISH=1.6; render(1740,760,-12,9.5,1740/21.5*2.7,560,'S')
     else: render(1920,520,-17.6,12.8,1920/30.4*1.72,365,'A')

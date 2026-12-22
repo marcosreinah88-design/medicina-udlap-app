@@ -1,42 +1,41 @@
 <section class="op o1" id="op-ascenso" hidden>
-  <div class="a-hero" id="aHero">
+  <div class="a-hero pt-cielo" id="aHero">
     <canvas id="aCv" aria-label="El Popocatépetl con la ruta de la carrera: cada semestre es un campamento"></canvas>
-    <div class="a-vac" data-vacshow hidden>Refugio de vacaciones · 15 min al día</div>
     <div class="a-ov gut">
-      <div class="a-head">
-        <div class="a-tt">
-          <p class="a-kick">Repositorio de estudio de</p>
-          <h1 class="pt-name" data-two data-fit></h1>
-          <p class="a-motto"><em>Sapientiae dilectione augebitur nos</em><small>El amor a la sabiduría nos engrandecerá</small></p>
-          <span class="a-scene-tag" id="aTag"></span>
-        </div>
-        <button class="a-esc" id="aEsc" type="button" title="Cambiar el cielo"><img class="esc" alt="Escudo UDLAP"></button>
+      <div class="a-tt">
+        <p class="a-kick">Repositorio de estudio de</p>
+        <h1 class="pt-name" data-two data-fit></h1>
+        <button class="a-scene-tag" id="aTag" type="button" title="Cambiar el cielo"></button>
+        <div class="a-vac" data-vacshow hidden>Refugio de vacaciones · 15 min al día</div>
       </div>
       <div class="a-stage" id="aStage"></div>
       <div class="a-hud">
         <div class="a-g"><span class="a-altbar"><i id="aAltI"></i></span><div><small>Altitud</small><b id="aAlt">0 m</b><span id="aAltS"></span></div></div>
-        <div class="a-g"><svg class="a-ring" viewBox="0 0 70 70"><circle class="bgc" cx="35" cy="35" r="28"/><circle class="fgc" id="aRing" cx="35" cy="35" r="28" transform="rotate(-90 35 35)" stroke-dasharray="0 176"/></svg><div><small>Meta de hoy</small><b id="aGoal"></b><span id="aGoalS">Cada tema te sube 36 m</span><br><button type="button" id="aStep">+1 tema estudiado</button></div></div>
         <div class="a-g"><svg class="flame" viewBox="0 0 40 48"><path d="M20 47c10 0 17-7 17-16 0-11-10-14-10-28-6 4-9 10-9 15-2-2-4-4-4-8-5 5-8 12-8 21 0 9 6 16 14 16z" fill="#f26b21"/><path d="M20 47c5 0 9-4 9-9 0-6-5-8-6-15-4 3-5 7-5 10-1-1-2-3-2-5-3 3-4 6-4 10 0 5 3 9 8 9z" fill="#ffd166"/></svg><div><small>Racha</small><b><span data-count="{{STREAK}}">{{STREAK}}</span> días</b><span>récord {{BEST}}</span></div></div>
+        <div class="a-g"><svg class="a-ring" viewBox="0 0 70 70"><circle class="bgc" cx="35" cy="35" r="28"/><circle class="fgc" id="aRing" cx="35" cy="35" r="28" transform="rotate(-90 35 35)" stroke-dasharray="0 176"/></svg><div><small>Meta de hoy</small><b id="aGoal"></b><span id="aGoalS">36 m por tema</span></div><button type="button" id="aStep">+1 tema estudiado</button></div>
       </div>
     </div>
   </div>
   <div class="a-band gut"><div class="wrap">
-    <div><b data-count="6">6</b><span>semestres con guías</span></div>
+    <div><b data-count="{{SEMG}}">{{SEMG}}</b><span>semestres con guías</span></div>
     <div><b data-count="{{GUIAS}}">{{GUIAS}}</b><span>guías</span></div>
     <div><b data-count="{{TEMAS}}">{{TEMAS}}</b><span>temas</span></div>
-    <div><b>5/10</b><span>etapas de la carrera</span></div>
+    <div><b>{{STAGE}}/{{ETAPAS}}</b><span>etapas de la carrera</span></div>
   </div></div>
 
   <div class="gut a-sec"><div class="wrap">
-    <div class="a-h"><div><small>Bitácora de expedición</small><h2 id="aDate"></h2></div><p>Lo de hoy, de tu calendario. Toca un pendiente para abrirlo.</p></div>
+    <div class="a-h"><div><small>Bitácora de expedición</small><h2 id="aDate"></h2></div></div>
     <div class="a-bit">
-      <div class="a-card">
-        <div class="a-day" id="aDay"></div>
-        <ul class="a-pend" id="aPend"></ul>
-      </div>
-      <div class="a-card a-quote">
-        <p id="aQ"></p>
-        <div class="a-cd"><b data-count="0" id="aMip">0</b><span>días, más o menos, para que te pongas la bata de interno. Cada día cuenta.</span></div>
+      <div class="pt-hoy a-hoy" data-hoy="Ruta de hoy"></div>
+      <div class="a-lado">
+        <div class="a-card">
+          <div class="a-day" id="aDay"></div>
+          <ul class="a-pend" id="aPend"></ul>
+        </div>
+        <div class="a-card a-quote">
+          <p id="aQ"></p>
+          <div class="a-cd"><b data-count="0" id="aMip">0</b><span>días, más o menos, para que te pongas la bata de interno. Cada día cuenta.</span></div>
+        </div>
       </div>
     </div>
   </div></div>

@@ -20,9 +20,9 @@ const THUMB={
 const IDS=META.slice(2).map(m=>m.id);
 const curDesign=()=>{const v=rd(LSD);return IDS.includes(v)||v==="clasica"?v:"original"};
 let HOST=null,stage=null,SEARCH=null,SEARCH_HOME=null,builtSig={};
-const sig=()=>[rd("carrera-calendario")||"",srsDays()[TD]||0,dayFromHub().map(x=>x[1]).join("|"),nameGet(),crownOn(),HSA].join("¶");
-function tpl(h){const st=streakCalc(),pct=Math.round((NOWI+1)/S.length*100);
- const R={STREAK:st.n,BEST:st.best,TEMAS:TOT.t,GUIAS:TOT.g,XP:M.xp.toLocaleString("es-MX"),SEM:S[NOWI].o,SEMN:typeof S[NOWI].n==="number"?S[NOWI].n:NOWI+1,PCT:pct,STAGE:NOWI+1,SEMG:TOT.s};
+const sig=()=>[rd("carrera-calendario")||"",srsDays()[TD]||0,dayFromHub().map(x=>x[1]).join("|"),rd("carrera-vistos")||"",rd("carrera-ultimo")||"",nameGet(),crownOn(),HSA].join("¶");
+function tpl(h){const st=streakCalc(),pct=semP(S[NOWI]);
+ const R={STREAK:st.n,BEST:st.best,TEMAS:TOT.t,GUIAS:TOT.g,XP:M.xp.toLocaleString("es-MX"),SEM:S[NOWI].o,SEMN:typeof S[NOWI].n==="number"?S[NOWI].n:NOWI+1,PCT:pct,STAGE:NOWI+1,SEMG:TOT.s,ETAPAS:S.length};
  return h.replace(/\{\{(\w+)\}\}/g,(m,k)=>k in R?R[k]:m)}
 let io=null;
 function build(id){const D=DEF[id];if(!D)return;clearCache();DAY=dayFromHub();PEND=pendList();LOGROS=mkLogros();
@@ -34,7 +34,7 @@ function build(id){const D=DEF[id];if(!D)return;clearCache();DAY=dayFromHub();PE
  const si=(f,t)=>window.setInterval(()=>{if(GEN[id]===g)f()},t);
  const ael=(ev,f,o)=>window.addEventListener(ev,e=>{if(GEN[id]===g)f(e)},o);
  BUILD={id,g};try{D.run(si,ael)}catch(e){console.error("portada",id,e)}BUILD=null;
- fillName(sec);builtSig[id]=sig()}
+ fillName(sec);hoyFill(sec);builtSig[id]=sig()}
 function show(id){const o=OPS.find(x=>x.id===id);CUR=id;
  $$(".op").forEach(s=>s.hidden=s.id!=="op-"+id);
  const sec=$("#op-"+id);if(!sec)return;
@@ -43,14 +43,20 @@ function show(id){const o=OPS.find(x=>x.id===id);CUR=id;
  setVac(VAC,true);
  if(o&&o.show)try{o.show()}catch(e){console.error(e)}
  if(RM&&o&&o.tick)requestAnimationFrame(()=>o.tick(0));
- requestAnimationFrame(()=>$$(".pt-name[data-fit]",sec).forEach(e=>fit(e,1)))}
+ requestAnimationFrame(()=>$$(".pt-name[data-fit]",sec).forEach(e=>fit(e,1)));
+ /* al llegar las letras cambian los anchos: vuelve a acomodar el nombre y, sin animación, redibuja */
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(CUR!==id)return;$$(".pt-name[data-fit]",sec).forEach(e=>fit(e,1));if(RM&&o&&o.tick)requestAnimationFrame(()=>o.tick(0))})}
 function placeSearch(id){if(!SEARCH)return;if(id==="original"){if(SEARCH.parentNode===HOST){SEARCH.removeAttribute("slot");SEARCH_HOME[0].insertBefore(SEARCH,SEARCH_HOME[1])}return}
  SEARCH.classList.remove("an-r","an-v");SEARCH.setAttribute("slot","q-"+id);if(SEARCH.parentNode!==HOST)HOST.appendChild(SEARCH)}
+/* portadas con cielo: la barra va encima y el cielo llega hasta la hora del iPhone (como en la Original) */
+const SOBRE=["ascenso","cielo","hospital"];
+function franja(){const r=document.documentElement,h=CUR&&SOBRE.includes(CUR)&&$("#op-"+CUR+" .pt-cielo");r.classList.toggle("pt-alto",!!h&&r.classList.contains("pt-on")&&scrollY<h.offsetHeight-90&&HOST.getBoundingClientRect().top+scrollY<2&&location.hash.length<2)}
 function apply(id,first){const root=document.documentElement;
  if(window.Paisaje)Paisaje.modo(id==="clasica");
- if(id==="original"||id==="clasica"){root.classList.remove("pt-on");id="original";HOST.hidden=true;CUR=null;placeSearch(id);return}
+ if(id==="original"||id==="clasica"){root.classList.remove("pt-on");id="original";HOST.hidden=true;CUR=null;placeSearch(id);franja();return}
  if(!$("#op-"+id)||builtSig[id]!==sig())build(id);
- root.classList.add("pt-on");HOST.hidden=false;placeSearch(id);show(id);
+ root.classList.add("pt-on");root.dataset.pt=id;HOST.hidden=false;placeSearch(id);
+ $(".pt-root").classList.toggle("sobre",SOBRE.includes(id));$(".pt-bar").dataset.tono=id;show(id);franja();
  if(!first)window.scrollTo(0,0)}
 function themeLbl(){const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;const b=$("#ptTheme");if(b){b.innerHTML=ic(dk?"sun":"moon")+`<span>${dk?"Modo claro":"Modo oscuro"}</span>`}
  if(r.dataset.theme)HOST.setAttribute("data-theme",r.dataset.theme);else HOST.removeAttribute("data-theme")}
@@ -99,8 +105,9 @@ function init(){
  HOST=document.createElement("div");HOST.id="ptAlt";HOST.hidden=true;hero.parentNode.insertBefore(HOST,hero);
  SR=HOST.attachShadow({mode:"open"});
  SR.innerHTML=`<style>${CORECSS}</style><div class="pt-root"><div class="pt-bar gut"><span class="pt-bt"><img class="esc" alt="">Carrera de Medicina</span><button type="button" data-vac aria-pressed="false" title="Modo vacaciones">${ic("palm")}<span>Vacaciones</span></button><button type="button" id="ptTheme"></button><button type="button" data-open="aj" title="Configuración">${ic("gear")}<span>Configuración</span></button></div><div class="pt-stage"></div></div><canvas id="confetti" aria-hidden="true"></canvas>`;
- stage=$(".pt-stage");fillCommon($(".pt-bar"));
+ stage=$(".pt-stage");if(window.I18n&&I18n.sombra){I18n.sombra(SR);window.addEventListener("idioma",()=>{const o=OPS.find(x=>x.id===CUR);if(RM&&o&&o.tick)o.tick(0)})}fillCommon($(".pt-bar"));
  SR.addEventListener("click",e=>{
+  const hy=e.target.closest("[data-ir]");if(hy){hoyIr(hy);return}
   const gg=e.target.closest("[data-guia]");if(gg){openGuia(gg.dataset.guia);return}
   const s=e.target.closest("[data-sem]");if(s){openSem(s.dataset.sem);return}
   const o=e.target.closest("[data-open]");if(o){openMsg(o.dataset.open);return}
@@ -111,6 +118,8 @@ function init(){
  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",themeLbl);themeLbl();
  {const back=()=>{if(location.hash.length<2&&CUR&&builtSig[CUR]!==sig())apply(CUR,true)};window.addEventListener("hashchange",back);window.addEventListener("popstate",back)}
  window.addEventListener("resize",()=>{const o=OPS.find(x=>x.id===CUR);if(RM&&o&&o.tick)o.tick(0);if(CUR)$$(".pt-name[data-fit]").forEach(e=>fit(e,1));const h=document.querySelector("header.hero h1");if(h&&h.style.overflowWrap)fit(h,1)});
+ window.addEventListener("scroll",franja,{passive:true});["hashchange","popstate","resize"].forEach(v=>window.addEventListener(v,()=>setTimeout(franja,60)));
+ {const h=()=>{if(CUR)hoyFill($("#op-"+CUR))};window.addEventListener("carrera-repaso-listo",h);if(document.readyState!=="complete")window.addEventListener("load",h)}
  ajustes();applyName();
  apply(curDesign(),true);
  window.addEventListener("storage",e=>{if(e.key===LSD)apply(curDesign(),true);if(e.key==="carrera-nombre"||e.key==="carrera-corona")applyName()});

@@ -70,6 +70,9 @@
   }
   /* subtemas vistos por semestre, para los anillos de la portada */
   function porSemestre(){const o={};for(const r of seen().rows){if(r.x)continue;const s=o[r.g.sem]||(o[r.g.sem]={v:0,n:0});s.v+=r.v;s.n+=r.n}return o}
+  /* subtemas vistos por guía {id:{v,n}} y días con actividad, para las portadas */
+  function porGuia(){const o={};for(const r of seen().rows)if(!r.x)o[r.g.id]={v:r.v,n:r.n};return o}
+  function dias(){const A=activity();return Object.keys(A).filter(k=>busy(A[k]))}
   const MATX={signos:"Signos vitales",triage:"Triage"};
   function scores(){
     const out={};
@@ -328,6 +331,6 @@
   addEventListener("storage",ev=>{if(ev.key&&!/^(carrera-|examen-gastro|sim-gastro)/.test(ev.key))return;homeSoon();if(ready&&!$("#progreso").hidden){clearTimeout(drawT);drawT=setTimeout(draw,200)}});
   let drawT=0;
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){home();draw()}});
-  window.Progreso={open,close,porSemestre,vistos:()=>J("carrera-vistos",{})||{},refresh:()=>{home();draw()},exams,streak:()=>streak(activity())};
+  window.Progreso={open,close,porSemestre,porGuia,dias,vistos:()=>J("carrera-vistos",{})||{},refresh:()=>{home();draw()},exams,streak:()=>streak(activity())};
   if(document.readyState==="loading")addEventListener("DOMContentLoaded",boot);else boot();
 })();

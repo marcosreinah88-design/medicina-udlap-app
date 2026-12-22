@@ -140,6 +140,8 @@ var lang=leerIdioma();
 function identidad(s){return s}
 var dict={},T=identidad,dictListo=false;
 var ORIG_T=new WeakMap(),ORIG_A=new WeakMap(),titRec=null;
+// Shadow roots que también se traducen (portadas alternativas): I18n.sombra(raíz)
+var SOMBRAS=[],OBS={childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATRIBUTOS_OBS};
 var ENGANCHADOS=new WeakSet(),CTX=[],MAIN=null;
 
 function fijarDict(d){dict=d||{};T=Object.keys(dict).length?crearT(dict):identidad;dictListo=true}
@@ -211,7 +213,7 @@ function procesar(raiz){
   if(!raiz||!enAlcance(raiz))return;
   if(raiz.nodeType===3){tratarTexto(raiz);return}
   if(raiz.nodeType===1)tratarEl(raiz);
-  else if(raiz.nodeType!==9)return;
+  else if(raiz.nodeType!==9&&raiz.nodeType!==11)return;
   var w=(raiz.ownerDocument||raiz).createTreeWalker(raiz,MOSTRAR,{acceptNode:aceptar});
   for(var n=w.nextNode();n;n=w.nextNode()){
     if(n.nodeType===3)tratarTexto(n);else tratarEl(n);
@@ -284,7 +286,7 @@ Ctx.prototype.vaciar=function(){
     if(r.type==='childList'){
       for(var j=0;j<r.addedNodes.length;j++){
         var nd=r.addedNodes[j];
-        if(body&&body.contains(nd)&&enAlcance(nd))procesar(nd);
+        if(body&&(body.contains(nd)||nd.isConnected&&nd.getRootNode()!==D)&&enAlcance(nd))procesar(nd);
         engancharFrames(nd);
       }
     }else if(r.type==='characterData'){
@@ -304,13 +306,15 @@ Ctx.prototype.procesarTodo=function(){
     return;
   }
   if(d.body)procesar(d.body);
+  SOMBRAS.forEach(procesar);
   tratarTitulo();
 };
 Ctx.prototype.activar=function(){
   if(!this.doc.documentElement)return;
   if(!this.activo){
     this.activo=true;
-    this.mo.observe(this.doc.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATRIBUTOS_OBS});
+    this.mo.observe(this.doc.documentElement,OBS);
+    if(!this.frame)for(var i=0;i<SOMBRAS.length;i++)this.mo.observe(SOMBRAS[i],OBS);
   }
   this.procesarTodo();
 };
@@ -321,7 +325,7 @@ Ctx.prototype.desactivar=function(){
   if(this.raf&&this.win)this.win.cancelAnimationFrame(this.raf);
   this.raf=0;this.cola=[];
   if(this.doc.documentElement)restaurarArbol(this.doc.documentElement);
-  if(!this.frame)restaurarTitulo();
+  if(!this.frame){SOMBRAS.forEach(restaurarArbol);restaurarTitulo()}
 };
 
 function pintar(){
@@ -390,6 +394,7 @@ function set(l){
 G.I18n={
   get:function(){return lang},
   set:set,
+  sombra:function(r){if(SOMBRAS.indexOf(r)>=0)return;SOMBRAS.push(r);if(MAIN&&MAIN.activo){MAIN.mo.observe(r,OBS);procesar(r)}},
   t:function(s){return lang==='en'?T(String(s)):String(s)}
 };
 

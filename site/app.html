@@ -1168,7 +1168,7 @@ const SEMS=[
   {n:3,name:"Tercer semestre",note:"Bases: farmacología general y anatomía del aparato digestivo."},
   {n:4,name:"Cuarto semestre",note:"Hematología, farmacología II, inmunología, simulación IV, nutrición y principios de cirugía."},
   {n:5,name:"Quinto semestre",note:"Clínicas: cirugía, gastro, imagen, oftalmo, otorrino y psiquiatría."},
-  {n:6,name:"Sexto semestre",note:"Infectología, Salud Pública, Dermatología y Obstetricia: agentes, LCR, tratamientos, bioestadística, epidemiología, APS, lesiones de la piel y embarazo."},{n:7,name:"Séptimo semestre",note:"Cardiología: insuficiencia cardiaca y choque, válvulas, endocarditis, pericardio, hipertensión, aorta, TEP y bloqueos AV."},{n:8},
+  {n:6,name:"Sexto semestre",note:"Infectología, Salud Pública, Dermatología, Obstetricia, Neurología y Nefrología: agentes, LCR, tratamientos, bioestadística, epidemiología, APS, lesiones de la piel y embarazo."},{n:7,name:"Séptimo semestre",note:"Cardiología: insuficiencia cardiaca y choque, válvulas, endocarditis, pericardio, hipertensión, aorta, TEP y bloqueos AV."},{n:8},
   {n:"int",label:"Internado"},{n:"ss",label:"Servicio social"}
 ];
 const G=[
@@ -3483,6 +3483,12 @@ window.OtrosLib=(()=>{
     {id:"examenes-por-articulo",title:"Exámenes por artículo del Bloque III",kind:"artifact",subject:"Gastroenterología",fromSem:5,src:"s5/examenes-por-articulo/index.html"},
     {id:"simulacros-bloque-iii",title:"Simulacros del Bloque III",kind:"artifact",subject:"Gastroenterología",fromSem:5,src:"s5/simulacros-bloque-iii/index.html"},
     {id:"simulador-casos-gastro",title:"Simulador de casos clínicos de Gastro",kind:"artifact",subject:"Gastroenterología",fromSem:5,src:"s5/simulador-casos-gastro/index.html"},
+    /*bancos:mat*/
+    {id:"banco-neurologia",title:"Exámenes de Neurología",kind:"artifact",subject:"Neurología",fromSem:6,src:"s6/neurologia/index.html"},
+    {id:"banco-nefrologia",title:"Exámenes de Nefrología",kind:"artifact",subject:"Nefrología",fromSem:6,src:"s6/nefrologia/index.html"},
+    {id:"banco-dermatologia",title:"Exámenes de Dermatología",kind:"artifact",subject:"Dermatología",fromSem:6,src:"s6/examen-dermatologia/index.html"},
+    {id:"banco-obstetricia",title:"Exámenes de Obstetricia",kind:"artifact",subject:"Obstetricia",fromSem:6,src:"s6/examen-obstetricia/index.html"},
+    /*/bancos:mat*/
   ].map(m=>({src:"x/"+m.id+"/index.html",...m,sec:"otros",builtin:true,href:"#mat-"+m.id,size:0,url:""}));
   const SEMNAME={1:"1er semestre",2:"2do semestre",3:"3er semestre",4:"4º semestre",5:"5º semestre",6:"6º semestre"};
   let items=[],canDel=()=>false,onDel=null,filter="all",q="",lastY=0;

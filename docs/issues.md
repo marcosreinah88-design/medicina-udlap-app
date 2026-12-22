@@ -5,3 +5,4 @@
 - 2026-12-11 · Reviewer: sin validar min/max un valor imposible (plaquetas negativas) daba interpretación clínica. Arreglado en evaluar.js.
 - 2026-12-11 · Un worker (gastro/cirugía) terminó sin reporte; su archivo sí estaba completo. Verificar siempre el archivo, no solo el reporte.
 - 2026-12-11 · Revisión grill: el hallazgo de sync «sin espacio» se reportó como borrado en los dos aparatos; al reproducirlo, lo que pasa es que un cambio del otro aparato se revierte (y en un orden de llaves raro, se borra). Lección: reproducir con prueba antes de fijar la severidad.
+- 2026-12-22 · Al revolver un examen, las preguntas que dicen «el caso anterior» o «el mismo de la 5» pierden su contexto. Lección: reescribirlas completas en `extras.txt` (Q) antes de armar el banco.

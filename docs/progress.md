@@ -29,3 +29,8 @@
 - [x] `tools-i18n/`: extractor de textos (4,383), 9 lotes traducidos por 9 workers Haiku en paralelo + 1 worker Haiku armó el motor (`i18n.src.js`, `build.py`, `patch_i18n.py`, `test.js`). 3,694 pares en `en.tsv`.
 - [x] Botón ES / EN arriba y sección en Configuración; recuerda la elección; vuelve a español sin recargar.
 - [x] Nombres de materias y guías en inglés (98 nuevos, 51 frases corregidas) y letras del calendario (M T W T F S S).
+
+## 22 dic 2026 · Exámenes interactivos de 6º (Neurología, Nefrología, Dermatología, Obstetricia)
+- [x] `tools-bancos/`: página de exámenes (`examen.js`/`examen.css`, worker Haiku), `build.py` (cifra los bancos con la clave de AnKing) y `patch_bancos.py` (tarjetas en 6º y Otros materiales). 353 preguntas: 89 de Neuro, 31 de Nefro, 64 de Derma y 169 de Obste.
+- [x] Neurología y Nefrología entran a «Pase de visita» solo con su banco de exámenes.
+- [ ] Pendiente: guía de Neurología con los apuntes de Marcos (bóveda CASA) y la de Nefrología.

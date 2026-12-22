@@ -921,7 +921,7 @@ footer p{margin:0;max-width:70ch}
 </div>
 <script>/* se quita sola: al terminar de cargar la página, o 2 s después de tener el contenido, lo que pase primero */(function(){var c=document.getElementById("carga");if(!c)return;var ya=0;function quitar(){if(ya)return;ya=1;c.classList.add("fuera");setTimeout(function(){c.remove();var s=document.getElementById("cargaCss");if(s)s.remove()},480)}if(document.readyState==="complete")quitar();else{addEventListener("load",quitar);document.addEventListener("DOMContentLoaded",function(){setTimeout(quitar,2000)})}setTimeout(quitar,12000)})()</script>
 <!--/carga-->
-<header class="hero gut"><!--paisaje-capa--><div class="pj-cap" id="pjCap" aria-hidden="true"><div class="pj-cielo"><i class="d"></i><i class="a"></i><i class="t"></i><i class="n"></i></div><div class="pj-tierra"><i class="d"></i><i class="a"></i><i class="t"></i><i class="n"></i></div><canvas id="pjCv"></canvas><span class="pj-pico" id="pjPopo">Popocatépetl<small>5,393 m</small></span><span class="pj-pico" id="pjIzta">Iztaccíhuatl<small>5,230 m</small></span></div><!--/paisaje-capa-->  <div class="sky" aria-hidden="true"><i class="sky-dawn"></i><i class="sky-dusk"></i><i class="sky-night"></i><svg class="sky-stars" id="skyStars"></svg></div>
+<header class="hero gut"><!--paisaje-capa--><div class="pj-cap" id="pjCap" aria-hidden="true"><div class="pj-cielo"><i class="d"></i><i class="a"></i><i class="t"></i><i class="n"></i></div><div class="pj-tierra"><i class="d"></i><i class="a"></i><i class="t"></i><i class="n"></i><i class="pj-nieve" hidden></i></div><canvas id="pjCv"></canvas><span class="pj-pico" id="pjPopo">Popocatépetl<small>5,393 m</small></span><span class="pj-pico" id="pjIzta">Iztaccíhuatl<small>5,230 m</small></span></div><!--/paisaje-capa-->  <div class="sky" aria-hidden="true"><i class="sky-dawn"></i><i class="sky-dusk"></i><i class="sky-night"></i><svg class="sky-stars" id="skyStars"></svg></div>
   <div class="topbtns">
   <a class="theme calbtn" id="calBtn" href="#calendario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendario</span><b class="cbadge" id="calBadge" hidden></b></a>
   <a class="theme" id="grBtn" href="#calificaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Calificaciones</span></a>
@@ -2702,7 +2702,7 @@ const Cal=(()=>{
     else{k1.className="ch-k";k1.innerHTML=`<b>–</b><span><small>Próximo examen</small><em>Sin exámenes</em></span>`}
     const sd=(days[t]||[]).filter(x=>x.kind!=="exam"&&x.kind!=="pend"),dn=sd.filter(x=>state.done[x.key]).length,k2=$("#chK2");
     k2.className="ch-k"+(sd.length&&dn===sd.length?" ok":"");
-    k2.innerHTML=`<b>${sd.length?(dn===sd.length?"✓":sd.length-dn):"0"}</b><span><small>Por estudiar hoy</small><em>${sd.length?dn+" de "+sd.length+" hechos":"Día libre de estudio"}</em></span>`;
+    k2.innerHTML=`<b>${sd.length?(dn===sd.length?"✓":sd.length-dn):"0"}</b><span><small>Por estudiar hoy</small><em>${sd.length?dn+" de "+sd.length+" hechos":"Nada programado"}</em></span>`;
     const op=state.tasks.filter(p=>!p.done),late=op.filter(p=>p.due&&p.due<t).length,urg=op.filter(p=>p.flag==="urgente").length,k3=$("#chK3");
     k3.className="ch-k"+(late?" hot":op.length?"":" ok");
     k3.innerHTML=`<b>${op.length||"✓"}</b><span><small>Pendientes</small><em>${late?late+(late===1?" atrasado":" atrasados"):urg?urg+(urg===1?" urgente":" urgentes"):op.length?"Sin atrasos":"Nada pendiente"}</em></span>`;
@@ -3748,6 +3748,11 @@ html.pj .hero:not(.dawn):not(.dusk):not(.night) .pj-tierra .d,html.pj .hero.dawn
 html.pj .hero.dawn .pj-tierra .a{background-image:url(img/paisaje/A-dawn.webp)}
 html.pj .hero.dusk .pj-tierra .t{background-image:url(img/paisaje/A-dusk.webp)}
 html.pj .hero.night .pj-tierra .n{background-image:url(img/paisaje/A-night.webp)}
+/* nieve de avance: se descubre desde la cumbre (máscara en paisaje.js) */
+html.pj .pj-tierra .pj-nieve{opacity:1;background-image:url(img/paisaje/A-day-nieve.webp)}.pj-tierra .pj-nieve[hidden]{display:none}
+html.pj .hero.dawn .pj-tierra .pj-nieve{background-image:url(img/paisaje/A-dawn-nieve.webp)}
+html.pj .hero.dusk .pj-tierra .pj-nieve{background-image:url(img/paisaje/A-dusk-nieve.webp)}
+html.pj .hero.night .pj-tierra .pj-nieve{background-image:url(img/paisaje/A-night-nieve.webp)}
 .pj-cap canvas{position:absolute;inset:0;width:100%;height:100%}
 .pj-pico{position:absolute;bottom:14px;transform:translateX(-50%);text-align:center;font:700 .86rem/1.2 var(--f-display);color:#f3f8f5;text-shadow:0 1px 8px rgba(0,0,0,.8);white-space:nowrap}
 .pj-pico small{display:block;font-weight:500;font-size:.8rem;opacity:.9}
@@ -3778,6 +3783,10 @@ html.pj .hero .resume{display:none}
   html.pj .hero h1{font-size:min(12.6vw,76px)}
   html.pj .pj-cap .luna{left:auto;right:18px;top:74px;width:40px;height:40px}
   .pj-tierra .d{background-image:url(img/paisaje/M-day.webp)}
+  html.pj .pj-tierra .pj-nieve{background-image:url(img/paisaje/M-day-nieve.webp)}
+  html.pj .hero.dawn .pj-tierra .pj-nieve{background-image:url(img/paisaje/M-dawn-nieve.webp)}
+  html.pj .hero.dusk .pj-tierra .pj-nieve{background-image:url(img/paisaje/M-dusk-nieve.webp)}
+  html.pj .hero.night .pj-tierra .pj-nieve{background-image:url(img/paisaje/M-night-nieve.webp)}
   html.pj .hero.dawn .pj-tierra .a{background-image:url(img/paisaje/M-dawn.webp)}
   html.pj .hero.dusk .pj-tierra .t{background-image:url(img/paisaje/M-dusk.webp)}
   html.pj .hero.night .pj-tierra .n{background-image:url(img/paisaje/M-night.webp)}
@@ -3798,6 +3807,26 @@ html:not(.pj) .pj-tierra i{background-image:none!important}
 .pj-ata{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .pj-ata a,.pj-ata button{flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--green-3) 7%,var(--paper));color:var(--ink);font:700 .92rem var(--f-display);text-decoration:none;cursor:pointer}
 .pj-ata a:hover,.pj-ata button:hover{border-color:var(--orange)}
+.pj-muertos .pj-pico{bottom:38px}
+/* ===== plan para hoy ===== */
+.pj-plan{margin:0 0 10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.pj-plan[hidden]{display:none}
+.pj-ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 18px 7px}
+.pj-ph h3{margin:0;font:800 1.08rem/1.2 var(--f-display);color:var(--ink)}.pj-ph span{font:600 .86rem var(--f-display);color:var(--muted)}
+.pj-plan ol{list-style:none;margin:0;padding:0 0 5px}
+.pj-plan li+li{border-top:1px solid var(--line);margin:0 18px}.pj-plan li:first-child{margin:0 18px}
+.pj-plan button{display:flex;align-items:center;gap:13px;width:100%;min-height:54px;padding:8px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pj-plan button>span:not(.sr){flex:1;min-width:0}
+.pj-plan strong{display:block;font-weight:700;font-size:.98rem;line-height:1.3;overflow-wrap:anywhere}.pj-plan small{display:block;margin-top:1px;font-size:.84rem;line-height:1.3;color:var(--muted)}
+.pj-plan button>i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink) 38%,transparent);display:grid;place-items:center}
+.pj-plan svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.pj-plan i svg{width:16px;height:16px;stroke:#fff;stroke-width:3}
+.pj-plan .f{flex:none;width:18px;height:18px;color:var(--muted)}
+.pj-plan li.ok button>i{background:#0a7a55;border-color:#0a7a55}.pj-plan li.ok strong{font-weight:500;color:var(--muted)}
+.pj-plan button:hover strong{text-decoration:underline;text-underline-offset:3px}.pj-plan button:focus-visible{outline:3px solid var(--orange);outline-offset:-2px;border-radius:8px}
+.pj-plan .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pj-cp #rpStrip{display:none}
+.pj-cumbre{margin:0 0 10px;padding:12px 18px;border-radius:14px;background:#f26b21;color:#1c0d03;font-size:.98rem}
+@media(max-width:560px){.pj-ph{padding:12px 14px 6px}.pj-plan li,.pj-plan li+li,.pj-plan li:first-child{margin:0 14px}}
 /* ===== anillos de avance (subtemas vistos) en la línea de semestres ===== */
 .tnode.pj-an .dot{outline:0;box-shadow:none;position:relative;margin:5px}
 .tnode .dot .pj-r{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);transform:rotate(-90deg);pointer-events:none;overflow:visible}

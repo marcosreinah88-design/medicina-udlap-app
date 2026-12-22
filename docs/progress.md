@@ -47,3 +47,7 @@
 - [x] `tools-paisaje/`: portada Original nueva; la anterior queda como «Clásica» en Configuración.
 - [x] «Hoy de un vistazo» con «Seguir donde me quedé», atajos, anillos por semestre y pantalla de carga con el trazo que se vuelve volcán.
 - [x] Firmado, PR y artefacto.
+
+## 22 dic 2026 · Racha, plan para hoy, nieve y temporadas
+- [x] Racha con las últimas 12 semanas, Plan para hoy, nieve por avance del semestre con erupción al completarlo, temporadas.
+- [x] «Seguir donde me quedé» llega al subtema en las 38 guías (`tools-dev/test-seguir.js`: 266 subtemas).

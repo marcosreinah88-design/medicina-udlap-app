@@ -38,3 +38,7 @@
 - Marcos la eligió entre 3 (las otras: trazos de ECG y volcán con corazón, en project-files/portada-propuestas). La anterior no se borra: es la opción «Clásica».
 - El relieve se calcula aparte y se guarda como imagen (8 archivos, menos de 300 KB en total): dibujarlo en el cel cada vez gastaría batería.
 - «Seguir donde me quedé» va por la llave del subtema y no por el buscador, porque títulos como «Tratamiento» se repiten entre temas.
+
+## 22 dic 2026 · Plan para hoy sin datos propios
+- El plan se calcula cada vez con lo que ya guarda la app; así no hay otra lista que sincronizar ni que se atrase. En la portada sustituye a la tira «Repaso de hoy».
+- La nieve parte de donde siempre ha estado (0 %) y baja hasta el pie de los volcanes (100 %); nunca se quita.

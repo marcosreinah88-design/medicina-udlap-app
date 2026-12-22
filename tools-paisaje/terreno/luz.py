@@ -12,6 +12,8 @@ popo=x<(4.2 if N=='A' else 2.9)
 line=np.where(popo,1.72,1.55)
 snow=sm(-.10,.10,h-line+(nz-.47)*1.1-slope*.55*(popo*.35+.4))
 tree=sm(.12,-.12,h-.98+(nz-.47)*.7)
+# nieve de avance: capa aparte que baja casi hasta el bosque; la portada la va descubriendo desde la cumbre
+nieve=sm(-.10,.22,h-line+1.12+(nz-.47)*1.2-slope*.55*(popo*.35+.4))*(1-sm(-5,-9,z))
 texture=fbm(x*9,z*9,3)
 S={ # luz dir, color luz, ambiente, roca, bosque, nieve, bruma, fuerza bruma
 'day':((-.62,.5,-.6),'#f3ead6','#5f8a80','#4a5c52','#0b3a2a','#eef4f0','#3f8069',.55),
@@ -31,11 +33,13 @@ for k,(L,lc,am,ro,fo,sn,fg,fs) in S.items():
     col=col*(1-f)+C(fg)*f
     a=m.astype('f4')
     near=sm(-7,-20,z)[...,None];col=col*(1-.45*near)
-    im=np.dstack([np.clip(col,0,1),a])
-    im[...,:3]*=a[...,None]
-    im=(im[0::2,0::2]+im[1::2,0::2]+im[0::2,1::2]+im[1::2,1::2])/4
-    im[...,:3]/=np.maximum(im[...,3:],1e-3)
-    Image.fromarray((np.clip(im,0,1)*255).astype('u1'),'RGBA').save(f'{N}-{k}.webp',quality=82,method=4)
+    alb=C(sn)*np.ones_like(alb);cn=alb*(C(am)*.85+C(lc)*dif[...,None]*1.05)*np.array([.80,.82,.83]);cn=cn*(.93+.14*texture[...,None])*(1-f*.55)+C(fg)*f*.55
+    for suf,c,al in (('',col,a),('-nieve',cn,a*nieve)):
+        im=np.dstack([np.clip(c,0,1),al])
+        im[...,:3]*=al[...,None]
+        im=(im[0::2,0::2]+im[1::2,0::2]+im[0::2,1::2]+im[1::2,1::2])/4
+        im[...,:3]/=np.maximum(im[...,3:],1e-3)
+        Image.fromarray((np.clip(im,0,1)*255).astype('u1'),'RGBA').save(f'{N}-{k}{suf}.webp',quality=82 if not suf else 74,method=4)
 top=np.where(m.any(0),m.argmax(0),m.shape[0])/2
 np.save(N+'-top.npy',top)
 

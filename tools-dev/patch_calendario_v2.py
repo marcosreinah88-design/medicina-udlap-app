@@ -130,7 +130,7 @@ HERO_JS=r'''
     else{k1.className="ch-k";k1.innerHTML=`<b>–</b><span><small>Próximo examen</small><em>Sin exámenes</em></span>`}
     const sd=(days[t]||[]).filter(x=>x.kind!=="exam"&&x.kind!=="pend"),dn=sd.filter(x=>state.done[x.key]).length,k2=$("#chK2");
     k2.className="ch-k"+(sd.length&&dn===sd.length?" ok":"");
-    k2.innerHTML=`<b>${sd.length?(dn===sd.length?"✓":sd.length-dn):"0"}</b><span><small>Por estudiar hoy</small><em>${sd.length?dn+" de "+sd.length+" hechos":"Día libre de estudio"}</em></span>`;
+    k2.innerHTML=`<b>${sd.length?(dn===sd.length?"✓":sd.length-dn):"0"}</b><span><small>Por estudiar hoy</small><em>${sd.length?dn+" de "+sd.length+" hechos":"Nada programado"}</em></span>`;
     const op=state.tasks.filter(p=>!p.done),late=op.filter(p=>p.due&&p.due<t).length,urg=op.filter(p=>p.flag==="urgente").length,k3=$("#chK3");
     k3.className="ch-k"+(late?" hot":op.length?"":" ok");
     k3.innerHTML=`<b>${op.length||"✓"}</b><span><small>Pendientes</small><em>${late?late+(late===1?" atrasado":" atrasados"):urg?urg+(urg===1?" urgente":" urgentes"):op.length?"Sin atrasos":"Nada pendiente"}</em></span>`;

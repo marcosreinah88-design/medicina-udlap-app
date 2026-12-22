@@ -29,3 +29,7 @@
 - Marcos pidió armar los apuntes de cada materia con los temas de sus exámenes, en el formato de Gastro. El contenido se escribió desde guías públicas (citadas en cada tema) y se marca como complemento; no se copió de CTO ni de otros manuales.
 - Donde la clave del banco no coincide con la guía vigente, la guía dice las dos: lo que calificaron y lo que se recomienda hoy.
 - Se quitó la página provisional «materia sin guía» de `tools-bancos/`.
+
+## 22 dic 2026 · Logo personal MR
+- Marcos eligió el escudo donde la serpiente forma la R (sello con su nombre y lema «Disco ut curem»). Dibujo original, sin elementos del escudo de la UDLAP.
+- En chico (encabezado, pie, íconos) va solo el escudo, porque el sello no se lee. Fuente: `tools-venta/generar_logo.py`.

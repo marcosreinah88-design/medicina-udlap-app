@@ -163,28 +163,25 @@ def recolor(s):
 def node(js, *args):
     subprocess.run(['node', '-e', js, *args], check=True, cwd=RAIZ)
 
-LOGO_ORIGINAL = {'#0b4f7a': '#0a7a55', '#001726': '#002619', '#f22166': '#f26b21'}
-
 def render_logo(out, colores_originales=False):
-    """logo.svg → img/logo.jpg (300 px) e íconos 180/192/512 px (con la paleta original si se pide)."""
-    svg = os.path.join(AQUI, 'logo.svg')
-    if colores_originales:
-        t = open(svg, encoding='utf-8').read()
-        for a, b in LOGO_ORIGINAL.items():
-            t = t.replace(a, b)
-        svg = os.path.join(tempfile.mkdtemp(), 'logo.svg')
-        open(svg, 'w', encoding='utf-8').write(t)
+    """logo.svg → img/logo.jpg (sello, 300 px); logo-chico.svg → img/logo-chico.jpg (96 px, encabezado y pie);
+    logo-icono.svg → íconos 180/192/512 px. Los SVG van en verde y naranja; sin colores_originales se recolorean."""
+    tmp = tempfile.mkdtemp()
+    for n in ('logo', 'logo-chico', 'logo-icono'):
+        t = open(os.path.join(AQUI, n + '.svg'), encoding='utf-8').read()
+        open(os.path.join(tmp, n + '.svg'), 'w', encoding='utf-8').write(t if colores_originales else recolor(t))
     js = r"""
-const {chromium}=require('playwright');const fs=require('fs');const [svg,out]=process.argv.slice(1);
-const src='data:image/svg+xml;base64,'+fs.readFileSync(svg).toString('base64');
+const {chromium}=require('playwright');const fs=require('fs');const [dir,out]=process.argv.slice(1);
 (async()=>{const b=await chromium.launch();
- for(const [n,f,t] of [[300,'img/logo.jpg','jpeg'],[180,'icon-180.png','png'],[192,'icon-192.png','png'],[512,'icon-512.png','png']]){
+ for(const [s,n,f,t] of [['logo',300,'img/logo.jpg','jpeg'],['logo-chico',96,'img/logo-chico.jpg','jpeg'],['logo-icono',180,'icon-180.png','png'],['logo-icono',192,'icon-192.png','png'],['logo-icono',512,'icon-512.png','png']]){
+  const src='data:image/svg+xml;base64,'+fs.readFileSync(dir+'/'+s+'.svg').toString('base64');
   const p=await b.newPage({viewport:{width:n,height:n}});
   await p.setContent(`<body style="margin:0"><img src="${src}" style="width:${n}px;height:${n}px;display:block">`);
   await p.waitForTimeout(150);
-  await p.screenshot({path:out+'/'+f,type:t,...(t==='jpeg'?{quality:90}:{})});await p.close()}
+  await p.screenshot({path:out+'/'+f,type:t,...(t==='jpeg'?{quality:92}:{})});await p.close()}
  await b.close()})().catch(e=>{console.error(e);process.exit(1)});"""
-    node(js, svg, out)
+    node(js, tmp, out)
+    shutil.rmtree(tmp)
 
 def render_arranque(out, transformar, logo_b64):
     """Pantallas de arranque del iPhone con la pantalla de carga ya cambiada (como tools-carga/splash.js)."""
@@ -248,6 +245,9 @@ def main():
     jpg = os.path.join(sitio, 'img', 'udlap.jpg')
     jpg_b64 = base64.b64encode(open(jpg, 'rb').read()).decode() if os.path.exists(jpg) else None
 
+    # el logo que ya traía site/ (también va incrustado en la pantalla de carga): se cambia por el nuevo
+    previo = os.path.join(sitio, 'img', 'logo.jpg')
+    previo_b64 = base64.b64encode(open(previo, 'rb').read()).decode() if os.path.exists(previo) else None
     render_logo(out, a.colores_originales)
     logo_b64 = base64.b64encode(open(os.path.join(out, 'img', 'logo.jpg'), 'rb').read()).decode()
 
@@ -266,6 +266,10 @@ def main():
                     guard['\x00INT%d\x00' % i] = k
                     s = s.replace(k, '\x00INT%d\x00' % i)
         s = s.replace(escudo_b64, logo_b64)
+        if previo_b64:
+            s = s.replace(previo_b64, logo_b64)
+        # en chico (encabezado de las guías y pie) va solo el escudo: el sello no se lee
+        s = s.replace('<img src="img/logo.jpg" alt="" width="300" height="300">', '<img src="img/logo-chico.jpg" alt="" width="96" height="96">')
         if jpg_b64:
             s = s.replace(jpg_b64, logo_b64)
         for viejo, nuevo in reps:

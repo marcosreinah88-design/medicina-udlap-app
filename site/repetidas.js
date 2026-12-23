@@ -32,7 +32,7 @@
 #esRep .rp-g{border:1.5px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
 #esRep .rp-gh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 12px;background:color-mix(in srgb,var(--line) 35%,transparent);font-size:.8rem}
 #esRep .rp-b{font:800 .7rem var(--f-mono);letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 9px;color:#fff}
-#esRep .rp-ex{background:var(--green)}#esRep .rp-eq{background:#3b6f8f}#esRep .rp-pd{background:var(--orange)}
+#esRep .rp-ex{background:var(--green)}#esRep .rp-eq{background:#3b6f8f}#esRep .rp-no2{background:#5f6b66}#esRep .rp-pd{background:var(--orange)}
 #esRep .rp-m{padding:10px 12px;border-top:1px solid var(--line);display:grid;gap:4px}
 #esRep .rp-m:first-of-type{border-top:0}
 #esRep .rp-src{font:600 .7rem var(--f-mono);color:var(--muted);letter-spacing:.03em;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -42,6 +42,7 @@
 #esRep .rp-why{padding:9px 12px;border-top:1px dashed var(--line);font-size:.84rem}#esRep .rp-why b{color:var(--orange)}
 #esRep .rp-mas{display:block;margin:6px auto 0}
 #esRep .rp-mut{color:var(--muted);font-size:.88rem}
+#esRep .rp-cl{font:700 .68rem var(--f-mono);letter-spacing:.03em;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);margin-left:4px}
 @media (max-width:560px){#esRep .rp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}`;
   function base(){const s=document.querySelector('script[src$="repetidas.js"]');try{return new URL("anki/repetidas/",s?s.src:location.href).href}catch(e){return "anki/repetidas/"}}
   function load(decrypt){
@@ -69,6 +70,7 @@
   const decRaw=()=>{try{const v=JSON.parse(localStorage.getItem(REPK)||"null");return v&&v.d&&typeof v.d==="object"?v:{v:1,d:{}}}catch(e){return {v:1,d:{}}}};
   const decs=()=>window.SRS&&SRS.repDec?SRS.repDec():decRaw().d;
   const viejo=()=>!(window.SRS&&SRS.repAll&&SRS.repDecide);
+  let estIni=false;
   function guardar(id,e){if(!viejo())return SRS.repDecide(id,e);
     const v=decRaw();v.d[id]=e?Object.assign({},e,{t:Date.now()}):{s:"x",t:Date.now()};try{localStorage.setItem(REPK,JSON.stringify(v))}catch(_){}return v.d[id]}
   const toastHTML=()=>last?`<div class="rp-toast" role="status">✓ Guardado: ${last.s?DL[last.s]:"vuelve a revisión"}. <button type="button" class="rp-chg" id="rpUndo">Deshacer</button>${viejo()?'<span class="rp-mut">Para que al contestar una se marque la otra, cierra y vuelve a abrir la app.</span>':""}</div>`:"";
@@ -99,9 +101,9 @@
       L.map(([id,e])=>`<div class="rp-m">${e.x.map(y=>`<div class="rp-src"><i>${esc(y[0])}</i></div><div class="rp-q">${esc(y[1])}</div><div class="rp-a">${esc(y[2])}</div>`).join("")}
         <div><button type="button" class="rp-chg" data-unlink="${esc(id)}">Desenlazar</button></div></div>`).join("")+"</div>"}
   function listaHTML(L,D){if(!L.length)return `<p class="rp-mut">${est==="si"?"Todavía no confirmas ningún grupo.":"Todavía no descartas ningún grupo."}</p>`;
-    return L.slice(0,lim).map(i=>{const [m,why]=DET.p[i],s=decOf(D,i);
-      return `<div class="rp-g"><div class="rp-gh"><span class="rp-b ${s==="si"?"rp-ex":"rp-no2"}">${DL[s]}</span><span>${s==="si"?"Se sincronizan: contestar una marca las demás":"Siguen independientes"}</span></div>${m.map(memHTML).join("")}
-        <div class="rp-why"><b>Falta para confirmar:</b> ${esc(why)}</div>
+    return L.slice(0,lim).map(i=>{const [m,why]=DET.p[i],s=decOf(D,i),dat=!!s&&!!DET.p[i][2]&&!decRaw().d[PID[i]];
+      return `<div class="rp-g"><div class="rp-gh"><span class="rp-b ${s==="si"?"rp-ex":"rp-no2"}">${DL[s]}</span>${dat?'<i class="rp-cl">Revisada por Claude</i>':""}<span>${s==="si"?"Se sincronizan: contestar una marca las demás":"Siguen independientes"}</span></div>${m.map(memHTML).join("")}
+        <div class="rp-why"><b>${dat?"Motivo:":"Falta para confirmar:"}</b> ${esc(dat?DET.p[i][2][1]:why)}</div>
         <div class="rp-chgs"><button type="button" class="rp-chg" data-set="${s==="si"?"no":"si"}" data-i="${i}">Cambiar a «${s==="si"?DL.no:DL.si}»</button><button type="button" class="rp-chg" data-set="" data-i="${i}">Volver a revisar</button></div></div>`}).join("")+
       (L.length>lim?`<button type="button" class="cbtn rp-mas" id="rpMas">Ver más (${fmt(L.length-lim)})</button>`:"")}
   function render(box,o){
@@ -110,17 +112,20 @@
     curBox=box;curO=o;
     const N=MAPA.n,D=decs(),mias=Object.values(D).filter(e=>e&&e.s==="si"&&Array.isArray(e.m)),
       pSi=Object.values(D).filter(e=>e&&e.o==="p"&&e.s==="si").length,pNo=Object.values(D).filter(e=>e&&e.o==="p"&&e.s==="no").length,
-      nT=mias.reduce((a,e)=>a+e.m.length,0),pend=Math.max(0,N.pendientes-pSi-pNo);
+      nT=mias.reduce((a,e)=>a+e.m.length,0),pend=Math.max(0,N.pendientes-pSi-pNo),
+      nU=Object.keys(D).filter(k=>D[k]&&D[k].s==="si"&&Array.isArray(D[k].m)&&decRaw().d[k]).length,
+      txtG=[nU?fmt(nU)+" "+(nU===1?"grupo que confirmaste tú":"grupos que confirmaste tú"):"",mias.length-nU?fmt(mias.length-nU)+" "+(mias.length-nU===1?"confirmado en la revisión":"confirmados en la revisión"):""].filter(Boolean).join(" y ");
     let h=`<h3>Tarjetas repetidas</h3><p class="rp-mut">Coincidencias entre todos tus mazos de Estudio (guías, tu Anki, AnKing y Dr. Leal), dentro de cada mazo y entre mazos. Ninguna se quitó: cada tarjeta sigue en su mazo. Al contestar una, las demás de su grupo quedan contestadas igual.</p>
       <div class="rp-kpis"><div><b>${fmt(N.grupos+mias.length)}</b><span>grupos confirmados</span></div><div><b>${fmt(N.tarjetas+nT)}</b><span>tarjetas en esos grupos</span></div>
       <div><b>${fmt(N.copias+nT-mias.length)}</b><span>copias adicionales</span></div><div class="rp-p"><b>${fmt(pend)}</b><span>para revisión manual</span></div></div>
-      <p class="rp-ej">Si una pregunta aparece tres veces cuenta como 1 grupo, 3 tarjetas y 2 copias adicionales.${mias.length?" Incluye "+fmt(mias.length)+" "+(mias.length===1?"grupo que confirmaste":"grupos que confirmaste")+" tú.":""}${DET?" Tarjetas por origen: "+Object.entries(porFuente()).map(([k,v])=>esc(FU[k]||k)+" "+fmt(v)).join(" · ")+".":""}</p>`;
+      <p class="rp-ej">Si una pregunta aparece tres veces cuenta como 1 grupo, 3 tarjetas y 2 copias adicionales.${txtG?" Incluye "+txtG+".":""}${DET?" Tarjetas por origen: "+Object.entries(porFuente()).map(([k,v])=>esc(FU[k]||k)+" "+fmt(v)).join(" · ")+".":""}</p>`;
     if(!DET){
       h+=err==="nokey"||err==="badkey"?`<p class="rp-mut">Para ver cuáles son y revisarlas, pega tu clave en Estudio → Tarjetas → Modo AnKing (la lista va cifrada porque trae tarjetas de AnKing y Dr. Leal). La sincronización de «contestada» ya funciona sin la clave.</p>`
         :`<p class="rp-mut">No se pudo cargar la lista. Revisa tu conexión y vuelve a abrir esta pestaña.</p>`;
       box.innerHTML=h;return}
     if(!PID)PID=DET.p.map(p=>pid(p[0]));
     const C={rev:0,luego:0,si:0,no:0};DET.p.forEach((p,i)=>C[decOf(D,i)||"rev"]++);
+    if(!estIni){estIni=true;if(!C.rev)est="no"}/* sin nada por revisar, se abre «No son» */
     h+=`<div class="rp-seg" role="group"><button type="button" data-v="grupos" aria-pressed="${vista==="grupos"}">Cuáles son y dónde están</button><button type="button" data-v="pend" aria-pressed="${vista==="pend"}">Requieren revisión (${fmt(C.rev+C.luego)})</button></div>`;
     if(vista==="pend")h+=`<div class="rp-est" role="group" aria-label="Estado">${[["rev","Por revisar"],["luego","Para después"],["si","Son repetidas"],["no","No son"]].map(([k,l])=>`<button type="button" data-est="${k}" aria-pressed="${est===k}">${l}<small>${fmt(C[k])}</small></button>`).join("")}</div>`;
     if(last&&vista==="pend"&&(est==="si"||est==="no"))h+=toastHTML();

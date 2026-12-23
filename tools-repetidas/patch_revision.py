@@ -1,5 +1,6 @@
 """Revisión de tarjetas repetidas pendientes + aviso «esta tarjeta ya existe» (idempotente).
 Uso: python3 tools-repetidas/patch_revision.py [sitio]
+- anki/srs.js (/*rep3*/): repDec junta las decisiones por defecto de mapa.json («d») con las tuyas (tu localStorage gana).
 - anki/srs.js (/*rep2*/): además de los grupos de anki/repetidas/mapa.json, junta los que TÚ confirmas
   (llave carrera-repetidas-dec: pendientes que marcas «Son repetidas» y tarjetas nuevas que enlazas al agregarlas).
   Contestar una marca igual a las demás de su grupo. SRS.repDecide(id, decisión) guarda (y alinea el avance al confirmar).
@@ -19,7 +20,8 @@ def escribir(t, *r): open(os.path.join(site, *r), "w", encoding="utf-8").write(t
 # ---------- srs.js ----------
 SRS_REP2 = r'''  /*rep2*/ /* grupos que confirmas tú (llave carrera-repetidas-dec): pendientes revisadas y tarjetas nuevas enlazadas */
   const REPK="carrera-repetidas-dec";let repRaw=null,repBase=null,repX=null;
-  function repDec(){try{const v=JSON.parse(localStorage.getItem(REPK)||"null");return v&&v.d&&typeof v.d==="object"?v.d:{}}catch(e){return {}}}
+  /*rep3*/ /* por defecto, las decisiones que vienen en mapa.json ("d", revisión ya hecha); tu decisión en localStorage siempre gana */
+  function repDec(){let d={};try{const v=JSON.parse(localStorage.getItem(REPK)||"null");d=v&&v.d&&typeof v.d==="object"?v.d:{}}catch(e){}return Object.assign({},(REP.d&&REP.d.d)||{},d)}
   function repAll(){let raw=null;try{raw=localStorage.getItem(REPK)}catch(e){}
     if(repX&&raw===repRaw&&repBase===REP.m)return repX;repRaw=raw;repBase=REP.m;
     const g=REP.g.map(x=>x.slice()),m=new Map(REP.m||[]),d=repDec();
@@ -54,6 +56,14 @@ if "/*rep2*/" not in s:
     s = sub(s, "window.SRS={", "window.SRS={repAll,repDec,repDecide,", "srs.js export")
     escribir(s, "anki", "srs.js"); print("srs.js: grupos confirmados por ti")
 else: print("srs.js ya estaba")
+# rep3: repDec junta los valores por defecto de mapa.json («d») con tus decisiones (tu localStorage gana)
+s = leer("anki", "srs.js")
+if "/*rep3*/" not in s:
+    s = sub(s, "  function repDec(){try{const v=JSON.parse(localStorage.getItem(REPK)||\"null\");return v&&v.d&&typeof v.d===\"object\"?v.d:{}}catch(e){return {}}}",
+            "  /*rep3*/ /* por defecto, las decisiones que vienen en mapa.json (\"d\", revisión ya hecha); tu decisión en localStorage siempre gana */\n"
+            "  function repDec(){let d={};try{const v=JSON.parse(localStorage.getItem(REPK)||\"null\");d=v&&v.d&&typeof v.d===\"object\"?v.d:{}}catch(e){}return Object.assign({},(REP.d&&REP.d.d)||{},d)}", "srs.js rep3")
+    escribir(s, "anki", "srs.js"); print("srs.js: valores por defecto de la revisión (rep3)")
+else: print("srs.js rep3 ya estaba")
 
 # ---------- sync.js: por decisión gana la más reciente ----------
 s = leer("sync.js")

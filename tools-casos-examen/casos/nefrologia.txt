@@ -154,3 +154,61 @@ Q ¿Qué mecanismo explica la complicación?
 - Embolia de colesterol | Ocurre tras cateterismo o cirugía vascular.
 E Riesgo de trombosis mayor con albúmina menor de 2.5 g/dL. En adultos con forma membranosa hay que buscar cáncer, hepatitis B, lupus y fármacos.
 F msd-membranosa, msd-nefrotico
+
+#C nef-e08 | enarm | Pielonefritis aguda no complicada
+V Mujer de 26 años, sana, con ardor al orinar, fiebre de 38.8 °C y dolor en el flanco derecho desde ayer. Tolera líquidos. PA 118/72 mmHg, FC 96 lpm. Embarazo negativo. Orina con nitritos y leucocitos.
+Q ¿Qué estudio se debe tomar antes del antibiótico?
++ Urocultivo con sensibilidad | Se recomienda en todos los casos, porque la resistencia es frecuente.
+- Tomografía con contraste | Se pide si hay sepsis, sospecha de cálculo o no mejora en 48 a 72 horas.
+- Hemocultivos siempre | Rara vez cambian el manejo en un cuadro no complicado.
+- Urografía excretora | Ya no se usa para esto.
+E El dolor en el flanco con fiebre y piuria distingue este cuadro de la cistitis.
+F aafp-pielonefritis-2020
+Q ¿Cuál es el tratamiento ambulatorio más adecuado, si la resistencia local a quinolonas es alta?
++ Una dosis de ceftriaxona 1 g y seguir vía oral según el cultivo | Con resistencia mayor de 10 % se da primero una dosis parenteral de acción prolongada.
+- Nitrofurantoína por 5 días | No alcanza niveles útiles en el riñón.
+- Fosfomicina en dosis única | Es para cistitis.
+- Ampicilina oral | La resistencia de E. coli es muy alta.
+E Más de 95 % mejora en 48 a 72 horas; si no, se busca absceso u obstrucción. La embarazada se hospitaliza.
+F aafp-pielonefritis-2020
+
+#C nef-m04 | mir | Enfermedad por anticuerpos antimembrana basal glomerular
+V Hombre de 27 años, fumador, con hemoptisis y disnea. Hemoglobina 8.1 g/dL. La creatinina pasó de 1.4 a 4.8 mg/dL en 8 días, con cilindros hemáticos. La biopsia renal muestra semilunas y depósito lineal de IgG.
+Q ¿Cuál es el tratamiento?
++ Plasmaféresis, corticoides y ciclofosfamida | Se retira el anticuerpo circulante y se frena su producción.
+- Corticoides solos | No bastan en este cuadro.
+- Enalapril y dieta | No controlan una glomerulonefritis rápidamente progresiva.
+- Rituximab como única medida, sin plasmaféresis | No elimina los anticuerpos que ya circulan.
+E El antígeno es el colágeno tipo IV (cadena alfa 3). El pronóstico renal depende de la creatinina al empezar.
+F msd-goodpasture
+
+#C nef-m05 | mir | Síndrome hemolítico urémico por E. coli productora de toxina Shiga
+V Niña de 4 años con diarrea sanguinolenta desde hace 6 días, tras comer hamburguesa poco hecha. Ahora está pálida y orina poco. Hemoglobina 7.2 g/dL con esquistocitos, plaquetas 48 000/µL, creatinina 2.6 mg/dL, Coombs directo negativo.
+Q ¿Cuál es el tratamiento?
++ Soporte: líquidos y electrolitos cuidados, transfusión y diálisis si hace falta | La mayoría recupera la función renal con soporte.
+- Ceftriaxona | Los antibióticos no ayudan y pueden aumentar la liberación de toxina.
+- Loperamida | Prolonga el contacto con la toxina y aumenta el riesgo de complicaciones.
+- Transfusión de plaquetas de rutina | Solo se usa si hay sangrado grave o un procedimiento.
+E Tríada: anemia hemolítica microangiopática, trombocitopenia y lesión renal. Sin diarrea ni toxina, pensar en la forma por complemento y en eculizumab.
+F msd-ecoli-o157
+
+#C nef-m06 | mir | Estenosis de la arteria renal
+V Mujer de 34 años sin otros antecedentes, con presión de 178/106 mmHg pese a tres fármacos. Tiene un soplo abdominal. Potasio 3.3 mEq/L. La angiotomografía muestra la arteria renal derecha con aspecto de «collar de cuentas» en su parte media y distal.
+Q ¿Cuál es el tratamiento de elección?
++ Angioplastia con balón | En la displasia fibromuscular corrige la lesión y puede curar la hipertensión, casi siempre sin stent.
+- Nefrectomía derecha | Solo se considera en un riñón sin función.
+- Corticoides | No es una vasculitis.
+- Estatina y antiagregante sin más | Es la base en la forma aterosclerótica, propia de mayores, en el origen de la arteria.
+E Un aumento de la creatinina de más de 50 % tras un IECA hace sospechar afectación de ambos lados.
+F msd-renovascular
+
+#C nef-u04 | usmle | Síndrome de Alport
+V Adolescente de 16 años con sangre en la orina desde niño y pérdida de la audición para tonos agudos. Su abuelo materno necesitó diálisis a los 30 años. Creatinina 1.5 mg/dL, proteinuria leve. El complemento es normal.
+Q ¿Qué se espera en la microscopia electrónica?
++ Membrana basal adelgazada en partes y engrosada en otras, con aspecto laminado en capas | Se debe a un defecto del colágeno tipo IV.
+- Depósitos subepiteliales en forma de joroba | Son de la glomerulonefritis posinfecciosa.
+- Solo borramiento de los podocitos | Es de la enfermedad de cambios mínimos.
+- Depósitos en el mesangio | Son de la nefropatía por IgA.
+- Doble contorno por depósitos subendoteliales | Es del patrón membranoproliferativo.
+E La forma más común se hereda ligada al X. Puede haber lenticono anterior. Los IECA retrasan la falla renal.
+F msd-alport

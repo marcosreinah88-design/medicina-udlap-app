@@ -133,3 +133,119 @@ Q ¿Cuál es la conducta correcta?
 - Darlo de alta por rechazar el tratamiento | Se le debe seguir atendiendo.
 E La capacidad la valora el médico para cada decisión concreta. Que la elección parezca mala no significa que falte capacidad.
 F msd-capacidad
+
+#C sap-e07 | enarm | Estudio de cohorte: riesgo relativo y riesgo atribuible
+V Se siguió durante 10 años a 1000 trabajadores expuestos a un solvente y a 1000 no expuestos, todos sanos al inicio. Enfermaron 60 de los expuestos y 20 de los no expuestos.
+Q ¿Qué tipo de estudio es?
++ Cohorte prospectiva | Parte de la exposición en personas sanas y las sigue hasta ver quién enferma.
+- Casos y controles | Parte de enfermos y sanos y mira hacia atrás.
+- Transversal | Mide exposición y enfermedad en un solo momento.
+- Ensayo clínico | El investigador asignaría la exposición, y aquí no lo hizo.
+E Es el diseño observacional que mejor muestra que la exposición ocurrió antes que la enfermedad.
+F cdc-campo
+Q ¿Cuál es el riesgo relativo?
++ 3 | Riesgo en expuestos 60/1000 = 6 %; en no expuestos 20/1000 = 2 %; 6 entre 2 es 3.
+- 0.33 | Es el cociente al revés.
+- 4 % | Es la diferencia de riesgos, no el cociente.
+- 40 | Es la diferencia en número de casos.
+E Riesgo relativo de 3: los expuestos tienen el triple de riesgo. En casos y controles se usa la razón de momios.
+F cdc-campo
+Q ¿Qué parte de la enfermedad en los expuestos se debe a la exposición?
++ 67 % | Fracción atribuible en expuestos: (6 − 2) / 6 = 0.67.
+- 4 % | Es el exceso de riesgo absoluto, no la fracción.
+- 33 % | Es la parte que ocurriría de todos modos.
+- 75 % | Son los casos en expuestos entre el total (60/80), que es otra cosa.
+E También se calcula como (RR − 1) / RR. Solo se interpreta así si la relación es causal.
+F cdc-campo
+
+#C sap-e08 | enarm | Incidencia y prevalencia
+V En una ciudad aparece un tratamiento que alarga la vida de los enfermos de un padecimiento crónico, pero no los cura. El número de casos nuevos por año no cambia.
+Q ¿Qué pasa con la prevalencia?
++ Aumenta | La prevalencia depende de la incidencia y de la duración: los enfermos viven más y se acumulan.
+- Disminuye | Bajaría si se curaran o murieran más rápido.
+- No cambia | Cambia la duración, así que cambia la prevalencia.
+- Se iguala a la incidencia | Miden cosas distintas: casos existentes y casos nuevos.
+E Regla práctica: prevalencia ≈ incidencia × duración, si la enfermedad es estable y poco frecuente.
+F cdc-incidencia
+Q En esa ciudad de 10 200 habitantes ya había 200 enfermos el 1 de enero. Durante el año aparecieron 50 casos nuevos. ¿Cuál es la incidencia acumulada?
++ 5 por 1000 | 50 casos nuevos entre los 10 000 que estaban en riesgo.
+- 25 por 1000 | Suma casos viejos y nuevos: eso se acerca a la prevalencia del periodo.
+- 20 por 1000 | Usa los casos que ya existían.
+- 50 por 1000 | El denominador sería de 1000 personas, no de 10 000.
+E Quien ya está enfermo no está en riesgo de enfermar, por eso sale del denominador.
+F cdc-incidencia
+
+#C sap-e09 | enarm | Razón de mortalidad materna
+V En un estado hubo 80 000 nacidos vivos en un año. Murieron 24 mujeres por hemorragia, preeclampsia o infección durante el embarazo o en los 42 días posteriores. Otras 3 embarazadas murieron en accidentes de tránsito.
+Q ¿Cuál es la razón de mortalidad materna?
++ 30 por 100 000 nacidos vivos | 24 entre 80 000, por 100 000.
+- 33.75 por 100 000 nacidos vivos | Incluye los accidentes, que no cuentan como muerte materna.
+- 0.3 por 100 000 nacidos vivos | Es un error de escala.
+- 30 por 100 000 mujeres en edad fértil | El denominador de la razón son los nacidos vivos.
+E Cuenta la muerte durante el embarazo o en los 42 días después de que termina, por causa relacionada o agravada por él, no por accidentes.
+F oms-mortalidad-materna
+Q Una mujer con estenosis mitral conocida muere por edema pulmonar a las 34 semanas. ¿Cómo se clasifica?
++ Muerte materna indirecta | Una enfermedad previa se agravó por los cambios del embarazo.
+- Muerte materna directa | Serían complicaciones obstétricas, como hemorragia o preeclampsia.
+- Muerte no materna | El embarazo sí contribuyó.
+- Muerte materna tardía | Ocurre entre los 42 días y un año después.
+E En México la muerte materna es de notificación inmediata y se analiza caso por caso.
+F oms-mortalidad-materna, nom-017
+
+#C sap-e10 | enarm | Eficacia de una vacuna
+V En un ensayo se asignó al azar a 2000 personas a vacuna y a 2000 a placebo. En un año enfermaron 10 de las vacunadas y 100 de las que recibieron placebo.
+Q ¿Cuál es la eficacia de la vacuna?
++ 90 % | (5 % − 0.5 %) / 5 % = 0.90.
+- 10 % | Es el riesgo relativo (0.5 % entre 5 %), no la eficacia.
+- 4.5 % | Es la diferencia absoluta de riesgos.
+- 95 % | Es el porcentaje de no enfermos en el grupo placebo.
+E Eficacia = 1 − riesgo relativo.
+F cdc-eficacia-vacuna
+Q ¿A cuántas personas hay que vacunar para evitar un caso en ese año?
++ 22 | 1 entre la reducción absoluta: 1/0.045 = 22.2.
+- 90 | Confunde la eficacia con el número necesario.
+- 10 | Es el número de casos entre vacunados.
+- 200 | Usa el riesgo de los vacunados (1/0.005).
+E El número depende de qué tan frecuente es la enfermedad: con la misma eficacia, si es rara hay que vacunar a más.
+F cdc-eficacia-vacuna, cdc-campo
+
+#C sap-m04 | mir | Metaanálisis y heterogeneidad (I2)
+V Un metaanálisis reúne 12 ensayos sobre un antihipertensivo. El efecto combinado es RR 0.80 (IC 95 % 0.66 a 0.97). La I² es de 82 % y los resultados van desde un gran beneficio hasta un posible daño.
+Q ¿Cuál es la interpretación más correcta?
++ La heterogeneidad es considerable y hay que explorar sus causas antes de confiar en el promedio | El 82 % de la variabilidad se debe a diferencias reales entre estudios y no al azar.
+- El 82 % de los estudios fue favorable | La I² no cuenta estudios favorables.
+- Hay 82 % de probabilidad de que el fármaco funcione | La I² no mide eficacia.
+- Existe sesgo de publicación demostrado | Eso se explora con el gráfico de embudo.
+E Se buscan diferencias de población, dosis o calidad con análisis de subgrupos planeados. A veces lo correcto es no combinar.
+F cochrane-10
+
+#C sap-m05 | mir | Sesgo de memoria (recuerdo)
+V Se compara a 200 madres de niños con una malformación y a 200 madres de niños sanos. Se les pregunta qué medicamentos tomaron en el embarazo. Las primeras recuerdan muchos más fármacos, pero las recetas de ambos grupos son iguales.
+Q ¿Qué problema explica la asociación encontrada?
++ Sesgo de recuerdo | Quien tuvo un mal desenlace busca más en su memoria; es un error de clasificación distinto en cada grupo.
+- Factor de confusión | Requiere una tercera variable ligada a exposición y desenlace.
+- Sesgo de anticipación diagnóstica | Se ve al evaluar supervivencia en programas de cribado.
+- Pérdidas durante el seguimiento | Es propio de cohortes y ensayos.
+E Es típico de los estudios de casos y controles. Se reduce usando registros previos al desenlace.
+F cebm-recuerdo
+
+#C sap-m06 | mir | Fases de los ensayos clínicos
+V Un fármaco nuevo ya se probó en 40 voluntarios sanos para ver su seguridad y su dosis. Ahora se dará a 180 personas con la enfermedad para tener una primera idea de su eficacia, afinar la dosis y ver efectos adversos.
+Q ¿A qué fase corresponde este estudio?
++ Fase II | Incluye hasta algunos cientos de pacientes y busca eficacia inicial y dosis.
+- Fase I | Es la primera en humanos y evalúa seguridad y farmacocinética.
+- Fase III | Compara contra el tratamiento habitual o placebo en cientos o miles de pacientes.
+- Fase IV | Se hace después de la autorización, con el fármaco en uso.
+E Los efectos adversos raros suelen aparecer hasta la fase IV.
+F fda-fases
+
+#C sap-u03 | usmle | Factor de confusión
+V Una cohorte encuentra que las personas que toman café tienen más cáncer de pulmón (RR 2.4). Al separar a fumadores y no fumadores, el riesgo relativo es de 1.0 en ambos grupos. Quienes toman café fuman más.
+Q ¿Cómo se interpreta?
++ El tabaquismo confunde la asociación | Se relaciona con la exposición y con la enfermedad, y al separar por él la asociación desaparece.
+- Hay modificación del efecto | Los riesgos serían distintos entre los grupos.
+- El tabaquismo es un paso intermedio entre café y cáncer | El café no hace que la gente fume; no es parte de la vía causal.
+- Hay sesgo de recuerdo | Es una cohorte y el problema no es la memoria.
+- El error se corrige con más participantes | El tamaño reduce el azar, no la confusión.
+E Se controla en el diseño con aleatorización, restricción o emparejamiento, y en el análisis con estratificación o modelos multivariables.
+F pmc-confusion

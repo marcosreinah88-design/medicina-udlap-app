@@ -168,3 +168,89 @@ Q Además de suspender la isotretinoína y bajar de peso, ¿qué fármaco se ind
 - Tetraciclina | Es una de las causas de este cuadro.
 E El riesgo es la pérdida visual permanente: campos visuales seriados, y cirugía si avanza. Causas: tetraciclinas, retinoides, vitamina A.
 F msd-hii
+
+#C nrl-e08 | enarm | Hemorragia intracerebral
+V Hombre de 66 años con hipertensión sin tratar y warfarina por fibrilación auricular. Hace 90 minutos tuvo cefalea súbita, vómito y debilidad del lado izquierdo. PA 196/108 mmHg, Glasgow 13. INR 3.4.
+Q ¿Cuál es el estudio que define la conducta?
++ Tomografía de cráneo sin contraste | Distingue de inmediato entre sangrado e isquemia.
+- Punción lumbar | Puede causar herniación si hay efecto de masa.
+- Electroencefalograma | No distingue entre ambos.
+- Angiografía cerebral | Se considera después, si se sospecha una malformación.
+E La localización típica por hipertensión es ganglios basales, tálamo, puente y cerebelo.
+F aha-hic-2022
+Q La tomografía muestra sangre en el putamen derecho. ¿Cómo se revierte el anticoagulante?
++ Concentrado de complejo protrombínico con vitamina K intravenosa | Corrige el INR en minutos con poco volumen, y la vitamina K sostiene el efecto.
+- Solo suspender la warfarina | El INR tarda días en bajar y el hematoma crece en las primeras horas.
+- Sulfato de protamina | Revierte la heparina.
+- Idarucizumab | Revierte el dabigatrán.
+E La presión sistólica se baja de forma suave y sostenida a cerca de 140 mmHg. Un hematoma de cerebelo con deterioro o hidrocefalia va a cirugía urgente.
+F aha-hic-2022
+
+#C nrl-e09 | enarm | Parálisis de Bell
+V Mujer de 33 años que despertó con la cara desviada. No puede cerrar el ojo derecho ni levantar la ceja derecha, y siente raro el sabor. Le dolió detrás de la oreja ayer. No hay vesículas. Fuerza, sensibilidad y marcha normales.
+Q ¿Qué dato indica que la lesión es periférica y no central?
++ Que la frente también está paralizada | La parte alta de la cara recibe fibras de ambos hemisferios: una lesión central la respeta.
+- Que la boca se desvía | Ocurre en los dos tipos.
+- Que empezó de forma súbita | También un infarto cerebral empieza así.
+- Que es mujer joven | La edad y el sexo no localizan la lesión.
+E Si hay vesículas en la oreja, pensar en herpes zóster ótico (Ramsay Hunt), que tiene peor pronóstico.
+F aan-bell
+Q Lleva 24 horas de evolución. ¿Cuál es el tratamiento?
++ Prednisona oral por unos 10 días y protección del ojo | El corticoide en las primeras 72 horas aumenta la recuperación completa.
+- Antiviral solo | Sin corticoide no ha demostrado beneficio.
+- Descompresión quirúrgica del nervio | No se recomienda de rutina.
+- Tomografía y antibiótico | El cuadro es típico y no hay datos de infección bacteriana.
+E Lágrimas de día, ungüento y parche de noche evitan la úlcera corneal. La mayoría se recupera en semanas o meses.
+F aan-bell, msd-bell
+
+#C nrl-m04 | mir | Esclerosis lateral amiotrófica
+V Hombre de 59 años con debilidad progresiva de la mano derecha desde hace 9 meses y dificultad para tragar. Hay atrofia y fasciculaciones en ambas manos y en la lengua, reflejos exaltados y signo de Babinski. La sensibilidad es normal.
+Q ¿Qué dato haría dudar del diagnóstico?
++ Pérdida de la sensibilidad en las piernas | La enfermedad respeta la sensibilidad y los esfínteres; obliga a buscar otra causa.
+- Fasciculaciones en la lengua | Son un dato típico de afectación bulbar.
+- Hiperreflexia en un brazo atrófico | La mezcla de primera y segunda motoneurona es lo característico.
+- Labilidad emocional | La afectación seudobulbar es frecuente.
+E El riluzol alarga la supervivencia unos meses. La ventilación no invasiva y el soporte nutricional también ayudan; se vigila la capacidad vital.
+F msd-ela
+
+#C nrl-m05 | mir | Cefalea en racimos
+V Hombre de 36 años, fumador, que se despierta desde hace 2 semanas a la misma hora con dolor terrible detrás del ojo izquierdo, de 45 minutos. El ojo está rojo y llora, y el párpado cae. Durante la crisis camina de un lado a otro.
+Q ¿Cuál es el tratamiento de la crisis?
++ Oxígeno al 100 % con mascarilla o sumatriptán subcutáneo | Actúan en minutos, y la crisis es corta.
+- Paracetamol oral | Empieza a actuar cuando la crisis ya terminó.
+- Indometacina | Es la respuesta típica de la hemicránea paroxística, con crisis más cortas y más frecuentes.
+- Carbamazepina | Trata la neuralgia del trigémino, con descargas de segundos.
+E El verapamilo es la prevención de elección, con vigilancia del electrocardiograma. La prednisona sirve de puente.
+F msd-racimos
+
+#C nrl-m06 | mir | Demencia con cuerpos de Lewy
+V Hombre de 74 años con deterioro cognitivo de un año que varía mucho de un día a otro. Ve niños en la sala y no le asustan. Camina lento y rígido. Su esposa cuenta que desde hace años grita y da golpes dormido. Tras una dosis de haloperidol quedó muy rígido y somnoliento.
+Q ¿Cuál es el tratamiento de los síntomas cognitivos y las alucinaciones?
++ Rivastigmina | Los inhibidores de la colinesterasa mejoran la cognición y las alucinaciones.
+- Haloperidol en dosis menor | Hay sensibilidad grave a los antipsicóticos.
+- Trihexifenidilo | Los anticolinérgicos empeoran la confusión.
+- Aumentar levodopa hasta quitar las alucinaciones | Puede empeorarlas.
+E Fluctuación, alucinaciones visuales, parkinsonismo y trastorno de conducta del sueño REM son los rasgos centrales.
+F msd-lewy
+
+#C nrl-u04 | usmle | Enfermedad de Huntington
+V Hombre de 38 años con movimientos involuntarios de manos y cara, irritabilidad y descuido en el trabajo desde hace 2 años. Su padre empezó con lo mismo a los 50 y murió con demencia. La resonancia muestra atrofia del caudado.
+Q ¿Qué explica que la enfermedad haya empezado antes en el hijo?
++ Aumento de las repeticiones CAG al heredarse del padre | Es la anticipación, más marcada por la inestabilidad en la formación de espermatozoides.
+- Penetrancia incompleta | Explica que un portador no se enferme.
+- Herencia mitocondrial | Se transmite solo por la madre.
+- Impronta genómica | Explica síndromes como Prader-Willi.
+- Mosaicismo germinal | Explica hijos afectados de padres sanos.
+E Es autosómica dominante, con 40 o más repeticiones siempre se expresa. La corea se trata con tetrabenazina o deutetrabenazina, vigilando depresión y suicidio.
+F msd-huntington
+
+#C nrl-u05 | usmle | Síndrome de Brown-Séquard
+V Hombre de 26 años con una herida por arma blanca en la espalda, a nivel de T8. La pierna derecha está débil y no percibe vibración ni posición. En la pierna izquierda no percibe dolor ni temperatura.
+Q ¿Dónde está la lesión?
++ Hemisección medular derecha | La vía motora y los cordones posteriores van del mismo lado; la espinotalámica ya cruzó.
+- Hemisección medular izquierda | Los hallazgos estarían invertidos.
+- Cordón anterior de ambos lados | Habría parálisis y pérdida del dolor bilateral, con vibración conservada.
+- Centro de la médula | Daría pérdida del dolor en banda en ambos lados.
+- Cola de caballo | Daría debilidad flácida con anestesia en silla de montar.
+E La pérdida del dolor empieza uno o dos segmentos por debajo de la lesión, porque las fibras suben antes de cruzar.
+F msd-medulares

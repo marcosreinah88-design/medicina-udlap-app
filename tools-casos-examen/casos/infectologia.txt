@@ -178,3 +178,106 @@ Q ¿Cómo se adquirió la lesión cerebral?
 - Inhalación de esporas del suelo | Es la vía de los hongos endémicos.
 E Primero se controla la crisis con antiepiléptico; después, corticoide y luego albendazol (con praziquantel si hay más de 2 quistes viables). Antes del antiparasitario se hace un examen de fondo de ojo.
 F msd-cisticercosis
+
+#C inf-e09 | enarm | Rickettsiosis (fiebre manchada de las Montañas Rocosas)
+V Niña de 7 años de Hermosillo, con fiebre de 40 °C, dolor de cabeza y mialgias desde hace 4 días. Vive con perros que tienen garrapatas. Desde ayer tiene manchas rojas en muñecas y tobillos, que hoy son petequias y llegan a palmas y plantas. Plaquetas 74 000/µL, sodio 129 mEq/L.
+Q ¿Qué tratamiento se inicia?
++ Doxiciclina, hoy mismo | Es la primera línea a cualquier edad; la mortalidad sube si se empieza después del quinto día.
+- Esperar la serología | Los anticuerpos tardan 7 a 10 días: el tratamiento es por sospecha.
+- Cloranfenicol, por ser menor de 8 años | Es menos eficaz y más tóxico; los ciclos cortos de doxiciclina no manchan los dientes.
+- Ceftriaxona sola | No tiene actividad contra esta bacteria intracelular.
+E Niños de menos de 45 kg: 2.2 mg/kg cada 12 horas, hasta al menos 3 días sin fiebre (mínimo 5 a 7 días).
+F cdc-rmsf
+Q ¿Cuál es la lesión de fondo de esta enfermedad?
++ Vasculitis por infección del endotelio | Explica las petequias, el edema, la hiponatremia y la falla de órganos.
+- Depósito de complejos inmunes en el glomérulo | No es el mecanismo principal.
+- Destrucción de linfocitos CD4 | Corresponde al VIH.
+- Toxina que bloquea la liberación de acetilcolina | Es el mecanismo del botulismo.
+E El exantema puede faltar al principio, y la ausencia de picadura recordada no descarta el diagnóstico.
+F cdc-rmsf
+
+#C inf-e10 | enarm | Paludismo por Plasmodium vivax
+V Hombre de 31 años de la selva de Chiapas, con fiebre, escalofrío y sudoración intensa cada 48 horas desde hace 8 días. Bazo palpable, hemoglobina 10.4 g/dL, plaquetas 92 000/µL. En la gota gruesa hay parásitos dentro de eritrocitos agrandados con gránulos.
+Q ¿Cuál es el tratamiento?
++ Cloroquina con primaquina | La cloroquina elimina las formas de la sangre y la primaquina las del hígado.
+- Cloroquina sola | Deja vivas las formas latentes del hígado y habrá recaída.
+- Primaquina sola | No controla bien el ataque agudo.
+- Artesunato intravenoso | Es para paludismo grave, y no hay datos de gravedad.
+E En esta especie las recaídas vienen de los hipnozoítos del hígado.
+F cdc-malaria
+Q ¿Qué hay que revisar antes de dar primaquina?
++ Actividad de G6PD y que no haya embarazo | En la deficiencia causa hemólisis, y en el embarazo no se conoce la del feto.
+- Pruebas de función tiroidea | No se relacionan con el fármaco.
+- Audiometría | La primaquina no daña el oído.
+- Antígeno de superficie de hepatitis B | No es requisito para darla.
+E En la embarazada se trata el ataque con cloroquina y se deja una dosis semanal hasta el parto; la primaquina se da después.
+F cdc-malaria, cdc-malaria-embarazo
+
+#C inf-e11 | enarm | Coccidioidomicosis
+V Albañil de 35 años de Sonora, con tos, fiebre, dolor pleurítico y mucho cansancio desde hace 3 semanas, tras excavar en terreno desértico. Tiene nódulos rojos y dolorosos en las espinillas. Radiografía: consolidación con ganglio hiliar. No mejoró con amoxicilina. Eosinófilos 9 %.
+Q ¿Qué se espera ver en el examen microscópico de la muestra respiratoria?
++ Esférulas con endosporas | Es la forma del hongo en el tejido y hace el diagnóstico.
+- Levaduras con cápsula gruesa | Corresponde a Cryptococcus.
+- Levaduras pequeñas dentro de macrófagos | Corresponde a Histoplasma.
+- Hifas tabicadas en ángulo agudo | Corresponde a Aspergillus.
+E La serología apoya el diagnóstico y sirve para seguir la evolución.
+F idsa-cocci-2016, cdc-cocci
+Q El cuadro dura más de 6 semanas, bajó más de 10 % de peso y tiene diabetes. ¿Qué se indica?
++ Fluconazol 400 mg al día por varios meses | Los síntomas prolongados y la diabetes son motivo para tratar.
+- Ningún tratamiento | Es válido en cuadros leves de personas sanas, que se curan solos.
+- Terbinafina | No es útil en esta infección.
+- Isoniazida con rifampicina | Tratan tuberculosis, que es el diagnóstico diferencial.
+E Con cefalea persistente se hace punción lumbar: la meningitis necesita fluconazol de por vida.
+F idsa-cocci-2016
+
+#C inf-m04 | mir | Neumonía por Legionella
+V Hombre de 60 años, fumador, con fiebre de 39.7 °C, tos escasa, diarrea y confusión 6 días después de alojarse en un hotel con jacuzzi. Sodio 126 mEq/L, CK y transaminasas altas. Hay un infiltrado lobar. El Gram de esputo muestra neutrófilos sin bacterias.
+Q ¿Cuál es la prueba más rápida y el tratamiento?
++ Antígeno en orina y levofloxacino | Detecta el serogrupo 1, y las quinolonas o la azitromicina penetran en los macrófagos.
+- Hemocultivo y ceftriaxona | Los betalactámicos no actúan sobre esta bacteria intracelular.
+- Serología y vancomicina | La serología es tardía y la vancomicina no tiene actividad.
+- Tinción de Ziehl-Neelsen y rifampicina con isoniazida | El cuadro agudo no sugiere tuberculosis.
+E Un antígeno negativo no la descarta: conviene cultivo o PCR de esputo. Es de declaración obligatoria.
+F msd-legionella
+
+#C inf-m05 | mir | Hidatidosis hepática (equinococosis quística)
+V Pastor de 47 años con molestia en el hipocondrio derecho. La ecografía muestra un quiste hepático de 9 cm con vesículas hijas en su interior. La serología es positiva. Hay eosinofilia leve.
+Q ¿Cuál es el tratamiento más adecuado?
++ Cirugía con albendazol antes y después | Un quiste grande con vesículas hijas responde mal al fármaco solo y a la punción.
+- Metronidazol | Trata el absceso amebiano.
+- Albendazol solo durante 3 días | La pauta es de meses y no basta en este tipo de quiste.
+- Drenaje percutáneo sin cobertura antiparasitaria | Puede causar anafilaxia y diseminación.
+E En quistes menores de 5 cm de una sola cavidad basta a veces el albendazol. El perro es el huésped definitivo.
+F msd-hidatidosis
+
+#C inf-m06 | mir | Fiebre Q
+V Ganadero de 39 años que hace 3 semanas ayudó en partos de cabras. Lleva 10 días con fiebre alta, cefalea retroocular intensa y tos leve. ALT 210 U/L, leucocitos normales, plaquetas 128 000/µL. Infiltrado redondeado en la radiografía. Serología de Brucella negativa.
+Q ¿Qué resultado y qué tratamiento corresponden?
++ Anticuerpos contra Coxiella en fase II y doxiciclina | Los de fase II suben en la infección aguda; se trata 14 días.
+- Anticuerpos contra Coxiella en fase I y vigilancia | Un título alto en fase I indica infección persistente, que se trata por meses.
+- Antígeno urinario de neumococo y amoxicilina | No explica la hepatitis ni la exposición.
+- Prueba de Mantoux y tratamiento antituberculoso | El cuadro es agudo y zoonótico.
+E Se transmite por inhalación, sin garrapata. Con valvulopatía hay riesgo de endocarditis con hemocultivos negativos.
+F msd-fiebre-q
+
+#C inf-u04 | usmle | Toxoplasmosis cerebral en VIH
+V Hombre de 38 años con VIH sin tratamiento, con cefalea, fiebre y convulsión. Tiene debilidad del brazo derecho. CD4 de 42/µL. La resonancia muestra varias lesiones con realce en anillo en ganglios basales y unión corticosubcortical. La IgG contra Toxoplasma es positiva.
+Q ¿Cuál es el siguiente paso?
++ Pirimetamina, sulfadiazina y ácido folínico, y repetir la imagen en 10 a 14 días | El tratamiento empírico es también la prueba diagnóstica: si no mejora, se hace biopsia.
+- Biopsia cerebral inmediata | Se reserva para falta de respuesta o cuadro atípico.
+- Radioterapia | Es para linfoma, que suele ser lesión única con PCR de Epstein-Barr positiva.
+- Anfotericina B | Trata criptococosis, que causa meningitis.
+- Albendazol con prednisona | Trata cisticercosis.
+E Con CD4 menores de 100 e IgG positiva se da profilaxis con trimetoprima y sulfametoxazol.
+F msd-toxoplasmosis
+
+#C inf-u05 | usmle | Enfermedad de Lyme temprana
+V Mujer de 30 años que volvió hace 10 días de acampar en Connecticut. Tiene febrícula, cansancio y una mancha roja de 9 cm en la ingle que crece, con centro más claro. No duele. No está embarazada.
+Q ¿Cuál es el siguiente paso?
++ Doxiciclina oral, sin pedir serología | La lesión es suficiente para el diagnóstico, y en esta etapa los anticuerpos suelen ser negativos.
+- Serología en dos pasos y tratar solo si es positiva | Un resultado negativo temprano no la descarta y retrasa el tratamiento.
+- Ceftriaxona intravenosa por 4 semanas | Se usa en afectación grave del sistema nervioso o del corazón.
+- Clotrimazol tópico | No es una tiña.
+- Observar 4 semanas | Puede avanzar a bloqueo auriculoventricular, parálisis facial y artritis.
+E Se da por 10 días. En el embarazo se usa amoxicilina.
+F msd-lyme

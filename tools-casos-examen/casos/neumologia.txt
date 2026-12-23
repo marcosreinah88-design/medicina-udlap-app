@@ -171,3 +171,61 @@ Q ¿Cuál es el tipo histológico más probable?
 - Tumor carcinoide típico | Crece lento, no depende del tabaco y puede causar rubor y diarrea.
 E Hiponatremia hipotónica euvolémica con orina concentrada y sodio urinario mayor de 30: SIADH.
 F msd-ccp, msd-hiponatremia
+
+#C neu-e09 | enarm | Apnea obstructiva del sueño
+V Hombre de 51 años, IMC 37, hipertenso con tres fármacos y presión sin control. Se queda dormido manejando. Su esposa dice que ronca muy fuerte y deja de respirar por momentos. Cuello de 45 cm.
+Q ¿Cómo se confirma el diagnóstico?
++ Polisomnografía o estudio de sueño en casa | Se necesita medir de forma objetiva las pausas; los cuestionarios solo orientan.
+- Cuestionario STOP-Bang | Es tamizaje, no confirma.
+- Espirometría | Evalúa obstrucción bronquial.
+- Electroencefalograma de rutina | No registra la respiración durante la noche.
+E Se confirma con 5 o más eventos por hora con síntomas, o 15 o más aunque no los haya.
+F aasm-pap-2019, msd-saos
+Q El estudio muestra 42 eventos por hora. ¿Cuál es el tratamiento de elección?
++ Presión positiva continua en la vía aérea (CPAP) | Mantiene abierta la faringe y mejora la somnolencia y la presión arterial.
+- Oxígeno por puntas nasales | Mejora la saturación, pero no abre la vía aérea.
+- Benzodiacepina para dormir | Relaja la faringe y empeora las pausas.
+- Cirugía del paladar como primera opción | Es menos eficaz y se reserva para casos elegidos.
+E Bajar de peso es parte del tratamiento. No debe manejar hasta controlar la somnolencia.
+F aasm-pap-2019
+
+#C neu-m04 | mir | Mesotelioma pleural
+V Hombre de 73 años que trabajó en astilleros hace 40 años. Tiene disnea y dolor torácico sordo del lado derecho. La tomografía muestra derrame y engrosamiento pleural nodular que rodea el pulmón, con placas pleurales calcificadas. La citología del líquido no es concluyente.
+Q ¿Cuál es la mejor prueba para el diagnóstico?
++ Biopsia pleural por toracoscopia | Da tejido suficiente para el estudio con inmunohistoquímica, que es lo que lo distingue del adenocarcinoma.
+- Repetir la toracocentesis varias veces | La citología tiene bajo rendimiento en este tumor.
+- Broncoscopia con lavado | La lesión es pleural, no bronquial.
+- Prueba de ADA en el líquido como única prueba | Orienta a tuberculosis pleural.
+E La exposición al amianto precede al tumor por décadas, y el tabaco no es factor de riesgo de este tumor.
+F msd-mesotelioma
+
+#C neu-m05 | mir | Aspergilosis broncopulmonar alérgica
+V Mujer de 32 años con asma mal controlada pese a tratamiento correcto. Expulsa tapones mucosos de color marrón. Eosinófilos 1400/µL, IgE total 2600 UI/mL. La tomografía muestra bronquiectasias centrales con moco denso.
+Q ¿Qué dato falta para completar el diagnóstico?
++ IgE específica o prueba cutánea positiva a Aspergillus fumigatus | Demuestra la sensibilización, que es requisito.
+- Galactomanano en sangre | Se usa en la forma invasiva del inmunodeprimido.
+- Anticuerpos anti-citoplasma de neutrófilo | Orientarían a una vasculitis eosinofílica.
+- Prueba del sudor | Busca fibrosis quística, que también predispone, pero no confirma este cuadro.
+E Se trata con prednisona, itraconazol o ambos, y la respuesta se sigue con la IgE total.
+F msd-abpa
+
+#C neu-m06 | mir | Neumonía organizada criptogénica
+V Mujer de 57 años con tos seca, febrícula y disnea desde hace 7 semanas. Recibió dos ciclos de antibiótico sin mejoría. La tomografía muestra consolidaciones periféricas en ambos lados, que han cambiado de lugar respecto a la previa. Los cultivos son negativos.
+Q Una biopsia muestra tapones de tejido de granulación en los alvéolos y bronquiolos. ¿Cuál es el tratamiento?
++ Prednisona durante varios meses | La respuesta suele ser rápida; se mantiene de 6 a 12 meses.
+- Un tercer antibiótico | No es una infección.
+- Nintedanib | Se usa en la fibrosis pulmonar.
+- Trasplante pulmonar | El pronóstico es bueno con tratamiento.
+E Las recaídas son frecuentes al bajar la dosis y suelen responder al subirla. Hay que descartar fármacos, conectivopatías y radioterapia.
+F msd-cop
+
+#C neu-u04 | usmle | Fibrosis quística
+V Niño de 4 años con tos crónica, neumonías repetidas, evacuaciones grasosas y peso en percentila 3. Tuvo íleo por meconio al nacer. En el cultivo de esputo crece Pseudomonas aeruginosa mucoide.
+Q ¿Qué prueba confirma el diagnóstico?
++ Cloro en sudor de 60 mmol/L o más | El canal CFTR no reabsorbe cloro en la glándula sudorípara.
+- Fracción exhalada de óxido nítrico | Se usa en asma.
+- Medición de inmunoglobulinas | Busca inmunodeficiencia, que no explica el íleo por meconio.
+- Microscopia de cilios | Busca discinesia ciliar, que cursa sin insuficiencia pancreática.
+- Anticuerpos antitransglutaminasa | Buscan enfermedad celíaca.
+E La mutación más común es F508del: la proteína se pliega mal y se degrada. Los moduladores de CFTR, como elexacaftor con tezacaftor e ivacaftor, corrigen el defecto.
+F msd-fq

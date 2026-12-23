@@ -147,3 +147,129 @@ Q ¿Cuál es el tratamiento inicial?
 - Lactulosa y alta | No corrige la torsión.
 E Vólvulo de ciego: no se descomprime bien por endoscopia; el tratamiento es la hemicolectomía derecha.
 F msd-obstruccion
+
+#C cir-e08 | enarm | Cáncer gástrico
+V Hombre de 63 años con pérdida de 9 kg en 4 meses, saciedad temprana y vómito ocasional. Hemoglobina 8.7 g/dL, microcítica. Se palpa un ganglio firme arriba de la clavícula izquierda.
+Q ¿Cuál es el estudio inicial de elección?
++ Endoscopia con biopsias múltiples | Ve la lesión y da histología; se toman al menos 5 a 8 muestras.
+- Serie gastroduodenal con bario | Puede mostrar la lesión, pero no permite biopsia.
+- Antígeno carcinoembrionario | No sirve para diagnosticar.
+- Inhibidor de bomba por 8 semanas y revisar | Con anemia y pérdida de peso no se da tratamiento de prueba.
+E El factor de riesgo prevenible más importante es la infección por Helicobacter pylori.
+F aafp-gastrico-2025
+Q La tomografía muestra metástasis en el hígado. ¿Qué cambia en el manejo?
++ El objetivo pasa a ser paliativo, con tratamiento sistémico según biomarcadores | La resección con intención curativa ya no es posible.
+- Gastrectomía total con linfadenectomía | No mejora la supervivencia con enfermedad diseminada.
+- Resección endoscópica | Es para tumores muy tempranos, limitados a la mucosa.
+- Erradicar H. pylori y vigilar | No trata un tumor avanzado.
+E En el tumor se miden HER2, PD-L1 e inestabilidad de microsatélites, porque definen el tratamiento. El ganglio supraclavicular izquierdo ya sugería diseminación.
+F aafp-gastrico-2025, msd-gastrico
+
+#C cir-e09 | enarm | Torsión testicular
+V Adolescente de 14 años con dolor intenso en el testículo izquierdo desde hace 3 horas, que lo despertó, con náusea y vómito. El testículo está alto y horizontal. No hay reflejo cremastérico de ese lado. Orina normal.
+Q ¿Cuál es la conducta?
++ Exploración quirúrgica urgente | El cuadro es típico: el diagnóstico es clínico y cada hora cuenta.
+- Ultrasonido Doppler y decidir mañana | El Doppler es para casos dudosos y nunca debe retrasar la cirugía.
+- Ceftriaxona y doxiciclina | Es para epididimitis, de inicio gradual y con reflejo presente.
+- Analgésico y observación | El testículo se pierde si no se restablece el flujo.
+E El testículo se salva en 80 a 100 % si se opera antes de 6 a 8 horas, y casi nunca después de 12.
+F msd-torsion-testicular
+Q El testículo recupera su color al destorcerlo. ¿Qué más se hace en la cirugía?
++ Fijar ambos testículos | El defecto de fijación suele ser de los dos lados.
+- Fijar solo el afectado | El otro queda en riesgo de lo mismo.
+- Quitar el testículo afectado | Solo si no es viable.
+- Biopsia de ambos testículos | No aporta nada en este cuadro.
+E La destorsión manual, casi siempre girando hacia afuera, puede intentarse mientras llega la cirugía, pero no la sustituye.
+F msd-torsion-testicular
+
+#C cir-e10 | enarm | Litiasis ureteral obstructiva infectada
+V Mujer de 44 años con cólico en el flanco derecho desde ayer. Hoy tiene escalofrío, T 39.6 °C, FC 122 lpm y PA 92/54 mmHg. La tomografía muestra un cálculo de 8 mm en el uréter proximal con dilatación del riñón.
+Q Además de líquidos y antibiótico, ¿qué procedimiento necesita?
++ Drenar el riñón de urgencia con catéter ureteral o nefrostomía | La orina infectada a presión es un absceso cerrado; el antibiótico no basta.
+- Ureteroscopia con láser hoy mismo | Manipular el cálculo con infección activa puede empeorar la sepsis.
+- Litotricia extracorpórea | Está contraindicada con infección sin tratar.
+- Tamsulosina para que lo expulse | Es para cálculos distales de hasta 10 mm sin infección.
+E El cálculo se trata días o semanas después, cuando la infección ya se resolvió.
+F aua-litiasis, pmc-stent-nefrostomia
+Q Ya recuperada, el cálculo es de estruvita. ¿Con qué se relaciona?
++ Infección por bacterias que producen ureasa, como Proteus | Alcalinizan la orina y precipitan fosfato amónico magnésico.
+- Orina ácida y gota | Eso forma cálculos de ácido úrico.
+- Hiperparatiroidismo | Se relaciona con cálculos de calcio.
+- Defecto en el transporte de cistina | Produce cálculos de cistina, con cristales hexagonales.
+E Los cálculos de estruvita pueden crecer en forma de astas; hay que quitarlos por completo o la infección regresa.
+F aua-litiasis
+
+#C cir-e11 | enarm | Hiperplasia prostática benigna
+V Hombre de 68 años con chorro débil, goteo y 4 levantadas en la noche desde hace un año. Próstata grande, lisa y elástica, sin nódulos. Ultrasonido: 55 mL. Creatinina y examen de orina normales. Le molesta mucho.
+Q ¿Qué tratamiento médico es más adecuado a largo plazo?
++ Tamsulosina con finasterida | Con próstata de 30 mL o más, la combinación evita mejor la progresión que cada fármaco solo.
+- Oxibutinina sola | Puede causar retención urinaria.
+- Ciprofloxacino por 4 semanas | No hay datos de prostatitis.
+- Leuprolida | Es para cáncer de próstata.
+E El alfabloqueador alivia en días; la finasterida tarda de 6 a 12 meses y reduce el antígeno prostático a cerca de la mitad.
+F aafp-hpb-2023
+Q ¿Cuál es una indicación de cirugía?
++ Retención urinaria repetida o daño renal por obstrucción | También infecciones urinarias repetidas, hematuria que no cede y falla del tratamiento médico.
+- Próstata mayor de 30 mL sin síntomas | El tamaño solo no obliga a operar.
+- Antígeno prostático de 2 ng/mL | No indica cirugía de una enfermedad benigna.
+- Levantarse una vez en la noche | Es un síntoma leve.
+E En próstatas de 30 a 80 mL la opción clásica es la resección transuretral; en las más grandes, la enucleación o la prostatectomía simple.
+F aafp-hpb-2023
+
+#C cir-e12 | enarm | Hemorroide externa trombosada
+V Hombre de 34 años con dolor anal intenso desde ayer, que empezó después de cargar un mueble. Junto al ano hay un nódulo azulado, tenso y muy doloroso de 1.5 cm. No hay fiebre ni secreción.
+Q ¿Qué tratamiento da el alivio más rápido?
++ Extirpar el trombo con anestesia local | En los primeros 2 a 3 días alivia antes y recurre menos.
+- Ligadura con banda elástica | Es para las internas; en piel con sensibilidad causa dolor intenso.
+- Antibiótico y drenaje como absceso | No hay fiebre, calor ni pus.
+- Colonoscopia urgente | No hay sangrado ni datos de alarma.
+E Si ya pasaron más de 72 horas y el dolor va cediendo, se prefiere manejo conservador con baños de asiento, analgésico y fibra.
+F aafp-hemorroides-2018
+Q Para evitar que se repita, ¿qué se recomienda primero?
++ Fibra de 25 a 35 g al día, más agua y no pujar | Es la base del tratamiento de todos los tipos.
+- Esfinterotomía lateral interna | Es para fisura anal crónica.
+- Crema con corticoide todos los días por meses | Adelgaza la piel.
+- Hemorroidectomía preventiva | Se reserva para grados altos o síntomas que no ceden.
+E Sangrado con anemia, pérdida de peso o cambio en el hábito intestinal obliga a estudiar el colon.
+F aafp-hemorroides-2018
+
+#C cir-m04 | mir | Adenocarcinoma de páncreas (cabeza)
+V Hombre de 68 años, fumador, con ictericia progresiva sin dolor, coluria y pérdida de 9 kg en 2 meses. Se palpa una vesícula distendida y no dolorosa. Bilirrubina directa 11 mg/dL. La ecografía muestra dilatación de la vía biliar intra y extrahepática, sin cálculos.
+Q ¿Cuál es la prueba de imagen más adecuada para confirmar la sospecha y valorar si se puede operar?
++ Tomografía con protocolo pancreático (multifásica) | Muestra el tumor, su relación con los vasos mesentéricos y portales, y las metástasis.
+- Colangiografía retrógrada endoscópica | Se usa para drenar en casos elegidos, no para estadificar.
+- Determinación de CA 19-9 | Sube también en cualquier obstrucción biliar; sirve para seguimiento.
+- Radiografía con contraste baritado | No valora el páncreas ni los vasos.
+E Si es resecable, puede operarse sin biopsia previa. Se biopsia por ecoendoscopia si habrá quimioterapia antes o si no se opera.
+F msd-pancreas
+
+#C cir-m05 | mir | Hernia femoral (crural) incarcerada
+V Mujer de 79 años, delgada, con dolor abdominal cólico, vómitos y distensión desde hace 24 horas. En la ingle derecha hay un bulto de 3 cm, tenso y doloroso, por debajo y por fuera del tubérculo púbico. No se reduce.
+Q ¿Cuál es la conducta correcta?
++ Cirugía urgente | Hay obstrucción intestinal por una hernia irreductible de cuello estrecho, con alto riesgo de estrangulación.
+- Braguero y revisión en consulta | No resuelve la obstrucción y retrasa la cirugía.
+- Reducción forzada con sedación y alta | Puede devolver al abdomen un asa isquémica.
+- Drenaje del bulto con anestesia local | No es un absceso; se podría perforar el intestino.
+E Es más frecuente en mujeres, y se estrangula con mucha más frecuencia que la inguinal: se repara aunque no dé síntomas.
+F sp-hernia-femoral
+
+#C cir-m06 | mir | Seudoobstrucción aguda del colon (Ogilvie)
+V Hombre de 76 años ingresado hace 5 días por fractura de cadera, en tratamiento con opioides. Tiene distensión abdominal importante y poco dolor, sin fiebre ni irritación peritoneal. La tomografía muestra dilatación del colon derecho con ciego de 10 cm, sin obstrucción mecánica. Potasio 3.0 mEq/L.
+Q ¿Cuál es el tratamiento inicial?
++ Reposo digestivo, sondas, corregir el potasio, retirar opioides y movilizar | Con ciego menor de 12 cm y sin peritonitis, la mayoría mejora en 48 a 72 horas.
+- Hemicolectomía derecha | Se reserva para isquemia, perforación o falla de lo demás.
+- Laxante osmótico por vía oral | Produce gas y empeora la distensión.
+- Loperamida | Frena aún más el colon.
+E Si no mejora o el ciego llega a 12 cm: neostigmina con monitor (causa bradicardia), y después descompresión por colonoscopia.
+F eso-ogilvie
+
+#C cir-u04 | usmle | Síndrome de vaciamiento rápido (dumping)
+V Mujer de 41 años operada de bypass gástrico hace 3 meses. Unos 20 minutos después de tomar jugo o postre tiene cólico, diarrea, palpitaciones, sudoración y ganas de acostarse. Durante el episodio la glucosa es de 118 mg/dL.
+Q ¿Cuál es el mecanismo de estos síntomas?
++ Paso rápido de contenido hiperosmolar al intestino, con salida de líquido a la luz | Explica la distensión, la taquicardia y la liberación de hormonas intestinales en la forma temprana.
+- Secreción excesiva de insulina con hipoglucemia | Es la forma tardía, de 1 a 3 horas después de comer.
+- Sobrecrecimiento bacteriano | Da diarrea y malabsorción sin relación tan inmediata con el azúcar.
+- Úlcera en la anastomosis | Causa dolor y sangrado, no síntomas vasomotores.
+- Estenosis de la anastomosis | Causa vómito y dificultad para pasar los alimentos.
+E Primero, dieta: comidas pequeñas, menos azúcar simple, más proteína y fibra, y líquidos separados. Si falla, acarbosa en la forma tardía u octreotida.
+F pmc-dumping

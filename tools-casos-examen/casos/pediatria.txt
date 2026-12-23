@@ -157,3 +157,198 @@ Q ¿Qué alteración genética se relaciona con este conjunto?
 - Mutación de VHL | Se asocia a carcinoma renal de células claras y hemangioblastomas en adultos.
 E No se debe palpar repetidamente ni hacer biopsia percutánea de rutina, por riesgo de ruptura y siembra.
 F msd-wilms
+
+#C ped-e09 | enarm | Sarampión
+V Niño de 14 meses, sin vacunas, con fiebre de 39.5 °C, tos, rinorrea y ojos rojos desde hace 4 días. Hoy aparecieron manchas rojas detrás de las orejas y en la cara, que bajan hacia el tronco. En la mucosa de las mejillas hay puntos blanquecinos sobre base roja. Un primo regresó de viaje enfermo hace dos semanas.
+Q ¿Qué estudio confirma mejor el diagnóstico en este momento?
++ RT-PCR en exudado faríngeo y orina | Es la prueba de elección al inicio; la IgM puede salir negativa en los primeros 3 días del exantema.
+- IgG en una sola muestra | Una IgG aislada no distingue infección reciente de anticuerpos maternos o previos.
+- Hemocultivo | La causa es un virus; solo se pide si se sospecha una infección bacteriana agregada.
+- Antiestreptolisinas | Buscan infección por estreptococo, que no da tos, conjuntivitis ni estas manchas en la mucosa.
+E La sospecha se notifica de inmediato, sin esperar el laboratorio, y el paciente se aísla con precauciones de vía aérea.
+F msd-sarampion
+Q Además del sostén, ¿qué se le indica a este niño?
++ Vitamina A 200 000 UI por vía oral al día, por 2 días | Es la dosis para 12 meses o más; de 6 a 11 meses son 100 000 UI y en menores de 6 meses 50 000 UI.
+- Amoxicilina profiláctica por 10 días | El antibiótico solo se usa si hay una complicación bacteriana como otitis o neumonía.
+- Aciclovir oral | No tiene actividad contra este virus.
+- Prednisona por 5 días | No acorta la enfermedad y puede empeorar la infección.
+E Las complicaciones que más se vigilan son otitis media, neumonía y encefalitis. La vacuna dentro de las 72 horas protege a los contactos susceptibles.
+F msd-sarampion
+
+#C ped-e10 | enarm | Tosferina
+V Niña de 5 semanas con rinorrea leve hace 10 días y ahora accesos de tos que terminan con cara morada y vómito. Entre los accesos se ve bien y no tiene fiebre. La mamá tose desde hace 3 semanas. Leucocitos 38 000/µL con 75 % de linfocitos.
+Q ¿Cuál es el tratamiento de elección?
++ Azitromicina por 5 días | Es el macrólido preferido en menores de 6 semanas, porque la eritromicina se asocia a estenosis pilórica.
+- Eritromicina por 14 días | Sirve en niños mayores, pero a esta edad aumenta el riesgo de hipertrofia del píloro.
+- Amoxicilina por 7 días | No elimina a la bacteria de la nasofaringe.
+- Salbutamol inhalado y alta | No modifica los accesos, y una lactante tan pequeña con cianosis debe hospitalizarse por riesgo de apnea.
+E El antibiótico ayuda más si se da temprano; después reduce el contagio pero cambia poco los accesos. La PCR nasofaríngea confirma en las primeras 4 semanas.
+F msd-tosferina
+Q ¿Qué se hace con los hermanos y el papá, que viven en la misma casa y están vacunados?
++ Dar azitromicina a todos por 5 días | Los contactos del mismo domicilio reciben profilaxis aunque estén vacunados.
+- Solo observarlos, porque ya están vacunados | La protección de la vacuna baja con los años y no evita que contagien.
+- Dar profilaxis solo a quien ya tosa | El objetivo es tratar antes de que aparezcan síntomas.
+- Aplicar inmunoglobulina | No es parte de la profilaxis de esta enfermedad.
+E La mejor prevención para el recién nacido es vacunar a la madre con Tdpa en cada embarazo.
+F msd-tosferina
+
+#C ped-e11 | enarm | Sepsis neonatal temprana
+V Recién nacida de 38 semanas y 14 horas de vida. La madre tuvo fiebre de 38.9 °C en el parto y rotura de membranas de 26 horas, sin antibiótico. La niña está letárgica, succiona mal, tiene quejido y FR de 74 rpm. T 36.1 °C, llenado capilar de 4 segundos.
+Q ¿Cuál es la conducta inmediata?
++ Tomar hemocultivo y empezar ampicilina con gentamicina | Está clínicamente enferma: se trata sin esperar resultados y el esquema cubre estreptococo del grupo B, E. coli y Listeria.
+- Observar 24 horas y pedir proteína C reactiva seriada | Observar es opción solo si el recién nacido se ve bien.
+- Vancomicina con meropenem | Es un esquema amplio para infección tardía hospitalaria, no el inicial en las primeras horas de vida.
+- Ceftriaxona | Se evita en recién nacidos: desplaza a la bilirrubina y precipita con el calcio.
+E Los signos en el recién nacido son inespecíficos. La hipotermia es tan preocupante como la fiebre.
+F aap-sepsis-2018, msd-sepsis-neonatal
+Q ¿Cuál es el estudio que confirma el diagnóstico?
++ Hemocultivo | El aislamiento de la bacteria en sangre o líquido cefalorraquídeo es lo que confirma.
+- Biometría hemática | Orienta poco y puede ser normal al inicio.
+- Procalcitonina al nacer | Sube de forma normal en las primeras horas de vida.
+- Cultivo de aspirado gástrico | Muestra colonización, no infección.
+E Una muestra de al menos 1 mL mejora el rendimiento del cultivo. La punción lumbar se agrega si la clínica o el cultivo lo sugieren y la niña está estable.
+F aap-sepsis-2018
+Q El cultivo sigue estéril a las 48 horas y la niña está bien desde el primer día. ¿Qué se hace?
++ Suspender los antibióticos | Con cultivo estéril a las 36 a 48 horas y buena evolución, seguirlos aumenta riesgos sin beneficio.
+- Completar 14 días por el antecedente materno | El factor de riesgo por sí solo no justifica un ciclo completo.
+- Cambiar a vía oral hasta 10 días | No hay infección demostrada que tratar.
+- Agregar fluconazol | No hay datos de infección por hongos.
+E Los antibióticos prolongados sin infección probada se asocian con enterocolitis e infección tardía, sobre todo en prematuros.
+F aap-sepsis-2018
+
+#C ped-e12 | enarm | Enterocolitis necrosante
+V Prematuro de 29 semanas y 15 días de vida, alimentado con fórmula. Desde ayer tiene residuo gástrico con bilis, distensión abdominal, evacuación con sangre y apneas. Radiografía: aire dentro de la pared del intestino. No hay aire libre.
+Q ¿Cuál es el manejo inicial?
++ Ayuno, sonda gástrica a descompresión, líquidos y antibiótico de amplio espectro | Es el manejo médico, que resuelve de la mitad a tres cuartas partes de los casos.
+- Laparotomía inmediata | Se reserva para perforación, peritonitis o deterioro a pesar del tratamiento.
+- Cambiar a fórmula hidrolizada | Hay que suspender toda la vía enteral.
+- Enema con medio de contraste | Puede perforar el intestino y no aporta nada: la radiografía ya es diagnóstica.
+E La neumatosis intestinal y el gas en la vena porta son los signos radiográficos que dan el diagnóstico.
+F msd-ecn
+Q Dos días después aparece aire libre bajo el diafragma. ¿Qué indica?
++ Perforación e intervención quirúrgica | El neumoperitoneo es la indicación quirúrgica más clara.
+- Respuesta esperada al tratamiento | El aire libre nunca es parte de la evolución normal.
+- Error de técnica: repetir la placa en 24 horas | Retrasar la cirugía aumenta la mortalidad.
+- Paso de aire por la sonda | La sonda gástrica no deja aire en la cavidad peritoneal.
+E La leche humana es la medida que mejor previene esta enfermedad en el prematuro.
+F msd-ecn
+
+#C ped-e13 | enarm | Atresia de esófago con fístula traqueoesofágica
+V Recién nacido de 37 semanas con polihidramnios prenatal. A las 2 horas tiene salivación espumosa abundante, y al darle leche tose y se pone cianótico. La sonda orogástrica se detiene a 10 cm. En la radiografía la sonda está enrollada en el tórax alto y hay aire en el estómago.
+Q ¿Qué significa el aire en el estómago?
++ Que hay comunicación entre la tráquea y el esófago distal | El aire solo puede llegar por la fístula, porque el esófago está interrumpido.
+- Que el esófago es permeable | La sonda no avanza: el esófago está cerrado en su parte alta.
+- Que la sonda está en la tráquea | La sonda se ve enrollada en el fondo de saco esofágico.
+- Que hay obstrucción duodenal | Eso daría la imagen de doble burbuja, no una sonda detenida en el tórax.
+E Un abdomen sin aire sugiere atresia sin fístula distal.
+F msd-atresia-esofago
+Q Mientras se programa la cirugía, ¿qué medida es prioritaria?
++ Ayuno, cabeza elevada y aspiración continua del fondo de saco superior | Evita que aspire saliva y contenido gástrico, que es lo que daña el pulmón.
+- Esofagograma con bario | El contraste puede aspirarse; el diagnóstico ya está hecho con la sonda.
+- Ventilación con mascarilla a presión alta | El aire pasa por la fístula y distiende el estómago.
+- Alimentar con sonda en el fondo de saco | La leche terminaría en la vía aérea.
+E Hasta la mitad tiene otra malformación. Antes de operar se pide ecocardiograma y se buscan los defectos de la asociación VACTERL.
+F msd-atresia-esofago
+
+#C ped-e14 | enarm | Otitis media aguda
+V Niño de 16 meses con catarro de 3 días, que desde anoche llora, se jala la oreja y tiene 39.4 °C. En la otoscopia ambos tímpanos están abombados, rojos y sin movilidad. No ha recibido antibióticos en el último año y no es alérgico.
+Q ¿Cuál es el tratamiento?
++ Amoxicilina 80 a 90 mg/kg al día | Tiene menos de 2 años y es bilateral con fiebre alta: se trata, y este es el fármaco de elección.
+- Observar 48 a 72 horas sin antibiótico | Es opción en mayores de 2 años con cuadro leve, o de 6 a 23 meses si es unilateral y leve.
+- Amoxicilina con clavulanato de inicio | Se prefiere si tomó amoxicilina en los últimos 30 días, hay conjuntivitis purulenta o falla el tratamiento.
+- Gotas óticas con antibiótico | El tímpano está íntegro: las gotas no llegan al oído medio.
+E Lo que más pesa para el diagnóstico es el abombamiento del tímpano. El dolor se trata siempre, con o sin antibiótico.
+F aafp-oma-2013
+Q A las 72 horas sigue con fiebre de 39 °C y el tímpano igual. ¿Qué se hace?
++ Cambiar a amoxicilina con clavulanato | La falla a 48 a 72 horas sugiere bacterias productoras de betalactamasa.
+- Seguir igual hasta completar 10 días | La mejoría se espera en 48 a 72 horas.
+- Agregar un antihistamínico | No ayuda y puede tener efectos adversos.
+- Colocar tubos de ventilación | Se consideran en episodios de repetición, no en una falla aislada.
+E Si también falla, sigue ceftriaxona intramuscular. Dolor y aumento de volumen detrás de la oreja obligan a buscar mastoiditis.
+F aafp-oma-2013
+
+#C ped-e15 | enarm | Maltrato infantil físico
+V Lactante de 4 meses llevado porque «no mueve la pierna». El cuidador dice que se cayó del sillón ayer. Tiene moretones en la oreja y el tórax de distinto color. La radiografía muestra fractura en la esquina de la metáfisis del fémur distal.
+Q ¿Qué estudio de imagen se debe agregar?
++ Serie ósea completa | Es obligada en menores de 2 años con esta sospecha: busca fracturas ocultas en costillas y metáfisis.
+- Densitometría ósea | No busca fracturas ocultas y no hay datos de fragilidad ósea.
+- Ultrasonido de cadera | La lesión está en el fémur distal y no explica los moretones.
+- Ninguno, porque la caída lo explica | Un bebé de 4 meses que no se desplaza no se hace esas lesiones al caer de un sillón.
+E Son muy sospechosos los moretones en tronco, oreja o cuello en menores de 4 años, y cualquier moretón en un menor de 4 meses o que aún no se desplaza.
+F aafp-maltrato-2013
+Q ¿Cuál es la obligación del médico?
++ Hospitalizar para protegerlo y dar aviso a la autoridad | Basta la sospecha razonable; no hay que probarla para notificar.
+- Confrontar al cuidador y dejarlo ir si acepta | Pone en riesgo al niño y no cumple con el aviso.
+- Citar en una semana con otro familiar | El niño puede volver a ser lesionado.
+- Esperar a que un juez pida el informe | El aviso le toca a quien detecta el caso.
+E También hay que valorar traumatismo craneal (tomografía o resonancia) y revisar el fondo de ojo.
+F aafp-maltrato-2013
+
+#C ped-e16 | enarm | Infección urinaria febril en lactante
+V Niña de 8 meses con fiebre de 39.2 °C de 2 días, sin foco en la exploración. Come menos, pero acepta líquidos y no se ve tóxica. El examen de orina por sonda tiene nitritos positivos y 30 leucocitos por campo.
+Q ¿Qué sigue?
++ Urocultivo de esa muestra y antibiótico oral | La muestra por sonda es válida y la vía oral es igual de útil si tolera y no está tóxica.
+- Repetir con bolsa recolectora para cultivo | La bolsa se contamina: solo sirve para descartar si sale negativa.
+- Esperar el cultivo para tratar | Retrasar el tratamiento de una infección febril aumenta el riesgo de cicatriz renal.
+- Antitérmico y revisión en 5 días | Deja sin tratar una probable pielonefritis.
+E Se hospitaliza y se usa vía intravenosa si está tóxica, deshidratada o no tolera la vía oral. El tratamiento dura de 7 a 14 días.
+F msd-ivu-ninos
+Q Se cura sin problema de este primer episodio. ¿Qué estudio de imagen se recomienda?
++ Ultrasonido renal y vesical | Busca malformaciones u obstrucción después de la primera infección febril a esta edad.
+- Cistouretrograma miccional a todas | Se reserva para ultrasonido alterado, evolución atípica o infecciones repetidas.
+- Tomografía con contraste | Irradia y no se necesita.
+- Urografía excretora | El ultrasonido la sustituyó.
+E El estreñimiento y el mal hábito para orinar son causas corregibles de infecciones repetidas.
+F msd-ivu-ninos
+
+#C ped-m04 | mir | Retinoblastoma
+V Niña de 14 meses cuyos padres notan que en las fotografías una pupila se ve blanca. Tiene además estrabismo de ese ojo. No tiene dolor ni fiebre.
+Q ¿Cuál es la conducta correcta?
++ Fondo de ojo por oftalmólogo de forma urgente, con dilatación | La leucocoria es un tumor maligno hasta demostrar lo contrario.
+- Biopsia del ojo | Está contraindicada por el riesgo de diseminación.
+- Parche en el otro ojo y control en 6 meses | Se retrasaría el diagnóstico.
+- Antibiótico tópico | No hay infección.
+E Se confirma con ecografía y resonancia. La mutación germinal de RB1 da tumores en ambos ojos y riesgo de osteosarcoma; se estudia a los hermanos.
+F msd-retinoblastoma
+
+#C ped-m05 | mir | Eritema infeccioso (parvovirus B19)
+V Niño de 6 años con mejillas muy rojas y un exantema en forma de encaje en los brazos, que se acentúa con el sol. Hace una semana tuvo febrícula. Su madre está embarazada de 15 semanas. Su primo, que tiene esferocitosis, está pálido y muy cansado desde ayer.
+Q ¿Qué complicación tiene el primo?
++ Crisis aplásica transitoria | El virus infecta a los precursores eritroides y, si los hematíes viven poco, la hemoglobina cae de golpe con reticulocitos bajos.
+- Secuestro esplénico | Tendría el bazo muy grande y reticulocitos altos.
+- Leucemia aguda | No es una consecuencia de este virus.
+- Déficit de hierro | No aparece en un día.
+E A la embarazada se le piden IgG e IgM: el riesgo fetal es la anemia con hidrops. Cuando sale el exantema el niño ya casi no contagia.
+F msd-parvovirus
+
+#C ped-m06 | mir | Exantema súbito (roséola)
+V Lactante de 10 meses con fiebre de 39.8 °C durante 3 días, buen estado general y una convulsión breve al inicio. Hoy la fiebre desapareció de golpe y le salieron manchas rosadas pequeñas en el tronco.
+Q ¿Cuál es el agente causal más frecuente?
++ Virus herpes humano 6 | La fiebre alta que cede justo cuando aparece el exantema es lo característico.
+- Virus del sarampión | El exantema sale con la fiebre en su punto más alto, con tos y conjuntivitis.
+- Streptococcus pyogenes | El exantema es áspero, con faringitis, y es raro a esta edad.
+- Parvovirus B19 | Causa mejillas rojas en escolares.
+E Es benigno y solo necesita soporte. Es causa común de crisis febril.
+F msd-roseola
+
+#C ped-u04 | usmle | Distrofia muscular de Duchenne
+V Niño de 5 años que se cae mucho y sube escaleras con dificultad. Para levantarse del piso se apoya con las manos sobre sus propias piernas. Tiene las pantorrillas grandes y firmes. CK 14 500 U/L.
+Q ¿Qué tipo de mutación es la más frecuente en esta enfermedad?
++ Deleción que cambia el marco de lectura del gen de la distrofina | No se produce proteína funcional; si el marco se conserva, el cuadro es más leve (Becker).
+- Expansión de repeticiones CTG | Es de la distrofia miotónica.
+- Deleción del gen SMN1 | Es de la atrofia muscular espinal, con CK normal o poco elevada.
+- Duplicación de PMP22 | Es de la enfermedad de Charcot-Marie-Tooth.
+- Mutación puntual del ADN mitocondrial | Es de miopatías mitocondriales.
+E Se hereda ligada al X. Los corticoides retrasan la pérdida de la marcha; se vigilan corazón y respiración.
+F msd-duchenne
+
+#C ped-u05 | usmle | Fenilcetonuria
+V Niña de 14 meses, nacida en casa y sin tamiz neonatal, con retraso del desarrollo, convulsiones y eccema. Tiene el pelo y la piel más claros que sus hermanos, y un olor a humedad. Fenilalanina muy alta en sangre.
+Q ¿Qué aminoácido se vuelve esencial en esta enfermedad?
++ Tirosina | La enzima que la forma a partir de fenilalanina está ausente; de ella dependen la melanina y la dopamina.
+- Leucina | Se restringe en la enfermedad de la orina con olor a jarabe de arce.
+- Metionina | Se restringe en la homocistinuria clásica.
+- Lisina | Se pierde en la orina en la cistinuria, y ya es esencial.
+- Glicina | No depende de esta vía.
+E Se trata con dieta baja en fenilalanina de por vida y sin aspartamo. Una embarazada con mal control puede tener un hijo con microcefalia y cardiopatía.
+F msd-pku

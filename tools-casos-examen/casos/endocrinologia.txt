@@ -171,3 +171,106 @@ Q ¿En qué parte de la nefrona actúa el fármaco que corrigió el cuadro?
 - Receptores V1 del músculo liso vascular | Causan vasoconstricción y la desmopresina casi no los activa.
 E Si la orina se concentra más de 50 % con desmopresina, el defecto es central. Si casi no cambia, es nefrogénico (litio, hipercalcemia).
 F msd-avp
+
+#C end-e09 | enarm | Estado hiperosmolar hiperglucémico
+V Mujer de 74 años con diabetes tipo 2 y una infección urinaria de una semana. Está somnolienta y muy deshidratada. Glucosa 920 mg/dL, sodio 148 mEq/L, pH 7.36, bicarbonato 21 mEq/L, beta-hidroxibutirato 0.8 mmol/L.
+Q ¿Cuál es la primera medida?
++ Solución cristaloide intravenosa | El déficit de agua es de varios litros; los líquidos restauran la perfusión y ya bajan la glucosa.
+- Insulina en bolo antes de los líquidos | Mete agua a la célula y puede causar colapso circulatorio.
+- Bicarbonato | No hay acidosis.
+- Solución glucosada al 5 % | Se agrega cuando la glucosa baja a cerca de 250 mg/dL.
+E Hay que medir el potasio antes de la insulina: si es menor de 3.5 mEq/L, primero se repone.
+F ccjm-crisis
+Q ¿Cuál es la osmolaridad efectiva?
++ 347 mOsm/kg | 2 × 148 + 920/18 = 296 + 51.
+- 296 mOsm/kg | Falta sumar la glucosa.
+- 199 mOsm/kg | Falta multiplicar el sodio por 2.
+- 1068 mOsm/kg | Suma la glucosa sin dividirla entre 18.
+E Criterio de osmolaridad efectiva: más de 300 mOsm/kg. Bajar la osmolaridad demasiado rápido favorece edema cerebral.
+F ada-crisis-2024, ccjm-crisis
+
+#C end-e10 | enarm | Prolactinoma
+V Mujer de 29 años sin menstruación desde hace 8 meses y con salida de leche por ambos pezones. No toma medicamentos. Embarazo negativo, TSH normal. Prolactina 165 ng/mL. La resonancia muestra una lesión hipofisaria de 7 mm.
+Q ¿Cuál es el fármaco de elección?
++ Cabergolina | Es el agonista dopaminérgico más eficaz y mejor tolerado; normaliza la hormona y reduce la lesión.
+- Metoclopramida | Bloquea la dopamina y sube la prolactina.
+- Octreotida | Se usa en acromegalia.
+- Levotiroxina | La función tiroidea es normal.
+E En lesiones pequeñas y bien delimitadas la cirugía con un neurocirujano experto también es una opción inicial que se le explica.
+F pituitary-prl-2023
+Q ¿Qué se tenía que descartar antes de pedir la resonancia?
++ Embarazo, hipotiroidismo y fármacos como antipsicóticos | Son las causas más comunes de prolactina alta.
+- Hiperparatiroidismo | No es una causa habitual.
+- Deficiencia de vitamina D | No eleva la prolactina.
+- Anemia ferropénica | No se relaciona con el cuadro.
+E Una lesión grande con prolactina apenas elevada puede ser un tumor de otro tipo que comprime el tallo, o un error del ensayo que se corrige diluyendo la muestra.
+F pituitary-prl-2023
+
+#C end-e11 | enarm | Tiroiditis subaguda
+V Mujer de 42 años con dolor en la parte anterior del cuello que sube al oído, fiebre de 38.2 °C y palpitaciones. Tuvo un catarro hace 3 semanas. Tiroides muy dolorosa y firme. TSH 0.02 mUI/L, T4 libre alta, velocidad de sedimentación 88 mm/h.
+Q ¿Qué se espera en la captación de yodo radiactivo?
++ Muy baja | La hormona sale de folículos destruidos; la glándula no está produciendo de más.
+- Alta y difusa | Es el patrón de la enfermedad de Graves.
+- Alta en un solo nódulo | Es el patrón del adenoma tóxico.
+- Alta en parches | Es el patrón del bocio multinodular tóxico.
+E Suele pasar por una fase de exceso de hormona, luego una de falta, y se recupera en meses.
+F msd-tiroiditis
+Q ¿Cuál es el tratamiento?
++ Antiinflamatorio no esteroideo, con propranolol si hay palpitaciones | Trata el dolor y los síntomas; si no cede se usa prednisona.
+- Metimazol | No sirve: no hay producción aumentada de hormona.
+- Yodo radiactivo | La glándula no lo capta.
+- Tiroidectomía | La enfermedad se resuelve sola.
+E La prednisona, 15 a 30 mg al día con descenso en semanas, quita el dolor en 1 a 2 días.
+F msd-tiroiditis
+
+#C end-m04 | mir | Insulinoma
+V Mujer de 44 años con episodios de confusión y sudoración en ayunas que ceden al comer. Ha subido 7 kg. Durante un ayuno vigilado presenta síntomas con glucosa 41 mg/dL, insulina 14 µU/mL, péptido C 2.1 ng/mL, beta-hidroxibutirato bajo y sulfonilureas negativas en sangre.
+Q ¿Cuál es el siguiente paso?
++ Prueba de imagen del páncreas | El hiperinsulinismo endógeno ya está demostrado; toca localizar la lesión.
+- Buscar anticuerpos contra el receptor de TSH | No se relacionan con la hipoglucemia.
+- Interrogar por inyección de insulina a escondidas | En ese caso el péptido C estaría bajo.
+- Cirugía exploradora sin localizar | Primero se busca con tomografía o resonancia y, si no se ve, con ecoendoscopia.
+E La tríada de Whipple es: síntomas, glucosa baja y alivio al corregirla. La mayoría son únicos, pequeños y benignos, y se curan con cirugía.
+F msd-insulinoma
+
+#C end-m05 | mir | Hipocalcemia tras tiroidectomía (hipoparatiroidismo)
+V Mujer de 46 años operada ayer de tiroidectomía total. Refiere hormigueo alrededor de la boca y calambres en las manos, con espasmo carpopedal. Calcio corregido 6.8 mg/dL, fósforo 5.9 mg/dL, PTH indetectable. QTc 510 ms.
+Q ¿Cuál es el tratamiento inmediato?
++ Gluconato de calcio intravenoso con monitor | Hay síntomas graves y QT largo; se sigue con calcio oral y calcitriol.
+- Solo carbonato de calcio oral | Es insuficiente con tetania y QT prolongado.
+- Colecalciferol en dosis semanal | Tarda y necesita PTH para activarse en el riñón.
+- Bisfosfonato intravenoso | Baja más el calcio.
+E Si el calcio no sube, medir el magnesio. A largo plazo se busca un calcio en el límite bajo, para evitar hipercalciuria y cálculos.
+F pubmed-hipopara
+
+#C end-m06 | mir | Carcinoma papilar de tiroides
+V Mujer de 36 años con un nódulo tiroideo de 2.2 cm, sólido, hipoecoico y con microcalcificaciones. TSH normal. La punción muestra células con núcleos claros, hendiduras nucleares y seudoinclusiones. No hay adenopatías ni extensión fuera de la glándula.
+Q ¿Cuál es la afirmación correcta?
++ La hemitiroidectomía es una opción válida | Un tumor único de 1 a 4 cm, sin ganglios ni extensión, puede tratarse así.
+- Se necesita calcitonina para el seguimiento | Es el marcador del carcinoma medular; aquí se usa la tiroglobulina.
+- Se disemina sobre todo por la sangre | Lo típico es la vía linfática; la hematógena es propia del folicular.
+- Siempre requiere yodo radiactivo | Se reserva según el riesgo de recurrencia, tras tiroidectomía total.
+E Es el tumor maligno de tiroides más frecuente y con mejor pronóstico. La radiación en el cuello en la infancia es factor de riesgo.
+F msd-tiroides-ca
+
+#C end-u04 | usmle | Síndrome de Klinefelter
+V Hombre de 29 años que consulta por infertilidad. Mide 1.90 m, con piernas largas, poco vello facial, ginecomastia y testículos pequeños y firmes. No hay espermatozoides en el semen.
+Q ¿Qué perfil hormonal se espera?
++ FSH alta, LH alta, testosterona baja | Los túbulos están fibrosados: falta la inhibina y fallan las células de Leydig.
+- FSH baja, LH baja, testosterona baja | Es hipogonadismo central, como el síndrome de Kallmann.
+- FSH normal, LH alta, testosterona alta | Es el patrón de la resistencia a andrógenos.
+- FSH baja, LH baja, testosterona alta | Se ve con testosterona externa o un tumor productor.
+- FSH normal, LH normal, testosterona normal | No explica el fenotipo.
+E El cariotipo más común es 47,XXY. Hay mayor riesgo de cáncer de mama, tumor germinal del mediastino y osteoporosis.
+F msd-klinefelter
+
+#C end-u05 | usmle | Diabetes monogénica (MODY)
+V Mujer de 22 años, delgada, con glucosa de 210 mg/dL y hemoglobina glucosilada de 8.1 %. No ha tenido cetoacidosis. Los autoanticuerpos son negativos y el péptido C es detectable. Su madre, su tío y su abuelo tuvieron diabetes antes de los 25 años. El estudio genético muestra una mutación en HNF1A.
+Q ¿Cuál es el tratamiento inicial más adecuado?
++ Una sulfonilurea en dosis baja | Cierra el canal de potasio de la célula beta y evita el paso que está fallando; la respuesta es muy buena.
+- Insulina en esquema basal y bolos | No hay déficit absoluto de insulina.
+- Ningún tratamiento | Es lo adecuado en la forma por mutación de glucocinasa.
+- Inmunoterapia contra CD3 | Retrasa la diabetes tipo 1, que aquí no hay.
+- Dieta sin gluten | No trata la diabetes.
+E Se hereda de forma autosómica dominante: varias generaciones seguidas con diabetes temprana, sin anticuerpos ni obesidad.
+F msd-monogenica

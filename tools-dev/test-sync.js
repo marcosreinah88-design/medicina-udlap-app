@@ -63,7 +63,7 @@ function device(srv, token, cap = Infinity) {
   win.window = win; win.self = win;
   vm.createContext(win);
   vm.runInContext(SRC, win);
-  return { ls, data, run: (manual, force) => win.__medSyncRun(manual, force) };
+  return { ls, data, run: (manual, force) => win.__medSyncRun(manual, force), merge: (k, l, r) => win.__medMerge(k, l, r) };
 }
 
 let fails = 0, total = 0;
@@ -123,6 +123,38 @@ function check(name, cond, info) { total++; if (cond) console.log("  ✓ " + nam
     check("A con la clave nueva junta lo suyo y lo de B", A.ls.getItem("carrera-plan") === "de B" && A.ls.getItem("carrera-examenes") === "de A");
     await B.run(true);
     check("B recibe lo de A", B.ls.getItem("carrera-examenes") === "de A");
+  }
+
+  console.log("4. Banco de casos del entrenador: por pregunta gana la más reciente; simulacros por id, los 30 más recientes");
+  {
+    const s = server(), A = device(s, "ghp_misma");
+    const L = JSON.stringify({ v: 1, r: { q1: { u: 100, n: 1, ok: 0 }, q2: { u: 300, n: 1, ok: 1 } }, s: [{ id: "a1", u: 10 }] });
+    const R = JSON.stringify({ v: 1, r: { q1: { u: 200, n: 2, ok: 1 }, q3: { u: 50, n: 1, ok: 0 } }, s: [{ id: "b1", u: 20 }] });
+    const m = JSON.parse(A.merge("carrera-banco-casos", L, R));
+    check("q1: gana la respuesta con u más reciente (la de B)", m.r.q1.u === 200 && m.r.q1.ok === 1);
+    check("q2 y q3 se conservan", m.r.q2 && m.r.q2.u === 300 && m.r.q3 && m.r.q3.u === 50);
+    check("simulacros de los dos aparatos, por id", m.s.map((x) => x.id).join() === "a1,b1");
+    const many = (p, n) => Array.from({ length: n }, (_, i) => ({ id: p + i, u: i + 1 }));
+    const M = JSON.parse(A.merge("carrera-banco-casos", JSON.stringify({ v: 1, r: {}, s: many("a", 25) }), JSON.stringify({ v: 1, r: {}, s: many("b", 25) })));
+    check("simulacros: se quedan 30", M.s.length === 30);
+    check("simulacros: ordenados por u y con los más recientes", M.s[0].u === 11 && M.s[29].u === 25 && M.s.every((x, i, a) => !i || a[i - 1].u <= x.u));
+    const plan = (t, d) => JSON.stringify({ d, rep: [], nue: [], t });
+    check("plan de simulacros: gana el más reciente (t), completo", A.merge("carrera-plan-casos", plan(5, "2026-12-23"), plan(9, "2026-12-23")) === plan(9, "2026-12-23"));
+    check("plan de simulacros: el local también gana si es más reciente", A.merge("carrera-plan-casos", plan(9, "2026-12-23"), plan(5, "2026-12-23")) === plan(9, "2026-12-23"));
+  }
+
+  console.log("5. Simulacro a medias no viaja; el banco sí se junta entre aparatos");
+  {
+    const s = server(), A = device(s, "ghp_misma"), B = device(s, "ghp_misma");
+    A.ls.setItem("carrera-banco-casos-sim", JSON.stringify({ x: "a medias" }));
+    A.ls.setItem("carrera-banco-casos", JSON.stringify({ v: 1, r: { q1: { u: 100, n: 1, ok: 0 } }, s: [] }));
+    await A.run(true);
+    await B.run(true);
+    check("el simulacro a medias no llega al otro aparato", B.ls.getItem("carrera-banco-casos-sim") === null);
+    check("el banco de casos sí llega", B.ls.getItem("carrera-banco-casos") !== null && JSON.parse(B.ls.getItem("carrera-banco-casos")).r.q1.u === 100);
+    B.ls.setItem("carrera-banco-casos", JSON.stringify({ v: 1, r: { q1: { u: 100, n: 1, ok: 0 }, q2: { u: 400, n: 1, ok: 1 } }, s: [] }));
+    await B.run(true); await A.run(true);
+    check("A recibe la pregunta nueva de B", JSON.parse(A.ls.getItem("carrera-banco-casos")).r.q2.u === 400);
   }
 
   console.log(`\n${total - fails}/${total} pruebas bien`);

@@ -157,3 +157,140 @@ Q ¿Cuál es el tratamiento más eficaz?
 - Bloqueador beta | Puede empeorar el choque.
 E Se detiene el enfriamiento cerca de 38.5 a 39 °C. Vigilar rabdomiólisis, coagulopatía y daño hepático. La alteración mental lo distingue del agotamiento por calor.
 F msd-calor
+
+#C urg-e09 | enarm | Paro cardiaco por fibrilación ventricular
+V Hombre de 58 años que se desploma en la sala de espera. No responde, no respira y no tiene pulso. Se inicia reanimación. El monitor muestra un trazo rápido, irregular, sin complejos QRS.
+Q ¿Cuál es la intervención prioritaria?
++ Desfibrilar de inmediato y seguir con compresiones | Es lo que más aumenta la supervivencia en un ritmo desfibrilable.
+- Adrenalina antes de la primera descarga | Se da si fallan las primeras descargas.
+- Intubar antes de desfibrilar | La vía aérea avanzada no debe retrasar la descarga.
+- Buscar el pulso 30 segundos más | La revisión no debe pasar de 10 segundos.
+E Las compresiones van a 100 a 120 por minuto, con 5 a 6 cm de profundidad y mínimas pausas.
+F aha-acls-2025
+Q Tras tres descargas y adrenalina sigue igual. ¿Qué fármaco se puede agregar?
++ Amiodarona 300 mg en bolo | Es opción en ritmo que no cede a las descargas; la lidocaína es la alternativa.
+- Atropina 1 mg | No sirve en este ritmo.
+- Cloruro de calcio de rutina | No mejora la supervivencia si no hay hiperpotasemia u otra causa concreta.
+- Sulfato de magnesio de rutina | Se reserva para torsades de pointes.
+E La vía intravenosa es la primera opción; la intraósea si no se consigue. La adrenalina se repite cada 3 a 5 minutos.
+F aha-acls-2025
+
+#C urg-e10 | enarm | Fractura de pelvis con choque hemorrágico
+V Motociclista de 29 años. Vía aérea permeable. PA 78/40 mmHg, FC 138 lpm. La pelvis es inestable a la exploración. Tórax sin alteraciones. El ultrasonido FAST no muestra líquido libre. Tiene sangre en el meato urinario.
+Q ¿Qué se hace primero para controlar el sangrado?
++ Colocar una faja pélvica a la altura de los trocánteres mayores | Cierra el anillo y reduce el espacio donde se acumula la sangre.
+- Faja a la altura de las crestas iliacas | Demasiado alta: no cierra el anillo y puede abrirlo.
+- Repetir la maniobra de compresión de la pelvis | Puede desprender coágulos; se explora una sola vez, con suavidad.
+- Laparotomía exploradora | El FAST negativo hace poco probable que el sangrado sea del abdomen.
+E Al mismo tiempo se activa el protocolo de transfusión masiva con hemoderivados en proporción equilibrada.
+F wses-pelvis
+Q Sigue inestable con la faja y la transfusión. ¿Cuál es el siguiente paso?
++ Empaquetamiento preperitoneal o angioembolización | Controlan el sangrado venoso y arterial de la pelvis; el orden depende de lo que haya disponible.
+- Tomografía con contraste | No se traslada a tomografía a un paciente inestable.
+- Sonda urinaria inmediata | La sangre en el meato obliga a descartar lesión de uretra con uretrografía.
+- Fijación interna definitiva | Se hace después de controlar el sangrado.
+E La mayor parte del sangrado pélvico es venoso y óseo.
+F wses-pelvis
+
+#C urg-e11 | enarm | Mordedura de serpiente (vipérido)
+V Campesino de 40 años de Veracruz, mordido en la mano hace 2 horas por una serpiente de cabeza triangular. Tiene dos orificios, dolor intenso, edema que ya llega al codo, equimosis y sangrado de encías. TP y TTP alargados.
+Q ¿Cuál es el tratamiento específico?
++ Faboterápico antiviperino intravenoso, con dosis según la gravedad | Neutraliza el veneno; el edema extenso con coagulopatía indica un cuadro grave.
+- Plasma fresco congelado solo | El veneno sigue consumiendo factores si no se neutraliza.
+- Faboterápico anticoralillo | Es para elápidos, que causan parálisis con poco daño local.
+- Antihistamínico y observación | No neutraliza el veneno.
+E El grado se revisa cada pocas horas: si avanza el edema o sigue la coagulopatía, se repite la dosis.
+F citver-bothrops-2026
+Q ¿Qué medida es correcta desde el lugar del accidente?
++ Inmovilizar la extremidad, quitar anillos y trasladar | Limita la difusión del veneno y evita la compresión cuando aumente el edema.
+- Torniquete apretado | Concentra el veneno y causa isquemia.
+- Cortar y succionar la herida | No extrae el veneno y agrega daño e infección.
+- Aplicar hielo directo | Aumenta la necrosis.
+E Se evitan los antiinflamatorios no esteroideos por el riesgo de sangrado. También se revisa la vacuna contra el tétanos.
+F citver-bothrops-2026
+
+#C urg-e12 | enarm | Intoxicación por metanol
+V Hombre de 37 años que tomó licor adulterado hace 20 horas. Ve «como nieve», tiene dolor abdominal y respira rápido y profundo. pH 7.05, bicarbonato 6 mEq/L, brecha aniónica 30, brecha osmolal elevada. Lactato apenas alto.
+Q ¿Qué sustancia causa el daño visual?
++ Ácido fórmico | Es el metabolito que lesiona el nervio óptico y produce la acidosis.
+- Ácido oxálico | Viene del etilenglicol y daña el riñón.
+- Acetona | Viene del isopropanol: da cetosis sin acidosis importante.
+- Acetaldehído | Viene del etanol y no causa ceguera.
+E Al principio predomina la brecha osmolal; conforme se metaboliza, sube la brecha aniónica.
+F pmc-metanol
+Q ¿Cuál es el tratamiento completo?
++ Fomepizol (o etanol si no hay), bicarbonato, ácido folínico y hemodiálisis | El antídoto frena el metabolismo y la diálisis quita el tóxico; la acidosis grave y el daño visual la indican.
+- Carbón activado y lavado gástrico | El tóxico se absorbe rápido y no se une bien al carbón.
+- Solo bicarbonato | No detiene la producción del metabolito.
+- Flumazenil | Es para benzodiacepinas.
+E Fomepizol: 15 mg/kg de carga y luego 10 mg/kg cada 12 horas; durante la diálisis se da con más frecuencia.
+F pmc-metanol
+
+#C urg-e13 | enarm | Luxación anterior de hombro
+V Hombre de 22 años que cayó con el brazo abierto y girado hacia afuera. Sostiene el brazo en ligera separación, con el hombro «cuadrado» y dolor intenso. No siente bien la piel sobre el deltoides.
+Q ¿Qué nervio está afectado?
++ Axilar | Rodea el cuello del húmero; da la sensibilidad sobre el deltoides y mueve ese músculo.
+- Radial | Su lesión da mano caída y es típica de la fractura de la diáfisis.
+- Cubital | Da alteración en el meñique y los interóseos.
+- Musculocutáneo | Afecta la flexión del codo y la cara lateral del antebrazo.
+E Pulso, fuerza y sensibilidad se registran antes y después de reducir. La mayoría de estas lesiones se recupera sola.
+F msd-hombro
+Q ¿Cuál es la secuencia correcta?
++ Radiografías, reducción cerrada con analgesia y radiografía de control | Descarta fractura antes de mover y confirma el resultado.
+- Reducir sin radiografía aunque sea su primera vez | Una fractura del cuello del húmero puede desplazarse con la maniobra.
+- Cirugía inmediata | Se considera si no se puede reducir, hay fractura asociada o inestabilidad repetida.
+- Inmovilizar en esa posición y citar en una semana | Dejarla sin reducir dificulta el manejo y daña el cartílago.
+E En jóvenes la recurrencia es muy frecuente. Tras una convulsión o descarga eléctrica hay que pensar en la luxación posterior, que se escapa en la placa de frente.
+F msd-hombro
+
+#C urg-m04 | mir | Hematoma subdural crónico
+V Hombre de 81 años en tratamiento con apixabán, con confusión, marcha inestable y debilidad leve del brazo izquierdo desde hace 2 semanas. Se golpeó la cabeza hace mes y medio. La tomografía muestra una colección hipodensa en semiluna de 16 mm del lado derecho, con desviación de la línea media de 8 mm.
+Q ¿Cuál es el tratamiento?
++ Evacuación por trépano, tras suspender y revertir el anticoagulante | Hay síntomas y efecto de masa; dejar un drenaje reduce la recurrencia.
+- Reposo y control en 3 meses | Solo sirve en colecciones pequeñas sin síntomas.
+- Trombólisis intravenosa | Está contraindicada: hay sangre.
+- Punción lumbar evacuadora | Puede causar herniación.
+E Se produce por rotura de venas puente. La forma de semiluna cruza suturas; la epidural, biconvexa, no.
+F msd-tce, pmc-subdural
+
+#C urg-m05 | mir | Hipotermia accidental
+V Montañero de 38 años rescatado de la nieve, inconsciente y sin avalancha. Temperatura esofágica de 24 °C. No hay pulso; el monitor muestra fibrilación ventricular. Se dieron 3 descargas sin éxito. Potasio 4.6 mEq/L.
+Q ¿Cuál es la mejor conducta?
++ Mantener la reanimación y trasladar a un centro con circulación extracorpórea | Es la forma más eficaz de recalentar en paro, y puede haber recuperación neurológica tras horas.
+- Suspender la reanimación por falta de respuesta | No se declara la muerte por hipotermia sin recalentar, salvo lesión mortal o potasio muy alto.
+- Adrenalina cada 3 minutos en dosis altas | Por debajo de 30 °C los fármacos se difieren.
+- Fricción enérgica de las extremidades | No recalienta el centro del cuerpo y puede dañar los tejidos.
+E En la hipotermia aparece la onda J de Osborn. Los movimientos bruscos pueden desencadenar fibrilación ventricular.
+F msd-hipotermia
+
+#C urg-m06 | mir | Intoxicación por betabloqueadores
+V Mujer de 45 años que ingirió 40 tabletas de propranolol hace 3 horas. PA 68/40 mmHg, FC 38 lpm, somnolienta, glucosa 62 mg/dL. No responde a líquidos ni a atropina. El QRS es normal.
+Q Además del vasopresor, ¿qué tratamiento tiene mayor recomendación?
++ Insulina en dosis altas con glucosa | Mejora la contractilidad del corazón cuando el bloqueo beta es grave.
+- Flumazenilo | Antagoniza las benzodiacepinas.
+- N-acetilcisteína | Es para el paracetamol.
+- Fisostigmina | Puede empeorar la bradicardia.
+E Bolo de 1 U/kg y después infusión, con control frecuente de glucosa y potasio. El glucagón es razonable; si el choque no cede, ECMO.
+F aha-intox-2023
+
+#C urg-u04 | usmle | Intoxicación por antidepresivos tricíclicos
+V Mujer de 29 años encontrada somnolienta junto a un frasco vacío de amitriptilina. PA 82/50 mmHg, FC 128 lpm, piel seca y caliente, pupilas dilatadas. El QRS mide 140 ms, con onda R alta en aVR. Convulsiona una vez.
+Q ¿Cómo actúa el tratamiento de elección?
++ Aporta sodio y alcaliniza la sangre, lo que disminuye el bloqueo del canal de sodio | El bicarbonato estrecha el QRS y mejora la presión.
+- Bloquea los receptores de acetilcolina | El fármaco ingerido ya lo hace; la empeoraría.
+- Inhibe la acetilcolinesterasa | La fisostigmina puede causar asistolia en este caso.
+- Antagoniza el receptor de benzodiacepinas | El flumazenilo puede provocar convulsiones.
+- Bloquea los canales de sodio | Los antiarrítmicos como la procainamida empeoran el QRS.
+E Un QRS mayor de 100 ms predice convulsiones, y mayor de 160 ms, arritmias. Las convulsiones se tratan con benzodiacepinas.
+F aha-intox-2023, wikem-tca
+
+#C urg-u05 | usmle | Intoxicación por salicilatos
+V Hombre de 20 años con zumbido de oídos, vómito y respiración rápida y profunda 6 horas después de tomar un frasco de analgésicos. Temperatura 38.4 °C. pH 7.44, PaCO2 20 mmHg, bicarbonato 13 mEq/L, brecha aniónica 22.
+Q ¿Cuál es el trastorno ácido-base?
++ Alcalosis respiratoria con acidosis metabólica de brecha aniónica alta | Se estimula el centro respiratorio y a la vez se acumulan ácidos orgánicos.
+- Acidosis metabólica con compensación respiratoria adecuada | Se esperaría una PaCO2 cercana a 28 y pH bajo.
+- Alcalosis respiratoria crónica compensada | La brecha aniónica sería normal.
+- Acidosis respiratoria con alcalosis metabólica | La PaCO2 está baja, no alta.
+- Alcalosis metabólica pura | El bicarbonato está bajo.
+E Se da bicarbonato para alcalinizar sangre y orina, con potasio. Hay que evitar intubar si es posible. Diálisis si hay confusión, edema pulmonar, falla renal o niveles muy altos.
+F msd-salicilatos

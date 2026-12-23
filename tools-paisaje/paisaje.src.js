@@ -168,6 +168,11 @@
     const o=b.__o=seguir();b.hidden=!o;if(!o)return;
     b.innerHTML=`<span><small>Seguir donde me quedé</small><strong>${esc(o.t)}</strong>${o.s?`<em>${esc(o.s)}</em>`:""}</span><span class="b">Continuar</span>`;
   }
+  /* el entrenador (iframe) habla con el hub: solo le hacemos caso a nuestros propios iframes */
+  addEventListener("message",ev=>{const d=ev.data;if(!ev.source||!d||typeof d!=="object"||d.med!=="entrenador")return;
+    if(!Array.from(document.querySelectorAll("iframe")).some(f=>f.contentWindow===ev.source))return;
+    if(d.t==="hola"){ev.source.postMessage({med:"entrenador",t:"listo",practica:!!window.Practica},"*");return}
+    if(d.t==="guia"&&typeof d.p==="string"&&typeof d.k==="string"){const x=guia(d.p);if(x)abrir({h:"guia-"+x.id,k:d.k,c:String(d.s||"").slice(0,200)})}});
   /* si abre una guía desde el buscador o un enlace, queda como la última aunque todavía no vea ningún subtema */
   addEventListener("hashchange",()=>{const m=/^#guia-([^~]+)/.exec(location.hash);if(!m)return;let x;try{x=G.find(y=>y.id===decodeURIComponent(m[1]))}catch(e){}
     if(!x)return;const p=guideFile(x),u=J("carrera-ultimo",null);if(u&&u.p===p)return;try{localStorage.setItem("carrera-ultimo",JSON.stringify({p,k:"",t:Date.now()}))}catch(e){}});
@@ -179,14 +184,34 @@
   const subtemas=()=>SUB?Promise.resolve(SUB):subP||(subP=fetch("subtemas.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{subP=null;return SUB=d}));
   /* la guía de un examen: por el nombre de la materia */
   function guiaDe(nombre){const n=" "+plano(nombre)+" ";let m=null,mejor=0;try{for(const x of G){for(const t of [x.title,x.area]){const p=plano(t);if(p.length>4&&n.includes(" "+p+" ")){const v=p.length+(x.sem===semAct()?100:0);if(v>mejor){mejor=v;m=x}}}}}catch(e){}return m}
+  /* renglón del entrenador (carrera-banco-casos y carrera-plan-casos): lo que toca hoy, o null si no hay avance */
+  const diaDe=ms=>{const d=new Date(ms),z=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())};
+  function casosRen(){
+    const bc=J("carrera-banco-casos",null),r=bc&&bc.r&&typeof bc.r==="object"?bc.r:null;
+    if(!r||!Object.keys(r).length)return null;
+    const hoy=hoyD(),dest="mat-casos-examen";let n=0;
+    for(const id in r){const x=r[id]||{};let toca=null;
+      if(typeof x.d==="string")toca=x.d;
+      else if(x.ok===0&&typeof x.u==="number"){const d=new Date(x.u);d.setDate(d.getDate()+1);toca=diaDe(d.getTime())}
+      if(toca&&toca<=hoy)n++}
+    const pl=J("carrera-plan-casos",null);
+    if(pl&&pl.d===hoy){const hecha=x=>{const v=r[x];return !!(v&&typeof v.u==="number"&&diaDe(v.u)===hoy)},
+      ids=[...new Set([...(Array.isArray(pl.rep)?pl.rep:[]),...(Array.isArray(pl.nue)?pl.nue:[])])],f=ids.filter(x=>!hecha(x)).length;
+      return f?{t:"Plan de simulacros",s:f===1?"Falta 1 pregunta de hoy":`Faltan ${f} preguntas de hoy`,h:dest}
+        :{ok:1,t:"Plan de simulacros",s:"Listo por hoy",h:dest}}
+    if(n>0)return {t:n===1?"Repasar 1 caso que fallaste":`Repasar ${n} casos que fallaste`,s:"Simulacros ENARM, MIR y USMLE",h:dest};
+    return {t:"Abrir tu plan de simulacros",s:"Casos nuevos según tus fallos",h:dest}}
   function armaPlan(){
     const L=[],hoy=hoyD(),pl=(n,a,b)=>n===1?a:b;
     const r=window.Repaso&&Repaso.hoy&&Repaso.hoy();
     if(r){const g=r.g,f=(k,a,b)=>{const n=g?Math.max(0,g[k]-r.d[k]):0;return n?n+" "+pl(n,a,b):""},q=g?[f("t","tarjeta","tarjetas"),f("p","pregunta","preguntas"),f("c","caso","casos")].filter(Boolean):r.due?[r.due+" "+pl(r.due,"tarjeta","tarjetas")]:[];
       if(q.length)L.push({t:"Repasar "+q.join(", ").replace(/, ([^,]*)$/," y $1"),s:g&&r.pct?`Vas al ${r.pct} % de tu meta`:r.due?"Lo que vence hoy de todas tus materias":"Tarjetas nuevas de tus materias",h:"repaso"});
       else if(g&&r.parts)L.push({ok:1,t:"Repaso de hoy",s:"Meta cumplida",h:"repaso"})}
+    /* el renglón del entrenador va después del repaso y antes de los temas de examen; con él, el tope de examen sube en 1 */
+    let cas=null;try{cas=casosRen()}catch(e){}
+    if(cas)L.push(cas);
     let X=[];try{X=Progreso.exams()}catch(e){}
-    for(const o of X){if(!o.hoy||L.length>=3)continue;const q=o.d===0?"es hoy":o.d===1?"es mañana":`en ${o.d} días`;
+    for(const o of X){if(!o.hoy||L.length>=(cas?4:3))continue;const q=o.d===0?"es hoy":o.d===1?"es mañana":`en ${o.d} días`;
       if(!o.falta)L.push({ok:1,t:"Temas de "+o.e.name,s:`${o.hoy} de ${o.hoy} de hoy · examen ${q}`,h:"calendario"});
       else o.next.slice(0,2).forEach(t=>L.push({t,s:`Tema de examen: ${o.e.name}, ${q}`,h:"calendario"}))}
     /* materia de la que faltan subtemas: la del examen más cercano, la última que leíste o la más avanzada del semestre */
@@ -244,5 +269,5 @@
   const todo=()=>{hoy();plan();anillos();nieve();cumbre()};
   const listo=()=>{mover();acomodo();todo();arranca()};
   if(document.readyState==="complete")listo();else{mover();acomodo();addEventListener("load",listo)}
-  addEventListener("storage",e=>{if(!e.key||/^carrera-(ultimo|vistos|last-sem|calendario|plan-hist)$/.test(e.key)){clearTimeout(tT);tT=setTimeout(todo,150)}if(e.key==="carrera-portada")setTimeout(()=>modo(e.newValue==="clasica"),0)});
+  addEventListener("storage",e=>{if(!e.key||/^carrera-(ultimo|vistos|last-sem|calendario|plan-hist|banco-casos|plan-casos)$/.test(e.key)){clearTimeout(tT);tT=setTimeout(todo,150)}if(e.key==="carrera-portada")setTimeout(()=>modo(e.newValue==="clasica"),0)});
 })();

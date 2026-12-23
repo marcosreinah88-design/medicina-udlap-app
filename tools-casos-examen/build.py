@@ -21,6 +21,8 @@ Formato del .txt (una línea por campo; vacías y las que empiezan con // se ign
   F esc-aha-key, otra-key             (claves de fuentes.json)
 
 fuentes.json = {"clave": {"t": "Título, año", "u": "https://..."}}
+guias.tsv    = id del caso <TAB> página de site/ <TAB> llave del subtema (de site/subtemas.json). Con eso cada caso
+               lleva g = [página, llave, título, tarjetas, preguntas] y el plan de hoy manda a la guía y a su práctica.
 """
 import json
 import os
@@ -29,6 +31,7 @@ import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = os.path.join(HERE, "..", "site")
 EXAMENES = {"enarm": 4, "mir": 4, "usmle": 5}
 RE_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 RE_CLAVE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
@@ -59,6 +62,39 @@ def leer_fuentes(ruta):
         if not re.match(r"^https://\S+$", u):
             fail(ruta, None, "la fuente %r necesita una URL https" % k)
     return d
+
+
+def leer_guias(ruta):
+    """guias.tsv → {id de caso: [página, llave, título, tarjetas, preguntas]}, con los conteos de site/ligas/."""
+    if not os.path.exists(ruta):
+        return {}
+    with open(os.path.join(SITE, "subtemas.json"), encoding="utf-8") as f:
+        subtemas = json.load(f)
+    titulos = {(p, k): (n, t) for p, temas in subtemas.items() for t, subs in temas for n, k in subs}
+    ligas, alias = {}, {}
+    carpeta = os.path.join(SITE, "ligas")
+    for nombre in sorted(os.listdir(carpeta)):
+        with open(os.path.join(carpeta, nombre), encoding="utf-8") as f:
+            d = json.load(f)
+        ligas.update(d["p"])
+        alias.update(d.get("i") or {})
+    guias = {}
+    with open(ruta, encoding="utf-8") as f:
+        for n, linea in enumerate(f, 1):
+            linea = linea.rstrip("\n")
+            if not linea.strip() or linea.startswith("#"):
+                continue
+            partes = linea.split("\t")
+            if len(partes) != 3:
+                fail(ruta, n, "se espera: id <TAB> página <TAB> llave")
+            cid, pag, llave = partes
+            if (pag, llave) not in titulos:
+                fail(ruta, n, "el subtema no existe en subtemas.json: %s · %s" % (pag, llave))
+            if cid in guias:
+                fail(ruta, n, "caso repetido: %s" % cid)
+            liga = ligas.get(alias.get(pag, pag), {}).get(llave, {})
+            guias[cid] = [pag, llave, titulos[(pag, llave)][0], len(liga.get("c", [])), len(liga.get("q", []))]
+    return guias
 
 
 def parsear(ruta, fuentes):
@@ -207,6 +243,7 @@ def parsear(ruta, fuentes):
 
 def construir(carpeta, ruta_fuentes, salida):
     fuentes = leer_fuentes(ruta_fuentes)
+    guias = leer_guias(os.path.join(os.path.dirname(ruta_fuentes), "guias.tsv"))
     archivos = sorted(f for f in os.listdir(carpeta) if f.endswith(".txt"))
     vistos_esp, vistos_caso = {}, {}
     esps = []
@@ -220,7 +257,12 @@ def construir(carpeta, ruta_fuentes, salida):
             if c["id"] in vistos_caso:
                 fail(ruta, None, "id de caso repetido: %r (también en %s)" % (c["id"], vistos_caso[c["id"]]))
             vistos_caso[c["id"]] = nombre
+            if c["id"] in guias:
+                c["g"] = guias[c["id"]]
         esps.append((e, ruta))
+    huerfanas = sorted(set(guias) - set(vistos_caso))
+    if huerfanas and len(vistos_esp) > 1:
+        fail("guias.tsv", None, "casos que no existen: %s" % ", ".join(huerfanas))
     esps.sort(key=lambda t: t[0]["id"])
 
     os.makedirs(salida, exist_ok=True)

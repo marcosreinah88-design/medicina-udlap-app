@@ -23,7 +23,7 @@ Q = [
 ("pancreas","tx",True,
  "Paciente con pancreatitis aguda en las primeras horas. ¿Cómo se dan los líquidos IV según la guía?",
  ["Ringer lactato con metas: FC <120 lpm y uresis >0.5 mL/kg/h, evitando la sobrecarga", "Solución salina a 20 mL/kg/h por 48 h", "Coloides como primera opción", "Restringir líquidos para no aumentar el edema pancreático"],
- "Lo clave son las primeras 24 h (5–10 mL/kg/h en la revisión), de preferencia Ringer lactato, con metas de FC <120 y uresis >0.5 mL/kg/h; la sobrecarga aumenta la muerte. WATERFALL†: la reanimación agresiva no mejoró y dio más sobrecarga.",
+ "Lo clave son las primeras 24 h (la revisión da 5–10 mL/kg/h; ACG 2024†: 1.5 mL/kg/h, con bolo de 10 mL/kg solo si hay hipovolemia), de preferencia Ringer lactato, con metas de FC <120 y uresis >0.5 mL/kg/h; la sobrecarga aumenta la muerte. WATERFALL†: la reanimación agresiva no mejoró y dio más sobrecarga.",
  "Manejo hospitalario"),
 ("pancreas","tx",True,
  "Paciente con pancreatitis aguda moderada que ya no vomita y tiene hambre al segundo día. ¿Qué indicas en la nutrición?",

@@ -119,11 +119,11 @@ HERO_JS=r'''
     const hr=new Date().getHours(),ld=longDate(t);
     $("#chKick").textContent=(hr<12?"Buenos días":hr<19?"Buenas tardes":"Buenas noches")+", Marcos";
     $("#chDate").textContent=ld.charAt(0).toUpperCase()+ld.slice(1);
-    const st=UDLAP.filter(ev=>ev.k==="clases"&&/^Primer día de clases/.test(ev.t)&&ev.s<=t).pop(),en=st&&UDLAP.find(ev=>ev.k==="clases"&&/^Último día de clases/.test(ev.t)&&ev.s>=st.s);
+    const st=CALESC.filter(ev=>ev.k==="clases"&&/^Primer día de clases/.test(ev.t)&&ev.s<=t).pop(),en=st&&CALESC.find(ev=>ev.k==="clases"&&/^Último día de clases/.test(ev.t)&&ev.s>=st.s);
     let sem="";
     if(st&&en&&t<=en.s){const tot=diff(st.s,en.s)||1,gone=diff(st.s,t),left=diff(t,en.s);
       sem=`<p>${esc(en.t.split("· ")[1]||"Semestre")} · semana <b>${Math.floor(gone/7)+1}</b> de ${Math.ceil((tot+1)/7)} · ${left?`faltan <b>${left}</b> ${left===1?"día":"días"} de clases`:"<b>último día de clases</b>"}</p><span><i style="width:${Math.min(100,Math.max(2,Math.round(gone/tot*100)))}%"></i></span>`}
-    else{const nx=UDLAP.find(ev=>(ev.e||ev.s)>=t&&UDLAP_KIND[ev.k].bar);if(nx)sem=`<p>${nx.s<=t?"Ahora":"Próximo"}: <b>${esc(nx.t)}</b> · ${esc(uRange(nx))}</p>`}
+    else{const nx=CALESC.find(ev=>(ev.e||ev.s)>=t&&ESC_KIND[ev.k].bar);if(nx)sem=`<p>${nx.s<=t?"Ahora":"Próximo"}: <b>${esc(nx.t)}</b> · ${esc(uRange(nx))}</p>`}
     $("#chSem").innerHTML=sem;$("#chSem").hidden=!sem;
     const nx=up.slice().sort((a,b)=>a.date.localeCompare(b.date))[0],k1=$("#chK1");
     if(nx){const n=diff(t,nx.date);k1.className="ch-k"+(n<=3?" hot":"");k1.innerHTML=`<b>${n===0?"HOY":n}</b><span><small>${n===0?"Examen hoy":n===1?"Examen mañana":"Días al examen"}</small><em>${esc(nx.name)}</em></span>`}
@@ -139,7 +139,7 @@ HERO_JS=r'''
       const ex=state.exams.filter(e=>e.date===k),ent=its.filter(x=>x.kind==="pend"&&x.p.due===k),stu=its.filter(x=>x.kind!=="exam"&&x.kind!=="pend");
       const off=showU&&(UD[k]||[]).some(ev=>ev.k==="asueto"||ev.k==="vacaciones"),fb=showF&&(FB[k]||[]).length;
       const dots=[...ex.map(e=>`<i class="x" style="--c:${e.color}"></i>`),...(ent.length?['<i style="--c:#ff9a57"></i>']:[]),...[...new Set(stu.map(x=>x.e.color))].slice(0,2).map(c=>`<i style="--c:${c}"></i>`)].slice(0,3).join("");
-      const lbl=ex.length?"Examen":ent.length?(ent.length===1?"Entrega":ent.length+" entregas"):off?"Sin clases":stu.length?stu.length+(stu.length===1?" tema":" temas"):fb?"Aztecas":"";
+      const lbl=ex.length?"Examen":ent.length?(ent.length===1?"Entrega":ent.length+" entregas"):off?"Sin clases":stu.length?stu.length+(stu.length===1?" tema":" temas"):fb?"Equipo":"";
       const tip=[...ex.map(e=>"Examen: "+e.name),...ent.map(x=>"Entrega: "+x.text),...(stu.length?[stu.length+" por estudiar"]:[]),...(off?["Sin clases"]:[])].join(", ");
       w+=`<button type="button" class="cw${i===0?" td":""}${ex.length?" ex":""}${off?" off":""}" data-wk="${k}"${tip?` title="${esc(tip)}"`:""} aria-label="${esc(longDate(k)+(tip?": "+tip:""))}"><small>${i===0?"Hoy":DIAS[d.getDay()]}</small><b>${d.getDate()}</b><span class="cwd">${dots}</span><span class="cwt">${lbl?esc(lbl):"&nbsp;"}</span></button>`}
     $("#chWeek").innerHTML=w;
@@ -169,8 +169,8 @@ R=[
  ('<section class="ccard"><h3>Mis exámenes <small id="calCount">','<section class="ccard" id="calExams"><h3>'+hi(I_EXM,1)+'Mis exámenes <small id="calCount">',1),
  ('<div class="mhead"><button type="button" class="mnav" id="mPrev" aria-label="Mes anterior">‹</button><b id="mTitle"></b><button type="button" class="mnav" id="mNext" aria-label="Mes siguiente">›</button></div>',
   '<div class="mhead"><b id="mTitle"></b><div class="mnavs"><button type="button" class="mtoday" id="mToday">Hoy</button><button type="button" class="mnav" id="mPrev" aria-label="Mes anterior">‹</button><button type="button" class="mnav" id="mNext" aria-label="Mes siguiente">›</button></div></div>',1),
- ('<summary><h3>Fechas UDLAP <small','<summary><h3>'+hi(I_UD)+'Fechas UDLAP <small',1),
- ('<summary><h3>Aztecas UDLAP <small','<summary><h3>'+hi(I_BALL)+'Aztecas UDLAP <small',1),
+ ('<summary><h3>Fechas escolares <small','<summary><h3>'+hi(I_UD)+'Fechas escolares <small',1),
+ ('<summary><h3>Partidos <small','<summary><h3>'+hi(I_BALL)+'Partidos <small',1),
  ('<summary><h3 id="calFormTtl">Agregar examen</h3>','<summary><h3>'+hi(I_PLUS,1)+'<span id="calFormTtl">Agregar examen</span></h3>',1),
  # JS del calendario
  ('  let pFilter="";\n','  let pFilter="";\n  const IC_EDIT=\''+I_EDIT+'\',IC_DEL=\''+I_DEL+'\',IC_SUN=\''+I_SUN+'\';\n',1),

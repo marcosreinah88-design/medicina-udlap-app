@@ -1,5 +1,5 @@
 # Aire en la parte de arriba de la portada (dic 2026): la fila de botones (Calendario … Configuración) ya no
-# choca con la línea «UDLAP · Licenciatura en Medicina · Cholula, Puebla», y la corona tiene espacio entre
+# choca con la línea «Licenciatura en Medicina», y la corona tiene espacio entre
 # «Marcos David» y la R. Solo CSS; la corona sigue siendo solo un enlace. Idempotente.
 # Uso: python3 tools-portada/patch_aire.py [html…]   (sin argumentos: site/index.html y site/app.html; sirve con la copia del artefacto)
 import os,re,sys

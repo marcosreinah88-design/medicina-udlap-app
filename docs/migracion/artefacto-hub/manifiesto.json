@@ -375,15 +375,15 @@
    "desde_site": "favoritos.js"
   },
   {
-   "path": "img/udlap.jpg",
-   "sha256": "e16f523c87bdcbdc79acedcad8fbf24feac15ab3e8526c5e5441b8c49ae6964e",
-   "size": 24647,
-   "desde_site": "img/udlap.jpg"
+   "path": "img/logo.jpg",
+   "sha256": "88a2316953dcb3609e62defc658579c9df94c82e062996b68d1bf12daec1ae9b",
+   "size": 34608,
+   "desde_site": "img/logo.jpg"
   },
   {
    "path": "index.html",
-   "sha256": "cc338960e8742a65656e1ed23d30c529f49d124d4f8cfaae00e2b725e129d742",
-   "size": 1583098
+   "sha256": "27e39bafb9173d6354eb7b1819323390ce01ae5f3fc09552880017efc9d5d7cf",
+   "size": 1607499
   },
   {
    "path": "progreso.js",
@@ -404,58 +404,58 @@
   },
   {
    "path": "s1/guias/anatomofisiologia.html",
-   "sha256": "67edb89ae7c44cae8c7f0b4b96e6c8e5e3334ecd1048db000f892519fc00d321",
-   "size": 373594
+   "sha256": "06465cbf9731978ca04b9805a5b78f5180ff444577ad27e55d90177af89f5bc6",
+   "size": 373582
   },
   {
    "path": "s1/guias/bioquimica.html",
-   "sha256": "e68b06ad32e49aae5484de47b2cb6d05eb0de155ae868880afd4d8f947039371",
-   "size": 203451
+   "sha256": "6aa37962762f963eb1926fdd9b24886d07079fd8fe17148e014665ab79b7e0f4",
+   "size": 203439
   },
   {
    "path": "s1/guias/embriologia-genetica.html",
-   "sha256": "f65bdbcfe6c176b0c758019638c56fd74c13043c89a369c272b7b363ac0bc0dd",
-   "size": 72104
+   "sha256": "a6265c59963199170cae9382e4da0a7016aa7b175ccae2effcaa6cdaa900de51",
+   "size": 72092
   },
   {
    "path": "s1/guias/histologia.html",
-   "sha256": "bc7fc299fe77bbff737611c82b8506e2e86b5c38a0e48d062a7060b7ea225fe0",
-   "size": 1578916
+   "sha256": "16ffcfed883fd812e316fccfb02dbc6a300079d1b1904725fa461a328bfe53f3",
+   "size": 1578904
   },
   {
    "path": "s1/guias/simulacion-i.html",
-   "sha256": "80b1a637cd19f45997593fad82170bb4b48d65d205417da5f9cb69c4c2f4d4d2",
-   "size": 81998
+   "sha256": "2fd3d1471c189702a52fee3da8a5fd5a61bf48069b8968b3df237a969b916160",
+   "size": 81986
   },
   {
    "path": "s1/index.html",
-   "sha256": "9283153811ac010f53586be54412a968281f21f85ce055b9ae724fc3b2f9dd30",
-   "size": 32159
+   "sha256": "5e4388c1f0ccfb2aa27dbc71706becd3e659131ce6860bb577b30fdcfc3fc0f2",
+   "size": 32140
   },
   {
    "path": "s2/guias/anatomia-humana-i.html",
-   "sha256": "7089aabba3485cae64d1c65242c02c349d35c9dca8ef64d099438be81cde7489",
-   "size": 3581471
+   "sha256": "315d21456abf0c34d6e5d7802c5344f002c4dc9fb05e1dddbdc3c2ba0e84935a",
+   "size": 3581459
   },
   {
    "path": "s2/guias/biologia-celular.html",
-   "sha256": "d1529d1cb583da9735a5bece655430e32e2b849ed6799f78153359cd075df4b8",
-   "size": 1624895
+   "sha256": "4a50b9802b511739bdd614fced2417e0348c2b73fd95d84f6931882f59cb69c8",
+   "size": 1624883
   },
   {
    "path": "s2/guias/fisiologia.html",
-   "sha256": "e29f01fcc372d8ec46e35c6673e5fe2e1dd8c82efb2adb9e146af366e95c2bb9",
-   "size": 413048
+   "sha256": "acb086c8f712a9435cd1bc3310bce41b9d2002643ee713101e3f5b4757315e9b",
+   "size": 413036
   },
   {
    "path": "s2/guias/simulacion-ii.html",
-   "sha256": "238c525d85bde7cf4e50487fff14fb90508a2b52189383e13804a6247a5fc302",
-   "size": 66884
+   "sha256": "cc2533a98022f769cf6dfb7e905df010c65ccdda43d032f70957080d33b15d5c",
+   "size": 66872
   },
   {
    "path": "s2/index.html",
-   "sha256": "a9b2b4acf92d456ab25b676d520fc8126ba06ec4524e22ddcf87ad5a32a60b9b",
-   "size": 31318
+   "sha256": "62e1e7c01ef677ce90dc0b25104f88127ff205dc504c92aee817220e8fea62d8",
+   "size": 31299
   },
   {
    "path": "s3/anatomia/img/alveolo.webp",
@@ -859,8 +859,8 @@
   },
   {
    "path": "s3/fisiologia-clinica/index.html",
-   "sha256": "2ad2f7bd401f5adb3497cc698e94b4f6cd5c2708e8ecc04a588b306ce04da48c",
-   "size": 534499
+   "sha256": "2691e880afa0b6747ce9d8766c28614bbd00bbeecac171e57a4cfca84f0c4ae3",
+   "size": 534487
   },
   {
    "path": "s3/index.html",
@@ -869,18 +869,18 @@
   },
   {
    "path": "s3/microbiologia/index.html",
-   "sha256": "f9976ddf3ca771eb2febc5a6873140c0c963213519461f5ec29f74bbd7ab1e7e",
-   "size": 1078102
+   "sha256": "d5ff8b2565bc7ad99c0366c1785ef0dc00c8ea2f7dd6ac070870de4366da5efa",
+   "size": 1078090
   },
   {
    "path": "s3/propedeutica/index.html",
-   "sha256": "7eba7a50c472ef434be4be16431d4706b564440b9b27c58cfc7970c4c30e30b5",
-   "size": 140190
+   "sha256": "7a735f7df73c1e69f82a1334a7dd27256518a0c7fdb24ba9fd508c0551863d6e",
+   "size": 140178
   },
   {
    "path": "s3/simulacion-iii/index.html",
-   "sha256": "96c71c57959783bdb75a911de65968a6e1de918c935bc4c254843b4c7cff6ef8",
-   "size": 263900
+   "sha256": "c74bf1997364297001ecd18c780a4a004f02f7ec1006fa0f8bb5cccde20fa219",
+   "size": 263888
   },
   {
    "path": "s4/apps/cirugia.html",
@@ -1397,23 +1397,23 @@
   },
   {
    "path": "s5/esofago/index.html",
-   "sha256": "b7b0f0592a1841488da0e818f05c1409db1542d1d2227e7cfa23ccba77bd80a0",
-   "size": 275902
+   "sha256": "fdebc264be9c070419eadbb64fc0a15ec85ae8994d3aa666ad6e0b07427e8a68",
+   "size": 275875
   },
   {
    "path": "s5/examen-bloque-iii/index.html",
-   "sha256": "add7fb9255aead2aabcc11dcb8a6b926cf7c0c8e52ac10ba930b2705e8db2ac2",
-   "size": 179540
+   "sha256": "43373bcdaa01be93cee857d4c86b84ccd4991d433e680831a5f0e79c8e50bee4",
+   "size": 179532
   },
   {
    "path": "s5/examen-gastro-dx-tx/index.html",
-   "sha256": "5b899d8ac50b2c9eb59b25d2d77be4042f6c8cfbc82ed3ac3d5ca05c110a3b4c",
-   "size": 160306
+   "sha256": "baacd910a98059ffc220b390c657d41a8cfd034b9831e1af45b9fc351612e006",
+   "size": 160298
   },
   {
    "path": "s5/examenes-por-articulo/index.html",
-   "sha256": "d9fa3e841c3b672d893fae85e67a7ed5be09d9c48487ef6237c0db25d39343eb",
-   "size": 220624
+   "sha256": "f8027d79dd1d38a33a8e37a3ec0a445c0620630da55b22d9416ed1122dc330c2",
+   "size": 220616
   },
   {
    "path": "s5/gastro/img/aguda-algoritmo.webp",
@@ -1753,13 +1753,13 @@
   },
   {
    "path": "s5/gastro/index.html",
-   "sha256": "8329ae66066a7fcf5503b01013e93f3b01064ed64811ecba6774d73a9b7f7def",
-   "size": 1468580
+   "sha256": "ffa4eef626e46c884154644e8fabec1d67afaf57e828d97444a4bd51cd768179",
+   "size": 1468544
   },
   {
    "path": "s5/hepatobiliar/index.html",
-   "sha256": "9b2c58b54c0133ef75a63bfcdc122e37bff4b8920ee3bbf91cd665f80db468c2",
-   "size": 817859
+   "sha256": "6c24eabd3f66ba0363d5353b21d5104d2b481fdad7b7ccbe44eb3c76e95c0726",
+   "size": 817832
   },
   {
    "path": "s5/imagenologia/index.html",
@@ -1768,8 +1768,8 @@
   },
   {
    "path": "s5/index.html",
-   "sha256": "b6a41e71dce1e67a4e9bd04e02ffc819817a29636215900b37e703456e8f3714",
-   "size": 52118
+   "sha256": "69bc719accb2d3b42b8780ba2f6b62c1b6f14cca25df765898a19fa20b4d3345",
+   "size": 52102
   },
   {
    "path": "s5/oftalmo/img/ref/blefaritis.webp",
@@ -2406,13 +2406,13 @@
   },
   {
    "path": "s5/quiz-hepatico/index.html",
-   "sha256": "af4ecee7068ef5cc159f38d862ba310be7f443b1f0609e76d5fd3ccf3779a88a",
-   "size": 72587
+   "sha256": "08653ec8a646c698b53accb5ebba30139858aa0ca1cb5bf60ca73abba39719e6",
+   "size": 72579
   },
   {
    "path": "s5/simulacros-bloque-iii/index.html",
-   "sha256": "58f7f2d53c1c095ff3a2855f482b2c23b4fd34c6349482add1882e42942543ad",
-   "size": 354352
+   "sha256": "c61cc8e3f23c03d1aa07f11134d4c9719341a66c5c8cf240204d619defe75781",
+   "size": 354344
   },
   {
    "path": "s5/simulador-casos-gastro/casos.json",
@@ -2443,18 +2443,18 @@
   },
   {
    "path": "s6/dermatologia/index.html",
-   "sha256": "69c0498dbfd0d39f0cf255b10d88723e9453866cf18af6ca55b452f7bf33f854",
-   "size": 3230793
+   "sha256": "b3124dac82103a59b57651e840dc171d2c93827a7b1a9a72b5923351f743711f",
+   "size": 3230787
   },
   {
    "path": "s6/index.html",
-   "sha256": "2d09d288e3a7055cc100a367fd49ccde0fb2acf2c6c14632aa47164699e1138e",
-   "size": 37836
+   "sha256": "8f256e9f1881484b3a6cff77d5093b340b43e1ce1465f5e8a2e2ca2d53d5465e",
+   "size": 37848
   },
   {
    "path": "s6/obstetricia/index.html",
-   "sha256": "4146fd3d6207b49dfe1f226d52f50ae1ff8193ac6965ae555d325fe909745a34",
-   "size": 644399
+   "sha256": "61367fbd33532d897ad87036d18a00a2cdbb21a5ba7a46d995a9299de2bd6f80",
+   "size": 644375
   },
   {
    "path": "tablas.js",

@@ -1,6 +1,6 @@
 # Avisos del llavero en la app de Mac (1.5.1)
 
-**Problema.** Cada vez que se abría la app, macOS pedía la contraseña para «Medicina UDLAP Safe Storage».
+**Problema.** Cada vez que se abría la app, macOS pedía la contraseña para «… Safe Storage» de la app.
 Ese aviso no lo pide nuestro código: la app nunca usó `safeStorage` ni el llavero. Lo pide Chromium (dentro de Electron)
 para cifrar sus **cookies**. Como la app va firmada solo ad-hoc (`codesign --sign -`), «Permitir siempre» no se queda.
 

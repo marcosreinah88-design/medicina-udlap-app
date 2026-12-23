@@ -1,4 +1,4 @@
-# Pantalla de carga: en lugar de negro, el escudo UDLAP en verde y naranja mientras la portada termina de cargar.
+# Pantalla de carga: en lugar de negro, el logo en verde y naranja mientras la portada termina de cargar.
 # Mete tools-carga/carga.html justo después del script del tema (así respeta modo oscuro/claro) y, en la versión del cel
 # (la que tiene app.webmanifest), las imágenes de arranque del iPhone (site/img/arranque/, ver splash.js).
 # Uso: python3 tools-carga/patch_carga.py site/index.html site/app.html [artefacto.html]   (se puede correr varias veces)

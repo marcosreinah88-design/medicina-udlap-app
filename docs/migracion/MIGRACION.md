@@ -43,7 +43,7 @@ Los archivos del proyecto (`project-files`) **no se copian solos** entre cuentas
 - `anki/` completa (traducciones de AnKing, decisiones de tus tarjetas, depuración y repetidas).
 - `apps/firma/` y `apps/anking-clave.txt` → **son secretos**: súbelos solo a los archivos del proyecto (privados), nunca al repo.
 - Los PDF de clase que quieras seguir usando (ESQUIZOFRENIA, Adicciones, ECG en esquemas, Derma parte 1–3, Obste 2).
-- `apps/Medicina-UDLAP-*.zip` (instaladores de la app de Mac **1.5.1**).
+- `apps/Medicina-*.zip` (instaladores de la app de Mac **1.5.1**).
 - Recomendado: `derma/` y `obstetricia/` (fuentes y textos con los que se armaron las guías de 6º; sin ellos no se pueden rehacer desde cero).
 
 ### 4. Republicar el artefacto principal desde el repo

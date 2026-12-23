@@ -100,7 +100,7 @@ page = re.sub(r'<link rel="stylesheet" href="(?:https://fonts\.googleapis\.com/[
               FONT_GOOGLE if artefacto else FONT_LOCAL, page, count=1)
 rep("<title>Examen Bloque III</title>", f"<title>Examen de Gastro</title>")
 page = re.sub(r'<header class="report">[\s\S]*?</header>', lambda m: f'''<header class="report">
-    <div class="eyebrow">Gastro LMR3053 · Todo el curso · Examen de práctica</div>
+    <div class="eyebrow">Gastro · Todo el curso · Examen de práctica</div>
     <h1>{TITLE}</h1>
     <p class="ref">Los 28 temas del Repaso Gastro Completo (esófago y estómago, intestino, hígado, vía biliar y páncreas), con preguntas enfocadas en lo que más preguntan: cómo se diagnostica, cómo se clasifica y cómo se trata. Casos clínicos cortos; el tema no aparece hasta que respondes, para no regalar el diagnóstico.</p>
     <div class="panel" aria-label="Bloques">

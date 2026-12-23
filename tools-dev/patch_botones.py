@@ -1,4 +1,4 @@
-# Orden de los botones de arriba: Calendario, Calificaciones, Blackboard, Modo oscuro, Configuración.
+# Orden de los botones de arriba: Calendario, Calificaciones, portal escolar, Modo oscuro, Configuración.
 import sys,re
 for fn in sys.argv[1:]:
     s=open(fn,encoding='utf-8').read()

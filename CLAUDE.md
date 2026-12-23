@@ -1,6 +1,6 @@
 # Proyecto: Carrera de Medicina (medicina-udlap-app)
 
-Repo PÚBLICO de Marcos David Reinah Guzmán (Médico Cirujano, UDLAP). Aquí NO van claves, calificaciones ni datos personales.
+Repo PÚBLICO de Marcos David Reinah Guzmán (Médico Cirujano). Aquí NO van claves, calificaciones ni datos personales.
 Mapa técnico completo: `CONTEXTO.md` (leerlo antes de explorar). Todo se escribe en español.
 
 ## Rol del agente principal (Opus)
@@ -33,6 +33,6 @@ Tu trabajo: planificar → delegar a workers Haiku → verificar → integrar �
 ## Convenciones
 - Trabajo en rama + PR, nunca push a main.
 - Fuentes en `tools-*/`, salida en `site/`; los parches `patch_*.py` son idempotentes.
-- Colores: verde UDLAP #00573c, naranja #f26b21. Modo oscuro y «Reducir movimiento» siempre respetados.
+- Colores: verde de la marca #00573c, naranja #f26b21. Modo oscuro y «Reducir movimiento» siempre respetados.
 - Sin dependencias externas ni APIs de paga; todo funciona sin internet.
 - Lo que no viene de los apuntes de Marcos se marca con †.

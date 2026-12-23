@@ -8,7 +8,7 @@ if (!T) { console.log("Falta el secreto MED_SYNC: no hay a quién avisar."); pro
 const DESC = "Medicina UDLAP · sincronización cifrada (no borrar)", DESC_OLD = "Medicina UDLAP · sincronización (no borrar)";
 const FILE = "medicina-udlap.json", SENT = "avisos-enviados.json";
 const API = process.env.MED_API || "https://api.github.com";
-const H = { Authorization: "Bearer " + T, Accept: "application/vnd.github+json", "User-Agent": "medicina-udlap-avisos" };
+const H = { Authorization: "Bearer " + T, Accept: "application/vnd.github+json", "User-Agent": "medicina-avisos" };
 async function gh(p, o = {}) {
   const r = await fetch(API + p, { ...o, headers: { ...H, ...(o.body ? { "Content-Type": "application/json" } : {}) } });
   if (!r.ok) throw new Error(p + " → " + r.status);

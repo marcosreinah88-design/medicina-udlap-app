@@ -37,7 +37,7 @@ function inside(root, rel) {
   return p.startsWith(root + path.sep) ? p : null;
 }
 
-/* Sin avisos del llavero (1.5.1): Chromium pedía cada vez la clave «Medicina UDLAP Safe Storage» del llavero de macOS
+/* Sin avisos del llavero (1.5.1): Chromium pedía cada vez la clave «… Safe Storage» del llavero de macOS
    para cifrar sus cookies. La app no guarda nada en el llavero ni usa cookies (la clave de sincronización vive en el
    almacenamiento de la página y viaja cifrada con su propia llave AES), así que se usa el llavero de prueba de Chromium
    y macOS ya no pregunta. No cambia ningún dato guardado. */

@@ -9,7 +9,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'site', 's7', 'in
 hub = json.load(open(os.path.join(ROOT, 'tools-s12', 'hub.json'), encoding='utf-8'))
 G = {g['id']: g for g in hub['G'] if g.get('sem') == 7}
 
-PLAN = [  # orden del plan UDLAP de 7º
+PLAN = [  # orden del plan de estudios de 7º
     dict(materia='Geriatría', codigo='GER'),
     dict(materia='Ginecología', codigo='GIN'),
     dict(materia='Endocrinología', codigo='END'),

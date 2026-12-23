@@ -86,3 +86,4 @@
 - El plan se fija una vez al día para que no cambie mientras se contesta. Los temas flojos se ocultan hasta terminar el repaso, porque el nombre del tema da la respuesta.
 - El simulacro a medias no se sincroniza: dos aparatos con el mismo reloj se pisarían.
 - Cada caso guarda la llave del subtema (no su posición), así una guía puede crecer sin romper los enlaces; `test.js` avisa si la llave ya no existe.
+- 2026-12-23 · reflect: la skill frontend pide probar las páginas dentro del hub (tema oscuro y parpadeo), por los fallos del entrenador anotados en issues.md.

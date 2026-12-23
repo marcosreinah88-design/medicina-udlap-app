@@ -108,5 +108,6 @@
 - [x] 171 preguntas nuevas (117 casos): ENARM 280 (un examen completo), MIR 105 (medio), USMLE 80 (4 bloques). Revisadas por 3 agentes y corregidas.
 - [x] Simulacro de hasta 280 con pausa, reparto parejo o por debilidad, y aciertos por especialidad.
 - [x] Plan de hoy con repaso espaciado, temas flojos (guía y tarjetas), casos nuevos y simulacro semanal; renglón en «Plan para hoy».
+- [x] Fusionado (PR 166) y en el artefacto «Repositorio principal».
 - [ ] Faltan 105 preguntas para un MIR completo y más bloques de USMLE.
 - [ ] 126 casos sin guía en la app (la materia o el tema todavía no existe).

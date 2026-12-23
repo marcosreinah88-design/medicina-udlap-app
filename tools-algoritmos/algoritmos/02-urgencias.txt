@@ -1,0 +1,242 @@
+@e urgencias | Urgencias
+
+@a urg-paro | Paro cardiaco en el adulto
+@f aha-paro-alg, aha-posparo-alg, aha-acls-2025
+@g s4/apps/simulacion-iv.html | › algoritmo de paro: dos ramas
+@g s4/apps/simulacion-iv.html | › farmacos en paro
+@g s3/simulacion-iii/index.html | choque y paro: las h y las t › las h y las t (causas reversibles de paro)
+@x ENARM | Ritmo desfibrilable: choque primero. No desfibrilable: adrenalina primero.
+@x MIR | Las guías europeas dan la adrenalina después del tercer choque; la AHA, después del segundo.
+@x USMLE | AHA 2025: temperatura de 32 a 37.5 °C después del paro si no obedece órdenes.
+D ritmo | Primer ritmo en el monitor | Ya hay compresiones y monitor. ¿Qué ritmo ves?
+W Solo dos ritmos responden a la descarga: fibrilación ventricular y taquicardia ventricular sin pulso.
+K Compresiones: 5 cm o más de profundidad, 100-120/min, cambio cada 2 min, 30:2 sin vía aérea avanzada.
+> desf | Fibrilación o taquicardia ventricular | choque1
+> no | Asistolia o actividad eléctrica sin pulso | adre
+A choque1 | Descarga y RCP inmediata por 2 min | ¿Qué haces primero?
+- Adrenalina 1 mg antes de la descarga | Lo que salva en un ritmo desfibrilable es el choque temprano.
+- Descarga y revisar el pulso de inmediato | Interrumpe las compresiones; primero 2 min de RCP.
+W El corazón recién desfibrilado casi no bombea: necesita compresiones.
+K Bifásico: 120-200 J según el fabricante, o el máximo. Monofásico: 360 J.
+> rev2
+D rev2 | Revisión a los 2 min | ¿Qué ves en el monitor?
+W El ritmo se revisa cada 2 min, en menos de 10 s.
+K Durante ese ciclo se consigue acceso IV o intraóseo.
+> sigue | Sigue desfibrilable | choque2
+> asis | Línea plana | asist
+A choque2 | Segunda descarga y adrenalina | ¿Qué haces?
+- Amiodarona 300 mg sin descarga | Los fármacos acompañan a la descarga, no la sustituyen.
+- Cardioversión sincronizada | Sin pulso no se sincroniza.
+W Tras el segundo choque, la adrenalina mejora el flujo coronario.
+K 1 mg IV o intraóseo cada 3-5 min.
+> rev3
+D rev3 | Siguiente revisión | ¿Qué encuentras?
+W Un aumento brusco del CO2 espirado suele ser la primera señal de que volvió la circulación.
+K Capnografía continua: si es baja o cae, se mejora la RCP.
+> sigue | Sigue desfibrilable | amio
+> rosc | Hay pulso | posp
+A amio | Tercera descarga y amiodarona 300 mg | ¿Qué agregas?
+- Atropina 1 mg | Salió del algoritmo de paro: no sirve en fibrilación.
+- Bicarbonato de rutina | Solo en hiperpotasemia o intoxicación por tricíclicos.
+W En la fibrilación refractaria el antiarrítmico ayuda a que la descarga funcione.
+K Amiodarona 300 mg y luego 150 mg; o lidocaína 1-1.5 mg/kg y luego 0.5-0.75 mg/kg.
+A posp | Cuidados posparo | ¿Qué metas buscas?
+- Hiperventilar para bajar el CO2 | Causa vasoconstricción cerebral.
+- Oxígeno al 100 % por 24 h | El exceso de oxígeno también daña.
+W El daño sigue después del paro: se cuidan presión, oxígeno y temperatura.
+K PAM de 65 mmHg o más, SpO2 90-98 %, PaCO2 35-45 mmHg, 32-37.5 °C. ECG pronto.
+A asist | RCP, adrenalina y buscar la causa | ¿Qué haces?
+- Otra descarga | En asistolia la descarga no sirve.
+- Marcapasos transcutáneo | No mejora la supervivencia en asistolia.
+W El ritmo dejó de ser desfibrilable: se cambia de rama.
+K Adrenalina 1 mg cada 3-5 min y repasar las H y las T.
+A adre | RCP y adrenalina cuanto antes | ¿Qué haces primero?
+- Descarga de 200 J | No hay ritmo que desfibrilar.
+- Intubar antes que nada | La vía aérea avanzada no debe retrasar compresiones ni adrenalina.
+W En ritmos no desfibrilables, la adrenalina temprana mejora el retorno de la circulación.
+K 1 mg IV o intraóseo, y repetir cada 3-5 min.
+> causa
+D causa | Buscar las H y las T | ¿Qué causa reversible sospechas?
+W En actividad eléctrica sin pulso, encontrar la causa es el tratamiento.
+K H: hipovolemia, hipoxia, hidrogeniones, hipo/hiperpotasemia, hipotermia. T: neumotórax a tensión, taponamiento, tóxicos, trombosis pulmonar y coronaria.
+> ntx | Neumotórax a tensión | aguja
+> k | Hiperpotasemia | calcio
+A aguja | Descomprimir el tórax | ¿Qué haces?
+- Radiografía de tórax | Es un diagnóstico clínico: no se espera la placa.
+- Pericardiocentesis | Es para el taponamiento.
+W El aire a tensión impide el retorno venoso.
+K En adultos: 4.º o 5.º espacio, por delante de la línea axilar media; después, tubo de tórax.
+A calcio | Calcio IV y bicarbonato | ¿Qué haces?
+- Potasio IV | Empeora la causa.
+- Magnesio 2 g | Es para torsades de pointes.
+W El calcio estabiliza la membrana; el bicarbonato mete potasio a la célula.
+K Gluconato de calcio al 10 %, 30 mL, o cloruro de calcio al 10 %, 10 mL.
+R 1 | Fibrilación ventricular refractaria | Hombre de 57 años que se desploma en la sala de espera. No responde ni respira.
+. ritmo desf | Ondas caóticas, sin complejos.
+. rev2 sigue | Las mismas ondas caóticas.
+. rev3 sigue | Sin cambios; sin pulso.
+R 2 | Recuperación después de la segunda descarga | Mujer de 61 años que deja de responder durante un dolor torácico.
+. ritmo desf | Taquicardia de QRS ancho a 210/min, sin pulso.
+. rev2 sigue | Fibrilación ventricular.
+. rev3 rosc | El CO2 espirado sube de 14 a 42 mmHg y hay pulso carotídeo.
+R 3 | De fibrilación a asistolia | Hombre de 70 años encontrado inconsciente en su cama de hospital.
+. ritmo desf | Fibrilación ventricular fina.
+. rev2 asis | Línea plana confirmada en dos derivaciones.
+R 4 | Neumotórax a tensión | Hombre de 24 años intubado por trauma torácico. Pierde el pulso de repente.
+. ritmo no | Complejos organizados a 110/min, sin pulso.
+. causa ntx | Sin ruidos en el hemitórax derecho, tráquea a la izquierda.
+R 5 | Hiperpotasemia | Mujer de 49 años con enfermedad renal que faltó a dos sesiones de hemodiálisis.
+. ritmo no | QRS muy ancho a 40/min, sin pulso.
+. causa k | Potasio de 8.4 mEq/L.
+
+@a urg-anafilaxia | Anafilaxia
+@f wao-2020, msd-anafilaxia, aafp-anafilaxia, ccjm-anafilaxia
+@g s3/simulacion-iii/index.html | choque y paro: las h y las t › anafilaxia
+@x ENARM | Primera respuesta: adrenalina intramuscular en el muslo, no antihistamínico ni esteroide.
+@x MIR | La triptasa sérica apoya el diagnóstico, pero nunca retrasa el tratamiento.
+@x USMLE | Paciente con betabloqueador que no responde a la adrenalina: glucagón.
+D dx | ¿Cumple criterios? | ¿Es anafilaxia?
+W No se necesita choque ni urticaria: basta el patrón de órganos afectados.
+K Piel o mucosas más respiración, presión o síntomas digestivos graves; o hipotensión, broncoespasmo o laringe tras un alérgeno conocido.
+> si | Sí, cumple | im
+> no | No, solo la piel | anti
+A anti | Antihistamínico y observar | ¿Qué das?
+- Adrenalina IV en bolo | Riesgo de arritmia sin necesidad.
+- Hospitalizar 24 h | Una urticaria aislada no lo requiere.
+W Una urticaria aislada se trata con antihistamínico H1 y se vigila que no progrese.
+K Si aparecen disnea, vómito repetido o hipotensión, ya es anafilaxia.
+A im | Adrenalina intramuscular en el muslo | ¿Qué das primero?
+- Difenhidramina e hidrocortisona | No revierten la obstrucción ni la hipotensión.
+- Adrenalina subcutánea en el brazo | Se absorbe más lento que en el muslo.
+W Es lo único que revierte a la vez el broncoespasmo, el edema y la vasodilatación.
+K 0.01 mg/kg de 1 mg/mL; máximo 0.5 mg en adultos y 0.3 mg en niños. Acostado y con las piernas en alto.
+> resp
+D resp | Respuesta a los 5-15 min | ¿Cómo responde?
+W La mayoría mejora con una o dos dosis.
+K Se repite cada 5-15 min si hace falta.
+> bien | Mejora por completo | riesgo
+> mal | Sigue mal | dos
+D riesgo | Riesgo de reacción bifásica | ¿Qué tan grave fue?
+W Los síntomas pueden volver sin nueva exposición, casi siempre en las primeras horas.
+K Más riesgo: cuadro grave o necesidad de más de una dosis.
+> bajo | Leve, con una sola dosis | corta
+> alto | Grave o con varias dosis | larga
+A corta | Observar al menos 1 h y dar autoinyector | ¿Qué sigue?
+- Alta inmediata | Hay que confirmar que no reaparece.
+- Esteroide por 10 días para evitar la recaída | No se ha demostrado que prevenga la reacción bifásica.
+W El riesgo es bajo, pero necesita plan de acción y autoinyector.
+K 1 h sin síntomas si el riesgo es bajo. Referir a alergología.
+A larga | Observar 6 h o más | ¿Qué sigue?
+- Observar 1 h | Ese tiempo es solo para casos leves de una dosis.
+- Alta con antihistamínico | No protege contra la reacción bifásica.
+W Cuanto más grave fue, más probable es que regrese.
+K 6 h o más, u hospitalizar. Al alta, autoinyector y plan escrito.
+A dos | Segunda dosis IM y cristaloide rápido | ¿Qué sigue?
+- Adrenalina IV en bolo de 1 mg | Es la dosis de paro: causa arritmias con pulso.
+- Esperar 30 min | La obstrucción puede cerrarse antes.
+W La fuga capilar vacía los vasos: hay que reponer volumen además de repetir la dosis.
+K Bolos de solución salina de 10-20 mL/kg.
+> refr
+D refr | Sigue hipotenso | ¿Qué explica la falta de respuesta?
+W Si no responde, algo bloquea la adrenalina o hace falta darla en forma continua.
+K Refractaria: persiste tras 2 dosis IM bien puestas y líquidos.
+> bb | Toma betabloqueador | gluc
+> choq | Choque persistente, sin fármacos | inf
+A gluc | Glucagón IV | ¿Qué agregas?
+- Más antihistamínico | No actúa sobre el corazón.
+- Atropina | No corrige el bloqueo beta.
+W Aumenta el AMP cíclico sin pasar por el receptor beta.
+K 1-5 mg IV en 5 min, y luego 5-15 µg/min. Puede causar vómito: proteger la vía aérea.
+A inf | Infusión de adrenalina con monitoreo | ¿Qué agregas?
+- Hidrocortisona y esperar | Tarda horas en actuar.
+- Solo más dosis IM | Con choque la absorción muscular es irregular.
+W La vía continua permite ajustar la dosis minuto a minuto.
+K Inicio de 0.1 µg/kg/min, en área con monitor.
+R 1 | Urticaria aislada | Mujer de 26 años con ronchas 20 minutos después de comer fresas.
+. dx no | Sin disnea, vómito ni mareo. TA 118/70 mmHg.
+R 2 | Anafilaxia leve, una dosis | Niño de 8 años (25 kg) con ronchas y tos tras comer cacahuate.
+. dx si | Sibilancias leves y SpO2 95 %.
+. resp bien | A los 10 min respira normal y las ronchas ceden.
+. riesgo bajo | Necesitó una dosis y nunca tuvo hipotensión.
+R 3 | Anafilaxia grave que mejora | Hombre de 40 años picado por una avispa. Voz ronca y mareo.
+. dx si | TA 78/40 mmHg y estridor.
+. resp bien | A los 12 min, TA 112/68 mmHg y sin estridor.
+. riesgo alto | Se presentó con hipotensión y compromiso laríngeo.
+R 4 | Anafilaxia en tratamiento con betabloqueador | Mujer de 63 años que toma metoprolol. Reacción durante una infusión de ceftriaxona.
+. dx si | Eritema generalizado y TA 70/38 mmHg.
+. resp mal | A los 10 min, TA 74/40 mmHg.
+. refr bb | Tras la segunda dosis y 1.5 L sigue en 76/42, con FC de 58/min.
+R 5 | Anafilaxia refractaria | Hombre de 31 años sin antecedentes. Reacción a un anestésico en quirófano.
+. dx si | Broncoespasmo y TA 64/30 mmHg.
+. resp mal | A los 5 min no hay cambio.
+. refr choq | Tras dos dosis IM y 2 L, TA 68/36 mmHg y FC 136/min. No toma medicamentos.
+
+@a urg-tce | Trauma de cráneo en el adulto
+@f btf-2016, mdcalc-cchr, crash3, msd-tce, atls11-acs
+@g s4/apps/simulacion-iv.html | › escala de glasgow
+@g s6/neurologia/index.html | conciencia y coma › hipertension intracraneal y herniacion
+@g s5/imagenologia/index.html | neurorradiologia › sangre en tc/rm y traumatismo craneoencefalico
+@x ENARM | Glasgow de 8 o menos: asegurar la vía aérea antes de la tomografía.
+@x MIR | Hiperventilar solo como puente en la herniación; de rutina causa isquemia.
+@x USMLE | Regla canadiense: no se aplica con anticoagulantes, convulsión o edad menor de 16 años.
+D gcs | Escala de Glasgow | Vía aérea, respiración y circulación revisadas. ¿Qué gravedad tiene?
+W El Glasgow tras la reanimación define la gravedad y el orden de las acciones.
+K Leve 13-15, moderado 9-12, grave 3-8.
+> grave | 3 a 8: grave | tubo
+> mod | 9 a 12: moderado | tcmod
+> leve | 13 a 15: leve | regla
+A tubo | Intubar, cuidar la presión y tomografía | ¿Qué va primero?
+- Tomografía antes de asegurar la vía aérea | Puede broncoaspirar o dejar de respirar en el tomógrafo.
+- Dexametasona en dosis alta | Los esteroides aumentan la mortalidad en el trauma de cráneo.
+W Un episodio de hipoxia o hipotensión empeora mucho el pronóstico.
+K PAS de 110 mmHg o más (100 o más entre los 50 y 69 años). PaCO2 normal.
+> hern
+D hern | ¿Signos de herniación? | ¿Hay herniación?
+W Una pupila dilatada que no responde es compresión del tercer par por el uncus.
+K Pupila fija, postura de descerebración o tríada de Cushing (hipertensión, bradicardia, respiración irregular).
+> si | Sí | osmo
+> no | No | pic
+A osmo | Osmoterapia, puente ventilatorio y neurocirugía | ¿Qué haces?
+- Punción lumbar para bajar la presión | Precipita la herniación.
+- Bajar la presión a 120/80 mmHg | La hipertensión mantiene el flujo cerebral.
+W Se gana tiempo hasta la descompresión quirúrgica.
+K Manitol 0.25-1 g/kg o solución hipertónica. Hiperventilar solo por poco tiempo: PaCO2 30-35 mmHg.
+A pic | Terapia intensiva y monitoreo de presión intracraneal | ¿Qué haces?
+- Hiperventilación profiláctica | La vasoconstricción reduce el flujo cerebral.
+- Observar en piso | Un trauma grave necesita vigilancia continua.
+W Se protege el flujo cerebral mientras baja el edema.
+K Tratar una presión intracraneal mayor de 22 mmHg; perfusión cerebral de 60-70 mmHg. Cabecera a 30°.
+A tcmod | Tomografía, ácido tranexámico y hospitalizar | ¿Qué haces?
+- Alta si la tomografía es normal | El trauma moderado se observa aunque la imagen sea normal.
+- Radiografía de cráneo | No muestra el sangrado intracraneal.
+W Puede deteriorarse en horas; el ácido tranexámico temprano frena el sangrado.
+K Ácido tranexámico: 1 g en 10 min y 1 g en 8 h, dentro de las primeras 3 h (CRASH-3).
+D regla | Regla canadiense de tomografía | ¿Necesita tomografía?
+W Evita irradiar a quien tiene un riesgo mínimo sin dejar pasar lesiones quirúrgicas.
+K Tomografía si: Glasgow menor de 15 a las 2 h, fractura abierta, hundida o de base, 2 o más vómitos, 65 años o más, amnesia de 30 min o más, o mecanismo peligroso.
+> si | Cumple un criterio o toma anticoagulante | tc
+> no | Ninguno | casa
+A tc | Tomografía simple de cráneo | ¿Qué haces?
+- Resonancia magnética | Tarda más y no se necesita en la urgencia.
+- Observar 24 h sin imagen | Retrasa el diagnóstico de un hematoma.
+W Es rápida y ve sangre y fracturas.
+K Simple, sin contraste.
+A casa | Alta con vigilancia y datos de alarma | ¿Qué haces?
+- Tomografía por precaución | Irradia sin beneficio si no cumple criterios.
+- Benzodiacepina para que duerma | Oculta el deterioro neurológico.
+W Sin criterios, la probabilidad de lesión quirúrgica es casi nula.
+K Acompañante 24 h. Regresar si hay vómito, somnolencia, cefalea progresiva o convulsión.
+R 1 | Trauma grave con herniación | Hombre de 33 años atropellado. TA 178/96 mmHg, FC 48/min.
+. gcs grave | Glasgow de 6.
+. hern si | Pupila derecha de 7 mm, sin respuesta a la luz.
+R 2 | Trauma grave sin herniación | Mujer de 41 años que cayó de 4 metros. TA 124/76 mmHg.
+. gcs grave | Glasgow de 7.
+. hern no | Pupilas de 3 mm, simétricas y reactivas.
+R 3 | Trauma moderado | Hombre de 28 años golpeado en la cabeza hace 1 hora.
+. gcs mod | Glasgow de 11: abre los ojos al hablarle y está confuso.
+R 4 | Trauma leve con criterio de riesgo | Mujer de 71 años que resbaló en el baño y perdió la conciencia unos segundos.
+. gcs leve | Glasgow de 15.
+. regla si | Tiene 71 años.
+R 5 | Trauma leve sin criterios | Hombre de 22 años que chocó con otro jugador. Desorientado 1 minuto.
+. gcs leve | Glasgow de 15 desde los 30 min y también a las 2 h.
+. regla no | Sin vómito, fracturas ni anticoagulantes; recuerda todo lo anterior al golpe.

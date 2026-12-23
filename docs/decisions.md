@@ -96,3 +96,11 @@
 ## 23 dic 2026 · Vercel sin copias de prueba
 - El proyecto de Vercel `carrera-de-medicina` ya no publica ramas ni PR (opción `previewDeploymentsDisabled` del proyecto, no hay `vercel.json`): solo `main`. Cada publicación guarda una copia completa de `site/` y el plan gratis tiene 10 GB.
 - Para ver un cambio antes de fusionarlo: abrir `site/index.html` con Playwright.
+
+## 23 dic 2026 · Algoritmos
+- Es una sección de la app y no una página suelta: un solo archivo (`algoritmos.js`) que se baja al abrirla, para no hacer lenta la portada y porque el artefacto casi no admite archivos.
+- Cada algoritmo es un árbol sin caminos que se junten, con una ruta (paciente) por final. Así la miniatura es el árbol real y cada rama se ilumina con su ruta.
+- Una ruta está dominada solo si el último intento fue sin fallos. El nombre de la ruta (el diagnóstico) queda oculto hasta terminarla.
+- Al reconstruir se ven los textos de las ramas a propósito: son la pista para ubicar el paso tapado.
+- Donde las guías difieren (puerta-aguja, curva de glucosa, zona discriminatoria) el paso muestra ambas cifras o lo dice en «En tu examen».
+- El reviewer (Haiku) marcó como error cifras que sí están en la guía vigente (200 J en fibrilación auricular, SpO2 90-98 % posparo, osmolalidad efectiva mayor de 300, 1 h de observación en anafilaxia leve): se dejaron. Se corrigieron huecos reales (60-99 latidos en el neonato, IIb de Forrest, *Listeria* sin tomografía, gravedad con CURB-65 bajo).

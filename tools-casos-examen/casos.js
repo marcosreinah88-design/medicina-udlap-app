@@ -1282,6 +1282,18 @@ const ARTE=(()=>{
     b.appendChild(tx);
     return b;
   }
+  /* rutas de la sección Algoritmos que tocan hoy y las que ya se repasaron hoy */
+  function rutasHoy(hoy) {
+    var x = null, o = { faltan: 0, hechas: 0 };
+    try { x = JSON.parse(localStorage.getItem("carrera-algoritmos")); } catch (e) {}
+    var r = x && x.r || {};
+    Object.keys(r).forEach(function (k) {
+      var e = r[k] || {};
+      if (e.d && e.d <= hoy) o.faltan++;
+      else if (e.n > 1 && e.u && dayOf(e.u) === hoy) o.hechas++;
+    });
+    return o;
+  }
   function planCard(R) {
     var sec = el("section", "cx-card cx-plan");
     sec.setAttribute("aria-label", "Plan de hoy");
@@ -1325,6 +1337,11 @@ const ARTE=(()=>{
       if (faltR.length) li.appendChild(btn("cx-btn p", "Repasar", function () {
         practicarIds(faltR, "Plan de hoy · Repaso", "Ya repasaste lo de hoy.");
       }));
+    } });
+    var alg = rutasHoy(hoy);
+    if (HUB.emb && (alg.faltan || alg.hechas)) pasos.push({ t: "Repasar algoritmos", hecho: !alg.faltan, pinta: function (li) {
+      li.appendChild(el("p", "cx-hint", alg.faltan + (alg.faltan === 1 ? " ruta que toca repasar hoy" : " rutas que toca repasar hoy")));
+      li.appendChild(btn("cx-btn p", "Repasar", function () { hubEnviar({ med: "entrenador", t: "algoritmos" }); }));
     } });
     if (tops === null || tops === "error" || (Array.isArray(tops) && tops.length)) {
       var hechoT = Array.isArray(tops) && tops.every(function (t) { return t.hecho; });

@@ -1,0 +1,352 @@
+@e gastro | Gastroenterología y Cirugía
+
+@a gas-stda | Sangrado digestivo alto
+@f acg-stda-2021, ccjm-stda-2024, baveno-pmc, msd-varices
+@g s5/gastro/index.html | sangrado de tubo digestivo alto › estratificacion y momento de la endoscopia
+@g s5/esofago/index.html | sangrado de tubo digestivo alto › estratificacion y momento de la endoscopia
+@g s5/cirugia/index.html | sangrado de tubo digestivo alto y bajo › abordaje inicial del stda
+@x ENARM | Glasgow-Blatchford de 0-1: se maneja como ambulatorio.
+@x MIR | Várices: vasoactivo y antibiótico antes de la endoscopia, y ligadura en las primeras 12 h.
+@x USMLE | Umbral para transfundir: hemoglobina de 7 g/dL (8 si hay enfermedad cardiovascular).
+D gbs | Glasgow-Blatchford | Vía aérea, dos accesos y cristaloide listos. ¿Qué riesgo tiene?
+W La puntuación usa solo datos clínicos y de laboratorio, antes de la endoscopia.
+K Bajo riesgo: 0-1 punto. Transfundir con hemoglobina menor de 7 g/dL.
+> bajo | 0 o 1 punto | casa
+> alto | 2 o más puntos | cirr
+A casa | Alta y endoscopia ambulatoria | ¿Qué haces?
+- Hospitalizar 3 días | No aporta con un riesgo tan bajo.
+- Endoscopia en menos de 6 h | No hay urgencia.
+W Casi nunca necesita transfusión ni terapia endoscópica.
+K Suspender AINE y regresar si hay sangrado o mareo.
+D cirr | ¿Sospecha de várices? | ¿Tiene datos de cirrosis?
+W El sangrado por várices mata más y se trata distinto desde antes de la endoscopia.
+K Ictericia, ascitis, arañas vasculares, plaquetas bajas o cirrosis conocida.
+> si | Sí | vaso
+> no | No | endo
+A vaso | Vasoactivo y ceftriaxona antes de la endoscopia | ¿Qué das de inmediato?
+- Propranolol | Baja la presión en pleno sangrado; se usa después.
+- Transfundir hasta 10 g/dL | Sube la presión portal y el resangrado.
+W El vasoactivo baja la presión portal; el antibiótico reduce infecciones y muertes.
+K Octreotida o terlipresina 2-5 días; ceftriaxona 1 g al día hasta 5 días. Meta de hemoglobina: 7-8 g/dL.
+> child
+D child | Endoscopia en 12 h con ligadura | Se ligaron las várices. ¿Qué riesgo de recaída tiene?
+W En alto riesgo, esperar a que vuelva a sangrar cuesta vidas.
+K Alto riesgo: Child-Pugh C de 10-13 puntos, o B de más de 7 con sangrado activo en la endoscopia.
+> alto | Alto | tips
+> bajo | Bajo | profil
+A tips | TIPS preventivo en 72 h | ¿Qué sigue?
+- Solo betabloqueador | Insuficiente en alto riesgo.
+- Sonda con balón de rutina | Es un puente temporal en el sangrado que no cede.
+W Descomprime la vena porta antes de que vuelva a sangrar.
+K Idealmente en menos de 24 h y siempre antes de 72 h.
+A profil | Betabloqueador y repetir la ligadura | ¿Qué sigue?
+- Inhibidor de bomba de por vida | No previene el sangrado por várices.
+- Alta sin tratamiento | La mayoría vuelve a sangrar en un año.
+W Combinar ambos previene mejor que cada uno solo.
+K Propranolol, nadolol o carvedilol al terminar el vasoactivo.
+A endo | Inhibidor de bomba y endoscopia en 24 h | ¿Qué sigue?
+- Endoscopia en menos de 6 h a todos | No mejora el resultado frente a hacerla en 24 h.
+- Cirugía | La endoscopia diagnostica y trata.
+W Primero se reanima, luego se ve y se trata.
+K En las primeras 24 h. Eritromicina 250 mg IV 30-90 min antes mejora la visión.
+> forrest
+D forrest | ¿Qué muestra la úlcera? | ¿Qué se ve en la endoscopia?
+W El aspecto de la úlcera predice el resangrado.
+K Forrest Ia chorro, Ib goteo, IIa vaso visible, IIb coágulo (se lava y se decide por lo que hay debajo), IIc mancha plana, III base limpia.
+> alto | Chorro, goteo o vaso visible | hemos
+> bajo | Mancha plana o base limpia | oral
+A hemos | Hemostasia endoscópica e inhibidor en dosis alta | ¿Qué haces?
+- Solo adrenalina inyectada | Sola falla más: se combina con calor o clip.
+- Alta con tratamiento oral | El riesgo de resangrado es alto por 72 h.
+W Se cierra el vaso y se protege el coágulo del ácido.
+K Omeprazol o pantoprazol 80 mg IV y 8 mg/h por 72 h, o 40 mg 2-4 veces al día. Si resangra: repetir endoscopia y luego embolización.
+A oral | Inhibidor oral, dieta y alta pronta | ¿Qué haces?
+- Clip endoscópico | No hay vaso que tratar.
+- Infusión por 72 h | No aporta en bajo riesgo.
+W Resangra en muy pocos casos.
+K Una vez al día. Siempre buscar *H. pylori* y suspender AINE.
+R 1 | Sangrado de muy bajo riesgo | Hombre de 25 años con un vómito con hilos de sangre después de varios vómitos.
+. gbs bajo | Hb 15 g/dL, urea normal, TA 124/78 mmHg, FC 78/min: 0 puntos.
+R 2 | Várices con alto riesgo de recaída | Hombre de 54 años con ictericia. Vomita sangre roja abundante.
+. gbs alto | TA 88/52 mmHg, FC 124/min, Hb 6.8 g/dL.
+. cirr si | Ascitis, arañas vasculares y plaquetas de 62 000.
+. child alto | Child-Pugh C de 11 puntos.
+R 3 | Várices con bajo riesgo de recaída | Mujer de 60 años con cirrosis por hígado graso. Melena desde ayer.
+. gbs alto | Hb 8.1 g/dL y FC 104/min.
+. cirr si | Várices conocidas desde hace un año.
+. child bajo | Child-Pugh A de 6 puntos, sin sangrado activo.
+R 4 | Úlcera con vaso visible | Mujer de 68 años que toma naproxeno. Melena y mareo.
+. gbs alto | TA 96/58 mmHg, Hb 8.4 g/dL, urea alta: 12 puntos.
+. cirr no | Hígado y plaquetas normales.
+. forrest alto | Úlcera de 1.5 cm con vaso visible que no sangra.
+R 5 | Úlcera de base limpia | Hombre de 47 años con dolor epigástrico y melena de 2 días.
+. gbs alto | Hb 11.2 g/dL y melena: 4 puntos.
+. cirr no | Sin datos de enfermedad hepática.
+. forrest bajo | Úlcera duodenal de 8 mm con fondo blanco.
+
+@a gas-coledoco | Coledocolitiasis y colangitis
+@f msd-coledoco, asge-coledoco-2019, asge-colangitis, tg18-diag, tg18-flujo
+@g s5/gastro/index.html | litiasis biliar › coledocolitiasis: diagnostico y estratificacion
+@g s5/hepatobiliar/index.html | litiasis biliar › coledocolitiasis: diagnostico y estratificacion
+@g s5/gastro/index.html | colangitis aguda: guias de tokio 2018 › diagrama de flujo de manejo por grado
+@g s5/hepatobiliar/index.html | colangitis aguda: guias de tokio 2018 › diagrama de flujo de manejo por grado
+@x ENARM | Fiebre, ictericia y dolor: Charcot. Con choque y confusión: Reynolds.
+@x MIR | Tokio 2018 gradúa la gravedad y decide cuándo se drena.
+@x USMLE | Alta probabilidad va directo a CPRE; intermedia, a colangiorresonancia o ultrasonido endoscópico.
+D inf | ¿Hay infección? | Dolor en hipocondrio derecho con litiasis. ¿Hay inflamación sistémica?
+W Una vía biliar obstruida e infectada es una urgencia: cambia el orden de todo.
+K Fiebre mayor de 38 °C, o leucocitos menores de 4 000 o mayores de 10 000, o PCR de 1 mg/dL o más, junto con colestasis.
+> si | Sí, con ictericia o dilatación | grado
+> no | No | prob
+D grado | Gravedad (Tokio 2018) | ¿Qué grado tiene?
+W El grado marca la prisa del drenaje.
+K III: falla de un órgano. II: dos de leucocitos mayores de 12 000 o menores de 4 000, 39 °C o más, 75 años o más, bilirrubina de 5 o más, o albúmina baja.
+> uno | I: ninguno de esos datos | ab
+> dos | II: dos o más datos, sin falla | temprano
+> tres | III: falla de un órgano | urg
+A ab | Antibiótico y drenar si no mejora en 24 h | ¿Qué haces?
+- Colecistectomía urgente | Primero se resuelve la infección de la vía biliar.
+- Analgésico y alta | La colangitis se hospitaliza.
+W Muchos casos leves responden al antibiótico; el cálculo se quita después.
+K Hemocultivos, antibiótico y revaloración a las 24 h.
+A temprano | Antibiótico y drenaje temprano por CPRE | ¿Qué haces?
+- Esperar 5 días de antibiótico | Puede progresar a falla orgánica.
+- Colangiorresonancia y cita | Ya hay indicación de drenar.
+W Sin drenaje, el antibiótico no penetra bien en una vía obstruida.
+K En 48 h o menos.
+A urg | Soporte y drenaje urgente | ¿Qué haces?
+- Laparotomía y exploración de la vía biliar | Mortalidad mucho mayor que el drenaje endoscópico.
+- Solo antibiótico y vasopresor | Sin drenar no se controla el foco.
+W Se estabiliza y se drena cuanto antes, aunque sea solo con una prótesis.
+K Vasopresor, confusión, PaO2/FiO2 menor de 300, creatinina mayor de 2, INR mayor de 1.5 o plaquetas menores de 100 000.
+D prob | Probabilidad de cálculo en el colédoco | Sin infección. ¿Qué probabilidad hay de cálculo en el colédoco?
+W La CPRE puede causar pancreatitis: se reserva para quien casi seguro la necesita.
+K Alta: cálculo visible, o bilirrubina mayor de 4 mg/dL con colédoco dilatado (más de 6 mm). Intermedia: pruebas hepáticas alteradas, más de 55 años o dilatación.
+> alta | Alta | cpre
+> media | Intermedia | rm
+> baja | Baja | cole
+A cpre | CPRE y luego colecistectomía | ¿Qué haces?
+- Colangiorresonancia para confirmar | No cambia la conducta y retrasa.
+- Solo colecistectomía | Deja el cálculo del colédoco.
+W Extrae el cálculo; quitar la vesícula evita que vuelva a pasar.
+K Colecistectomía en la misma hospitalización si es posible.
+A rm | Colangiorresonancia o ultrasonido endoscópico | ¿Qué haces?
+- CPRE directa | Expone a pancreatitis sin saber si hay cálculo.
+- Alta sin estudio | Puede complicarse con colangitis o pancreatitis.
+W Confirman o descartan sin el riesgo de la CPRE.
+K El ultrasonido endoscópico ve mejor cálculos de menos de 5 mm.
+A cole | Colecistectomía laparoscópica | ¿Qué haces?
+- CPRE previa | Riesgo sin beneficio.
+- Ácido ursodesoxicólico | No resuelve la litiasis sintomática.
+W Sin sospecha de cálculo en el colédoco, se trata la vesícula.
+K Pruebas hepáticas normales y colédoco de 6 mm o menos.
+R 1 | Colangitis leve | Mujer de 48 años con dolor, ictericia y escalofríos.
+. inf si | 38.3 °C, bilirrubina 3.1 mg/dL y colédoco de 9 mm.
+. grado uno | Leucocitos 11 200, presión, riñón y plaquetas normales.
+R 2 | Colangitis moderada | Hombre de 78 años con fiebre e ictericia desde ayer.
+. inf si | 39.4 °C y colédoco de 12 mm.
+. grado dos | 78 años, 39.4 °C y leucocitos de 17 000; alerta, TA 118/70.
+R 3 | Colangitis grave | Mujer de 66 años con dolor, ictericia y confusión.
+. inf si | 39 °C, bilirrubina 7.8 mg/dL y vía biliar dilatada.
+. grado tres | TA 76/40 mmHg con norepinefrina y creatinina de 2.6.
+R 4 | Coledocolitiasis de alta probabilidad | Mujer de 40 años con dolor e ictericia desde hace 3 días.
+. inf no | Sin fiebre; leucocitos de 7 800.
+. prob alta | Ultrasonido con cálculo de 8 mm en el colédoco.
+R 5 | Coledocolitiasis de probabilidad intermedia | Hombre de 58 años con cólico biliar que ya cedió.
+. inf no | Afebril.
+. prob media | Fosfatasa alcalina 240 U/L, bilirrubina 1.8 y colédoco de 6 mm.
+R 6 | Colelitiasis simple | Mujer de 33 años con cólicos después de comer grasas.
+. inf no | Afebril.
+. prob baja | Pruebas hepáticas normales, colédoco de 4 mm y cálculos en la vesícula.
+
+@e neurologia | Neurología
+
+@a nrl-evc | Evento vascular cerebral agudo
+@f aha-evc-2026, evtoday-evc-2026, aha-hic-2022
+@g s4/apps/simulacion-iv.html | › evc agudo
+@g s6/neurologia/index.html | evento vascular cerebral › nihss y ruta en urgencias
+@g s6/neurologia/index.html | evento vascular cerebral › trombolisis intravenosa
+@g s6/neurologia/index.html | evento vascular cerebral › trombectomia y cuidados
+@g s6/neurologia/index.html | evento vascular cerebral › hemorragia intracerebral
+@x ENARM | Primero glucosa y tomografía simple; la ventana de trombólisis es de 4.5 h.
+@x MIR | Trombectomía hasta 24 h en pacientes seleccionados; no excluye la trombólisis.
+@x USMLE | AHA 2026: tenecteplasa o alteplasa; en déficit no incapacitante, doble antiagregación.
+D glu | Glucosa capilar | Déficit súbito y vía aérea segura. ¿Cuánto tiene de glucosa?
+W La hipoglucemia imita un infarto y se corrige en minutos.
+K Tratar si es menor de 60 mg/dL.
+> baja | Menor de 60 mg/dL | dex
+> ok | 60 o más | tc
+A dex | Glucosa IV y revalorar | ¿Qué haces?
+- Alteplasa | No es un infarto.
+- Tomografía antes de tratar | Corregir la glucosa no puede esperar.
+W Si el déficit desaparece, la causa era metabólica.
+K Dextrosa al 50 %, 50 mL. Si hay desnutrición o alcoholismo, tiamina también.
+D tc | Tomografía simple | ¿Qué muestra?
+W Clínicamente no se distingue infarto de hemorragia, y se tratan al revés.
+K Interpretarla en los primeros 20-25 min de llegada.
+> hem | Hemorragia | hic
+> sin | Sin hemorragia | tiempo
+A hic | Bajar la PAS a 140 y revertir el anticoagulante | ¿Qué haces?
+- Trombólisis | Agranda la hemorragia.
+- Dejar la presión alta | El hematoma crece en las primeras horas.
+W El crecimiento del hematoma es lo que más se puede evitar.
+K PAS cerca de 140 mmHg (130-150) si llega entre 150 y 220. Warfarina: complejo protrombínico y vitamina K.
+D tiempo | Tiempo y déficit | ¿Cuándo se vio bien por última vez y qué tan grave es?
+W El reloj arranca la última vez que se le vio bien, no cuando lo encontraron.
+K Trombólisis: 4.5 h o menos con déficit incapacitante.
+> lisis | 4.5 h o menos, incapacitante | tnk
+> menor | 4.5 h o menos, no incapacitante | dapt
+> tarde | Más de 4.5 h | vaso
+A dapt | Doble antiagregación por 21 días | ¿Qué haces?
+- Alteplasa | Suma sangrado sin mejorar la función.
+- Heparina IV | No reduce la recurrencia y sangra más.
+W Con déficit leve no incapacitante, evita la recurrencia temprana.
+K NIHSS de 3 o menos: aspirina con clopidogrel, en las primeras 24 h y por 21 días.
+A tnk | Tenecteplasa o alteplasa IV | ¿Qué haces?
+- Esperar la angiotomografía para decidir | No se retrasa la trombólisis por la imagen vascular.
+- Aspirina 300 mg primero | Se da 24 h después de la trombólisis.
+W Cada minuto cuenta: se inicia en la misma sala de tomografía.
+K Tenecteplasa 0.25 mg/kg (máximo 25 mg) o alteplasa 0.9 mg/kg (máximo 90 mg). TA menor de 185/110 antes y de 180/105 las siguientes 24 h.
+> lvo
+D lvo | Angiotomografía | ¿Hay un vaso grande ocluido?
+W La trombólisis sola abre pocos trombos grandes.
+K Carótida interna, M1 o basilar.
+> si | Sí | tromb
+> no | No | unidad
+A tromb | Trombectomía sin esperar respuesta | ¿Qué sigue?
+- Esperar 24 h para ver si mejora | Se pierde la penumbra.
+- Heparina IV | Riesgo de sangrado tras la trombólisis.
+W Saca el trombo aunque ya se haya dado trombólisis.
+K En 6 h o menos: NIHSS de 6 o más y ASPECTS de 3-10.
+A unidad | Unidad de ictus y control a las 24 h | ¿Qué sigue?
+- Aspirina de inmediato | Antes de 24 h aumenta la hemorragia.
+- Anticoagular | No está indicada en la fase aguda.
+W La vigilancia detecta la hemorragia y previene la aspiración.
+K Tomografía a las 24 h y luego antiagregante. Valorar la deglución antes de comer.
+D vaso | Imagen de vasos y perfusión | ¿Qué muestra?
+W Ya sin trombólisis estándar, importa si hay un vaso que abrir y tejido que salvar.
+K Trombectomía en las primeras 6 h con NIHSS de 6 o más; de 6 a 24 h, si además queda tejido rescatable.
+> si | Vaso grande y tejido rescatable | tromb2
+> no | Sin vaso grande ocluido | medico
+A tromb2 | Trombectomía hasta las 24 h | ¿Qué haces?
+- Decir que ya pasó la ventana | La ventana de la trombectomía es más larga.
+- Alteplasa en dosis completa sin más | Fuera de 4.5 h solo se considera con imagen avanzada.
+W En pacientes seleccionados, reduce mucho la discapacidad.
+K Beneficio demostrado hasta 24 h.
+A medico | Antiagregante, unidad de ictus y buscar la causa | ¿Qué haces?
+- Bajar la TA a 120/80 mmHg | Reduce el flujo a la penumbra.
+- Trombólisis tardía sin imagen | Más hemorragia que beneficio.
+W Se previenen recurrencia y complicaciones.
+K Permitir hasta 220/120 mmHg. ECG prolongado, ecocardiograma y carótidas.
+R 1 | Hipoglucemia que imita un infarto | Mujer de 72 años que usa insulina. Debilidad izquierda de inicio súbito.
+. glu baja | 38 mg/dL.
+R 2 | Hemorragia intracerebral | Hombre de 60 años con hipertensión. Cefalea y hemiplejia derecha desde hace 1 hora. TA 198/110 mmHg.
+. glu ok | 132 mg/dL.
+. tc hem | Hiperdensidad de 20 mL en el putamen izquierdo.
+R 3 | Infarto con vaso grande ocluido | Mujer de 65 años con afasia y hemiplejia derecha. TA 168/92 mmHg.
+. glu ok | 118 mg/dL.
+. tc sin | Sin sangre; ASPECTS de 9.
+. tiempo lisis | La vieron bien hace 1 h 40 min. NIHSS de 17.
+. lvo si | Oclusión de M1 izquierda.
+R 4 | Infarto sin vaso grande ocluido | Hombre de 70 años con debilidad de brazo y pierna derechos. TA 160/88 mmHg.
+. glu ok | 124 mg/dL.
+. tc sin | Sin hemorragia.
+. tiempo lisis | Inicio hace 3 h; no puede caminar. NIHSS de 8.
+. lvo no | Vasos grandes permeables.
+R 5 | Infarto menor no incapacitante | Mujer de 58 años con adormecimiento de la mano izquierda.
+. glu ok | 106 mg/dL.
+. tc sin | Normal.
+. tiempo menor | Inicio hace 2 h. NIHSS de 1; camina y usa la mano.
+R 6 | Infarto en ventana extendida | Hombre de 68 años que despertó con hemiplejia izquierda.
+. glu ok | 140 mg/dL.
+. tc sin | ASPECTS de 8.
+. tiempo tarde | Lo vieron bien hace 11 h. NIHSS de 15.
+. vaso si | Oclusión de M1 derecha con penumbra amplia.
+R 7 | Infarto fuera de ventana, sin vaso grande | Mujer de 77 años con hemiparesia derecha.
+. glu ok | 128 mg/dL.
+. tc sin | Hipodensidad lacunar pequeña.
+. tiempo tarde | La vieron bien hace 19 h. NIHSS de 7.
+. vaso no | Sin oclusión de vaso grande.
+
+@a nrl-ee | Estado epiléptico
+@f sp-ee, aes-ee-2016
+@g s6/neurologia/index.html | epilepsia › estado epileptico
+@x ENARM | Cinco minutos de convulsión ya es estado epiléptico: no se espera a los 30.
+@x MIR | Error frecuente: dar dosis bajas de benzodiacepina.
+@x USMLE | Mujer que puede embarazarse: evitar valproato si hay otra opción.
+D tiempo | Duración | Vía aérea, oxígeno y monitor listos. ¿Cuánto lleva?
+W Después de 5 min es poco probable que se detenga sola.
+K 5 min o más, o crisis repetidas sin recuperar la conciencia.
+> menos | Menos de 5 min o ya cedió | cuidar
+> mas | 5 min o más | glu
+A cuidar | Proteger, de lado, y buscar la causa | ¿Qué haces?
+- Benzodiacepina cada 10 min | Ya no convulsiona: solo deprime la respiración.
+- Meter un objeto en la boca | Lesiona y puede obstruir.
+W La mayoría de las crisis cede sola en 1-3 min.
+K Glucosa, sodio, y tomografía si es la primera crisis.
+D glu | Glucosa capilar | ¿Cuánto tiene de glucosa?
+W Es la causa más rápida de corregir.
+K Tratar si es menor de 60 mg/dL.
+> baja | Menor de 60 mg/dL | dex
+> ok | Normal | bzd
+A dex | Tiamina 100 mg y dextrosa al 50 % | ¿Qué das?
+- Fenitoína | No corrige la causa.
+- Dextrosa sola en desnutrición | Puede desencadenar encefalopatía de Wernicke.
+W Corrige la causa; la tiamina protege al desnutrido o con alcoholismo.
+K Dextrosa al 50 %, 50 mL IV en adultos.
+A bzd | Benzodiacepina en dosis completa | ¿Qué das?
+- Levetiracetam primero | Es la segunda línea.
+- Lorazepam 1 mg y esperar | Dosis baja: falla y retrasa el control.
+W Potencia el GABA y detiene la mayoría de las crisis.
+K De 5 a 20 min. Midazolam 10 mg IM (más de 40 kg), lorazepam 0.1 mg/kg IV (máximo 4 mg, una repetición) o diazepam 0.15-0.2 mg/kg IV (máximo 10 mg).
+> cede
+D cede | A los 20 min | ¿Qué pasa?
+W Con el tiempo los receptores GABA se esconden y la benzodiacepina pierde efecto.
+K Segunda línea: de los 20 a los 40 min.
+> si | Cedió y despierta | causa
+> no | Sigue convulsionando | seg
+A causa | Vigilar, buscar la causa y ajustar el tratamiento | ¿Qué sigue?
+- Alta de inmediato | Puede recurrir.
+- Propofol | Ya no convulsiona.
+W La causa más común en quien ya tenía epilepsia es dejar el medicamento.
+K Niveles del fármaco, sodio, tóxicos, imagen; punción si hay fiebre.
+A seg | Levetiracetam, valproato o fosfenitoína IV | ¿Qué das?
+- Tercera dosis de benzodiacepina | Más depresión respiratoria con menos efecto.
+- Carbamazepina oral | No sirve en la urgencia.
+W Los tres tienen eficacia parecida: se elige por el paciente.
+K Levetiracetam 60 mg/kg (máximo 4 500 mg), valproato 40 mg/kg (3 000 mg) o fosfenitoína 20 mg EF/kg (1 500 mg).
+> tercera
+D tercera | A los 40 min | ¿Qué pasa?
+W Si dejan de moverse pero no despiertan, puede haber crisis sin convulsión visible.
+K Pedir EEG si no despierta como se espera.
+> si | Cedió y despierta | mant
+> no | Sigue o no despierta | anest
+A mant | Mantenimiento y hospitalizar | ¿Qué sigue?
+- Suspender todo | Alto riesgo de recurrencia.
+- Coma farmacológico | No es necesario.
+W El mantenimiento evita la recaída mientras se trata la causa.
+K Continuar el mismo fármaco cada 12 h.
+A anest | Intubar, anestésico en infusión y EEG continuo | ¿Qué sigue?
+- Relajante muscular solo | Oculta la convulsión, pero el cerebro sigue en crisis.
+- Repetir levetiracetam | Ya falló la segunda línea.
+W Es estado epiléptico refractario: se busca apagar la actividad en el EEG.
+K Midazolam, propofol o tiopental en terapia intensiva.
+R 1 | Crisis que cedió sola | Mujer de 20 años que convulsionó en clase.
+. tiempo menos | Duró 90 segundos; ahora está somnolienta y responde.
+R 2 | Hipoglucemia | Hombre de 55 años con alcoholismo que convulsiona en la calle.
+. tiempo mas | 8 min sin detenerse.
+. glu baja | 34 mg/dL.
+R 3 | Respuesta a la benzodiacepina | Hombre de 32 años con epilepsia que dejó de tomar su tratamiento.
+. tiempo mas | 7 min.
+. glu ok | 98 mg/dL.
+. cede si | Dejó de convulsionar y obedece órdenes.
+R 4 | Respuesta a la segunda línea | Mujer de 27 años con epilepsia. Pesa 60 kg.
+. tiempo mas | 12 min.
+. glu ok | 110 mg/dL.
+. cede no | Sigue con movimientos tonicoclónicos tras dos dosis.
+. tercera si | Cedió al terminar la infusión; abre los ojos y habla.
+R 5 | Estado epiléptico refractario | Hombre de 49 años con encefalitis.
+. tiempo mas | 15 min.
+. glu ok | 126 mg/dL.
+. cede no | Continúa tras dos dosis de lorazepam.
+. tercera no | Solo parpadea y no despierta; el EEG muestra crisis continua.

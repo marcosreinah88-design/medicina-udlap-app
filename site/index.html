@@ -3730,7 +3730,17 @@ if(location.hash.startsWith("#mat-")&&location.hash!=="#mat-anking")OtrosLib.ope
 
 <link rel="stylesheet" href="estudio-diseno.css">
 <script src="estudio.js"></script>
-<script src="practica.js"></script><script src="repaso.js"></script><script src="progreso.js" defer></script><script src="calculadoras.js" defer></script><script src="anim.js"></script>
+<script src="practica.js"></script><script src="repaso.js"></script><script src="progreso.js" defer></script><script src="calculadoras.js" defer></script><!--algoritmos--><style>@media (max-width:760px){#algoBtn{display:none}}</style><script>(function(){
+  var s=null;
+  function abre(){if(window.Algo||s||!/^#algoritmos(~|$)/.test(location.hash))return;
+    s=document.createElement("script");s.src="algoritmos.js";
+    s.onerror=function(){s.remove();s=null;if(/^#algoritmos/.test(location.hash))location.hash=""};document.body.appendChild(s)}
+  function boton(){var c=document.getElementById("calcBtn")||document.getElementById("esBtn")||document.getElementById("grBtn");if(!c||document.getElementById("algoBtn"))return;
+    c.insertAdjacentHTML("afterend",'<a class="theme" id="algoBtn" href="#algoritmos" aria-label="Algoritmos" title="Algoritmos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="13" r="2"/><path d="M6 7v10M6 8c0 5 4 5 10 5"/></svg><span>Algoritmos</span></a>')}
+  addEventListener("hashchange",abre);abre();
+  if(document.readyState==="complete")boton();else addEventListener("load",boton);
+})()</script><!--/algoritmos-->
+<script src="anim.js"></script>
 <script src="subrayar.js"></script>
 <script src="respaldo.js"></script><script src="guardado.js"></script><script src="sync.js"></script>
 <script src="applinks.js"></script>

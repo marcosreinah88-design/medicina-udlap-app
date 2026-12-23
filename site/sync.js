@@ -109,6 +109,7 @@
       /* última guía leída: gana la más reciente, completa */
       if(k==="carrera-ultimo"&&a&&b)return (a.t||0)>=(b.t||0)?l:r;
       /*imagenes*/if(k==="carrera-banco-imagenes"&&a&&b&&a.r&&b.r){const r2=Object.assign({},b.r);for(const id in a.r)r2[id]=newer(a.r[id],b.r[id]);return JSON.stringify(Object.assign({},b,a,{r:r2}))}/*/imagenes*/
+      /*algoritmos*/if(k==="carrera-algoritmos"&&a&&b){const j=(x,y)=>{const z=Object.assign({},y);for(const id in x||{})z[id]=newer(x[id],z[id]);return z};return JSON.stringify(Object.assign({},b,a,{r:j(a.r,b.r),m:j(a.m,b.m)}))}/*/algoritmos*/
       /* plan de simulacros del día: igual que carrera-ultimo (gana el más reciente, completo) */
       if(k==="carrera-plan-casos"&&a&&b)return (a.t||0)>=(b.t||0)?l:r;
       if(k==="carrera-depuracion-dec"&&a&&b&&a.d&&b.d){const d=Object.assign({},b.d);for(const id in a.d){const x=a.d[id],y=d[id];if(!y||(x&&(x.t||0)>=(y.t||0)))d[id]=x}return JSON.stringify(Object.assign({},b,a,{d}))}

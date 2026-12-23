@@ -25,6 +25,8 @@ jobs:
         run: node tools-casos-examen/test.js
       - name: Banco de imágenes
         run: node tools-imagenes/test.js
+      - name: Algoritmos
+        run: node tools-algoritmos/test.js
       - name: Sincronización
         run: node tools-dev/test-sync.js
       - name: Práctica por subtema

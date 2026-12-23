@@ -3,6 +3,7 @@
 - `casos/<especialidad>.txt`: los casos. `fuentes.json`: guías citadas (solo públicas o con DOI).
 - `python3 tools-casos-examen/build.py` valida y escribe `site/x/casos-examen/`; `node tools-casos-examen/test.js` lo revisa.
 - `python3 tools-casos-examen/patch_hub.py [--artefacto] [sitio]` conecta la página (Otros materiales, Estudio → Examen y Mi progreso). Idempotente.
+- **Artefacto** (máximo 512 archivos): `build.py casos fuentes.json <carpeta> --paquete` junta las especialidades en `todo.json`; publicar esa carpeta y no los `.json` sueltos.
 - Al final, firmar con `tools-subrayar/firmar.py`.
 
 ## Formato

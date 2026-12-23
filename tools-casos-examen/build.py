@@ -3,6 +3,7 @@
 
 Uso:
   python3 tools-casos-examen/build.py [carpeta_txt] [fuentes.json] [salida]
+  --paquete: junta todo en todo.json (para el artefacto); exige carpeta de salida
   (por defecto: casos/, fuentes.json y ../site/x/casos-examen/)
 
 Salida: <especialidad>.json por cada .txt, indice.json, y copia index.html (de pagina.html), casos.js y casos.css.
@@ -256,13 +257,36 @@ def construir(carpeta, ruta_fuentes, salida):
     return len(esps), sum(len(e["casos"]) for e, _ in esps)
 
 
+def empaquetar(salida):
+    """Artefacto (máximo 512 archivos): junta las especialidades en todo.json y lo anota en indice.json («a»)."""
+    ruta = os.path.join(salida, "indice.json")
+    with open(ruta, encoding="utf-8") as f:
+        indice = json.load(f)
+    todo = {}
+    for e in indice["esp"]:
+        suelto = os.path.join(salida, e["id"] + ".json")
+        with open(suelto, encoding="utf-8") as f:
+            todo[e["id"]] = json.load(f)
+        os.remove(suelto)
+    indice["a"] = "todo.json"
+    for nombre, datos in (("todo.json", todo), ("indice.json", indice)):
+        with open(os.path.join(salida, nombre), "w", encoding="utf-8") as f:
+            json.dump(datos, f, ensure_ascii=False, separators=(",", ":"))
+
+
 def main(argv):
+    paquete = "--paquete" in argv
+    argv = [a for a in argv if a != "--paquete"]
+    if paquete and len(argv) < 4:
+        fail("--paquete", None, "indica la carpeta de salida (no se empaqueta site/)")
     carpeta = os.path.abspath(argv[1]) if len(argv) > 1 else os.path.join(HERE, "casos")
     fuentes = os.path.abspath(argv[2]) if len(argv) > 2 else os.path.join(HERE, "fuentes.json")
     salida = os.path.abspath(argv[3]) if len(argv) > 3 else os.path.join(HERE, "..", "site", "x", "casos-examen")
     if not os.path.isdir(carpeta):
         fail(carpeta, None, "no existe la carpeta de casos")
     n_esp, n_casos = construir(carpeta, fuentes, salida)
+    if paquete:
+        empaquetar(salida)
     print("Listo: %d especialidades, %d casos → %s" % (n_esp, n_casos, salida))
 
 

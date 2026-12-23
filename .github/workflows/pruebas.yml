@@ -25,6 +25,8 @@ jobs:
         run: node tools-dev/test-sync.js
       - name: Práctica por subtema
         run: node tools-ligas/test.js
+      - name: Revisión por defecto (Depuración y Tarjetas repetidas)
+        run: node tools-dev/test-revision-anki.js
       - name: Sin menciones de la universidad
         run: python3 tools-venta/revisar.py
       - name: Sintaxis del JS de la página y de la app
@@ -32,5 +34,5 @@ jobs:
           fallo=0
           while IFS= read -r f; do
             node --check "$f" || { echo "::error file=$f::No se puede leer este JS"; fallo=1; }
-          done < <(git ls-files 'site/*.js' 'pwa/*.js' 'tools-calc/*.js' main.js preload.js tools-dev/test-sync.js)
+          done < <(git ls-files 'site/*.js' 'pwa/*.js' 'tools-calc/*.js' main.js preload.js tools-dev/test-sync.js tools-dev/test-revision-anki.js)
           exit $fallo

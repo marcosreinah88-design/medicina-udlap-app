@@ -1,12 +1,13 @@
 # Tarjetas y preguntas ligadas a cada subtema
 
 `site/ligas/<sem>.json` dice qué tarjetas y preguntas de Estudio van con cada subtema. Lo usa `site/practica.js`.
-Hecho: **5º** (gastro, esófago, hepatobiliar, cirugía, oftalmo, otorrino, psiquiatría, imagenología).
+Hecho: **5º** (gastro, esófago, hepatobiliar, cirugía, oftalmo, otorrino, psiquiatría, imagenología) y **4º** (hematología, farmacología II, inmunología, simulación IV, nutrición, cirugía).
 
 ## Agregar otro semestre
 1. `guias.py`: qué grupos de Estudio van con cada guía. `salta()` excluye casos y autoevaluación (regalan el diagnóstico).
 2. `node tools-ligas/textos.js s4 > /tmp/s4.json` (texto de cada subtema).
 3. `python3 tools-ligas/liga.py s4 /tmp/s4.json /tmp/s4` → `auto.tsv` (seguras) y `lote-*.txt` (dudosas).
+   Si la guía cubre solo parte de su mazo, ponerla en `ESTRICTAS`: ahí el parecido de palabras falla (Farmacología II: ~25 % mal) y todo va a revisión.
 4. Revisar cada lote leyendo la tarjeta → `dec-*.tsv` (`id<TAB>número` o `-` si ningún subtema la trata).
 5. `python3 tools-ligas/build.py --juntar s4 /tmp/s4` → `tools-ligas/s4.tsv` (fuente) y `site/ligas/s4.json`.
 6. Agregar `"s4"` a `SEMS` en `site/practica.js`, correr las pruebas y firmar.

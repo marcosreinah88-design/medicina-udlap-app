@@ -5,8 +5,10 @@ const SITE=path.join(__dirname,'..','site'),cap=process.argv[2];let mal=0;
 const ok=(c,m)=>{console.log(c?'  ok ':'FALLA',m);if(!c)mal++};
 const T={'.html':'text/html','.js':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml'};
 const srv=http.createServer((q,r)=>{const f=path.join(SITE,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'Content-Type':(t=>t?t+(/text|json|svg/.test(t)?';charset=utf-8':''):'application/octet-stream')(T[path.extname(f)])});r.end(e?'':d)})});
-const GUIAS={gastro:'s5/gastro/index.html',esofago:'s5/esofago/index.html',hepatobiliar:'s5/hepatobiliar/index.html',cirugia:'s5/cirugia/index.html',oftalmo:'s5/oftalmo/index.html',otorrino:'s5/otorrino/index.html',psiquiatria:'s5/psiquiatria/index.html',imagenologia:'s5/imagenologia/index.html'};
-const LIG=JSON.parse(fs.readFileSync(SITE+'/ligas/s5.json','utf8')),BAN=JSON.parse(fs.readFileSync(SITE+'/estudio-banco.json','utf8')),Q=new Map(BAN.q.map(q=>[q[0],q]));
+const GUIAS={gastro:'s5/gastro/index.html',esofago:'s5/esofago/index.html',hepatobiliar:'s5/hepatobiliar/index.html',cirugia:'s5/cirugia/index.html',oftalmo:'s5/oftalmo/index.html',otorrino:'s5/otorrino/index.html',psiquiatria:'s5/psiquiatria/index.html',imagenologia:'s5/imagenologia/index.html',
+ hematologia:'s4/apps/hematologia.html','farmacologia-ii':'s4/apps/farmacologia-ii.html',inmunologia:'s4/apps/inmunologia.html','simulacion-iv':'s4/apps/simulacion-iv.html',nutricion:'s4/apps/nutricion.html','cirugia-principios':'s4/apps/cirugia.html'};
+const LIG={i:{},p:{}};for(const f of fs.readdirSync(SITE+'/ligas')){const l=JSON.parse(fs.readFileSync(SITE+'/ligas/'+f,'utf8'));Object.assign(LIG.i,l.i);Object.assign(LIG.p,l.p)}
+const BAN=JSON.parse(fs.readFileSync(SITE+'/estudio-banco.json','utf8')),Q=new Map(BAN.q.map(q=>[q[0],q]));
 const ayer=(()=>{const d=new Date(Date.now()-2*864e5),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())})();
 const pag=LIG.p[GUIAS.gastro],K=Object.keys(pag).find(k=>k.startsWith('acalasia')&&pag[k].q.length>4&&pag[k].c.length>3),E=pag[K];
 /* avance previo, con el formato de antes (sin s ni n) */

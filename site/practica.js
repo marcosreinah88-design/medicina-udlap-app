@@ -6,7 +6,7 @@
 (function(){
 "use strict";
 var G=typeof window!=="undefined"?window:{};
-var SEMS=["s5"],DAY=864e5,MAX_SESION=15,MAX_MEZCLA=20,PASOS=[3,7,16,35];
+var SEMS=["s4","s5"],DAY=864e5,MAX_SESION=15,MAX_MEZCLA=20,PASOS=[3,7,16,35];
 var RK="carrera-repaso",PK="carrera-preguntas-prog";
 var BASE=null;
 try{BASE=document.currentScript?document.currentScript.src:null}catch(e){BASE=null}
@@ -326,7 +326,7 @@ function armar(ids,meta,b,pregs,hoy,max){
     var p=tiene(pregs,id)?pregs[id]:null,t=p&&p.last!==0?toca(p,hoy):null;
     var pr=!p?2:(p.last===0?0:(t&&t<=hoy?1:3));
     var perm=shuffle(q.o.map(function(_,i){return i})),m=meta(id)||{};
-    pool.push({id:id,pr:pr,q:String(q.q||""),o:perm.map(function(k){return String(q.o[k])}),ok:perm.indexOf(q.a),e:q.e?String(q.e):"",lab:(m.t||"")+(m.s?" › "+m.s:"")});
+    pool.push({id:id,pr:pr,q:String(q.q||""),o:perm.map(function(k){return String(q.o[k])}),ok:perm.indexOf(q.a),e:q.e?String(q.e):"",lab:[m.t,m.s].filter(Boolean).join(" › ")});
   });
   pool=shuffle(pool).map(function(x,i){x.ord=i;return x});
   pool.sort(function(a,y){return (a.pr-y.pr)||(a.ord-y.ord)});

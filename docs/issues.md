@@ -14,3 +14,4 @@
 - 2026-12-22 · Las capturas de cel se hacían sin la zona segura del iPhone. Lección: probar con `Emulation.setSafeAreaInsetsOverride` (arriba 59) y anchos de 320 a 480.
 - 2026-12-22 · Las otras portadas mostraban datos de maqueta: la alarma del Monitor decía siempre lo mismo y la semana de Juego marcaba días sin estudiar. También volvieron textos de la universidad porque la fuente no se había limpiado y se rearmó sin `armar.py`. Lección: limpiar en `tools-portadas/src`, no solo en la salida.
 - 2026-12-22 · Con Reducir movimiento el nombre se encogía hasta 6 px: `transition-duration:.01ms` en todo hace que cada medida llegue tarde. Se cambió por `transition:none`.
+- 2026-12-23 · Ligar tarjetas por parecido de palabras falló ~25 % en Farmacología II: la guía no cubre muchos fármacos de su mazo y la tarjeta caía en el subtema más parecido. Lección: tomar una muestra por guía antes de confiar en lo automático; si no cubre su mazo, va en `ESTRICTAS` y se revisa todo.

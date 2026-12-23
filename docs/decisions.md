@@ -52,3 +52,8 @@
 ## 23 dic 2026 · Velocidad en el cel
 - Se midió con un cel simulado (CPU 4 veces más lenta). Lo que trababa: `anim.js` revisaba todos los elementos de la guía alternando medir y cambiar clases, el comparador de tarjetas se preparaba al abrir la app sin que nadie lo pidiera, y la portada repintaba sin parar.
 - No se usó `content-visibility` en los temas: solo ganaba cerca de 15 % y puede desviar los saltos a un subtema.
+
+## 23 dic 2026 · Datos del cel en IndexedDB, sin mover los historiales
+- La base de la sincronización pasa a IndexedDB: era una copia completa de todo y ocupaba la mitad de localStorage. Los historiales se quedan en localStorage porque decenas de páginas los leen directo; hoy pesan unos 60 KB.
+- La base lleva una marca en localStorage. Sin ella, un localStorage vacío con la base viva se leería como «borré todo» y se borraría también en la Mac.
+- Si el iPhone borra todos los datos de la app, IndexedDB se va también: ahí lo que salva es la sincronización o un respaldo descargado.

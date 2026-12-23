@@ -15,3 +15,4 @@
 - 2026-12-22 · Las otras portadas mostraban datos de maqueta: la alarma del Monitor decía siempre lo mismo y la semana de Juego marcaba días sin estudiar. También volvieron textos de la universidad porque la fuente no se había limpiado y se rearmó sin `armar.py`. Lección: limpiar en `tools-portadas/src`, no solo en la salida.
 - 2026-12-22 · Con Reducir movimiento el nombre se encogía hasta 6 px: `transition-duration:.01ms` en todo hace que cada medida llegue tarde. Se cambió por `transition:none`.
 - 2026-12-23 · Al comparar «antes y después» se usó un `origin/main` local viejo y el antes no era la versión publicada. Lección: `git fetch` antes de sacar la copia de comparación.
+- 2026-12-23 · Un cambio hecho mientras `sync.js` leía la copia de GitHub se pisaba si el otro aparato había cambiado lo mismo. Ahora se vuelve a juntar justo antes de aplicar. Lección: después de cada `await`, releer lo local antes de escribir.

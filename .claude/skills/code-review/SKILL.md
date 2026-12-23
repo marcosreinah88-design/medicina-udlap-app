@@ -9,6 +9,6 @@ Checklist:
 4. Seguridad: sin `eval`, sin innerHTML con entrada del usuario sin escapar, sin dominios externos.
 5. Repo público: sin claves, datos personales ni calificaciones.
 6. Pruebas incluidas y pasando (`node tools-calc/test.js`).
-7. Estilo: español, verde/naranja UDLAP, modo oscuro.
+7. Estilo: español, verde/naranja de la marca, modo oscuro.
 Responde: PASS o FAIL + lista de hallazgos concretos (archivo, id, qué está mal, cómo debe quedar).
 8. Entradas numéricas: valores fuera de min/max no deben producir interpretación clínica.

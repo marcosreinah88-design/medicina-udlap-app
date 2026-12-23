@@ -1,5 +1,5 @@
 {
-  "name": "medicina-udlap-avisos",
+  "name": "medicina-avisos",
   "private": true,
   "description": "Manda los avisos del calendario al cel (Web Push)",
   "dependencies": {

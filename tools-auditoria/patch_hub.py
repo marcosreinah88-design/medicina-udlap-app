@@ -24,7 +24,7 @@ EDITS = [
      '    if(items.length){/*aud:gr-extra*/\n    const pass=items.filter(x=>x.cal>=st.min)'),
     ("gr-extra-b",
      '<span>${esc(worst.mat)}</span></div></div></div>\n      </div>`;\n    $g("#grSems")',
-     '<span>${esc(worst.mat)}</span></div></div></div>\n      </div>`;\n    }else $g("#grSum").innerHTML=`<div class="gh-empty"><p class="gh-kick">Médico Cirujano · UDLAP</p><h2>Tu promedio</h2><p class="gh-sub">Solo hay materias extra.</p><p class="empty-msg">Las materias extra no cuentan en el promedio. Pulsa «Contar» en una para incluirla.</p></div>`;\n    $g("#grSems")'),
+     '<span>${esc(worst.mat)}</span></div></div></div>\n      </div>`;\n    }else $g("#grSum").innerHTML=`<div class="gh-empty"><p class="gh-kick">Médico Cirujano</p><h2>Tu promedio</h2><p class="gh-sub">Solo hay materias extra.</p><p class="empty-msg">Las materias extra no cuentan en el promedio. Pulsa «Contar» en una para incluirla.</p></div>`;\n    $g("#grSems")'),
     ("need-avg",
      'const n=items.length,sum=items.reduce((a,x)=>a+x.cal,0),req=(goal*(n+k)-sum)/k,cur=sum/n;',
      'const n=items.length,cur=avg(items),sum=cur*n,req=(goal*(n+k)-sum)/k;/*aud:need-avg*/'),

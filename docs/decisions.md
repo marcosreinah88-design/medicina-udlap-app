@@ -13,10 +13,10 @@
 - Se traduce en el navegador (nodos de texto) con un diccionario en vez de tocar cada script: el hub se arma con decenas de parches y así no hay que mantener dos versiones. Contenido (guías, tarjetas, preguntas) sigue en español, como pidió Marcos. Español predeterminado.
 
 ## 13 dic 2026 · Edición de venta separada de la personal
-- Marcos quiere vender la app (mensualidad, primero a compañeros de Medicina UDLAP). Su edición personal (`site/`) se queda como está, con CTO, AnKing y Dr. Leal.
-- La edición de venta se ARMA desde `site/` con `tools-venta/armar.py` y se guarda fuera del repo (contenido privado; código abierto). Paso 1: quitar todo lo que la asocia a la UDLAP (nombre, escudo, colores, lema, Blackboard, calendario escolar, Aztecas). Se eligió un script en vez de editar `site/` para no tocar la app que ya usa ni tener que firmar.
-- 13 dic 2026 (después): Marcos pidió quitar la UDLAP también de su app personal. Se aplica con `armar.py site --personal`, que conserva las llaves internas (gist, sal de cifrado) para no romper la sincronización ni AnKing/Leal. No se renombra el repo ni la URL de Pages (rompería las actualizaciones de la Mac).
-- 13 dic 2026 (más tarde): Marcos pidió conservar la paleta verde #00573c y naranja #f26b21 en su app; solo se quitan escudo y textos UDLAP. Opción `--colores-originales`.
+- Marcos quiere vender la app (mensualidad, primero a compañeros de su carrera). Su edición personal (`site/`) se queda como está, con CTO, AnKing y Dr. Leal.
+- La edición de venta se ARMA desde `site/` con `tools-venta/armar.py` y se guarda fuera del repo (contenido privado; código abierto). Paso 1: quitar todo lo que la asocia a su universidad (nombre, escudo, colores, lema, calendario escolar). Se eligió un script en vez de editar `site/` para no tocar la app que ya usa ni tener que firmar.
+- 13 dic 2026 (después): Marcos pidió quitar la universidad también de su app personal. Se aplica con `armar.py site --personal`, que conserva las llaves internas (gist, sal de cifrado) para no romper la sincronización ni AnKing/Leal. No se renombra el repo ni la URL de Pages (rompería las actualizaciones de la Mac).
+- 13 dic 2026 (más tarde): Marcos pidió conservar la paleta verde #00573c y naranja #f26b21 en su app; solo se quitan escudo y textos de la universidad. Opción `--colores-originales`.
 
 ## 22 dic 2026 · Bancos de exámenes sin contraseña
 - Primero salieron cifrados con la clave de AnKing. Marcos pidió quitarla el mismo día: las preguntas son propias y no son material sensible, aunque el repo sea público. Van en claro en `site/s6/examenes/*.json`.
@@ -31,7 +31,7 @@
 - Se quitó la página provisional «materia sin guía» de `tools-bancos/`.
 
 ## 22 dic 2026 · Logo personal MR
-- Marcos eligió el escudo donde la serpiente forma la R (sello con su nombre y lema «Disco ut curem»). Dibujo original, sin elementos del escudo de la UDLAP.
+- Marcos eligió el escudo donde la serpiente forma la R (sello con su nombre y lema «Disco ut curem»). Dibujo original, sin elementos de ningún escudo universitario.
 - En chico (encabezado, pie, íconos) va solo el escudo, porque el sello no se lee. Fuente: `tools-venta/generar_logo.py`.
 
 ## 22 dic 2026 · Portada Original = Paisaje de Puebla
@@ -46,4 +46,5 @@
 ## 22 dic 2026 · Las otras portadas usan los mismos datos que la Original
 - Racha, plan, última lección y % visto salen de `Progreso` y `Paisaje`, no de cuentas propias de cada portada. Los temas marcados a mano se suman a los subtemas vistos hoy.
 - La alarma del Monitor solo suena por algo real: examen en 3 días o menos, o el pendiente más urgente.
-- 23 dic 2026: Marcos pidió otra vez quitar todo lo de la UDLAP, «solo textos visibles». Ya casi no quedaba en `site/`: el diccionario inglés la había vuelto a meter al rearmarse desde `tools-i18n/en.tsv`. Se limpiaron las fuentes y `tools-venta/revisar.py` corre en cada PR. Se quedan: nombre del repo y URL de Pages, nombre de la app de Mac ya instalada (`productName`: de él depende la carpeta de datos) y las llaves internas de sincronización y cifrado.
+- 23 dic 2026: Marcos pidió otra vez quitar todo lo de la universidad, «solo textos visibles». Ya casi no quedaba en `site/`: el diccionario inglés la había vuelto a meter al rearmarse desde `tools-i18n/en.tsv`. Se limpiaron las fuentes y `tools-venta/revisar.py` corre en cada PR. Se quedan: nombre del repo y URL de Pages, nombre de la app de Mac ya instalada (`productName`: de él depende la carpeta de datos) y las llaves internas de sincronización y cifrado.
+- 23 dic 2026 (después): Marcos pidió limpiar también el resto del repo (documentación, scripts, copia del artefacto) sin romper la app. `armar.py` perdió la tabla de reemplazos (ya no hay nada que reemplazar) y `revisar.py` revisa todo el repo.

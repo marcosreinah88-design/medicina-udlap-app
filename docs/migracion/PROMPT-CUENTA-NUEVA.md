@@ -2,7 +2,7 @@
 Hola. Este es mi proyecto de Medicina, que acabo de migrar desde otra cuenta de Claude. Quiero que te conectes a todo y quedes listo para seguir trabajando en la página y la app exactamente como antes. Hazlo en este orden y avísame en cada paso qué necesitas que yo apruebe.
 
 ## 1. Quién soy y reglas básicas
-- Todo el material es de **Marcos David Reinah Guzmán** (estudiante de Médico Cirujano en la UDLAP, 5º semestre). En la página y los artefactos va siempre ese nombre, nunca otro.
+- Todo el material es de **Marcos David Reinah Guzmán** (estudiante de Médico Cirujano, 5º semestre). En la página y los artefactos va siempre ese nombre, nunca otro.
 - Hablo español. Solo quiero opciones gratis (nada de APIs de paga).
 - El repo es PÚBLICO: nunca subas claves, contraseñas, calificaciones, horario ni datos personales.
 
@@ -23,7 +23,7 @@ Antes de hacer cualquier otra cosa, lee en este orden:
 Ya subí (o voy a subir) a los archivos de este proyecto, desde mi carpeta Escritorio/migracion-medicina:
 - `anki.zip` → descomprímelo como carpeta `anki/` en los archivos del proyecto (traducciones de AnKing, decisiones de mis tarjetas, depuración y repetidas).
 - `apps/firma/` (clave de firma de la app de Mac) y `apps/anking-clave.txt` (clave de AnKing/Dr. Leal). Son SECRETOS: solo en los archivos del proyecto, nunca en el repo, en un PR ni en un mensaje.
-- `apps/Medicina-UDLAP-chip-Apple.zip` y `apps/Medicina-UDLAP-Intel.zip` (app de Mac 1.5.1).
+- `apps/Medicina-*-chip-Apple.zip` y `apps/Medicina-*-Intel.zip` (app de Mac 1.5.1).
 - `derma/` y `obstetricia/` (fuentes de las guías de Dermatología y Obstetricia de 6º).
 Revisa que estén y dime si falta algo.
 
@@ -42,7 +42,7 @@ El artefacto «Carrera de Medicina» era de la cuenta vieja y no lo puedes edita
   - `~/Documents`
   - `~/Library/Application Support/obsidian`
   - `~/Library/Application Support/Anki2` (solo lectura de mi Anki; no lo modifiques)
-- **Obsidian**: TODO lo de Obsidian va en la bóveda **CASA**: `~/Desktop/Personal/CASA/` (NO en la bóveda «Medicina UDLAP»). Lee primero `00 Índice.md`, `01 Contexto.md` y `CLAUDE.md` de esa bóveda. Cada nota lleva `resumen:` en el frontmatter y una línea en el índice de su carpeta. Notas de clase en `Medicina/Notas de clase/<materia>/`.
+- **Obsidian**: TODO lo de Obsidian va en la bóveda **CASA**: `~/Desktop/Personal/CASA/` (NO en la bóveda «Carrera de Medicina»). Lee primero `00 Índice.md`, `01 Contexto.md` y `CLAUDE.md` de esa bóveda. Cada nota lleva `resumen:` en el frontmatter y una línea en el índice de su carpeta. Notas de clase en `Medicina/Notas de clase/<materia>/`.
 - Agrega en `CASA/Decisiones.md` una nota corta: «<fecha de hoy>: el proyecto Medicina se mudó a otra cuenta de Claude; paquete en docs/migracion del repo».
 
 ## 7. Lo que NO cambia (no lo toques)

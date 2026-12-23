@@ -5,7 +5,7 @@ con `var ARTE={};var CUERPO="";` ya declarados. Cada archivo SOLO asigna:
 
 ```js
 ARTE["Cardiología"]={
-  color:"#b23a2a",      // acento principal de la especialidad (familia verde UDLAP / naranja / ámbar / terracota / verde azulado; nada neón)
+  color:"#b23a2a",      // acento principal de la especialidad (familia verde de la marca / naranja / ámbar / terracota / verde azulado; nada neón)
   tinta:"#5a1d15",      // versión oscura del acento (texto sobre fondo claro, contraste AA)
   suave:"#fbe9e4",      // fondo muy claro de la especialidad
   lema:"Corazón y circulación",          // subtítulo corto

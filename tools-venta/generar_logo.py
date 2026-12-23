@@ -1,5 +1,5 @@
 """Logo de Marcos Reinah (22 dic 2026): escudo con la M y una serpiente que forma la R sobre la vara
-de Esculapio. Dibujo propio; no usa elementos del escudo de la UDLAP.
+de Esculapio. Dibujo propio; no usa elementos de ningún escudo universitario.
 Genera junto a este archivo: logo.svg (sello con el nombre), logo-icono.svg (escudo para íconos)
 y logo-chico.svg (escudo con margen, para recortes redondos). Las letras van como trazos.
 Uso: pip install fonttools; python3 tools-venta/generar_logo.py Cinzel.ttf   (Cinzel, licencia OFL)"""

@@ -3,7 +3,7 @@
 // Uso: node tools-estudio/banco.js   (correrlo otra vez cuando se agregue o cambie una guía)
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),extraer=require('./extraer.js');
 const site=path.join(__dirname,'..','site');
-// guía → archivo y materia (la materia es la del plan UDLAP con que se cruza el calendario)
+// guía → archivo y materia (la materia es la del plan de estudios con que se cruza el calendario)
 const GUIAS=[
   ['histologia','s1/guias/histologia.html','Histología',1],
   ['bioquimica','s1/guias/bioquimica.html','Bioquímica Clínica',1],

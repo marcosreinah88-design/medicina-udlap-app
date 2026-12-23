@@ -11,7 +11,7 @@
 - [ ] Sin tema en las guías (no existe el subtema): CHA₂DS₂-VASc, HAS-BLED, 4Ts, Khorana, Maddrey, SC Mosteller, ABCD2, qSOFA, SOFA, Apgar. Se conectan solas al agregar ese tema a mapa.tsv.
 
 ## 2026-12-11 · Portada con aire y Calculadoras rediseñadas
-- [x] `tools-portada/patch_aire.py`: botones ya no chocan con la línea UDLAP; corona con espacio.
+- [x] `tools-portada/patch_aire.py`: botones ya no chocan con la línea de la universidad; corona con espacio.
 - [x] Rediseño de `tools-calc/motor.src.js` (worker builder): banda hero, íconos por especialidad, Recientes, barra de escala, dos columnas.
 - [x] Firmado, PR y artefacto.
 
@@ -60,5 +60,6 @@
 - [x] Las 6 con «Seguir donde me quedé», «Plan para hoy» y % visto real; en inglés también.
 - [x] Revisadas de 320 a 1920 px, modo oscuro, Reducir movimiento y sin datos guardados.
 
-## 23 dic 2026 · Sin UDLAP en textos visibles
-- [x] Diccionario inglés, fuentes de guías, avisos al cel, ventana de la Mac y enlace de la clave sin UDLAP; `tools-venta/revisar.py` lo vigila en cada PR.
+## 23 dic 2026 · Sin la universidad en textos visibles
+- [x] Diccionario inglés, fuentes de guías, avisos al cel, ventana de la Mac y enlace de la clave sin la universidad; `tools-venta/revisar.py` lo vigila en cada PR.
+- [x] También documentación, scripts, copia del artefacto y escudo viejo; `revisar.py` revisa todo el repo.

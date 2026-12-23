@@ -33,7 +33,7 @@ Súbela completa: son decisiones y trabajo que costó horas de revisión y no es
 |---|---|---|
 | `apps/firma/` (`clave-privada-firma.pem`, `clave-publica-firma.pem`, `LEEME.txt`) | Firma de actualizaciones de la app de Mac | 🔴🔒 |
 | `apps/anking-clave.txt` | Clave de cifrado de AnKing, Dr. Leal y repetidas | 🔴🔒 |
-| `apps/Medicina-UDLAP-chip-Apple.zip`, `Medicina-UDLAP-Intel.zip` | App de Mac **1.5.1** (instaladores actuales, sin avisos del llavero; tu Mac es chip Apple) | 🔴 |
+| `apps/Medicina-*-chip-Apple.zip`, `Medicina-*-Intel.zip` | App de Mac **1.5.1** (instaladores actuales, sin avisos del llavero; tu Mac es chip Apple) | 🔴 |
 | `apps/parche-1.5.1/` | Parche chico (main.js + .command) para pasar de 1.5 a 1.5.1 | ⚪ |
 | `apps/anterior-v1.5/`, `apps/anterior-v1.4/`, `apps/anterior-v1.3/` | Versiones anteriores de la app (1.3 = macOS 11–12) | ⚪ |
 

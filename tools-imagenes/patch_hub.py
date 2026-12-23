@@ -16,9 +16,7 @@ from pathlib import Path
 ENTRADA = ('    /*imagenes*/\n    {id:"imagenes",title:"Banco de imágenes médicas",kind:"artifact",'
            'subject:"Exámenes de residencia"},\n    /*/imagenes*/\n')
 TARJETA = ('/*imagenes*/\n'
-           'const IMAGENES_CARD=`<div style="margin:0 0 20px;padding-bottom:18px;border-bottom:1px solid var(--line)"><h3>Banco de imágenes médicas</h3>'
-           '<p class="es-help">Electrocardiogramas, radiografías, piel e histología. Miras la imagen, respondes y ves qué había que notar.</p>'
-           '<div class="btns"><button class="cbtn sec" type="button" data-imagenes-go>Practicar con imágenes</button></div></div>`;\n'
+           'const IMAGENES_CARD=`<button class="es-lan im" type="button" data-imagenes-go>${ARTE.svg("radiografia")}<b>Banco de imágenes</b><span>Electros, rayos X, piel e histología</span></button>`;\n'
            'document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-imagenes-go]"))location.hash="mat-imagenes"});\n'
            '/*/imagenes*/\n')
 PROGRESO = ('    /*imagenes*/const bi=J("carrera-banco-imagenes",{})||{};'
@@ -37,9 +35,9 @@ def insertar(ruta, ancla, bloque, antes=False, tarjeta=False):
     i = hallados[0].start() if antes else hallados[0].end()
     s = s[:i] + bloque + s[i:]
     if tarjeta and "${IMAGENES_CARD}" not in s:
-        if s.count("<h3>Modo examen <small>") != 1:
+        if s.count('<div class="es-lans">') != 1:
             sys.exit(f"ERROR {ruta}: no encontré el inicio de «Modo examen»")
-        s = s.replace("<h3>Modo examen <small>", "${IMAGENES_CARD}<h3>Modo examen <small>")
+        s = s.replace('<div class="es-lans">', '<div class="es-lans">${IMAGENES_CARD}')
     if s != viejo:
         ruta.write_text(s, "utf-8")
         print("cambió:", ruta)

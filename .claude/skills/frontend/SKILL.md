@@ -14,3 +14,4 @@ description: Reglas de frontend del hub y las guías (JS sin framework, CSS prop
 - Textos en español de México. Nada de datos personales en el código.
 - Prohibido: `eval`, `innerHTML` con texto del usuario sin escapar, `alert/confirm` (usar mensajes en la página).
 - Página que se abre dentro del hub (iframe): pruébala ahí, no solo suelta. Debe leer `carrera-theme` para el modo oscuro, y si redibuja la pantalla, anular el desvanecido de `anim.js` (`.an-ir`), porque parpadea.
+- Una acción principal por pantalla; lo secundario va plegado o en «Más». Antes de usar un `data-…` nuevo, busca con grep que nadie más lo escuche.

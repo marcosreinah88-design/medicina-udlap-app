@@ -24,3 +24,4 @@
 - 2026-12-23 · `anim.js` desvanece cada tarjeta que aparece dentro de un iframe; el entrenador se redibuja con cada respuesta y parpadeaba. Se anula en `casos.css`. Lección: probar las páginas dentro del hub, no solo sueltas.
 - 2026-12-23 · El modo oscuro elegido con el botón no llegaba a la página de casos (solo seguía al del aparato). Ahora lee `carrera-theme`.
 - 2026-12-23 · `resumeSim` nunca entraba a su `catch`: un simulacro con casos que ya no existen se quedaba sin poder descartarse solo. Corregido.
+- 2026-12-23 · Un botón nuevo de Estudio usaba `data-sem`, que la portada ya usa para abrir semestres. Lección: antes de poner un `data-…`, buscar si otra parte de la app lo escucha en todo el documento.

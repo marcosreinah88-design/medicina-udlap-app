@@ -42,5 +42,5 @@ if "/*dep1*/" not in s:
     open(p, "w").write(s); print("estudio.js conectado")
 else: print("estudio.js ya estaba")
 p = os.path.join(site, "estudio-diseno.css"); s = open(p).read()
-if "repeat(7,minmax(0,1fr))" not in s:
+if "repeat(7,minmax(0,1fr))" not in s and "Pasada 3" not in s:
     s = sub(s, "grid-template-columns:repeat(6,minmax(0,1fr))", "grid-template-columns:repeat(7,minmax(0,1fr))", "css"); open(p, "w").write(s); print("css conectado")

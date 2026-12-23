@@ -106,6 +106,7 @@
         <div class="rp-why"><b>${dat?"Motivo:":"Falta para confirmar:"}</b> ${esc(dat?DET.p[i][2][1]:why)}</div>
         <div class="rp-chgs"><button type="button" class="rp-chg" data-set="${s==="si"?"no":"si"}" data-i="${i}">Cambiar a «${s==="si"?DL.no:DL.si}»</button><button type="button" class="rp-chg" data-set="" data-i="${i}">Volver a revisar</button></div></div>`}).join("")+
       (L.length>lim?`<button type="button" class="cbtn rp-mas" id="rpMas">Ver más (${fmt(L.length-lim)})</button>`:"")}
+  let infoAb=false;
   function render(box,o){
     if(!document.getElementById("repetidasCss")){const st=document.createElement("style");st.id="repetidasCss";st.textContent=css;document.head.appendChild(st)}
     if(!MAPA||(!DET&&!err)){box.innerHTML='<h3>Tarjetas repetidas</h3><p class="rp-mut">Cargando…</p>';load(o.decrypt).then(()=>render(box,o));return}
@@ -115,10 +116,9 @@
       nT=mias.reduce((a,e)=>a+e.m.length,0),pend=Math.max(0,N.pendientes-pSi-pNo),
       nU=Object.keys(D).filter(k=>D[k]&&D[k].s==="si"&&Array.isArray(D[k].m)&&decRaw().d[k]).length,
       txtG=[nU?fmt(nU)+" "+(nU===1?"grupo que confirmaste tú":"grupos que confirmaste tú"):"",mias.length-nU?fmt(mias.length-nU)+" "+(mias.length-nU===1?"confirmado en la revisión":"confirmados en la revisión"):""].filter(Boolean).join(" y ");
-    let h=`<h3>Tarjetas repetidas</h3><p class="rp-mut">Coincidencias entre todos tus mazos de Estudio (guías, tu Anki, AnKing y Dr. Leal), dentro de cada mazo y entre mazos. Ninguna se quitó: cada tarjeta sigue en su mazo. Al contestar una, las demás de su grupo quedan contestadas igual.</p>
-      <div class="rp-kpis"><div><b>${fmt(N.grupos+mias.length)}</b><span>grupos confirmados</span></div><div><b>${fmt(N.tarjetas+nT)}</b><span>tarjetas en esos grupos</span></div>
-      <div><b>${fmt(N.copias+nT-mias.length)}</b><span>copias adicionales</span></div><div class="rp-p"><b>${fmt(pend)}</b><span>para revisión manual</span></div></div>
-      <p class="rp-ej">Si una pregunta aparece tres veces cuenta como 1 grupo, 3 tarjetas y 2 copias adicionales.${txtG?" Incluye "+txtG+".":""}${DET?" Tarjetas por origen: "+Object.entries(porFuente()).map(([k,v])=>esc(FU[k]||k)+" "+fmt(v)).join(" · ")+".":""}</p>`;
+    let h=`<h3>Tarjetas repetidas</h3><p class="rp-mut">Contestas una y sus copias quedan contestadas igual.</p>
+      <div class="rp-kpis"><div><b>${fmt(N.grupos+mias.length)}</b><span>grupos de repetidas</span></div><div><b>${fmt(N.copias+nT-mias.length)}</b><span>tarjetas que te ahorras</span></div></div>
+      <details class="es-aj" data-ab${infoAb?" open":""}><summary>Cómo se cuentan</summary><p class="rp-ej">Son ${fmt(N.tarjetas+nT)} tarjetas entre tus guías, tu Anki, AnKing y Dr. Leal. Ninguna se quitó de su mazo. Una pregunta que aparece tres veces cuenta como 1 grupo y 2 copias.${txtG?" Incluye "+txtG+".":""}${DET?" Tarjetas por origen: "+Object.entries(porFuente()).map(([k,v])=>esc(FU[k]||k)+" "+fmt(v)).join(" · ")+".":""}${pend?" Quedan "+fmt(pend)+" por revisar.":""}</p></details>`;
     if(!DET){
       h+=err==="nokey"||err==="badkey"?`<p class="rp-mut">Para ver cuáles son y revisarlas, pega tu clave en Estudio → Tarjetas → Modo AnKing (la lista va cifrada porque trae tarjetas de AnKing y Dr. Leal). La sincronización de «contestada» ya funciona sin la clave.</p>`
         :`<p class="rp-mut">No se pudo cargar la lista. Revisa tu conexión y vuelve a abrir esta pestaña.</p>`;
@@ -126,7 +126,7 @@
     if(!PID)PID=DET.p.map(p=>pid(p[0]));
     const C={rev:0,luego:0,si:0,no:0};DET.p.forEach((p,i)=>C[decOf(D,i)||"rev"]++);
     if(!estIni){estIni=true;if(!C.rev)est="no"}/* sin nada por revisar, se abre «No son» */
-    h+=`<div class="rp-seg" role="group"><button type="button" data-v="grupos" aria-pressed="${vista==="grupos"}">Cuáles son y dónde están</button><button type="button" data-v="pend" aria-pressed="${vista==="pend"}">Requieren revisión (${fmt(C.rev+C.luego)})</button></div>`;
+    h+=`<div class="rp-seg" role="group"><button type="button" data-v="grupos" aria-pressed="${vista==="grupos"}">Repetidas</button><button type="button" data-v="pend" aria-pressed="${vista==="pend"}">Por revisar (${fmt(C.rev+C.luego)})</button></div>`;
     if(vista==="pend")h+=`<div class="rp-est" role="group" aria-label="Estado">${[["rev","Por revisar"],["luego","Para después"],["si","Son repetidas"],["no","No son"]].map(([k,l])=>`<button type="button" data-est="${k}" aria-pressed="${est===k}">${l}<small>${fmt(C[k])}</small></button>`).join("")}</div>`;
     if(last&&vista==="pend"&&(est==="si"||est==="no"))h+=toastHTML();
     h+=`<div class="rp-fil"><input type="search" id="rpQ" placeholder="Buscar en preguntas, respuestas o mazos" value="${esc(q)}" aria-label="Buscar">
@@ -143,6 +143,7 @@
       h+=est==="rev"||est==="luego"?revHTML(L,D):listaHTML(L,D)}
     h+="</div>";
     box.innerHTML=h;
+    const di=box.querySelector("[data-ab]");if(di)di.addEventListener("toggle",()=>{infoAb=di.open});
     const re=()=>render(box,o);
     box.querySelectorAll(".rp-seg button").forEach(b=>b.onclick=()=>{vista=b.dataset.v;lim=40;last=null;re()});
     box.querySelectorAll(".rp-est button").forEach(b=>b.onclick=()=>{est=b.dataset.est;cur=0;lim=40;last=null;re()});

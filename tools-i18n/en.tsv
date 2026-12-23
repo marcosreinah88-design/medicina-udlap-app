@@ -1376,7 +1376,7 @@ Lo demás, como viene de fábrica. Aprovecha los tiempos muertos (traslados, esp
 Lo menos que espera una tarjeta olvidada para su siguiente repaso, al terminar el reaprendizaje.	The minimum a forgotten card waits before its next review, after relearning finishes.
 Lo más que puede pasar sin ver una tarjeta. Bájalo a {0}–{1} si quieres ver todo al menos una vez antes de tu examen o del ENARM.	The longest a card can go unseen. Lower it to {0}–{1} if you want to see everything at least once before your exam or the ENARM.
 Lo que trae Anki de fábrica funciona bien: cámbialo solo con una razón.	Anki's defaults work well: change them only for a reason.
-los usan todos los mazos que no tengan ajustes propios. Para cambiar un solo mazo, toca el engrane junto a su nombre en la lista de mazos.	used by all decks without custom settings. To change a single deck, tap the gear next to its name in the deck list.
+los usan todos los mazos que no tengan ajustes propios. Para cambiar un solo mazo, ábrelo y toca Opciones.	used by all decks without custom settings. To change a single deck, open it and tap Options.
 Límites diarios	Daily limits
 Maduras	Mature
 Mezcladas con los repasos	Mixed with reviews
@@ -3952,3 +3952,62 @@ Banco de imágenes médicas	Medical image bank
 Abrir Banco de imágenes médicas	Open Medical image bank
 Electrocardiogramas, radiografías, piel e histología. Miras la imagen, respondes y ves qué había que notar.	ECGs, X-rays, skin and histology. Look at the image, answer, and see what you should have noticed.
 Practicar con imágenes	Practice with images
+Tu avance en gráficas	Your progress in charts
+Tarjetas depuradas	Cleaned-up cards
+Qué se quitó o corrigió	What was removed or fixed
+Las que están en dos mazos	Cards found in two decks
+Secciones de Estudio	Study sections
+Qué mazo estudiar	Which deck to study
+Mis materias	My subjects
+AnKing	AnKing
+Dr. Leal	Dr. Leal
+Nueva tarjeta	New card
+Ver todas las gráficas	See all charts
+Vas al día	You're up to date
+No tienes tarjetas pendientes.	You have no cards due.
+Tu examen es hoy	Your exam is today
+Tu examen es mañana	Your exam is tomorrow
+Tu examen es en {0} días	Your exam is in {0} days
+Sigue donde te quedaste	Pick up where you left off
+Lo que más te toca repasar	Your biggest review pile
+Para empezar hoy	To start today
+{0} tarjetas para hoy	{0} cards for today
+{0} tarjeta para hoy	{0} card for today
+{0} tarjetas hechas hoy	{0} cards done today
+{0} tarjeta hecha hoy	{0} card done today
+{0} para hoy	{0} for today
+Tuyas	Yours
+Entrenador ENARM, MIR y USMLE	ENARM, MIR and USMLE trainer
+Simulacros y plan diario	Mock exams and daily plan
+Banco de imágenes	Image bank
+Electros, rayos X, piel e histología	ECGs, X-rays, skin and histology
+Preguntas de tus guías	Questions from your guides
+Con reloj	Timed
+Empezar {0} preguntas	Start {0} questions
+Empezar {0} pregunta	Start {0} question
+No hay preguntas así	No questions match
+Últimos exámenes	Latest exams
+¡Perfecto!	Perfect!
+{0} min	{0} min
+{0} de descanso	{0} min break
+30 días	30 days
+Nueva nota	New note
+Aún no tienes notas	You have no notes yet
+Escribe la primera en clase. Se guarda en tu Mac y tu cel.	Write your first one in class. It is saved on your Mac and phone.
+Cómo llevarlas a Obsidian	How to take them to Obsidian
+menos que estudiar ({0} %)	fewer to study ({0}%)
+Qué se hizo y en qué mazos	What was done and in which decks
+Contestas una y sus copias quedan contestadas igual.	Answer one and its copies are answered the same way.
+grupos de repetidas	groups of duplicates
+tarjetas que te ahorras	cards you save
+Cómo se cuentan	How they are counted
+Por revisar ({0})	To review ({0})
+Haz un simulacro y con lo que falles armo tu plan de cada día.	Take a mock exam and I'll build your daily plan from what you miss.
+Hasta 280 preguntas con reloj	Up to 280 timed questions
+Repasar las que fallé	Review the ones I missed
+Practicar por especialidad	Practice by specialty
+Llevas {0} de {1} preguntas y {2} % de aciertos.	You've done {0} of {1} questions with {2}% correct.
+Te faltan {0} de {1} preguntas	{0} of {1} questions left
+{0} % de aciertos	{0}% correct
+{0} % de aciertos, por reforzar	{0}% correct, needs work
+Casos ficticios y originales †, con sus fuentes en cada pregunta. Para estudiar, no para atender pacientes.	Fictional, original cases †, with sources in every question. For studying, not for patient care.

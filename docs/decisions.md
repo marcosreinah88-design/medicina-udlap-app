@@ -87,3 +87,8 @@
 - El simulacro a medias no se sincroniza: dos aparatos con el mismo reloj se pisarían.
 - Cada caso guarda la llave del subtema (no su posición), así una guía puede crecer sin romper los enlaces; `test.js` avisa si la llave ya no existe.
 - 2026-12-23 · reflect: la skill frontend pide probar las páginas dentro del hub (tema oscuro y parpadeo), por los fallos del entrenador anotados en issues.md.
+
+## 23 dic 2026 · Estudio menos cargado
+- Regla de la página: una acción principal por pantalla; lo secundario va plegado o en «Más». No se quitó ninguna función.
+- Los dibujos por materia viven en `tools-estudio/arte-materias.js` y `arte.py` los copia a `estudio.js` y `casos.js` (el artefacto no admite archivos nuevos).
+- «Hoy» sugiere, en este orden: la materia del examen en los próximos 14 días, la última estudiada, la que tiene más repasos y la más grande del semestre.

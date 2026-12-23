@@ -111,15 +111,17 @@
         <div class="dp-a${ed&&e.e[1]&&e.e[1]!==r[7]?" dp-old":""}">${esc(r[7])}</div>${ed&&e.e[1]&&e.e[1]!==r[7]?`<div class="dp-a">${esc(e.e[1])}</div>`:""}
         <div class="dp-chgs"><button type="button" class="dp-chg" data-back="${esc(r[5])}">Volver a revisar</button></div></div></div>`}).join("")+
       (L.length>lim?`<button type="button" class="cbtn dp-mas" id="dpMas">Ver más (${fmt(L.length-lim)})</button>`:"")}
+  const ab={};/* secciones abiertas */
   function render(box){
     if(!document.getElementById("depuracionCss")){const st=document.createElement("style");st.id="depuracionCss";st.textContent=css;document.head.appendChild(st)}
     if(!D){box.innerHTML=err?'<h3>Depuración de Estudio normal</h3><p class="dp-mut">No se pudo cargar el registro. Revisa tu conexión y vuelve a abrir esta pestaña.</p>':'<h3>Depuración de Estudio normal</h3><p class="dp-mut">Cargando…</p>';
       if(!err||!P)load().then(()=>render(box));return}
     const [ini,qu,red]=D.tot,pc=(100*red/ini).toFixed(1).replace(".",",");
-    let h=`<h3>Depuración de Estudio normal</h3><p class="dp-mut">Se revisó cada tarjeta de Estudio normal (tus guías y tus tarjetas de Anki) para estudiar menos sin perder conceptos, datos ni distinciones. Cada tarjeta que se retiró está cubierta por otra que evalúa lo mismo; las dudosas se quedaron y están en «Revisión manual». Tu avance no se borra, y las tarjetas retiradas siguen en «Tus tarjetas de Anki» de cada guía.</p>
-      <div class="dp-kpis"><div><b>${fmt(ini)}</b><span>tarjetas iniciales</span></div><div class="dp-g"><b>${fmt(qu)}</b><span>tarjetas que quedan</span></div><div class="dp-g"><b>−${fmt(red)}</b><span>reducción neta (${pc} %)</span></div><div class="dp-p"><b>${fmt(D.man.filter(r=>grupo(decOf(decs(),r))!=="hechas").length)}</b><span>para revisión manual</span></div></div>
-      <div class="dp-tw"><table class="dp-t"><thead><tr><th>Mazo</th><th>Iniciales</th><th>Quedan</th><th>Reducción</th></tr></thead><tbody>${D.mazos.map(m=>`<tr><td>${esc(m[0])}</td><td>${fmt(m[1])}</td><td>${fmt(m[2])}</td><td class="${m[3]?"":"dp-0"}">${m[3]?"−"+fmt(m[3]):"0"}</td></tr>`).join("")}</tbody><tfoot><tr><td>Total</td><td>${fmt(ini)}</td><td>${fmt(qu)}</td><td>−${fmt(red)}</td></tr></tfoot></table></div>
-      <h3>Registro de cambios</h3>
+    let h=`<h3>Tarjetas depuradas</h3>
+      <div class="dp-kpis"><div class="dp-g"><b>${fmt(qu)}</b><span>tarjetas que quedan</span></div><div><b>−${fmt(red)}</b><span>menos que estudiar (${pc} %)</span></div></div>
+      <details class="es-aj" data-ab="info"${ab.info?" open":""}><summary>Qué se hizo y en qué mazos</summary><p class="dp-mut">Cada tarjeta retirada está cubierta por otra que evalúa lo mismo. Tu avance no se borra y las retiradas siguen en «Tus tarjetas de Anki» de cada guía.</p>
+      <div class="dp-tw"><table class="dp-t"><thead><tr><th>Mazo</th><th>Iniciales</th><th>Quedan</th><th>Reducción</th></tr></thead><tbody>${D.mazos.map(m=>`<tr><td>${esc(m[0])}</td><td>${fmt(m[1])}</td><td>${fmt(m[2])}</td><td class="${m[3]?"":"dp-0"}">${m[3]?"−"+fmt(m[3]):"0"}</td></tr>`).join("")}</tbody><tfoot><tr><td>Total</td><td>${fmt(ini)}</td><td>${fmt(qu)}</td><td>−${fmt(red)}</td></tr></tfoot></table></div></details>
+      <details class="es-aj" data-ab="reg"${ab.reg?" open":""}><summary>Registro de cambios<small>${fmt(Object.values(LISTAS).reduce((a,L)=>a+L.get().length,0))}</small></summary>
       <div class="dp-seg" role="group">${Object.entries(LISTAS).map(([k,L])=>`<button type="button" data-v="${k}" aria-pressed="${vista===k}">${L.t} (${fmt(L.get().length)})</button>`).join("")}</div>`;
     const L=LISTAS[vista],all=L.get(),mzs=[...new Set(all.map(L.mz))].sort((a,b)=>a.localeCompare(b,"es"));
     h+=`<div class="dp-fil"><input type="search" id="dpQ" placeholder="Buscar en el registro" value="${esc(q)}" aria-label="Buscar"><select id="dpM" aria-label="Mazo"><option value="">Todos los mazos</option>${mzs.map(m=>`<option${m===mz?" selected":""}>${esc(m)}</option>`).join("")}</select></div>`;
@@ -133,7 +135,9 @@
     else{
     h+=rows.length?rows.slice(0,lim).map(r=>fila(vista,r)).join(""):`<p class="dp-mut">Nada coincide con el filtro.</p>`;
     if(rows.length>lim)h+=`<button type="button" class="cbtn dp-mas" id="dpMas">Ver más (${fmt(rows.length-lim)})</button>`;}
+    h+="</details>";
     box.innerHTML=h;
+    box.querySelectorAll("[data-ab]").forEach(d=>d.addEventListener("toggle",()=>{ab[d.dataset.ab]=d.open}));
     box.querySelectorAll(".dp-seg button").forEach(b=>b.onclick=()=>{vista=b.dataset.v;mz="";lim=40;render(box)});
     const qi=box.querySelector("#dpQ");let t;qi.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{q=qi.value.trim();lim=40;render(box);const n=box.querySelector("#dpQ");n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
     box.querySelector("#dpM").onchange=e=>{mz=e.target.value;lim=40;render(box)};

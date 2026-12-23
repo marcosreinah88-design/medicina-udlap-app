@@ -6,18 +6,8 @@ html body #estudio{--es-r:18px;--es-soft:color-mix(in srgb,var(--green-3) 9%,var
 html body #estudio .cal-body{padding-top:16px}
 html body #estudio .cal-body>.in{max-width:1180px;margin-inline:auto}
 
-/* ---------- Encabezado con números ---------- */
-html body #estudio .es-hero{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 0;padding:22px 24px 20px;margin-bottom:18px;border-radius:22px}
-html body #estudio .es-hero .gh-kick{margin-bottom:10px;color:#ffc59f}
-html body #estudio .es-k{padding:2px 18px;border-left:1px solid rgba(255,255,255,.16)}
-html body #estudio .es-k:first-of-type{padding-left:0;border-left:0}
-html body #estudio .es-k b{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-html body #estudio .es-k:first-of-type b{color:#ffc59f}
-html body #estudio .es-k span{font-size:.78rem;color:#cfe5da;line-height:1.25}
-html body #estudio .es-next{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
-
 /* ---------- Pestañas: barra tipo app, fija arriba al bajar ---------- */
-html body #estudio .es-tabs{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 14px;padding:5px;border-radius:16px;
+html body #estudio .es-tabs{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 20px;padding:5px;border-radius:16px;
   background:color-mix(in srgb,var(--paper) 92%,transparent);border:1px solid var(--line);box-shadow:0 10px 24px -18px rgba(0,0,0,.55);
   -webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
 html body #estudio .es-tab{position:relative;justify-content:center;min-height:44px;border:0;background:transparent;border-radius:12px;padding:8px 10px;color:var(--muted);font:800 .88rem var(--f-display);white-space:nowrap}
@@ -26,14 +16,10 @@ html body #estudio .es-tab[aria-selected="true"]{background:var(--green);color:#
 html body #estudio .es-tab[aria-selected="true"] svg{stroke:#ffc59f}
 html body #estudio .es-tab b{font:800 .7rem var(--f-mono);padding:2px 7px;letter-spacing:0}
 
-/* ---------- Materias (chips) ---------- */
-html body #estudio .es-mats{gap:6px;padding:2px 2px 12px;margin:0 0 10px;scroll-snap-type:x proximity;scrollbar-width:none;
-  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
-html body #estudio .es-mats::-webkit-scrollbar{display:none}
+/* ---------- Botones en forma de píldora ---------- */
 html body #estudio .es-chip{scroll-snap-align:start;min-height:36px;padding:7px 14px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
 html body #estudio .es-chip:hover{border-color:var(--green-3)}
 html body #estudio .es-chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 6px 14px -8px var(--orange)}
-html body #estudio .es-mats:empty{display:none}
 
 /* ---------- Tarjetas de contenido ---------- */
 html body #estudio .ccard{border-radius:var(--es-r);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04),0 16px 34px -28px rgba(0,0,0,.6)}
@@ -58,9 +44,6 @@ html body #estudio .es-steps button[aria-pressed="true"] small{opacity:1}
 /* Caja de tarjetas (mazos y repaso) */
 html body #estudio .es-srsbox{border-radius:var(--es-r)}
 html body #estudio .es-srsbox .srs-top{min-height:48px;padding:8px 14px}
-html body #estudio .es-srsbox .srs-decks td,html body #estudio .es-srsbox .srs-decks th{padding:9px 10px}
-html body #estudio .es-srsbox .srs-decks td:first-child{text-align:left}
-html body #estudio .es-srsbox .srs-decks tbody tr:not(.sem):hover td{background:var(--es-soft)}
 html body #estudio .es-srsbox .srs-card{font-size:20px}
 html body #estudio .es-srsbox .srs-b{min-height:44px;border-radius:10px}
 
@@ -115,19 +98,10 @@ html[data-theme="dark"] body #estudio .ccard{border-color:color-mix(in srgb,var(
 html[data-theme="dark"] body #estudio .es-tab[aria-selected="true"]{background:var(--green-3)}
 
 /* ---------- Mac / pantallas medianas ---------- */
-@media (max-width:860px){
-  html body #estudio .es-hero{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
 
 /* ---------- Cel (320 a 560 px) ---------- */
 @media (max-width:560px){
   html body #estudio .cal-body{padding-top:12px}
-  html body #estudio .es-hero{padding:16px 14px 14px;border-radius:18px;margin-bottom:12px}
-  html body #estudio .es-hero .gh-kick{margin-bottom:6px;font-size:.66rem}
-  html body #estudio .es-k{padding:0 8px}
-  html body #estudio .es-k b{font-size:clamp(1.15rem,6vw,1.5rem)}
-  html body #estudio .es-k span{font-size:.66rem;margin-top:3px}
-  html body #estudio .es-next{font-size:.84rem;margin-top:10px;padding-top:10px}
   html body #estudio .es-tabs{padding:4px;gap:2px;border-radius:14px}
   html body #estudio .es-tab{flex-direction:column;gap:3px;min-height:54px;padding:7px 1px 6px;font-size:.64rem;font-stretch:80%;letter-spacing:-.015em}
   html body #estudio .es-tab span{display:block!important;max-width:100%;overflow:hidden;text-overflow:ellipsis}
@@ -136,21 +110,12 @@ html[data-theme="dark"] body #estudio .es-tab[aria-selected="true"]{background:v
   html body #estudio .es-chip{min-height:34px;padding:6px 12px;font-size:.8rem}
   html body #estudio .es-modo button{min-height:48px;padding:8px 6px;font-size:.84rem}
   html body #estudio .es-srsbox>.srs{min-height:420px}
-  html body #estudio .es-srsbox .srs-decks{font-size:13.5px;table-layout:auto}
-  html body #estudio .es-srsbox div:has(>table.srs-decks){padding-left:0!important;padding-right:0!important}
-  html body #estudio .es-srsbox .srs-decks small{font-size:11px}
-  html body #estudio .es-srsbox .srs-decks td:first-child{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}
-  html body #estudio .es-srsbox .srs-decks th{font-size:10.5px;padding:8px 4px;white-space:normal;line-height:1.2}
-  html body #estudio .es-srsbox .srs-decks td{padding:9px 5px}
-  html body #estudio .es-srsbox .srs-decks td:first-child,html body #estudio .es-srsbox .srs-decks th:first-child{padding-left:12px}
-  html body #estudio .es-srsbox .srs-decks td:last-child,html body #estudio .es-srsbox .srs-decks th:last-child{padding-right:12px}
   html body #estudio .es-srsbox .srs-card{font-size:18px;padding:22px 16px 24px}
   html body #estudio .es-srsbox .srs-top{gap:2px;padding:6px 8px}
   html body #estudio .es-srsbox .srs-tb{white-space:nowrap;padding:5px 7px}
   html body #estudio .es-q{font-size:1.02rem}
 }
 @media (max-width:360px){
-  html body #estudio .es-k span{font-size:.6rem}
   html body #estudio .es-tab{font-size:.58rem}
   html body #estudio .es-tab svg{width:18px;height:18px}
 }
@@ -186,11 +151,6 @@ html body #estudio .cbtn:disabled{opacity:.5;box-shadow:none}
 
 /* Tabla de mazos: semestres con acento y números más legibles */
 html body #estudio .es-srsbox .srs-top{background:linear-gradient(90deg,color-mix(in srgb,var(--green-3) 12%,var(--paper)),var(--paper))}
-html body #estudio .es-srsbox .srs-decks .sem td{color:var(--go);background:color-mix(in srgb,var(--green-3) 8%,var(--paper));box-shadow:inset 3px 0 0 var(--orange);font-size:11.5px;letter-spacing:.08em}
-html body #estudio .es-srsbox .srs-decks td.n,html body #estudio .es-srsbox .srs-decks td.l,html body #estudio .es-srsbox .srs-decks td.r{font-weight:700}
-html body #estudio .es-srsbox .srs-decks td.z{font-weight:400}
-html body #estudio .es-srsbox .srs-decks tbody tr[data-deck]{cursor:pointer}
-html body #estudio .es-srsbox .srs-decks tbody tr[data-deck] td:first-child{font-weight:600}
 
 /* Estadísticas */
 html body #estudio .es-srsbox .srs-st{padding:18px 18px 28px}
@@ -320,3 +280,172 @@ html body #estudio #esDep .dp-nota{margin:8px 0 0;font-size:.76rem;text-align:ce
 html body #estudio #esDep .dp-est{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:640px){html body #estudio #esDep .dp-acts{grid-template-columns:1fr 1fr}html body #estudio #esDep .dp-acts{order:2}}
 @media (max-width:640px){html body #estudio #esDep .dp-prop{order:1;margin:0}html body #estudio #esDep .dp-edit{order:2;margin:0}html body #estudio #esDep .dp-nota{order:5}}
+
+/* =====================================================================
+   Pasada 3 (23 dic 2026): menos cosas a la vista. Una acción principal por
+   pantalla, materias en mosaico con su dibujo y lo secundario plegado.
+   ===================================================================== */
+html body #estudio{--es-t0:#0b5a41;--es-t1:#1f5463;--es-t2:#5b6426;--es-t3:#8a4a2c}
+html body #estudio .es-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html body #estudio .cal-body>.in{max-width:1040px}
+html body #estudio .am{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html body #estudio .am-l{stroke:#fff;fill:rgba(255,255,255,.13)}
+html body #estudio .am-a{stroke:#ffb184}
+
+/* Placa con el dibujo de la materia */
+html body #estudio .es-pl{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:var(--es-t0);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+html body #estudio .es-pl.t1{background:var(--es-t1)}html body #estudio .es-pl.t2{background:var(--es-t2)}html body #estudio .es-pl.t3{background:var(--es-t3)}
+html body #estudio .es-pl .am{width:42px;height:42px}
+html body #estudio .es-pl.g{width:88px;height:88px;border-radius:24px}html body #estudio .es-pl.g .am{width:58px;height:58px}
+
+/* Pestañas: cuatro y «Más» */
+html body #estudio .es-tabl{display:contents}
+html body #estudio .es-masb.on{color:var(--go);box-shadow:inset 0 -3px 0 var(--orange)}
+html body #estudio .es-masb svg circle{fill:currentColor;stroke:none}
+html body #estudio .es-masm{position:absolute;right:0;top:calc(100% + 8px);z-index:8;width:min(300px,100%);padding:8px;border-radius:16px;background:var(--paper);border:1px solid var(--line);box-shadow:0 22px 44px -18px rgba(0,0,0,.55)}
+html body #estudio .es-masm[hidden]{display:none}
+html body #estudio .es-masm .es-tab{width:100%;flex-direction:row;justify-content:flex-start;gap:12px;min-height:56px;padding:8px 12px;font-size:.95rem;letter-spacing:0;font-stretch:100%;text-align:left;color:var(--ink)}
+html body #estudio .es-masm .es-tab span{display:block;overflow:visible}
+html body #estudio .es-masm .es-tab small{display:block;font:500 .78rem var(--f-display);color:var(--muted);margin-top:1px}
+html body #estudio .es-masm .es-tab[aria-selected="true"]{color:#fff}html body #estudio .es-masm .es-tab[aria-selected="true"] small{color:#dcebe3}
+
+/* Hoy: qué estudiar primero */
+html body #estudio .es-hoy{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 26px;padding:30px 34px;border-radius:24px;color:#fff;
+  background:radial-gradient(420px 260px at 92% 40%,rgba(242,107,33,.30),transparent 70%),linear-gradient(120deg,#00432e,#00573c 60%,#0b6a4b)}
+html body #estudio .es-hoy[hidden]{display:none}
+html body #estudio .es-hoy>div{min-width:0;position:relative;z-index:1}
+html body #estudio .es-hoy-k{margin:0 0 6px;font-size:.92rem;font-weight:600;color:#ffc59f}
+html body #estudio .es-hoy h2{margin:0;font:900 clamp(1.75rem,4.6vw,2.7rem)/1.04 var(--f-display);font-stretch:85%;color:#fff;text-wrap:balance;overflow-wrap:break-word}
+html body #estudio .es-hoy-s{margin:8px 0 0;font-size:1rem;color:#dcebe3}
+html body #estudio .es-hoy .cbtn{margin-top:20px;width:auto;min-width:168px;min-height:50px;font-size:1.02rem}
+html body #estudio .es-hoy-p{margin:14px 0 0;font-size:.85rem;color:#b9d3c6}
+html body #estudio .es-hoy>.am{flex:none;width:clamp(120px,20vw,190px);height:auto;stroke-width:1.5;margin:-6px 8px -6px 0}
+html body #estudio .es-hoy>.am .am-l{stroke:rgba(255,255,255,.82);fill:rgba(255,255,255,.08)}
+
+/* Qué mazo y qué semestre */
+html body #estudio .es-modo{width:fit-content;max-width:100%;margin:0 0 14px;padding:4px}
+html body #estudio .es-modo[hidden]{display:none}
+html body #estudio .es-modo button{flex:0 1 auto;min-height:42px;padding:8px 20px;font-size:.92rem;white-space:nowrap}
+html body #estudio .es-filt{display:flex;gap:4px;margin:0 0 16px;overflow-x:auto;scrollbar-width:none}
+html body #estudio .es-filt::-webkit-scrollbar{display:none}
+html body #estudio .es-filt button{flex:none;min-width:44px;min-height:44px;padding:8px 12px;border:0;border-radius:0;background:transparent;color:var(--muted);font:700 .95rem var(--f-display);cursor:pointer;box-shadow:inset 0 -2px 0 var(--line)}
+html body #estudio .es-filt button:hover{color:var(--ink)}
+html body #estudio .es-filt button[aria-pressed="true"]{color:var(--go);font-weight:800;box-shadow:inset 0 -3px 0 var(--orange)}
+html body #estudio .es-filt button:focus-visible{outline-offset:-3px}
+html body #estudio .es-filt select{width:min(360px,100%);padding:9px 12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 .95rem var(--f-display)}
+
+/* Mosaico de materias */
+html body #estudio #esCards{background:none;overflow:visible}
+html body #estudio #esCards>.srs,html body #estudio #esCards>.es-akkey,html body #estudio #esCards>h3:first-child+p{border-radius:var(--es-r)}
+html body #estudio #esCards>.srs{border:1px solid var(--line);overflow:hidden}
+html body #estudio #esCards>.es-akkey{background:var(--paper);border:1px solid var(--line);max-width:460px}
+html body #estudio .es-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px}
+html body #estudio .es-tile{display:grid;grid-template-rows:auto 1fr auto;justify-items:start;gap:0;min-width:0;min-height:172px;padding:16px;text-align:left;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);cursor:pointer}
+html body #estudio .es-tile:hover{border-color:var(--green-3)}
+html body #estudio .es-tn{margin-top:14px;font:800 1rem/1.2 var(--f-display);font-stretch:90%;max-width:100%;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+html body #estudio .es-th{margin-top:6px;font-size:.84rem;color:var(--muted)}
+html body #estudio .es-th.ok{color:var(--go);font-weight:700}
+
+/* Herramientas: discretas, se abren al tocarlas */
+html body #estudio .es-util{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;margin:28px 0 0}
+html body #estudio .es-util>*{margin:0}
+html body #estudio .es-util1{grid-template-columns:minmax(0,1fr);margin-top:16px}
+html body #estudio .es-foco .es-util,html body #estudio.es-foco .es-util{display:none}
+html body #estudio .es-util details.ccard{padding:0;box-shadow:none;background:transparent}
+html body #estudio .es-util details.ccard[open]{grid-column:1/-1;order:-1;padding:0 18px 18px;background:var(--paper)}
+html body #estudio .es-util details.ccard>summary{min-height:52px;padding:8px 14px;margin:0}
+html body #estudio .es-util details.ccard[open]>summary{padding-inline:0;margin-bottom:8px}
+html body #estudio .es-util summary h3{font:700 .92rem/1.2 var(--f-display);font-stretch:100%;letter-spacing:0;text-transform:none;color:var(--ink)}
+html body #estudio .es-util details.ccard>summary::before{width:30px;height:30px;border-radius:9px;background-size:16px}
+html body #estudio .es-util .es-ub{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px;box-shadow:none;background:transparent;color:var(--ink);font:700 .92rem var(--f-display);cursor:pointer;text-align:left}
+html body #estudio .es-util .es-ub::before{content:"";flex:none;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--muted) 70%,var(--green)) center/16px no-repeat;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h9M19 7h1M4 17h1M11 17h9'/%3E%3Ccircle cx='16' cy='7' r='2.5'/%3E%3Ccircle cx='8' cy='17' r='2.5'/%3E%3C/svg%3E")}
+
+/* Secciones plegadas dentro de una tarjeta */
+html body #estudio .es-aj{border-top:1px solid var(--line);margin-top:4px}
+html body #estudio .es-aj>summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none;font:700 .95rem var(--f-display);color:var(--ink)}
+html body #estudio .es-aj>summary::-webkit-details-marker{display:none}
+html body #estudio .es-aj>summary small{margin-left:auto;font:500 .86rem var(--f-display);color:var(--muted)}
+html body #estudio .es-aj>summary::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 4px auto;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body #estudio .es-aj>summary small+*,html body #estudio .es-aj>summary:has(small)::after{margin-left:0}
+html body #estudio .es-aj[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+html body #estudio .es-aj[open]{padding-bottom:12px}
+html body #estudio .cform .es-aj[open]>*+*{margin-top:12px}
+html body #estudio .es-chk{display:flex!important;gap:10px;align-items:center;font-weight:600}
+html body #estudio .es-chk input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--orange)}
+
+/* Examen: dos entradas grandes y las preguntas de tus guías */
+html body #estudio .es-lans{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin:0 0 16px}
+html body #estudio .es-lan{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:4px;min-height:190px;padding:22px;border:0;border-radius:22px;text-align:left;color:#fff;cursor:pointer;
+  background:radial-gradient(300px 220px at 88% 20%,rgba(242,107,33,.30),transparent 70%),linear-gradient(130deg,#00432e,#0b6a4b)}
+html body #estudio .es-lan.im{background:radial-gradient(260px 200px at 88% 20%,rgba(255,177,132,.18),transparent 70%),linear-gradient(130deg,#153f4c,#286a7c)}
+html body #estudio .es-lan .am{position:absolute;right:18px;top:16px;width:84px;height:84px;stroke-width:1.8}
+html body #estudio .es-lan b{font:900 1.35rem/1.1 var(--f-display);font-stretch:85%;max-width:15ch;text-wrap:balance}
+html body #estudio .es-lan span{font-size:.92rem;color:#dcebe3}
+html body #estudio .es-lan:hover{filter:brightness(1.07)}
+html body #estudio .es-ex{max-width:none}
+html body #estudio .es-ex .cform{margin-top:6px}
+
+/* Contador, notas y gráficas */
+html body #estudio .es-dos{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:center}
+html body #estudio .es-dos>.ccard{flex:1 1 340px;max-width:560px;min-width:0;margin:0}
+html body #estudio .es-ring{width:min(290px,72vw);margin:14px auto 22px}
+html body #estudio .es-presets .es-chip{min-height:54px;padding:7px 16px;border-radius:14px;line-height:1.2}
+html body #estudio .es-presets .es-chip small{display:block;font:500 .72rem var(--f-display);opacity:.85}
+html body #estudio #esPForm .cbtn{width:100%;min-height:52px}
+html body #estudio .es-nh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 14px}
+html body #estudio .es-nh h3{margin:0;font:900 1.5rem var(--f-display);font-stretch:85%}
+html body #estudio .es-nh .cbtn{width:auto}
+html body #estudio .es-nf{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:0 0 12px}
+html body #estudio .es-nf>*{width:100%;min-width:0;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 12px;font:500 .95rem var(--f-display)}
+html body #estudio .es-note{background:var(--paper)}
+html body #estudio #esNForm{margin:0 0 20px}
+html body #estudio .es-vac{display:grid;justify-items:center;gap:6px;padding:44px 16px;text-align:center}
+html body #estudio .es-vac b{margin-top:10px;font:800 1.15rem var(--f-display)}
+html body #estudio .es-vac p{margin:0;color:var(--muted);max-width:34ch}
+html body #estudio #esStats:not(.todo) .srs-sc:nth-of-type(n+4){display:none}
+html body #estudio .es-ver{text-align:center;margin:14px 0 0}html body #estudio .es-ver .cbtn{width:auto}
+html body #estudio .cbtn.sec{background:var(--paper);box-shadow:none}
+
+@media (prefers-reduced-motion:no-preference){
+  html body #estudio .es-tile,html body #estudio .es-lan{transition:border-color .18s ease,filter .18s ease,transform .12s ease}
+  html body #estudio .es-tile:active,html body #estudio .es-lan:active{transform:scale(.98)}
+}
+@media (max-width:560px){
+  html body #estudio .es-tabs{margin-bottom:14px}
+  html body #estudio .es-tabl>.es-tab,html body #estudio .es-masb{font-size:.72rem;letter-spacing:0;font-stretch:90%}
+  html body #estudio .es-hoy{padding:22px 20px;gap:8px;margin-bottom:20px;border-radius:22px}
+  html body #estudio .es-hoy>.am{position:absolute;right:-14px;bottom:4px;width:132px;margin:0;opacity:.6}
+  html body #estudio .es-hoy .cbtn{min-width:148px}
+  html body #estudio .es-modo{width:100%}
+  html body #estudio .es-modo button{flex:1 1 0;padding:8px 6px;font-size:.88rem}
+  html body #estudio .es-filt button{flex:1 0 auto;padding:8px 9px}
+  html body #estudio .es-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  html body #estudio .es-tile{padding:14px;min-height:156px;border-radius:18px}
+  html body #estudio .es-pl{width:56px;height:56px;border-radius:16px}html body #estudio .es-pl .am{width:37px;height:37px}
+  html body #estudio .es-tn{font-size:.95rem}
+  html body #estudio .es-util:not(.es-util1){gap:8px;margin-top:22px}
+  html body #estudio .es-util:not(.es-util1) details.ccard:not([open])>summary,html body #estudio .es-util .es-ub{flex-direction:column;justify-content:center;gap:7px;min-height:84px;padding:10px 4px;text-align:center}
+  html body #estudio .es-util:not(.es-util1) details.ccard:not([open])>summary>svg{display:none}
+  html body #estudio .es-util:not(.es-util1) details.ccard:not([open])>summary h3{flex:none}
+  html body #estudio .es-util:not(.es-util1) summary h3,html body #estudio .es-util .es-ub{font-size:.8rem}
+  html body #estudio .es-util .es-ub{width:100%}
+  html body #estudio .es-lans{grid-template-columns:1fr;gap:10px}
+  html body #estudio .es-lan{min-height:132px;padding:18px}
+  html body #estudio .es-lan .am{width:72px;height:72px}
+  html body #estudio .es-lan b{max-width:13ch}
+  html body #estudio .es-nf{grid-template-columns:1fr}
+  html body #estudio .es-nh .cbtn,html body #estudio .es-ver .cbtn{width:auto}
+  html body #estudio .es-filt[aria-label="Semestre"]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:20px}
+  html body #estudio .es-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  html body #estudio .es-presets .es-chip{padding:7px 4px;white-space:normal}
+}
+
+/* Repaso: la tarjeta y un botón claro; las gráficas ya están en «Más» */
+html body #estudio #esCards .srs-tb[data-a="stats"]{display:none}
+html body #estudio #esCards .srs-top>b{flex:1;min-width:0}
+html body #estudio #esCards .srs-b[data-a="show"],html body #estudio #esCards .srs-b[data-a="study"]{min-height:50px;min-width:min(320px,100%);border:0;border-radius:14px;background:linear-gradient(180deg,#ff8a45,var(--orange));color:#fff;font:800 1rem var(--f-display)}
+html body #estudio #esCards .srs-b[data-a="study"]:disabled{opacity:.5}
+html body #estudio .es-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+html body #estudio .es-nav .cbtn{width:100%;padding-inline:8px}
+@media (max-width:360px){html body #estudio .es-nav .cbtn{font-size:.86rem;padding-inline:4px}}

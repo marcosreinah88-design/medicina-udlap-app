@@ -82,6 +82,7 @@ function run(){
     if(window.__mn&&!cfg.abs)window.__mn.hook(w,h,norm(ctx)+" › "+norm(title),title.trim(),ctx.trim());
     if(window.__voz&&!cfg.abs)window.__voz.hook(w,h,title,ctx);
     if(window.__calc&&!cfg.abs)window.__calc.hook(w,h,norm(ctx)+" › "+norm(title),title.trim(),ctx.trim());
+    if(window.__prac&&!cfg.abs)window.__prac.hook(w,h,norm(ctx)+" › "+norm(title),title.trim(),ctx.trim());
     if(w.firstChild)place(h,w)});
   /* temas sin subtemas: un botón al final del tema */
   if(cfg.c)document.querySelectorAll(cfg.c[0][0]).forEach(function(box){

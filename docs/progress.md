@@ -64,10 +64,29 @@
 - [x] Diccionario inglés, fuentes de guías, avisos al cel, ventana de la Mac y enlace de la clave sin la universidad; `tools-venta/revisar.py` lo vigila en cada PR.
 - [x] También documentación, scripts, copia del artefacto y escudo viejo; `revisar.py` revisa todo el repo.
 
+## 23 dic 2026 · Práctica por subtema (parte 1: 5º)
+- [x] `tools-ligas/`: 2,890 tarjetas y 2,184 preguntas de 5º ligadas a 516 de sus 635 subtemas; botón «Practicar» en cada uno.
+- [x] Las preguntas falladas vuelven espaciadas (1, 3, 7, 16, 35, 90 días) y «Subtemas por reforzar» en Repaso de hoy, con repaso mezclado.
+- [x] Parte 2, 4º: 3,907 tarjetas y 422 preguntas en 433 de sus 476 subtemas.
+- [ ] Siguen 1º a 3º, 6º y 7º (pasos en `tools-ligas/LEEME.md`). Cardiología: usar la versión verificada (PR 155).
+
 ## 23 dic 2026 · Pendientes de Anki revisadas
 - [x] 277 tarjetas de depuración: 200 corregidas, 67 se quedan igual y 10 retiradas; otras 11 fuera de la lista se ajustaron por repetir el mismo error. Quedan 13,832 en Estudio normal.
 - [x] 163 grupos repetidos: 18 confirmados y 145 descartados.
 - [x] Todo se ve con su motivo en Estudio → Depuración → Revisión manual y en Tarjetas repetidas, y se puede deshacer una por una.
+
+## 23 dic 2026 · Verificación médica, parte 1: Cardiología
+- [x] 15 temas, 154 tarjetas y 80 preguntas revisados; 22 puntos corregidos o actualizados, con registro y fuentes en `docs/verificacion-medica.md`.
+
+## 23 dic 2026 · Verificación médica, parte 2: Gastroenterología
+- [x] 28 temas de la guía (y sus copias en Esófago y Hepatobiliar) contrastados; `tools-verificacion/patch_gastro.py`.
+- [x] Las mismas correcciones en exámenes, simulacros, casos y simulador (`patch_gastro_extra.py`); `ids.py` conserva la depuración y las repetidas de las tarjetas que cambiaron.
+- [ ] Siguen las demás materias, una por parte. Obstetricia al final; Nefrología espera a Marcos.
+
+## 23 dic 2026 · Casos clínicos ENARM · MIR · USMLE
+- [x] Página con práctica y simulacro cronometrado (`tools-casos-examen/`), sin peso extra en la portada: los casos se bajan al empezar.
+- [x] Cardiología: 42 casos y 61 preguntas (ENARM 33, MIR 14, USMLE 14), con fuentes citadas y revisión cruzada con `verificacion-medica.md`.
+- [ ] Siguiente especialidad: después de que Marcos vea Cardiología.
 
 ## 23 dic 2026 · Exámenes de Obstetricia: parciales 2 y 3
 - [x] «Sin identificar» pasa a Parcial 2 con el número real de cada pregunta (55 de 60) y Parcial 3 nuevo (47 de 50). El avance guardado se pasa solo a los ids nuevos (`id_anterior` → `migrar()` en `examen.js`).

@@ -1,0 +1,149 @@
+// Banco de Cirugía general. Casos ficticios y originales. Formato en tools-casos-examen/LEEME.md
+@id cirugia
+@n Cirugía
+
+// ===================== ENARM =====================
+
+#C cir-e01 | enarm | Apendicitis aguda
+V Hombre de 22 años con dolor que empezó alrededor del ombligo hace 18 horas y ahora está en la fosa iliaca derecha. Tiene náusea, falta de apetito, rebote en el punto de McBurney y T 37.9 °C. Leucocitos 15 200/µL con 86 % de neutrófilos. La tomografía muestra un apéndice de 10 mm, sin fecalito ni absceso.
+Q ¿Cuál es el tratamiento de elección?
++ Apendicectomía laparoscópica en las primeras 24 horas, con antibiótico preoperatorio | Es el tratamiento estándar, con menos infección de herida y recuperación más rápida que la abierta.
+- Apendicectomía abierta a las 72 horas | El retraso aumenta los eventos adversos.
+- Drenaje percutáneo | Es para el absceso periapendicular.
+- Alta con analgésicos | Hay inflamación confirmada.
+E Sin complicaciones y sin fecalito, el antibiótico solo es una alternativa si el paciente acepta un riesgo de recurrencia cercano a 40 % en 5 años.
+F wses-apendice-2020
+Q En la cirugía el apéndice estaba inflamado, sin perforar. ¿Cuánto dura el antibiótico posoperatorio?
++ No se requiere después de la cirugía | En apendicitis no complicada basta la dosis preoperatoria.
+- 3 a 5 días | Es la duración en la apendicitis complicada con buen control del foco.
+- 7 a 10 días | Es más largo de lo necesario incluso en casos complicados.
+- Hasta que se normalicen los leucocitos | No es un criterio útil en este caso.
+E Embarazo: ultrasonido primero y, si no aclara, resonancia; la laparoscopia es segura.
+F wses-apendice-2020
+
+#C cir-e02 | enarm | Colecistitis aguda litiásica
+V Mujer de 46 años con dolor en hipocondrio derecho desde hace 30 horas, T 38.3 °C y signo de Murphy. Leucocitos 14 100/µL, bilirrubina 0.9 mg/dL. El ultrasonido muestra litos, pared vesicular de 6 mm y líquido alrededor.
+Q ¿Cuál es el momento adecuado para operar?
++ Colecistectomía laparoscópica temprana, en este internamiento | Reduce la estancia y las complicaciones frente a esperar; el plazo es de hasta 7 días desde el ingreso y 10 desde el inicio de los síntomas.
+- Antibiótico y cirugía a las 8 semanas | Expone a recaídas mientras espera.
+- Colecistostomía percutánea | Se reserva para pacientes que no pueden operarse.
+- CPRE | No hay datos de obstrucción de la vía biliar.
+E Cólico biliar: menos de 6 horas y sin fiebre. Colecistitis: dolor persistente e inflamación. Colangitis: ictericia y fiebre.
+F wses-colecistitis-2020, msd-colecistitis
+
+#C cir-e03 | enarm | Obstrucción intestinal por adherencias
+V Mujer de 57 años operada de histerectomía hace 6 años. Tiene dolor cólico, vómito biliar y falta de evacuación y gases desde hace 24 horas. Abdomen distendido, sin irritación peritoneal. FC 92 lpm, lactato normal. La tomografía muestra asas delgadas dilatadas con zona de transición, sin datos de isquemia.
+Q ¿Cuál es el manejo inicial?
++ Ayuno, sonda nasogástrica, líquidos y electrolitos, con vigilancia estrecha | La mayoría de las obstrucciones por adherencias sin isquemia se resuelve sin cirugía.
+- Laparotomía inmediata | Se indica con peritonitis, estrangulación o isquemia.
+- Colonoscopia descompresiva | El problema está en el intestino delgado.
+- Laxante osmótico | Está contraindicado en una obstrucción.
+E Contraste hidrosoluble: si llega al colon en 24 horas, predice resolución. Fiebre, taquicardia, dolor continuo, lactato alto o gas en la pared: operar.
+F msd-obstruccion
+
+#C cir-e04 | enarm | Hernia inguinal estrangulada
+V Hombre de 70 años con una hernia inguinal derecha de años que siempre se reducía. Hace 10 horas se volvió dura, muy dolorosa, con piel enrojecida. Ha vomitado. FC 112 lpm, T 38.2 °C, lactato 3.6 mmol/L.
+Q ¿Cuál es la conducta?
++ Cirugía de urgencia sin intentar reducirla | Los datos sistémicos y de la piel indican estrangulación; reducir intestino necrótico puede ocultar una perforación.
+- Reducción manual con sedación y alta | Solo se intenta en hernia encarcelada reciente sin datos de isquemia.
+- Faja y cirugía programada | La isquemia progresa en horas.
+- Ultrasonido y revisión al día siguiente | El diagnóstico es clínico y no admite espera.
+E La hernia femoral es la que más se estrangula: está por debajo del ligamento inguinal y es más común en mujeres.
+F msd-hernia-ing
+
+#C cir-e05 | enarm | Isquemia mesentérica aguda | en
+V A 76-year-old woman with atrial fibrillation who stopped her anticoagulant two weeks ago has had sudden, severe abdominal pain for five hours. Her abdomen is soft, with little tenderness. Lactate is 5.2 mmol/L, and leukocytes are 19,000/µL.
+Q What is the best diagnostic test?
++ CT angiography of the abdomen without delay | It shows the arterial occlusion and bowel damage; do not delay it because of creatinine.
+- Abdominal ultrasound | Gas limits its value in this emergency.
+- Colonoscopy | It does not assess the small bowel or its arteries.
+- Plain abdominal radiograph | It may be normal until necrosis occurs.
+E Pain out of proportion to the examination plus an embolic source: suspect superior mesenteric artery embolism. Treat with fluids, heparin, antibiotics and urgent revascularization.
+F msd-mesenterica
+
+#C cir-e06 | enarm | Perforación de víscera hueca
+V Hombre de 59 años que toma naproxeno a diario. Tiene dolor epigástrico súbito «como puñalada» desde hace 3 horas. Abdomen rígido. FC 118 lpm, TA 102/64 mmHg. La radiografía de tórax de pie muestra aire debajo del diafragma.
+Q ¿Cuál es el siguiente paso?
++ Líquidos, antibiótico, inhibidor de bomba intravenoso y cirugía urgente | Hay perforación con peritonitis; la reparación temprana mejora la supervivencia.
+- Endoscopia para confirmar la úlcera | Insuflar aire puede empeorar la contaminación.
+- Serie esofagogastroduodenal con bario | El bario en el peritoneo causa peritonitis química.
+- Observación con antiácidos | El riesgo de choque séptico es alto.
+E Reparación con parche de epiplón. Después: buscar H. pylori y suspender AINE. Si la radiografía es negativa y hay sospecha, tomografía.
+F msd-perforacion
+
+#C cir-e07 | enarm | Absceso perianal
+V Hombre de 38 años con dolor continuo junto al ano desde hace 3 días, que empeora al sentarse. Hay una zona roja, caliente y fluctuante de 3 cm. Está afebril y sano.
+Q ¿Cuál es el tratamiento?
++ Incisión y drenaje | El pus se drena siempre; el antibiótico solo no lo resuelve.
+- Antibiótico oral y baños de asiento | Retrasa el drenaje y permite que se extienda.
+- Ligadura con banda | Es para hemorroides internas.
+- Nitroglicerina tópica | Es para la fisura anal.
+E Agregar antibiótico si hay celulitis extensa, fiebre, diabetes o inmunosupresión. Hasta la mitad desarrolla una fístula.
+F msd-absceso-anal
+
+// ===================== MIR =====================
+
+#C cir-m01 | mir | Diverticulitis aguda complicada
+V Varón de 63 años con dolor en fosa iliaca izquierda y fiebre de 38.6 °C. La TC muestra engrosamiento del sigma, divertículos y un absceso pélvico de 5.5 cm. Está estable, sin peritonitis difusa.
+Q ¿Cuál es el tratamiento más adecuado?
++ Antibiótico intravenoso y drenaje percutáneo | En abscesos mayores de 3 a 4 cm accesibles, el drenaje evita una cirugía urgente.
+- Intervención de Hartmann urgente | Se reserva para peritonitis purulenta o fecal, o paciente inestable.
+- Antibiótico oral y alta | Es para casos no complicados seleccionados.
+- Colonoscopia inmediata | Aumenta el riesgo de perforación durante el episodio agudo.
+E Colonoscopia de 6 a 8 semanas después si no hay una reciente, para descartar cáncer.
+F msd-diverticulitis
+
+#C cir-m02 | mir | Rotura esofágica (síndrome de Boerhaave)
+V Varón de 55 años que, tras vómitos repetidos por una comida copiosa con alcohol, presenta dolor torácico intenso. T 38 °C, FC 124 lpm. Se palpa crepitación en el cuello y hay derrame pleural izquierdo. El ECG es normal.
+Q ¿Qué estudio confirma el diagnóstico?
++ TC con contraste oral hidrosoluble o esofagograma hidrosoluble | Muestra la fuga y la extensión al mediastino.
+- Esofagograma con bario como primera opción | El bario irrita el mediastino; se usa si el hidrosoluble es negativo y persiste la sospecha.
+- Ecocardiograma | No demuestra la fuga.
+- Manometría esofágica | Estudia trastornos motores y es peligrosa aquí.
+E Tríada de Mackler: vómito, dolor torácico y enfisema subcutáneo. Cirugía en las primeras 24 horas, antibiótico y ayuno. Mallory-Weiss solo rompe la mucosa y sangra.
+F msd-rotura-esof
+
+#C cir-m03 | mir | Fisura anal crónica
+V Mujer de 34 años con dolor intenso al defecar, que dura una hora, y sangre roja en el papel desde hace 3 meses. Se ve una fisura en la línea media posterior con un repliegue cutáneo. Ya toma fibra y usa baños de asiento.
+Q ¿Cuál es el siguiente tratamiento?
++ Diltiazem o nitroglicerina tópicos | Relajan el esfínter interno y mejoran el riego sanguíneo que permite cicatrizar.
+- Esfinterotomía lateral interna como primer paso | Es la más eficaz, pero se reserva para el fracaso médico por el riesgo de incontinencia.
+- Hemorroidectomía | No trata la fisura.
+- Corticoide rectal a largo plazo | Adelgaza la piel y no cura.
+E Fisura lateral, múltiple o indolora: pensar en Crohn, VIH, sífilis, tuberculosis o cáncer.
+F msd-fisura
+
+// ===================== USMLE =====================
+
+#C cir-u01 | usmle | Hernia inguinal indirecta
+V Hombre de 26 años con un bulto en la ingle derecha que baja hasta el escroto al hacer esfuerzo. En la cirugía el saco sale por el anillo inguinal profundo, lateral a los vasos epigástricos inferiores.
+Q ¿Qué defecto del desarrollo la origina?
++ Persistencia del proceso vaginal | El conducto peritoneal que acompaña el descenso del testículo no se cierra.
+- Debilidad de la fascia transversalis | Origina la hernia directa, medial a los vasos epigástricos, en el triángulo de Hesselbach.
+- Anillo femoral amplio | Origina la hernia femoral, por debajo del ligamento inguinal.
+- Falla del cierre del anillo umbilical | Origina la hernia umbilical.
+- Defecto del pliegue pleuroperitoneal | Origina la hernia diafragmática congénita de Bochdalek.
+E Relación con los vasos epigástricos inferiores: lateral es indirecta, medial es directa.
+F msd-hernia-ing
+
+#C cir-u02 | usmle | Fiebre posoperatoria por infección de herida
+V Hombre de 65 años operado de colectomía hace 6 días. Tiene T 38.7 °C, y la herida está roja, caliente y con salida de pus. No hay crepitación ni dolor desproporcionado. Está estable.
+Q ¿Cuál es el manejo principal?
++ Abrir la herida, drenar y lavar | El control del foco es el tratamiento; el antibiótico se agrega si hay celulitis extensa o respuesta sistémica.
+- Solo antibiótico oral | No resuelve una colección de pus.
+- Cambiar el apósito y observar | La infección avanza.
+- Tomografía de tórax | No hay datos respiratorios y el foco está a la vista.
+- Cierre inmediato con nueva sutura | Encierra la infección.
+E Tiempo orienta: primeras 48 horas, respuesta a la cirugía; días 3 a 5, orina o pulmón; días 5 a 7, herida; después, absceso o trombosis. Si en las primeras 24 a 48 horas la herida duele mucho: infección necrosante.
+F msd-postop
+
+#C cir-u03 | usmle | Vólvulo de sigmoides
+V Hombre de 79 años, residente de un asilo y con estreñimiento crónico, con distensión abdominal marcada y falta de evacuación desde hace 2 días. No hay irritación peritoneal. La radiografía muestra un asa enorme en forma de grano de café que apunta al cuadrante superior derecho.
+Q ¿Cuál es el tratamiento inicial?
++ Destorsión endoscópica con sonda rectal | Resuelve la urgencia en la mayoría; después se programa la resección por la alta recurrencia.
+- Laparotomía inmediata en todos los casos | Se reserva para gangrena, perforación o fracaso endoscópico.
+- Neostigmina | Se usa en la pseudoobstrucción aguda del colon.
+- Enema de bario a presión | Hay riesgo de perforación.
+- Lactulosa y alta | No corrige la torsión.
+E Vólvulo de ciego: no se descomprime bien por endoscopia; el tratamiento es la hemicolectomía derecha.
+F msd-obstruccion

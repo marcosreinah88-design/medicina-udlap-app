@@ -1,0 +1,207 @@
+// Banco de Gastroenterología. Casos ficticios y originales. Formato en tools-casos-examen/LEEME.md
+@id gastroenterologia
+@n Gastroenterología
+
+// ===================== ENARM =====================
+
+#C gas-e01 | enarm | Hemorragia variceal
+V Hombre de 52 años con cirrosis por alcohol, llevado a urgencias por dos vómitos abundantes de sangre roja. TA 88/54 mmHg, FC 118 lpm, somnoliento pero orientado. Tiene ascitis moderada y telangiectasias. Hb 7.6 g/dL, plaquetas 74 000/µL, INR 1.7.
+Q Además de reponer volumen con cautela, ¿qué tratamiento se inicia antes de la endoscopia?
++ Terlipresina y ceftriaxona intravenosas | El vasoactivo baja la presión portal y el antibiótico reduce infecciones, resangrado y mortalidad; ambos se empiezan ante la sospecha.
+- Propranolol y omeprazol intravenosos | El betabloqueador sirve en la profilaxis; durante el sangrado con hipotensión está contraindicado.
+- Ácido tranexámico y vitamina K | No han mostrado beneficio en la hemorragia variceal y retrasan lo que sí funciona.
+- Plasma fresco hasta normalizar el INR | El INR no refleja el riesgo de sangrado en la cirrosis y el volumen extra eleva la presión portal.
+E En el paciente cirrótico que sangra: vasoactivo, antibiótico, transfusión restrictiva (meta de Hb 7 a 8 g/dL) y endoscopia en las primeras 12 horas.
+F baveno-pmc, msd-varices
+Q La endoscopia muestra várices esofágicas grandes con un punto de ruptura. ¿Cuál es el tratamiento endoscópico de elección?
++ Ligadura con bandas | Controla el sangrado con menos complicaciones que la escleroterapia.
+- Inyección de adrenalina | Se usa como complemento en la úlcera péptica, no en várices.
+- Escleroterapia con etanolamina | Queda para cuando la ligadura no es técnicamente posible.
+- Coagulación con argón plasma | Se emplea en lesiones vasculares como la ectasia antral, no en várices esofágicas.
+E Várices esofágicas: ligadura. Várices gástricas del fondo: adhesivo tisular (cianoacrilato). Si no se controla, TIPS de rescate.
+F baveno-pmc, msd-varices
+
+#C gas-e02 | enarm | Peritonitis bacteriana espontánea
+V Mujer de 60 años con cirrosis por hepatitis C y ascitis conocida. Acude por fiebre de 38.2 °C, dolor abdominal difuso y confusión leve desde ayer. Creatinina 1.4 mg/dL (basal 0.8), bilirrubina 4.6 mg/dL. La paracentesis informa 480 neutrófilos/mm³; el cultivo está en proceso.
+Q ¿Cuál es la conducta inmediata?
++ Cefotaxima o ceftriaxona intravenosa sin esperar el cultivo | Con 250 neutrófilos/mm³ o más se trata de inmediato; el cultivo es negativo en muchos casos.
+- Esperar el cultivo para elegir antibiótico | El retraso aumenta la mortalidad y el cultivo negativo no descarta la infección.
+- Laparotomía exploradora | Se indica en peritonitis secundaria; aquí no hay datos de perforación.
+- Norfloxacino oral como único tratamiento | Es una opción de profilaxis; el episodio agudo con encefalopatía y daño renal requiere vía intravenosa.
+E Paracentesis diagnóstica en todo paciente con ascitis que se hospitaliza o se deteriora. Punto de corte: 250 neutrófilos/mm³.
+F ccjm-ascitis, msd-pbe
+Q ¿Qué se agrega para reducir el riesgo de síndrome hepatorrenal?
++ Albúmina 1.5 g/kg el primer día y 1 g/kg el tercero | Disminuye la insuficiencia renal y la mortalidad, sobre todo si hay creatinina o bilirrubina elevadas, como en ella.
+- Furosemida intravenosa | Empeora la hipovolemia efectiva y favorece el daño renal.
+- Solución salina al 0.9 %, 3 litros al día | Aumenta la ascitis y no sustituye el efecto de la albúmina.
+- Dopamina en dosis renal | No protege al riñón y puede causar arritmias.
+E Después del episodio se da profilaxis secundaria. Se suspenden AINE y otros nefrotóxicos.
+F ccjm-ascitis, msd-pbe
+
+#C gas-e03 | enarm | Pancreatitis aguda biliar
+V Mujer de 41 años, IMC 32, con dolor epigástrico intenso irradiado a la espalda desde hace 10 horas y vómito. FC 104 lpm, TA 118/72 mmHg, afebril, sin ictericia. Lipasa 2 100 U/L (normal hasta 60), ALT 210 U/L, bilirrubina total 1.1 mg/dL. Ultrasonido: litos vesiculares, colédoco de 5 mm.
+Q ¿Qué estrategia de líquidos es la adecuada en las primeras horas?
++ Ringer lactato a ritmo moderado (1.5 mL/kg/h), con bolo de 10 mL/kg solo si hay hipovolemia | En WATERFALL la reanimación agresiva causó más sobrecarga de volumen sin mejorar la evolución.
+- Solución salina a 5 a 10 mL/kg/h las primeras 24 horas a todos los pacientes | Es la regla antigua; causa sobrecarga y no mejora el pronóstico.
+- Restricción hídrica y diurético para evitar edema pulmonar | La hipovolemia favorece la necrosis y el daño renal.
+- Coloides con almidón | Aumentan la lesión renal y no se recomiendan.
+E Diagnóstico con 2 de 3: dolor típico, lipasa o amilasa de 3 veces o más el límite, imagen compatible. No hace falta tomografía al ingreso si los dos primeros están claros.
+F acg-panc-2024, msd-pancreatitis
+Q Al tercer día tolera la vía oral, sin dolor, y la bilirrubina sigue normal. ¿Cuál es la conducta respecto a la vesícula?
++ Colecistectomía laparoscópica en la misma hospitalización | En pancreatitis biliar leve evita recurrencias, cólicos y colangitis durante la espera.
+- Colecistectomía electiva a las 8 semanas | Expone a una nueva pancreatitis mientras espera; se reserva para cuadros graves con colecciones.
+- CPRE con esfinterotomía de urgencia | Se indica si hay colangitis u obstrucción persistente; ella tiene bilirrubina y colédoco normales.
+- Ácido ursodesoxicólico y vigilancia | No previene de forma confiable una nueva pancreatitis.
+E CPRE urgente en pancreatitis biliar solo si coexiste colangitis.
+F acg-panc-2024, msd-pancreatitis
+
+#C gas-e04 | enarm | Absceso hepático amebiano
+V Hombre de 34 años, campesino de una zona rural sin drenaje. Lleva 12 días con fiebre, sudores y dolor en hipocondrio derecho que aumenta al respirar. No recuerda diarrea. T 38.9 °C, hepatomegalia dolorosa. Leucocitos 17 000/µL sin eosinofilia, fosfatasa alcalina elevada. Ultrasonido: lesión hipoecoica única de 6 cm en el lóbulo derecho.
+Q ¿Qué estudio apoya mejor el diagnóstico etiológico?
++ Serología para Entamoeba histolytica | Es positiva en la gran mayoría de los pacientes con enfermedad extraintestinal, aunque no tengan diarrea.
+- Coproparasitoscópico seriado | Suele ser negativo: la mayoría no tiene colitis activa al presentarse.
+- Punción diagnóstica sistemática | Se reserva para duda diagnóstica, falta de respuesta o riesgo de ruptura.
+- Serología para Echinococcus | El quiste hidatídico suele ser asintomático, sin fiebre y con tabiques o vesículas hijas.
+E Lesión única en lóbulo derecho, hombre joven y zona endémica orientan a origen amebiano; lesiones múltiples y foco biliar orientan a origen piógeno.
+F msd-amebiasis
+Q ¿Cuál es el tratamiento completo?
++ Metronidazol 7 a 10 días, seguido de un amebicida luminal como paromomicina | El metronidazol trata la infección en el tejido, pero no elimina los quistes de la luz intestinal.
+- Metronidazol en dosis única | Es insuficiente para la infección invasora.
+- Drenaje quirúrgico abierto y ceftriaxona | La mayoría se cura con fármacos, y la ceftriaxona no actúa contra la ameba.
+- Paromomicina sola | No se absorbe y por eso no alcanza el hígado.
+E Si no mejora en 3 a 5 días, si hay riesgo de ruptura o si es del lóbulo izquierdo, se considera drenaje.
+F msd-amebiasis
+
+#C gas-e05 | enarm | Úlcera péptica con infección por H. pylori
+V Hombre de 45 años con dolor epigástrico nocturno que cede al comer. No toma AINE. La endoscopia muestra una úlcera duodenal de 8 mm con base limpia y la prueba rápida de ureasa es positiva. No tiene alergias.
+Q ¿Cuál es el tratamiento de primera línea recomendado?
++ Inhibidor de bomba, bismuto, tetraciclina y metronidazol por 14 días | La terapia cuádruple con bismuto es la primera línea actual, porque la resistencia a claritromicina es alta.
+- Inhibidor de bomba, claritromicina y amoxicilina por 7 días | Solo se usa claritromicina si se comprobó sensibilidad; además 7 días es poco tiempo.
+- Inhibidor de bomba por 8 semanas sin antibiótico | Cicatriza la úlcera, pero sin erradicación recurre con frecuencia.
+- Levofloxacino y amoxicilina por 10 días | El levofloxacino exige sensibilidad comprobada y no se usa de forma empírica al inicio.
+E Claritromicina y levofloxacino: solo con sensibilidad probada.
+F hp-mx-2025, acg-hp-2024
+Q ¿Cómo y cuándo se confirma la erradicación?
++ Prueba de aliento o antígeno fecal al menos 4 semanas después de terminar, sin inhibidor de bomba por 2 semanas | Es el intervalo que evita falsos negativos por supresión temporal de la bacteria.
+- Serología IgG a las 4 semanas | Los anticuerpos persisten meses o años y no indican erradicación.
+- Prueba de aliento el último día del tratamiento | Los antibióticos y el inhibidor de bomba dan falsos negativos.
+- No hace falta confirmar si desaparecen los síntomas | La mejoría clínica no predice la erradicación; se confirma en todos.
+E Bismuto y antibióticos se suspenden 4 semanas; el inhibidor de bomba, 2 semanas.
+F acg-hp-2024, msd-hpylori
+
+#C gas-e06 | enarm | Colangitis aguda por coledocolitiasis
+V Mujer de 68 años con fiebre de 39.1 °C, escalofríos, ictericia y dolor en hipocondrio derecho desde hace un día. TA 102/60 mmHg, FC 112 lpm. Leucocitos 18 400/µL, bilirrubina total 6.8 mg/dL con predominio directo, fosfatasa alcalina 480 U/L. Ultrasonido: colédoco de 12 mm con imagen que deja sombra.
+Q Tras iniciar líquidos y antibiótico, ¿cuál es el paso definitivo?
++ Drenaje biliar por CPRE en las primeras 48 horas | Quitar la obstrucción es lo que controla la infección; se adelanta si hay choque o falta de respuesta.
+- Colecistectomía laparoscópica de urgencia | No descomprime la vía biliar principal; se programa después de resolver el cuadro.
+- Colangiorresonancia y alta con antibiótico oral | El cuadro clínico, el laboratorio y el ultrasonido ya bastan, y hay que drenar.
+- Exploración abierta de la vía biliar como primera opción | Tiene mayor mortalidad; se reserva para cuando fallan la vía endoscópica y la percutánea.
+E Fiebre, ictericia y dolor: tríada de Charcot. Con hipotensión y confusión: péntada de Reynolds.
+F asge-colangitis, msd-coledoco
+
+#C gas-e07 | enarm | Infección por Clostridioides difficile
+V Mujer de 72 años hospitalizada por neumonía, tratada 8 días con levofloxacino. Presenta 9 evacuaciones acuosas al día, dolor abdominal y T 38.1 °C. Leucocitos 16 800/µL, creatinina 1.1 mg/dL. La prueba de toxina en heces es positiva. No hay íleo ni hipotensión.
+Q Además de suspender el antibiótico causal, ¿qué tratamiento se recomienda como primera opción?
++ Fidaxomicina oral 10 días; si no hay, vancomicina oral | La fidaxomicina tiene menos recurrencias; la vancomicina oral es la alternativa aceptable.
+- Vancomicina intravenosa | No alcanza concentraciones útiles en la luz del colon.
+- Metronidazol oral | Quedó como alternativa solo para cuadros no graves cuando no hay los otros dos.
+- Loperamida y vigilancia | No trata la infección, y los antiperistálticos se evitan en la colitis grave.
+E Es grave con 15 000 leucocitos/µL o más, o creatinina mayor de 1.5 mg/dL. Si es fulminante: vancomicina oral en dosis alta más metronidazol intravenoso.
+F idsa-cdi-2021, aafp-cdi
+
+#C gas-e08 | enarm | Acalasia
+V Mujer de 39 años con dificultad para tragar sólidos y líquidos desde el inicio, regurgitación de comida no digerida por la noche y pérdida de 6 kg en un año. La endoscopia no muestra lesiones, pero hay resistencia al pasar por la unión esofagogástrica.
+Q ¿Qué estudio confirma el diagnóstico?
++ Manometría esofágica de alta resolución | Demuestra relajación incompleta del esfínter inferior con ausencia de peristalsis normal.
+- pHmetría de 24 horas | Mide reflujo ácido y no explica disfagia a líquidos desde el inicio.
+- Tomografía de tórax | Puede mostrar dilatación, pero no demuestra el trastorno motor.
+- Serología para enfermedad celíaca | No se relaciona con esta forma de disfagia.
+E Disfagia a sólidos y líquidos desde el inicio: trastorno motor. Disfagia progresiva de sólidos a líquidos: obstrucción mecánica. La endoscopia siempre va primero para descartar cáncer.
+F msd-acalasia
+
+#C gas-e09 | enarm | Encefalopatía hepática | en
+V A 57-year-old man with alcohol-related cirrhosis is brought in by his wife because he has been sleeping during the day and confused at night for three days. He has had no bowel movement for four days. He is oriented to person only and has a flapping tremor of the hands. Temperature is 36.8 °C, and there is no focal deficit. Glucose is 96 mg/dL and sodium is 134 mEq/L.
+Q What is the most appropriate initial treatment?
++ Lactulose titrated to 2 to 3 soft stools per day | It traps ammonia in the colon and corrects constipation, which is the likely trigger here.
+- Haloperidol every 6 hours | Sedating drugs can worsen the condition and do not treat its cause.
+- Strict protein restriction | It worsens muscle loss, and muscle helps clear ammonia; restriction is no longer advised.
+- Rifaximin alone | It is added to lactulose to prevent recurrence, not used as the first single drug.
+E Always look for the trigger: constipation, bleeding, infection (including peritonitis), hypokalemia, dehydration or sedatives. A normal ammonia level should make you doubt the diagnosis.
+F msd-encefalopatia, msd-cirrosis
+
+// ===================== MIR =====================
+
+#C gas-m01 | mir | Colangitis biliar primaria
+V Mujer de 53 años con cansancio y prurito de 8 meses. Exploración: xantelasmas y excoriaciones. Fosfatasa alcalina 3.5 veces el límite superior, GGT elevada, transaminasas casi normales, bilirrubina normal. Anticuerpos antimitocondriales positivos a título alto. La ecografía muestra una vía biliar normal.
+Q ¿Cuál es el tratamiento inicial?
++ Ácido ursodesoxicólico 13 a 15 mg/kg/día | Es la primera línea: mejora la bioquímica y la supervivencia sin trasplante.
+- Ácido obeticólico | Se retiró del mercado por falta de beneficio confirmado y riesgo hepático.
+- Prednisona y azatioprina | Es el tratamiento de la hepatitis autoinmune, que cursa con transaminasas altas e IgG elevada.
+- Trasplante hepático | Se reserva para la enfermedad descompensada o el prurito intratable.
+E Con colestasis crónica y antimitocondriales positivos no hace falta biopsia. Si a los 6 a 12 meses no hay respuesta: elafibranor o seladelpar.
+F msd-cbp, aasld-cbp
+
+#C gas-m02 | mir | Enfermedad celíaca
+V Mujer de 29 años con diarrea intermitente, distensión y anemia ferropénica que no mejora con hierro oral. Tiene tiroiditis de Hashimoto. Los anticuerpos antitransglutaminasa IgA son 4 veces el valor normal, con IgA total normal.
+Q ¿Cuál es el siguiente paso?
++ Endoscopia con biopsias duodenales sin retirar aún el gluten | Con títulos no muy altos se confirma con biopsia, y retirar antes el gluten puede dar un falso negativo.
+- Iniciar dieta sin gluten y valorar la respuesta | Negativiza la serología y la biopsia, y deja a la paciente sin un diagnóstico firme.
+- Determinar HLA-DQ2 y DQ8 para confirmar | Sirven para descartar; muchas personas sanas los tienen.
+- Colonoscopia con toma de íleon | No explora el duodeno, que es el segmento afectado.
+E Sin biopsia solo en adultos menores de 45 años seleccionados, con antitransglutaminasa de 10 veces o más el límite y anti-endomisio positivos en otra muestra (ESsCD 2025).
+F esscd-2025
+
+#C gas-m03 | mir | Hepatitis B: interpretación serológica
+V Varón de 24 años, asintomático, que se hace análisis para donar sangre. HBsAg negativo, anti-HBs 320 mUI/mL, anti-HBc total negativo. Transaminasas normales.
+Q ¿Qué indica este perfil?
++ Inmunidad por vacunación | La vacuna solo contiene antígeno de superficie, así que genera anti-HBs sin anti-HBc.
+- Infección pasada curada | Tendría anti-HBs y también anti-HBc positivos.
+- Portador crónico inactivo | Requiere HBsAg positivo durante más de 6 meses.
+- Período de ventana | En esa fase solo es positivo el anti-HBc IgM, con HBsAg y anti-HBs negativos.
+E El anti-HBc es la huella del virus real: la vacuna nunca lo positiviza.
+F msd-vhb
+
+#C gas-m04 | mir | Colitis ulcerosa grave
+V Varón de 31 años con colitis ulcerosa extensa. Ingresa por 10 deposiciones con sangre al día, T 38.3 °C, FC 108 lpm, Hb 9.4 g/dL y PCR 86 mg/L. La radiografía muestra un colon transverso de 4 cm. Se inicia metilprednisolona intravenosa y los estudios de C. difficile son negativos.
+Q Al tercer día sigue con 9 deposiciones diarias con sangre y PCR 60 mg/L. ¿Cuál es la actitud correcta?
++ Iniciar infliximab o ciclosporina de rescate, con valoración quirúrgica | A los 3 a 5 días sin respuesta al corticoide se pasa a tratamiento de rescate; retrasarlo empeora el pronóstico.
+- Duplicar la dosis de corticoide y esperar una semana más | Por encima de la dosis estándar no hay más eficacia, y la espera aumenta el riesgo de perforación.
+- Añadir mesalazina oral y rectal | No es eficaz en el brote grave.
+- Loperamida para reducir las deposiciones | Puede precipitar un megacolon tóxico.
+E Colon transverso de 6 cm o más con toxicidad sistémica: megacolon tóxico. En todo brote grave se da profilaxis con heparina y se descarta citomegalovirus si no responde.
+F msd-cuci, acg-cuci-2025
+
+// ===================== USMLE =====================
+
+#C gas-u01 | usmle | Síndrome de Zollinger-Ellison
+V Hombre de 44 años con úlceras duodenales múltiples, una de ellas en la tercera porción del duodeno, y diarrea crónica que mejora con omeprazol. No toma AINE y la búsqueda de H. pylori es negativa. Tuvo litiasis renal y su calcio sérico es de 11.2 mg/dL. Su padre fue operado de «un tumor de la hipófisis».
+Q ¿Qué alteración explica mejor el conjunto de hallazgos?
++ Mutación con pérdida de función del gen MEN1 | La neoplasia endocrina múltiple tipo 1 reúne hiperparatiroidismo, gastrinoma y adenoma hipofisario.
+- Mutación activadora del protooncogén RET | Causa la neoplasia endocrina múltiple tipo 2: carcinoma medular de tiroides y feocromocitoma.
+- Mutación de APC | Da poliposis adenomatosa familiar, sin hipercalcemia ni úlceras refractarias.
+- Anticuerpos contra las células parietales | Reducen el ácido y causan anemia perniciosa, no úlceras.
+- Deficiencia de somatostatina por gastritis antral | Eleva un poco la gastrina, pero no explica la hipercalcemia ni el antecedente familiar.
+E Úlceras múltiples, distales o refractarias con diarrea: medir gastrina en ayuno (sin inhibidor de bomba si es seguro) y pH gástrico. Si hay hipercalcemia, pensar en MEN 1.
+F msd-ulcera, msd-hiperpara
+
+#C gas-u02 | usmle | Enfermedad de Wilson
+V Mujer de 19 años con temblor, habla lenta y cambios de conducta desde hace 6 meses. AST 88 U/L, ALT 70 U/L, y Hb 10.2 g/dL con reticulocitos altos y Coombs directo negativo. Con lámpara de hendidura se ve un anillo pardo verdoso en la periferia de la córnea.
+Q ¿Cuál es el mecanismo principal de la enfermedad?
++ Excreción biliar de cobre disminuida por defecto de ATP7B | El cobre no pasa a la bilis ni se une a la ceruloplasmina, y se acumula en hígado, encéfalo y córnea.
+- Absorción intestinal excesiva de hierro por hepcidina baja | Es la hemocromatosis: diabetes, artropatía e hiperpigmentación, sin anillo corneal.
+- Polimerización de una proteína en el hepatocito por mutación de SERPINA1 | Es la deficiencia de alfa-1 antitripsina, con enfisema y hepatopatía.
+- Absorción intestinal deficiente de cobre por defecto de ATP7A | Es la enfermedad de Menkes, que aparece en lactantes con cabello quebradizo.
+- Expansión de tripletes CAG en el gen de la huntingtina | Produce corea y demencia, sin hepatopatía ni hemólisis.
+E Ceruloplasmina baja y cobre urinario de 24 horas alto. Se trata con quelantes (penicilamina o trientina) y zinc.
+F msd-cirrosis, msd-wilson
+
+#C gas-u03 | usmle | Cáncer colorrectal hereditario no polipósico
+V Mujer de 42 años con anemia ferropénica. La colonoscopia muestra una masa en el colon ascendente y solo un pólipo. Su madre tuvo cáncer de endometrio a los 48 años y su tío materno, cáncer de colon a los 45. El tumor muestra inestabilidad de microsatélites.
+Q ¿Qué proceso celular está alterado?
++ Reparación de errores de apareamiento del ADN | El síndrome de Lynch se debe a mutaciones en MLH1, MSH2, MSH6 o PMS2 y causa inestabilidad de microsatélites.
+- Reparación por escisión de nucleótidos | Su defecto causa xerodermia pigmentosa, con cáncer de piel por luz ultravioleta.
+- Recombinación homóloga | Se altera con mutaciones de BRCA1 y BRCA2, ligadas a cáncer de mama y ovario.
+- Regulación de la beta-catenina por la proteína APC | Da poliposis familiar, con cientos de pólipos.
+- Unión de extremos no homólogos | Su defecto se asocia a inmunodeficiencia y sensibilidad a la radiación.
+E Lynch: tumores del colon derecho con pocos pólipos, más cáncer de endometrio. Se vigila con colonoscopia cada 1 a 2 años desde los 20 a 25 años.
+F msd-ccr

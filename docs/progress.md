@@ -88,7 +88,8 @@
 ## 23 dic 2026 · Casos clínicos ENARM · MIR · USMLE
 - [x] Página con práctica y simulacro cronometrado (`tools-casos-examen/`), sin peso extra en la portada: los casos se bajan al empezar.
 - [x] Cardiología: 42 casos y 61 preguntas (ENARM 33, MIR 14, USMLE 14), con fuentes citadas y revisión cruzada con `verificacion-medica.md`.
-- [ ] Siguiente especialidad: después de que Marcos vea Cardiología.
+- [x] Las otras 15 especialidades (Marcos: «Continúa y acaba»): 197 casos y 233 preguntas más; total 239 casos y 294 preguntas. Revisión médica por 3 revisores, cotejada con las fuentes.
+- [ ] Ampliar las especialidades cortas (13 a 21 preguntas) si Marcos lo pide.
 
 ## 23 dic 2026 · Exámenes de Obstetricia: parciales 2 y 3
 - [x] «Sin identificar» pasa a Parcial 2 con el número real de cada pregunta (55 de 60) y Parcial 3 nuevo (47 de 50). El avance guardado se pasa solo a los ids nuevos (`id_anterior` → `migrar()` en `examen.js`).

@@ -1,0 +1,139 @@
+// Banco de Dermatología. Casos ficticios y originales. Formato en tools-casos-examen/LEEME.md
+@id dermatologia
+@n Dermatología
+
+// ===================== ENARM =====================
+
+#C der-e01 | enarm | Escabiosis
+V Mujer de 32 años con comezón muy intensa por la noche desde hace 3 semanas. Tiene pápulas y surcos pequeños entre los dedos, en las muñecas y alrededor del ombligo. Su esposo y su hijo de 4 años también tienen comezón.
+Q ¿Cuál es el tratamiento?
++ Permetrina al 5 % en todo el cuerpo a la paciente y a los convivientes, con segunda aplicación a la semana | Hay que tratar a todos a la vez, aunque no tengan síntomas, para evitar la reinfestación.
+- Permetrina solo en las lesiones de la paciente | Los ácaros están en más zonas que las visibles.
+- Clobetasol en crema | Alivia la comezón y oculta la infestación sin curarla.
+- Terbinafina oral | Es un antimicótico.
+E Lavar ropa y sábanas con agua caliente. La comezón puede durar de 2 a 4 semanas tras curarse. Alternativa: ivermectina oral 200 µg/kg en dos dosis.
+F msd-escabiosis
+
+#C der-e02 | enarm | Melanoma
+V Hombre de 51 años con un lunar en la espalda que ha crecido en 6 meses. Mide 9 mm, es asimétrico, tiene bordes irregulares y varios colores. No hay ganglios palpables.
+Q ¿Cuál es el siguiente paso?
++ Biopsia escisional con margen de 1 a 3 mm | Permite medir el grosor completo del tumor, que define el tratamiento y el pronóstico.
+- Crioterapia | Destruye el tejido e impide el diagnóstico.
+- Resección amplia con margen de 2 cm de entrada | El margen definitivo se decide después de conocer el grosor.
+- Fotografía y revisión en un año | Es una lesión muy sospechosa.
+E ABCDE: asimetría, bordes, color, diámetro mayor de 6 mm y evolución. El factor pronóstico local más importante es el grosor de Breslow.
+F msd-melanoma
+Q La biopsia informa un grosor de 1.8 mm sin ulceración. Además de ampliar márgenes, ¿qué se recomienda?
++ Biopsia del ganglio centinela | Se ofrece cuando el grosor es mayor de 1 mm, porque informa sobre la etapa y el tratamiento posterior.
+- Vaciamiento ganglionar profiláctico | No mejora la supervivencia y causa linfedema.
+- Solo protector solar | Es insuficiente en este tumor.
+- Radioterapia de la espalda | No es el tratamiento de elección del tumor primario operable.
+E Margen: 1 cm si el grosor es de hasta 1 mm; 1 a 2 cm entre 1 y 2 mm; 2 cm si es mayor. En México es frecuente la forma acral: revisar plantas y uñas.
+F msd-melanoma
+
+#C der-e03 | enarm | Lepra
+V Hombre de 48 años de una zona rural con manchas claras en el tronco y nódulos en los lóbulos de las orejas desde hace un año. Ha perdido las cejas y se quemó la mano sin sentir dolor. El nervio cubital se palpa engrosado. La baciloscopia de linfa es positiva.
+Q ¿Cuál es el tratamiento?
++ Rifampicina, dapsona y clofazimina por 12 meses | Es la poliquimioterapia de la forma multibacilar.
+- Dapsona sola de por vida | La monoterapia genera resistencia.
+- Isoniacida, rifampicina, pirazinamida y etambutol | Es el esquema de la tuberculosis.
+- Itraconazol 6 meses | Es para micosis como la esporotricosis.
+E Si durante el tratamiento aparecen nódulos dolorosos con fiebre: reacción tipo 2 (eritema nudoso leproso). No se suspende la poliquimioterapia.
+F msd-lepra
+
+#C der-e04 | enarm | Leishmaniasis cutánea
+V Hombre de 35 años que trabaja en la selva de Campeche recolectando chicle. Tiene desde hace 3 meses una úlcera en la oreja, redonda, de bordes elevados e indolora. No ha mejorado con antibióticos.
+Q ¿Cómo se confirma el diagnóstico?
++ Frotis o biopsia del borde de la úlcera en busca de amastigotes, con PCR si está disponible | Los parásitos se encuentran dentro de los macrófagos del borde activo.
+- Hemocultivo | El parásito no se busca así en la forma cutánea.
+- Gota gruesa | Sirve para paludismo.
+- VDRL | Detecta sífilis, con otro cuadro y evolución.
+E La transmite la mosca Lutzomyia. En México se conoce como úlcera de los chicleros. Tratamiento más usado: antimoniales, locales o sistémicos.
+F msd-leish
+
+#C der-e05 | enarm | Impétigo
+V Niña de 5 años con lesiones alrededor de la boca y la nariz, con costras de color miel, desde hace 4 días. Son tres lesiones pequeñas. No tiene fiebre.
+Q ¿Cuál es el tratamiento?
++ Mupirocina tópica 5 días y aseo con agua y jabón | En lesiones escasas el antibiótico tópico es tan eficaz como el oral.
+- Aciclovir oral | El herpes forma vesículas agrupadas dolorosas sobre una base roja.
+- Hidrocortisona tópica | Puede empeorar una infección bacteriana.
+- Ceftriaxona intravenosa | Es excesiva en un cuadro limitado.
+E Lesiones extensas o brote en la escuela: cefalexina o dicloxacilina oral. Agentes: S. aureus y S. pyogenes. Puede seguirle una glomerulonefritis.
+F msd-impetigo
+
+#C der-e06 | enarm | Necrólisis epidérmica tóxica | en
+V A 43-year-old woman started lamotrigine three weeks ago, with a rapid dose increase. She now has fever, painful red skin, erosions of the mouth and eyes, and blisters. Gentle rubbing detaches the skin. About 35% of the body surface is detached.
+Q What is the most important measure?
++ Stop lamotrigine and admit her to a burn or intensive care unit | Early withdrawal of the drug and supportive care are what improve survival.
+- Reduce lamotrigine to half the dose | Any further exposure is dangerous.
+- Oral antibiotics at home | This is not a bacterial infection, and she needs hospital care.
+- Surgical removal of the affected skin | Aggressive debridement is not recommended; detached skin can act as a dressing.
+E Less than 10% detachment is Stevens-Johnson syndrome; 10 to 30% is overlap; more than 30% is toxic epidermal necrolysis. Call ophthalmology early. SCORTEN estimates mortality.
+F msd-sjs
+
+// ===================== MIR =====================
+
+#C der-m01 | mir | Pénfigo vulgar
+V Varón de 54 años con erosiones dolorosas en la boca desde hace 4 meses y, ahora, ampollas flácidas en el tronco que se rompen con facilidad. El signo de Nikolsky es positivo. La inmunofluorescencia directa muestra IgG entre los queratinocitos, en patrón de red.
+Q ¿Cuál es la diana de los anticuerpos?
++ Desmogleínas 1 y 3 | Unen los queratinocitos entre sí; su pérdida causa ampollas intraepidérmicas flácidas.
+- BP180 y BP230 del hemidesmosoma | Es el penfigoide ampolloso: ampollas tensas, prurito y depósito lineal en la membrana basal.
+- Transglutaminasa epidérmica | Es la dermatitis herpetiforme, ligada a la enfermedad celíaca.
+- Colágeno VII | Es la epidermólisis ampollosa adquirida.
+E Tratamiento: corticoide sistémico y rituximab. Boca primero y ampollas flácidas: pénfigo. Persona mayor con ampollas tensas y comezón: penfigoide.
+F msd-penfigo, msd-penfigoide
+
+#C der-m02 | mir | Psoriasis en gotas
+V Mujer de 16 años con múltiples pápulas rojas pequeñas con escama fina en tronco y extremidades. Hace 2 semanas tuvo faringoamigdalitis. Su padre tiene placas gruesas en los codos.
+Q ¿Qué microorganismo desencadena este cuadro con más frecuencia?
++ Streptococcus pyogenes | La psoriasis en gotas suele aparecer 1 a 3 semanas después de una faringitis estreptocócica.
+- Malassezia | Participa en la dermatitis seborreica y la pitiriasis versicolor.
+- Virus del herpes humano 6 o 7 | Se ha relacionado con la pitiriasis rosada, que empieza con una placa heraldo.
+- Treponema pallidum | La sífilis secundaria afecta palmas y plantas, y se descarta con serología si hay duda.
+E Los corticoides sistémicos se evitan: al suspenderlos puede aparecer psoriasis pustulosa. También la agravan litio, betabloqueadores y antipalúdicos.
+F msd-psoriasis
+
+#C der-m03 | mir | Eritema nodoso
+V Mujer de 29 años con nódulos rojos, calientes y dolorosos en la cara anterior de ambas piernas desde hace una semana, con febrícula y dolor de tobillos. No están ulcerados.
+Q ¿Qué se vería en la biopsia?
++ Paniculitis septal sin vasculitis | Es el patrón característico; la biopsia se reserva para casos atípicos.
+- Paniculitis lobulillar con vasculitis | Es el eritema indurado, en la cara posterior, que se ulcera y se asocia a tuberculosis.
+- Vasculitis leucocitoclástica | Da púrpura palpable.
+- Infiltrado neutrofílico denso en dermis | Es el síndrome de Sweet.
+E Buscar la causa: estreptococo, tuberculosis, sarcoidosis, enfermedad inflamatoria intestinal, embarazo, anticonceptivos y sulfas.
+F msd-eritema-nodoso
+
+// ===================== USMLE =====================
+
+#C der-u01 | usmle | Carcinoma basocelular
+V Hombre de 69 años, agricultor, con una lesión en el ala de la nariz desde hace 2 años. Es una pápula perlada de 8 mm con vasos finos en la superficie y una úlcera central que sangra a veces.
+Q ¿Qué comportamiento es el esperado?
++ Invasión local con metástasis excepcional | Crece despacio y destruye tejido vecino, pero casi nunca se disemina.
+- Metástasis ganglionar temprana | Es más propia del melanoma o del carcinoma de células de Merkel.
+- Regresión espontánea en meses | Sugiere queratoacantoma.
+- Transformación en melanoma | Tiene otro origen celular.
+- Metástasis en 10 a 20 % de los casos | Es demasiado alto para este tumor.
+E En zonas de riesgo de la cara: cirugía de Mohs. Vía alterada: Hedgehog (PTCH1). Histología: nidos basaloides con núcleos en empalizada.
+F msd-cbc
+
+#C der-u02 | usmle | Dermatitis herpetiforme
+V Mujer de 33 años con vesículas agrupadas que pican mucho en codos, rodillas y glúteos. Tiene distensión abdominal y anemia ferropénica. La inmunofluorescencia muestra IgA granular en las papilas dérmicas.
+Q ¿Qué tratamiento corrige la causa de fondo?
++ Dieta sin gluten de por vida | La enfermedad es la manifestación cutánea de la enfermedad celíaca.
+- Dapsona sola | Alivia la comezón en días, pero no corrige la enteropatía.
+- Aciclovir | Las vesículas agrupadas recuerdan al herpes, pero la causa es inmunitaria.
+- Permetrina | Trata la escabiosis.
+- Prednisona a dosis altas | Es el tratamiento de otras enfermedades ampollosas.
+E Antes de dar dapsona: medir glucosa-6-fosfato deshidrogenasa. Vigilar hemólisis y metahemoglobinemia.
+F msd-dh
+
+#C der-u03 | usmle | Acné noduloquístico e isotretinoína
+V Mujer de 20 años con acné noduloquístico y cicatrices, sin mejoría tras 4 meses de doxiciclina con adapaleno y peróxido de benzoilo. Se planea isotretinoína.
+Q ¿Qué requisito es indispensable?
++ Prueba de embarazo negativa y anticoncepción eficaz antes, durante y un mes después | Es muy teratógena: causa malformaciones craneofaciales, cardiacas y del sistema nervioso.
+- Continuar la doxiciclina al mismo tiempo | La combinación aumenta el riesgo de hipertensión intracraneal.
+- Tomar suplementos de vitamina A | Se suma la toxicidad.
+- Biopsia hepática | Basta con vigilar enzimas hepáticas y triglicéridos.
+- Audiometría mensual | No es parte del control habitual.
+E Efectos: resequedad de labios y ojos, triglicéridos altos, sensibilidad al sol. Vigilar el estado de ánimo.
+F msd-acne

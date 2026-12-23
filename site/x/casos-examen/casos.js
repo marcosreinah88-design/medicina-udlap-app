@@ -116,10 +116,18 @@
       return d;
     });
   }
+  /* Si el índice trae «a», las especialidades vienen juntas en ese archivo (artefacto: máximo 512 archivos). */
+  var PAQ = null;
+  function bajar(id) {
+    var a = IDX && IDX.a;
+    if (!a) return getJSON(id + ".json");
+    if (!PAQ) PAQ = getJSON(a).catch(function (e) { PAQ = null; throw e; });
+    return PAQ.then(function (p) { return p[id]; });
+  }
   function loadSpec(id) {
     if (DATA[id]) return Promise.resolve(DATA[id]);
     if (!LOAD[id]) {
-      LOAD[id] = getJSON(id + ".json").then(function (d) {
+      LOAD[id] = bajar(id).then(function (d) {
         if (!d || !Array.isArray(d.casos)) throw new Error("formato");
         d.casos.forEach(function (c) { c._esp = id; (c.qs || []).forEach(function (q) { q.t = c.t; }); });
         DATA[id] = d;
@@ -807,6 +815,10 @@
     });
     wrap.appendChild(fx);
 
+    var sa = el("div", "cx-row");
+    if (IDX.esp.length > 1) sa.appendChild(btn("cx-btn", "Simulacro con varias especialidades", function () { simSetup(null); }));
+    wrap.appendChild(sa);
+
     var ss = el("section", "cx-sec");
     ss.appendChild(el("h2", "", "Especialidades"));
     var grid = el("div", "cx-grid");
@@ -829,10 +841,6 @@
     });
     ss.appendChild(grid);
     wrap.appendChild(ss);
-
-    var sa = el("div", "cx-row");
-    if (IDX.esp.length > 1) sa.appendChild(btn("cx-btn", "Simulacro con varias especialidades", function () { simSetup(null); }));
-    wrap.appendChild(sa);
 
     var sims = readProg().s.slice(-5).reverse();
     if (sims.length) {

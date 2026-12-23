@@ -1,0 +1,170 @@
+// Banco de Neurología. Casos ficticios y originales. Formato en tools-casos-examen/LEEME.md
+@id neurologia
+@n Neurología
+
+// ===================== ENARM =====================
+
+#C nrl-e01 | enarm | Infarto cerebral agudo, trombólisis
+V Mujer de 67 años con hipertensión, con debilidad del brazo y la pierna derechos e incapacidad para hablar desde hace 1 hora y 40 minutos. NIHSS 14. TA 178/98 mmHg, glucosa 126 mg/dL. No toma anticoagulantes. La tomografía simple no muestra hemorragia.
+Q ¿Cuál es la conducta inmediata?
++ Trombólisis intravenosa con alteplasa o tenecteplasa, y angiotomografía sin retrasarla | Está dentro de las 4.5 horas, el déficit es incapacitante y no hay contraindicaciones; la presión es menor de 185/110 mmHg.
+- Bajar la presión sistólica a menos de 140 mmHg y después trombólisis | No se requiere, y bajarla tanto reduce el flujo en la zona de penumbra.
+- Ácido acetilsalicílico y clopidogrel | La doble antiagregación es para déficit menor no incapacitante o ataque isquémico transitorio de alto riesgo.
+- Esperar una resonancia para confirmar el infarto | Retrasa el tratamiento; en ventana de 4.5 horas basta la tomografía sin sangre.
+E Antes de trombolizar: presión menor de 185/110; en las 24 horas siguientes, hasta 180/105. La glucosa es el único análisis obligatorio antes de empezar en la mayoría de los pacientes.
+F aha-evc-2026
+Q La angiotomografía muestra oclusión de la arteria cerebral media izquierda en su segmento M1. ¿Qué sigue?
++ Trombectomía mecánica, sin esperar a ver si mejora con el trombolítico | La oclusión de un vaso grande con déficit importante se beneficia de la trombectomía cuanto antes.
+- Repetir la dosis de trombolítico | Aumenta el riesgo de hemorragia y no se recomienda.
+- Heparina intravenosa a dosis plena | No mejora el pronóstico en la fase aguda y aumenta el sangrado.
+- Craneotomía descompresiva preventiva | Se considera si aparece edema maligno, no de entrada.
+E La trombectomía puede ofrecerse hasta 24 horas a pacientes seleccionados, incluida la oclusión de la basilar con NIHSS de 10 o más.
+F aha-evc-2026
+
+#C nrl-e02 | enarm | Hemorragia subaracnoidea
+V Mujer de 48 años, fumadora, con cefalea que llegó a su máxima intensidad en segundos, «la peor de su vida», con vómito y pérdida breve del estado de alerta. Tiene rigidez de nuca, sin déficit focal. La tomografía simple, tomada 12 horas después del inicio, es normal.
+Q ¿Cuál es el siguiente estudio?
++ Punción lumbar en busca de xantocromía | Después de las primeras 6 horas la sensibilidad de la tomografía baja, y un estudio normal no descarta el diagnóstico.
+- Alta con triptán | El inicio explosivo obliga a descartar hemorragia, y el triptán causa vasoconstricción.
+- Electroencefalograma | No aporta nada ante la sospecha de sangrado.
+- Repetir la tomografía en una semana | El resangrado es más frecuente en las primeras 24 horas y suele ser mortal.
+E Tomografía normal en las primeras 6 horas, con equipo moderno y lectura experta, casi la descarta. Después: punción o angiotomografía.
+F msd-hsa
+Q Se confirma un aneurisma y se trata con espiral. ¿Qué fármaco mejora el pronóstico neurológico?
++ Nimodipino oral 21 días | Reduce el daño por isquemia cerebral tardía.
+- Nifedipino sublingual | Provoca caídas bruscas de la presión.
+- Dexametasona por 14 días | No ha demostrado beneficio.
+- Manitol en infusión continua | Es para hipertensión intracraneal, no para prevenir la isquemia tardía.
+E Isquemia tardía: días 4 a 14. Hiponatremia frecuente. Un tercer par con pupila dilatada sugiere aneurisma de la comunicante posterior.
+F msd-hsa
+
+#C nrl-e03 | enarm | Meningitis bacteriana aguda
+V Hombre de 64 años con fiebre, cefalea y rigidez de nuca desde ayer. Glasgow 12, sin déficit focal, pero con una crisis convulsiva hoy. TA 128/76 mmHg.
+Q ¿Cuál es el orden correcto?
++ Hemocultivos, dexametasona con antibiótico, tomografía y luego punción lumbar | La crisis y la alteración de la conciencia obligan a tomografía previa, y el antibiótico no debe esperar.
+- Tomografía, punción lumbar y después antibiótico según el Gram | Retrasa el antibiótico, lo que aumenta la mortalidad.
+- Punción lumbar inmediata sin tomografía | Hay riesgo de herniación con una lesión ocupante.
+- Antibiótico oral y revisión en 24 horas | Es una urgencia que requiere hospitalización.
+E Tomografía antes de la punción si hay inmunosupresión, enfermedad previa del sistema nervioso, crisis reciente, papiledema, déficit focal o conciencia alterada.
+F idsa-meningitis, msd-meningitis
+Q ¿Cuál es el esquema empírico para este paciente?
++ Ceftriaxona, vancomicina y ampicilina | Después de los 50 años se agrega ampicilina para cubrir Listeria.
+- Ceftriaxona y vancomicina | Falta cubrir Listeria, que es resistente a cefalosporinas.
+- Penicilina G sola | No cubre neumococo resistente.
+- Ceftriaxona y aciclovir | El aciclovir se añade si se sospecha encefalitis, y faltan los otros dos fármacos.
+E La dexametasona se da antes o junto con la primera dosis de antibiótico; se continúa si es neumococo.
+F idsa-meningitis, msd-meningitis
+
+#C nrl-e04 | enarm | Síndrome de Guillain-Barré
+V Hombre de 36 años con hormigueo en los pies y debilidad que ha subido hasta los muslos en 5 días. Hace 2 semanas tuvo diarrea con sangre. Arreflexia en las piernas, sensibilidad casi conservada. Líquido cefalorraquídeo: proteínas 110 mg/dL, 3 células/mm³.
+Q ¿Qué parámetro debe vigilarse de forma seriada para decidir la intubación?
++ Capacidad vital forzada y fuerza inspiratoria | La debilidad respiratoria avanza en silencio; la gasometría se altera tarde.
+- Saturación de oxígeno únicamente | Baja cuando la falla ya es avanzada.
+- Proteínas en el líquido cefalorraquídeo | No reflejan la gravedad ni la función respiratoria.
+- Velocidad de sedimentación | No se relaciona con la evolución.
+E Regla 20/30/40: capacidad vital menor de 20 mL/kg, presión inspiratoria máxima más débil de 30 cmH2O, o espiratoria menor de 40.
+F msd-gbs
+Q ¿Qué tratamiento acelera la recuperación?
++ Inmunoglobulina intravenosa o plasmaféresis | Son igual de eficaces; no se suman.
+- Metilprednisolona en pulsos | Los corticoides no sirven en este cuadro.
+- Piridostigmina | Es para la miastenia gravis.
+- Ciprofloxacino | La infección ya pasó y el daño es inmunitario.
+E El agente más asociado es Campylobacter jejuni. Variante de Miller Fisher: oftalmoplejía, ataxia y arreflexia con anti-GQ1b.
+F msd-gbs
+
+#C nrl-e05 | enarm | Estado epiléptico
+V Hombre de 28 años con epilepsia, con convulsión tónico-clónica generalizada que ya dura 12 minutos. Pesa 70 kg. Tiene vía intravenosa. La glucosa es de 102 mg/dL y ya recibió dos dosis adecuadas de lorazepam sin respuesta.
+Q ¿Cuál es el siguiente fármaco?
++ Levetiracetam, valproato o fosfenitoína intravenosos en dosis de carga | Son la segunda línea; el estudio ESETT mostró eficacia similar entre los tres.
+- Tercera, cuarta y quinta dosis de benzodiacepina | Aumentan la depresión respiratoria sin mejorar el control.
+- Carbamazepina oral | No sirve en la urgencia ni por vía oral en un paciente inconsciente.
+- Esperar 30 minutos antes de escalar | Desde los 5 minutos ya se considera estado epiléptico y hay daño progresivo.
+E Tiempos: 5 minutos, benzodiacepina; 20 minutos, segunda línea; 40 minutos, anestesia con midazolam o propofol y electroencefalograma continuo.
+F sp-ee
+
+#C nrl-e06 | enarm | Migraña sin aura
+V Mujer de 29 años con 6 a 8 días al mes de cefalea pulsátil del lado derecho, de 12 horas de duración, con náusea y molestia por la luz. Empeora al subir escaleras. La exploración es normal. Tiene asma y quiere un tratamiento preventivo.
+Q ¿Cuál es la mejor opción preventiva entre las siguientes?
++ Topiramato, con anticoncepción eficaz | Tiene buena evidencia; reduce la frecuencia, pero es teratógeno.
+- Propranolol | Es eficaz, pero puede causar broncoespasmo en una paciente con asma.
+- Valproato | Está contraindicado como preventivo en mujeres con posibilidad de embarazo.
+- Sumatriptán diario | Es un tratamiento de la crisis; a diario causa cefalea por abuso de medicación.
+E Prevención si hay 4 o más días al mes o discapacidad. Los anticuerpos contra CGRP también son una opción. Migraña con aura: evitar estrógenos por riesgo de infarto cerebral.
+F msd-migrana
+
+#C nrl-e07 | enarm | Enfermedad de Parkinson | en
+V A 66-year-old man has had a tremor in his right hand for one year. It appears when the hand rests on his lap and decreases when he reaches for a cup. His handwriting has become smaller, and his wife says he acts out his dreams. Examination shows cogwheel rigidity on the right and reduced arm swing. He takes no antidopaminergic drugs.
+Q What is the most effective treatment for his motor symptoms?
++ Levodopa with carbidopa | It gives the greatest motor improvement; carbidopa limits peripheral conversion and nausea.
+- Propranolol | It treats essential tremor, which appears with posture and action.
+- Haloperidol | It blocks dopamine receptors and worsens parkinsonism.
+- Donepezil | It is used for associated dementia, not for motor symptoms.
+E The diagnosis is clinical: bradykinesia plus rest tremor or rigidity. Early falls, early autonomic failure or poor response to levodopa suggest another parkinsonism.
+F msd-parkinson
+
+// ===================== MIR =====================
+
+#C nrl-m01 | mir | Miastenia gravis
+V Mujer de 32 años con visión doble y caída de los párpados que empeoran por la tarde. Se fatiga al masticar. Las pupilas y los reflejos son normales. Los anticuerpos contra el receptor de acetilcolina son positivos.
+Q ¿Qué prueba debe hacerse a continuación?
++ TC de tórax | Entre 10 y 15 % tiene timoma, y además la timectomía puede mejorar la enfermedad.
+- Resonancia cerebral como prueba principal | Con anticuerpos positivos el diagnóstico está hecho.
+- Biopsia muscular | No es necesaria.
+- Punción lumbar | El líquido es normal en esta enfermedad.
+E Pupila respetada: miastenia. Pupila afectada con parálisis descendente: botulismo. Evitar aminoglucósidos, fluoroquinolonas y magnesio.
+F msd-miastenia
+
+#C nrl-m02 | mir | Esclerosis múltiple con neuritis óptica
+V Mujer de 27 años con pérdida de visión del ojo derecho en 3 días, con dolor al moverlo. Tiene defecto pupilar aferente. La resonancia muestra lesiones ovaladas periventriculares y yuxtacorticales, una de ellas con realce. Se detectan bandas oligoclonales solo en el líquido cefalorraquídeo.
+Q Según los criterios de McDonald de 2024, ¿qué novedad se aplica a este caso?
++ El nervio óptico cuenta como una localización para demostrar diseminación en el espacio | Se sumó como quinta localización, junto a la periventricular, cortical o yuxtacortical, infratentorial y medular.
+- Se exige esperar un segundo brote | La diseminación en el tiempo puede suplirse con otros datos y ya no siempre es obligatoria.
+- El líquido cefalorraquídeo ya no tiene utilidad | Sigue siendo útil: las bandas oligoclonales y las cadenas ligeras kappa apoyan el diagnóstico.
+- La resonancia dejó de ser necesaria | Es la prueba central del diagnóstico.
+E El brote se trata con metilprednisolona intravenosa; la prednisona oral en dosis baja no se usa en la neuritis óptica. Los fármacos de alta eficacia se inician pronto.
+F mcdonald-2024, msd-em
+
+#C nrl-m03 | mir | Hidrocefalia de presión normal
+V Varón de 74 años con marcha lenta y como «pegada al suelo» desde hace un año, incontinencia urinaria reciente y fallos de memoria. La TC muestra ventrículos grandes desproporcionados para la atrofia de los surcos.
+Q ¿Qué prueba ayuda a predecir la respuesta a una derivación?
++ Extracción de 30 a 50 mL de líquido por punción lumbar, midiendo la marcha antes y después | La mejoría de la marcha predice buena respuesta a la derivación ventriculoperitoneal.
+- Prueba con levodopa | Sirve en el parkinsonismo, no en este cuadro.
+- Angiografía cerebral | No hay sospecha de enfermedad vascular focal.
+- Biopsia cerebral | No está indicada.
+E Tríada: marcha, incontinencia y deterioro cognitivo. La marcha suele ser lo primero y lo que más mejora.
+F msd-hpn
+
+// ===================== USMLE =====================
+
+#C nrl-u01 | usmle | Síndrome medular lateral
+V Hombre de 59 años con vértigo, hipo, ronquera y dificultad para tragar de inicio súbito. Tiene disminución del dolor y la temperatura en la cara izquierda y en el cuerpo del lado derecho, ptosis y miosis izquierdas, y ataxia del brazo izquierdo. La fuerza es normal.
+Q ¿Qué arteria está ocluida con más probabilidad?
++ Vertebral o cerebelosa posteroinferior izquierda | Es el síndrome de Wallenberg: el núcleo ambiguo explica la ronquera y la disfagia.
+- Cerebelosa anteroinferior izquierda | Daría parálisis facial periférica e hipoacusia, con daño en el puente.
+- Espinal anterior | Afecta la zona medial del bulbo: hemiparesia contralateral y desviación de la lengua.
+- Basilar | Puede causar cuadriplejía con conciencia conservada (síndrome de cautiverio).
+- Cerebral posterior izquierda | Causa hemianopsia homónima derecha.
+E Signos cruzados (cara de un lado, cuerpo del otro) ubican la lesión en el tronco encefálico. Disfagia y ronquera: bulbo lateral.
+F aha-evc-2026, sp-wallenberg
+
+#C nrl-u02 | usmle | Encefalitis por virus del herpes simple
+V Mujer de 45 años con fiebre, cefalea y conducta extraña desde hace 2 días; percibe olores que nadie más nota. Tuvo una crisis convulsiva. La resonancia muestra hiperintensidad en el lóbulo temporal izquierdo. Líquido cefalorraquídeo: 120 linfocitos/mm³, 300 eritrocitos/mm³, glucosa normal.
+Q ¿Cuál es el paso más importante?
++ Aciclovir intravenoso inmediato, sin esperar la PCR | Sin tratamiento la mortalidad es muy alta, y cada retraso empeora las secuelas.
+- Esperar el resultado de la PCR para tratar | La PCR confirma, pero no debe demorar el fármaco.
+- Valaciclovir oral ambulatorio | No alcanza concentraciones suficientes en el encéfalo.
+- Biopsia del lóbulo temporal | Dejó de ser necesaria con la PCR.
+- Oseltamivir | Es para influenza.
+E Afinidad por el lóbulo temporal: alucinaciones olfatorias, afasia, amnesia. Hay que hidratar, porque el aciclovir cristaliza en los túbulos renales.
+F msd-encefalitis
+
+#C nrl-u03 | usmle | Hipertensión intracraneal idiopática
+V Mujer de 25 años, IMC 36, con cefalea diaria, zumbido pulsátil y oscurecimientos visuales breves al agacharse. Toma isotretinoína por acné. Tiene papiledema bilateral. La resonancia con venografía es normal y la presión de apertura es de 34 cmH2O, con líquido normal.
+Q Además de suspender la isotretinoína y bajar de peso, ¿qué fármaco se indica?
++ Acetazolamida | Inhibe la anhidrasa carbónica del plexo coroideo y reduce la producción de líquido cefalorraquídeo.
+- Prednisona a largo plazo | Causa aumento de peso y rebote de la presión al suspenderla.
+- Manitol oral | No tiene uso crónico en esta enfermedad.
+- Propranolol | Previene la migraña, pero no baja la presión intracraneal.
+- Tetraciclina | Es una de las causas de este cuadro.
+E El riesgo es la pérdida visual permanente: campos visuales seriados, y cirugía si avanza. Causas: tetraciclinas, retinoides, vitamina A.
+F msd-hii

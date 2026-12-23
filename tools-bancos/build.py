@@ -8,6 +8,9 @@
 #   E|id|explicación            O|id|correcta|d1|d2|d3   ("=" = usar la respuesta original)
 #   Q|id|enunciado nuevo        D|id   (dudosa)          K|id   (sin clave)
 #   X|id   (no incluir)         I|id|archivo1.jpg|...    (imágenes de img/)
+#   N|id|nota (reemplaza nota y revisar)                C|id|de dónde sale la respuesta (reemplaza la leyenda)
+# Si un parcial trae total_examen, sale el número real de cada pregunta y qué números faltan.
+# Si una pregunta trae id_anterior, examen.js pasa el avance guardado al id nuevo.
 import sys, os, re, json, base64, hashlib, shutil, html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,14 +36,17 @@ MATERIAS = [
 
 # tipo del banco -> tipo de salida (op = opción única, vf = verdadero/falso, multi = selección múltiple)
 TIPO = {'opción múltiple': 'op', 'verdadero-falso': 'vf', 'selección múltiple': 'multi',
-        'abierta': 'op', 'relacionar columnas': 'op'}
+        'abierta': 'op', 'relacionar columnas': 'op', 'completar': 'op'}
 DUDOSA = {'sin confirmar', 'sin respuesta en el banco', 'tachada por el profesor', 'respuesta de un alumno, sin calificar'}
 CONF_CALIF = 'tu respuesta (calificación final 30/31)'
 CONF_CALIF_NUEVA = 'Es la que marcaste en el examen y coincide con la referencia médica.'
-PARCIAL = {'1': ('p1', 'Parcial 1'), '2': ('p2', 'Parcial 2'), '1 (probable)': ('p1', 'Parcial 1 (probable)'),
+# textos de confianza que no deben decir cómo le fue a Marcos en cada pregunta
+CONF_PUBLICA = {CONF_CALIF: CONF_CALIF_NUEVA,
+                'correcta en tu examen calificado (1/1)': 'Clave confirmada con el examen calificado.'}
+PARCIAL = {'1': ('p1', 'Parcial 1'), '2': ('p2', 'Parcial 2'), '3': ('p3', 'Parcial 3'), '1 (probable)': ('p1', 'Parcial 1 (probable)'),
            'final': ('final', 'Final'), 'Final': ('final', 'Final'),
            'sin identificar': ('sin', 'Parcial sin identificar')}
-TIPOS_EXTRA = ('E', 'O', 'Q', 'D', 'K', 'X', 'I')
+TIPOS_EXTRA = ('E', 'O', 'Q', 'D', 'K', 'X', 'I', 'N', 'C')
 
 
 def leer_json(path):
@@ -67,7 +73,7 @@ def leer_extras(path):
             if len(p) < 2 or not p[1].strip():
                 fail('extras.txt línea %d: falta el id' % n)
             qid = p[1].strip()
-            if tipo in ('E', 'Q'):
+            if tipo in ('E', 'Q', 'N', 'C'):
                 if len(p) < 3 or not '|'.join(p[2:]).strip():
                     fail('extras.txt línea %d: %s necesita texto' % (n, tipo))
                 val = '|'.join(p[2:]).strip()
@@ -107,7 +113,28 @@ def imagen(nombre):
         return 'data:image/jpeg;base64,' + base64.b64encode(f.read()).decode('ascii')
 
 
-def construir(q, e, leyenda, todos_extra):
+def casar(resp, opc):
+    """La opción igual a la respuesta, aunque una traiga punto final y la otra no."""
+    if not isinstance(resp, str) or not opc or resp in opc:
+        return resp
+    iguales = [x for x in opc if x.strip().rstrip('.') == resp.strip().rstrip('.')]
+    return iguales[0] if len(iguales) == 1 else resp
+
+
+def nota_parcial(p):
+    total = p.get('total_examen')
+    if not total:
+        return ''
+    faltan = [str(x) for x in p.get('faltan_del_1_al_%d' % total, [])]
+    if len(p['preguntas']) + len(faltan) != total:
+        fail('parcial %s: %d preguntas y %d faltantes no suman %d' % (p.get('parcial'), len(p['preguntas']), len(faltan), total))
+    if not faltan:
+        return ''
+    lista = faltan[0] if len(faltan) == 1 else ', '.join(faltan[:-1]) + ' y ' + faltan[-1]
+    return 'El examen tenía %d preguntas; %s %s.' % (total, 'no está la' if len(faltan) == 1 else 'no están las', lista)
+
+
+def construir(q, e, leyenda, con_numero):
     """Devuelve el objeto de salida de una pregunta (o None si se excluye con X)."""
     qid = q['id']
     if e.get('X'):
@@ -120,7 +147,7 @@ def construir(q, e, leyenda, todos_extra):
     if not enun:
         fail('%s: sin enunciado (agrega Q)' % qid)
     opc = q.get('opciones')
-    resp = q.get('respuesta')
+    resp = casar(q.get('respuesta'), opc)
     gen = False
     if 'O' in e:
         if kind == 'multi':
@@ -157,17 +184,25 @@ def construir(q, e, leyenda, todos_extra):
                 fail('%s: la respuesta no está entre las opciones (agrega K o corrige)' % qid)
             r = [opc.index(resp)]
     confianza = q.get('confianza')
-    if not confianza:
+    if e.get('C'):
+        conf = e['C']
+    elif not confianza:
         conf = ''
-    elif confianza == CONF_CALIF:
-        conf = CONF_CALIF_NUEVA
+    elif confianza in CONF_PUBLICA:
+        conf = CONF_PUBLICA[confianza]
     else:
         if confianza not in leyenda:
             fail('%s: confianza sin leyenda «%s»' % (qid, confianza))
         conf = leyenda[confianza] or ''
     dud = bool(e.get('D')) or confianza in DUDOSA
-    nota = ' '.join(x.strip() for x in (q.get('nota') or '', q.get('revisar') or '') if x and x.strip())
+    nota = e.get('N') or ' '.join(x.strip() for x in (q.get('nota') or '', q.get('revisar') or '') if x and x.strip())
     out = {'id': qid, 'k': kind, 'q': enun, 'o': list(opc), 'r': r}
+    if con_numero:
+        if not isinstance(q.get('numero'), int):
+            fail('%s: falta el número de la pregunta' % qid)
+        out['num'] = q['numero']
+    if q.get('id_anterior'):
+        out['ant'] = q['id_anterior']
     if q.get('tema'):
         out['t'] = q['tema']
     if dud:
@@ -186,7 +221,7 @@ def construir(q, e, leyenda, todos_extra):
 
 
 # datos personales o de origen que no deben salir al repo público
-PRIVADO = re.compile(r'\b\d{1,2}/3[01]\b|calificaci[oó]n final|blackboard|matr[ií]cula|\bmarcos\b|\bdra?\. [A-ZÁÉÍÓÚ]|@', re.I)
+PRIVADO = re.compile(r'\b\d{1,2}/3[01]\b|calificaci[oó]n final|\b[01]/1\b|sali[oó] (?:bien|mal)\b|blackboard|matr[ií]cula|\bmarcos\b|\bdra?\. [A-ZÁÉÍÓÚ]|@', re.I)
 
 
 def escribir_si_cambia(path, plain):
@@ -203,7 +238,7 @@ def main():
     ext = leer_extras(os.path.join(PRIV, 'extras.txt'))
 
     # 1) cargar bancos
-    materias = []  # (cfg, nombre, [(pid, pname, leyenda, preguntas)])
+    materias = []  # (cfg, nombre, [(pid, pname, leyenda, preguntas, nota, con_numero)])
     vistos = set()
     for cfg in MATERIAS:
         mid, archivos, nombre_def = cfg[0], cfg[1], cfg[2]
@@ -222,7 +257,7 @@ def main():
                         if q['id'] in vistos:
                             fail('id de pregunta repetido: %s' % q['id'])
                         vistos.add(q['id'])
-                    parciales.append((pid, pname, d.get('leyenda_confianza', {}), qs))
+                    parciales.append((pid, pname, d.get('leyenda_confianza', {}), qs, nota_parcial(p), bool(p.get('total_examen'))))
         materias.append((cfg, nombre or nombre_def, parciales))
 
     # 2) extras: cada id debe existir
@@ -236,20 +271,23 @@ def main():
     for cfg, nombre, parciales in materias:
         mid = cfg[0]
         pout = []
-        for pid, pname, leyenda, qs in parciales:
+        for pid, pname, leyenda, qs, nota, con_numero in parciales:
             outq = []
             for q in qs:
-                o = construir(q, ext.get(q['id'], {}), leyenda, None)
+                o = construir(q, ext.get(q['id'], {}), leyenda, con_numero)
                 if o is not None:
                     outq.append(o)
             if not outq:
                 print('  %s · %s: sin preguntas incluidas, se omite' % (mid, pname))
                 continue
-            pout.append((pid, pname, outq, len(qs) - len(outq)))
+            pout.append((pid, pname, outq, len(qs) - len(outq), nota))
         obj = {'v': 1, 'id': mid, 'n': nombre,
-               'parciales': [{'id': pid, 'n': pname, 'nota': '', 'qs': outq} for pid, pname, outq, _ in pout]}
+               'parciales': [{'id': pid, 'n': pname, 'nota': nota, 'qs': outq} for pid, pname, outq, _, nota in pout]}
         plain = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
-        for _, _, outq, _ in pout:
+        for _, pname, outq, _, nota in pout:
+            if PRIVADO.search(nota):
+                avisos += 1
+                print('AVISO: %s, nota del parcial: posible dato privado' % pname)
             for x in outq:
                 for campo in ('q', 'o', 'e', 'n', 'conf', 't'):
                     m = PRIVADO.search(json.dumps(x.get(campo, ''), ensure_ascii=False))
@@ -270,7 +308,7 @@ def main():
     # 5) imprimir conteos (sin preguntas ni claves)
     for mid, nombre, cambio, pout in resumen:
         print('%s (%s): %s' % (mid, nombre, 'actualizado' if cambio else 'sin cambios'))
-        for pid, pname, outq, excl in pout:
+        for pid, pname, outq, excl, _ in pout:
             dud = sum(1 for x in outq if x.get('dud'))
             sin_e = sum(1 for x in outq if 'e' not in x)
             print('  %s: %d preguntas (excluidas %d) · dudosas %d · sin explicación %d de %d' % (

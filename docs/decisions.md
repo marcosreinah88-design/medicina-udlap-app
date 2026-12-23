@@ -59,3 +59,7 @@
 - Ritmo del simulacro según cada examen: ENARM 280 preguntas en 5 h, MIR 210 en 4 h 30 min (+3/−1), USMLE bloques de 20 en 30 min (vigente desde mayo de 2026). ENARM y MIR con 4 opciones, USMLE con 5.
 - Los casos USMLE van en español; dos casos ENARM van en inglés porque el examen trae 30 preguntas en inglés.
 - El contenido médico lo escribió el orquestador; el reviewer (Haiku) marcó como error que el soplo de la CIV aumente con la poscarga, y es correcto: se dejó.
+
+## 23 dic 2026 · Exámenes calificados sin decir cómo le fue
+- La fuente trae qué contestó Marcos y qué salió mal. Al repo solo salen la clave, de dónde sale y por qué las otras opciones no van: registros `N` (nota) y `C` (confianza) de `extras.txt`, y `build.py` se detiene si aparece «0/1», «1/1» o «salió mal».
+- Donde la clave no coincide con la evidencia (betametasona y enterocolitis) se califica con la clave y se explica la diferencia.

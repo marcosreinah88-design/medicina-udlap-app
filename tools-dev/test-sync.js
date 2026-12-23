@@ -157,6 +157,18 @@ function check(name, cond, info) { total++; if (cond) console.log("  ✓ " + nam
     check("A recibe la pregunta nueva de B", JSON.parse(A.ls.getItem("carrera-banco-casos")).r.q2.u === 400);
   }
 
+  console.log("6. Banco de imágenes: contestado en los dos aparatos, gana la respuesta más reciente");
+  {
+    const K = "carrera-banco-imagenes", s = server(), A = device(s, "ghp_misma"), B = device(s, "ghp_misma");
+    A.ls.setItem(K, JSON.stringify({ v: 1, r: { fa: { u: 10, n: 1, ok: 0 } } })); await A.run(true); await B.run(true);
+    A.ls.setItem(K, JSON.stringify({ v: 1, r: { fa: { u: 20, n: 3, ok: 0 }, wpw: { u: 20, n: 1, ok: 1 } } }));
+    B.ls.setItem(K, JSON.stringify({ v: 1, r: { fa: { u: 30, n: 2, ok: 1 }, tv: { u: 25, n: 1, ok: 0 } } }));
+    await A.run(true); await B.run(true); await A.run(true);
+    const a = JSON.parse(A.ls.getItem(K)).r, b = JSON.parse(B.ls.getItem(K)).r;
+    check("la repetida queda completa con la más reciente", a.fa.u === 30 && a.fa.ok === 1 && a.fa.n === 2);
+    check("se juntan las de los dos", !!a.wpw && !!a.tv && !!b.wpw && !!b.tv);
+  }
+
   console.log(`\n${total - fails}/${total} pruebas bien`);
   process.exit(fails ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

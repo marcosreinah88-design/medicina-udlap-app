@@ -202,7 +202,7 @@ Q ¿Cuál es la eficacia de la vacuna?
 E Eficacia = 1 − riesgo relativo.
 F cdc-eficacia-vacuna
 Q ¿A cuántas personas hay que vacunar para evitar un caso en ese año?
-+ 22 | 1 entre la reducción absoluta: 1/0.045 = 22.2.
++ 23 | 1 entre la reducción absoluta: 1/0.045 = 22.2, que se redondea hacia arriba.
 - 90 | Confunde la eficacia con el número necesario.
 - 10 | Es el número de casos entre vacunados.
 - 200 | Usa el riesgo de los vacunados (1/0.005).

@@ -19,3 +19,8 @@
 - 2026-12-23 · Un cambio hecho mientras `sync.js` leía la copia de GitHub se pisaba si el otro aparato había cambiado lo mismo. Ahora se vuelve a juntar justo antes de aplicar. Lección: después de cada `await`, releer lo local antes de escribir.
 - 2026-12-23 · Ligar tarjetas por parecido de palabras falló ~25 % en Farmacología II: la guía no cubre muchos fármacos de su mazo y la tarjeta caía en el subtema más parecido. Lección: tomar una muestra por guía antes de confiar en lo automático; si no cubre su mazo, va en `ESTRICTAS` y se revisa todo.
 - 2026-12-23 · Estudio tenía 54 tarjetas sin sentido («#c0476f => #ef8db5», «rosácea => cara»): `extraer.js` toma como tarjeta cualquier lista de pares, también los colores e íconos de una guía. `banco.js` ya las descarta (`basura`). Lección: al agregar una guía, revisar las tarjetas sin tema antes de publicar.
+- 2026-12-23 · Banco de imágenes: dos viñetas no coincidían con la persona de la foto (edad y sexo). Lección: comparar cada viñeta con la imagen y su pie antes de publicar, no solo el diagnóstico.
+- 2026-12-23 · Una página de `x/` no toma sola el tema elegido en la app: hay que leer `carrera-theme`.
+- 2026-12-23 · `anim.js` desvanece cada tarjeta que aparece dentro de un iframe; el entrenador se redibuja con cada respuesta y parpadeaba. Se anula en `casos.css`. Lección: probar las páginas dentro del hub, no solo sueltas.
+- 2026-12-23 · El modo oscuro elegido con el botón no llegaba a la página de casos (solo seguía al del aparato). Ahora lee `carrera-theme`.
+- 2026-12-23 · `resumeSim` nunca entraba a su `catch`: un simulacro con casos que ya no existen se quedaba sin poder descartarse solo. Corregido.

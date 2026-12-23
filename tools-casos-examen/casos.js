@@ -606,22 +606,21 @@
       var ids = [];
       o.items.forEach(function (x) { if (ids.indexOf(x[0]) < 0) ids.push(x[0]); });
       return loadMany(ids).then(function () {
-        var groups = [], last = "";
+        var groups = [], last = "", perdido = false;
         o.items.forEach(function (x) {
           var c = null, q = null;
           (DATA[x[0]] ? DATA[x[0]].casos : []).forEach(function (cc) { if (cc.id === x[1]) c = cc; });
           if (c) c.qs.forEach(function (qq) { if (qq.id === x[2]) q = qq; });
-          if (!c || !q) throw new Error("saved");
+          if (!c || !q) perdido = true;
+          if (perdido) return;
           var key = x[0] + "|" + x[1];
           if (key !== last) { groups.push({ c: c, qs: [] }); last = key; }
           groups[groups.length - 1].qs.push(q);
         });
+        if (perdido) { dropSim(); return { msg: "No pude recuperar el simulacro: los casos cambiaron. Empieza uno nuevo." }; }
         return { kind: "sim", title: o.title, exam: o.exam, pace: o.pace, groups: groups, startAt: o.startAt, endAt: o.endAt, saved: o };
       });
-    }, resumeSim).catch(function (e) {
-      if (e && e.message === "saved") { dropSim(); return { msg: "No pude recuperar el simulacro: los casos cambiaron. Empieza uno nuevo." }; }
-      throw e;
-    });
+    }, resumeSim);
   }
   function pausar() {
     if (!S || S.kind !== "sim" || S.fin || S.pausa) return;
@@ -1251,8 +1250,8 @@
     });
     var pasos = [];
     if (rep.length) pasos.push({ t: "Repasar lo que fallaste", hecho: !faltR.length, pinta: function (li) {
-      li.appendChild(el("p", "cx-hint", rep.length + " preguntas para hoy. Faltan " + faltR.length + "."));
-      if (faltR.length) li.appendChild(btn("cx-btn p", "Repasar (faltan)", function () {
+      li.appendChild(el("p", "cx-hint", rep.length + (rep.length === 1 ? " pregunta para hoy. " : " preguntas para hoy. ") + "Por contestar: " + faltR.length + "."));
+      if (faltR.length) li.appendChild(btn("cx-btn p", "Repasar", function () {
         practicarIds(faltR, "Plan de hoy · Repaso", "Ya repasaste lo de hoy.");
       }));
     } });
@@ -1273,8 +1272,8 @@
         }
         tops.forEach(function (t, i) {
           var box = el("div", "cx-tm-item");
-          box.appendChild(el("p", "", t.g[2] || "Tema"));
-          box.appendChild(el("p", "cx-hint", espName(t.esp) + " · falló " + t.n + (t.n === 1 ? " pregunta" : " preguntas")));
+          box.appendChild(el("p", "", (t.g[5] ? t.g[5] + " · " : "") + t.g[2]));
+          box.appendChild(el("p", "cx-hint", espName(t.esp) + " · fallaste " + t.n + (t.n === 1 ? " pregunta" : " preguntas")));
           var row = el("div", "cx-row");
           if (HUB.emb) {
             row.appendChild(btn("cx-btn", "Leer la guía", function () {
@@ -1514,6 +1513,15 @@
   }
 
   /* ---------- arranque ---------- */
+  /* modo claro u oscuro elegido en la app (el botón guarda carrera-theme); sin elección, el del aparato */
+  function tema() {
+    var v = null;
+    try { v = localStorage.getItem("carrera-theme"); } catch (e) {}
+    if (v === "dark" || v === "light") document.documentElement.setAttribute("data-theme", v);
+  }
+  tema();
+  window.addEventListener("storage", function (e) { if (e.key === "carrera-theme") tema(); });
+
   function boot() {
     UI.err = "";
     if (!root) {

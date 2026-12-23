@@ -203,3 +203,6 @@ html.reduce-motion .cx *, html.reduce-motion .cx *::before, html.reduce-motion .
   .cx-btn, .cx-chip, .cx-link { white-space: normal; }
   .cx-row .cx-btn { flex: 1 1 100%; }
 }
+
+/* Dentro de la app, anim.js desvanece cada tarjeta que aparece. Aquí la pantalla se redibuja con cada respuesta y parpadeaba: se queda quieta. */
+.cx .an-ir.an-ir.an-ir { opacity: 1 !important; transform: none !important; transition: none !important; }

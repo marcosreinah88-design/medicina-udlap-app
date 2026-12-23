@@ -59,7 +59,7 @@ const idsPreg = new Set();
     if (!c.v) err(where + ": falta viñeta");
     if (c.g !== undefined) {
       conGuia++;
-      if (!Array.isArray(c.g) || c.g.length !== 5 || !c.g[2]) err(where + ": g debe ser [página, llave, título, tarjetas, preguntas]");
+      if (!Array.isArray(c.g) || c.g.length !== 6 || !c.g[2]) err(where + ": g debe ser [página, llave, subtema, tarjetas, preguntas, tema]");
       else if (!guias.has(c.g[0] + "|" + c.g[1])) err(where + ": la guía no existe en subtemas.json (" + c.g[0] + " · " + c.g[1] + ")");
     }
     if (!Array.isArray(c.qs) || c.qs.length < 1 || c.qs.length > 3) { err(where + ": debe tener de 1 a 3 preguntas"); return; }

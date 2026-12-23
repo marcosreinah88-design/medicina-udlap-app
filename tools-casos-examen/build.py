@@ -22,7 +22,7 @@ Formato del .txt (una línea por campo; vacías y las que empiezan con // se ign
 
 fuentes.json = {"clave": {"t": "Título, año", "u": "https://..."}}
 guias.tsv    = id del caso <TAB> página de site/ <TAB> llave del subtema (de site/subtemas.json). Con eso cada caso
-               lleva g = [página, llave, título, tarjetas, preguntas] y el plan de hoy manda a la guía y a su práctica.
+               lleva g = [página, llave, subtema, tarjetas, preguntas, tema] y el plan de hoy manda a la guía y a su práctica.
 """
 import json
 import os
@@ -65,7 +65,7 @@ def leer_fuentes(ruta):
 
 
 def leer_guias(ruta):
-    """guias.tsv → {id de caso: [página, llave, título, tarjetas, preguntas]}, con los conteos de site/ligas/."""
+    """guias.tsv → {id de caso: [página, llave, subtema, tarjetas, preguntas, tema]}, con los conteos de site/ligas/."""
     if not os.path.exists(ruta):
         return {}
     with open(os.path.join(SITE, "subtemas.json"), encoding="utf-8") as f:
@@ -93,7 +93,8 @@ def leer_guias(ruta):
             if cid in guias:
                 fail(ruta, n, "caso repetido: %s" % cid)
             liga = ligas.get(alias.get(pag, pag), {}).get(llave, {})
-            guias[cid] = [pag, llave, titulos[(pag, llave)][0], len(liga.get("c", [])), len(liga.get("q", []))]
+            sub, tema = titulos[(pag, llave)]
+            guias[cid] = [pag, llave, sub, len(liga.get("c", [])), len(liga.get("q", [])), tema]
     return guias
 
 

@@ -1,0 +1,193 @@
+@id histologia
+@n Histología y frotis
+
+#P hodgkin | mir | Linfoma de Hodgkin clásico
+V Hombre de 24 años con un ganglio cervical firme e indoloro, sudores nocturnos y pérdida de peso. Se muestra la biopsia del ganglio.
+Q ¿Qué inmunofenotipo tienen las células señaladas en la forma clásica?
++ CD15 y CD30 positivos | Es el patrón típico de la célula de Reed-Sternberg en el linfoma de Hodgkin clásico; CD45 suele ser negativo.
+- CD20 y CD45 positivos, CD15 y CD30 negativos | Corresponde a la forma con predominio linfocítico nodular.
+- CD5 y CD23 positivos | Es el fenotipo de la leucemia linfocítica crónica.
+- CD10 y TdT positivos | Orienta a linfoma o leucemia linfoblástica.
+I Células muy grandes, con núcleo doble o lobulado y nucléolos evidentes (flechas), entre linfocitos pequeños.
+E Reed-Sternberg: «ojos de búho» en un fondo inflamatorio. El tumor se extiende de un grupo ganglionar al vecino y es muy curable.
+F msd-hodgkin, sp-reed
+
+#P celiaca | mir | Enfermedad celíaca
+V Mujer de 33 años con diarrea crónica, distensión y anemia ferropénica que no responde al hierro oral. Se muestra la biopsia de duodeno.
+Q ¿Qué prueba serológica apoya el diagnóstico?
++ Anticuerpos IgA contra transglutaminasa tisular, con IgA total | Es la prueba inicial recomendada. Se mide la IgA total porque su deficiencia da falsos negativos.
+- Anticuerpos anti-Saccharomyces cerevisiae | Se han relacionado con enfermedad de Crohn.
+- Anticuerpos antimitocondriales | Son de la colangitis biliar primaria.
+- Anticuerpos contra células parietales | Son de la gastritis autoinmune, que causa falta de vitamina B12.
+I Vellosidades casi ausentes (flechas negras), muchos linfocitos dentro del epitelio (flechas rojas) y criptas alargadas (flechas amarillas).
+E Tres hallazgos: atrofia de vellosidades, hiperplasia de criptas y linfocitos intraepiteliales. No son exclusivos: por eso se necesita la serología, y tomar las muestras mientras come gluten.
+F msd-celiaca, esscd-2025
+
+#P tiroides-papilar | mir | Carcinoma papilar de tiroides
+V Mujer de 37 años con un nódulo tiroideo sólido de 2 cm. Se muestra la pieza quirúrgica.
+Q ¿Por qué vía se disemina con mayor frecuencia este tumor?
++ Linfática, a los ganglios del cuello | Es lo característico del carcinoma papilar. Aun así, el pronóstico suele ser excelente.
+- Hemática, a hueso y pulmón | Es lo típico del carcinoma folicular.
+- Por contigüidad, con compresión de la vía aérea en semanas | Es el comportamiento del carcinoma anaplásico, en ancianos.
+- Siembra pleural | No es una vía propia de este tumor.
+I Núcleos grandes, encimados y de aspecto vacío, con la cromatina hacia el borde (flecha): «ojos de Anita la huerfanita».
+E Papilar: el más frecuente, núcleos claros, hendiduras y cuerpos de psamoma; mutación BRAF V600E común. Medular: calcitonina y amiloide.
+F msd-tiroides, sp-papilar-tiroides
+
+#P semilunas | usmle | Glomerulonefritis rápidamente progresiva
+V Hombre de 66 años cuya creatinina subió de 1.0 a 5.8 mg/dL en tres semanas, con hematuria y cilindros eritrocitarios. La inmunofluorescencia casi no muestra depósitos.
+Q ¿Qué anticuerpo es más probable encontrar?
++ Anticuerpos contra el citoplasma de los neutrófilos | El patrón pauciinmune (sin depósitos) con semilunas es el de las vasculitis ANCA: contra mieloperoxidasa o proteinasa 3.
+- Anticuerpos contra la membrana basal glomerular | Darían IgG lineal en la inmunofluorescencia.
+- Anticuerpos contra ADN de doble cadena | La nefritis lúpica muestra depósitos granulares abundantes.
+- Antiestreptolisina O | La posinfecciosa tiene depósitos granulares y complemento bajo.
+- Anticuerpos contra el receptor de fosfolipasa A2 | Son de la nefropatía membranosa, que da síndrome nefrótico.
+I Las células que ocupan el espacio de Bowman rodean y comprimen el ovillo capilar (flecha): es una semiluna.
+E Semiluna es urgencia: el riñón se pierde en semanas. La inmunofluorescencia separa tres grupos: lineal, granular y pauciinmune.
+F msd-gnrp
+
+#P promielocitica | usmle | Leucemia promielocítica aguda
+V Mujer de 38 años con moretones, sangrado de encías, plaquetas de 18 000 y fibrinógeno bajo. Se muestra el frotis.
+Q ¿Qué tratamiento se debe iniciar ante la sola sospecha?
++ Ácido holotransretinoico | Hace madurar a los promielocitos y corrige la coagulopatía. Se da sin esperar la confirmación genética porque la mortalidad temprana es por hemorragia.
+- Imatinib | Es para la leucemia mieloide crónica con BCR-ABL.
+- Rituximab | Se dirige a CD20, de linfocitos B.
+- Heparina a dosis plena | Con trombocitopenia grave y sangrado es peligrosa. No trata la causa.
+- Hidroxiurea sola | Baja la cuenta de leucocitos, pero no revierte la coagulopatía ni induce remisión.
+I Promielocitos grandes, llenos de gránulos y con múltiples bastones de Auer en forma de agujas dentro del citoplasma.
+E Bastones de Auer en haces más coagulación intravascular: leucemia promielocítica, t(15;17), PML-RARA. Con ácido retinoico y trióxido de arsénico es de las más curables.
+F msd-lma
+
+#P malaria | enarm | Paludismo por Plasmodium falciparum
+V Hombre de 29 años que regresó hace diez días de Mozambique. Tiene fiebre, ictericia y somnolencia. Parasitemia de 12 %.
+Q ¿Cuál es el tratamiento de elección?
++ Artesunato intravenoso | Es paludismo grave (alteración de la conciencia y parasitemia alta). Reduce la mortalidad frente a la quinina.
+- Cloroquina oral | P. falciparum es resistente en casi toda África, y la vía oral no es adecuada en enfermedad grave.
+- Primaquina sola | Elimina hipnozoítos de P. vivax y P. ovale, y gametocitos. No trata el cuadro grave.
+- Doxiciclina oral sola | Actúa lento; se usa como complemento o profilaxis.
+I Formas alargadas y curvas, en plátano, junto a los eritrocitos: son gametocitos de Plasmodium falciparum.
+E Gametocito en plátano: P. falciparum, el que más mata. Fiebre después de viajar a zona palúdica obliga a frotis y gota gruesa el mismo día.
+F msd-malaria, cdc-malaria
+
+#P drepanocitos | usmle | Enfermedad de células falciformes
+V Niño de 6 años con crisis de dolor óseo repetidas. El ultrasonido muestra un bazo muy pequeño.
+Q ¿Qué cambio molecular causa la enfermedad?
++ Sustitución de ácido glutámico por valina en la beta globina | La hemoglobina S se polimeriza al desoxigenarse y deforma el eritrocito.
+- Sustitución de ácido glutámico por lisina en la beta globina | Produce hemoglobina C, con un cuadro más leve.
+- Deleción de genes de la alfa globina | Causa alfa talasemia.
+- Defecto de espectrina o ankirina | Causa esferocitosis hereditaria.
+- Deficiencia de glucosa-6-fosfato deshidrogenasa | Causa hemólisis por estrés oxidativo, con cuerpos de Heinz.
+I Eritrocito alargado con extremos en punta, en forma de hoz (flecha), entre otros de forma normal.
+E El bazo se infarta en la infancia: hay riesgo de sepsis por encapsulados. Vacunas, penicilina profiláctica e hidroxiurea, que aumenta la hemoglobina fetal.
+F msd-falciforme
+
+#P esquistocitos | enarm | Púrpura trombocitopénica trombótica
+V Mujer de 39 años con confusión, fiebre, hemoglobina de 7.9 g/dL, plaquetas de 11 000, LDH elevada y Coombs directo negativo. TP y TTP normales.
+Q ¿Cuál es el tratamiento urgente?
++ Recambio plasmático y corticoides | Repone la enzima ADAMTS13 y quita los anticuerpos en su contra. Sin tratamiento la mortalidad es muy alta. No se espera el resultado de la enzima.
+- Transfusión de plaquetas de rutina | Puede favorecer más trombosis; se reserva para sangrado que amenaza la vida.
+- Inmunoglobulina intravenosa sola | Es para la trombocitopenia inmunitaria, que no tiene hemólisis ni esquistocitos.
+- Esplenectomía urgente | No es el tratamiento inicial.
+I Eritrocitos fragmentados, en casco y en triángulo (esquistocitos), y casi no se ven plaquetas.
+E Hemólisis con esquistocitos, Coombs negativo y plaquetas bajas: microangiopatía trombótica. TP y TTP normales la separan de la coagulación intravascular.
+F msd-ptt, isth-ptt
+
+#P amiloide | mir | Amiloidosis renal
+V Hombre de 68 años con síndrome nefrótico, hepatomegalia y lengua grande. Se muestra la biopsia renal con rojo Congo bajo luz polarizada.
+Q ¿Qué estudio ayuda a encontrar la causa más probable?
++ Cadenas ligeras libres e inmunofijación en suero y orina | El cuadro sugiere amiloidosis de cadenas ligeras (AL), por una clona de células plasmáticas.
+- Anticuerpos antinucleares | Buscan lupus, que no da depósitos con birrefringencia verde.
+- Hemoglobina glucosilada | La diabetes causa nódulos que no se tiñen con rojo Congo.
+- Complemento C3 y C4 | Orientan en glomerulonefritis por inmunocomplejos.
+I Depósitos en el glomérulo que brillan en verde y amarillo con luz polarizada.
+E Rojo Congo con birrefringencia verde manzana es amiloide. Lengua grande y púrpura alrededor de los ojos orientan a AL. La AA acompaña a la inflamación crónica.
+F msd-amiloidosis
+
+#P anillo-de-sello | mir | Carcinoma con células en anillo de sello
+V Mujer de 41 años con un tumor del aparato digestivo. La imagen muestra el tipo de célula encontrado en la biopsia.
+Q Cuando este tipo de tumor aparece en el estómago, es difuso y hay varios casos en la familia, ¿qué gen se debe estudiar?
++ CDH1 | Codifica la cadherina E, que mantiene unidas a las células. Su mutación germinal causa cáncer gástrico difuso hereditario y aumenta el riesgo de cáncer lobulillar de mama.
+- APC | Su mutación causa poliposis adenomatosa familiar.
+- MLH1 | Pertenece al síndrome de Lynch, más ligado a cáncer de colon y endometrio.
+- RET | Se relaciona con neoplasia endocrina múltiple tipo 2.
+I Células sueltas con una vacuola de mucina que empuja el núcleo hacia la orilla (flecha), como un anillo de sello.
+E En el estómago infiltra la pared (linitis plástica) y puede dar metástasis al ovario: tumor de Krukenberg. La imagen es de un tumor de la ampolla de Vater; la célula es la misma.
+F msd-estomago, gr-cdh1
+
+#P rouleaux | enarm | Mieloma múltiple
+V Hombre de 69 años con dolor lumbar de tres meses, anemia normocítica, creatinina de 2.1 mg/dL y calcio de 11.6 mg/dL.
+Q ¿Qué estudio orienta al diagnóstico?
++ Electroforesis de proteínas con inmunofijación | Busca la proteína monoclonal. Se completa con cadenas ligeras libres, médula ósea e imagen.
+- Hierro sérico y ferritina | La anemia es normocítica y el cuadro tiene falla renal e hipercalcemia.
+- Gammagrafía ósea | Es poco sensible porque las lesiones son líticas. Se prefiere tomografía de baja dosis, PET o resonancia.
+- Prueba de Coombs | Busca hemólisis inmunitaria, que daría aglutinación irregular y no pilas.
+I Eritrocitos encimados como pilas de monedas: fenómeno de rouleaux.
+E El rouleaux aparece cuando hay muchas proteínas en el plasma; también en inflamación. Con «CRAB» (calcio, riñón, anemia y hueso) hay que descartar mieloma.
+F msd-mieloma
+
+#P granuloma-caseoso | usmle | Granuloma con necrosis caseosa
+V Hombre de 43 años con artritis reumatoide que empieza un biológico. Cuatro meses después tiene ronquera, fiebre y pérdida de peso. Se muestra la biopsia de laringe.
+Q ¿El bloqueo de qué citocina explica la reactivación?
++ Factor de necrosis tumoral alfa | Mantiene íntegro el granuloma. Al bloquearlo, los bacilos contenidos escapan. Por eso se busca tuberculosis latente antes de iniciar estos fármacos.
+- Interleucina 4 | Promueve la respuesta de tipo Th2 y la producción de IgE.
+- Interleucina 5 | Activa eosinófilos. Su bloqueo se usa en asma.
+- Interleucina 17 | Su bloqueo favorece sobre todo candidiasis mucocutánea.
+- Interleucina 10 | Frena la respuesta inmunitaria. Perderla no rompe el granuloma.
+I Centro rosado, homogéneo y sin núcleos (necrosis caseosa, flecha), rodeado por células epitelioides y linfocitos.
+E Necrosis caseosa: tuberculosis primero, luego hongos. Hay que pedir tinción para bacilos, cultivo y prueba molecular. Sin necrosis: sarcoidosis, Crohn, cuerpo extraño.
+F nom-006-tb, msd-tb-extra
+
+#P hipersegmentados | mir | Deficiencia de vitamina B12
+V Hombre de 64 años con hormigueo en los pies, marcha inestable y VCM de 118 fL. Se le operó del estómago hace diez años.
+Q ¿Qué resultado distingue esta deficiencia de la de folato?
++ Ácido metilmalónico elevado | La vitamina B12 se necesita para metabolizarlo. En la falta de folato es normal. La homocisteína sube en las dos.
+- Homocisteína elevada | Aumenta en ambas, así que no las separa.
+- Reticulocitos bajos | Es propio de cualquier eritropoyesis ineficaz.
+- LDH elevada | Refleja la destrucción en la médula en las dos.
+I Neutrófilo con núcleo de muchos lóbulos (flecha roja) y eritrocitos grandes y ovalados.
+E Seis lóbulos, o más de 5 % de neutrófilos con cinco, es hipersegmentación. Dar solo folato corrige la anemia, pero deja avanzar el daño neurológico.
+F msd-megaloblastica, msd-b12
+
+#P sombras-de-gumprecht | enarm | Leucemia linfocítica crónica
+V Mujer de 71 años sin síntomas. En un estudio de rutina tiene 48 000 leucocitos con 85 % de linfocitos de aspecto maduro. Hay ganglios pequeños en el cuello.
+Q ¿Qué estudio confirma el diagnóstico?
++ Citometría de flujo en sangre periférica | Demuestra la clona de linfocitos B con CD5, CD19 y CD23. No hace falta médula ósea para el diagnóstico.
+- Biopsia de médula ósea | No es necesaria para confirmar en la mayoría de los casos.
+- Búsqueda de BCR-ABL | Es para la leucemia mieloide crónica, con predominio de granulocitos.
+- Serología para virus de Epstein-Barr | La mononucleosis da linfocitos atípicos en jóvenes con fiebre y faringitis.
+I Manchas rosadas sin forma definida (flechas): linfocitos frágiles que se rompieron al hacer el frotis, llamados sombras de Gumprecht.
+E Es la leucemia más frecuente en adultos de países occidentales. En etapa temprana y sin síntomas se vigila. Puede complicarse con hemólisis autoinmune e infecciones.
+F msd-llc
+
+#P nodulos-diabeticos | mir | Nefropatía diabética
+V Mujer de 60 años con diabetes desde hace 18 años, retinopatía y proteinuria de 4 g al día. Se muestra un glomérulo con tinción PAS.
+Q ¿Cuál es la manifestación más temprana detectable en la clínica?
++ Albuminuria moderadamente elevada | Entre 30 y 300 mg/g. Aparece años antes de la caída de la filtración y se busca cada año.
+- Hematuria macroscópica | No es típica; obliga a buscar otra causa.
+- Creatinina mayor de 2 mg/dL | Es un dato tardío.
+- Hipocomplementemia | Orienta a lupus, posinfecciosa o membranoproliferativa.
+I Nódulos rosados y redondos en el mesangio (flechas): lesión de Kimmelstiel-Wilson.
+E Frenan la progresión: control de glucosa y presión, IECA o ARA II, inhibidor de SGLT2 y, en tipo 2, finerenona o análogo de GLP-1. La amiloidosis también da nódulos, pero es positiva a rojo Congo.
+F msd-nefdiab, pronam-erc
+
+#P mola | enarm | Mola hidatiforme
+V Mujer de 19 años con 11 semanas de amenorrea y sangrado. El útero mide como de 16 semanas y la hCG es de 210 000 UI/L. Se hizo aspiración y se muestra el tejido.
+Q ¿Cuál es el seguimiento correcto?
++ hCG seriada hasta que sea negativa, con anticoncepción | Detecta la neoplasia trofoblástica gestacional: la hCG se estanca o sube. Un embarazo nuevo confundiría la vigilancia.
+- Histerectomía a todas las pacientes | Solo se ofrece a quien ya no desea embarazos. No evita el seguimiento.
+- Metotrexato profiláctico a todas | No se da de rutina; se usa si hay neoplasia trofoblástica.
+- Ultrasonido anual sin medir hCG | La hCG es el marcador más sensible de enfermedad persistente.
+I Vellosidades grandes con el estroma edematoso (flecha negra) y exceso de trofoblasto alrededor (flecha roja).
+E Completa: 46,XX, todo el ADN paterno, sin feto. Parcial: triploide, puede haber partes fetales. La completa tiene más riesgo de volverse maligna.
+F msd-ett
+
+#P urato | enarm | Gota
+V Hombre de 60 años con nódulos indurados y ataques repetidos de dolor en el primer dedo del pie. Se muestra el material de un nódulo con luz polarizada y compensador.
+Q ¿De qué son los cristales?
++ Urato monosódico | Son agujas con birrefringencia negativa: amarillas cuando están paralelas al eje del compensador y azules si están perpendiculares.
+- Pirofosfato de calcio | Son romboides, con birrefringencia débilmente positiva.
+- Hidroxiapatita | Son tan pequeños que no se ven con luz polarizada común.
+- Colesterol | Son placas grandes con una esquina recortada.
+I Muchos cristales en forma de aguja, unos azules y otros rojizos según su orientación.
+E Ataque agudo: antiinflamatorio, colchicina o corticoide. El alopurinol baja el urato a largo plazo; con tofos está indicado y se titula hasta menos de 6 mg/dL.
+F msd-gota, acr-gota-2020

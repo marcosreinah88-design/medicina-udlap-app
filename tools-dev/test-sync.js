@@ -169,6 +169,18 @@ function check(name, cond, info) { total++; if (cond) console.log("  ✓ " + nam
     check("se juntan las de los dos", !!a.wpw && !!a.tv && !!b.wpw && !!b.tv);
   }
 
+  console.log("7. Algoritmos: rutas recorridas en los dos aparatos, gana la más reciente");
+  {
+    const K = "carrera-algoritmos", s = server(), A = device(s, "ghp_misma"), B = device(s, "ghp_misma");
+    A.ls.setItem(K, JSON.stringify({ v: 1, r: { "car-tep/1": { u: 10, n: 1, ok: 0 } }, m: {} })); await A.run(true); await B.run(true);
+    A.ls.setItem(K, JSON.stringify({ v: 1, r: { "car-tep/1": { u: 20, n: 2, ok: 0 }, "car-tep/2": { u: 20, n: 1, ok: 1 } }, m: { "car-tep": { u: 21, p: 70 } } }));
+    B.ls.setItem(K, JSON.stringify({ v: 1, r: { "car-tep/1": { u: 30, n: 2, ok: 1 }, "gin-hta/1": { u: 25, n: 1, ok: 0 } }, m: { "gin-hta": { u: 22, p: 90 } } }));
+    await A.run(true); await B.run(true); await A.run(true);
+    const a = JSON.parse(A.ls.getItem(K)), b = JSON.parse(B.ls.getItem(K));
+    check("la ruta repetida queda con la más reciente", a.r["car-tep/1"].u === 30 && b.r["car-tep/1"].ok === 1);
+    check("se juntan las rutas y los mapas de los dos", [a, b].every((x) => x.r["car-tep/2"] && x.r["gin-hta/1"] && x.m["car-tep"] && x.m["gin-hta"]));
+  }
+
   console.log(`\n${total - fails}/${total} pruebas bien`);
   process.exit(fails ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

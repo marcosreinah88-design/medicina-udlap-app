@@ -116,3 +116,9 @@
 - [x] Tarjetas abre con «qué estudiar hoy» y un botón; las materias van en mosaico por semestre, cada una con su dibujo. Examen, Contador y Notas muestran solo lo principal; los ajustes van plegados.
 - [x] Estadísticas, depuradas y repetidas pasan a «Más». El entrenador abre con el plan y muestra solo el paso que sigue.
 - [ ] Marcos revisa cómo se ve.
+
+## 23 dic 2026 · Algoritmos
+- [x] `tools-algoritmos/` → `site/algoritmos.js`: 25 algoritmos y 138 rutas en 10 especialidades, con porqué, corte exacto y fuente en cada paso, y notas de ENARM, MIR y USMLE.
+- [x] Conectado a portada, guías, «Plan para hoy», entrenador, Mi progreso y sincronización. Prueba en cada PR.
+- [ ] Marcos revisa cómo se ve y qué algoritmos faltan.
+- [ ] La revisión médica la hicieron agentes; falta la de un médico.

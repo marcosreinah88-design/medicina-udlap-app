@@ -1,0 +1,316 @@
+@e gineco | Ginecología y Obstetricia
+
+@a gin-hta | Hipertensión en el embarazo
+@f gpc-preeclampsia, aafp-preeclampsia-2016, aafp-hta-emb-2024
+@g s6/obstetricia/index.html | trastornos hipertensivos y preeclampsia › manejo
+@g s6/obstetricia/index.html | trastornos hipertensivos y preeclampsia › datos de severidad
+@g s6/obstetricia/index.html | trastornos hipertensivos y preeclampsia › clasificacion
+@x ENARM | GPC IMSS-020: ácido acetilsalicílico 100 mg antes de la semana 16 en mujeres de riesgo.
+@x MIR | El tratamiento definitivo es terminar el embarazo: 37 semanas sin gravedad, 34 con gravedad.
+@x USMLE | Con datos de gravedad, la proteinuria ya no es necesaria para el diagnóstico.
+D eg | Semanas de gestación | TA de 140/90 o más, confirmada. ¿Cuándo apareció?
+W La preeclampsia nace en la placenta: antes de la semana 20 casi siempre es hipertensión previa.
+K 140/90 mmHg o más en dos tomas separadas por 4 h. Corte: 20 semanas.
+> antes | Antes de la semana 20 | cron
+> desp | Después de la semana 20 | grave
+A cron | Hipertensión crónica: metildopa, labetalol o nifedipino | ¿Qué haces?
+- Losartán | Los ARA II y los IECA dañan el riñón fetal.
+- Sulfato de magnesio | No hay preeclampsia.
+W Se protege a la madre con fármacos seguros y se previene la preeclampsia sobreagregada.
+K Ácido acetilsalicílico en dosis baja desde la semana 12 y antes de la 16.
+D grave | ¿Datos de gravedad? | ¿Hay algún dato de gravedad?
+W La gravedad cambia la conducta en minutos, haya o no proteinuria.
+K 160/110 o más, plaquetas menores de 100 000, creatinina mayor de 1.1, transaminasas al doble, cefalea o fosfenos, edema pulmonar o dolor en epigastrio.
+> si | Sí | mg
+> no | No | prot
+D prot | Proteinuria | ¿Tiene proteinuria?
+W Separa la hipertensión gestacional de la preeclampsia.
+K 300 mg en 24 h o más, o proteína/creatinina de 0.3 o más.
+> no | No | gest
+> si | Sí | sing
+A gest | Hipertensión gestacional: vigilar y nacimiento a las 37 | ¿Qué haces?
+- Cesárea inmediata | Sin gravedad se espera al término.
+- Alta sin seguimiento | Puede evolucionar a preeclampsia.
+W Una parte importante progresa a preeclampsia: por eso se vigila cada semana.
+K Presión, proteínas, plaquetas y enzimas hepáticas; nacimiento a las 37 semanas.
+A sing | Preeclampsia sin gravedad: vigilar y nacimiento a las 37 | ¿Qué haces?
+- Esperar hasta la semana 40 | Desde la 37, seguir aumenta el riesgo materno.
+- Interrumpir a cualquier edad gestacional | Expone al bebé a un parto prematuro sin necesidad.
+W Antes de las 37 el bebé gana madurez; después, el riesgo de la madre pesa más.
+K Laboratorio semanal, vigilancia fetal y nacimiento a las 37 semanas.
+A mg | Sulfato de magnesio y antihipertensivo | ¿Qué das primero?
+- Diazepam y reposo | El magnesio previene mejor la convulsión.
+- Furosemida | El volumen intravascular ya es bajo.
+W El magnesio previene la eclampsia; el antihipertensivo, la hemorragia cerebral.
+K Magnesio 4-6 g IV en 15-20 min y luego 1-2 g/h. Labetalol, hidralazina o nifedipino en 30-60 min si hay 160/110 o más.
+> edad
+D edad | ¿Cuándo nace? | Ya está estable. ¿Cuántas semanas tiene y cómo sigue?
+W La placenta es la causa: solo el nacimiento la quita.
+K Corte: 34 semanas.
+> nac | 34 o más, o inestable | parto
+> esp | Menos de 34 y estable | cort
+A parto | Interrumpir el embarazo tras estabilizar | ¿Qué sigue?
+- Esperar a la semana 37 | Con gravedad el límite es la 34.
+- Cesárea sin estabilizar | Primero se controla la presión y se inicia el magnesio.
+W Con gravedad, seguir después de la 34 pone en riesgo a la madre.
+K La vía depende de la obstetricia. Magnesio hasta 24 h después del parto.
+A cort | Corticoide y manejo expectante hospitalizada | ¿Qué sigue?
+- Alta con reposo | La preeclampsia grave se vigila siempre en el hospital.
+- Llegar a la semana 37 | El límite con gravedad es la 34.
+W Ganar días mejora el pulmón fetal, solo si la madre está estable.
+K Betametasona 12 mg IM cada 24 h, 2 dosis. Eclampsia, HELLP, desprendimiento o edema pulmonar: nacimiento sin esperar.
+R 1 | Hipertensión crónica | Mujer de 36 años con 11 semanas de gestación. TA 148/94 mmHg en dos visitas.
+. eg antes | 11 semanas; su TA era de 146/92 antes del embarazo.
+R 2 | Hipertensión gestacional | Mujer de 27 años con 32 semanas. TA 144/92 mmHg.
+. eg desp | Sus cifras eran normales hasta la semana 28.
+. grave no | Sin síntomas; plaquetas de 230 000 y creatinina de 0.6.
+. prot no | Proteína/creatinina de 0.12.
+R 3 | Preeclampsia sin gravedad | Primigesta de 19 años con 35 semanas. TA 150/96 mmHg.
+. eg desp | Cifras normales en el primer trimestre.
+. grave no | Sin cefalea ni fosfenos; laboratorio normal.
+. prot si | Proteinuria de 620 mg en 24 h.
+R 4 | Preeclampsia grave a las 36 semanas | Mujer de 38 años con cefalea y fosfenos. TA 172/112 mmHg.
+. eg desp | 36 semanas.
+. grave si | Creatinina de 1.3 mg/dL.
+. edad nac | 36 semanas; TA 148/94 tras labetalol.
+R 5 | Preeclampsia grave a las 29 semanas | Mujer de 31 años. TA 166/110 mmHg en el control prenatal.
+. eg desp | 29 semanas.
+. grave si | Cifras graves confirmadas; plaquetas de 140 000.
+. edad esp | 29 semanas; asintomática, TA 146/92 y bebé con buena vigilancia.
+
+@a gin-hpp | Hemorragia posparto
+@f oms-hpp-2025, aafp-hpp-2023, sutura-hpp
+@x ENARM | Atonía, la causa más frecuente: masaje y oxitocina.
+@x MIR | Carboprost no en asma; metilergonovina no en hipertensión.
+@x USMLE | ACOG define desde 1000 mL; la OMS 2025 pide actuar desde 500 mL medidos.
+D causa | Las 4 T | Pérdida de 500 mL o más y equipo activado. ¿Cuál es la causa?
+W Todo a la vez: masaje, oxitocina, ácido tranexámico, líquidos y buscar la causa.
+K OMS 2025: actuar con 500 mL o más, o 300 mL con signos vitales alterados. Ácido tranexámico 1 g IV en 10 min dentro de las 3 h.
+> tono | Útero blando, arriba del ombligo | masaje
+> trauma | Útero firme con sangrado rojo continuo | suturar
+> tejido | Placenta incompleta | extraer
+> inv | No se palpa el fondo; masa en la vagina | reponer
+A suturar | Revisar el canal y suturar | ¿Qué haces?
+- Más oxitocina | El útero ya está contraído.
+- Balón intrauterino | No detiene un desgarro del cuello o la vagina.
+W Con útero firme, el sangrado viene de un desgarro.
+K Revisar cuello, vagina y periné con buena luz. Un hematoma que crece se drena.
+A extraer | Revisión y extracción manual con anestesia | ¿Qué haces?
+- Tirar con fuerza del cordón | Puede romperlo o invertir el útero.
+- Esperar 2 h más | Sigue sangrando.
+W Un resto de placenta no deja que el útero se contraiga.
+K Placenta retenida: más de 30 min sin salir. Si no hay plano de separación, pensar en acretismo.
+A reponer | Suspender oxitocina y reponer el útero | ¿Qué haces?
+- Desprender la placenta antes de reponer | Aumenta la hemorragia.
+- Oxitocina en dosis alta | Contrae el cuello y atrapa el útero.
+W Hay que relajar el útero para regresarlo a su lugar.
+K Reposición manual inmediata; nitroglicerina o terbutalina si no se logra. La oxitocina, después.
+A masaje | Masaje uterino y oxitocina | ¿Qué das primero?
+- Histerectomía | Es el último recurso.
+- Vitamina K | No actúa en minutos ni contrae el útero.
+W La contracción del útero cierra las arterias espirales.
+K Oxitocina 10-40 U en 500-1000 mL IV, o 10 U IM. Vaciar la vejiga.
+> segundo
+D segundo | Segundo uterotónico | Sigue blando. ¿Qué antecedente importa?
+W Los fármacos de segunda línea tienen contraindicaciones muy preguntadas.
+K Metilergonovina 0.2 mg IM; carboprost 250 µg IM cada 15-90 min (máximo 8 dosis); misoprostol 600-1000 µg.
+> hta | Hipertensión o preeclampsia | carbo
+> asma | Asma | metil
+A carbo | Carboprost IM | ¿Qué das?
+- Metilergonovina | Causa vasoconstricción: riesgo de crisis hipertensiva e ictus.
+- Terbutalina | Relaja el útero.
+W Contrae el útero sin subir tanto la presión.
+K 250 µg IM. Contraindicado en asma.
+> cede
+D cede | ¿Se detuvo? | ¿Qué pasa a los 15 min?
+W Si los fármacos fallan, se pasa a medidas mecánicas sin perder tiempo.
+K Iniciar transfusión según la clínica, no según la primera hemoglobina.
+> si | Útero firme, sin sangrado | vigila
+> no | Sigue sangrando | balon
+A vigila | Vigilar y corregir la anemia | ¿Qué sigue?
+- Alta en 2 h | Puede volver la atonía.
+- Balón intrauterino | Ya no sangra.
+W Las primeras horas son las de mayor riesgo de recaída.
+K Signos vitales, tono y sangrado cada 15 min al inicio.
+A balon | Balón intrauterino y preparar cirugía | ¿Qué sigue?
+- Repetir oxitocina por 1 h | Ya falló y se pierde tiempo.
+- Esperar los estudios de coagulación | No deben retrasar el control.
+W El balón comprime el lecho de la placenta y evita muchas cirugías.
+K Si falla: suturas de compresión, ligadura o embolización, e histerectomía.
+A metil | Metilergonovina IM | ¿Qué das?
+- Carboprost | Es una prostaglandina que causa broncoespasmo.
+- Salbutamol | Relaja el músculo uterino.
+W Contrae el útero sin afectar los bronquios.
+K 0.2 mg IM cada 2-4 h. Contraindicada con hipertensión.
+R 1 | Atonía con preeclampsia, controlada | Mujer de 34 años con preeclampsia. Parto vaginal de gemelos; sangrado de 900 mL.
+. causa tono | Útero blando, 3 cm arriba del ombligo.
+. segundo hta | TA 152/98 mmHg.
+. cede si | Fondo firme y sangrado mínimo.
+R 2 | Atonía refractaria | Mujer de 40 años con hipertensión y trabajo de parto prolongado. Sangrado de 1 300 mL.
+. causa tono | Útero blando que no responde al masaje.
+. segundo hta | Hipertensión crónica en tratamiento.
+. cede no | Lleva 1 900 mL; TA 88/52 mmHg y FC 126/min.
+R 3 | Atonía con asma | Mujer de 25 años. Bebé de 4 300 g; sangrado de 800 mL.
+. causa tono | Útero blando.
+. segundo asma | Asma persistente; TA 108/68 mmHg.
+R 4 | Desgarro del cuello | Mujer de 22 años tras un parto con fórceps. Sangrado de 700 mL.
+. causa trauma | Fondo firme a nivel del ombligo; placenta completa.
+R 5 | Retención de restos placentarios | Mujer de 33 años con dos cesáreas y un legrado previos. Sangrado de 650 mL.
+. causa tejido | A la placenta le falta un cotiledón.
+R 6 | Inversión uterina | Mujer de 28 años. Dolor intenso y choque al traccionar el cordón.
+. causa inv | Masa roja y redonda en la vagina; el fondo no se palpa.
+
+@a gin-dmg | Diabetes gestacional
+@f ada-dmg, gpc-dmg
+@g s6/obstetricia/index.html | diabetes y embarazo › tamizaje y diagnostico de diabetes gestacional
+@x ENARM | Un paso con 75 g: basta un valor alterado (92, 180, 153 mg/dL).
+@x MIR | España usa dos pasos: tamiz de 50 g y luego 100 g con 105, 190, 165 y 145; dos valores alterados.
+@x USMLE | EUA suele usar dos pasos: 50 g y luego 100 g con 95, 180, 155 y 140; dos valores alterados.
+D previa | Primera visita | ¿Qué muestran los estudios de la primera visita?
+W Una diabetes que ya existía daña desde la formación del bebé: no es gestacional.
+K Antes de la semana 15 con factores de riesgo: ayuno de 126 o más, HbA1c de 6.5 % o más, o 200 o más al azar con síntomas.
+> si | Rango de diabetes | pre
+> no | Normales | curva
+A pre | Tratar como diabetes previa al embarazo | ¿Qué haces?
+- Esperar a la semana 24 | El mayor riesgo es en el primer trimestre.
+- Repetir después del parto | Se pierde la oportunidad de prevenir daño.
+W La hiperglucemia temprana aumenta malformaciones y abortos.
+K Insulina, fondo de ojo, función renal, ultrasonido estructural y ácido acetilsalicílico en dosis baja.
+D curva | Curva con 75 g, semanas 24-28 | ¿Cómo sale la curva?
+W En ese momento la placenta produce más hormonas que se oponen a la insulina.
+K Ayuno 92, 1 h 180, 2 h 153 mg/dL. Basta un valor igual o mayor.
+> normal | Los tres debajo del corte | control
+> alta | Uno o más en el corte o arriba | dieta
+A control | Control prenatal habitual | ¿Qué haces?
+- Metformina preventiva | No hay diabetes.
+- Repetir la curva cada 2 semanas | No aporta.
+W Con los tres valores normales se descarta.
+K Se repite solo si aparecen macrosomía o polihidramnios.
+A dieta | Plan de alimentación, ejercicio y automonitoreo | ¿Con qué empiezas?
+- Glibenclamida | Cruza la placenta y causa hipoglucemia neonatal.
+- Cesárea programada | El diagnóstico no la indica.
+W La mayoría se controla sin fármacos.
+K Metas: ayuno menor de 95, 1 h menor de 140, 2 h menor de 120 mg/dL.
+> meta
+D meta | Revisión en 1-2 semanas | ¿Se cumplen las metas?
+W Las glucosas fuera de meta pasan al bebé y lo hacen crecer de más.
+K Se decide con el registro de la paciente.
+> si | Sí | sigue
+> no | No | ins
+A sigue | Continuar igual y curva después del parto | ¿Qué sigue?
+- Agregar insulina por seguridad | No la necesita.
+- Dejar el monitoreo | La resistencia aumenta hasta la semana 36.
+W Tiene más riesgo de diabetes tipo 2 el resto de su vida.
+K Curva de 75 g a las 4-12 semanas del parto; después cada 1-3 años.
+A ins | Insulina | ¿Qué agregas?
+- Metformina como primera opción | Es la alternativa cuando la insulina no es viable: cruza la placenta y a menudo no basta sola.
+- Dieta más estricta por 4 semanas | Retrasa el tratamiento y puede causar cetosis.
+W No cruza la placenta en cantidad importante y se ajusta con precisión.
+K Se ajusta cada pocos días según ayuno y posprandial.
+R 1 | Diabetes previa al embarazo | Mujer de 37 años con IMC de 35. Primera visita a las 9 semanas.
+. previa si | HbA1c 7.2 % y ayuno de 138 mg/dL.
+R 2 | Curva normal | Mujer de 24 años sin factores de riesgo.
+. previa no | Glucosa en ayuno de 82 mg/dL.
+. curva normal | 84, 156 y 131 mg/dL.
+R 3 | Diabetes gestacional controlada con dieta | Mujer de 32 años cuya madre tiene diabetes.
+. previa no | HbA1c 5.3 %.
+. curva alta | 94, 172 y 149 mg/dL.
+. meta si | Ayunos de 84-91 y 1 h posprandial de 118-134.
+R 4 | Diabetes gestacional que necesita insulina | Mujer de 35 años con un bebé previo de 4 200 g.
+. previa no | HbA1c 5.6 %.
+. curva alta | 101, 196 y 168 mg/dL.
+. meta no | Ayunos de 102-110 a pesar de seguir el plan.
+
+@a gin-sangrado | Sangrado del primer trimestre
+@f aafp-ectopico-2014, aafp-sangrado-2019, msd-ectopico
+@g s6/obstetricia/index.html | embarazo ectopico › diagnostico: β-hcg, progesterona y ultrasonido
+@g s6/obstetricia/index.html | embarazo ectopico › metotrexato: indicaciones, contraindicaciones y esquemas
+@g s6/obstetricia/index.html | aborto › criterios de embarazo no viable
+@x ENARM | Inestable con prueba positiva: cirugía, no más estudios.
+@x MIR | Metotrexato: estable, sin latido, masa de 3.5 cm o menos y hCG baja.
+@x USMLE | La zona discriminatoria no basta para interrumpir: un embarazo viable puede no verse aún.
+D hemo | ¿Estable? | Prueba de embarazo positiva y sangrado. ¿Está estable?
+W El ectópico roto es la causa de muerte que no se puede pasar por alto.
+K Hipotensión, taquicardia, síncope o irritación peritoneal.
+> no | No | qx
+> si | Sí | us
+A qx | Cirugía urgente y reanimación con sangre | ¿Qué haces?
+- hCG seriada en 48 h | Puede morir por hemorragia.
+- Metotrexato | Contraindicado si hay inestabilidad.
+W Un embarazo positivo con choque y líquido libre es ectópico roto hasta demostrar lo contrario.
+K Ultrasonido solo en la cama y sin retrasar el quirófano.
+D us | Ultrasonido transvaginal | ¿Qué muestra?
+W Ver dónde está el embarazo ordena todo lo demás.
+K El saco se ve desde cerca de las 5 semanas; el latido, cerca de las 6.
+> viable | Saco con embrión y latido | amenaza
+> novia | En el útero, no viable | aborto
+> anexo | Masa en el anexo con saco, útero vacío | mtx
+> nada | Útero y anexos vacíos | seriada
+> mola | Imagen en tormenta de nieve | vacio
+A amenaza | Amenaza de aborto: vigilar | ¿Qué haces?
+- Reposo absoluto en cama | No evita la pérdida.
+- Legrado | El embarazo es viable.
+W Con latido, la mayoría de los embarazos continúa.
+K Repetir ultrasonido en 1-2 semanas; anti-D si es Rh negativo, según la guía local.
+A aborto | Ofrecer espera, misoprostol o aspiración | ¿Qué haces?
+- Progesterona para salvarlo | No revive un embarazo no viable.
+- Metotrexato | Es para el ectópico.
+W Las tres opciones son válidas si está estable y sin infección: decide ella.
+K No viable: embrión de 7 mm o más sin latido, o saco de 25 mm o más sin embrión. Misoprostol 800 µg, mejor con mifepristona 200 mg antes.
+A mtx | Metotrexato, si cumple criterios | hCG de 1 400, masa de 2 cm, sin latido. ¿Qué haces?
+- Salpingectomía abierta de rutina | Está estable y es candidata a fármaco.
+- Repetir hCG en una semana | El ectópico ya se ve: hay que tratarlo.
+W Detiene la división del trofoblasto y conserva la trompa.
+K 50 mg/m² IM. La hCG debe bajar 15 % o más del día 4 al 7; si no, segunda dosis o cirugía.
+D seriada | hCG cada 48 h | hCG inicial de 900. ¿Cómo cambia?
+W Es un embarazo de localización desconocida: el tiempo lo aclara.
+K Un embarazo viable suele subir 50 % o más en 48 h cuando la hCG inicial es menor de 1 500.
+> sube | Sube 50 % o más | repus
+> meseta | Sube menos o se estanca | ecto
+> baja | Baja a la mitad o menos | resol
+A repus | Repetir ultrasonido al pasar la zona discriminatoria | ¿Qué sigue?
+- Metotrexato ya | Puede ser un embarazo deseado y viable.
+- Alta definitiva | Todavía no se localiza.
+W La subida normal no descarta por completo un ectópico: hay que verlo en el útero.
+K Zona discriminatoria: 1 500-3 000 mUI/mL. Hay embarazos viables que no se ven hasta cerca de 4 300: no se decide con un solo valor.
+A ecto | Sospechar ectópico y completar el estudio | ¿Qué sigue?
+- Vigilar un mes | Puede romperse.
+- Progesterona | No cambia un embarazo anormal.
+W Un ascenso lento es anormal: ectópico o pérdida temprana.
+K Repetir ultrasonido; si no hay saco, aspiración uterina para buscar vellosidades.
+A resol | Seguir la hCG hasta que sea negativa | ¿Qué sigue?
+- Metotrexato de rutina | Está resolviéndose sola.
+- Legrado | El útero está vacío.
+W Es un embarazo que se está perdiendo; el ectópico también puede bajar, por eso se sigue.
+K Control semanal hasta que sea indetectable.
+A vacio | Aspiración y seguimiento de hCG | ¿Qué haces?
+- Misoprostol en casa | Mayor riesgo de sangrado, embolia de trofoblasto y restos.
+- Esperar la expulsión | Retrasa el diagnóstico de neoplasia.
+W Hay que vaciar el útero y vigilar una neoplasia trofoblástica.
+K hCG semanal hasta 3 negativas, y anticoncepción segura durante el seguimiento.
+R 1 | Ectópico roto | Mujer de 29 años con dolor pélvico súbito y desmayo. Última regla hace 7 semanas.
+. hemo no | TA 78/44 mmHg, FC 132/min y abdomen rígido.
+R 2 | Amenaza de aborto | Mujer de 31 años con 8 semanas y sangrado escaso.
+. hemo si | TA 116/72 mmHg; cuello cerrado.
+. us viable | Embrión de 16 mm con latido de 164/min.
+R 3 | Aborto retenido | Mujer de 38 años con 9 semanas y manchado café.
+. hemo si | Signos vitales normales, sin fiebre.
+. us novia | Embrión de 9 mm sin latido.
+R 4 | Ectópico estable | Mujer de 26 años con antecedente de enfermedad pélvica inflamatoria. Dolor leve.
+. hemo si | TA 114/70 mmHg, sin irritación peritoneal.
+. us anexo | Anillo de 2 cm junto al ovario derecho, sin líquido libre.
+R 5 | Embarazo inicial normal | Mujer de 30 años con sangrado mínimo. Última regla hace 4.5 semanas.
+. hemo si | Asintomática.
+. us nada | Endometrio de 12 mm, sin saco.
+. seriada sube | A las 48 h, hCG de 1 710.
+R 6 | Sospecha de ectópico | Mujer de 34 años que quedó embarazada con DIU. Dolor en fosa ilíaca izquierda.
+. hemo si | Estable.
+. us nada | Útero vacío, anexos sin masa.
+. seriada meseta | A las 48 h, hCG de 1 040.
+R 7 | Pérdida temprana en resolución | Mujer de 27 años que sangró con coágulos ayer.
+. hemo si | Estable, ya casi no sangra.
+. us nada | Útero vacío.
+. seriada baja | A las 48 h, hCG de 310.
+R 8 | Embarazo molar | Mujer de 43 años con vómito intenso y 10 semanas.
+. hemo si | TA 142/90 mmHg; útero mayor de lo esperado.
+. us mola | Ecos heterogéneos con múltiples vesículas; hCG de 240 000.

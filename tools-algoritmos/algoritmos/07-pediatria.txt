@@ -1,0 +1,178 @@
+@e pediatria | Pediatría
+
+@a ped-deshidratacion | Diarrea y deshidratación en el niño
+@f msf-diarrea, msf-deshidratacion, msf-desnutricion
+@g s5/gastro/index.html | diarrea aguda › algoritmo de manejo
+@x ENARM | Planes A, B y C de la OMS: dosis y tiempos se preguntan tal cual.
+@x MIR | La vía oral es de elección; el vómito por sí solo no la contraindica.
+@x USMLE | Choque hipovolémico: bolos de 20 mL/kg de cristaloide isotónico.
+D sig | Grado de deshidratación | ¿Cómo lo encuentras?
+W Se clasifica con la exploración; no se necesitan laboratorios.
+K Se requieren 2 signos o más de la misma columna.
+> a | Alerta, bebe normal, pliegue normal | plana
+> b | Irritable, sediento, ojos hundidos | planb
+> c | Letárgico, no puede beber, pliegue muy lento | nut
+A plana | Plan A: suero oral en casa, alimentación y zinc | ¿Qué haces?
+- Loperamida | Peligrosa en niños: puede causar íleo.
+- Ayuno 24 h | Prolonga la diarrea y desnutre.
+W Se reponen las pérdidas antes de que se deshidrate.
+K Tras cada evacuación: 50-100 mL en menores de 2 años y 100-200 mL de 2 a 10 años. Zinc 20 mg al día por 10-14 días (10 mg en menores de 6 meses).
+A planb | Plan B: suero oral 75 mL/kg en 4 h | ¿Qué haces?
+- Solución IV de inicio | La vía oral es igual de eficaz y más segura.
+- Refresco o jugo diluido | Demasiada azúcar: empeora la diarrea.
+W Se rehidrata bajo supervisión, con cucharadas frecuentes.
+K 75 mL/kg en 4 h.
+> rev
+D rev | A las 4 h | ¿Cómo está?
+W La revaloración decide si regresa a casa o cambia de vía.
+K Se clasifica de nuevo con los mismos signos.
+> bien | Sin signos | casa
+> vom | Vómito que no cede o gasto muy alto | sonda
+A casa | Pasar al plan A | ¿Qué sigue?
+- Hospitalizar 24 h | Ya está hidratado.
+- Antibiótico | Solo si hay sangre, cólera u otra indicación precisa.
+W Ya hidratado, solo se reponen pérdidas.
+K Lactancia y comida normal, zinc y datos de alarma.
+A sonda | Suero oral por sonda nasogástrica | ¿Qué sigue?
+- Suspender el suero oral | Se deshidratará más.
+- Loperamida | Contraindicada en niños.
+W La sonda permite pasar el mismo suero de forma lenta y continua.
+K 20 mL/kg/h por sonda; si no lo tolera, vía IV.
+D nut | ¿Desnutrición grave? | Está en deshidratación grave. ¿Tiene desnutrición grave?
+W En el desnutrido el corazón no tolera líquidos rápidos.
+K Emaciación visible, edema en ambos pies o perímetro braquial menor de 115 mm.
+> no | No | planc
+> si | Sí, sin choque | resomal
+A resomal | ReSoMal por boca o sonda, vigilado | ¿Qué haces?
+- 100 mL/kg IV en 3 h | Puede causar falla cardiaca.
+- Suero oral estándar a dosis completa | Tiene demasiado sodio para el desnutrido.
+W Tiene exceso de sodio y falta de potasio: la vía IV rápida se reserva para el choque.
+K MSF: 20 mL/kg en 1 h y revalorar. Esquema clásico de la OMS: 5 mL/kg cada 30 min por 2 h. Vigilar sobrecarga, glucosa y temperatura.
+A planc | Plan C: Ringer lactato 100 mL/kg IV | ¿Qué haces?
+- Suero oral a cucharadas | No puede beber: riesgo de aspiración.
+- Dextrosa al 5 % | No queda en los vasos y baja el sodio.
+W Hay que recuperar el volumen circulante de inmediato.
+K Menor de 1 año: 30 mL/kg en 1 h y 70 en 5 h. De 1 año o más: 30 en 30 min y 70 en 2.5 h.
+> pulso
+D pulso | Después de los 30 mL/kg | ¿Cómo está el pulso radial?
+W El primer bolo debe devolver el pulso.
+K Pulso y llenado capilar cada 15-30 min.
+> debil | Débil o no se palpa | bolo
+> fuerte | Lleno | segui
+A bolo | Repetir los 30 mL/kg | ¿Qué sigue?
+- Dopamina | Primero se completa el volumen.
+- Pasar a los 70 mL/kg lentos | Aún está en choque.
+W Sigue en choque: necesita volumen rápido otra vez.
+K Misma dosis y tiempo; después, los 70 mL/kg.
+A segui | Completar 70 mL/kg y dar suero oral en cuanto beba | ¿Qué sigue?
+- Suspender el líquido IV | Falta la mayor parte del déficit.
+- Mantener en ayuno | La vía oral temprana acorta la recuperación.
+W Se termina de reponer mientras se pasa a la vía oral.
+K Suero oral 5 mL/kg/h en cuanto pueda beber; clasificar a las 3 o 6 h.
+R 1 | Diarrea sin deshidratación | Niña de 3 años con 5 evacuaciones líquidas hoy.
+. sig a | Juega, bebe normal y tiene lágrimas.
+R 2 | Deshidratación que responde al plan B | Niño de 14 meses, 10 kg. Diarrea desde hace 2 días.
+. sig b | Irritable, bebe con avidez y ojos hundidos.
+. rev bien | Tomó 750 mL; sin signos y ya orina.
+R 3 | Plan B con vómito que no cede | Niña de 20 meses, 11 kg. Diarrea y vómito.
+. sig b | Inquieta, sedienta y pliegue que regresa lento.
+. rev vom | Vomita todo a pesar de darlo a cucharadas; sigue irritable.
+R 4 | Deshidratación grave con choque | Niño de 8 meses, 8 kg. Diarrea abundante desde ayer.
+. sig c | Letárgico y no puede beber; el pliegue tarda más de 2 s.
+. nut no | Peso adecuado para su talla.
+. pulso debil | Después de 240 mL en 1 h, el pulso radial casi no se palpa.
+R 5 | Deshidratación grave que responde | Niña de 4 años, 15 kg. Evacuaciones como agua de arroz.
+. sig c | Muy somnolienta, ojos hundidos y bebe mal.
+. nut no | Bien nutrida.
+. pulso fuerte | Después de 450 mL en 30 min, el pulso es lleno y despierta.
+R 6 | Deshidratación en desnutrición grave | Niño de 18 meses, 6 kg. Diarrea de una semana.
+. sig c | Letárgico, con pliegue muy lento; pulso presente y manos tibias.
+. nut si | Emaciado y con edema en ambos pies.
+
+@a ped-neonato | Reanimación neonatal
+@f aha-rn-2025, aha-rn-algoritmo, aafp-neo-2021
+@x ENARM | El primer minuto: calor, secar, estimular y decidir si ventila.
+@x MIR | El Apgar no decide la reanimación: deciden la respiración y la frecuencia cardiaca.
+@x USMLE | Lo que salva es ventilar bien: antes de comprimir, corregir la ventilación.
+D ini | Tres preguntas al nacer | ¿Es de término, con buen tono y respira o llora?
+W Nueve de cada diez recién nacidos no necesitan ayuda.
+K Pinzar el cordón a los 60 s o más si no necesita reanimación.
+> si | Sí a las tres | madre
+> no | No a alguna | pasos
+A madre | Piel con piel con la madre | ¿Qué haces?
+- Aspirar boca y nariz de rutina | Causa bradicardia y no ayuda.
+- Oxígeno preventivo | Respira bien.
+W Mantiene el calor y favorece la lactancia.
+K Temperatura de 36.5-37.5 °C.
+A pasos | Calentar, secar, posicionar y estimular | ¿Qué haces?
+- Compresiones de inmediato | Primero se ventila.
+- Intubar para aspirar meconio | Ya no se hace de rutina.
+W Muchos empiezan a respirar solo con esto.
+K Todo en los primeros 60 s, el «minuto de oro».
+> fc1
+D fc1 | Respiración y frecuencia | ¿Cómo está?
+W La frecuencia cardiaca es el mejor indicador de que la reanimación funciona.
+K Corte: 100 latidos/min.
+> bien | Respira y 100 o más | vigila
+> mal | Apnea, jadeo o menos de 100 | vpp
+A vigila | Oximetría en mano derecha y observar | ¿Qué haces?
+- Ventilar con presión positiva | Respira y su frecuencia es buena.
+- Oxígeno al 100 % | A los 2 min es normal estar en 65-70 %.
+W La saturación tarda 10 min en llegar a lo normal.
+K Meta: 2 min 65-70 %, 5 min 80-85 %, 10 min 85-95 %.
+A vpp | Ventilación con presión positiva | ¿Qué haces?
+- Seguir estimulando un minuto más | Se pierde el minuto de oro.
+- Adrenalina | Casi todos responden a la ventilación.
+W El corazón se frena por falta de oxígeno: abrir el pulmón lo resuelve.
+K 20-30 cmH2O y FiO2 de 21 % desde las 35 semanas; 21-30 % de 32 a 34; 30 % o más antes de las 32.
+> fc2
+D fc2 | Tras 30 s de ventilación efectiva | ¿Cuál es la frecuencia?
+W Si no sube, antes de avanzar se revisa que el tórax se mueva.
+K Corregir mascarilla, posición, secreciones, presión y vía aérea. De 60 a 99: seguir ventilando y revalorar cada 30 s. Menos de 60: compresiones.
+> sube | 100 o más y respira | posp
+> baja | Menos de 60 | comp
+A posp | Retirar la ventilación poco a poco y vigilar | ¿Qué sigue?
+- Compresiones | La frecuencia ya es buena.
+- Alta conjunta sin vigilancia | Puede volver a deprimirse.
+W Necesitó ayuda: hay que vigilar glucosa, temperatura y respiración.
+K Glucosa y temperatura en la primera hora.
+A comp | Intubar y compresiones 3:1 con oxígeno al 100 % | ¿Qué haces?
+- Compresiones 15:2 | Es la relación del niño mayor.
+- Bicarbonato | No se recomienda de rutina.
+W Con menos de 60 el corazón ya no perfunde las coronarias.
+K 3 compresiones por 1 ventilación, 120 eventos/min, con los pulgares en el tercio inferior del esternón.
+> fc3
+D fc3 | Tras 60 s de compresiones | ¿Cuál es la frecuencia?
+W Si falla, falta fármaco o falta volumen.
+K Corte: 60 latidos/min.
+> baja | Menos de 60, sin sangrado | adre
+> sang | Menos de 60 y sangrado materno | vol
+A adre | Adrenalina por vena umbilical | ¿Qué haces?
+- Atropina | No forma parte de la reanimación neonatal.
+- Adrenalina IM | No se absorbe durante el paro.
+W Contrae los vasos y recupera el flujo coronario.
+K 0.01-0.03 mg/kg IV cada 3-5 min, y 3 mL de solución salina. Por tubo: 0.05-0.1 mg/kg.
+A vol | Adrenalina y volumen 10 mL/kg | ¿Qué haces?
+- Bolo de 40 mL/kg | Riesgo de hemorragia cerebral en el recién nacido.
+- Solo adrenalina repetida | Sin volumen el corazón no se llena.
+W Está pálido y vacío: perdió sangre.
+K Solución salina o sangre O negativo, 10 mL/kg en 5-10 min.
+R 1 | Recién nacido sano | Nace a las 39 semanas por parto vaginal.
+. ini si | Llora, flexiona los brazos y es de término.
+R 2 | Mejora con los pasos iniciales | Nace a las 38 semanas con líquido meconial.
+. ini no | Tono bajo y respiración débil.
+. fc1 bien | Llora después de secarlo; frecuencia de 138/min.
+R 3 | Responde a la ventilación | Nace a las 36 semanas por cesárea.
+. ini no | No respira.
+. fc1 mal | Apnea y frecuencia de 80/min.
+. fc2 sube | Frecuencia de 144/min y respira solo.
+R 4 | Necesita adrenalina | Nace a las 40 semanas tras un prolapso de cordón.
+. ini no | Flácido y sin respiración.
+. fc1 mal | Frecuencia de 50/min.
+. fc2 baja | El tórax se mueve bien; frecuencia de 44/min.
+. fc3 baja | Frecuencia de 48/min; no hubo sangrado.
+R 5 | Necesita adrenalina y volumen | Nace a las 37 semanas por desprendimiento de placenta.
+. ini no | Pálido y flácido.
+. fc1 mal | Frecuencia de 40/min.
+. fc2 baja | Ventilación efectiva; frecuencia de 38/min.
+. fc3 sang | Frecuencia de 40/min; piel blanca y pulsos muy débiles.

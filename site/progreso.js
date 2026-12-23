@@ -42,6 +42,7 @@
     const cc=J("carrera-casos",{})||{};for(const g in cc)for(const id in cc[g]||{}){const x=cc[g][id];if(Array.isArray(x))a(dy(x[3]),"c",1)}
     const sm=J("sim-gastro-final-v1",{})||{};for(const id in sm.p||{})a(dy(sm.p[id]&&sm.p[id].u),"c",1);
     /*imagenes*/const bi=J("carrera-banco-imagenes",{})||{};for(const id in bi.r||{})a(dy(bi.r[id]&&bi.r[id].u),"c",1);/*/imagenes*/
+    /*algoritmos*/const al=J("carrera-algoritmos",{})||{};for(const id in al.r||{})a(dy(al.r[id]&&al.r[id].u),"c",1);/*/algoritmos*/
     /*casosex*/const bc=J("carrera-banco-casos",{})||{};for(const id in bc.r||{})a(dy(bc.r[id]&&bc.r[id].u),"c",1);/*/casosex*/
     const vi=J("carrera-vistos",{})||{};for(const pg in vi)for(const k in vi[pg]||{})a(vi[pg][k],"v",1);
     const tm=J("carrera-estudio-tiempo",{})||{};(Array.isArray(tm.items)?tm.items:[]).forEach(s=>s&&a(s.d,"m",+s.m||0));

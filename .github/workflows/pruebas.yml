@@ -23,6 +23,8 @@ jobs:
         run: node tools-calc/test.js
       - name: Casos clínicos
         run: node tools-casos-examen/test.js
+      - name: Banco de imágenes
+        run: node tools-imagenes/test.js
       - name: Sincronización
         run: node tools-dev/test-sync.js
       - name: Práctica por subtema

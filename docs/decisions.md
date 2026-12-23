@@ -76,3 +76,7 @@
 ## 23 dic 2026 · Exámenes calificados sin decir cómo le fue
 - La fuente trae qué contestó Marcos y qué salió mal. Al repo solo salen la clave, de dónde sale y por qué las otras opciones no van: registros `N` (nota) y `C` (confianza) de `extras.txt`, y `build.py` se detiene si aparece «0/1», «1/1» o «salió mal».
 - Donde la clave no coincide con la evidencia (betametasona y enterocolitis) se califica con la clave y se explica la diferencia.
+
+## 23 dic 2026 · Banco de imágenes
+- Las imágenes salen solo del depósito abierto de PMC con licencia CC BY/CC0, comprobada por artículo. Aunque el artículo sea abierto, no se usan las figuras que el pie atribuye a terceros.
+- Al sincronizar, si los dos aparatos contestaron la misma pregunta gana la respuesta más reciente completa, no la suma.

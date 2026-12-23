@@ -63,3 +63,8 @@
 ## 23 dic 2026 · Sin la universidad en textos visibles
 - [x] Diccionario inglés, fuentes de guías, avisos al cel, ventana de la Mac y enlace de la clave sin la universidad; `tools-venta/revisar.py` lo vigila en cada PR.
 - [x] También documentación, scripts, copia del artefacto y escudo viejo; `revisar.py` revisa todo el repo.
+
+## 23 dic 2026 · Práctica por subtema (parte 1: 5º)
+- [x] `tools-ligas/`: 2,890 tarjetas y 2,184 preguntas de 5º ligadas a 516 de sus 635 subtemas; botón «Practicar» en cada uno.
+- [x] Las preguntas falladas vuelven espaciadas (1, 3, 7, 16, 35, 90 días) y «Subtemas por reforzar» en Repaso de hoy, con repaso mezclado.
+- [ ] Siguen 1º a 4º, 6º y 7º (pasos en `tools-ligas/LEEME.md`). Cardiología: usar la versión verificada (PR 155).

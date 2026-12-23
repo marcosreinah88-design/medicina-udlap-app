@@ -48,3 +48,8 @@
 - La alarma del Monitor solo suena por algo real: examen en 3 días o menos, o el pendiente más urgente.
 - 23 dic 2026: Marcos pidió otra vez quitar todo lo de la universidad, «solo textos visibles». Ya casi no quedaba en `site/`: el diccionario inglés la había vuelto a meter al rearmarse desde `tools-i18n/en.tsv`. Se limpiaron las fuentes y `tools-venta/revisar.py` corre en cada PR. Se quedan: nombre del repo y URL de Pages, nombre de la app de Mac ya instalada (`productName`: de él depende la carpeta de datos) y las llaves internas de sincronización y cifrado.
 - 23 dic 2026 (después): Marcos pidió limpiar también el resto del repo (documentación, scripts, copia del artefacto) sin romper la app. `armar.py` perdió la tabla de reemplazos (ya no hay nada que reemplazar) y `revisar.py` revisa todo el repo.
+
+## 23 dic 2026 · Ligas por subtema
+- Las ligas van en un archivo aparte con ids, sin repetir textos ni tocar el banco. La práctica usa el mismo avance que Estudio: no hay otra lista que sincronizar.
+- Los casos cuya respuesta nombra el tema no salen al practicar ese subtema; solo en el repaso mezclado, con el tema oculto.
+- Fallar una pregunta no mueve las fechas de las tarjetas: marca el subtema «Por reforzar».

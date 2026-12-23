@@ -12,13 +12,17 @@ const leer=()=>{window.__amb&&window.__amb.run();const o={};
     else{const p=[];for(let e=w.previousElementSibling;e;e=e.previousElementSibling){if(e.classList.contains('amb-w'))break;p.unshift(limpio(e))}t=p.join(' ')}
     if(t.length>(o[k]||'').length)o[k]=t}
   return o};
-(async()=>{const b=await chromium.launch(),out={};
-for(const f of Object.keys(IDX).filter(f=>f.startsWith(sem+'/'))){
-  const url='file://'+path.join(SITE,f),r=out[f]={};
-  const suma=o=>{for(const k in o)if(o[k].length>(r[k]||'').length)r[k]=o[k]};
-  let c=await b.newContext(),p=await c.newPage();await p.goto(url);await p.waitForTimeout(700);suma(await p.evaluate(leer));
-  const n=NAV[f]?await p.$$eval(NAV[f],e=>e.length):0;
-  for(let i=0;i<n;i++){await c.close();c=await b.newContext();p=await c.newPage();await p.goto(url);await p.waitForTimeout(500);/* contexto nuevo: la guía recuerda el último tema */await p.evaluate(([s,i])=>{const e=document.querySelectorAll(s)[i];e&&e.click()},[NAV[f],i]);await p.waitForTimeout(500);suma(await p.evaluate(leer))}
-  await c.close();const ks=IDX[f].flatMap(t=>t[1].map(x=>x[1])),falta=ks.filter(k=>!(r[k]||'').trim());
+(async()=>{const b=await chromium.launch(),out={},cola=[];
+const pags=Object.keys(IDX).filter(f=>f.startsWith(sem+'/'));pags.forEach(f=>out[f]={});
+const suma=(f,o)=>{const r=out[f];for(const k in o)if(o[k].length>(r[k]||'').length)r[k]=o[k]};
+/* contexto nuevo en cada vuelta: la guía recuerda el último tema */
+const abre=async(f,i)=>{const c=await b.newContext(),p=await c.newPage();await p.goto('file://'+path.join(SITE,f));await p.waitForTimeout(600);
+  if(i>=0){await p.evaluate(([s,i])=>{const e=document.querySelectorAll(s)[i];e&&e.click()},[NAV[f],i]);await p.waitForTimeout(500)}
+  suma(f,await p.evaluate(leer));
+  if(i<0&&NAV[f]){const n=await p.$$eval(NAV[f],e=>e.length);for(let j=0;j<n;j++)cola.push([f,j])}
+  await c.close()};
+const tanda=async()=>Promise.all([0,1,2,3].map(async()=>{while(cola.length)await abre(...cola.shift())}));
+pags.forEach(f=>cola.push([f,-1]));await tanda();await tanda();
+for(const f of pags){const ks=IDX[f].flatMap(t=>t[1].map(x=>x[1])),falta=ks.filter(k=>!(out[f][k]||'').trim());
   console.error(f,ks.length,'subtemas, sin texto:',falta.length,falta.slice(0,4).join(' | '))}
 await b.close();process.stdout.write(JSON.stringify(out))})();

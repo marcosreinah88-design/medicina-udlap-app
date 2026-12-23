@@ -4,7 +4,7 @@
 # Las decisiones (auto + revisión) se guardan en tools-ligas/<sem>.tsv; build.py arma site/ligas/<sem>.json con ellas.
 import json,math,os,re,sys,unicodedata,collections
 AQUI=os.path.dirname(os.path.abspath(__file__));SITE=os.path.join(AQUI,'..','site')
-from guias import GUIAS,salta
+from guias import ESTRICTAS,GUIAS,corto,salta
 sem,txt,sal=sys.argv[1:4];os.makedirs(sal,exist_ok=True)
 T=json.load(open(txt,encoding='utf-8'));IDX=json.load(open(SITE+'/subtemas.json',encoding='utf-8'));B=json.load(open(SITE+'/estudio-banco.json',encoding='utf-8'))
 def plano(s): return ''.join(c for c in unicodedata.normalize('NFD',str(s)) if unicodedata.category(c)!='Mn').lower()
@@ -41,17 +41,17 @@ for pag,ids in GUIAS[sem].items():
                     if te and tem[i]: s*=1+1.2*len(te&tem[i])/len(te|tem[i])
                     p.append((s,i))
                 p.sort(reverse=True);s1,i1=p[0];s2=p[1][0]
-                sure=s1>0 and s1/(s2 or 1e-9)>1.75 and len(q)>=4
+                sure=corto(pag) not in ESTRICTAS and s1>0 and s1/(s2 or 1e-9)>1.75 and len(q)>=4
                 cuenta[gid,'auto' if sure else 'dudosa']+=1
                 if sure: auto.write(f'{x[0]}\t{pag}\t{subs[i1][2]}\t{s1/(s2 or 1e-9):.2f}\n')
                 else: dud[pag].append((i1,tipo,x,resp,[i for _,i in p[:7]]))
     # lotes por guía, con las del mismo tema juntas
     L=sorted(dud[pag],key=lambda z:z[0])
     for n in range(0,len(L),220):
-        with open(f"{sal}/lote-{pag.split('/')[1]}-{n//220:02d}.txt",'w',encoding='utf-8') as f:
+        with open(f"{sal}/lote-{corto(pag)}-{n//220:02d}.txt",'w',encoding='utf-8') as f:
             f.write('SUBTEMAS\n')
             for i in sorted({i for z in L[n:n+220] for i in z[4]}): f.write(f'{i} = {subs[i][0]} › {subs[i][1]}\n')
             f.write('\nTARJETAS Y PREGUNTAS (id | candidatos | tema original | pregunta => respuesta)\n')
             for _,tipo,x,r,c in L[n:n+220]: f.write(' '.join(f"{x[0]} | {','.join(map(str,c))} | {x[2]} | {x[3][:330]} => {r[:160]}".split())+'\n')
-    json.dump([s[2] for s in subs],open(f"{sal}/subs-{pag.split('/')[1]}.json",'w',encoding='utf-8'),ensure_ascii=False)
+    json.dump([s[2] for s in subs],open(f"{sal}/subs-{corto(pag)}.json",'w',encoding='utf-8'),ensure_ascii=False)
 for k,v in sorted(cuenta.items()): print(*k,v)

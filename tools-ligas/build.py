@@ -4,10 +4,10 @@
 # Formato de salida, explicado en LEEME.md. Se quitan las tarjetas retiradas en la depuración y las ligas a subtemas que ya no existen.
 import glob,json,os,re,sys,unicodedata,collections
 AQUI=os.path.dirname(os.path.abspath(__file__));SITE=os.environ.get('SITE') or os.path.join(AQUI,'..','site')
-from guias import GUIAS,IGUAL,salta
+from guias import GUIAS,IGUAL,NOMBRES,corto,salta
 lee=lambda p:json.load(open(os.path.join(SITE,p),encoding='utf-8'))
 def juntar(sem,car):
-    pag={p.split('/')[1]:p for p in GUIAS[sem]};o={}
+    pag={corto(p):p for p in GUIAS[sem]};o={}
     for l in open(car+'/auto.tsv',encoding='utf-8'):
         i,p,k=l.rstrip('\n').split('\t')[:3];o[i]=(p,k)
     for f in glob.glob(car+'/dec-*.tsv'):
@@ -35,7 +35,7 @@ for sem in a or sorted(f[:-4] for f in os.listdir(AQUI) if f.endswith('.tsv')):
     for l in open(f'{AQUI}/{sem}.tsv',encoding='utf-8'):
         i,p,k=l.rstrip('\n').split('\t');x=X.get(i)
         if not x or k not in nom[p] or salta(*nom[p][k]): n['sin destino']+=1;continue
-        t,s=nom[p][k];e=P.setdefault(p,{}).setdefault(k,{'t':t,'s':s,'c':[],'q':[],'x':[]})
+        t,s=nom[p][k];s=NOMBRES.get(k,s);e=P.setdefault(p,{}).setdefault(k,{'t':t,'s':s,'c':[],'q':[],'x':[]})
         if i[0]=='q':
             # caso cuya respuesta nombra el tema: verlo desde ese tema regala el diagnóstico → solo en el repaso mezclado
             caso=re.search(r'\b(hombre|mujer|paciente|niñ[oa]|joven|masculino|femenin[oa]|varón|lactante|recién nacid[oa]|estudiante) \b|^caso clínico|\baños\b',x[3],re.I)

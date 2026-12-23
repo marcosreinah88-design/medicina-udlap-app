@@ -13,3 +13,4 @@ description: Reglas de frontend del hub y las guías (JS sin framework, CSS prop
 - Accesibilidad mínima: `<label>` en cada campo, `type="button"`, foco visible, Escape cierra.
 - Textos en español de México. Nada de datos personales en el código.
 - Prohibido: `eval`, `innerHTML` con texto del usuario sin escapar, `alert/confirm` (usar mensajes en la página).
+- Página que se abre dentro del hub (iframe): pruébala ahí, no solo suelta. Debe leer `carrera-theme` para el modo oscuro, y si redibuja la pantalla, anular el desvanecido de `anim.js` (`.an-ir`), porque parpadea.

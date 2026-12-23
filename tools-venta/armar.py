@@ -25,7 +25,7 @@ INTERNAS = ['Medicina UDLAP · sincronización cifrada (no borrar)', 'Medicina U
             'https://github.com/marcosreinah88-design/medicina-udlap-app/settings/secrets/actions/new']
 
 # nombre, escudo, lema y equipos de la universidad: no deben aparecer en ninguna edición
-MALAS = re.compile(r'udlap|universidad de las am[eé]ricas|\baztecas\b|blackboard|sapientiae dilectione|templo del dolor'
+MALAS = re.compile(r'udlap|universidad de las am[eé]ricas|\baztecas\b|blackboard|sapientiae dilectione|nos engrandecer[aá]|templo del dolor'
                    r'|\bonefa\b|colegios residenciales|\bLMR\d{4}\b', re.I)
 
 def reemplazos(marca):

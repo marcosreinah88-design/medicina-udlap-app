@@ -9,7 +9,7 @@ from armar import INTERNAS, MALAS, RAIZ, TEXTO
 # aquí vive el nombre de la app de Mac ya instalada (su carpeta de datos depende de él) y la lista de palabras
 EXENTOS = {'package.json', 'pack.py', 'tools-venta/armar.py', 'tools-venta/revisar.py', 'tools-bancos/build.py'}
 REPO = 'medicina-udlap-app'
-PISTAS = ('udlap', 'universidad de las am', 'azteca', 'blackboard', 'sapientiae', 'templo del dolor', 'onefa', 'colegios resid', 'lmr')
+PISTAS = ('udlap', 'universidad de las am', 'azteca', 'blackboard', 'sapientiae', 'nos engrandecer', 'templo del dolor', 'onefa', 'colegios resid', 'lmr')
 
 def main():
     if len(sys.argv) > 1:

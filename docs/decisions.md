@@ -46,3 +46,4 @@
 ## 22 dic 2026 · Las otras portadas usan los mismos datos que la Original
 - Racha, plan, última lección y % visto salen de `Progreso` y `Paisaje`, no de cuentas propias de cada portada. Los temas marcados a mano se suman a los subtemas vistos hoy.
 - La alarma del Monitor solo suena por algo real: examen en 3 días o menos, o el pendiente más urgente.
+- 23 dic 2026: Marcos pidió otra vez quitar todo lo de la UDLAP, «solo textos visibles». Ya casi no quedaba en `site/`: el diccionario inglés la había vuelto a meter al rearmarse desde `tools-i18n/en.tsv`. Se limpiaron las fuentes y `tools-venta/revisar.py` corre en cada PR. Se quedan: nombre del repo y URL de Pages, nombre de la app de Mac ya instalada (`productName`: de él depende la carpeta de datos) y las llaves internas de sincronización y cifrado.

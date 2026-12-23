@@ -15,7 +15,8 @@ mismo a `site/` en su lugar, pero **conserva** las cadenas internas de las que d
 del gist y nombre del archivo de sincronización, sal del cifrado de sync y de AnKing/Leal, llave
 `carrera-cal-udlap` y el enlace de los avisos a su repo. Si cambiaran, la sincronización entre aparatos
 crearía un gist nuevo y los mazos cifrados no se abrirían. Luego: `python3 tools-subrayar/firmar.py <clave.pem>`.
-Las fuentes `tools-*/` todavía traen la UDLAP: tras rearmar o parchar `site/`, vuelve a correr el comando.
+Desde el 23 dic 2026 las fuentes que generan texto visible (`tools-i18n/en.tsv`, `tools-s12`, `tools-plan`, `tools-s7`…) tampoco la traen, y
+`python3 tools-venta/revisar.py` (corre en cada PR) falla si vuelve a aparecer en `site/`.
 
 Marcos pidió (13 dic 2026) **conservar la paleta verde y naranja** en su app: por eso `--colores-originales` (el logo también sale en verde y naranja). Sin esa opción, la edición de venta cambia a azul marino y frambuesa.
 

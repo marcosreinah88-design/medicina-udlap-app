@@ -1,4 +1,4 @@
-// Medicina UDLAP (Marcos David Reinah Guzmán)
+// Carrera de Medicina (Marcos David Reinah Guzmán)
 // Todo el contenido viene dentro de la app (carpeta site/) y funciona sin internet.
 // Cuando hay internet, la app revisa UPDATE_URL y baja solo los archivos que cambiaron.
 // Seguridad: solo acepta actualizaciones firmadas (manifest.sig, Ed25519), revisa la huella de cada archivo
@@ -163,7 +163,7 @@ async function checkForUpdate(win) {
     fs.writeFileSync(path.join(CACHE, "manifest.sig"), sigText);
     activeMan = remote;
     verified.clear();
-    if (changed) fire("Medicina UDLAP se actualizó", "Hay contenido nuevo en tu repositorio. Abre la app para verlo.", "");
+    if (changed) fire("Carrera de Medicina se actualizó", "Hay contenido nuevo en tu repositorio. Abre la app para verlo.", "");
     if (win && !win.isDestroyed()) {
       win.webContents.session.clearCache();
       win.webContents.executeJavaScript(`(()=>{if(document.getElementById("appUpd"))return;const d=document.createElement("div");d.id="appUpd";
@@ -246,7 +246,7 @@ function createWindow(hidden) {
   const win = new BrowserWindow({
     show: !hidden,
     width: 1320, height: 900, minWidth: 380, minHeight: 500,
-    title: "Medicina UDLAP", backgroundColor: "#003b2a",
+    title: "Carrera de Medicina", backgroundColor: "#003b2a",
     webPreferences: {
       contextIsolation: true, sandbox: true, nodeIntegration: false, nodeIntegrationInSubFrames: false,
       webSecurity: true, allowRunningInsecureContent: false, webviewTag: false, navigateOnDragDrop: false,
@@ -288,7 +288,7 @@ app.whenReady().then(() => {
       { label: "Recibir notificaciones", type: "checkbox", checked: notif.enabled !== false, click: (mi) => { notif.enabled = mi.checked; saveNotif(); } },
       { label: "Abrir al iniciar sesión (para avisar aunque no la abras)", type: "checkbox", checked: app.getLoginItemSettings().openAtLogin, click: (mi) => app.setLoginItemSettings({ openAtLogin: mi.checked, openAsHidden: true }) },
       { type: "separator" },
-      { label: "Probar una notificación", click: () => fire("Medicina UDLAP", "Así te van a llegar los avisos de exámenes, plan de estudio, fechas UDLAP y partidos.", "calendario") }
+      { label: "Probar una notificación", click: () => fire("Carrera de Medicina", "Así te van a llegar los avisos de exámenes, plan de estudio, fechas escolares y partidos.", "calendario") }
     ] },
     { role: "windowMenu" }
   ]));

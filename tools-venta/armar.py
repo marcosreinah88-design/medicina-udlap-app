@@ -211,6 +211,13 @@ const {chromium}=require('playwright');const fs=require('fs');const [out,tam]=pr
                                               dither=Image.Dither.FLOYDSTEINBERG).save(f)
 
 # ---------------------------------------------------------------- armado
+# en la edición personal estas cadenas internas no se tocan (el gist se busca por su descripción
+# y las llaves de cifrado salen de estas «sal»): se guardan antes y se regresan al final
+INTERNAS = ['Medicina UDLAP · sincronización cifrada (no borrar)', 'Medicina UDLAP · sincronización (no borrar)',
+            'medicina-udlap/sync/v2', 'medicina-udlap/anking/v1', 'medicina-udlap/', 'medicina-udlap.json',
+            'carrera-cal-udlap',
+            'https://github.com/marcosreinah88-design/medicina-udlap-app/settings/secrets/actions/new']
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('salida')
@@ -252,12 +259,6 @@ def main():
     logo_b64 = base64.b64encode(open(os.path.join(out, 'img', 'logo.jpg'), 'rb').read()).decode()
 
     reps = reemplazos(a.marca)
-    # en la edición personal estas cadenas internas no se tocan (el gist se busca por su descripción
-    # y las llaves de cifrado salen de estas «sal»): se guardan antes y se regresan al final
-    INTERNAS = ['Medicina UDLAP · sincronización cifrada (no borrar)', 'Medicina UDLAP · sincronización (no borrar)',
-                'medicina-udlap/sync/v2', 'medicina-udlap/anking/v1', 'medicina-udlap/', 'medicina-udlap.json',
-                'carrera-cal-udlap', 'description=Medicina%20UDLAP',
-                'https://github.com/marcosreinah88-design/medicina-udlap-app/settings/secrets/actions/new']
     def transformar(s):
         guard = {}
         if a.personal:

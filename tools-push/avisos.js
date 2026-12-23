@@ -62,7 +62,7 @@ async function unseal(s) {
     if (BARK) {
       try {
         const r = await fetch(BARK_URL + "/push", { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" },
-          body: JSON.stringify({ device_key: BARK, title: title || "Medicina UDLAP", body, sound: SONIDO, group: "Medicina UDLAP", level: "timeSensitive",
+          body: JSON.stringify({ device_key: BARK, title: title || "Carrera de Medicina", body, sound: SONIDO, group: "Carrera de Medicina", level: "timeSensitive",
             icon: "https://marcosreinah88-design.github.io/medicina-udlap-app/icon-192.png",
             url: "https://marcosreinah88-design.github.io/medicina-udlap-app/app.html#" + encodeURIComponent(route) }) });
         barkOk = r.ok; ok = ok || r.ok;

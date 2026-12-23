@@ -1,4 +1,4 @@
-/* Medicina UDLAP · instalación en el cel (pantalla de inicio), uso sin internet y avisos de versión nueva */
+/* Carrera de Medicina · instalación en el cel (pantalla de inicio), uso sin internet y avisos de versión nueva */
 (()=>{
   if(!("serviceWorker" in navigator)||location.protocol!=="https:"&&location.hostname!=="localhost")return;
   const sw=navigator.serviceWorker;
@@ -33,21 +33,38 @@
   document.addEventListener("pointerdown",()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}},{once:true,passive:true});
   const KEY="med-offline-listo";
   const ready=()=>{try{return localStorage.getItem(KEY)==="1"}catch(e){return false}};
-  let shownProgress=false;
+  let shownProgress=false,intentos=0;
+  /* versión abierta (mia) y versión ya descargada (nueva). iOS deja la app viva en segundo plano por días: por eso no basta con
+     «la próxima vez que abra»; se recarga sola si estás en la portada sin hacer nada, y si no, pregunta. */
+  let mia="",nueva="",toque=0,desde=Date.now();
+  for(const e of ["pointerdown","keydown","scroll"])addEventListener(e,()=>{toque=Date.now()},{passive:true,capture:true});
+  function aplica(){
+    if(!nueva||nueva===mia||document.hidden)return;
+    let ocupado=false,ya="";try{ocupado=!!(window.Estudio&&Estudio.busy&&Estudio.busy());ya=sessionStorage.getItem("med-recarga")}catch(e){}
+    const libre=(!location.hash||location.hash==="#")&&!ocupado&&!document.querySelector(".cal:not([hidden])")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"");
+    /* sin tocarla, o recién abierta o de vuelta: se recarga. Una sola vez por versión, para nunca entrar en ciclo */
+    if(libre&&ya!==nueva&&(toque<desde||Date.now()-toque>20e3)){try{sessionStorage.setItem("med-recarga",nueva)}catch(e){}location.reload();return}
+    toast("Hay una versión nueva del repositorio","Actualizar",()=>location.reload());
+  }
   sw.addEventListener("message",ev=>{
     const d=ev.data||{};
     if(d.type==="med-aviso")campanita();
     if(d.type==="med-progress"&&!ready()&&d.total>20){shownProgress=true;toast("Guardando para usar sin internet… "+Math.round(100*d.done/d.total)+"%")}
     if(d.type==="med-synced"){
       if(d.complete&&!ready()){try{localStorage.setItem(KEY,"1")}catch(e){}toast("Listo: ya funciona sin internet","OK",null,6000)}
-      else if(d.appChanged)toast("Hay una versión nueva del repositorio","Actualizar",()=>location.reload());
       else if(shownProgress&&box)box.style.display="none";
+      /* no se completó (red lenta o GitHub todavía repartía la versión anterior): otra vuelta en un minuto */
+      if((d.failed||d.portada===false)&&intentos<5){intentos++;setTimeout(ask,60e3)}
+      if(d.failed===0)intentos=0;
     }
+    if(d.type==="med-version"&&!mia)mia=d.v;
+    if(d.type==="med-app"){if(!mia)mia=d.v;else if(d.v&&d.v!==mia&&d.v!==nueva){nueva=d.v;aplica()}}
   });
   const ask=()=>{if(navigator.onLine!==false&&sw.controller)sw.controller.postMessage("sync")};
+  if(sw.controller)sw.controller.postMessage("version");
   sw.register("sw.js").then(reg=>{
     sw.ready.then(ask);
-    document.addEventListener("visibilitychange",()=>{if(!document.hidden){reg.update().catch(()=>{});ask()}});
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden){desde=Date.now();aplica();reg.update().catch(()=>{});ask()}});
     window.addEventListener("online",ask);
     setInterval(()=>{reg.update().catch(()=>{});ask()},30*60e3);
   }).catch(()=>{});

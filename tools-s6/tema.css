@@ -1,7 +1,7 @@
 /* s6tema — Pase de visita (fuente: tools-s6/tema.css; lo mete tools-s6/patch_tema_s6.py).
    6º semestre como el piso de un hospital: pared de azulejo clínico con un reloj de pared que marca la hora real y el
    turno, un riel de acero con una tablilla colgada por materia (se mecen al pasar), el censo del piso y, abajo, cada
-   materia como un expediente en su tablilla (clip metálico, hoja con banda de color y casillas). Verde y naranja UDLAP.
+   materia como un expediente en su tablilla (clip metálico, hoja con banda de color y casillas). Verde y naranja de la marca.
    Conserva .folder/.swatch/.code/.mono/.open para los estilos por tarjeta de tools-s12/patch_s6.py. */
 :root{
   --wall:#e6eeeb; --wall-2:#d7e4df; --tile:rgba(0,87,60,.075); --paper:#fffefa; --paper-2:#f4f1e8; --ink:#13221e; --muted:#5a6a65; --line:#d5ddd8;
@@ -40,7 +40,7 @@ header.hero{position:relative;overflow:hidden;padding-block:44px 0;border-bottom
   linear-gradient(var(--tile) 1px,transparent 1px) 0 0/34px 34px,
   linear-gradient(90deg,var(--tile) 1px,transparent 1px) 0 0/34px 34px,
   radial-gradient(800px 380px at 85% 0%,color-mix(in srgb,var(--orange) 10%,transparent),transparent 70%),var(--wall)}
-/* franja de la pared (guardapolvo verde UDLAP) */
+/* franja de la pared (guardapolvo verde de la marca) */
 header.hero::after{content:"";position:absolute;left:0;right:0;bottom:46px;height:6px;background:linear-gradient(90deg,var(--accent),var(--accent-2));opacity:.85}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px 40px;align-items:end}
 .hero .txt{padding-bottom:70px}

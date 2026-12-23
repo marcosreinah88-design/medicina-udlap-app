@@ -23,6 +23,8 @@ jobs:
         run: node tools-calc/test.js
       - name: Sincronización
         run: node tools-dev/test-sync.js
+      - name: Sin menciones de la universidad
+        run: python3 tools-venta/revisar.py
       - name: Sintaxis del JS de la página y de la app
         run: |
           fallo=0

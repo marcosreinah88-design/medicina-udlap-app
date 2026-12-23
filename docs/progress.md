@@ -59,3 +59,6 @@
 - [x] Ascenso con relieve real, Monitor, Constelaciones, Hospital en isla, Juego con camino y Metro con tablero que ya no corta palabras.
 - [x] Las 6 con «Seguir donde me quedé», «Plan para hoy» y % visto real; en inglés también.
 - [x] Revisadas de 320 a 1920 px, modo oscuro, Reducir movimiento y sin datos guardados.
+
+## 23 dic 2026 · Sin UDLAP en textos visibles
+- [x] Diccionario inglés, fuentes de guías, avisos al cel, ventana de la Mac y enlace de la clave sin UDLAP; `tools-venta/revisar.py` lo vigila en cada PR.

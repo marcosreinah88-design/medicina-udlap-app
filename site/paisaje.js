@@ -40,7 +40,7 @@
     tierra.style.setProperty("--pjx",x+"px");tierra.style.setProperty("--pjw",w+"px");tierra.style.setProperty("--pjh",h+"px");
     g={x:x+w*D.popo[0],y:H-h+h*D.popo[1],h,S:mob?.62:Math.min(1.1,h/470),mob};
     g.top=D.popo[1];nieve();flores=null;p1.style.left=g.x+"px";p2.style.left=Math.min(W-58,x+w*D.izta)+"px";
-    dpr=Math.min(devicePixelRatio||1,mob?2:1.5);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    dpr=Math.min(devicePixelRatio||1,mob?1.5:1.5);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
     puffs=[];bombs=[];flows=[];ash=lava=0;
     if(RM.matches){for(let i=0;i<240;i++)paso(.05);pinta()}
   }
@@ -73,12 +73,12 @@
       for(const d of gotas){d.y+=d.v*dt;d.x-=d.v*.1*dt;if(d.y>H){d.y=-20;d.x=R(0,W*1.1)}}}
     if(t==="muertos"){const N=g.mob?9:16;while(petalos.length<N)petalos.push({x:R(0,W),y:R(-H*.4,H*.9),v:R(14,26),f:R(0,6),s:R(2.4,4.4)});
       for(const p of petalos){p.f+=dt;p.y+=p.v*dt;p.x+=(6+Math.sin(p.f*1.3)*14)*dt;if(p.y>H||p.x>W+10){p.y=-10;p.x=R(-20,W)}}}
-    if(t==="estrellas"){if(!estrellas.length)estrellas=Array.from({length:g.mob?70:170},()=>({x:Math.random(),y:Math.pow(Math.random(),1.25),s:R(.7,1.9),f:R(0,6),v:R(.5,1.6)}));
-      if(!RM.matches&&esc4()==="night"){sigF-=dt;if(sigF<0){sigF=R(9,20);const s=g.mob?.6:1;fugaz={x:W*R(.35,.9),y:H*R(.04,.16),vx:-R(330,460)*s,vy:R(110,170)*s,t:0}}}
+    if(t==="estrellas"||!t&&g.mob){/* en el cel las estrellas que parpadean van aquí y no en el SVG (repintaba todo el cielo) */if(!estrellas.length)estrellas=Array.from({length:t?g.mob?70:170:26},()=>({x:Math.random(),y:Math.pow(Math.random(),1.25),s:R(.7,1.9),f:R(0,6),v:R(.5,1.6)}));
+      if(t&&!RM.matches&&esc4()==="night"){sigF-=dt;if(sigF<0){sigF=R(9,20);const s=g.mob?.6:1;fugaz={x:W*R(.35,.9),y:H*R(.04,.16),vx:-R(330,460)*s,vy:R(110,170)*s,t:0}}}
       if(fugaz){fugaz.t+=dt;fugaz.x+=fugaz.vx*dt;fugaz.y+=fugaz.vy*dt;if(fugaz.t>.9)fugaz=null}}
   }
   function pintaTiempo(){
-    if(tmp==="estrellas"){const k={night:1,dusk:.45,dawn:.3,day:0}[esc4()],lim=g.y-16;if(k){cx.fillStyle="#fff";for(const e of estrellas){cx.globalAlpha=k*(.45+.4*Math.sin(e.f+(RM.matches?0:lt)*e.v));cx.fillRect(e.x*W,e.y*lim,e.s,e.s)}
+    if(tmp==="estrellas"||!tmp&&g.mob){const k={night:1,dusk:.45,dawn:.3,day:0}[esc4()],lim=g.y-16;if(k){cx.fillStyle="#fff";for(const e of estrellas){cx.globalAlpha=k*(.45+.4*Math.sin(e.f+(RM.matches?0:lt)*e.v));cx.fillRect(e.x*W,e.y*lim,e.s,e.s)}
       if(fugaz){const a=Math.sin(Math.PI*cl(fugaz.t/.9)),x2=fugaz.x-fugaz.vx*.2,y2=fugaz.y-fugaz.vy*.2,d=cx.createLinearGradient(fugaz.x,fugaz.y,x2,y2);d.addColorStop(0,`rgba(255,250,235,${.9*a})`);d.addColorStop(1,"rgba(255,250,235,0)");cx.globalAlpha=1;cx.strokeStyle=d;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(fugaz.x,fugaz.y);cx.lineTo(x2,y2);cx.stroke()}}}
     if(tmp==="lluvia"&&!RM.matches){cx.globalAlpha=1;cx.fillStyle="rgba(20,32,44,.16)";cx.fillRect(0,0,W,H);cx.strokeStyle="#dfeaf0";cx.lineWidth=1;for(const a of [.13,.24]){cx.globalAlpha=a;cx.beginPath();for(const d of gotas)if((d.a>.2)===(a>.2)){cx.moveTo(d.x,d.y);cx.lineTo(d.x-d.l*.1,d.y+d.l)}cx.stroke()}}
     if(tmp==="muertos"){flor=flor||cempa();
@@ -109,7 +109,7 @@
   /* coladas: siguen las barrancas; costra oscura, cuerpo naranja y un hilo claro al centro */
   const COL=[[-.05,-.24,.62],[.03,.1,.74],[.09,.42,.5]],CAPAS=[[9,"rgba(200,80,34,.16)"],[4.6,"rgba(84,30,18,.85)"],[3,"rgba(226,98,38,.95)"],[1.1,"rgba(255,190,120,.9)"]];
   function pinta(){
-    cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);const S=g.S,b=(H-g.y)*.6;if(tmp==="estrellas")pintaTiempo();
+    cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);const S=g.S,b=(H-g.y)*.6;if(tmp==="estrellas"||!tmp&&g.mob)pintaTiempo();
     if(glow>.02){cx.globalCompositeOperation="screen";const f=glow*(RM.matches?1:.88+.12*Math.sin(lt*5)*Math.sin(lt*2.3)),r=120*S,d=cx.createRadialGradient(g.x,g.y,0,g.x,g.y,r);
       d.addColorStop(0,`rgba(250,150,80,${.75*f})`);d.addColorStop(.3,`rgba(226,104,44,${.3*f})`);d.addColorStop(1,"rgba(180,70,30,0)");cx.fillStyle=d;cx.fillRect(g.x-r,g.y-r,2*r,2*r);cx.globalCompositeOperation="source-over"}
     for(const f of flows){COL.forEach(([x0,dx,len],j)=>{const pr=1-Math.pow(1-cl((f.t-j*.9)/9),2),n=60*pr*len|0;if(n<2)return;cx.globalAlpha=1-sm((f.t-10)/7);
@@ -120,12 +120,15 @@
     for(const e of bombs){const k=1-e.t/e.l;cx.strokeStyle=`rgba(${k>.6?"255,186,116":k>.3?"236,112,44":"150,64,34"},${Math.min(1,k*2)})`;cx.lineWidth=e.s;cx.beginPath();cx.moveTo(e.x,e.y);cx.lineTo(e.x-e.vx*.05,e.y-e.vy*.05);cx.stroke()}
     if(tmp&&tmp!=="estrellas")pintaTiempo();
   }
-  /* trabaja a 30 cuadros por segundo y solo con la portada a la vista */
-  let raf=0,last=0,vista=true,sig=0;
+  /* solo con la portada a la vista: 30 cuadros por segundo; en el cel 20 mientras solo hay humo, y se detiene mientras deslizas */
+  let raf=0,last=0,vista=true,sig=0,desl=0;
+  addEventListener("scroll",()=>{desl=performance.now()},{passive:true});
   const puede=()=>on()&&g&&vista&&!document.hidden&&!RM.matches&&(typeof current==="undefined"||current===null)&&!document.querySelector(".cal:not([hidden])");
   function cuadro(t){raf=0;if(!puede()){return}
-    const dt=(t-last)/1000;if(dt>=.031){last=t;paso(Math.min(.05,dt));pinta();if(!sig)sig=lt+9;if(lt>sig){sig=lt+R(25,40);erupcion()}}
-    raf=requestAnimationFrame(cuadro)}
+    const dt=(t-last)/1000,q=g.mob&&!(lava>0||ash>0||flows.length||bombs.length||tmp==="lluvia"||fugaz);
+    if(g.mob&&t-desl<160)last=t;else if(dt>=(q?.048:.031)){last=t;paso(Math.min(.07,dt));pinta();if(!sig)sig=lt+9;if(lt>sig){sig=lt+R(25,40);erupcion()}}
+    /* en el cel el siguiente cuadro se pide con reloj: pedirlo en cada refresco de pantalla gastaba batería aunque no se dibujara */
+    if(g.mob)raf=setTimeout(()=>{raf=requestAnimationFrame(cuadro)},q?30:14);else raf=requestAnimationFrame(cuadro)}
   function arranca(){if(!raf&&puede()){last=performance.now();raf=requestAnimationFrame(cuadro)}}
   function erupcion(tipo){if(RM.matches||!g)return;if(tipo==="cumbre"){lava=20;ash=6;flows.push({t:0});setTimeout(()=>flows.push({t:0}),6500);setTimeout(()=>flows.push({t:0}),13000);return}if((tipo||(esc4()==="day"?"ceniza":"lava"))==="ceniza")ash=3.2;else{lava=8;ash=.5;flows.push({t:0})}}
   if("IntersectionObserver" in window)new IntersectionObserver(es=>{vista=es[0].isIntersecting;arranca()}).observe(hero);

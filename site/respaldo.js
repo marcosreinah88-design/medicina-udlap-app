@@ -155,6 +155,19 @@ function paintLast(){
   var el=document.getElementById("ajRspLast");if(!el)return;var t=0;try{t=+ls().getItem(LAST)||0}catch(e){}
   if(!t){el.textContent="Todavía no has hecho un respaldo en este aparato.";return}
   var d=Math.floor((Date.now()-t)/864e5);el.textContent="Último respaldo en este aparato: "+(d<1?"hoy":d===1?"ayer":"hace "+d+" días")+(d>=30?" · conviene hacer uno nuevo":"")+"."}
+/* espacio usado y copias que la app hace sola en este aparato (guardado.js) */
+function paintGuard(){
+  var el=document.getElementById("ajGuard");if(!el||!window.Guardado)return;var G=window.Guardado,u=G.usado()*2,t=G.cuando(),n=G.pendientes();
+  var m=t?Math.round((Date.now()-t)/6e4):-1;
+  el.textContent="Espacio usado: "+kb(u)+" de unos 5 MB. "+(m<0?"Todavía no hay copia de rescate.":"Copia de rescate: "+(m<2?"hace un momento":m<60?"hace "+m+" min":m<1440?"hace "+Math.round(m/60)+" h":"hace "+Math.round(m/1440)+" días")+".")+(n?" Hay avance que no cupo: descarga un respaldo.":"")}
+function copias(msg){
+  window.Guardado.copias().then(function(L){
+    if(!L.length){msg("Todavía no hay copias en este aparato. Se hacen solas mientras usas la app.",false);return}
+    var b=abrir('<h4 id="rsp-t">Copias de este aparato</h4><p><small>La app guarda sola una copia por día (las últimas 3). Elige una para ver qué trae; se junta con lo que tienes, sin borrar nada.</small></p><div class="rsp-r" style="justify-content:flex-start">'+
+      L.map(function(c,i){return '<button type="button" class="rsp-b" data-i="'+i+'">'+esc(new Date(c.t).toLocaleString("es-MX",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))+'</button>'}).join("")+'</div><div class="rsp-r"><button type="button" class="rsp-b" data-x>Cerrar</button></div>');
+    b.querySelector("[data-x]").onclick=cerrar;
+    b.querySelectorAll("[data-i]").forEach(function(x){x.onclick=function(){var c=L[+x.dataset.i];importarTexto(JSON.stringify({app:APP,v:VER,saved:new Date(c.t).toISOString(),data:c.d}),msg)}});
+  }).catch(function(){msg("No pude leer las copias de este aparato.",false)})}
 function extras(msg){
   var exp=document.getElementById("ajExport");if(!exp||document.getElementById("ajRspTools"))return paintLast();
   var row=exp.parentElement,d=document.createElement("div");d.id="ajRspTools";d.className="rsp-tools";
@@ -164,7 +177,10 @@ function extras(msg){
   var m=msg||function(t,ok){var e=document.getElementById("ajMsg");if(!e)return;e.textContent=t;e.className="aj-msg"+(ok?" ok":" err");e.hidden=false};
   d.querySelector("[data-cp]").onclick=function(){copiar(m)};d.querySelector("[data-pg]").onclick=function(){pegar(m)};
   /* si el botón de archivo está escondido (copia del artefacto), estos también */
-  var sync=function(){d.hidden=exp.hidden;p.hidden=exp.hidden;paintLast()};sync();
+  var g=null;if(window.Guardado){g=document.createElement("p");g.className="aj-help";g.id="ajGuard";p.insertAdjacentElement("afterend",g);
+    var bt=document.createElement("button");bt.type="button";bt.className="aj-btn ghost";bt.textContent="Copias de este aparato";bt.onclick=function(){copias(m)};d.appendChild(bt)}
+  var sync=function(){d.hidden=exp.hidden;p.hidden=exp.hidden;if(g)g.hidden=exp.hidden;paintLast();paintGuard()};sync();
+  if(g){window.Guardado.ready.then(paintGuard);addEventListener("hashchange",paintGuard);setInterval(function(){if(!document.hidden&&g.offsetParent)paintGuard()},15e3)}
   new MutationObserver(sync).observe(exp,{attributes:true,attributeFilter:["hidden"]});
   var help=row.previousElementSibling;if(help&&/No incluye tus claves/.test(help.textContent))help.innerHTML="Guarda en un archivo <b>todo</b> lo tuyo: exámenes, pendientes, horario, calificaciones, notas, subrayados, favoritas, avance de tarjetas y guías, casos y progreso. Sirve por si algún día falla la sincronización o cambias de aparato. Al restaurar se <b>junta</b> con lo que ya tienes (no se borra nada). No incluye tus claves."}
 window.Respaldo={exportar:descargar,importar:importar,texto:importarTexto,leer:leer,junta:junta,extras:extras,snap:snap};

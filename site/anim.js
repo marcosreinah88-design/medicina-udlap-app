@@ -126,21 +126,37 @@ function inner(f){
       w.requestAnimationFrame(()=>e.classList.add("an-iv"));
       w.setTimeout(()=>{e.classList.remove("an-ir","an-it","an-iv");e.style.removeProperty("--an-d")},1000)}
   },{rootMargin:"0px 0px -4% 0px",threshold:0.05});
-  function scan(root,animate){
-    const H=w.innerHeight,list=root===d.body?d.body.querySelectorAll("*"):[root,...root.querySelectorAll("*")];let n=0;
-    for(const e of list){
-      if(seen.has(e)||n>400)continue;
-      if(e.matches(SKIP)||e.closest(SKIP))continue;
-      const cs=w.getComputedStyle(e);if(cs.display==="none"||cs.display==="contents"||cs.position!=="static"&&cs.position!=="relative")continue;
-      const r=e.getBoundingClientRect();if(r.width<120||r.height<40||r.height>H*1.4)continue;
-      const card=cs.boxShadow!=="none"||(parseFloat(cs.borderTopLeftRadius)>=6&&(cs.backgroundColor!=="rgba(0, 0, 0, 0)"||parseFloat(cs.borderTopWidth)>0));
-      if(!card||inSeen(e))continue;
-      seen.add(e);n++;
-      if(!animate||cs.animationName!=="none")continue;
-      cards.push(e);
-      e.classList.add("an-ir");if(cs.transform==="none")e.classList.add("an-it");io.observe(e);
+  /* Baja por el árbol solo donde hace falta: se salta lo escondido, lo que ya es tarjeta y lo que está lejos de la pantalla
+     (eso se revisa al acercarse). Primero mide todo y al final cambia clases: alternarlo obligaba a recalcular la página miles de veces. */
+  function scan(root,animate,scrolling){
+    if(root!==d.body&&(root.closest(SKIP)||inSeen(root)))return;
+    const H=w.innerHeight,hits=[],pila=[root];
+    while(pila.length&&hits.length<=400){
+      const e=pila.pop();
+      if(e!==d.body){
+        if(seen.has(e)||e.matches(SKIP))continue;
+        const r=e.getBoundingClientRect();
+        if(!r.width&&!r.height){if(!e.firstElementChild||w.getComputedStyle(e).display==="none")continue}
+        else if(r.top>H*LEJOS||r.bottom<-H*(LEJOS-1))continue;
+        else if(r.width>=120&&r.height>=40&&r.height<=H*1.4){
+          const cs=w.getComputedStyle(e);
+          if((cs.position==="static"||cs.position==="relative")&&cs.display!=="contents"&&(cs.boxShadow!=="none"||(parseFloat(cs.borderTopLeftRadius)>=6&&(cs.backgroundColor!=="rgba(0, 0, 0, 0)"||parseFloat(cs.borderTopWidth)>0)))){
+            seen.add(e);
+            /* al bajar muy rápido puede ya estar a la vista: se deja quieta para que no parpadee */
+            if(animate&&cs.animationName==="none"&&!(scrolling&&r.top<H&&r.bottom>0))hits.push([e,cs.transform==="none"]);
+            continue}
+        }
+      }
+      for(let c=e.lastElementChild;c;c=c.previousElementSibling)pila.push(c);
     }
+    for(const [e,t] of hits){cards.push(e);e.classList.add("an-ir");if(t)e.classList.add("an-it");io.observe(e)}
   }
+  const LEJOS=2.5;let sy=new WeakMap(),sf=0;
+  d.addEventListener("scroll",ev=>{
+    const t=ev.target===d?d.scrollingElement||d.documentElement:ev.target;if(!t||sf||reduced())return;
+    const y=t.scrollTop;if(Math.abs(y-(sy.get(t)||0))<w.innerHeight*.6)return;
+    sy.set(t,y);sf=w.requestAnimationFrame(()=>{sf=0;scan(t===d.documentElement||t===d.body?d.body:t,!typing(),true)});
+  },{passive:true,capture:true});
   scan(d.body,true);
   /* pestañas, buscadores y temas que aparecen después: se revisa solo lo que cambió, antes de pintar */
   new w.MutationObserver(ms=>{

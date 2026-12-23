@@ -53,3 +53,9 @@
 - Marcos pidió que las decidiéramos nosotros. Van en los datos del sitio y no en su almacenamiento: así no se escribe nada en sus aparatos, su decisión siempre gana y cada una se regresa con «Volver a revisar».
 - Una tarjeta corta no se fusiona en una lista larga si el dato ya lo pregunta otra. Lo corregido con guías lleva † y, si cambia una cifra de sus apuntes, casi siempre dice también la suya.
 - Dos tarjetas son repetidas solo si contestar una contesta por completo la otra.
+
+## 23 dic 2026 · Banco ENARM/MIR/USMLE
+- Página propia y no dentro de `estudio.js`: así no pesa en el cel y un archivo por especialidad se baja solo al usarse.
+- Ritmo del simulacro según cada examen: ENARM 280 preguntas en 5 h, MIR 210 en 4 h 30 min (+3/−1), USMLE bloques de 20 en 30 min (vigente desde mayo de 2026). ENARM y MIR con 4 opciones, USMLE con 5.
+- Los casos USMLE van en español; dos casos ENARM van en inglés porque el examen trae 30 preguntas en inglés.
+- El contenido médico lo escribió el orquestador; el reviewer (Haiku) marcó como error que el soplo de la CIV aumente con la poscarga, y es correcto: se dejó.

@@ -68,3 +68,8 @@
 - [x] 277 tarjetas de depuración: 200 corregidas, 67 se quedan igual y 10 retiradas; otras 11 fuera de la lista se ajustaron por repetir el mismo error. Quedan 13,832 en Estudio normal.
 - [x] 163 grupos repetidos: 18 confirmados y 145 descartados.
 - [x] Todo se ve con su motivo en Estudio → Depuración → Revisión manual y en Tarjetas repetidas, y se puede deshacer una por una.
+
+## 23 dic 2026 · Casos clínicos ENARM · MIR · USMLE
+- [x] Página con práctica y simulacro cronometrado (`tools-casos-examen/`), sin peso extra en la portada: los casos se bajan al empezar.
+- [x] Cardiología: 42 casos y 61 preguntas (ENARM 33, MIR 14, USMLE 14), con fuentes citadas y revisión cruzada con `verificacion-medica.md`.
+- [ ] Siguiente especialidad: después de que Marcos vea Cardiología.

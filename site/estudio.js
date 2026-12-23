@@ -117,31 +117,85 @@
     return {total,due,nw,learned,newLeft:nw};
   }
 
+/*arte1*/
+/* Dibujos propios por materia (48×48, línea + acento naranja). Fuente: tools-estudio/arte-materias.js;
+   tools-estudio/arte.py los copia a site/estudio.js y tools-casos-examen/casos.js. Cada uno: [línea, acento]. */
+const ARTE=(()=>{
+  const c=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+  const A={
+    corazon:["M24 41C11 32 6 25 6 17.5a8.5 8.5 0 0 1 18-3 8.5 8.5 0 0 1 18 3C42 25 37 32 24 41z","M9 25h8l3-6 5 11 3-5h11"],
+    estomago:["M19 5v9c0 4-3 6-5 9-5 8-1 19 10 19 11 0 17-9 17-18 0-6-4-10-9-10-3 0-5 2-6 1V5","M17 32c5 3 11 2 15-3M20 25c3 2 7 1 9-2M13 36c-4 0-6 3-6 7"],
+    cerebro:["M23 10c-2-4-9-4-10 1-5 0-7 5-5 9-3 4-1 9 3 10 0 5 5 8 9 6 1 2 2 2 3 2zM25 10c2-4 9-4 10 1 5 0 7 5 5 9 3 4 1 9-3 10 0 5-5 8-9 6-1 2-2 2-3 2z","M14 19c3-1 5 1 5 4M34 19c-3-1-5 1-5 4M15 30c2 1 4 0 5-3M33 30c-2 1-4 0-5-3"],
+    neurona:[c(17,17,6)+"M13 13L7 8M11 18H4M14 22l-4 7M19 11l1-7M23 15l6-4","M21 21c7 4 6 13 14 15M35 36l7-2M35 36l6 6M35 36l-2 7"],
+    mente:["M31 43v-6c6 0 8-2 8-7l4-2-5-8C37 11 31 5 22 5 13 5 6 12 6 21c0 7 5 10 5 15v7","M23 30v-5M23 25c-5-1-7-5-5-8 2-4 9-4 10 1 1 4-3 5-5 7zM15 12"],
+    pulmones:["M20 15C14 14 7 26 7 37c0 5 4 5 7 4 4-1 6-3 6-7zM28 15c6-1 13 11 13 22 0 5-4 5-7 4-4-1-6-3-6-7zM24 5v15","M24 20l-7 8M24 20l7 8M17 28v6M31 28v6"],
+    rinon:["M20 7C10 7 6 15 6 24s4 17 13 17c6 0 7-5 5-9-2-3-2-6 0-9 3-5 4-16-4-16z","M22 27h8c5 0 7 4 7 8v8M13 16c3 1 4 4 3 7M13 32c1-2 3-3 5-3"],
+    ojo:["M4 24c6-9 13-13 20-13s14 4 20 13c-6 9-13 13-20 13S10 33 4 24z"+c(24,24,8),c(24,24,3)],
+    oido:["M13 20c0-8 5-14 12-14s13 5 13 13c0 8-7 9-9 15-1 5-4 8-9 8s-7-4-7-8","M19 21c0-5 2-8 6-8s7 3 7 7c0 5-6 5-6 9M19 21c3 0 4 2 3 5"],
+    piel:["M5 17c4-3 8 3 12.7 0s8 3 12.7 0 8 3 12.6 0v24H5zM5 28c4-3 8 3 12.7 0s8 3 12.7 0 8 3 12.6 0","M29 5c-5 9 1 16-3 28"+c(25,35,2)+c(13,35,1.5)+c(36,36,1.5)],
+    sangre:["M24 5c8 10 13 16 13 24a13 13 0 0 1-26 0c0-8 5-14 13-24z","M17 29a7 7 0 0 0 7 7"],
+    anticuerpo:["M20 43V27L9 14M28 43V27l11-13M24 24v0","M14 10l11 13M34 10L23 23M5 12l8-6M43 12l-8-6M20 34h8"],
+    virus:[c(24,24,11)+"M24 13V6M24 42v-7M13 24H6M42 24h-7M16 16l-5-5M37 37l-5-5M32 16l5-5M11 37l5-5",c(20,21,2.5)+c(28,26,3)+c(21,29,1.2)],
+    bacteria:["M11 29L29 11a8 8 0 0 1 11 11L22 40A8 8 0 0 1 11 29z","M9 38c-4 0-3 4-6 4M39 10c0-4 4-3 4-6M18 27l4 4M24 21l4 4M30 15l4 4"],
+    microscopio:["M17 8l8-3 8 19-8 3zM10 43h28M18 36h12M31 20c9 3 10 17 2 23","M10 32h15M19 13l8-3"],
+    adn:["M14 4c0 15 20 15 20 28v12M34 4c0 15-20 15-20 28v12","M16 9h16M20 16h8M20 28h8M15 35h18M14 41h20"],
+    utero:["M13 11c2 5 5 6 7 8v9c0 5 2 9 4 15 2-6 4-10 4-15v-9c2-2 5-3 7-8-5 3-17 3-22 0zM13 11c-5-3-9 1-9 7M35 11c5-3 9 1 9 7",c(6,23,3)+c(42,23,3)+"M24 20v9"],
+    matraz:["M18 5h12M20 5v13L8 37c-2 3 0 6 4 6h24c4 0 6-3 4-6L28 18V5","M14 30h20"+c(20,36,1.5)+c(28,37,2)+c(24,25,1.2)],
+    craneo:["M24 5C13 5 7 12 7 21c0 6 3 8 5 10l1 6h22l1-6c2-2 5-4 5-10 0-9-6-16-17-16zM16 37v6h16v-6M21.5 37v6M26.5 37v6",c(17,22,4)+c(31,22,4)+"M24 27l-2 4h4z"],
+    hueso:["M15 28l13-13c-2-5 1-10 6-10 3 0 4 3 4 5 3 0 6 1 6 4 0 5-5 8-10 6L21 33c2 5-1 10-6 10-3 0-4-3-4-5-3 0-6-1-6-4 0-5 5-8 10-6z","M22 22l4 4"],
+    celula:[c(24,24,19)+"M31 33c4-3 7-1 6 1s-5 3-7 2M30 11l5 4M11 33l4 3",c(20,22,7)+c(21,21,2)],
+    monitor:["M5 8h38v26H5zM16 42h16M24 34v8","M9 23h8l3-8 5 14 3-6h11"],
+    cuerpo:[c(24,10,6)+"M9 43V31c0-7 5-11 15-11s15 4 15 11v12","M24 39c-6-4-7-6-7-8a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 2-1 4-7 8z"],
+    hoja:["M10 38C6 20 18 7 41 7c1 22-11 34-31 31z","M6 43C12 31 20 23 31 17M18 30v-9M18 30h10"],
+    capsula:["M9 27L27 9a8.5 8.5 0 0 1 12 12L21 39A8.5 8.5 0 0 1 9 27z","M18 18l12 12M31 13c2 0 4 2 4 4"],
+    estetoscopio:["M12 6H8v12c0 6 4 10 10 10s10-4 10-10V6h-4M18 28v6c0 5 4 9 9 9s9-4 9-9v-6",c(36,23,5)+c(36,23,1.2)],
+    birrete:["M3 18l21-10 21 10-21 10zM12 23v11c7 6 17 6 24 0V23","M45 18v13M45 31l-2 5h4z"],
+    manzana:["M24 15c-4-5-17-4-17 9 0 11 7 19 12 19 2 0 3-1 5-1s3 1 5 1c5 0 12-8 12-19 0-13-13-14-17-9z","M24 14c0-5 3-9 9-10 0 5-3 9-9 10zM13 25c0-3 2-6 5-6"],
+    bisturi:["M5 43c4-9 10-16 18-22l5 5C22 34 15 40 5 43zM23 21L38 6c3-2 6 1 4 4L28 26","M26 18l5 5M31 13l4 4"],
+    balanza:["M24 6v35M14 42h20M8 13h32","M9 13L3 27h12zM39 13l-6 14h12zM3 27c1 6 11 6 12 0M33 27c1 6 11 6 12 0"],
+    expediente:["M10 10h28v33H10zM18 5h12v8H18z","M15 27h5l3-6 4 11 2-5h4M16 37h16"],
+    radiografia:["M6 5h36v38H6zM24 11v26","M24 16c-5-3-12-1-12 3M24 16c5-3 12-1 12 3M24 23c-6-3-13-1-13 3M24 23c6-3 13-1 13 3M24 30c-6-3-12-1-12 3M24 30c6-3 12-1 12 3"],
+    comunidad:[c(24,12,5)+c(9,19,4)+c(39,19,4)+"M14 42V30c0-5 4-8 10-8s10 3 10 8v12M4 40v-8c0-4 3-5 6-5M44 40v-8c0-4-3-5-6-5","M24 28v8M20 32h8"],
+    escudo:["M24 4l17 6v13c0 10-7 16-17 21C14 39 7 33 7 23V10z","M24 15v16M16 23h16"],
+    tiroides:["M24 27c-3-1-4-5-5-12-1-6-9-6-11 2-2 10 1 21 8 21 5 0 4-6 8-6s3 6 8 6c7 0 10-11 8-21-2-8-10-8-11-2-1 7-2 11-5 12z","M19 5v5M29 5v5M24 5v14"],
+    bebe:[c(24,26,17)+"M24 9c-3-5 5-7 5-3",c(18,24,1.5)+c(30,24,1.5)+"M17 32c4 4 10 4 14 0"],
+    grafica:["M6 6v36h37","M12 33l8-10 7 5 13-17M33 11h7v7"],
+    jeringa:["M30 10l8 8L19 37l-9 1 1-9zM34 14l6-6M35 3l10 10M10 38l-6 6","M17 23l4 4M22 18l4 4M27 13l4 4"],
+    diana:[c(22,26,18)+c(22,26,10),c(22,26,2.5)+"M23 25L42 6M35 6v7h7"],
+    imagen:["M5 9h38v30H5zM5 32l11-10 9 8 6-5 12 9",c(32,17,3.5)],
+    libro:["M24 12C18 7 11 7 5 9v30c6-2 13-2 19 3 6-5 13-5 19-3V9c-6-2-13-2-19 3zM24 12v30","M10 17c3-1 6 0 9 1M10 24c3-1 6 0 9 1M29 18c3-1 6-2 9-1M29 25c3-1 6-2 9-1"]
+  };
+  const R=[["enarm|residencia|mir|usmle","diana"],["conocimientos basicos","birrete"],["casos","expediente"],["campos|propede|medicina interna","estetoscopio"],["bioetica|etica","balanza"],
+    ["urgenc","escudo"],["simulacion","jeringa"],["imagen|radio","radiografia"],["cardio","corazon"],["gastro|digest","estomago"],["neurolog","neurona"],["psiq|mental","mente"],["neumo|respira","pulmones"],["nefro|urolog|renal","rinon"],
+    ["oftalmo","ojo"],["otorrino","oido"],["derma","piel"],["hemato|onco","sangre"],["inmuno","anticuerpo"],["microbio|parasito","virus"],["infecto","bacteria"],["histo","microscopio"],["embrio|genet","adn"],
+    ["gineco|obste","utero"],["bioquim","matraz"],["anatomofis","cuerpo"],["fisiolog","monitor"],["anatom","craneo"],["reuma|trauma|orto|musculo","hueso"],["celular","celula"],["ecosof","hoja"],["farma|toxico","capsula"],
+    ["nutri","manzana"],["cirug|quirur","bisturi"],["bioestad","grafica"],["salud publ|epidem","comunidad"],["endocri","tiroides"],["pediat","bebe"],["neuro","cerebro"]].map(([r,k])=>[new RegExp(r),k]);
+  const N=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const clave=s=>{if(A[s])return s;const n=N(s),x=R.find(r=>r[0].test(n));return x?x[1]:"libro"};
+  const T=Object.keys(A);
+  return {claves:T,tono:s=>T.indexOf(clave(s))%4,/* cuatro tonos sobrios: verde, petróleo, olivo y terracota */
+    svg:s=>{const [l,a]=A[clave(s)];return `<svg class="am" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="am-l" d="${l}"/><path class="am-a" d="${a}"/></svg>`}};
+})();
+/*/arte1*/
+  /* placa con el dibujo de la materia */
+  const placa=(m,x)=>`<span class="es-pl t${ARTE.tono(m)}${x?" "+x:""}">${ARTE.svg(m)}</span>`;
+
   /* ===== estilos ===== */
   const css=`
 #estudio .es-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
 #estudio .es-tab{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:9px 16px;font:800 .9rem var(--f-display);cursor:pointer;display:inline-flex;gap:7px;align-items:center}
 #estudio .es-tab svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #estudio .es-tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
-#estudio .es-tab b{background:var(--orange);color:#fff;border-radius:999px;font-size:.72rem;padding:1px 7px}
-#estudio .es-mats{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;margin-bottom:6px;scrollbar-width:thin}
 #estudio .es-chip{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:600 .82rem var(--f-display);cursor:pointer;white-space:nowrap}
 #estudio .es-chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
-#estudio .es-hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end}
-#estudio .es-hero .gh-kick{grid-column:1/-1;margin:0;font:600 .72rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#ffb98f}
-#estudio .es-k{min-width:0}#estudio .es-k b{display:block;font:900 clamp(1.7rem,3.6vw,2.5rem)/1 var(--f-display);font-stretch:85%}
-#estudio .es-k span{display:block;font-size:.8rem;color:#cfe5da;margin-top:4px}
-#estudio .es-next{grid-column:1/-1;margin:4px 0 0;font-size:.92rem;color:#e7f3ec}#estudio .es-next b{color:#ffb98f}
 #estudio .es-pane[hidden]{display:none}
 #estudio .es-modo{display:flex;gap:6px;margin:0 0 12px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--line) 55%,transparent)}
 #estudio .es-modo button{flex:1;border:0;background:transparent;color:var(--ink);font:800 .88rem var(--f-display);padding:10px 8px;border-radius:10px;cursor:pointer}
 #estudio .es-modo button[aria-pressed="true"]{background:var(--paper);color:var(--go);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 #estudio .es-modo{order:-3!important}
-#estudio .es-modo small{display:block;font:600 .66rem var(--f-mono);color:var(--muted);letter-spacing:.04em;margin-top:1px}
 #estudio .es-steps{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px 2px}
 #estudio .es-steps button{flex:1 1 70px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 10px;font:800 .82rem var(--f-display);cursor:pointer}
 #estudio .es-steps button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
-#estudio .es-steps small{display:block;font:600 .64rem var(--f-mono);opacity:.8}
 #estudio .es-akkey{padding:18px;display:grid;gap:10px}#estudio .es-akkey input{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 #estudio .es-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 #estudio .es-srsbox{padding:0;overflow:hidden}#estudio .es-srsbox>.srs{min-height:460px}#estudio .es-srsbox>h3,#estudio .es-srsbox>p{padding:0 18px}#estudio .es-srsbox>h3{padding-top:16px}
@@ -195,8 +249,7 @@
 #gpCalc .gp-x{border:0;background:transparent;color:var(--muted);font-size:1.1rem;cursor:pointer}
 #gpCalc .gp-out{margin-top:10px;font-size:.95rem;line-height:1.5}#gpCalc .gp-out b{color:var(--orange)}
 #estudio .cal-main .ccard{order:-1!important}#estudio .cal-side .ccard{order:1!important}
-@media (max-width:860px){#estudio .es-hero{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){#estudio .es-tab span{display:none}#estudio .es-tab{padding:9px 13px}#estudio .es-grades{grid-template-columns:repeat(2,1fr)}#esBtn span{display:none}}
+@media (max-width:560px){#estudio .es-grades{grid-template-columns:repeat(2,1fr)}#esBtn span{display:none}}
 `;
   const ICO={
     book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7"/></svg>',
@@ -208,16 +261,23 @@
 
   /* ===== vista ===== */
   const TABS=[["tarjetas","Tarjetas",ICO.cards],["examen","Modo examen",ICO.exam],["contador","Contador",ICO.timer],["notas","Notas",ICO.note],["stats","Estadísticas",ICO.stats],["depuracion","Depuración",'<svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>'],["repetidas","Repetidas",'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h11"/></svg>']];/*rep1*/
+  /* a la vista van las cuatro de diario; las de consulta y mantenimiento viven en «Más» */
+  const EN_MAS=["stats","depuracion","repetidas"],NOM={examen:"Examen",depuracion:"Tarjetas depuradas",repetidas:"Tarjetas repetidas"};
+  const DESC={stats:"Tu avance en gráficas",depuracion:"Qué se quitó o corrigió",repetidas:"Las que están en dos mazos"};
+  const ICO_MAS='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>';
+  const pest=([k,l,i],mas)=>`<button class="es-tab" type="button" role="tab" data-tab="${k}" aria-selected="false">${i}<span>${NOM[k]||l}${mas?`<small>${DESC[k]}</small>`:""}</span></button>`;
   const html=`<div class="cal" id="estudio" hidden role="dialog" aria-modal="true" aria-labelledby="esTtl">
   <div class="vbar gut"><a class="vbtn" href="#" id="esBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">Inicio</span></a>
     <div class="ttl" id="esTtl">${ICO.book}Estudio</div></div>
   <div class="cal-body gut"><div class="in">
-    <section class="gr-hero es-hero" id="esHero"></section>
-    <div class="es-tabs" role="tablist">${TABS.map(([k,l,i])=>`<button class="es-tab" type="button" role="tab" data-tab="${k}" aria-selected="false">${i}<span>${l}</span><b hidden></b></button>`).join("")}</div>
-    <div class="es-mats" id="esMats" aria-label="Materia"></div>
-    <div class="es-pane" data-pane="tarjetas"><div class="cal-grid"><div class="cal-main">
-      <div class="es-modo" id="esModo" role="group" aria-label="Modo de tarjetas"></div><section class="ccard es-srsbox" id="esCards"></section></div><div class="cal-side">
-      <details class="ccard udet fold" data-fold="es-addc"><summary><h3>Agregar tarjeta</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="es-tabs"><div class="es-tabl" role="tablist" aria-label="Secciones de Estudio">${TABS.filter(t=>!EN_MAS.includes(t[0])).map(t=>pest(t)).join("")}</div>
+      <button class="es-tab es-masb" type="button" id="esMas" aria-haspopup="true" aria-expanded="false" aria-controls="esMasM">${ICO_MAS}<span>Más</span></button>
+      <div class="es-masm" id="esMasM" hidden>${TABS.filter(t=>EN_MAS.includes(t[0])).map(t=>pest(t,1)).join("")}</div></div>
+    <div class="es-pane" data-pane="tarjetas">
+      <section class="es-hoy" id="esHero"></section>
+      <div class="es-modo" id="esModo" role="group" aria-label="Qué mazo estudiar"></div><section class="es-srsbox" id="esCards"></section>
+      <div class="es-util">
+      <details class="ccard udet fold" data-fold="es-addc"><summary><h3>Nueva tarjeta</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <form class="cform" id="esCForm" autocomplete="off">
           <div class="row2"><label>Materia<input class="es-matin" list="esMatList" maxlength="80" required></label><label>Tema <span class="h">opcional</span><input id="esCTema" maxlength="80"></label></div>
           <label>Frente (pregunta)<textarea id="esCF" rows="2" maxlength="600" required></textarea></label>
@@ -225,7 +285,7 @@
           <div class="btns"><button class="cbtn" type="submit">Guardar tarjeta</button></div></form>
         <div class="es-dupbox" id="esDup" aria-live="polite" hidden></div>
         <div class="es-mine" id="esMineC"></div></details>
-      <details class="ccard udet fold" data-fold="es-ia"><summary><h3>Crear con IA <small>gratis</small></h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <details class="ccard udet fold" data-fold="es-ia"><summary><h3>Crear con IA</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <p class="es-help">Gemini (gratis, con la clave del Asistente del Calendario) te hace tarjetas y preguntas tipo ENARM de un tema. Si pegas tus apuntes o un fragmento del CTO, las saca de ahí.</p>
         <form class="cform" id="esIA" autocomplete="off">
           <div class="row2"><label>Materia<input class="es-matin" list="esMatList" maxlength="80" required></label><label>Tema<input id="esIATema" maxlength="120" placeholder="Ej. Esquizofrenia" required></label></div>
@@ -233,11 +293,10 @@
           <div class="row2"><label>Tarjetas<select id="esIANc"><option>0</option><option>10</option><option selected>15</option><option>25</option></select></label><label>Preguntas<select id="esIANq"><option>0</option><option selected>10</option><option>20</option></select></label></div>
           <p class="cerr" id="esIAErr" hidden></p><div class="btns"><button class="cbtn" type="submit">Crear</button></div></form>
           <div class="es-dupbox" id="esIADup" aria-live="polite" hidden></div></details>
-      <details class="ccard udet fold" data-fold="es-cset"><summary><h3>Ajustes</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="es-help">Nuevas por día, repasos, pasos de aprendizaje, orden y lo demás, como en Anki y con la recomendación debajo de cada ajuste.</p><div class="btns"><button class="cbtn" type="button" data-es-opt>Opciones de estudio</button></div></details>
-    </div></div></div>
-    <div class="es-pane" data-pane="examen" hidden><div class="cal-grid"><div class="cal-main"><section class="ccard" id="esExam"></section></div>
-      <div class="cal-side"><section class="ccard" id="esExStats"></section>
+      <button class="ccard es-ub" type="button" data-es-opt>Opciones</button>
+    </div></div>
+    <div class="es-pane" data-pane="examen" hidden><section id="esExam"></section>
+      <div class="es-util es-util1"><section class="ccard" id="esExStats" hidden></section>
       <details class="ccard udet fold" data-fold="es-addq"><summary><h3>Agregar pregunta</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <form class="cform" id="esQForm" autocomplete="off">
           <div class="row2"><label>Materia<input class="es-matin" list="esMatList" maxlength="80" required></label><label>Tema <span class="h">opcional</span><input id="esQTema" maxlength="80"></label></div>
@@ -245,14 +304,12 @@
           <label>Opciones <span class="h">una por renglón; pon * al inicio de la correcta</span><textarea id="esQO" rows="4" maxlength="1600" placeholder="Haloperidol&#10;*Clozapina&#10;Risperidona&#10;Litio" required></textarea></label>
           <label>Explicación <span class="h">opcional</span><textarea id="esQE" rows="2" maxlength="1200"></textarea></label>
           <p class="cerr" id="esQErr" hidden></p><div class="btns"><button class="cbtn" type="submit">Guardar pregunta</button></div></form>
-        <div class="es-mine" id="esMineQ"></div></details></div></div></div>
+        <div class="es-mine" id="esMineQ"></div></details></div></div>
     <div class="es-pane" data-pane="depuracion" hidden><section class="ccard" id="esDep"></section></div>
     <div class="es-pane" data-pane="repetidas" hidden><section class="ccard" id="esRep"></section></div>
-    <div class="es-pane" data-pane="stats" hidden><section class="ccard es-srsbox" id="esStats"></section></div>
-    <div class="es-pane" data-pane="contador" hidden><div class="cal-grid"><div class="cal-main"><section class="ccard" id="esPomo"></section></div>
-      <div class="cal-side"><section class="ccard" id="esTime"></section></div></div></div>
-    <div class="es-pane" data-pane="notas" hidden><div class="cal-grid"><div class="cal-main"><section class="ccard" id="esNotes"></section></div>
-      <div class="cal-side"><section class="ccard" id="esNForm"></section></div></div></div>
+    <div class="es-pane" data-pane="stats" hidden><section class="ccard es-srsbox" id="esStats"></section><p class="es-ver"><button class="cbtn sec" type="button" id="esStMas">Ver todas las gráficas</button></p></div>
+    <div class="es-pane" data-pane="contador" hidden><div class="es-dos"><section class="ccard" id="esPomo"></section><section class="ccard" id="esTime" hidden></section></div></div>
+    <div class="es-pane" data-pane="notas" hidden><section class="ccard" id="esNForm" hidden></section><section id="esNotes"></section></div>
     <datalist id="esMatList"></datalist>
   </div></div></div>`;
 
@@ -264,8 +321,12 @@
     document.body.insertAdjacentHTML("beforeend",html+`<button id="esPill" type="button" hidden></button>`);
     const t=get(K.tab);if(TABS.some(x=>x[0]===t))tab=t;
     $("#esBack").addEventListener("click",ev=>{ev.preventDefault();goHome()});
-    $$("#estudio .es-tab").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;set(K.tab,tab);render()}));
-    $("#esMats").addEventListener("click",ev=>{const b=ev.target.closest("[data-mat]");if(!b)return;mat=b.dataset.mat;render()});
+    $$("#estudio .es-tab[data-tab]").forEach(b=>b.addEventListener("click",()=>{mas(false);tab=b.dataset.tab;set(K.tab,tab);render()}));
+    $("#esMas").addEventListener("click",()=>mas($("#esMasM").hidden));
+    document.addEventListener("click",ev=>{if(!$("#esMasM").hidden&&!ev.target.closest("#esMas,#esMasM"))mas(false)});
+    $("#estudio").addEventListener("change",ev=>{if(ev.target.matches("[data-matsel]")){mat=ev.target.value;render()}});
+    $("#esHero").addEventListener("click",ev=>{const b=ev.target.closest("[data-ir]");if(!b)return;const d=decks().find(x=>x.id===b.dataset.ir);if(d){mat=d.name;render();if(rv)rv.study();$("#estudio .cal-body").scrollTop=0}});
+    $("#esStMas").addEventListener("click",()=>{const v=$("#esStats").classList.toggle("todo");$("#esStMas").textContent=v?"Ver menos":"Ver todas las gráficas"});
     $$("#estudio details.fold").forEach(d=>{const k="carrera-fold-"+d.dataset.fold,v=get(k);if(v!=null)d.open=v==="1";d.addEventListener("toggle",()=>set(k,d.open?"1":"0"))});
     $("#esPill").addEventListener("click",()=>{tab="contador";set(K.tab,tab);location.hash="estudio";render()});
     bindCards();bindExam();bindPomo();bindNotes();
@@ -285,6 +346,9 @@
     if(ready){if(rv){rv.destroy();rv=null}rvKey=null;$("#esCards").innerHTML=""}
     if(location.hash==="#estudio")render();else location.hash="estudio";
   }
+  function mas(v){const m=$("#esMasM"),b=$("#esMas");m.hidden=!v;b.setAttribute("aria-expanded",String(v))}
+  /* repasando o en examen: solo se ve eso */
+  function foco(){$("#esModo").hidden=!!rv;$("#estudio").classList.toggle("es-foco",tab==="tarjetas"?!!rv:tab==="examen"&&!!exam)}
   const goHome=()=>{if(typeof go==="function")go("");else location.hash=""};
   function open(){
     mount();if(!$("#estudio").hidden)return;
@@ -299,6 +363,7 @@
   }
   function onKey(ev){
     if($("#estudio").hidden)return;const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement&&document.activeElement.tagName);
+    if(ev.key==="Escape"&&!$("#esMasM").hidden){mas(false);$("#esMas").focus();return}
     if(ev.key==="Escape"&&!typing&&!document.querySelector("#estudio .srs-menu")){goHome();return}
     if(typing||ev.metaKey||ev.ctrlKey||ev.altKey)return;/* Cmd+C, Cmd+A… no marcan opciones */
     if(tab==="examen"&&exam&&!exam.done&&/^[1-5a-e]$/i.test(ev.key)){const i=/\d/.test(ev.key)?+ev.key-1:ev.key.toLowerCase().charCodeAt(0)-97;pick(i)}
@@ -306,17 +371,17 @@
 
   function render(){
     if(!ready||$("#estudio").hidden)return;
-    $$("#estudio .es-tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===tab)));
+    CT=null;
+    $$("#estudio .es-tab[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===tab)));
+    $("#esMas").classList.toggle("on",EN_MAS.includes(tab));
     $$("#estudio .es-pane").forEach(p=>p.hidden=p.dataset.pane!==tab);
     const ms=materias();
     $("#esMatList").innerHTML=ms.map(m=>`<option value="${esc(m)}">`).join("");
-    $("#esMats").innerHTML=[["","Todas"]].concat(ms.map(m=>[m,m])).map(([v,l])=>`<button type="button" class="es-chip" data-mat="${esc(v)}" aria-pressed="${norm(v)===norm(mat)}">${esc(l)}</button>`).join("");
     $$("#estudio .es-matin").forEach(i=>{if(!i.value&&mat)i.value=mat});
-    const di=dueInfo("");const badge=$('#estudio .es-tab[data-tab="tarjetas"] b');badge.hidden=!(di.due+di.newLeft);badge.textContent=di.due+di.newLeft;
     if(modo==="leal"&&!lealOn()){modo="normal";llSel=null;if(rv){rv.destroy();rv=null}rvKey=null}
-    renderModo();$("#esMats").hidden=(tab==="tarjetas"&&modo!=="normal")||tab==="repetidas"||tab==="depuracion";
-    renderHero();
+    renderModo();
     if(tab==="depuracion")renderDep();else if(tab==="repetidas")renderRep();else if(tab==="tarjetas")renderCards();else if(tab==="stats")renderStats();else if(tab==="examen")renderExam();else if(tab==="contador")renderPomo();else renderNotes();
+    renderHero();foco();
   }
   let depP=null;
   function renderDep(){const box=$("#esDep");
@@ -330,16 +395,40 @@
     box.innerHTML='<h3>Tarjetas repetidas</h3><p class="es-mut">Cargando…</p>';
     repP=repP||new Promise(ok=>{const s=document.createElement("script");s.src="repetidas.js";s.onload=ok;s.onerror=ok;document.head.appendChild(s)});
     Promise.all([repP,loadSRS()]).then(()=>{if(tab==="repetidas"&&window.Repetidas)Repetidas.render(box,{decrypt:akDecrypt})})}
+  /* cuentas de hoy por mazo; se calculan una vez por dibujo */
+  let CT=null;
+  const ctas=d=>{CT=CT||new Map();let k=CT.get(d.id);if(!k){k=SRS.deckCounts(d);k.hoy=k.n+k.l+k.r;CT.set(d.id,k)}return k};
+  const KU="carrera-es-ultimo",SEMA=typeof SEM_ACTUAL==="number"?SEM_ACTUAL:0;
+  /* qué toca primero: la del examen cercano, la última que estudiaste, la que tiene más repasos o una de tu semestre */
+  function sugerido(){
+    const t=today(),con=decks().filter(d=>ctas(d).hoy);if(!con.length)return null;
+    const e=upcoming().find(e=>diffD(t,e.date)<=14&&con.some(d=>sameMat(d.name,examMat(e)||"-")));
+    if(e){const n=diffD(t,e.date);return {d:con.find(d=>sameMat(d.name,examMat(e))),por:n===0?"Tu examen es hoy":n===1?"Tu examen es mañana":`Tu examen es en ${n} días`}}
+    const u=con.find(d=>d.id===get(KU));if(u)return {d:u,por:"Sigue donde te quedaste"};
+    const m=con.slice().sort((a,b)=>(ctas(b).r+ctas(b).l)-(ctas(a).r+ctas(a).l))[0],k=ctas(m);
+    if(k.r+k.l)return {d:m,por:"Lo que más te toca repasar"};
+    return {d:con.filter(d=>d.sem===SEMA).sort((a,b)=>b.total-a.total)[0]||con[0],por:"Para empezar hoy"};
+  }
   function renderHero(){
-    const t=today(),di=dueInfo(mat),sims=list(K.sims).filter(s=>sameMat(s.mat,mat)&&diffD(s.d,t)<=30),ok=sims.reduce((a,s)=>a+s.ok,0),n=sims.reduce((a,s)=>a+s.n,0);
-    const tm=list(K.time).filter(s=>sameMat(s.mat,mat)),mToday=tm.filter(s=>s.d===t).reduce((a,s)=>a+s.m,0),mWeek=tm.filter(s=>diffD(s.d,t)<7).reduce((a,s)=>a+s.m,0);
-    const ex=upcoming().filter(e=>!mat||sameMat(examMat(e),mat))[0];
-    $("#esHero").innerHTML=`<p class="gh-kick">${mat?esc(mat):"Todas tus materias"}${BANK&&window.SRS?"":" · cargando tus guías…"}</p>
-      <div class="es-k"><b>${di.due+di.newLeft}</b><span>tarjetas para hoy</span></div>
-      <div class="es-k"><b>${n?pct(ok,n)+"%":"—"}</b><span>aciertos (30 días)</span></div>
-      <div class="es-k"><b>${hm(mToday)}</b><span>estudiado hoy</span></div>
-      <div class="es-k"><b>${hm(mWeek)}</b><span>en 7 días</span></div>
-      ${ex?`<p class="es-next">Próximo examen: <b>${esc(ex.name)}</b> · ${diffD(t,ex.date)===0?"hoy":diffD(t,ex.date)===1?"mañana":"en "+diffD(t,ex.date)+" días ("+nice(ex.date)+")"}</p>`:""}`;
+    const h=$("#esHero");if(!h)return;h.hidden=tab!=="tarjetas"||modo!=="normal"||!!rv;if(h.hidden)return;
+    if(!BANK||!window.SRS){h.innerHTML=`<div><p class="es-hoy-k">Hoy</p><h2>Cargando tus tarjetas…</h2></div>`;return}
+    const s=sugerido(),t=today(),min=list(K.time).filter(x=>x.d===t).reduce((a,x)=>a+x.m,0),hechas=SRS.today(null).n;
+    const pie=[hechas?`${hechas} tarjeta${hechas===1?"":"s"} hechas hoy`.replace("tarjeta hechas","tarjeta hecha"):"",min?`${hm(min)} de estudio`:""].filter(Boolean).join(" · ");
+    if(!s){h.innerHTML=`<div><p class="es-hoy-k">Hoy</p><h2>Vas al día</h2><p class="es-hoy-s">${pie||"No tienes tarjetas pendientes."}</p></div>${ARTE.svg("birrete")}`;return}
+    const n=ctas(s.d).hoy;
+    h.innerHTML=`<div><p class="es-hoy-k">${s.por}</p><h2>${esc(s.d.name)}</h2><p class="es-hoy-s">${n} tarjeta${n===1?"":"s"} para hoy</p>
+      <button class="cbtn" type="button" data-ir="${esc(s.d.id)}">Estudiar</button>${pie?`<p class="es-hoy-p">${pie}</p>`:""}</div>${ARTE.svg(s.d.name)}`;
+  }
+  /* mosaico de materias: dibujo, nombre y cuántas tocan hoy */
+  function mosaico(ds){
+    return `<div class="es-tiles">${ds.map(d=>{const n=ctas(d).hoy;
+      return `<button class="es-tile" type="button" data-deck="${esc(d.id)}">${placa(d.name)}<span class="es-tn">${esc(d.name)}</span><span class="es-th${n?"":" ok"}">${n?n+" para hoy":"Al día"}</span></button>`}).join("")}</div>`;
+  }
+  /* selector de materia (Examen y Notas), por semestre */
+  function selMat(){
+    const g=new Map();for(const d of decks()){const k=d.sem<99?d.sem+"º semestre":"Tuyas";(g.get(k)||g.set(k,[]).get(k)).push(d.name)}
+    const ya=new Set([...g.values()].flat().map(norm)),mas=materias().filter(m=>!ya.has(norm(m)));if(mas.length)g.set("Otras",mas);
+    return `<select data-matsel aria-label="Materia"><option value="">Todas las materias</option>${[...g].map(([l,ms])=>`<optgroup label="${l}">${ms.map(m=>`<option value="${esc(m)}"${norm(m)===norm(mat)?" selected":""}>${esc(m)}</option>`).join("")}</optgroup>`).join("")}</select>`;
   }
 
   /* ===== Tarjetas (pantallas de Anki: Mazos → resumen del mazo → repaso) ===== */
@@ -391,11 +480,8 @@
       rv=SRS.reviewer(box,{title:()=>"AnKing · "+d.name+(akStep?" · Step "+akStep:""),cards:d.cards,ids:d.ids,newLim:d.newLim,revLim:d.revLim,setLim:o=>d.store.set(o),shuffleNew:true,
         onStats:()=>{tab="stats";set(K.tab,tab);render()},onBack:()=>{akSel=null;render()},back:"Mazos AnKing"});return}
     rvKey="ak:list:"+akStep;SRS.css();
-    const cnt=n=>AK.reduce((a,x)=>a+x.by[n].length,0),shown=AK.filter(x=>x.by[akStep].length);
-    box.innerHTML=`<div class="srs"${SRS.dark()?" data-dark":""}><div class="srs-top"><b>AnKing en español</b><button class="srs-tb" type="button" data-srs-opt="*" data-srs-name="Todos los mazos" title="Opciones de estudio (como Anki)">${SRS.GEAR}<span class="tx"> Opciones</span></button><button class="srs-tb" type="button" data-es="stats">Estadísticas</button></div>
-      <div class="es-steps" role="group" aria-label="Step">${[["","Todas"],["1","Step 1"],["2","Step 2"],["3","Step 3"]].map(([v,l])=>`<button type="button" data-step="${v}" aria-pressed="${v===akStep}">${l}<small>${cnt(v).toLocaleString("es-MX")}</small></button>`).join("")}</div>
-      <div style="padding:6px 8px 4px;overflow-x:auto">${SRS.deckList(shown)}</div>
-      <p class="srs-k" style="text-align:center;padding:4px 10px 14px">Un mazo por sistema, con repaso estilo Anki (Otra vez, Difícil, Bien, Fácil). Su avance es aparte de tus tarjetas normales. Una tarjeta etiquetada para varios Steps sale en cada uno y su avance es el mismo.</p></div>`;
+    const shown=AK.filter(x=>x.by[akStep].length);
+    box.innerHTML=`<div class="es-filt" role="group" aria-label="Step">${[["","Todas"],["1","Step 1"],["2","Step 2"],["3","Step 3"]].map(([v,l])=>`<button type="button" data-step="${v}" aria-pressed="${v===akStep}">${l}</button>`).join("")}</div>${mosaico(shown)}`;
   }
   /* ===== Ankis Dr. Leal: mazo ENARM del Dr. Leal (11,140 tarjetas), un mazo por especialidad; cada tarjeta trae su tema original.
      Cifrado con la misma clave que AnKing (anki/leal/<especialidad>.txt + index.json; lo arma tools-anki/leal_build.py).
@@ -441,12 +527,8 @@
       rv=SRS.reviewer(box,{title:()=>"Dr. Leal · "+(llTema||d.name),cards:d.cards,ids:d.ids,newLim:d.newLim,revLim:d.revLim,setLim:o=>d.store.set(o),
         onStats:()=>{tab="stats";set(K.tab,tab);render()},onBack:()=>{llSel=null;render()},back:"Mazos Dr. Leal"});return}
     rvKey="ll:list:"+llTema;SRS.css();
-    const shown=LL.filter(x=>x.cards().length),tot=LL.reduce((a,x)=>a+x.total,0);
-    box.innerHTML=`<div class="srs"${SRS.dark()?" data-dark":""}><div class="srs-top"><b>Ankis Dr. Leal</b><button class="srs-tb" type="button" data-srs-opt="*" data-srs-name="Todos los mazos" title="Opciones de estudio (como Anki)">${SRS.GEAR}<span class="tx"> Opciones</span></button><button class="srs-tb" type="button" data-es="stats">Estadísticas</button></div>
-      <div class="es-steps"><select id="esLlTema" aria-label="Tema" style="flex:1;min-width:0;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 .86rem var(--f-display)">
-        <option value="">Todos los temas (${tot.toLocaleString("es-MX")} tarjetas)</option>${LL.map(x=>`<optgroup label="${esc(x.name)}">${x.temas.map(t=>`<option value="${esc(t)}"${t===llTema?" selected":""}>${esc(t)}</option>`).join("")}</optgroup>`).join("")}</select></div>
-      <div style="padding:6px 8px 4px;overflow-x:auto">${SRS.deckList(shown)}</div>
-      <p class="srs-k" style="text-align:center;padding:4px 10px 14px">Un mazo por especialidad, con repaso estilo Anki. Elige un tema para estudiar solo ese. Su avance es aparte de tus tarjetas normales. Puedes apagarlas en Configuración → Estudio.</p></div>`;
+    const shown=LL.filter(x=>x.cards().length);
+    box.innerHTML=`<div class="es-filt"><select id="esLlTema" aria-label="Tema"><option value="">Todos los temas</option>${LL.map(x=>`<optgroup label="${esc(x.name)}">${x.temas.map(t=>`<option value="${esc(t)}"${t===llTema?" selected":""}>${esc(t)}</option>`).join("")}</optgroup>`).join("")}</select></div>${mosaico(shown)}`;
     $("#esLlTema").onchange=ev=>{llTema=ev.target.value;set("carrera-leal-tema",llTema);render()};
   }
   /*opc1*/ /* Opciones de estudio como Anki (anki/srs.js): botón en Ajustes de Tarjetas y en Configuración; al cambiar, se redibuja */
@@ -467,7 +549,7 @@
   addEventListener("storage",ev=>{if(ev.key===KL){const c=document.getElementById("ajLeal");if(c)c.checked=lealOn()}});
   function renderModo(){
     const m=$("#esModo");if(!m)return;
-    m.innerHTML=`<button type="button" data-modo="normal" aria-pressed="${modo==="normal"}">Estudio normal<small>tus guías y tarjetas</small></button><button type="button" data-modo="anking" aria-pressed="${modo==="anking"}">Modo AnKing<small>mazo en español</small></button>${lealOn()?`<button type="button" data-modo="leal" aria-pressed="${modo==="leal"}">Ankis Dr. Leal<small>ENARM</small></button>`:""}`;
+    m.innerHTML=[["normal","Mis materias"],["anking","AnKing"]].concat(lealOn()?[["leal","Dr. Leal"]]:[]).map(([k,l])=>`<button type="button" data-modo="${k}" aria-pressed="${modo===k}">${l}</button>`).join("");
   }
   let rv=null,rvKey=null,stv=null;
   function renderCards(){
@@ -476,18 +558,23 @@
     if(modo==="leal"){renderLeal();return}
     if(!BANK||!window.SRS){if(rv){rv.destroy();rv=null}rvKey=null;box.innerHTML=`<h3>Tarjetas</h3><p class="es-mut">Cargando tus tarjetas…</p>`;return}
     const d=deckOf(mat),key=(d?d.id:mat?"none:"+mat:"")+"|"+DKsig;
-    if(rvKey===key&&(rv?box.contains(rv.el):box.querySelector(".srs"))){if(rv)rv.refresh();else drawDecks(box);return}
+    if(rvKey===key&&(rv?box.contains(rv.el):box.querySelector(".es-tiles"))){if(rv)rv.refresh();else drawDecks(box);return}
     if(rv){rv.destroy();rv=null}rvKey=key;box.innerHTML="";
     if(mat&&!d){box.innerHTML=`<h3>Tarjetas <small>${esc(mat)}</small></h3><p class="es-mut">Todavía no hay tarjetas de esta materia. Agrega las tuyas o créalas con IA.</p>`;return}
     if(!d){drawDecks(box);return}
+    set(KU,d.id);
     rv=SRS.reviewer(box,{title:()=>d.name,cards:d.cards,ids:d.ids,optId:d.id,newLim:d.newLim,revLim:d.revLim,setLim:o=>{setLim(o);renderHero()},
       onStats:()=>{tab="stats";set(K.tab,tab);render()},onBack:()=>{mat="";render()},back:"Mazos"});
   }
+  let sem=null;/* semestre a la vista; abre en el que cursas */
   function drawDecks(box){
-    SRS.css();const ds=decks(),t=SRS.today(null);
-    box.innerHTML=`<div class="srs"${SRS.dark()?" data-dark":""}><div class="srs-top"><b>Mazos</b><button class="srs-tb" type="button" data-srs-opt="*" data-srs-name="Todos los mazos" title="Opciones de estudio (como Anki)">${SRS.GEAR}<span class="tx"> Opciones</span></button><button class="srs-tb" type="button" data-es="stats">Estadísticas</button></div>
-      <div style="padding:6px 8px 4px;overflow-x:auto">${ds.length?SRS.deckList(ds):`<p class="es-mut">Todavía no hay tarjetas.</p>`}</div>
-      <p class="srs-k" style="text-align:center;padding:4px 10px 14px">${t.n?`Hoy estudiaste ${t.n} tarjeta${t.n===1?"":"s"} en ${Math.max(1,Math.round(t.ms/6e4))} min.`:"Hoy aún no estudias."} Toca una materia para ver su resumen y estudiar. Funciona igual que Anki y comparte el avance con el botón «Tus tarjetas de Anki» de cada guía.</p></div>`;
+    SRS.css();const ds=decks(),sems=[...new Set(ds.map(d=>d.sem))];
+    if(!ds.length){box.innerHTML=`<div class="es-tiles"></div><p class="es-mut">Todavía no hay tarjetas.</p>`;return}
+    if(sem===null||sem!=="todas"&&!sems.includes(sem))sem=sems.includes(SEMA)?SEMA:sems[0];
+    const ops=sems.map(n=>[n,n<99?n+"º":"Tuyas",n<99?n+"º semestre":"Tus tarjetas"]).concat([["todas","Todas","Todas las materias"]]);
+    box.innerHTML=`<div class="es-filt" role="group" aria-label="Semestre">${ops.map(([v,l,a])=>`<button type="button" data-essem="${v}" aria-pressed="${v===sem}" aria-label="${a}">${l}</button>`).join("")}</div>
+      ${mosaico(sem==="todas"?ds:ds.filter(d=>d.sem===sem))}`;
+    const f=box.querySelector(".es-filt"),p=f.querySelector('[aria-pressed="true"]');f.scrollLeft=p.offsetLeft-f.offsetLeft-f.clientWidth/2+p.offsetWidth/2;/* el elegido queda a la vista */
   }
   function renderStats(){
     const box=$("#esStats");
@@ -501,11 +588,10 @@
     $("#esModo").addEventListener("click",ev=>{const b=ev.target.closest("[data-modo]");if(!b||b.dataset.modo===modo)return;modo=b.dataset.modo;set(KM,modo);akSel=null;llSel=null;if(rv){rv.destroy();rv=null}rvKey=null;$("#esCards").innerHTML="";render()});
     $("#esCards").addEventListener("click",ev=>{
       if(modo==="anking"){const sb=ev.target.closest("[data-step]");if(sb){akStep=sb.dataset.step;set("carrera-es-akstep",akStep);render();return}
-        const r=ev.target.closest("tr[data-deck]");if(r&&AK&&AK.find(x=>x.id===r.dataset.deck)){akSel=r.dataset.deck;render();return}}
-      if(modo==="leal"){const r=ev.target.closest("tr[data-deck]");if(r&&LL&&LL.find(x=>x.id===r.dataset.deck)){llSel=r.dataset.deck;render();return}}
-      const r=ev.target.closest("tr[data-deck]");if(r){const d=decks().find(x=>x.id===r.dataset.deck);if(d){mat=d.name;render()}return}
-      const b=ev.target.closest("button");if(!b)return;
-      if(b.dataset.es==="stats"){tab="stats";set(K.tab,tab);render()}
+        const r=ev.target.closest("[data-deck]");if(r&&AK&&AK.find(x=>x.id===r.dataset.deck)){akSel=r.dataset.deck;render();return}}
+      if(modo==="leal"){const r=ev.target.closest("[data-deck]");if(r&&LL&&LL.find(x=>x.id===r.dataset.deck)){llSel=r.dataset.deck;render();return}}
+      const r=ev.target.closest("[data-deck]");if(r){const d=decks().find(x=>x.id===r.dataset.deck);if(d){mat=d.name;render()}return}
+      const b=ev.target.closest("[data-essem]");if(b){sem=b.dataset.essem==="todas"?"todas":+b.dataset.essem;drawDecks($("#esCards"));const f=$(`#esCards [data-essem="${b.dataset.essem}"]`);if(f)f.focus()}
     });
     $("#esCForm").addEventListener("submit",ev=>{ev.preventDefault();const f=ev.target;
       const c={id:uid("t"),mat:f.querySelector(".es-matin").value.trim(),t:$("#esCTema").value.trim(),f:$("#esCF").value.trim(),b:$("#esCB").value.trim(),src:"mia"};
@@ -621,38 +707,50 @@ Todo en español de México, con guías mexicanas (GPC, NOM) cuando aplique. ${t
   /* ===== Modo examen ===== */
   let exam=null,exTimer=null;
   const qprog=()=>{const m=new Map();list(K.qprog).forEach(p=>m.set(p.id,p));return m};
+  let exOp={n:20,per:78,who:"new",now:false},exAb=false;/* lo último que elegiste y si los ajustes están abiertos */
 /*casosex*/
-const CASOS_CARD=`<div style="margin:0 0 20px;padding-bottom:18px;border-bottom:1px solid var(--line)"><h3>Entrenador ENARM · MIR · USMLE</h3><p class="es-help">Simulacros de hasta examen completo con reloj, puntaje por especialidad y un plan diario según lo que fallas. Cada opción viene explicada.</p><div class="btns"><button class="cbtn sec" type="button" data-casos-go>Abrir el entrenador</button></div></div>`;
+const CASOS_CARD=`<button class="es-lan" type="button" data-casos-go>${ARTE.svg("diana")}<b>Entrenador ENARM, MIR y USMLE</b><span>Simulacros y plan diario</span></button>`;
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-casos-go]");if(b)location.hash="mat-casos-examen"});
 /*/casosex*/
 /*imagenes*/
-const IMAGENES_CARD=`<div style="margin:0 0 20px;padding-bottom:18px;border-bottom:1px solid var(--line)"><h3>Banco de imágenes médicas</h3><p class="es-help">Electrocardiogramas, radiografías, piel e histología. Miras la imagen, respondes y ves qué había que notar.</p><div class="btns"><button class="cbtn sec" type="button" data-imagenes-go>Practicar con imágenes</button></div></div>`;
+const IMAGENES_CARD=`<button class="es-lan im" type="button" data-imagenes-go>${ARTE.svg("radiografia")}<b>Banco de imágenes</b><span>Electros, rayos X, piel e histología</span></button>`;
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-imagenes-go]"))location.hash="mat-imagenes"});
 /*/imagenes*/
   function renderExam(){
+    foco();
     const box=$("#esExam");
-    if(!BANK){box.innerHTML=`<h3>Modo examen</h3><p class="es-mut">Cargando preguntas de tus guías…</p>`;return}
+    if(!BANK){box.innerHTML=`<section class="ccard"><h3>Modo examen</h3><p class="es-mut">Cargando preguntas de tus guías…</p></section>`;return}
     if(exam&&!exam.done)return drawQ();
     if(exam&&exam.done)return drawRes();
     const pool=allQs().filter(q=>sameMat(q.mat,mat)),pm=qprog(),wrong=pool.filter(q=>{const p=pm.get(q.id);return p&&p.ko>0&&p.last===0});
     const temas=[...new Set(pool.map(q=>q.t).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
-    const seen=pool.filter(q=>pm.has(q.id)).length;
-    box.innerHTML=`${CASOS_CARD}${IMAGENES_CARD}<h3>Modo examen <small>${esc(mat||"todas las materias")}</small></h3>
-      ${pool.length?`<p class="es-help">${pool.length} preguntas disponibles · ya contestaste ${seen} · ${wrong.length} falladas la última vez.</p>
-      <form class="cform" id="esExForm">
+    const v=exOp,o=(n,l,k)=>`<option value="${n}"${String(v[k])===String(n)?" selected":""}>${l}</option>`,N=Math.min(v.n,pool.length);
+    box.innerHTML=`<div class="es-lans">${CASOS_CARD}${IMAGENES_CARD}</div>
+      <section class="ccard es-ex"><h3>Preguntas de tus guías</h3>
+      <form class="cform" id="esExForm"><label>Materia${selMat()}</label>
+      ${pool.length?`<details class="es-aj"${exAb?" open":""}><summary>Ajustes<small>${v.per?"Con reloj":"Sin límite"}</small></summary>
         ${temas.length?`<label>Tema<select id="esExTema"><option value="">Todos los temas</option>${temas.map(t=>`<option>${esc(t)}</option>`).join("")}</select></label>`:""}
-        <div class="row2"><label>Preguntas<select id="esExN"><option>10</option><option selected>20</option><option>40</option><option>60</option><option>100</option></select></label>
-        <label>Tiempo<select id="esExT"><option value="60">1 min por pregunta</option><option value="78" selected>1.3 min (tipo ENARM)</option><option value="0">Sin límite</option></select></label></div>
-        <label>Cuáles<select id="esExWho"><option value="new">Primero las que no has visto</option><option value="all">Al azar de todas</option><option value="ko" ${wrong.length?"":"disabled"}>Solo las que fallé (${wrong.length})</option></select></label>
-        <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="esExNow" style="width:auto"> Ver la respuesta al momento (modo estudio)</label>
-        <div class="btns"><button class="cbtn" type="submit">Empezar</button></div></form>`
-      :`<p class="es-mut">Todavía no hay preguntas de esta materia. Agrega las tuyas o créalas con IA (en Tarjetas → Crear con IA).</p>`}`;
+        <div class="row2"><label>Preguntas<select id="esExN">${[10,20,40,60,100].map(n=>o(n,n,"n")).join("")}</select></label>
+        <label>Tiempo<select id="esExT">${o(60,"1 min por pregunta","per")}${o(78,"1.3 min (tipo ENARM)","per")}${o(0,"Sin límite","per")}</select></label></div>
+        <label>Cuáles<select id="esExWho">${o("new","Primero las que no has visto","who")}${o("all","Al azar de todas","who")}<option value="ko" ${wrong.length?"":"disabled"}>Solo las que fallé (${wrong.length})</option></select></label>
+        <label class="es-chk"><input type="checkbox" id="esExNow"${v.now?" checked":""}> Ver la respuesta al momento (modo estudio)</label></details>
+        <div class="btns"><button class="cbtn" type="submit">Empezar ${N} pregunta${N===1?"":"s"}</button></div>`
+      :`<p class="es-mut">Todavía no hay preguntas de esta materia. Agrega las tuyas o créalas con IA.</p>`}</form></section>`;
     drawStats();
   }
+  /* el botón dice cuántas preguntas van a salir de verdad */
+  function exPool(){
+    const tema=$("#esExTema")?$("#esExTema").value:"",who=$("#esExWho").value,pm=qprog();
+    let pool=allQs().filter(q=>sameMat(q.mat,mat)&&(!tema||q.t===tema));
+    if(who==="ko")pool=pool.filter(q=>{const p=pm.get(q.id);return p&&p.ko>0&&p.last===0});
+    return pool}
+  function exBoton(){
+    const n=Math.min(+$("#esExN").value,exPool().length),b=$("#esExForm button[type=submit]");
+    b.disabled=!n;b.textContent=n?`Empezar ${n} pregunta${n===1?"":"s"}`:"No hay preguntas así";
+    $("#esExForm .es-aj summary small").textContent=+$("#esExT").value?"Con reloj":"Sin límite"}
   function startExam(){
     const tema=$("#esExTema")?$("#esExTema").value:"",n=+$("#esExN").value,per=+$("#esExT").value,who=$("#esExWho").value,now=$("#esExNow").checked;
-    let pool=allQs().filter(q=>sameMat(q.mat,mat)&&(!tema||q.t===tema));const pm=qprog();
-    if(who==="ko")pool=pool.filter(q=>{const p=pm.get(q.id);return p&&p.ko>0&&p.last===0});
+    let pool=exPool();const pm=qprog();
     pool=shuffle(pool.slice());if(who==="new")pool.sort((a,b)=>(pm.has(a.id)?1:0)-(pm.has(b.id)?1:0));
     begin(pool.slice(0,n),per,now,tema);
   }
@@ -666,14 +764,14 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[da
   }
   function drawQ(){
     const q=exam.qs[exam.i],answered=q.ans!=null,show=exam.now&&answered,el=(Date.now()-exam.start)/1000;
-    $("#esExam").innerHTML=`<div class="es-top"><span>Pregunta ${exam.i+1} de ${exam.qs.length}</span><span class="es-clock" id="esClock">${exam.limit?mmss(exam.limit-el):mmss(el)}</span></div>
+    $("#esExam").innerHTML=`<section class="ccard"><div class="es-top"><span>Pregunta ${exam.i+1} de ${exam.qs.length}</span><span class="es-clock" id="esClock">${exam.limit?mmss(exam.limit-el):mmss(el)}</span></div>
       <div class="es-bar"><i style="width:${pct(exam.qs.filter(x=>x.ans!=null).length,exam.qs.length)}%"></i></div>
       <p class="es-help">${esc(q.mat)}${q.t?" · "+esc(q.t):""}</p><p class="es-q">${esc(q.q)}</p>
       <div class="es-opts">${q.order.map((oi,k)=>`<button type="button" class="es-opt${q.ans===k?" sel":""}${show&&oi===q.a?" ok":""}${show&&q.ans===k&&oi!==q.a?" ko":""}" data-k="${k}"><i>${"ABCDEF"[k]}</i><span>${esc(q.o[oi])}</span></button>`).join("")}</div>
       ${show&&q.e?`<p class="es-exp">${esc(q.e)}</p>`:""}
-      <div class="es-row" style="margin-top:16px;justify-content:space-between"><button class="cbtn sec" type="button" data-nav="-1" ${exam.i?"":"disabled"}>Anterior</button>
+      <div class="es-row es-nav"><button class="cbtn sec" type="button" data-nav="-1" ${exam.i?"":"disabled"}>Anterior</button>
       <button class="cbtn sec" type="button" data-nav="end">Terminar</button>
-      <button class="cbtn" type="button" data-nav="1">${exam.i===exam.qs.length-1?"Calificar":"Siguiente"}</button></div>`;
+      <button class="cbtn" type="button" data-nav="1">${exam.i===exam.qs.length-1?"Calificar":"Siguiente"}</button></div></section>`;
   }
   function pick(k){const q=exam.qs[exam.i];if(!q||k>=q.order.length)return;if(exam.now&&q.ans!=null)return;q.ans=k;drawQ()}
   function finishExam(){
@@ -690,10 +788,10 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[da
   }
   function drawRes(){
     const qs=exam.qs,n=qs.length,ok=exam.ok,p=pct(ok,n),bad=qs.filter(q=>q.ans==null||q.order[q.ans]!==q.a);
-    $("#esExam").innerHTML=`<h3>Resultado</h3><p class="es-big" style="color:${p>=80?"#1f9d6b":p>=60?"#c9a24a":"#c0392b"}">${p}%</p>
+    $("#esExam").innerHTML=`<section class="ccard"><h3>Resultado</h3><p class="es-big" style="color:${p>=80?"#1f9d6b":p>=60?"#c9a24a":"#c0392b"}">${p}%</p>
       <p style="text-align:center" class="es-mut">${ok} de ${n} correctas · ${mmss(exam.secs)} (${Math.round(exam.secs/n)} s por pregunta)</p>
       <div class="btns" style="text-align:center;margin:12px 0"><button class="cbtn" type="button" id="esExNew">Otro examen</button></div>
-      ${bad.length?`<h4 class="es-h4">Para repasar (${bad.length})</h4><ol class="es-res">${bad.map(q=>`<li>${esc(q.q)}<small>${q.ans==null?"Sin contestar":"Pusiste: "+esc(q.o[q.order[q.ans]])} · <span class="es-ok">Correcta: ${esc(q.o[q.a])}</span></small>${q.e?`<small>${esc(q.e)}</small>`:""}</li>`).join("")}</ol>`:`<p style="text-align:center">¡Perfecto! 🎉</p>`}`;
+      ${bad.length?`<h4 class="es-h4">Para repasar (${bad.length})</h4><ol class="es-res">${bad.map(q=>`<li>${esc(q.q)}<small>${q.ans==null?"Sin contestar":"Pusiste: "+esc(q.o[q.order[q.ans]])} · <span class="es-ok">Correcta: ${esc(q.o[q.a])}</span></small>${q.e?`<small>${esc(q.e)}</small>`:""}</li>`).join("")}</ol>`:`<p style="text-align:center">¡Perfecto!</p>`}</section>`;
     drawStats();
   }
   function drawStats(){
@@ -701,11 +799,14 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[da
     for(const s of sims){const k=norm(s.mat);const o=by.get(k)||{mat:s.mat,n:0,ok:0,last:""};o.n+=s.n;o.ok+=s.ok;if(s.d>o.last)o.last=s.d;by.set(k,o)}
     const rows=[...by.values()].sort((a,b)=>b.n-a.n),col=p=>p>=80?"#1f9d6b":p>=60?"#c9a24a":"#c0392b";
     const last=sims.slice(-6).reverse();
-    $("#esExStats").innerHTML=`<h3>Tus aciertos <small>por materia</small></h3>${rows.length?`<div class="es-bars">${rows.map(r=>{const p=pct(r.ok,r.n);return `<div><span>${esc(r.mat)}</span><b style="color:${col(p)}">${p}%</b><em><i style="width:${p}%;background:${col(p)}"></i></em><small class="es-mut" style="grid-column:1/-1">${r.ok}/${r.n} · último ${nice(r.last)}</small></div>`}).join("")}</div>
-      <h4 class="es-h4">Últimos exámenes</h4>${last.map(s=>`<p class="es-help" style="margin:4px 0">${nice(s.d)} · ${esc(s.mat)}${s.tema?" · "+esc(s.tema):""} · <b>${pct(s.ok,s.n)}%</b> (${s.ok}/${s.n})</p>`).join("")}`
-      :`<p class="es-mut">Aquí verás tu % de aciertos por materia cuando hagas tu primer examen.</p>`}`;
+    $("#esExStats").hidden=!rows.length;
+    $("#esExStats").innerHTML=`<h3>Tus aciertos <small>por materia</small></h3>${rows.length?`<div class="es-bars">${rows.slice(0,5).map(r=>{const p=pct(r.ok,r.n);return `<div><span>${esc(r.mat)}</span><b style="color:${col(p)}">${p}%</b><em><i style="width:${p}%;background:${col(p)}"></i></em></div>`}).join("")}</div>
+      <details class="es-aj"><summary>Últimos exámenes</summary>${last.map(s=>`<p class="es-help" style="margin:4px 0">${nice(s.d)} · ${esc(s.mat)}${s.tema?" · "+esc(s.tema):""} · <b>${pct(s.ok,s.n)}%</b> (${s.ok}/${s.n})</p>`).join("")}</details>`:""}`;
   }
   function bindExam(){
+    $("#esExam").addEventListener("toggle",ev=>{if(ev.target.matches&&ev.target.matches(".es-aj"))exAb=ev.target.open},true);
+    $("#esExam").addEventListener("change",ev=>{if(!ev.target.closest("#esExForm .es-aj"))return;
+      exOp={n:+$("#esExN").value,per:+$("#esExT").value,who:$("#esExWho").value==="ko"?"new":$("#esExWho").value,now:$("#esExNow").checked};exBoton()});
     $("#esExam").addEventListener("submit",ev=>{if(ev.target.id==="esExForm"){ev.preventDefault();startExam()}});
     $("#esExam").addEventListener("click",ev=>{
       const o=ev.target.closest("[data-k]");if(o){pick(+o.dataset.k);return}
@@ -765,13 +866,12 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[da
   }
   function renderPomo(){
     const p=pomo(),c=cfg(),C=2*Math.PI*54,ms=materias(),cur=p?p.mat:(mat||nowClass()||"");
-    $("#esPomo").innerHTML=`<h3>Contador de estudio</h3>
-      <div class="es-ring" id="esRing"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" cx="60" cy="60" r="54" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><div><b></b><span></span></div></div>
+    $("#esPomo").innerHTML=`<div class="es-ring" id="esRing"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" cx="60" cy="60" r="54" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><div><b></b><span></span></div></div>
       ${p?`<div class="es-row" style="justify-content:center">${p.paused!=null?`<button class="cbtn" type="button" data-p="resume">Seguir</button>`:`<button class="cbtn" type="button" data-p="pause">Pausa</button>`}
         <button class="cbtn sec" type="button" data-p="stop">${p.phase==="descanso"?"Saltar descanso":"Terminar"}</button></div>
         ${p.phase==="foco"?`<p class="es-help" style="text-align:center">Si terminas antes, se guarda lo que llevas (desde 5 min).</p>`:""}`
-      :`<form class="cform" id="esPForm"><label>Materia<select id="esPMat"><option value="">Sin materia</option>${ms.map(m=>`<option ${norm(m)===norm(cur)?"selected":""}>${esc(m)}</option>`).join("")}</select></label>
-        <div class="es-presets">${[[25,5],[50,10],[90,15]].map(([f,d])=>`<button type="button" class="es-chip" data-pre="${f},${d}" aria-pressed="${c.foco===f&&c.descanso===d}">${f} + ${d} min</button>`).join("")}</div>
+      :`<form class="cform" id="esPForm"><label><span class="es-sr">Materia</span><select id="esPMat" aria-label="Materia"><option value="">Sin materia</option>${ms.map(m=>`<option ${norm(m)===norm(cur)?"selected":""}>${esc(m)}</option>`).join("")}</select></label>
+        <div class="es-presets">${[[25,5],[50,10],[90,15]].map(([f,d])=>`<button type="button" class="es-chip" data-pre="${f},${d}" aria-pressed="${c.foco===f&&c.descanso===d}">${f} min<small>${d} de descanso</small></button>`).join("")}</div>
         <div class="btns" style="text-align:center"><button class="cbtn" type="submit">Empezar ${c.foco} min</button></div></form>`}`;
     drawRing();renderTime();
   }
@@ -781,12 +881,13 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[da
     const rows=[...by.values()].sort((a,b)=>b.m-a.m),mx=Math.max(1,...rows.map(r=>r.m));
     const exs=upcoming().filter(e=>diffD(t,e.date)<=21).slice(0,4).map(e=>{const m=examMat(e),from=addD(e.date,-Math.max(7,+e.lead||7));return {e,m,min:sum(tm.filter(s=>s.d>=from&&sameMat(s.mat,m)))}});
     const days=[...Array(7)].map((_,i)=>addD(t,i-6)),dm=days.map(d=>sum(tm.filter(s=>s.d===d))),dx=Math.max(1,...dm);
-    $("#esTime").innerHTML=`<h3>Tus horas <small>de estudio</small></h3>
+    $("#esTime").hidden=!rows.length&&!exs.length;
+    $("#esTime").innerHTML=`<h3>Tus horas</h3>
       <div class="es-stat"><div><b>${hm(sum(tm.filter(s=>s.d===t)))}</b><span>hoy</span></div><div><b>${hm(sum(tm.filter(s=>diffD(s.d,t)<7)))}</b><span>7 días</span></div><div><b>${hm(sum(tm.filter(s=>diffD(s.d,t)<30)))}</b><span>30 días</span></div></div>
       <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:90px;margin:4px 0 4px">${dm.map((m,i)=>`<div title="${nice(days[i])}: ${hm(m)}" style="height:${Math.max(3,m/dx*100)}%;background:${days[i]===t?"var(--orange)":"var(--green-3)"};border-radius:6px 6px 2px 2px;opacity:${m?1:.25}"></div>`).join("")}</div>
       <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font:600 .66rem var(--f-mono);color:var(--muted);text-align:center">${days.map(d=>"DLMMJVS"[parseD(d).getDay()]).join("</span><span>").replace(/^/,"<span>")+"</span>"}</div>
       ${exs.length?`<h4 class="es-h4">Antes de tus exámenes</h4>${exs.map(x=>`<p class="es-help" style="margin:5px 0"><b>${esc(x.e.name)}</b> (${diffD(t,x.e.date)===0?"hoy":"en "+diffD(t,x.e.date)+" d"}) · llevas <b>${hm(x.min)}</b>${x.m?" de "+esc(x.m):""}</p>`).join("")}`:""}
-      ${rows.length?`<h4 class="es-h4">Por materia (30 días)</h4><div class="es-bars">${rows.map(r=>`<div><span>${esc(r.mat)}</span><b>${hm(r.m)}</b><em><i style="width:${r.m/mx*100}%;background:var(--orange)"></i></em><small class="es-mut" style="grid-column:1/-1">${hm(r.w)} esta semana</small></div>`).join("")}</div>`:`<p class="es-mut">Usa el contador y aquí verás cuántas horas le metes a cada materia.</p>`}`;
+      ${rows.length?`<details class="es-aj"><summary>Por materia<small>30 días</small></summary><div class="es-bars">${rows.map(r=>`<div><span>${esc(r.mat)}</span><b>${hm(r.m)}</b><em><i style="width:${r.m/mx*100}%;background:var(--orange)"></i></em></div>`).join("")}</div></details>`:""}`;
   }
   function bindPomo(){
     $("#esPomo").addEventListener("click",ev=>{
@@ -805,51 +906,55 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[da
     const h=list("carrera-horario"),d=new Date(),dow=(d.getDay()+6)%7,min=d.getHours()*60+d.getMinutes(),m=t=>{const x=/^(\d{1,2}):(\d{2})$/.exec(t||"");return x?+x[1]*60+ +x[2]:null};
     const c=h.find(x=>Array.isArray(x.days)&&x.days.includes(dow)&&m(x.start)!=null&&min>=m(x.start)-15&&min<=m(x.end)+45);return c?c.mat:"";
   }
-  let editing=null,nq="";
+  let editing=null,nq="",nAb=null;/* nAb: formulario abierto; se abre solo en clase o con un borrador a medias */
   const safeName=s=>String(s).replace(/[\\/:*?"<>|#^\[\]]/g," ").replace(/\s+/g," ").trim().slice(0,90);
   const noteMd=n=>`---\nmateria: "${String(n.mat).replace(/"/g,"'")}"\nfecha: ${n.f}\ntags: [medicina, clase]\n---\n# ${n.t}\n\n${n.x}\n`;
   const obsUrl=n=>"obsidian://new?vault=CASA&file="+encodeURIComponent("Medicina/Notas de clase/"+safeName(n.mat||"Sin materia")+"/"+n.f+" "+safeName(n.t))+"&content="+encodeURIComponent(noteMd(n))+"&overwrite=true";
   function renderNotes(){
+    if(nAb===null)nAb=!!(nowClass()||(get("__medsync_notadraft")||"").trim());
     const ns=list(K.notes).filter(n=>sameMat(n.mat,mat)&&(!nq||norm(n.t+" "+n.x+" "+n.mat).includes(norm(nq)))).sort((a,b)=>b.f.localeCompare(a.f)||b.u-a.u);
     const by=new Map();ns.forEach(n=>{const k=n.mat||"Sin materia";(by.get(k)||by.set(k,[]).get(k)).push(n)});
     const mac=location.protocol==="app:";
     const box=$("#esNotes"),focus=document.activeElement&&document.activeElement.id==="esNQ";
-    box.innerHTML=`<h3>Tus notas <small>${list(K.notes).length} en total</small></h3>
-      <input id="esNQ" type="search" placeholder="Buscar en tus notas…" value="${esc(nq)}" style="width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;font:500 .95rem var(--f-display);margin-bottom:6px">
+    const hay=list(K.notes).length;
+    box.innerHTML=`<div class="es-nh"><h3>Notas</h3>${nAb?"":`<button class="cbtn" type="button" data-nueva>Nueva nota</button>`}</div>
+      ${hay?`<div class="es-nf"><input id="esNQ" type="search" placeholder="Buscar en tus notas…" value="${esc(nq)}">${selMat()}</div>`:""}
       ${ns.length?[...by].map(([m,l])=>`<h4 class="es-h4">${esc(m)} <small class="es-mut">(${l.length})</small></h4>${l.map(n=>`<details class="es-note"><summary><b>${esc(n.t)}</b><small>${nice(n.f)}${n.o?" · en Obsidian":""}</small></summary>
         <div class="es-x">${esc(n.x)}</div><div class="es-row">${mac?"":`<a class="mini" href="${esc(obsUrl(n))}" data-obs="${esc(n.id)}">Mandar a Obsidian</a>`}<button class="mini" type="button" data-copy="${esc(n.id)}">${mac?"Copiar para Obsidian":"Copiar"}</button><button class="mini" type="button" data-edit="${esc(n.id)}">Editar</button><button class="mini" type="button" data-ndel="${esc(n.id)}">Borrar</button></div></details>`).join("")}`).join("")
-      :`<p class="es-mut">${nq?"No encontré notas con eso.":"Todavía no hay notas. Escribe la primera en clase: se guarda sola en tu Mac y tu cel."}</p>`}
-      <p class="es-help" style="margin-top:12px">${mac?"En la app de Mac usa “Copiar para Obsidian” y pégala en tu bóveda CASA (Medicina › Notas de clase). Desde el cel o el navegador, “Mandar a Obsidian” la crea sola.":"“Mandar a Obsidian” la crea en tu bóveda CASA, en Medicina › Notas de clase › materia (necesitas Obsidian instalado en este aparato)."}</p>`;
+      :hay?`<p class="es-mut">No encontré notas con eso.</p>`:nAb?"":`<div class="es-vac">${placa("expediente","g")}<b>Aún no tienes notas</b><p>Escribe la primera en clase. Se guarda en tu Mac y tu cel.</p></div>`}
+      ${ns.length?`<details class="es-aj"><summary>Cómo llevarlas a Obsidian</summary><p class="es-help">${mac?"En la app de Mac usa “Copiar para Obsidian” y pégala en tu bóveda CASA (Medicina › Notas de clase). Desde el cel o el navegador, “Mandar a Obsidian” la crea sola.":"“Mandar a Obsidian” la crea en tu bóveda CASA, en Medicina › Notas de clase › materia (necesitas Obsidian instalado en este aparato)."}</p></details>`:""}`;
     if(focus){const i=$("#esNQ");i.focus();i.setSelectionRange(i.value.length,i.value.length)}
     renderNForm();
   }
   function renderNForm(){
+    $("#esNForm").hidden=!nAb&&!editing;
     const n=editing?list(K.notes).find(x=>x.id===editing):null,cls=nowClass(),d=new Date();
     const keep=$("#esNForm").querySelector("#esNX");if(keep&&!n&&keep.value&&document.activeElement===keep)return;
-    $("#esNForm").innerHTML=`<h3>${n?"Editar nota":"Nota rápida"}${cls&&!n?` <small>en clase de ${esc(cls)}</small>`:""}</h3>
+    $("#esNForm").innerHTML=`<h3>${n?"Editar nota":"Nueva nota"}${cls&&!n?` <small>en clase de ${esc(cls)}</small>`:""}</h3>
       <form class="cform" id="esNF" autocomplete="off">
         <div class="row2"><label>Materia<input id="esNM" list="esMatList" maxlength="80" value="${esc(n?n.mat:(cls||mat))}" required></label><label>Fecha<input id="esND" type="date" value="${n?n.f:today()}" required></label></div>
         <label>Título<input id="esNT" maxlength="120" value="${esc(n?n.t:"Clase del "+d.getDate()+" de "+["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][d.getMonth()])}" required></label>
         <label>Nota<textarea class="es-ta" id="esNX" maxlength="40000" placeholder="Lo que dijo el profe, lo que viene en el examen, dudas…" required>${esc(n?n.x:(get("__medsync_notadraft")||""))}</textarea></label>
-        <div class="btns"><button class="cbtn" type="submit">${n?"Guardar cambios":"Guardar nota"}</button>${n?` <button class="cbtn sec" type="button" id="esNCancel">Cancelar</button>`:""}</div></form>`;
+        <div class="btns"><button class="cbtn" type="submit">${n?"Guardar cambios":"Guardar nota"}</button> <button class="cbtn sec" type="button" id="esNCancel">${n?"Cancelar":"Cerrar"}</button></div></form>`;
   }
   function bindNotes(){
     $("#esNotes").addEventListener("input",ev=>{if(ev.target.id==="esNQ"){nq=ev.target.value;renderNotes()}});
     $("#esNotes").addEventListener("click",ev=>{
+      if(ev.target.closest("[data-nueva]")){nAb=true;renderNotes();$("#esNX").focus();return}
       const t=ev.target.closest("[data-copy],[data-edit],[data-ndel],[data-obs]");if(!t)return;
       const id=t.dataset.copy||t.dataset.edit||t.dataset.ndel||t.dataset.obs,items=list(K.notes),n=items.find(x=>x.id===id);if(!n)return;
       if(t.dataset.copy){const txt=noteMd(n);(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{t.textContent="¡Copiada!"},()=>{t.textContent="No se pudo copiar"});return}
       if(t.dataset.obs){n.o=Date.now();saveList(K.notes,items);setTimeout(renderNotes,800);return}
-      if(t.dataset.edit){editing=id;renderNForm();$("#esNX").focus();return}
+      if(t.dataset.edit){editing=id;nAb=true;renderNotes();$("#esNX").focus();return}
       if(!t.classList.contains("warn")){t.classList.add("warn");t.textContent="¿Seguro?";return}
       saveList(K.notes,items.filter(x=>x.id!==id));if(editing===id)editing=null;renderNotes();
     });
     $("#esNForm").addEventListener("input",ev=>{if(ev.target.id==="esNX"&&!editing)set("__medsync_notadraft",ev.target.value)});
-    $("#esNForm").addEventListener("click",ev=>{if(ev.target.id==="esNCancel"){editing=null;renderNForm()}});
+    $("#esNForm").addEventListener("click",ev=>{if(ev.target.id==="esNCancel"){editing=null;nAb=false;$("#esNX").value="";/* un borrador a medias no se pierde: sigue en «Nueva nota» */renderNotes();$("#esNotes [data-nueva]").focus()}});
     $("#esNForm").addEventListener("submit",ev=>{ev.preventDefault();
       const items=list(K.notes),v={mat:$("#esNM").value.trim(),f:$("#esND").value||today(),t:$("#esNT").value.trim(),x:$("#esNX").value,u:Date.now()};
       if(editing){const n=items.find(x=>x.id===editing);if(n)Object.assign(n,v,{o:0})}else items.push(Object.assign({id:uid("n")},v));
-      saveList(K.notes,items);editing=null;set("__medsync_notadraft","");$("#esNX").value="";renderNotes();renderHero()});
+      saveList(K.notes,items);editing=null;nAb=false;set("__medsync_notadraft","");$("#esNX").value="";renderNotes()});
   }
 
   /* ===== Calificaciones: ¿cuánto necesito sacar? (por materia, con el peso de cada parcial) ===== */

@@ -111,3 +111,8 @@
 - [x] Fusionado (PR 166) y en el artefacto «Repositorio principal».
 - [ ] Faltan 105 preguntas para un MIR completo y más bloques de USMLE.
 - [ ] 126 casos sin guía en la app (la materia o el tema todavía no existe).
+
+## 2026-12-23 · Estudio menos cargado
+- [x] Tarjetas abre con «qué estudiar hoy» y un botón; las materias van en mosaico por semestre, cada una con su dibujo. Examen, Contador y Notas muestran solo lo principal; los ajustes van plegados.
+- [x] Estadísticas, depuradas y repetidas pasan a «Más». El entrenador abre con el plan y muestra solo el paso que sigue.
+- [ ] Marcos revisa cómo se ve.

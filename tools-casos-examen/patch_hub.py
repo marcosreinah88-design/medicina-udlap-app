@@ -31,17 +31,15 @@ MAT_BLOQUE = (
 # b) tarjeta en Estudio → Examen
 CASOS_JS = (
     '/*casosex*/\n'
-    'const CASOS_CARD=`<div style="margin:0 0 20px;padding-bottom:18px;border-bottom:1px solid var(--line)"><h3>Entrenador ENARM · MIR · USMLE</h3>'
-    '<p class="es-help">Simulacros de hasta examen completo con reloj, puntaje por especialidad y un plan diario según lo que fallas. Cada opción viene explicada.</p>'
-    '<div class="btns"><button class="cbtn sec" type="button" data-casos-go>Abrir el entrenador</button></div></div>`;\n'
+    'const CASOS_CARD=`<button class="es-lan" type="button" data-casos-go>${ARTE.svg("diana")}<b>Entrenador ENARM, MIR y USMLE</b><span>Simulacros y plan diario</span></button>`;\n'
     'document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-casos-go]");'
     'if(b)location.hash="mat-casos-examen"});\n'
     '/*/casosex*/\n'
 )
 CASOS_JS_VIEJO = re.compile(r"/\*casosex\*/.*?/\*/casosex\*/\n", re.S)
 RENDER_ANCLA = "function renderExam(){"
-EXAM_VIEJO = "box.innerHTML=`<h3>Modo examen <small>"
-EXAM_NUEVO = "box.innerHTML=`${CASOS_CARD}<h3>Modo examen <small>"
+EXAM_VIEJO = 'box.innerHTML=`<div class="es-lans">'
+EXAM_NUEVO = 'box.innerHTML=`<div class="es-lans">${CASOS_CARD}'
 
 # c) actividad en Mi progreso
 PROG_ANCLA = re.compile(r'^[ \t]*const sm=J\("sim-gastro-final-v1",\{\}\)\|\|\{\};for\(const id in sm\.p\|\|\{\}\)a\(dy[^\n]*\n', re.M)

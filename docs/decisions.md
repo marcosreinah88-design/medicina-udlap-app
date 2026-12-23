@@ -92,3 +92,7 @@
 - Regla de la página: una acción principal por pantalla; lo secundario va plegado o en «Más». No se quitó ninguna función.
 - Los dibujos por materia viven en `tools-estudio/arte-materias.js` y `arte.py` los copia a `estudio.js` y `casos.js` (el artefacto no admite archivos nuevos).
 - «Hoy» sugiere, en este orden: la materia del examen en los próximos 14 días, la última estudiada, la que tiene más repasos y la más grande del semestre.
+
+## 23 dic 2026 · Vercel sin copias de prueba
+- El proyecto de Vercel `carrera-de-medicina` ya no publica ramas ni PR (opción `previewDeploymentsDisabled` del proyecto, no hay `vercel.json`): solo `main`. Cada publicación guarda una copia completa de `site/` y el plan gratis tiene 10 GB.
+- Para ver un cambio antes de fusionarlo: abrir `site/index.html` con Playwright.

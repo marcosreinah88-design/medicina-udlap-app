@@ -1,4 +1,4 @@
-/* Efectos interactivos de la portada (tools-interaccion). Colores UDLAP; sirven en modo claro y oscuro. */
+/* Efectos interactivos de la portada (tools-interaccion). Colores de la marca; sirven en modo claro y oscuro. */
 /* Barra de navegación fija: aparece al pasar la portada */
 #inNav{position:fixed;z-index:26;left:0;right:0;top:0;padding:calc(8px + var(--mv-top,0px)) max(14px,env(safe-area-inset-right,0px)) 8px max(14px,env(safe-area-inset-left,0px));
   display:flex;align-items:center;gap:12px;background:rgba(0,59,42,.86);color:#f3f8f5;

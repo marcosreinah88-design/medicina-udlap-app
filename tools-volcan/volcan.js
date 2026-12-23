@@ -76,7 +76,7 @@
   /* partículas */
   let puffs=[],fall=[],bombs=[],sparks=[],flows=[],bolts=[],emit=[],glows=[],raf=0,last=0;
   function addPuff(o){puffs.push(Object.assign({age:0,spr:(Math.random()*4)|0},o))}
-  /* colores de la lava, sobrios y de la familia del naranja UDLAP: 1 = ámbar claro, .65 naranja UDLAP, .35 rojo óxido, 0 roca */
+  /* colores de la lava, sobrios y de la familia del naranja de la marca: 1 = ámbar claro, .65 naranja de la marca, .35 rojo óxido, 0 roca */
   const LAVA=[[0,[58,34,28]],[.35,[150,60,32]],[.65,[226,104,44]],[1,[240,178,120]]];
   function lavaColor(T,a){
     const k=clamp(T,0,1);let i=1;while(i<LAVA.length-1&&LAVA[i][0]<k)i++;

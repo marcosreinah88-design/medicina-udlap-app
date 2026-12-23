@@ -501,7 +501,7 @@ function upMon(){var I=parcInfo();$$(document,".cd-leads button").forEach(functi
   b.querySelector(".bar i").style.width=(x.n?x.d/x.n*100:0)+"%";b.setAttribute("aria-label",PARC[i].n+": "+x.n+" temas, "+x.d+" dominados")})}
 function hero(){var av=document.querySelector(".hgrid>.avance");if(!av||document.querySelector(".cd-side"))return;
  var k=document.getElementById("kick"),h=document.getElementById("ttl"),l=document.getElementById("lede");
- if(k)k.textContent="Cardiología · 7.º semestre · UDLAP";
+ if(k)k.textContent="Cardiología · 7.º semestre";
  if(h)h.innerHTML="El corazón, <em>de la falla al ritmo</em>";
  if(l)l.textContent="Tus 12 clases de Cardiología en una guía: insuficiencia cardiaca y choque, válvulas, endocarditis, pericardio, hipertensión, aorta, TEP y bloqueos, con calculadoras para practicar, tarjetas y preguntas tipo examen.";
  var w=el("div",{class:"cd-side"});av.before(w);w.append(monitor(),av);upMon()}

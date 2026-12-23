@@ -254,7 +254,7 @@ ${pushHTML()}
 <p class="st" style="margin-top:16px">¿Cambiaste de clave? <a href="#" data-a="off">Desconectar este aparato</a></p>`;
     }else{
       c.innerHTML=`<h3>Sincronizar Mac y cel</h3><p>Tus exámenes, plan, material y avances se guardan cifrados en un archivo privado de tu cuenta de GitHub, y tus aparatos lo comparten. Se hace una sola vez:</p>
-<ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&description=Medicina%20UDLAP" target="_blank" rel="noopener">Abre esta página de GitHub</a> (ya trae todo marcado).</li><li>En <b>Expiration</b> elige <b>No expiration</b>, baja hasta el final y presiona <b>Generate token</b>.</li><li>Copia la clave que empieza con <b>ghp_</b> y pégala aquí. Usa la misma en tu Mac y en tu cel.</li></ol>
+<ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&description=Carrera%20de%20Medicina" target="_blank" rel="noopener">Abre esta página de GitHub</a> (ya trae todo marcado).</li><li>En <b>Expiration</b> elige <b>No expiration</b>, baja hasta el final y presiona <b>Generate token</b>.</li><li>Copia la clave que empieza con <b>ghp_</b> y pégala aquí. Usa la misma en tu Mac y en tu cel.</li></ol>
 <input placeholder="ghp_…" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="st bad" hidden></p>
 <div class="row"><button data-a="go">Conectar</button><button class="sec" data-a="close">Cerrar</button></div>`;
     }

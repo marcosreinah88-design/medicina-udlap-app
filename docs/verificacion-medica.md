@@ -11,9 +11,13 @@ Pedido de Marcos (23 dic 2026): contrastar cada materia con guías vigentes, cor
 |---|---|
 | Cardiología (7º) | Hecha, 23 dic 2026 |
 | Gastroenterología (5º: Gastro, Esófago y Hepatobiliar) | Hecha, 23 dic 2026 |
-| Obstetricia (6º) | Al final: otro hilo la está cambiando |
+| Farmacología básica y II (3º y 4º) | Hecha, 23 dic 2026 |
+| Microbiología y Fisiología Clínica (3º) | Hecha, 23 dic 2026 |
+| Simulación IV, Cirugía, Inmunología, Nutrición y Hematología (4º) | Hecha, 23 dic 2026 |
+| Cirugía, Oftalmología, Otorrino, Psiquiatría e Imagenología (5º) | Hecha, 23 dic 2026 |
+| Dermatología, Infectología, Salud Pública y Obstetricia (6º) | Hecha, 23 dic 2026 |
+| Anatomofisiología, Bioquímica, Embriología, Histología, Fisiología, Biología Celular, Anatomía, Propedéutica, Simulación I a III y Neurología | Revisadas, sin cambios |
 | Nefrología (6º) | En espera de que Marcos avise |
-| Las demás | Pendientes |
 
 ## Cardiología
 | Tema | Antes decía | Ahora | Fuente |
@@ -75,3 +79,53 @@ Sin cambios: acalasia, Barrett, dispepsia, gastroparesia, diarrea aguda y cróni
 **Enlaces:** [V Consenso Mexicano H. pylori](https://www.revistagastroenterologiamexico.org/en-the-fifth-mexican-consensus-on-articulo-S2255534X25001641) · [ACG 2024 H. pylori](https://pubmed.ncbi.nlm.nih.gov/39626064/) · [Lyon 2.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC10846564/) · [ERGE ACG 2022](https://www.ccjm.org/content/89/12/700) · [ACG-CAG 2022](https://www.aafp.org/afp/2023/0500/practice-guidelines-antithrombotic-medication-management-gi-blee) · [andexanet, FDA](https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/update-safety-andexxa) · [andexanet, AABB](https://www.aabb.org/news-resources/news/article/2025/12/23/astrazeneca-withdraws-factor-xa-reversal-agent-from-u.s.-market) · [celiaquía ESsCD 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12704558/) · [Crohn ACG 2025](https://gi.org/journals-publications/ebgi/zhai_dalal_sep2025/) · [CUCI ACG 2025](https://gi.org/journals-publications/ebgi/alkazzi_aug2025/) · [estreñimiento 2023](https://gi.org/journals-publications/ebgi/schoenfeld2_june2023/) · [hepatitis A, CDC](https://www.cdc.gov/mmwr/volumes/67/wr/mm6743a5.htm) · [hepatitis, OMS 2024](https://www.who.int/news-room/releases/09-04-2024-who-sounds-alarm-on-viral-hepatitis-infections-claiming-3500-lives-each-day) · [hepatitis B EASL 2025](https://www.hepb.org/assets/Uploads/EASL-guidelines-May-2025.pdf) · [hepatitis B AASLD-IDSA 2025](https://www.worldgastroenterology.org/publications/e-wgn/e-wgn-expert-point-of-view-articles-collection/aasldidsa-2025-practice-guideline-on-chronic-hepatitis-b-key-updates-and-clinical-implications) · [hepatitis C y riñón](https://www.hcvguidelines.org/unique-populations/renal-impairment) · [hepatitis C aguda](https://www.hcvguidelines.org/node/666/summary) · [bulevirtida, EMA](https://www.ema.europa.eu/medicines/human/EPAR/hepcludex) · [hepatitis D, AASLD](https://www.epocrates.com/online/article/treat-hepatitis-d-earlier-new-aasld-guidance-expands-screening-and-antiviral-use) · [hepatitis autoinmune EASL 2025](https://easl.eu/news/easl-cpgs-autoimmune-hepatitis-2025/) · [CBP AGA/AASLD](https://www.aasld.org/aasld-and-aga-offer-first-medication-focused-guideline-treating-pbc) · [retiro del obeticólico](https://www.aasld.org/statement-aasld-aasld-acknowledges-withdrawal-obeticholic-acid-primary-biliary-cholangitis-and) · [semaglutida en MASH, FDA](https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash) · [colecistitis WSES 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7643471) · [porcelana](https://pmc.ncbi.nlm.nih.gov/articles/PMC8230643) · [colangitis ASGE 2021](https://sites.duke.edu/gifellowship/files/2021/07/ASGE-Cholangitis-Guidelines.2021.pdf) · [pancreatitis ACG 2024](https://med.aws.emory.edu/departments/medicine/_documents/khakoo-acg-management-of-acute-pancreatitis1.pdf)
 
 **Límites:** los 28 temas se leyeron completos, pero las tarjetas, preguntas y casos se revisaron buscando los datos que cambiaron, no uno por uno. Varias guías se leyeron en resúmenes oficiales o revisiones y no en texto completo (ACG 2024 y 2025, EASL hepatitis autoinmune, AASLD hepatitis D). No se abrieron la IAP 2025 de pancreatitis ni la ESGE de litiasis; no se encontró una actualización de Tokio. No hubo revisor independiente.
+
+## Las demás materias (23 dic 2026)
+Farmacología se corrige con `tools-verificacion/patch_farmaco.py`; las demás guías sin fuente en `tools-s12`, con `patch_general.py`. Dermatología, Obstetricia, Microbiología y Fisiología Clínica se corrigieron en `tools-s12/guias/*.txt`.
+
+| Materia | Antes decía | Ahora | Fuente |
+|---|---|---|---|
+| Farmacología | Gonorrea: ceftriaxona 125 mg | 500 mg (CDC) o 1 g (OMS) | CDC, OMS 2024 |
+| Farmacología | Tuberculosis: I+R+P, etambutol solo si hay resistencia | Etambutol desde el inicio (HRZE) | NOM-006, OMS 2025 |
+| Farmacología | Clindamicina en profilaxis de endocarditis | Ya no se recomienda | AHA 2021 |
+| Farmacología | *C. difficile*, candidemia, criptococo, influenza, VIH y hepatitis con esquemas previos | Primeras líneas actuales en cada fármaco | IDSA, OMS 2022, CDC, HHS, AASLD-IDSA |
+| Farmacología | AINE desde la semana 24 | Evitar desde la semana 20 | FDA 2020 |
+| Farmacología | Benzodiacepinas: bajar 25 % por semana | 5-10 % cada 2-4 semanas | ASAM 2025 |
+| Farmacología | Broncoespasmo: corticoide primero; salbutamol solo | β2 primero en la crisis; siempre con corticoide inhalado de base | GINA 2025 |
+| Farmacología | NOM-220 de 2002; NOM-241 para medicamentos | NOM-220-SSA1-2016; NOM-059-SSA1-2015 | DOF |
+| Microbiología | Polio oral; SRP con refuerzo escolar | Inactivada en hexavalente; SRP a los 12 y 18 meses | PRONAM vacunación 2026 |
+| Fisiología Clínica | Anti-amiloide «en investigación» | Lecanemab y donanemab aprobados; riesgo de ARIA | FDA |
+| Fisiología Clínica | Solo ACC/AHA 2017 | También «PA elevada» de la ESC | ESC 2024 |
+| Simulación IV | TSV y flutter 50-100 J; FA 120-200 J | TSV 100 J; flutter y FA 200 J | AHA 2025 |
+| Simulación IV | Posparo: SpO₂ 92-98 %, 32-36 °C | 90-98 %, 32-37.5 °C | AHA 2025 |
+| Simulación IV | EVC: solo alteplasa | También tenecteplasa 0.25 mg/kg | AHA/ASA 2026 |
+| Simulación IV | Trauma sin la edición nueva | Poco cristaloide, sangre pronto, hipotensión permisiva salvo en TCE | ATLS 11 |
+| Cirugía e Inmunología (4º) | SRIS y «sepsis grave» | Sepsis-3 | Sepsis-3, SSC 2026 |
+| Cirugía (4º) | Profilaxis hasta 24 h; sin epinefrina en dedos | Suspender al cerrar; en dedos es segura con precauciones | OMS, CDC, PMC9096863 |
+| Inmunología | Neumococo cada 5 años | Dosis única de conjugada | PRONAM vacunación 2026 |
+| Nutrición | ERC: 0.6 g/kg de proteína, topes fijos | 0.8 g/kg, sodio <2 g, K y P individualizados | KDIGO 2024 |
+| Hematología | Moxetumomab en recaída | Retirado en 2023 | Cancer Network |
+| Cirugía (5º) | GLOBOCAN 2012 y TNM 2010 de pene | Se agregan GLOBOCAN 2024 y TNM 8 | IARC, EAU |
+| Oftalmología | **Ceftriaxona neonatal máx. 125 mg** | Máx. 250 mg | CDC |
+| Oftalmología | Clamidia: azitromicina; láser después de gotas | Doxiciclina primero en no embarazadas; SLT de primera línea | CDC, AAO |
+| Otorrino | Faringitis: amoxicilina/clavulanato | Penicilina o amoxicilina sola; tirzepatida en SAOS; inmunoterapia en papilomatosis | CDC, FDA |
+| Psiquiatría | Cannabis 8.6 % | 12.0 % | ENCODAT 2025 |
+| Imagenología | Hepatocarcinoma sin biopsia desde 2 cm; «anaplásico»; marcapasos contraindicado | Desde 1 cm; grados con IDH; RM condicional | LI-RADS, OMS 2021 |
+| Infectología | *C. difficile*, endocarditis, ITU, hepatitis, criptococo | Recuadro por tema | IDSA 2025, Duke 2023, ESC 2023, OMS |
+| Infectología (Anki) | Variación antigénica: *T. cruzi* | ***T. brucei*** | Conocimiento general |
+| Salud Pública | FESP de 1997; IC 95 % | Renovación 2020; qué significa el intervalo | OPS |
+| Dermatología | Adrenalina SC o IM; ranitidina; 2.ª línea con prednisona o colchicina | IM; retirada; omalizumab, dupilumab o remibrutinib | FDA, guía de urticaria 2026 |
+| Dermatología | Miasis: ocluir | Gusano barrenador: extraer todo y notificar | CDC 2026 |
+| Dermatología | Sin inmunoterapia previa en melanoma III; sin fármacos nuevos | NADINA; icotrokinra y otros | FDA, AAD 2025 |
+| Obstetricia | SGB a las 35-37 semanas | 36 0/7 a 37 6/7 | ACOG CO 797 |
+| Obstetricia | Insulina y orales igual de eficaces | Insulina primera línea | ADA 2026, ACOG PB 190 |
+| Obstetricia | Hemorragia posparto: ≥500 mL | ≥300 mL con signo vital anormal; MOTIVE | OMS/FIGO/ICM 2025 |
+| Obstetricia | RPM 34-36.6: resolver | Resolver o vigilar; azitromicina | ACOG PB 217 |
+| Obstetricia | Criterios de Gibbs | Infección intraamniótica | ACOG 2024 |
+| Obstetricia | Amenaza de aborto: progesterona e indometacina a todas | Progesterona solo con sangrado y pérdida previa | NICE NG126 |
+| Obstetricia | Anti-D siempre; misoprostol solo | Se puede omitir antes de 12 semanas; mifepristona previa | ACOG 2024, PB 200 |
+| Obstetricia | Mola y NTG; MEC 2015; vacunas | Vigilancia más corta en la parcial, ultra alto riesgo ≥13; MEC 2025; VSR | Guía europea 2025, FIGO, OMS, PRONAM |
+
+**Enlaces:** AHA 2025, algoritmo de cardioversión (cpr.heart.org) · OMS, hemorragia posparto (nota del 5 oct 2025, who.int) · [PRONAM vacunación](https://dof.gob.mx/2026/CSG/PRONAM_Vacunacion_a_lo_largo_de_la_vida.pdf) · [CDC gonorrea neonatal](https://www.cdc.gov/stiapp/gonorrhea_neonates.html) · [CDC gusano barrenador](https://www.cdc.gov/new-world-screwworm/situation-summary/) · [OMS MEC 2025](https://www.who.int/publications/i/item/9789240115583) · [ADA 2026 embarazo](https://pmc.ncbi.nlm.nih.gov/articles/PMC12690181/) · [ACOG SGB](https://pubmed.ncbi.nlm.nih.gov/31977795/) · [ACOG Rh](https://pubmed.ncbi.nlm.nih.gov/39255498/) · [ACOG RPM](https://pubmed.ncbi.nlm.nih.gov/32080050/) · [NICE NG126](https://www.nice.org.uk/guidance/ng126) · KDIGO 2024 (kdigo.org, KDIGO-2024-CKD-Guideline.pdf) · [LI-RADS](https://pmc.ncbi.nlm.nih.gov/articles/PMC8415040/) · [OMS tumores SNC 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8328013/) · [epinefrina en dedos](https://pmc.ncbi.nlm.nih.gov/articles/PMC9096863/) · GLOBOCAN 2024 (gco.iarc.who.int, hojas de México y testículo) · ENCODAT 2025 (encuestas.insp.mx) · [NOM-006](https://dof.gob.mx/nota_detalle.php?codigo=5321934)
+
+**Límites:** en estas materias se leyeron las líneas con datos que cambian (dosis, cortes, fármacos, clasificaciones, cifras), no cada palabra; en las ciencias básicas, igual. Varias guías se consultaron en resúmenes y no en texto completo (ATLS 11, SSC 2026, urticaria 2026, ACOG). No se revisaron una por una las tarjetas de Anki: ni las de cada materia, ni AnKing, ni Dr. Leal. Las respuestas «por confirmar» de los exámenes siguen en espera.

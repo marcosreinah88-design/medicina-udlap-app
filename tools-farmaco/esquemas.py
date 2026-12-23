@@ -593,7 +593,7 @@ svg(G,'folato.svg',W,H,''.join(b))
 W,H=960,470
 b=[title(W,'Tuberculosis: esquema de 6 meses y dónde actúa cada fármaco')]
 x0=40; mw=140
-b.append(box(x0,76,2*mw,54,VERDE,VERDE,8)); b.append(T(x0+mw,100,'Fase intensiva · 2 meses',14,'#fff',w='bold')); b.append(T(x0+mw,120,'I + R + P (+ E o S si hay resistencia)',12,'#fff'))
+b.append(box(x0,76,2*mw,54,VERDE,VERDE,8)); b.append(T(x0+mw,100,'Fase intensiva · 2 meses',14,'#fff',w='bold')); b.append(T(x0+mw,120,'I + R + P + E †',12,'#fff'))
 b.append(box(x0+2*mw+4,76,4*mw-4,54,TEAL,TEAL,8)); b.append(T(x0+4*mw,100,'Fase de continuación · 4 meses',14,'#fff',w='bold')); b.append(T(x0+4*mw,120,'I + R',12,'#fff'))
 for m in range(7): b.append(line(x0+m*mw,134,x0+m*mw,142,GRIS,1.5)); b.append(T(x0+m*mw,158,f'mes {m}',11,GRIS))
 # micobacteria

@@ -83,7 +83,7 @@
 ## 23 dic 2026 · Verificación médica, parte 2: Gastroenterología
 - [x] 28 temas de la guía (y sus copias en Esófago y Hepatobiliar) contrastados; `tools-verificacion/patch_gastro.py`.
 - [x] Las mismas correcciones en exámenes, simulacros, casos y simulador (`patch_gastro_extra.py`); `ids.py` conserva la depuración y las repetidas de las tarjetas que cambiaron.
-- [ ] Siguen las demás materias, una por parte. Obstetricia al final; Nefrología espera a Marcos.
+- [x] Siguieron las demás materias (parte 3, abajo).
 
 ## 23 dic 2026 · Casos clínicos ENARM · MIR · USMLE
 - [x] Página con práctica y simulacro cronometrado (`tools-casos-examen/`), sin peso extra en la portada: los casos se bajan al empezar.
@@ -94,3 +94,7 @@
 - [x] «Sin identificar» pasa a Parcial 2 con el número real de cada pregunta (55 de 60) y Parcial 3 nuevo (47 de 50). El avance guardado se pasa solo a los ids nuevos (`id_anterior` → `migrar()` en `examen.js`).
 - [x] Guía de Obstetricia: 3 temas al final (Hodge y registro fetal; placentación, amenorrea y adolescente; repaso del tercer parcial). Quedan 25 temas y 173 subtemas.
 - [ ] Faltan en el banco: parcial 2, preguntas 14, 31, 32, 34 y 35; parcial 3, preguntas 13, 30 y 35.
+
+## 23 dic 2026 · Verificación médica, parte 3: todas las demás materias
+- [x] Farmacología (`patch_farmaco.py`), 4º, 5º, Infectología y Salud Pública (`patch_general.py`), y Dermatología, Obstetricia, Microbiología y Fisiología Clínica en su fuente. Registro en `verificacion-medica.md`.
+- [ ] Nefrología y las respuestas «por confirmar» esperan a Marcos. Las tarjetas de Anki no se han revisado una por una.

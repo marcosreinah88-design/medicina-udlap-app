@@ -17,3 +17,4 @@
 - 2026-12-23 · Una «Corrección» de la guía había cambiado algo que Marcos tenía bien (pericarditis: dolor + 2 criterios) por la regla de 2015. Lección: antes de corregir sus notas, buscar la guía más reciente, no la que uno recuerda.
 - 2026-12-23 · Al comparar «antes y después» se usó un `origin/main` local viejo y el antes no era la versión publicada. Lección: `git fetch` antes de sacar la copia de comparación.
 - 2026-12-23 · Un cambio hecho mientras `sync.js` leía la copia de GitHub se pisaba si el otro aparato había cambiado lo mismo. Ahora se vuelve a juntar justo antes de aplicar. Lección: después de cada `await`, releer lo local antes de escribir.
+- 2026-12-23 · Ligar tarjetas por parecido de palabras falló ~25 % en Farmacología II: la guía no cubre muchos fármacos de su mazo y la tarjeta caía en el subtema más parecido. Lección: tomar una muestra por guía antes de confiar en lo automático; si no cubre su mazo, va en `ESTRICTAS` y se revisa todo.

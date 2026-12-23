@@ -57,6 +57,11 @@
 - La base de la sincronización pasa a IndexedDB: era una copia completa de todo y ocupaba la mitad de localStorage. Los historiales se quedan en localStorage porque decenas de páginas los leen directo; hoy pesan unos 60 KB.
 - La base lleva una marca en localStorage. Sin ella, un localStorage vacío con la base viva se leería como «borré todo» y se borraría también en la Mac.
 - Si el iPhone borra todos los datos de la app, IndexedDB se va también: ahí lo que salva es la sincronización o un respaldo descargado.
+## 23 dic 2026 · Ligas por subtema
+- Las ligas van en un archivo aparte con ids, sin repetir textos ni tocar el banco. La práctica usa el mismo avance que Estudio: no hay otra lista que sincronizar.
+- Los casos cuya respuesta nombra el tema no salen al practicar ese subtema; solo en el repaso mezclado, con el tema oculto.
+- Fallar una pregunta no mueve las fechas de las tarjetas: marca el subtema «Por reforzar».
+
 ## 23 dic 2026 · Revisión de pendientes de Anki como decisión por defecto
 - Marcos pidió que las decidiéramos nosotros. Van en los datos del sitio y no en su almacenamiento: así no se escribe nada en sus aparatos, su decisión siempre gana y cada una se regresa con «Volver a revisar».
 - Una tarjeta corta no se fusiona en una lista larga si el dato ya lo pregunta otra. Lo corregido con guías lleva † y, si cambia una cifra de sus apuntes, casi siempre dice también la suya.

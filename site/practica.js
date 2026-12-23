@@ -6,7 +6,7 @@
 (function(){
 "use strict";
 var G=typeof window!=="undefined"?window:{};
-var SEMS=["s3","s4","s5"],DAY=864e5,MAX_SESION=15,MAX_MEZCLA=20,PASOS=[3,7,16,35];
+var SEMS=["s1","s2","s3","s4","s5","s6","s7"],DAY=864e5,MAX_SESION=15,MAX_MEZCLA=20,PASOS=[3,7,16,35];
 var RK="carrera-repaso",PK="carrera-preguntas-prog";
 var BASE=null;
 try{BASE=document.currentScript?document.currentScript.src:null}catch(e){BASE=null}

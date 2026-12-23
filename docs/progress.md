@@ -63,3 +63,8 @@
 ## 23 dic 2026 · Sin la universidad en textos visibles
 - [x] Diccionario inglés, fuentes de guías, avisos al cel, ventana de la Mac y enlace de la clave sin la universidad; `tools-venta/revisar.py` lo vigila en cada PR.
 - [x] También documentación, scripts, copia del artefacto y escudo viejo; `revisar.py` revisa todo el repo.
+
+## 23 dic 2026 · Pendientes de Anki revisadas
+- [x] 277 tarjetas de depuración: 200 corregidas, 67 se quedan igual y 10 retiradas; otras 11 fuera de la lista se ajustaron por repetir el mismo error. Quedan 13,832 en Estudio normal.
+- [x] 163 grupos repetidos: 18 confirmados y 145 descartados.
+- [x] Todo se ve con su motivo en Estudio → Depuración → Revisión manual y en Tarjetas repetidas, y se puede deshacer una por una.

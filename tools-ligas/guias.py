@@ -2,6 +2,19 @@
 # Para otro semestre: agregarlo aquí y seguir LEEME.md.
 import re
 GUIAS={
+ 's1':{
+  's1/guias/histologia.html':['histologia'],
+  's1/guias/bioquimica.html':['bioquimica'],
+  's1/guias/anatomofisiologia.html':['anatomofisiologia'],
+  's1/guias/embriologia-genetica.html':['embriologia-genetica'],
+  's1/guias/simulacion-i.html':['simulacion-i','anki-simulacion-i'],
+ },
+ 's2':{
+  's2/guias/anatomia-humana-i.html':['anatomia-humana-i','anki-anatomia-humana-i'],
+  's2/guias/biologia-celular.html':['biologia-celular'],
+  's2/guias/fisiologia.html':['fisiologia'],
+  's2/guias/simulacion-ii.html':['simulacion-ii','anki-simulacion-ii'],
+ },
  's3':{
   's3/farmacologia/index.html':['farmacologia','anki-farmacologia'],
   's3/anatomia/index.html':['anatomia','anki-anatomia'],
@@ -26,15 +39,29 @@ GUIAS={
   's5/psiquiatria/index.html':['psiquiatria'],
   's5/imagenologia/index.html':['imagenologia','anki-imagenologia'],
  },
+ 's6':{
+  's6/dermatologia/index.html':['dermatologia'],
+  's6/obstetricia/index.html':['obstetricia'],
+  's6/neurologia/index.html':['neurologia'],
+  's6/nefrologia/index.html':['nefrologia'],
+  's6/artefactos/infectologia.html':['infectologia','anki-infectologia'],
+  's6/artefactos/salud-publica.html':['salud-publica','anki-salud-publica'],
+ },
+ 's7':{
+  's7/cardiologia/index.html':['cardiologia'],
+ },
 }
 # guías que no cubren todo lo de su mazo (fármacos o temas sin subtema): el parecido engaña, así que todo se revisa a mano
-ESTRICTAS={'farmacologia-ii','inmunologia','nutricion','farmacologia','anatomia','fisiologia-clinica','microbiologia','simulacion-iii','propedeutica'}
+ESTRICTAS={'farmacologia-ii','inmunologia','nutricion','farmacologia','anatomia','fisiologia-clinica','microbiologia','simulacion-iii','propedeutica',
+ 'anatomia-humana-i','biologia-celular','fisiologia','simulacion-ii',
+ 'histologia','bioquimica','anatomofisiologia','embriologia-genetica','simulacion-i',
+ 'dermatologia','obstetricia','neurologia','nefrologia','infectologia','salud-publica','cardiologia'}
 # guías que repiten los temas de otra con las mismas llaves
 IGUAL={'s5/esofago/index.html':'s5/gastro/index.html','s5/hepatobiliar/index.html':'s5/gastro/index.html'}
 # subtemas que no llevan práctica: casos (regalarían el diagnóstico), autoevaluación, notas
 def salta(tema,sub):
     t,s=tema.lower(),sub.lower()
-    return bool(re.search(r'^casos cl|autoevaluaci',t) or re.search(r'^casos?\b|\bcasos (cl|para)|perlas de casos|\bquiz\b|tarjetas de memoria|notas sobre|bibliograf|siguiente paso\?|qué haces\?',s))
+    return bool(re.search(r'^casos? cl|autoevaluaci',t) or re.search(r'^casos?\b|\bcasos (cl|para)|perlas de casos|\bquiz\b|tarjetas de memoria|notas sobre|bibliograf|siguiente paso\?|qué haces\?',s))
 # nombre corto de una guía: s5/gastro/index.html → gastro · s4/apps/hematologia.html → hematologia
 corto=lambda p:p.split('/')[1] if p.endswith('/index.html') else p.split('/')[-1][:-5]
 # títulos que en subtemas.json quedan cortados

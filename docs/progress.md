@@ -69,7 +69,8 @@
 - [x] Las preguntas falladas vuelven espaciadas (1, 3, 7, 16, 35, 90 días) y «Subtemas por reforzar» en Repaso de hoy, con repaso mezclado.
 - [x] Parte 2, 4º: 3,907 tarjetas y 422 preguntas en 433 de sus 476 subtemas.
 - [x] Parte 3, 3º: 1,310 tarjetas y 224 preguntas en 260 de sus 293 subtemas, todas leídas una por una.
-- [ ] Siguen 1º, 2º, 6º y 7º (pasos en `tools-ligas/LEEME.md`). Cardiología: usar la versión verificada (PR 155).
+- [x] Partes 4 a 7: 1º (141 de 151 subtemas), 2º (122 de 130), 6º (431 de 460) y 7º (69 de 79); 2,633 tarjetas y 875 preguntas. Con esto quedan los 7 semestres.
+- [x] 54 tarjetas falsas fuera de Estudio (colores, íconos e ids de imagen que `banco.js` tomaba como tarjetas).
 
 ## 23 dic 2026 · Pendientes de Anki revisadas
 - [x] 277 tarjetas de depuración: 200 corregidas, 67 se quedan igual y 10 retiradas; otras 11 fuera de la lista se ajustaron por repetir el mismo error. Quedan 13,832 en Estudio normal.

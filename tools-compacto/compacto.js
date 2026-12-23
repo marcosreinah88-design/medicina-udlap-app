@@ -137,7 +137,7 @@
     }
     /* si la página trae su propia barra fija abajo (p. ej. Estudiar/Tarjetas/Examen), el botón va encima */
     function esquiva(){
-      if(!box)return;var w=d.defaultView,H=w.innerHeight,W=w.innerWidth,b=0;
+      if(!box||!d.defaultView)return;/* la página ya se cerró */var w=d.defaultView,H=w.innerHeight,W=w.innerWidth,b=0;
       [].forEach.call(d.body.children,function(e){
         if(e===box||e.id==="inITop"||e.id==="inINav"||e.id==="movil-sp")return;
         var c=w.getComputedStyle(e);if(c.position!=="fixed"&&c.position!=="sticky")return;if(c.display==="none"||c.visibility==="hidden"||+c.opacity===0)return;

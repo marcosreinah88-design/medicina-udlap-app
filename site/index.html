@@ -4285,6 +4285,8 @@ body{margin:0}
   var fr=document.getElementById("frames");if(fr)watch(document);
 })();
 </script>
+
+<style id="ventaSinEsc">#bbBtn,#calUdCard,#calFbCard,.mtoggles,.mlegend .uleg{display:none!important}.aj-sw:has(#ajUd),.aj-sw:has(#ajFb){display:none!important}</style>
 <style id="compacto">
 /* ===== visor compacto: una sola barra arriba y menos alto en el cel (tools-compacto) ===== */
 #viewer .cx{display:none}
@@ -4447,7 +4449,7 @@ body{margin:0}
     }
     /* si la página trae su propia barra fija abajo (p. ej. Estudiar/Tarjetas/Examen), el botón va encima */
     function esquiva(){
-      if(!box)return;var w=d.defaultView,H=w.innerHeight,W=w.innerWidth,b=0;
+      if(!box||!d.defaultView)return;/* la página ya se cerró */var w=d.defaultView,H=w.innerHeight,W=w.innerWidth,b=0;
       [].forEach.call(d.body.children,function(e){
         if(e===box||e.id==="inITop"||e.id==="inINav"||e.id==="movil-sp")return;
         var c=w.getComputedStyle(e);if(c.position!=="fixed"&&c.position!=="sticky")return;if(c.display==="none"||c.visibility==="hidden"||+c.opacity===0)return;
@@ -4501,5 +4503,36 @@ body{margin:0}
   try{MOV.addEventListener("change",function(){if(!MOV.matches)muestra(true)})}catch(e){}
 })();
 </script>
-
-<style id="ventaSinEsc">#bbBtn,#calUdCard,#calFbCard,.mtoggles,.mlegend .uleg{display:none!important}.aj-sw:has(#ajUd),.aj-sw:has(#ajFb){display:none!important}</style>
+<!--velocidad--><style id="velocidad">
+/* el pulso del semestre actual: antes animaba box-shadow (repinta en cada cuadro); ahora solo transform y opacity (lo mueve la GPU) */
+.tnode.now .dot{animation:none;position:relative}
+.tnode.now .dot::after{content:"";position:absolute;inset:-2.5px;border-radius:50%;border:6px solid var(--orange);opacity:0;pointer-events:none;animation:velPulso 2.4s ease-in-out infinite}
+@keyframes velPulso{0%,100%{transform:scale(1);opacity:0}50%{transform:scale(1.3);opacity:.28}}
+/* con un semestre, guía o pantalla abierta encima, la portada no se mueve */
+html.vel-tapada .tnode.now .dot::after,html.vel-tapada .sky-stars circle.tw{animation:none}
+@media (max-width:700px){
+/* en el cel las estrellas parpadean en el lienzo del paisaje (paisaje.js), no en el SVG */
+html.pj .sky-stars circle.tw{animation:none}
+/* el desenfoque se recalcula en cada cuadro al deslizar: color casi sólido en su lugar */
+#inNav,.gh-kpis div,.theme,.skylbl{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#inNav{background:rgba(0,59,42,.97)!important}
+}
+@media (prefers-reduced-motion:reduce){.tnode.now .dot::after{animation:none}}
+</style><script id="velocidad-js">
+/* En el cel quedan en memoria las 3 últimas páginas abiertas (antes todas: con varias guías pesadas el iPhone se trababa o recargaba la app) */
+(function(){
+  var F=document.getElementById("frames"),V=document.getElementById("viewer"),n=0;if(!F||!V||!window.MutationObserver)return;
+  var chico=matchMedia("(pointer:coarse)").matches;
+  function poda(){
+    var a=[].slice.call(F.children).filter(function(f){return f.tagName==="IFRAME"});
+    a.forEach(function(f){if(!f.hidden)f.__vel=++n});
+    if(!chico||a.length<=3)return;
+    a.sort(function(x,y){return (x.__vel||0)-(y.__vel||0)}).slice(0,a.length-3).forEach(function(f){
+      if(!f.hidden)return;for(var k in frames)if(frames[k]===f)delete frames[k];f.remove()});
+  }
+  new MutationObserver(poda).observe(F,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+  function tapa(){document.documentElement.classList.toggle("vel-tapada",!V.hidden||!!document.querySelector(".cal:not([hidden])"))}
+  new MutationObserver(tapa).observe(V,{attributes:true,attributeFilter:["hidden"]});
+  addEventListener("hashchange",function(){setTimeout(tapa,80)});addEventListener("popstate",function(){setTimeout(tapa,80)});tapa();
+})();
+</script><!--/velocidad-->

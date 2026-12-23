@@ -517,7 +517,7 @@
     if($("#esNew"))$("#esNew").addEventListener("change",ev=>{setLim({lim:+ev.target.value});if(rv){rv.destroy();rv=null;rvKey=null}render()});
     $("#esIA").addEventListener("submit",ev=>{ev.preventDefault();genIA(ev.target)});
     /* el índice de comparación se arma en cuanto abres «Agregar tarjeta» o «Crear con IA», para que el aviso salga al instante */
-    document.querySelectorAll('#estudio [data-fold="es-addc"],#estudio [data-fold="es-ia"]').forEach(d=>d.addEventListener("toggle",()=>{if(d.open)setTimeout(simIndex,400)}));
+    document.querySelectorAll('#estudio [data-fold="es-addc"],#estudio [data-fold="es-ia"]').forEach(d=>d.addEventListener("toggle",()=>{/* también avisa al armar la pantalla escondida: ahí no hay que preparar nada */if(d.open&&!$("#estudio").hidden)setTimeout(simIndex,400)}));
     mineCards();
   }
   /*sim1*/ /* ===== ¿ya existe? Al agregar tarjetas (a mano o con IA) se comparan con TODAS (similares.js, en el aparato).

@@ -3753,6 +3753,16 @@ if(location.hash.startsWith("#mat-")&&location.hash!=="#mat-anking")OtrosLib.ope
   addEventListener("hashchange",abre);abre();
   if(document.readyState==="complete")boton();else addEventListener("load",boton);
 })()</script><!--/algoritmos-->
+<!--guardia--><style>@media (max-width:760px){#guardBtn{display:none}}</style><script>(function(){
+  var s=null;
+  function abre(){if(window.Guardia||s||!/^#guardia(~|$)/.test(location.hash))return;
+    s=document.createElement("script");s.src="guardia.js";
+    s.onerror=function(){s.remove();s=null;if(/^#guardia/.test(location.hash))location.hash=""};document.body.appendChild(s)}
+  function boton(){var c=document.getElementById("algoBtn")||document.getElementById("calcBtn")||document.getElementById("esBtn")||document.getElementById("grBtn");if(!c||document.getElementById("guardBtn"))return;
+    c.insertAdjacentHTML("afterend",'<a class="theme" id="guardBtn" href="#guardia" aria-label="Modo guardia" title="Modo guardia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span>Guardia</span></a>')}
+  addEventListener("hashchange",abre);abre();
+  if(document.readyState==="complete")boton();else addEventListener("load",boton);
+})()</script><!--/guardia-->
 <script src="anim.js"></script>
 <script src="subrayar.js"></script>
 <script src="respaldo.js"></script><script src="guardado.js"></script><script src="sync.js"></script>

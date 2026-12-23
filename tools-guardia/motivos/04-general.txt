@@ -1,0 +1,178 @@
+@m fiebre | Fiebre o sepsis | infección, sepsis, choque séptico, escalofrío, bacteriemia, neutropenia
+@f ssc-2026, sepsis3, pmc-vasopresores, aafp-pielonefritis-2020, aafp-nac-2020, idsa-intraabdominal, ficha-paracetamol, nom-004
+@a inf-sepsis, inf-meningitis, neu-nac
+@c qsofa, sofa, sirs, curb-65
+! PAS menor de 90, PAM menor de 65 o lactato mayor de 2 mmol/L | Choque séptico probable: cultivos, antibiótico en 1 h y cristaloide.
+! Confusión, FR de 22 o más o piel moteada | Sepsis hasta demostrar lo contrario.
+! Quimioterapia reciente | Neutropenia febril: antibiótico antipseudomonas en 1 h, sin esperar la biometría. Fármaco y dosis según el protocolo del hospital.
+! Púrpura o rigidez de nuca | Meningococo o meningitis: ceftriaxona 2 g IV ya; en meningitis sigue cada 12 h.
+! Dolor desproporcionado en piel, ampollas o crepitación | Fascitis necrosante: Cirugía urgente.
+! Zona de dengue con dolor abdominal intenso, vómito persistente o sangrado de mucosas | Dengue con signos de alarma: hospitalizar, líquidos y vigilar hematócrito y plaquetas.
+! Orina infectada con obstrucción, o absceso | Sin drenaje no mejora: controlar el foco.
+? ¿Desde cuándo? ¿Más de 7 días? | fiebre de más de 7 días
+? ¿Escalofrío que lo hace temblar? | escalofrío intenso
+? ¿Tos o falta de aire? | tos o disnea
+? ¿Ardor al orinar o dolor en el costado? | disuria o dolor en flanco
+? ¿Dolor abdominal o diarrea? | dolor abdominal o diarrea
+? ¿Dolor de cabeza con cuello rígido? | cefalea con rigidez de cuello
+? ¿Herida, piel roja o manchas? | lesiones en piel
+? ¿Cirugía, sonda, catéter u hospital reciente? | procedimiento u hospitalización reciente
+? ¿Viaje o zona de dengue o paludismo? | viaje o estancia en zona de dengue o paludismo
+? ¿Quimioterapia, esteroides, VIH o sin bazo? | inmunosupresión
+? ¿Antibióticos en los últimos 3 meses? | uso reciente de antibióticos
+E Piel moteada o llenado lento | piel moteada o llenado capilar lento
+E Confusión | confusión
+E Estertores | estertores
+E Dolor abdominal o a la puñopercusión | dolor abdominal o a la puñopercusión lumbar
+E Rigidez de nuca | rigidez de nuca
+E Petequias o púrpura | petequias o púrpura
+E Soplo cardiaco | soplo cardiaco
+P Lactato | Hipoperfusión; repetirlo para guiar la reanimación.
+P Hemocultivos | 2 pares antes del antibiótico, si no lo retrasan.
+P Biometría, creatinina, bilirrubinas y plaquetas | Daño de órgano (SOFA).
+P Examen general y cultivo de orina | Foco urinario.
+P Radiografía de tórax | Foco pulmonar.
+S Foco abdominal o urinario obstruido | Ultrasonido o tomografía.
+S Zona de dengue | NS1 y serología; evitar antiinflamatorios y ácido acetilsalicílico.
+S Zona de paludismo | Gota gruesa.
+S Soplo o catéter | Ecocardiograma y retiro del catéter.
+D Cristaloide balanceado | Hipotensión o lactato alto | 30 mL/kg IV en las primeras 3 h | En bolos y revalorando. Con falla cardiaca o renal, bolos chicos.
+C 30 | 30 | 0 | mL
+D Antibiótico empírico | Choque o sepsis probable | En 1 h o menos. Si es posible sepsis pero sin choque, hasta 3 h | Elegir por foco, alergias y resistencia del hospital.
+D Ceftriaxona | Foco urinario, pulmonar o abdominal comunitario | 1-2 g IV cada 24 h | Pulmón: agregar azitromicina 500 mg. Abdomen: agregar metronidazol 500 mg cada 8 h. No cubre Pseudomonas.
+D Norepinefrina | PAM menor de 65 a pesar de líquidos | Iniciar 0.05-0.1 µg/kg/min IV y titular a PAM de 65 mmHg | Puede iniciar por vena periférica buena mientras hay catéter. En mayores de 65 años, PAM de 60-65.
+D Hidrocortisona | Choque que sigue pidiendo vasopresor | 200 mg IV al día (50 mg cada 6 h) | Vigilar glucosa.
+D Paracetamol | Fiebre con malestar | 1 g IV o VO cada 6 h. Máximo 4 g al día | Con menos de 50 kg: 15 mg/kg por dosis. Con daño hepático, máximo 3 g al día.
+N1 Inicia hace ___ con fiebre de hasta ___ °C, con ___. Foco probable: ___. Lactato inicial: ___ mmol/L.
+N2 ___ (infección sin sepsis / sepsis / choque séptico) de foco ___.
+N3 Cultivos a las ___, antibiótico (___) a las ___, líquidos ___ mL, control del foco y repetir lactato en ___ h.
+
+@m glucosa | Azúcar muy alta | hiperglucemia, cetoacidosis, estado hiperosmolar, diabetes descontrolada, CAD, EHH
+@f ada-crisis-2024, nom-004
+@a end-cad, nef-hiperk
+@c brecha-anionica, osmolaridad, sodio-corregido, delta-ratio, winter
+! Respiración profunda, aliento a fruta o vómito | Cetoacidosis: cetonas, gasometría y potasio ya.
+! Potasio menor de 3.5 mmol/L | No iniciar insulina: primero reponer potasio.
+! Confusión con glucosa de 600 mg/dL o más | Estado hiperosmolar: líquidos y vigilancia estrecha.
+! Toma empagliflozina, dapagliflozina o canagliflozina | Puede haber cetoacidosis con glucosa casi normal: pedir cetonas.
+! Dolor torácico, fiebre o déficit focal | Buscar el detonante: infarto, infección o evento cerebral.
+? ¿Mucha sed y orina mucho? | poliuria y polidipsia
+? ¿Vómito o dolor abdominal? | vómito o dolor abdominal
+? ¿Dejó o cambió la insulina? | omisión o cambio de insulina
+? ¿Fiebre, tos o ardor al orinar? | síntomas de infección
+? ¿Dolor en el pecho? | dolor torácico
+? ¿Bajó de peso? | pérdida de peso
+? ¿Esteroides o medicamento nuevo? | uso de esteroides o medicamento nuevo
+? ¿Toma algún «-gliflozina»? | uso de inhibidor de SGLT2
+? ¿Está embarazada? | embarazo
+E Respiración profunda y rápida | respiración de Kussmaul
+E Aliento cetónico | aliento cetónico
+E Mucosas secas | mucosas secas
+E Somnolencia o confusión | somnolencia o confusión
+E Foco de infección (piel, pie, pulmón, orina) | foco infeccioso aparente
+P Glucosa y β-hidroxibutirato | Cetosis: 3 mmol/L o más, o cetonas en orina de 2+ o más.
+P Gasometría venosa | Cetoacidosis: pH menor de 7.3 o HCO3 menor de 18.
+P Electrolitos y creatinina | El potasio decide si se inicia insulina. Repetir cada 2-4 h.
+P Osmolalidad efectiva | Hiperosmolar: mayor de 300 mOsm/kg.
+P ECG | Potasio e isquemia.
+P Prueba de embarazo | Mujer en edad fértil.
+S Infección | Biometría, orina, radiografía y cultivos.
+S Isquemia | Troponina.
+S Dolor abdominal que no cede al corregir | Lipasa e imagen.
+D Solución salina o balanceada | Cetoacidosis o hiperosmolar | 500-1 000 mL/h IV por 2-4 h | Con falla cardiaca o renal: bolos de 250 mL y revalorar.
+D Potasio | Junto con la insulina si está entre 3.5 y 5 | 10-20 mmol en cada litro. Meta de 4-5 mmol/L | Menor de 3.5: 10 mmol/h y esperar la insulina. Mayor de 5: no dar y medir cada 2 h. Confirmar que orina.
+D Insulina rápida IV | Cetoacidosis con potasio de 3.5 o más | 0.1 UI/kg/h en infusión | Bajar a 0.05 UI/kg/h con glucosa menor de 250 mg/dL. No suspender mientras haya cetosis.
+C 0.1 | 0.1 | 0 | UI/h
+D Insulina rápida IV, hiperosmolar | Hiperosmolar sin cetosis | 0.05 UI/kg/h en infusión | Primero líquidos. No bajar la glucosa más de 90-120 mg/dL por hora.
+C 0.05 | 0.05 | 0 | UI/h
+D Dextrosa al 5-10 % | Glucosa menor de 250 mg/dL | Agregarla a los líquidos y seguir con insulina | Permite cerrar la cetosis sin hipoglucemia.
+D Bicarbonato | Solo con pH menor de 7.0 | 100 mmol en 400 mL de agua estéril, en 2 h | De rutina no sirve y baja el potasio.
+N1 Inicia hace ___ con ___. Diabetes tipo ___ desde hace ___; tratamiento: ___; última dosis de insulina: ___.
+N2 ___ (cetoacidosis leve/moderada/grave / estado hiperosmolar / hiperglucemia sin crisis), detonante probable: ___. Glucosa ___, pH ___, HCO3 ___, cetonas ___, potasio ___.
+N3 Líquidos, potasio, insulina ___ UI/h desde las ___, glucosa cada hora, electrolitos y gasometría cada 2-4 h, y tratar el detonante.
+
+@m renal | Dolor de costado o de espalda | cólico renal, litiasis, piedras, pielonefritis, lumbalgia, cintura, riñón
+@f eau-litiasis-2025, nice-ng118, aafp-pielonefritis-2020, aafp-tamsulosina, nhs-cauda, msd-lumbalgia, ficha-ketorolaco, ficha-metamizol, ficha-paracetamol, nom-004
+@c qsofa, ckd-epi
+! Fiebre con obstrucción o piedra | Drenaje urgente (catéter o nefrostomía) y antibiótico de inmediato.
+! Mayor de 50 años con primer «cólico», hipotensión o masa pulsátil | Aneurisma de aorta: ultrasonido a pie de cama.
+! No puede orinar, anestesia en silla de montar o debilidad en ambas piernas | Cauda equina: resonancia urgente.
+! Riñón único, falla renal o no orina | Urología y descomprimir.
+! Dolor de espalda con cáncer, fiebre o drogas IV | Metástasis o absceso epidural: resonancia.
+! Embarazo | Ultrasonido primero; sin antiinflamatorios.
+? ¿Va y viene, y no encuentra postura? | dolor cólico sin posición antiálgica
+? ¿Baja a la ingle o genitales? | irradiación a ingle o genitales
+? ¿Sangre en la orina? | hematuria
+? ¿Fiebre o escalofrío? | fiebre o escalofrío
+? ¿Ardor o urgencia al orinar? | disuria o urgencia
+? ¿Ha tenido piedras? | litiasis previa
+? ¿Dejó de orinar? | anuria o retención urinaria
+? ¿Debilidad u hormigueo en piernas? | debilidad o parestesias en piernas
+? ¿Se le duerme la zona de los genitales o el ano? | anestesia en silla de montar
+? ¿Empezó al cargar o con un golpe? | relación con esfuerzo o traumatismo
+? ¿Cáncer o pérdida de peso? | cáncer o pérdida de peso
+E Dolor a la puñopercusión | dolor a la puñopercusión lumbar
+E Masa abdominal pulsátil | masa abdominal pulsátil
+E Dolor o masa testicular | dolor o masa testicular
+E Debilidad o reflejos disminuidos en piernas | debilidad o hiporreflexia en piernas
+E Dolor al tocar la columna | dolor a la palpación de la columna
+P Examen general de orina | Sangre e infección. Sin sangre no se descarta una piedra.
+P Creatinina y electrolitos | Función renal antes de antiinflamatorio o contraste.
+P Biometría | Infección.
+P Prueba de embarazo | Mujer en edad fértil.
+S Cólico renal | Tomografía simple de baja dosis; ultrasonido en embarazo o jóvenes.
+S Pielonefritis | Urocultivo; imagen si hay sepsis, sospecha de piedra o no mejora en 48-72 h.
+S Cauda equina o absceso | Resonancia urgente; medir orina residual.
+S Lumbalgia sin alarma | No necesita imagen.
+D Ketorolaco | Cólico renal | 30 mg IV; luego cada 6 h. Máximo 5 días | 15 mg con 65 años o más, menos de 50 kg o daño renal. No dar con falla renal avanzada, sangrado, úlcera, anticoagulante, alergia a antiinflamatorios, deshidratación ni embarazo.
+D Metamizol | Alternativa al antiinflamatorio | 1 g IV muy lento cada 6-8 h. Máximo 4 g al día | Si se pasa rápido baja la presión. No dar con alergia a pirazolonas, agranulocitosis previa o tercer trimestre.
+D Paracetamol | Si no puede usar antiinflamatorio | 1 g IV en 15 min cada 6 h. Máximo 4 g al día | Con menos de 50 kg: 15 mg/kg por dosis. Con daño hepático, máximo 3 g al día.
+D Tamsulosina | Piedra de 5-10 mm en uréter distal | 0.4 mg VO al día, hasta 4 semanas | Uso fuera de ficha. Puede causar mareo al pararse.
+D Ceftriaxona | Pielonefritis que se hospitaliza | 1 g IV cada 24 h | Ajustar con el urocultivo. Con choque u obstrucción: antibiótico más amplio y drenaje.
+N1 Inicia hace ___ con dolor en ___ (derecho/izquierdo), de inicio ___, intensidad ___/10, irradiado a ___, con ___.
+N2 Probable ___ (cólico renal / pielonefritis / lumbalgia mecánica), sin/con datos de complicación: ___.
+N3 Analgesia, orina y función renal, imagen según sospecha. Alta con datos de alarma si controla el dolor y tolera vía oral, o ingreso por ___.
+
+@m alergia | Reacción alérgica | anafilaxia, ronchas, urticaria, angioedema, picadura, hinchazón de cara
+@f wao-2020, msd-anafilaxia, pmc-anafilaxia-2014, nom-004
+@a urg-anafilaxia
+! Piel más dificultad para respirar, hipotensión o vómito repetido | Anafilaxia: adrenalina IM en el muslo ya.
+! Hipotensión, broncoespasmo o laringe tras un alérgeno conocido | Anafilaxia aunque no haya ronchas.
+! Voz ronca, estridor o lengua hinchada | Preparar vía aérea temprano; pedir ayuda de Anestesia.
+! Sigue mal tras 2 dosis de adrenalina | Infusión de adrenalina, líquidos y Terapia Intensiva.
+! Toma betabloqueador y no responde | Glucagón IV.
+! Hinchazón sin ronchas y toma un IECA | Angioedema por IECA: no responde bien a adrenalina ni antihistamínico; cuidar vía aérea.
+? ¿Le falta el aire o le silba el pecho? | disnea o sibilancias
+? ¿Cambio de voz o dificultad para tragar? | cambio de voz o dificultad para tragar
+? ¿Ronchas o comezón? | urticaria o prurito
+? ¿Se hinchó cara, labios o lengua? | edema de cara, labios o lengua
+? ¿Mareo o desmayo? | mareo o síncope
+? ¿Vómito o dolor abdominal? | vómito o dolor abdominal
+? ¿Alimento, medicamento o picadura antes? | exposición a alimento, medicamento o picadura
+? ¿Le había pasado antes? | reacciones previas
+? ¿Asma? | asma
+? ¿Betabloqueador o IECA? | uso de betabloqueador o IECA
+E Estridor | estridor
+E Sibilancias | sibilancias
+E Urticaria | urticaria
+E Edema de lengua o úvula | edema de lengua o úvula
+E Piel fría o llenado lento | piel fría o llenado capilar lento
+P Diagnóstico clínico | No esperar estudios para tratar.
+P Monitor, presión y oximetría | Continuos; presión cada 5 min al inicio.
+P ECG | Mayor de 50 años, dolor torácico o cardiopatía.
+P Triptasa sérica | Si hay duda: entre 15 min y 3 h del inicio.
+S Broncoespasmo que persiste | Radiografía y gasometría.
+S Hinchazón sin ronchas repetida | C4 para angioedema hereditario.
+D Adrenalina IM | Anafilaxia, primer fármaco siempre | 0.01 mg/kg de 1 mg/mL en la cara lateral del muslo. Máximo 0.5 mg; repetir cada 5-15 min | Acostado y con piernas en alto. No hay contraindicación absoluta. No dar SC ni en bolo IV si tiene pulso.
+C 0.01 | 0.01 | 0.5 | mg
+D Solución salina | Hipotensión | Bolos de 10-20 mL/kg IV | Pueden necesitar varios litros. Vigilar si hay falla cardiaca.
+C 10 | 20 | 0 | mL
+D Adrenalina en infusión | Sin respuesta a 2 dosis IM y líquidos | Iniciar 0.1 µg/kg/min IV y titular | Solo con monitor y apoyo de un experto.
+D Salbutamol nebulizado | Broncoespasmo que persiste | 2.5-5 mg cada 20 min | Va después de la adrenalina, no en su lugar.
+D Difenhidramina | Ronchas y comezón | 25-50 mg IV lento | Solo quita síntomas de piel. Da sueño.
+D Metilprednisolona | Asma o cuadro prolongado | 1 mg/kg IV. Máximo 80 mg | No actúa en la urgencia ni previene con certeza una segunda reacción.
+C 1 | 1 | 80 | mg
+D Glucagón | Usa betabloqueador y no responde | 1-5 mg IV en 5 min; luego 5-15 µg/min | Provoca vómito: proteger la vía aérea.
+N1 Inicia ___ min después de ___ (alimento/medicamento/picadura) con ___. Adrenalina a las ___ (dosis: ___), respuesta: ___.
+N2 ___ (anafilaxia / urticaria aguda / angioedema) por probable ___.
+N3 Observación ___ h (1 h si fue leve y respondió a una dosis; 6 h o más si fue grave o requirió más de una). Alta con autoinyector si es posible, plan escrito, evitar el detonante y referir a Alergología.

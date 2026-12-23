@@ -1,0 +1,132 @@
+@m abdomen | Dolor abdominal | abdomen agudo, panza, estómago, apendicitis, colecistitis, pancreatitis, vesícula, oclusión
+@f msd-dolor-abd, msd-apendicitis, msd-colecistitis, msd-pancreatitis, idsa-intraabdominal, ficha-paracetamol, ficha-ketorolaco, ficha-butilhioscina, ficha-morfina, ficha-ondansetron, nom-004
+@a gas-coledoco, gin-sangrado
+@c alvarado, bisap, indice-choque
+! Hipotensión, taquicardia o piel fría | Dos vías gruesas, cristaloide, cruce de sangre y avisar a Cirugía.
+! Abdomen rígido o rebote generalizado | Ayuno, antibiótico y Cirugía urgente. Si está inestable, no esperar la tomografía.
+! Dolor intenso con exploración casi normal | Pensar en isquemia mesentérica: lactato y angiotomografía.
+! Mayor de 50 años con dolor súbito en abdomen, espalda o flanco | Pensar en aneurisma roto: ultrasonido a pie de cama.
+! Mujer en edad fértil | Prueba de embarazo antes que nada: descartar ectópico.
+! Fiebre e ictericia con dolor en hipocondrio derecho | Colangitis: antibiótico y drenaje biliar; si hay choque o confusión, urgente.
+! Dolor en epigastrio con sudoración o disnea | ECG de 12 derivaciones en los primeros 10 min.
+? ¿Empezó en el ombligo y se pasó abajo a la derecha? | migración del dolor a fosa iliaca derecha
+? ¿Ha vomitado? | vómito
+? ¿Fiebre o escalofrío? | fiebre
+? ¿Dejó de evacuar o de canalizar gases? | que haya dejado de evacuar o de canalizar gases
+? ¿Sangre en heces o heces negras? | sangrado digestivo
+? ¿Ardor al orinar o sangre en la orina? | síntomas urinarios
+? ¿Aparece después de comer grasa? | dolor después de alimentos grasos
+? ¿Retraso menstrual o sangrado vaginal? | retraso menstrual o sangrado vaginal
+? ¿Lo han operado del abdomen? | cirugías abdominales previas
+? ¿Toma alcohol o antiinflamatorios seguido? | consumo de alcohol o antiinflamatorios
+E Distensión | distensión abdominal
+E Dolor en el punto de McBurney | dolor en el punto de McBurney
+E Signo de Murphy | signo de Murphy
+E Rebote o rigidez involuntaria | datos de irritación peritoneal
+E Hernia dolorosa o que no reduce | hernia dolorosa o irreductible
+E Dolor a la puñopercusión lumbar | dolor a la puñopercusión lumbar
+P Biometría hemática | Leucocitosis y anemia. Si sale normal, no descarta.
+P Química, electrolitos y creatinina | Deshidratación y función renal antes del contraste.
+P Lipasa | Pancreatitis: 3 veces el límite superior o más.
+P Examen general de orina | Infección o litiasis; la apendicitis también puede dar leucocitos en orina.
+P Prueba de embarazo | A toda mujer en edad fértil.
+S Vesícula o vía biliar | Ultrasonido, bilirrubinas y fosfatasa alcalina.
+S Apendicitis | Alvarado; ultrasonido o tomografía si queda duda.
+S Oclusión o perforación | Tomografía con contraste; radiografía de tórax de pie si no hay.
+S Isquemia mesentérica | Lactato y angiotomografía sin esperar.
+S Causa cardiaca | ECG y troponina.
+D Paracetamol | Dolor o fiebre | 1 g IV en 15 min cada 6 h. Máximo 4 g al día | Con menos de 50 kg: 15 mg/kg por dosis, máximo 60 mg/kg al día. Con daño hepático o desnutrición, máximo 3 g; en falla hepática grave, no dar.
+D Ketorolaco | Dolor | 30 mg IV cada 6 h. Máximo 120 mg al día y 5 días | 15 mg (máximo 60 mg al día) si tiene 65 años o más, pesa menos de 50 kg o tiene daño renal. No dar con sangrado, úlcera, anticoagulante, alergia o asma por antiinflamatorios, deshidratación, falla renal avanzada ni embarazo.
+D Butilhioscina | Dolor cólico | 20 mg IV lento cada 6-8 h. Máximo 100 mg al día | No dar con glaucoma de ángulo cerrado, retención urinaria, íleo u oclusión, ni taquicardia.
+D Morfina | Dolor intenso | 4 a 6 mg IV en 4-5 min; revalorar a los 15 min antes de repetir | Empezar con 2.5 mg en ancianos. Vigilar respiración y presión, con naloxona a la mano. No oculta los datos de peritonitis.
+D Ondansetrón | Náusea o vómito | 4 mg IV en 2-5 min; se puede repetir a las 8 h | Alarga el QT.
+D Ceftriaxona + metronidazol | Infección abdominal | Ceftriaxona 1-2 g IV cada 24 h + metronidazol 500 mg IV cada 8 h | Preguntar alergia a betalactámicos. Falta controlar el foco.
+N1 Inicia hace ___ con dolor en ___, de inicio ___, tipo ___, intensidad ___/10, irradiado a ___, que aumenta con ___ y mejora con ___.
+N2 Dolor abdominal en estudio, a descartar ___.
+N3 Ayuno, soluciones IV, analgesia, laboratorios e imagen según sospecha. Revaloración en ___ h. Interconsulta a Cirugía: ___.
+
+@m sangrado | Sangrado digestivo | hematemesis, melena, vómito con sangre, heces negras, hematoquecia, várices, úlcera, STDA, STDB
+@f acg-stda-2021, ccjm-stda-2024, baveno-7, pmc-varices, aafp-stdb-2024, guia-kcentra, nom-004
+@a gas-stda
+@c glasgow-blatchford, rockall, child-pugh, indice-choque
+! PAS menor de 90, FC mayor de 100 o piel fría | Dos vías gruesas, cristaloide, cruce de sangre y activar transfusión masiva si sigue sangrando.
+! Vómito con sangre abundante o somnolencia | Asegurar la vía aérea antes de la endoscopia.
+! Ictericia, ascitis o cirrosis conocida | Tratar como várices desde ya: vasoactivo y ceftriaxona. Endoscopia en 12 h.
+! Toma anticoagulante | Suspenderlo, pedir INR y preguntar la última dosis. Revertir si el sangrado pone en riesgo la vida.
+! Sangre roja por recto con inestabilidad | Puede ser alto: endoscopia alta; si no, angiotomografía.
+? ¿Vomitó sangre o «pozos de café»? | hematemesis o vómito en pozos de café
+? ¿Heces negras, pegajosas y fétidas? | melena
+? ¿Sangre roja con la evacuación? | hematoquecia
+? ¿Mareo o desmayo? | mareo o síncope
+? ¿Dolor abdominal? | dolor abdominal
+? ¿Toma antiinflamatorios o aspirina? | uso de antiinflamatorios o aspirina
+? ¿Toma anticoagulante? | uso de anticoagulantes
+? ¿Hígado enfermo o alcohol diario? | hepatopatía o consumo diario de alcohol
+? ¿Ha sangrado antes? | sangrado digestivo previo
+? ¿Bajó de peso o cambió su hábito intestinal? | pérdida de peso o cambio del hábito intestinal
+E Palidez y piel fría | palidez y piel fría
+E Datos de hígado crónico (arañas, ascitis, ictericia) | datos de hepatopatía crónica
+E Dolor o rigidez abdominal | dolor o rigidez abdominal
+E Tacto rectal con melena o sangre | melena o sangre al tacto rectal
+E Confusión o asterixis | confusión o asterixis
+P Biometría hemática | La primera hemoglobina puede salir normal: repetir.
+P Grupo y pruebas cruzadas | Pedirlas al llegar.
+P INR, TTP y plaquetas | Coagulopatía o anticoagulante.
+P Urea, creatinina y electrolitos | La urea alta apoya sangrado alto y entra en Glasgow-Blatchford.
+P Pruebas hepáticas | Cirrosis no conocida.
+S Sangrado alto | Endoscopia en 24 h; en 12 h si se sospechan várices.
+S Sangrado bajo estable | Colonoscopia; hacerla en las primeras 24 h no mejora los resultados.
+S Sangrado bajo grave | Angiotomografía.
+S Mayor de 50 años o cardiopatía | ECG y troponina.
+D Concentrado eritrocitario | Anemia por sangrado | Transfundir con hemoglobina menor de 7 g/dL (menor de 8 con enfermedad cardiovascular) | En várices, meta de 7-8 g/dL: subirla más puede reactivar el sangrado. Si está en choque, no esperar la hemoglobina.
+D Omeprazol o pantoprazol | Úlcera con sangrado | 80 mg IV y luego 40 mg cada 6-12 h, o 8 mg/h, por 72 h tras la hemostasia | Darlo antes no debe retrasar la endoscopia.
+D Octreotida | Várices | 50 µg IV en bolo y luego 50 µg/h por 2-5 días | Se inicia por sospecha, antes de la endoscopia. Vigilar glucosa y FC.
+D Terlipresina | Várices, en lugar de octreotida | 2 mg IV cada 4 h por 48 h; luego 1 mg cada 4 h | Riesgo de isquemia y falla respiratoria: no dar con isquemia activa ni SpO2 menor de 90 %.
+D Ceftriaxona | Cirrosis con sangrado | 1 g IV cada 24 h, hasta 5 días | Con cirrosis se da siempre, aunque no haya fiebre.
+D Eritromicina | Antes de la endoscopia | 250 mg IV en 20-30 min, 30-90 min antes | Alarga el QT; revisar interacciones.
+D Complejo protrombínico | Warfarina con sangrado que pone en riesgo la vida | Según INR: 2-3.9, 25 UI/kg; 4-6, 35 UI/kg; más de 6, 50 UI/kg. Máximo 2 500, 3 500 y 5 000 UI | Puede causar trombosis. La guía ACG-CAG 2022 no sugiere vitamina K en sangrado digestivo; la ficha del complejo pide darla junto: decidirlo con el adscrito.
+N1 Inicia hace ___ con sangrado tipo ___, ___ episodios, volumen aproximado ___, último episodio hace ___.
+N2 Sangrado digestivo ___ (alto/bajo), Glasgow-Blatchford de ___ puntos, probable origen ___.
+N3 Ayuno, dos vías, laboratorios y cruce de sangre, tratamiento según origen y endoscopia en ___ h. Vigilar signos cada ___ y hemoglobina cada ___ h.
+
+@m diarrea | Diarrea y vómito | gastroenteritis, deshidratación, evacuaciones, vomitando, infección intestinal
+@f aafp-diarrea-2022, idsa-diarrea-2017, msf-colera, aafp-cdiff-2022, ficha-ondansetron, nom-004
+@c sodio-corregido, brecha-anionica
+! Pulso débil, hipotensión, llenado lento o somnolencia | Deshidratación grave: Ringer lactato IV de inmediato.
+! Sangre con fiebre o dolor abdominal intenso | Estudio de heces; no dar loperamida.
+! Antibiótico u hospitalización reciente | Buscar C. difficile y suspender el antibiótico si se puede.
+! 65 años o más, embarazo o inmunosupresión | Umbral bajo para laboratorio y observación.
+! Vómito sin diarrea | No asumir gastroenteritis: pensar en oclusión, embarazo, cetoacidosis, infarto o causa neurológica.
+? ¿Cuántas evacuaciones? ¿Más de 6 al día? | más de 6 evacuaciones al día
+? ¿Sangre o moco? | evacuaciones con sangre o moco
+? ¿Fiebre? | fiebre
+? ¿Vomita todo lo que toma? | intolerancia a la vía oral
+? ¿Orina menos? | disminución de la orina
+? ¿Se marea al pararse? | mareo al ponerse de pie
+? ¿Antibióticos en los últimos 3 meses? | uso reciente de antibióticos
+? ¿Viaje, comida dudosa o alguien más enfermo? | viaje, alimento sospechoso o contactos enfermos
+? ¿Más de 7 días así? | evolución de más de 7 días
+E Mucosas secas | mucosas secas
+E Llenado capilar mayor de 2 s | llenado capilar lento
+E Pulso radial débil | pulso radial débil
+E Dolor localizado, rigidez o rebote | datos de irritación peritoneal
+E Distensión | distensión abdominal
+P Deshidratación clínica | Es lo que decide el manejo. Muchos pacientes sin alarma no necesitan estudios.
+P Electrolitos, creatinina y glucosa | Si hay deshidratación, vómito persistente o comorbilidad.
+P Biometría hemática | Si hay fiebre, sangre o mal estado general.
+P Prueba de embarazo | Mujer en edad fértil con vómito.
+S Sangre, fiebre, sepsis o 7 días o más | Panel molecular o coprocultivo.
+S Antibiótico reciente u hospital | Prueba de C. difficile.
+S Sangre sin fiebre | Buscar toxina Shiga: evitar antibiótico hasta descartarla.
+D Vida Suero Oral | Deshidratación leve o moderada | Sorbos frecuentes; reponer lo que pierde en cada evacuación o vómito | Si vomita, esperar 10 min y seguir más despacio.
+D Ringer lactato, primera parte | Deshidratación grave | 30 mL/kg IV en 30 min; se repite si el pulso radial sigue débil | Con falla cardiaca o renal: bolos chicos y revalorar.
+C 30 | 30 | 0 | mL
+D Ringer lactato, segunda parte | Después de la primera | 70 mL/kg IV en 3 h | Revalorar cada hora; pasar a vía oral en cuanto tolere.
+C 70 | 70 | 0 | mL
+D Ondansetrón | Vómito que impide beber | 4 mg IV en 2-5 min; se puede repetir a las 8 h | Alarga el QT: revisar potasio.
+D Loperamida | Diarrea acuosa sin fiebre ni sangre | 4 mg VO y luego 2 mg tras cada evacuación líquida. Máximo 16 mg al día | No dar con sangre, fiebre o sospecha de C. difficile.
+D Azitromicina | Disentería con fiebre o diarrea del viajero grave | 1 g VO dosis única, o 500 mg al día por 3 días | La diarrea acuosa común no lleva antibiótico. Evitarlo si se sospecha toxina Shiga.
+D Vancomicina oral | C. difficile | 125 mg VO cada 6 h por 10 días | La vía IV no sirve. Fidaxomicina 200 mg cada 12 h es la preferida si hay. Con choque, íleo o megacolon: 500 mg cada 6 h más metronidazol IV, y Cirugía.
+N1 Inicia hace ___ con evacuaciones ___ (líquidas/con sangre), ___ al día, y vómito ___ veces al día. Última orina hace ___. Tolera vía oral: ___.
+N2 Diarrea aguda ___ (acuosa/disentérica) con deshidratación ___ (sin datos/algún grado/grave).
+N3 Hidratación ___ (oral/IV), control de ingresos y egresos, estudios si hay datos de alarma y revaloración en ___ h.

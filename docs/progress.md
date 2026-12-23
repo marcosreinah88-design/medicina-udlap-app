@@ -122,3 +122,9 @@
 - [x] Conectado a portada, guías, «Plan para hoy», entrenador, Mi progreso y sincronización. Prueba en cada PR.
 - [ ] Marcos revisa cómo se ve y qué algoritmos faltan.
 - [ ] La revisión médica la hicieron agentes; falta la de un médico.
+
+## 23 dic 2026 · Modo guardia
+- [x] `tools-guardia/` → `site/guardia.js`: 15 motivos con datos de alarma, preguntas, estudios, dosis (calculadora por peso) y nota de ingreso según la NOM-004.
+- [x] Atajo en la portada, sin internet, inglés en la interfaz y prueba en cada PR.
+- [ ] Falta que un médico revise las dosis. Las revisaron agentes contra fuentes públicas.
+- [ ] Solo adultos: pediatría queda pendiente si Marcos la pide.

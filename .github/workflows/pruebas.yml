@@ -27,6 +27,8 @@ jobs:
         run: node tools-imagenes/test.js
       - name: Algoritmos
         run: node tools-algoritmos/test.js
+      - name: Modo guardia
+        run: node tools-guardia/test.js
       - name: Sincronización
         run: node tools-dev/test-sync.js
       - name: Práctica por subtema

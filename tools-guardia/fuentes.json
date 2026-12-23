@@ -1,0 +1,230 @@
+{
+ "msd-dolor-abd": {
+  "t": "Dolor abdominal agudo, Manual MSD para profesionales",
+  "u": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/acute-abdomen-and-surgical-gastroenterology/acute-abdominal-pain"
+ },
+ "msd-apendicitis": {
+  "t": "Apendicitis, Manual MSD para profesionales",
+  "u": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/acute-abdomen-and-surgical-gastroenterology/appendicitis"
+ },
+ "idsa-intraabdominal": {
+  "t": "Infección intraabdominal complicada, SIS/IDSA 2010",
+  "u": "https://academic.oup.com/cid/article/50/2/133/327316"
+ },
+ "ficha-paracetamol": {
+  "t": "Paracetamol IV, ficha técnica (AEMPS)",
+  "u": "https://cima.aemps.es/cima/dochtml/ft/88987/FT_88987.html"
+ },
+ "ficha-ketorolaco": {
+  "t": "Ketorolaco inyectable, ficha técnica (DailyMed)",
+  "u": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8accbb78-fc64-45d5-69b0-35c23a1d2a2e"
+ },
+ "ficha-metamizol": {
+  "t": "Metamizol inyectable, ficha técnica (AEMPS)",
+  "u": "https://cima.aemps.es/cima/dochtml/ft/42304/FichaTecnica_42304.html"
+ },
+ "ficha-butilhioscina": {
+  "t": "Butilhioscina inyectable, ficha técnica (AEMPS)",
+  "u": "https://cima.aemps.es/cima/dochtml/ft/18220/FT_18220.html"
+ },
+ "ficha-morfina": {
+  "t": "Morfina inyectable, ficha técnica (AEMPS)",
+  "u": "https://cima.aemps.es/cima/dochtml/ft/42221/FichaTecnica_42221.html"
+ },
+ "ficha-ondansetron": {
+  "t": "Ondansetrón inyectable, ficha técnica (FDA)",
+  "u": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/020007s049lbl.pdf"
+ },
+ "ficha-metoclopramida": {
+  "t": "Metoclopramida inyectable, ficha técnica (FDA)",
+  "u": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/017862s64lbl.pdf"
+ },
+ "baveno-7": {
+  "t": "Baveno VII: hipertensión portal, resumen",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/"
+ },
+ "pmc-varices": {
+  "t": "Vasoactivos en sangrado por várices: dosis, PubMed Central",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9666800/table/T2"
+ },
+ "aafp-stdb-2024": {
+  "t": "Sangrado digestivo bajo: guía ACG 2023, American Family Physician 2024",
+  "u": "https://www.aafp.org/afp/2024/0300/practice-guidelines-acute-lower-gi-bleeding"
+ },
+ "guia-kcentra": {
+  "t": "Complejo protrombínico: guía de dosis del fabricante",
+  "u": "https://labeling.cslbehring.com/PRODUCT-DOCUMENT/US/Kcentra/EN/USA-KCT-0136-Kcentra_Dosing_Guide.pdf"
+ },
+ "aafp-diarrea-2022": {
+  "t": "Diarrea aguda en el adulto, American Family Physician 2022",
+  "u": "https://www.aafp.org/pubs/afp/2022/0700/acute-diarrhea.html"
+ },
+ "idsa-diarrea-2017": {
+  "t": "Guía IDSA de diarrea infecciosa, 2017",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5848254"
+ },
+ "msf-colera": {
+  "t": "Deshidratación grave: Ringer lactato en adultos, MSF",
+  "u": "https://medicalguidelines.msf.org/en/viewport/CHOL/english/5-3-severe-dehydration-32409706.html"
+ },
+ "aafp-cdiff-2022": {
+  "t": "Clostridioides difficile: guía IDSA/SHEA 2021, American Family Physician 2022",
+  "u": "https://www.aafp.org/pubs/afp/issues/2022/0600/p678.html"
+ },
+ "msd-dolor-toracico": {
+  "t": "Dolor torácico, Manual MSD para profesionales",
+  "u": "https://www.msdmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/chest-pain"
+ },
+ "msd-sca-farmacos": {
+  "t": "Fármacos en síndromes coronarios agudos, Manual MSD para profesionales",
+  "u": "https://www.msdmanuals.com/professional/cardiovascular-disorders/coronary-artery-disease/medications-for-acute-coronary-syndromes"
+ },
+ "pmc-nitratos": {
+  "t": "Contraindicaciones de los nitratos, PubMed Central",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8294740/table/t126"
+ },
+ "ficha-enoxaparina": {
+  "t": "Enoxaparina, ficha técnica (DailyMed)",
+  "u": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d263380-4f44-4fd8-aa2a-e69702ab258f"
+ },
+ "msd-disnea": {
+  "t": "Disnea, Manual MSD para profesionales",
+  "u": "https://www.msdmanuals.com/professional/pulmonary-disorders/symptoms-of-pulmonary-disorders/dyspnea"
+ },
+ "bts-oxigeno": {
+  "t": "Guía BTS de oxígeno en urgencias, 2017",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5531304/"
+ },
+ "ficha-furosemida": {
+  "t": "Furosemida inyectable, ficha técnica (DailyMed)",
+  "u": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ddfc41a9-37d4-49c1-bbf3-969a98cd649c"
+ },
+ "aafp-nac-2020": {
+  "t": "Neumonía: guía ATS/IDSA, American Family Physician 2020",
+  "u": "https://www.aafp.org/pubs/afp/issues/2020/0715/p121.html"
+ },
+ "aafp-ha-grave-2026": {
+  "t": "Hipertensión grave, American Family Physician 2026",
+  "u": "https://www.aafp.org/afp/2026/0500/severe-hypertension"
+ },
+ "ficha-labetalol": {
+  "t": "Labetalol inyectable, ficha técnica (FDA)",
+  "u": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/213330s006lbl.pdf"
+ },
+ "ficha-nicardipino": {
+  "t": "Nicardipino IV, ficha técnica (DailyMed)",
+  "u": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=18fb1c2b-0c1e-436c-a5b6-d4840b5da228"
+ },
+ "ficha-nitroprusiato": {
+  "t": "Nitroprusiato, ficha técnica (DailyMed)",
+  "u": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a599880-c133-44ef-a9f2-bd1b681563be"
+ },
+ "snnoop10": {
+  "t": "SNNOOP10: datos de alarma en cefalea, Neurology 2019",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6340385"
+ },
+ "aafp-ottawa-2018": {
+  "t": "Regla de Ottawa para hemorragia subaracnoidea, American Family Physician 2018",
+  "u": "https://www.aafp.org/afp/2018/0815/p256.html"
+ },
+ "pmc-migrana-urg": {
+  "t": "Migraña en urgencias: dosis, PubMed Central",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3737484/table/table2-1941874412439583"
+ },
+ "umich-meningitis": {
+  "t": "Meningitis bacteriana en adultos, Universidad de Michigan",
+  "u": "https://med.umich.edu/asp/pdf/adult_guidelines/Meningitis-bacterial_ADULT.pdf"
+ },
+ "ficha-sumatriptan": {
+  "t": "Sumatriptán inyectable, ficha técnica (DailyMed)",
+  "u": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b1bb8c9-be3a-47c3-b3bc-9c983cde7d23"
+ },
+ "ficha-nimodipino": {
+  "t": "Nimodipino oral, ficha técnica (DailyMed)",
+  "u": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e660fa26-b5c4-4d6d-8887-9e22b6666a10"
+ },
+ "guia-evc-uic": {
+  "t": "Trombólisis y presión en la guía AHA/ASA 2026: resumen, Universidad de Illinois",
+  "u": "https://dig.pharmacy.uic.edu/faqs/2026-2/april-2026-faqs/update-what-are-major-pharmacotherapy-updates-from-the-2026-aha-asa-stroke-guidelines/"
+ },
+ "pmc-pa-evc": {
+  "t": "Presión arterial y trombólisis: dosis, PubMed Central",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3008863/table/T3"
+ },
+ "gpc-evc": {
+  "t": "GPC IMSS-102, infarto cerebral (México)",
+  "u": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/102GRR.pdf"
+ },
+ "aafp-aas-evc": {
+  "t": "Ácido acetilsalicílico en infarto cerebral agudo, American Family Physician 2020",
+  "u": "https://www.aafp.org/pubs/afp/issues/2020/0901/od2.html"
+ },
+ "msd-coma": {
+  "t": "Coma y alteración de la conciencia, Manual MSD para profesionales",
+  "u": "https://www.msdmanuals.com/en-sg/professional/neurologic-disorders/coma-and-impaired-consciousness/overview-of-coma-and-impaired-consciousness"
+ },
+ "ficha-naloxona": {
+  "t": "Naloxona, ficha técnica (Pfizer)",
+  "u": "https://labeling.pfizer.com/showlabeling.aspx?id=4542"
+ },
+ "ficha-flumazenil": {
+  "t": "Flumazenil, ficha técnica (DailyMed)",
+  "u": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9f68c61a-c207-cdbe-e053-2a95a90af5a0"
+ },
+ "msd-wernicke": {
+  "t": "Encefalopatía de Wernicke, Manual MSD para profesionales",
+  "u": "https://www.msdmanuals.com/professional/psychiatric-disorders/alcohol-use-disorder/wernicke-encephalopathy"
+ },
+ "pmc-ee-2020": {
+  "t": "Fármacos de segunda línea en estado epiléptico, PubMed Central 2020",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7576920"
+ },
+ "nhs-ee": {
+  "t": "Estado epiléptico en adultos, NHS Borders",
+  "u": "https://www.rightdecisions.scot.nhs.uk/nhs-borders-drugs-and-therapeutics/neurology/in-hospital-drug-treatment-of-convulsive-status-epilepticus-in-adults"
+ },
+ "pmc-vasopresores": {
+  "t": "Dosis de vasopresores en choque séptico, PubMed Central",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10389095/table/T3"
+ },
+ "eau-litiasis-2025": {
+  "t": "Guía europea de litiasis, EAU 2025",
+  "u": "https://www.nemcb.cz/files/hvvv/1/1765742694_Skolarikos-2025-European%20Association%20of%20Urolog.pdf"
+ },
+ "nice-ng118": {
+  "t": "Litiasis renal y ureteral, NICE NG118",
+  "u": "https://www.nice.org.uk/guidance/NG118/chapter/recommendations"
+ },
+ "aafp-tamsulosina": {
+  "t": "Alfabloqueadores en litiasis, American Family Physician 2019",
+  "u": "https://www.aafp.org/pubs/afp/issues/2019/1201/p710.html"
+ },
+ "nhs-cauda": {
+  "t": "Datos de alarma en columna lumbar, NHS Scotland",
+  "u": "https://www.rightdecisions.scot.nhs.uk/msk-pathways/spine-pathways/lumbar-spine-pathways/supporting-information-on-relevant-conditions/serious-lumbar-spine-conditions"
+ },
+ "msd-lumbalgia": {
+  "t": "Dolor de cuello y espalda, Manual MSD para profesionales",
+  "u": "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/neck-and-back-pain/overview-of-neck-and-back-pain"
+ },
+ "pmc-anafilaxia-2014": {
+  "t": "Tratamiento de la anafilaxia: dosis, PubMed Central",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4241958/table/T2"
+ },
+ "magee-2020": {
+  "t": "Hipertensión grave en el embarazo: dosis, PubMed Central",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7367795/table/tbl3"
+ },
+ "aafp-1t-2019": {
+  "t": "Sangrado del primer trimestre, American Family Physician 2019",
+  "u": "https://aafp.org/pubs/afp/issues/2019/0201/p166.html"
+ },
+ "mg-toxicidad": {
+  "t": "Sulfato de magnesio, StatPearls (NCBI)",
+  "u": "https://www.ncbi.nlm.nih.gov/books/NBK554553/"
+ },
+ "nom-004": {
+  "t": "NOM-004-SSA3-2012, del expediente clínico (México)",
+  "u": "https://www.gob.mx/cms/uploads/attachment/file/512094/NOM-004-SSA3-2012.pdf"
+ }
+}

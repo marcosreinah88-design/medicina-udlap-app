@@ -45,6 +45,6 @@
   }
   /* en pedazos, para no trabar la pantalla del cel mientras se arma el índice */
   function indexAsync(list){return new Promise(ok=>{const I=index([]);let i=0;
-    (function paso(){const fin=Math.min(list.length,i+4000);for(;i<fin;i++)add(I,list[i]);if(i<list.length)setTimeout(paso,0);else ok(I)})()})}
+    (function paso(){const fin=performance.now()+12;while(i<list.length){add(I,list[i++]);if(!(i&15)&&performance.now()>fin)break}if(i<list.length)setTimeout(paso,0);else ok(I)})()})}
   window.Similares={index,indexAsync,add,match,norm};
 })();

@@ -11,16 +11,37 @@
   /* v2: el archivo va cifrado (AES-256-GCM) con una llave que sale de tu clave; GitHub solo guarda datos ilegibles.
      DESC_OLD es la copia vieja sin cifrar: si aparece, se junta con lo de este aparato y se borra. */
   const DESC="Medicina UDLAP · sincronización cifrada (no borrar)",DESC_OLD="Medicina UDLAP · sincronización (no borrar)";
-  const GID=P+"gist2",BASE=P+"base2",LCHK=P+"lchk";
+  const GID=P+"gist2",BASE=P+"base2",BID=P+"bid",LCHK=P+"lchk";
   const SKIP=new Set(["carrera-theme"]);
-  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}},del=k=>{try{localStorage.removeItem(k)}catch(e){}};
+  const GD=window.Guardado||null;/* guardado.js: IndexedDB */
+  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{if(GD)return GD.crudo(k,v);try{localStorage.setItem(k,v);return true}catch(e){return false}},del=k=>{try{localStorage.removeItem(k)}catch(e){}};
   /* sin espacio: lo que no se pudo guardar NO puede quedar en la base, o la siguiente mezcla lo tomaría como «borrado aquí» y lo borraría en los dos aparatos */
   const SPACE="Este aparato se quedó sin espacio: no sincronicé para no perder nada. Libera espacio (Configuración → Respaldo te deja bajar una copia) y vuelve a intentar";
-  const setBase=o=>{if(set(BASE,JSON.stringify(o)))return true;del(BASE);return false};
+  /* La base vive en IndexedDB y aquí solo queda su marca (BID). Las dos tienen que coincidir: si localStorage se vació, la marca ya no está y
+     la base NO se usa (si se usara, todo lo que falta parecería «borrado aquí» y se borraría también en el otro aparato). Sin base se junta sin borrar. */
+  let BC=null,BCid=null;
+  const setBase=async o=>{
+    if(GD&&await GD.ready){
+      const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+      try{await GD.pon("base",{id,d:o});if(set(BID,id)){del(BASE);BC=o;BCid=id;return true}}catch(e){}
+    }
+    del(BID);BC=null;BCid=null;
+    if(set(BASE,JSON.stringify(o))){BC=o;return true}del(BASE);return false};
+  const clearBase=()=>{del(BASE);del(BID);BC=null;BCid=null};
   const T0=Date.now();let flash=0,busy=false,again=false,nokey=false,lastOk=+get(P+"ok")||0,lastErr="";
   const token=()=>get(P+"token");
   function snap(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&!k.startsWith(P)&&!SKIP.has(k))o[k]=localStorage.getItem(k)}}catch(e){}return o}
-  const base=()=>{try{return JSON.parse(get(BASE)||"{}")}catch(e){return {}}};
+  /* base guardada, o null si no hay (o no se puede confiar en ella) */
+  async function loadBase(){
+    const id=get(BID);
+    if(id){
+      if(BC&&BCid===id)return BC;
+      let r=null;if(GD&&await GD.ready)try{r=await GD.lee("base")}catch(e){}
+      if(r&&r.id===id&&r.d&&typeof r.d==="object"){BC=r.d;BCid=id;return BC}
+      BC=null;BCid=null;return null;
+    }
+    BCid=null;try{const o=JSON.parse(get(BASE)||"null");return BC=o&&typeof o==="object"?o:null}catch(e){return BC=null}
+  }
   /* ===== cifrado ===== */
   const te=new TextEncoder(),td=new TextDecoder();
   const toB64=u=>{let s="";const a=new Uint8Array(u);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)};
@@ -76,6 +97,9 @@
       const newer=(x,y)=>!y?x:!x?y:(x.u||0)!==(y.u||0)?((x.u||0)>(y.u||0)?x:y):((x.n||0)>=(y.n||0)?x:y);
       if(/^carrera-anki-/.test(k)&&a&&b&&a.c&&b.c&&!Array.isArray(a)&&!Array.isArray(b)){const c=Object.assign({},b.c);for(const h in a.c)c[h]=newer(a.c[h],b.c[h]);return JSON.stringify(Object.assign({},b,a,{c}))}
       if(k==="carrera-srs-dias"&&a&&b&&a.d&&b.d){const d=JSON.parse(JSON.stringify(b.d));for(const day in a.d){const t=d[day]||(d[day]={});for(const m in a.d[day]){const x=a.d[day][m],y=t[m];/* con base: lo de los dos aparatos se suma (x + y − base); sin base, el máximo */const z=o&&o.d?(o.d[day]&&o.d[day][m]||[]):null;t[m]=y?x.map((v,i)=>Math.max(v,y[i]||0,z?v+(y[i]||0)-(z[i]||0):0)):x}}return JSON.stringify({v:1,d,n:Object.assign({},b.n,a.n)})}
+      /* preguntas de Estudio: por pregunta gana la contestada más reciente (u = aaaa-mm-dd); si empatan, la que lleva más respuestas */
+      if(k==="carrera-preguntas-prog"&&a&&b&&Array.isArray(a.items)&&Array.isArray(b.items)){const tot=e=>(e.ok||0)+(e.ko||0),m=new Map();b.items.forEach(e=>e&&e.id!=null&&m.set(e.id,e));
+        a.items.forEach(e=>{if(!e||e.id==null)return;const y=m.get(e.id),ue=String(e.u||""),uy=y?String(y.u||""):"";if(!y||ue>uy||ue===uy&&tot(e)>=tot(y))m.set(e.id,e)});return JSON.stringify(Object.assign({},b,a,{items:[...m.values()]}))}
       if(k==="carrera-repaso"&&a&&b&&Array.isArray(a.items)&&Array.isArray(b.items)){const m=new Map();b.items.forEach(e=>e&&e.id!=null&&m.set(e.id,e));a.items.forEach(e=>e&&e.id!=null&&m.set(e.id,newer(e,m.get(e.id))));return JSON.stringify(Object.assign({},b,a,{items:[...m.values()]}))}
       /* simulador de casos: por caso gana el último intento; el mejor puntaje es el más alto; un «reiniciar» borra lo anterior */
       if(k==="sim-gastro-final-v1"&&a&&b&&!Array.isArray(a)&&!Array.isArray(b)){const z=Math.max(a.z||0,b.z||0),p={},best={};for(const id of new Set([...Object.keys(a.p||{}),...Object.keys(b.p||{})])){const e=newer((a.p||{})[id],(b.p||{})[id]);if(e&&(e.u||0)>=z){p[id]=e;const x=[(a.best||{})[id],(b.best||{})[id]].filter(v=>v!=null);best[id]=x.length?Math.max(...x):e.l}}return JSON.stringify(Object.assign({},b,a,{p,best},z?{z}:{}))}
@@ -139,7 +163,7 @@
       for(const k in R0){
         const v=R0[k];if(k.startsWith(P)||SKIP.has(k)||typeof v!=="string")continue;
         const m=k in L?both(k,L[k],v,false):v;
-        if(m!==L[k]){set(k,m);changed=true}
+        if(m!==L[k]){if(!set(k,m))throw Object.assign(new Error("espacio"),{msg:SPACE});/* sin guardarlo no se puede borrar la copia vieja */changed=true}
       }
     }
     return {changed,sent,done};
@@ -149,7 +173,8 @@
     if(busy){again=true;return}
     busy=true;paint("…");
     try{
-      let id=get(GID),first=!get(BASE),old=[],changed=false,warn="";nokey=false;
+      if(GD)await GD.ready;
+      const B0=await loadBase();let id=get(GID),first=!B0,old=[],changed=false,warn="";nokey=false;
       const now=Date.now();
       if(!id||now-(+get(LCHK)||0)>10*60e3){const f=await findGists();if(!id&&f.enc){id=f.enc;set(GID,id)}old=f.old;set(LCHK,String(now))}
       let sentOld=null;
@@ -158,20 +183,22 @@
       if(!id){
         const files={[FILE]:{content:await seal(L)}};if(sentOld)files[SENT]={content:sentOld};
         const g=await gh("/gists",{method:"POST",body:JSON.stringify({description:DESC,public:false,files})});
-        set(GID,g.id);if(!setBase(L))warn=SPACE;
+        set(GID,g.id);if(!await setBase(L))warn=SPACE;
       }else{
         let R,ver=null;
         try{const x=await readRemote(id);R=x.d;ver=x.ver}
         catch(e){
-          if(/ 404$/.test(e.message)){del(GID);del(BASE);del(LCHK);busy=false;return sync(manual)}
+          if(/ 404$/.test(e.message)){del(GID);clearBase();del(LCHK);busy=false;return sync(manual)}
           if(!e.nokey)throw e;
           /* la copia de GitHub está cifrada con otra clave: no se toca (antes se reemplazaba sola y los dos aparatos se pisaban
              uno al otro). Solo se reemplaza si tú lo pides con «Usar lo de este aparato». */
           if(!force){nokey=true;throw Object.assign(new Error("llave"),{msg:"La copia en GitHub está cifrada con otra clave"})}
           R=null;first=true;
         }
-        let out=R?merge(base(),L,R,first):L,cur=L;
+        let out=R?merge(B0||{},L,R,first):L,cur=L;
         for(let t=0;;t++){
+          /* lo que cambiaste aquí mientras se leía o subía la copia: se junta antes de aplicar (antes se pisaba con lo que llegó) */
+          const N=snap();if(!same(N,cur)){out=merge(cur,N,out,false);cur=N}
           const ch=[];
           for(const k of Object.keys(cur))if(!(k in out)){del(k);ch.push(k)}
           let full=false;
@@ -189,7 +216,7 @@
           const m=merge(R,out,R2,false);
           R=out;ver=h[0]&&h[0].version||null;out=m;
         }
-        if(!setBase(out))warn=SPACE;
+        if(!await setBase(out))warn=SPACE;
       }
       /* ya quedó la copia cifrada: se borran las copias viejas sin cifrar */
       for(const oid of old){try{await gh("/gists/"+oid,{method:"DELETE"})}catch(e){}}
@@ -308,7 +335,7 @@ ${pushHTML()}
       const k=a.dataset.a;
       if(k==="close")d.remove();
       else if(k==="now"){a.disabled=true;a.textContent="Sincronizando…";await sync(true);flash=Date.now();render(d);setTimeout(()=>{const x=document.getElementById("syncDlg");if(x)render(x)},5200)}
-      else if(k==="off"){ev.preventDefault();[P+"token",GID,BASE,LCHK,P+"gist",P+"base",P+"ok",P+"secret"].forEach(del);kc=null;lastOk=0;lastErr="";paint()}
+      else if(k==="off"){ev.preventDefault();[P+"token",GID,BASE,LCHK,P+"gist",P+"base",P+"ok",P+"secret"].forEach(del);clearBase();kc=null;lastOk=0;lastErr="";paint()}
       else if(k==="push"){a.disabled=true;a.textContent="Activando…";try{await pushEnable()}catch(er){render(d);const e=d.querySelector("#pushErr");if(e){e.hidden=false;e.textContent=er.message&&/[áéíóú]|Sin/.test(er.message)?er.message:"No se pudo activar: "+(er.message||er)}return}render(d)}
       else if(k==="replace"){a.disabled=true;a.textContent="Reemplazando…";await sync(true,true);flash=Date.now();render(d)}
       else if(k==="secret"){set(P+"secret","1");render(d)}
@@ -317,7 +344,7 @@ ${pushHTML()}
       else if(k==="go"){
         const v=d.querySelector("input").value.trim(),e=d.querySelector(".bad");
         if(!/^(ghp_|github_pat_)[A-Za-z0-9_]{20,}$/.test(v)){e.hidden=false;e.textContent="Esa no parece una clave de GitHub (empieza con ghp_).";return}
-        a.disabled=true;a.textContent="Conectando…";set(P+"token",v);[GID,BASE,LCHK,P+"base",P+"gist"].forEach(del);
+        a.disabled=true;a.textContent="Conectando…";set(P+"token",v);[GID,LCHK,P+"base",P+"gist"].forEach(del);clearBase();
         await sync(true);
         if(lastErr&&!nokey){const er=lastErr;del(P+"token");lastErr="";render(d);const e2=d.querySelector(".bad");e2.hidden=false;e2.textContent=er}
       }
@@ -335,6 +362,6 @@ ${pushHTML()}
   addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});
   addEventListener("online",()=>sync());
   setInterval(()=>{if(!document.hidden)sync()},60000);
-  setInterval(()=>{if(token()&&!busy&&!same(snap(),base()))sync()},5000);
+  setInterval(()=>{if(token()&&!busy&&!document.hidden&&!same(snap(),BC||{}))sync()},5000);
   setInterval(()=>paint(),30000);
 })();

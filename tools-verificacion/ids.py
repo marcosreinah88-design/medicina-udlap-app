@@ -29,6 +29,16 @@ IDS = {
     "qWzlnN7OKm": "qWyjGDXK00",
     "qMJ9grJLr6": "qYV5mKOpAa",
     "q4hocf8QKr": "qUQTlBo9Pc",
+    "cgrqYrz-68": "cb4IXkv-MK",
+    "caRVatShkA": "c_DbH4Zn4l",
+    "cc_-4pUSdT": "cvbR5keYLu",
+    "csSSHJhVhN": "cMYlTQqfmJ",
+    "cllPdDdW9V": "cJMOqYUSdV",
+    "c6k8aWDjBT": "cOvWYTsVBi",
+    "cyMJmy5UUu": "c_IjC-8-GP",
+    "cxBEKUWvuM": "cw88et9jib",
+    "qGk_58yZsk": "qPDBsfJ8Fz",
+    "ctv2DPUAzY": "cZASSV_eAB",
 }
 B = json.load(open(os.path.join(SITE, "estudio-banco.json"), encoding="utf-8"))
 banco = {x[0] for x in B["c"] + B["q"]}

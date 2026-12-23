@@ -621,6 +621,10 @@ Todo en español de México, con guías mexicanas (GPC, NOM) cuando aplique. ${t
   /* ===== Modo examen ===== */
   let exam=null,exTimer=null;
   const qprog=()=>{const m=new Map();list(K.qprog).forEach(p=>m.set(p.id,p));return m};
+/*casosex*/
+const CASOS_CARD=`<div style="margin:0 0 20px;padding-bottom:18px;border-bottom:1px solid var(--line)"><h3>Casos clínicos ENARM · MIR · USMLE</h3><p class="es-help">Casos originales por especialidad, con explicación de cada opción y simulacro cronometrado.</p><div class="btns"><button class="cbtn sec" type="button" data-casos-go>Abrir casos clínicos</button></div></div>`;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-casos-go]");if(b)location.hash="mat-casos-examen"});
+/*/casosex*/
   function renderExam(){
     const box=$("#esExam");
     if(!BANK){box.innerHTML=`<h3>Modo examen</h3><p class="es-mut">Cargando preguntas de tus guías…</p>`;return}
@@ -629,7 +633,7 @@ Todo en español de México, con guías mexicanas (GPC, NOM) cuando aplique. ${t
     const pool=allQs().filter(q=>sameMat(q.mat,mat)),pm=qprog(),wrong=pool.filter(q=>{const p=pm.get(q.id);return p&&p.ko>0&&p.last===0});
     const temas=[...new Set(pool.map(q=>q.t).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
     const seen=pool.filter(q=>pm.has(q.id)).length;
-    box.innerHTML=`<h3>Modo examen <small>${esc(mat||"todas las materias")}</small></h3>
+    box.innerHTML=`${CASOS_CARD}<h3>Modo examen <small>${esc(mat||"todas las materias")}</small></h3>
       ${pool.length?`<p class="es-help">${pool.length} preguntas disponibles · ya contestaste ${seen} · ${wrong.length} falladas la última vez.</p>
       <form class="cform" id="esExForm">
         ${temas.length?`<label>Tema<select id="esExTema"><option value="">Todos los temas</option>${temas.map(t=>`<option>${esc(t)}</option>`).join("")}</select></label>`:""}

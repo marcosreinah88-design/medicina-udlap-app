@@ -1,0 +1,576 @@
+// Banco de Cardiología. Casos ficticios y originales. Formato en tools-casos-examen/LEEME.md
+@id cardiologia
+@n Cardiología
+
+// ===================== ENARM =====================
+
+#C car-e01 | enarm | Infarto inferior con extensión al ventrículo derecho
+V Hombre de 58 años, fumador y con diabetes tipo 2, llega a un hospital general por dolor retroesternal opresivo de 2 horas con náusea y diaforesis. TA 92/60 mmHg, FC 58 lpm, SatO2 95 %. Tiene ingurgitación yugular y los campos pulmonares están limpios. El ECG muestra elevación del ST en DII, DIII y aVF, mayor en DIII que en DII. El hospital con hemodinamia más cercano está a 3 horas.
+Q ¿Qué estudio confirma la extensión que explica la hipotensión con pulmones limpios?
++ ECG con derivaciones derechas (V3R y V4R) | La elevación del ST en V4R indica infarto del ventrículo derecho, que explica la tríada de hipotensión, ingurgitación yugular y pulmones limpios.
+- ECG con derivaciones posteriores (V7 a V9) | Buscan infarto posterior del ventrículo izquierdo, que no produce esta tríada.
+- Radiografía de tórax | Serviría para ver congestión o ensanchamiento mediastinal, pero no localiza el infarto.
+- Troponina seriada cada 3 horas | Confirma la necrosis, pero no dice qué ventrículo está afectado y no debe retrasar la reperfusión.
+E En todo infarto inferior se toman derivaciones derechas. ST mayor en DIII que en DII orienta a la coronaria derecha.
+F esc-sca-2023, gpc-iam
+Q ¿Qué fármaco debe evitarse en este momento?
++ Nitroglicerina | El ventrículo derecho infartado depende de la precarga; un vasodilatador venoso la baja y puede causar choque.
+- Ácido acetilsalicílico | Está indicado desde el primer contacto en todo síndrome coronario agudo sin contraindicación.
+- Clopidogrel | Es el inhibidor P2Y12 que acompaña a la fibrinólisis.
+- Enoxaparina | Es el anticoagulante de elección junto con la fibrinólisis.
+E Infarto del ventrículo derecho: cuidar la precarga. Se evitan nitratos y diuréticos; si no hay congestión se puede probar un bolo pequeño de cristaloide.
+F esc-sca-2023, aha-sca-2025
+Q No hay contraindicaciones hemorrágicas. ¿Cuál es la estrategia de reperfusión adecuada?
++ Fibrinólisis en menos de 10 minutos y traslado inmediato a un centro con hemodinamia | La angioplastia no puede hacerse antes de 120 minutos y el infarto lleva menos de 12 horas: se da fibrinolítico y se traslada.
+- Traslado para angioplastia primaria sin fibrinólisis | Con 3 horas de traslado se rebasa el límite de 120 minutos y se pierde miocardio.
+- Anticoagulación y angiografía electiva en 72 horas | Es insuficiente: el infarto con elevación del ST requiere reperfusión inmediata.
+- Fibrinólisis solo si persiste el dolor a las 12 horas | El beneficio es mayor en las primeras horas; esperar aumenta la mortalidad.
+E Después de la fibrinólisis se revisa el ECG a los 60 a 90 minutos. Si el ST baja menos de 50 %, angioplastia de rescate; si funcionó, angiografía entre 2 y 24 horas.
+F gpc-iam, esc-sca-2023
+
+#C car-e02 | enarm | Fiebre reumática aguda
+V Niña de 10 años, residente de una comunidad con hacinamiento, con fiebre de 38.6 °C desde hace una semana. Primero le dolió e inflamó la rodilla derecha, luego mejoró y se inflamó el tobillo izquierdo. Tuvo dolor de garganta hace 3 semanas, sin tratamiento. Se ausculta un soplo holosistólico apical que irradia a la axila, no conocido antes. VSG 78 mm/h, PR normal para la edad y antiestreptolisinas elevadas.
+Q ¿Qué datos permiten establecer el diagnóstico?
++ Dos criterios mayores (carditis y poliartritis) con evidencia de infección estreptocócica | Un primer episodio se diagnostica con 2 mayores, o 1 mayor y 2 menores, siempre con evidencia de infección reciente por estreptococo del grupo A.
+- Un criterio mayor (artritis) y uno menor (fiebre) | Omite la carditis, que es mayor, y esa combinación no alcanzaría para el diagnóstico.
+- Fiebre, VSG elevada y antiestreptolisinas elevadas | Son dos criterios menores más la evidencia de infección; falta al menos un criterio mayor.
+- Cultivo faríngeo positivo como requisito indispensable | La evidencia puede ser serológica; el cultivo suele ser negativo cuando aparece la fiebre reumática.
+E Criterios mayores: carditis (clínica o subclínica), artritis, corea, eritema marginado y nódulos subcutáneos. La artritis migratoria no se cuenta otra vez como artralgia.
+F jones-2015
+Q El ecocardiograma muestra insuficiencia mitral leve. Además del antiinflamatorio, ¿qué antibiótico se da para erradicar al estreptococo? La paciente pesa 32 kg y no tiene alergias.
++ Penicilina G benzatínica 1 200 000 UI intramuscular, dosis única | Es la dosis de erradicación para pacientes de 27 kg o más.
+- Penicilina G benzatínica 600 000 UI intramuscular, dosis única | Es la dosis para menores de 27 kg.
+- Trimetoprim con sulfametoxazol por 10 días | Las sulfas no erradican al estreptococo del grupo A.
+- Ciprofloxacino por 7 días | No es un antibiótico recomendado para la faringitis estreptocócica.
+E Se erradica al estreptococo aunque el cultivo sea negativo y en seguida se empieza la profilaxis secundaria.
+F aha-fr-2009
+Q Un año después persiste la insuficiencia mitral. ¿Cuánto debe durar la profilaxis secundaria?
++ 10 años desde el último episodio o hasta los 40 años, lo que sea más largo | Es la duración recomendada cuando hubo carditis y queda valvulopatía; a veces se prolonga de por vida.
+- 5 años o hasta los 21 años, lo que sea más largo | Corresponde a fiebre reumática sin carditis.
+- 10 años o hasta los 21 años, lo que sea más largo | Corresponde a carditis sin enfermedad valvular residual.
+- 6 meses tras normalizarse la VSG | Los reactantes no guían la duración; suspender tan pronto deja a la paciente expuesta a recaídas.
+E Regla: sin carditis 5 años o 21; carditis sin secuela 10 años o 21; carditis con valvulopatía 10 años o 40.
+F aha-fr-2009
+
+#C car-e03 | enarm | Estenosis mitral reumática con fibrilación auricular
+V Mujer de 38 años con disnea progresiva hasta los medianos esfuerzos y palpitaciones. De niña tuvo «reumatismo». Pulso irregularmente irregular de 104 lpm, TA 108/70 mmHg. En el ápex, en decúbito lateral izquierdo, se ausculta un primer ruido intenso y un retumbo diastólico precedido por un chasquido.
+Q ¿Qué lesión explica los hallazgos?
++ Estenosis mitral | Primer ruido intenso, chasquido de apertura y retumbo diastólico apical forman el cuadro clásico; la causa más frecuente es reumática.
+- Insuficiencia mitral | Da un soplo holosistólico apical irradiado a la axila, con primer ruido apagado.
+- Insuficiencia aórtica | El soplo es diastólico, pero aspirativo, en borde esternal izquierdo y con pulso amplio.
+- Estenosis aórtica | Produce un soplo sistólico de eyección en foco aórtico irradiado al cuello.
+E Cuanto más cerca está el chasquido del segundo ruido, más grave es la estenosis: la presión auricular alta abre antes la válvula.
+F esc-valv-2025
+Q El ecocardiograma informa área valvular de 1.1 cm² y confirma fibrilación auricular. ¿Qué anticoagulante está indicado?
++ Antagonista de la vitamina K, con INR de 2 a 3 | Es el tratamiento de elección en FA con estenosis mitral moderada a grave; en INVICTUS tuvo menos muertes que rivaroxabán.
+- Rivaroxabán a dosis plena | En cardiopatía reumática con FA fue inferior al antagonista de la vitamina K.
+- Ácido acetilsalicílico | No previene de forma eficaz la embolia en la fibrilación auricular.
+- Ninguno, porque la escala CHA2DS2-VA es de 0 | La escala no se usa para decidir en estenosis mitral moderada a grave: se anticoagula siempre.
+E FA con estenosis mitral moderada a grave o con prótesis mecánica: antagonista de la vitamina K, sin importar la escala de riesgo.
+F invictus, esc-fa-2024
+Q Las valvas son flexibles, sin calcio, con insuficiencia mitral mínima. El ecocardiograma transesofágico no muestra trombo. ¿Cuál es el tratamiento de la valvulopatía?
++ Comisurotomía mitral percutánea con balón | Está indicada en pacientes sintomáticos con área de 1.5 cm² o menos, anatomía favorable y sin trombo ni insuficiencia importante.
+- Recambio valvular mitral por prótesis mecánica | Se reserva para anatomía desfavorable o contraindicación de la comisurotomía percutánea.
+- Implante percutáneo de clip mitral | Es un tratamiento de la insuficiencia mitral; en la estenosis la empeoraría.
+- Diurético y vigilancia anual | Alivia la congestión, pero no corrige la obstrucción en una paciente sintomática.
+E Contraindican la comisurotomía percutánea: trombo auricular, insuficiencia mitral más que leve y calcificación importante de las comisuras.
+F esc-valv-2025
+
+#C car-e04 | enarm | Hipertensión arterial sistémica, tratamiento inicial
+V Hombre de 54 años con diabetes tipo 2, asintomático. En dos consultas separadas por dos semanas la presión fue de 156/96 y 152/94 mmHg, y el monitoreo en casa promedia 148/92 mmHg. IMC 31 kg/m², creatinina 0.9 mg/dL, potasio 4.3 mEq/L y cociente albúmina/creatinina en orina de 85 mg/g.
+Q Además de cambios en el estilo de vida, ¿cuál es el tratamiento inicial más adecuado?
++ IECA o ARA II más calcioantagonista dihidropiridínico, en una sola tableta | Se recomienda terapia dual desde el inicio, de preferencia en combinación fija; con albuminuria debe incluir un bloqueador del sistema renina-angiotensina.
+- Losartán más enalapril | No se combinan dos bloqueadores del sistema renina-angiotensina: sube el riesgo de hiperpotasemia y daño renal sin beneficio.
+- Metoprolol en monoterapia | Los betabloqueadores no son primera línea sin otra indicación, como cardiopatía isquémica, insuficiencia cardiaca o arritmia.
+- Solo cambios en el estilo de vida por 6 meses | Con presión de 140/90 mmHg o más confirmada y diabetes, el fármaco se inicia desde el diagnóstico.
+E La monoterapia se deja para casos como fragilidad, hipotensión ortostática o mayores de 85 años.
+F pronam-has, aha-has-2025
+Q ¿Cuál es la meta de presión arterial para este paciente?
++ Menor de 130/80 mmHg | Es la meta en diabetes y enfermedad renal crónica, si se tolera.
+- Menor de 150/90 mmHg | Es demasiado laxa para un adulto de 54 años con diabetes.
+- Menor de 140/90 mmHg como meta definitiva | Puede ser un primer escalón, pero la meta final es más baja.
+- Menor de 110/60 mmHg | No hay beneficio demostrado y aumenta el riesgo de hipotensión y caídas.
+E La albuminuria persistente se confirma con una segunda muestra: define enfermedad renal aunque la creatinina sea normal.
+F pronam-has, aha-has-2025
+
+#C car-e05 | enarm | Emergencia hipertensiva con encefalopatía
+V Mujer de 49 años con hipertensión que dejó su tratamiento hace un mes. Llega con cefalea intensa, vómito, visión borrosa y somnolencia de 8 horas. TA 232/134 mmHg en ambos brazos. No hay déficit focal. En el fondo de ojo hay hemorragias en flama y edema de papila. La tomografía de cráneo no muestra hemorragia ni infarto.
+Q ¿Cuál es el diagnóstico?
++ Emergencia hipertensiva con encefalopatía | Hay presión muy alta con daño agudo a órgano blanco: cerebro y retina.
+- Urgencia hipertensiva | En ella no hay daño agudo a órgano blanco; aquí hay encefalopatía y papiledema.
+- Hemorragia subaracnoidea | Daría cefalea súbita en estallido y la tomografía suele mostrar sangre.
+- Hipertensión de bata blanca | No produce daño agudo a órgano blanco ni estas cifras con síntomas.
+E Lo que separa emergencia de urgencia no es la cifra, sino el daño agudo a órgano blanco.
+F pronam-has, aha-has-2025
+Q ¿Cómo debe reducirse la presión arterial?
++ Con labetalol o nicardipino intravenoso, bajando cerca de 25 % en las primeras 1 a 2 horas | Permite un descenso controlado y conserva la perfusión cerebral.
+- Con nifedipino sublingual hasta llegar a 120/80 mmHg | Provoca caídas bruscas e impredecibles que pueden causar infarto cerebral o cardiaco.
+- Con amlodipino oral y alta con cita en 48 horas | Es un manejo de urgencia hipertensiva, no de emergencia, que requiere vía intravenosa y vigilancia estrecha.
+- Sin tratamiento hasta tener resonancia magnética | El retraso aumenta el daño; la tomografía ya descartó hemorragia.
+E Excepciones con metas propias: disección aórtica (más rápido y más bajo), ictus isquémico (más permisivo) y preeclampsia grave.
+F pronam-has, aha-has-2025, esc-has-2024
+
+#C car-e06 | enarm | Insuficiencia cardiaca con fracción de expulsión reducida
+V Hombre de 62 años con infarto anterior hace 2 años. Tiene disnea al subir un piso y edema de tobillos. TA 122/76 mmHg, FC 82 lpm en ritmo sinusal, estertores basales escasos. El ecocardiograma muestra fracción de expulsión del ventrículo izquierdo de 30 %. Creatinina 1.0 mg/dL y potasio 4.2 mEq/L. Toma enalapril y furosemida.
+Q ¿Qué fármacos deben agregarse para completar el tratamiento que mejora la supervivencia?
++ Betabloqueador, antagonista del receptor de mineralocorticoides e inhibidor de SGLT2 | Junto con el bloqueo del sistema renina-angiotensina son los cuatro pilares que reducen mortalidad y hospitalizaciones.
+- Digoxina, hidroclorotiazida y nitrato | La digoxina y los diuréticos alivian síntomas; no forman parte de los pilares que mejoran la supervivencia.
+- Verapamilo, espironolactona y losartán | El verapamilo es inotrópico negativo y está contraindicado; losartán con enalapril duplica el bloqueo.
+- Ivabradina, vericiguat y amlodipino | Los dos primeros son terapia adicional en casos seleccionados y el amlodipino no mejora el pronóstico.
+E Se inician pronto los cuatro, a dosis bajas, y se titulan cada 1 a 2 semanas. En la guía ESC de 2026, fracción de expulsión reducida es menor de 50 %.
+F esc-ic-2026, aha-ic-2022
+Q A los 3 meses se decide cambiar enalapril por sacubitrilo/valsartán. ¿Qué precaución es indispensable?
++ Suspender enalapril y esperar 36 horas antes de la primera dosis | IECA y sacubitrilo reducen la degradación de bradicinina; juntos elevan el riesgo de angioedema.
+- Dar los dos juntos durante la primera semana | Está contraindicado por el riesgo de angioedema.
+- Suspender primero el betabloqueador | No hay interacción que lo exija y suspenderlo de golpe empeora el pronóstico.
+- Esperar 36 horas aunque el paciente tomara un ARA II | El lavado solo es necesario al venir de un IECA; de un ARA II se cambia en la siguiente dosis.
+E Antecedente de angioedema: contraindica IECA y sacubitrilo/valsartán.
+F aha-ic-2022
+Q Dos semanas después de iniciar espironolactona, ¿qué debe vigilarse de forma prioritaria?
++ Potasio y creatinina séricos | La combinación con bloqueo del sistema renina-angiotensina puede causar hiperpotasemia y deterioro renal.
+- Enzimas hepáticas y CPK | Son relevantes con estatinas, no con espironolactona.
+- Hormona estimulante de tiroides | Se vigila con amiodarona.
+- Biometría hemática | No es el efecto adverso esperado de este fármaco.
+E Con potasio mayor de 5.5 mEq/L se reduce la dosis; mayor de 6.0 mEq/L se suspende. La ginecomastia es otro efecto: eplerenona la causa menos.
+F aha-ic-2022
+
+#C car-e07 | enarm | Pericarditis aguda
+V Hombre de 27 años, previamente sano, con dolor retroesternal punzante de 2 días que empeora al inspirar y acostarse y mejora al inclinarse hacia delante. Tuvo un cuadro gripal hace 10 días. Temperatura 37.6 °C, TA 118/74 mmHg. Se ausculta un frote. El ECG muestra elevación cóncava y difusa del ST con descenso del PR. Proteína C reactiva de 42 mg/L, troponina normal y ecocardiograma sin derrame.
+Q ¿Cuál es el diagnóstico más probable?
++ Pericarditis aguda | Reúne dolor típico más frote, cambios electrocardiográficos difusos y proteína C reactiva elevada.
+- Infarto agudo de miocardio con elevación del ST | La elevación sería convexa, en un territorio coronario, con cambios recíprocos y troponina alta.
+- Tromboembolia pulmonar | Puede dar dolor pleurítico, pero no elevación difusa del ST ni frote pericárdico.
+- Repolarización precoz | Es un hallazgo sin síntomas, sin descenso del PR y sin frote.
+E La guía ESC de 2025 pide cuadro típico más 2 criterios adicionales; antes bastaban 2 de 4. Datos de alto riesgo que piden hospitalizar: fiebre mayor de 38 °C, inicio subagudo, derrame grande, taponamiento o falta de respuesta al AINE en una semana.
+F gpc-pericarditis, esc-peri-2025
+Q ¿Cuál es el tratamiento inicial?
++ Ácido acetilsalicílico o AINE más colchicina por 3 meses, con restricción del ejercicio | El antiinflamatorio controla el dolor y la colchicina reduce las recurrencias.
+- Prednisona a dosis altas como primera elección | Los corticoides son segunda línea: favorecen recurrencias y dependencia.
+- Pericardiocentesis diagnóstica | No hay derrame ni taponamiento.
+- Paracetamol y alta sin restricciones | No trata la inflamación, y el ejercicio debe limitarse hasta la remisión.
+E En la recurrente, la colchicina dura al menos 6 meses. Se agrega protección gástrica y la proteína C reactiva guía cuándo bajar el antiinflamatorio.
+F gpc-pericarditis, esc-peri-2025
+
+#C car-e08 | enarm | Taponamiento cardiaco
+V Mujer de 56 años con cáncer de mama metastásico llega con disnea progresiva de una semana y mareo de un día. TA 84/60 mmHg, FC 126 lpm, FR 26 rpm. Tiene ingurgitación yugular, ruidos cardiacos apagados y pulmones limpios. La presión sistólica desciende 18 mmHg al inspirar. El ECG muestra bajo voltaje y complejos QRS que cambian de tamaño latido a latido.
+Q ¿Qué hallazgo ecocardiográfico apoya el diagnóstico?
++ Derrame pericárdico con colapso diastólico de cavidades derechas | La presión intrapericárdica supera a la de las cavidades derechas y las colapsa en diástole.
+- Dilatación del ventrículo derecho con hipocinesia de la pared libre | Orienta a tromboembolia pulmonar aguda.
+- Hipertrofia asimétrica del tabique con gradiente en el tracto de salida | Corresponde a miocardiopatía hipertrófica obstructiva.
+- Acinesia de la punta con base hipercontráctil | Es el patrón de la miocardiopatía por estrés.
+E Pulso paradójico es una caída mayor de 10 mmHg al inspirar. La alternancia eléctrica refleja el corazón que se balancea en el líquido.
+F esc-peri-2025, gpc-pericarditis
+Q ¿Cuál es la conducta inmediata?
++ Pericardiocentesis urgente guiada por ecocardiografía | Es el tratamiento que salva la vida; sacar poco volumen ya mejora el gasto cardiaco.
+- Furosemida intravenosa | Reduce la precarga y puede precipitar el paro.
+- Intubación y ventilación con presión positiva antes de drenar | La presión positiva baja el retorno venoso y empeora el choque; se evita si es posible.
+- Colchicina más ibuprofeno | Tratan la pericarditis, pero no resuelven un taponamiento con choque.
+E Mientras se drena, un bolo de cristaloide puede sostener la presión si hay hipovolemia.
+F esc-peri-2025, gpc-pericarditis
+
+#C car-e09 | enarm | Persistencia del conducto arterioso
+V Lactante de 14 meses, nacida de 34 semanas, con infecciones respiratorias de repetición y sudoración al comer. Pesa 8.4 kg. Pulsos amplios y saltones, precordio hiperdinámico y soplo continuo «en maquinaria» infraclavicular izquierdo. SatO2 98 % en las cuatro extremidades.
+Q ¿Cuál es el diagnóstico más probable?
++ Persistencia del conducto arterioso | Soplo continuo infraclavicular izquierdo y pulsos saltones por fuga diastólica de la aorta a la pulmonar; la prematurez es factor de riesgo.
+- Comunicación interventricular | El soplo es holosistólico, en el borde esternal izquierdo bajo, y los pulsos no son saltones.
+- Tetralogía de Fallot | Da cianosis y soplo expulsivo pulmonar, con saturación baja.
+- Coartación de la aorta | Los pulsos femorales estarían débiles y habría diferencia de presión entre brazos y piernas.
+E Es un cortocircuito de izquierda a derecha: sobrecarga pulmón y cavidades izquierdas.
+F gpc-pca
+Q El ecocardiograma confirma un conducto de 3.5 mm con dilatación de cavidades izquierdas y presión pulmonar normal. ¿Cuál es el tratamiento de elección?
++ Cierre percutáneo con dispositivo | Es la primera elección cuando la anatomía lo permite y el peso es de 5 kg o más.
+- Indometacina intravenosa | Funciona en el prematuro durante los primeros días de vida, no a los 14 meses.
+- Prostaglandina E1 | Mantiene abierto el conducto; se usa en cardiopatías que dependen de él.
+- Vigilancia sin intervención | Hay repercusión clínica y dilatación de cavidades, por lo que debe cerrarse.
+E Antes de cerrar se confirma que no haya hipertensión pulmonar grave con cortocircuito invertido (Eisenmenger).
+F gpc-pca
+
+#C car-e10 | enarm | Endocarditis infecciosa subaguda por Streptococcus gallolyticus
+V Hombre de 66 años con insuficiencia aórtica conocida presenta fiebre vespertina, pérdida de 6 kg y astenia de 5 semanas. TA 138/58 mmHg, temperatura 38.3 °C. Tiene hemorragias en astilla, soplo diastólico aórtico más intenso que antes y esplenomegalia. Hemoglobina 10.1 g/dL. Está hemodinámicamente estable.
+Q ¿Cuál es el siguiente paso?
++ Tomar 3 juegos de hemocultivos de sitios distintos antes de iniciar antibiótico | Identificar al germen define el tratamiento y, en un paciente estable, hay tiempo para tomarlos.
+- Iniciar antibiótico de amplio espectro y cultivar después | Reduce mucho el rendimiento de los cultivos; solo se apresura en sepsis o choque.
+- Tomar un solo hemocultivo durante el pico febril | Un juego no basta y la bacteriemia es continua: no hace falta esperar la fiebre.
+- Solicitar factor reumatoide para confirmar | Es un criterio menor inespecífico.
+E Cada juego lleva un frasco aerobio y uno anaerobio, con 10 mL de sangre por frasco.
+F esc-ei-2023
+Q El ecocardiograma transtorácico no muestra vegetaciones, pero la sospecha sigue siendo alta. ¿Qué procede?
++ Ecocardiograma transesofágico | Tiene mayor sensibilidad para vegetaciones y abscesos, y se indica si el transtorácico es negativo con sospecha alta.
+- Descartar endocarditis y buscar linfoma | Un transtorácico negativo no la descarta cuando la probabilidad clínica es alta.
+- Cateterismo cardiaco | No es un estudio diagnóstico de vegetaciones y puede desprenderlas.
+- Repetir el transtorácico en 3 meses | Retrasa el diagnóstico de una enfermedad con alta mortalidad.
+E Si el transesofágico también es negativo y la sospecha persiste, se repite en 5 a 7 días.
+F esc-ei-2023
+Q En los tres hemocultivos crece Streptococcus gallolyticus (antes S. bovis). ¿Qué estudio adicional está indicado?
++ Colonoscopia | Esta bacteria se asocia con neoplasia y adenomas de colon.
+- Panendoscopia | La asociación conocida es con lesiones del colon, no gástricas.
+- Broncoscopia | No hay relación con neoplasia pulmonar.
+- Aspirado de médula ósea | La anemia se explica por la infección crónica.
+E Germen y pista: S. gallolyticus, colon; S. aureus, catéteres o drogas intravenosas; enterococo, vía urinaria o digestiva.
+F esc-ei-2023
+
+#C car-e11 | enarm | Tromboembolia pulmonar aguda
+V Mujer de 45 años, en el día 9 de una artroplastia de cadera, con disnea súbita y dolor pleurítico derecho. FC 112 lpm, TA 124/78 mmHg, FR 24 rpm, SatO2 91 %. La pantorrilla derecha está aumentada de volumen y dolorosa. La radiografía de tórax es normal.
+Q ¿Qué estudio debe solicitarse para confirmar el diagnóstico?
++ Angiotomografía pulmonar | La probabilidad clínica es alta (cirugía reciente, taquicardia, datos de trombosis venosa y sin mejor alternativa): se pasa directo a imagen.
+- Dímero D | Solo sirve para descartar con probabilidad baja o intermedia; en el posoperatorio casi siempre estará elevado.
+- Ecocardiograma transtorácico | Útil si hay inestabilidad o para estratificar; un resultado normal no descarta la embolia.
+- Gasometría arterial | Puede mostrar hipoxemia e hipocapnia, pero no confirma ni descarta.
+E Con probabilidad alta la anticoagulación se inicia sin esperar la imagen, si el riesgo de sangrado lo permite.
+F aha-tep-2026, esc-tep-2019
+Q Se confirma embolia segmentaria. Sigue normotensa, con función del ventrículo derecho y troponina normales y función renal normal. ¿Cuál es el tratamiento?
++ Anticoagulante oral directo, como apixabán o rivaroxabán | Es la elección en el paciente estable: tan eficaz como el antagonista de la vitamina K y con menos sangrado mayor.
+- Alteplasa intravenosa sistémica | Se reserva para inestabilidad hemodinámica; además, la cirugía reciente eleva el riesgo de sangrado.
+- Filtro de vena cava inferior | Se usa cuando la anticoagulación está contraindicada.
+- Warfarina sola desde el primer día | Tarda días en actuar y al inicio es protrombótica; requiere empalme con heparina.
+E Si la causa fue un factor mayor transitorio, como una cirugía, la anticoagulación dura al menos 3 meses y suele suspenderse ahí.
+F aha-tep-2026, esc-tep-2019
+
+#C car-e12 | enarm | Bloqueo auriculoventricular de tercer grado | en
+V A 74-year-old man is brought to the emergency department after two episodes of sudden loss of consciousness today. He takes no medications. He is pale and confused. Blood pressure is 78/44 mmHg and heart rate is 32/min. Cannon A waves are seen in the neck. The ECG shows regular P waves at 84/min and regular wide QRS complexes at 32/min, with no relationship between them.
+Q What is the most likely diagnosis?
++ Third-degree atrioventricular block | P waves and QRS complexes are each regular but independent: atrioventricular dissociation with a slow ventricular escape rhythm.
+- Second-degree atrioventricular block, Mobitz I | The PR interval lengthens progressively until a beat is dropped.
+- Second-degree atrioventricular block, Mobitz II | The PR interval of conducted beats is constant, with intermittent dropped beats.
+- Sinus bradycardia | Every P wave would be followed by a QRS complex at the same slow rate.
+E Cannon A waves appear when the right atrium contracts against a closed tricuspid valve.
+F esc-marcapasos-2021
+Q Atropine 1 mg IV has no effect. What is the most appropriate next step?
++ Transcutaneous pacing while a transvenous pacemaker is arranged | The patient is unstable and atropine failed. Infranodal block with wide QRS rarely responds to atropine.
+- Intravenous metoprolol | A beta-blocker would further depress conduction and blood pressure.
+- Synchronized cardioversion | It treats unstable tachyarrhythmias, not bradycardia.
+- Observation until an outpatient Holter monitor is available | He has hypotension, altered mental status and a diagnostic ECG.
+E Dopamine or epinephrine infusion is an alternative bridge. Without a reversible cause, a permanent pacemaker is indicated.
+F aha-acls-2025, esc-marcapasos-2021
+
+#C car-e13 | enarm | Disección aórtica tipo A | en
+V A 61-year-old man with long-standing hypertension has abrupt, tearing chest pain radiating to the back that was maximal at onset. Blood pressure is 188/104 mmHg in the right arm and 142/86 mmHg in the left arm. Heart rate is 106/min. A new early diastolic murmur is heard at the left sternal border. The ECG shows sinus tachycardia without ST-segment changes.
+Q Which test should be performed to confirm the diagnosis?
++ CT angiography of the chest, abdomen and pelvis | It is fast, widely available and defines the extent of the dissection and branch involvement in a stable patient.
+- Exercise stress test | It is contraindicated when acute aortic syndrome is suspected.
+- D-dimer alone | With a high clinical probability, a D-dimer must not delay imaging.
+- Coronary angiography | It delays diagnosis and catheter manipulation in a dissected aorta is hazardous.
+E In an unstable patient, transesophageal echocardiography at the bedside or in the operating room is the alternative.
+F esc-aorta-2024
+Q Imaging shows an intimal flap starting in the ascending aorta. What is the definitive management?
++ Emergency surgical repair, with IV beta-blocker and pain control while awaiting surgery | Type A dissection has a high early mortality from rupture, tamponade or malperfusion and requires emergency surgery.
+- Medical therapy alone | It is the initial approach for uncomplicated type B dissection.
+- Endovascular stent graft of the descending aorta | It is used for complicated type B dissection and does not treat the ascending aorta.
+- Hydralazine alone, then surgery in two weeks | A vasodilator alone causes reflex tachycardia and raises aortic wall stress; the delay is dangerous.
+E Start with the beta-blocker, then add a vasodilator if needed. Targets: heart rate of 60/min or less and systolic pressure below 120 mmHg.
+F esc-aorta-2024
+
+#C car-e14 | enarm | Fibrilación auricular de inicio desconocido
+V Mujer de 72 años con hipertensión y diabetes tipo 2 acude por palpitaciones y cansancio que no sabe cuándo empezaron. TA 132/80 mmHg, FC 124 lpm irregular, sin datos de insuficiencia cardiaca. El ECG no muestra ondas P y los intervalos RR son irregulares. TSH normal, depuración de creatinina 72 mL/min. Ecocardiograma: fracción de expulsión de 60 %, sin valvulopatía significativa.
+Q ¿Cuál es la conducta respecto a la prevención de embolia?
++ Iniciar un anticoagulante oral directo | Tiene CHA2DS2-VA de 3 (hipertensión, diabetes y edad de 65 a 74 años); se recomienda anticoagular desde 2 puntos.
+- Iniciar ácido acetilsalicílico | No se recomienda como alternativa a la anticoagulación: protege poco y también causa sangrado.
+- No dar tratamiento porque no ha tenido un ictus | La anticoagulación es preventiva; esperar al ictus es perder la oportunidad.
+- Calcular HAS-BLED y no anticoagular si es de 2 o más | Las escalas de sangrado sirven para corregir factores de riesgo, no para negar la anticoagulación.
+E Desde 2024 la ESC usa CHA2DS2-VA, sin contar el sexo: 2 puntos o más se anticoagula y con 1 punto se considera.
+F esc-fa-2024
+Q ¿Cuál es el manejo inicial de la arritmia en este momento?
++ Control de la frecuencia con betabloqueador | Está estable y con fracción de expulsión conservada: se controla la frecuencia, con meta inicial menor de 110 lpm.
+- Cardioversión eléctrica inmediata sin más estudios | Con inicio desconocido hay riesgo de embolia; primero 3 semanas de anticoagulación o descartar trombo con ecocardiograma transesofágico.
+- Flecainida oral en su casa | No se cardiovierte de forma farmacológica con duración desconocida y sin anticoagulación.
+- Adenosina intravenosa | Interrumpe taquicardias que dependen del nodo AV; en la FA no restaura el ritmo.
+E Cardiovertir sin preparación solo se acepta si la FA lleva 24 horas o menos (ESC 2024; el corte clásico era 48). Con choque, edema pulmonar o isquemia por la arritmia, la cardioversión eléctrica es inmediata.
+F esc-fa-2024
+
+// ===================== MIR =====================
+
+#C car-m01 | mir | Estenosis aórtica grave sintomática
+V Varón de 79 años, autónomo, que consulta por disnea de esfuerzo progresiva y un síncope al subir una cuesta. Presenta un soplo sistólico rudo en foco aórtico irradiado a carótidas, con segundo ruido apagado y pulso tardío. Ecocardiograma: válvula tricúspide calcificada, área de 0.7 cm², gradiente medio de 52 mmHg y FEVI de 60 %. El TC muestra anatomía femoral y anillo adecuados para acceso percutáneo.
+Q ¿Cuál es la actitud más adecuada?
++ Implante percutáneo de prótesis aórtica (TAVI) por vía transfemoral | La estenosis es grave y sintomática. La guía europea de 2025 lo recomienda desde los 70 años con válvula tricúspide y anatomía adecuada, tras valoración del equipo multidisciplinar.
+- Valvuloplastia con balón como tratamiento definitivo | Reestenosa en meses; solo se usa como puente o paliación.
+- Diurético y ecocardiograma en 6 meses | Una vez que hay síntomas la supervivencia sin intervención es corta.
+- Recambio valvular quirúrgico con prótesis mecánica | A los 79 años no se elige una prótesis mecánica por la anticoagulación de por vida; la cirugía se prefiere en pacientes jóvenes de bajo riesgo.
+E Gravedad: área de 1 cm² o menos, gradiente medio de 40 mmHg o más, o velocidad máxima de 4 m/s o más. Síntomas: angina, síncope y disnea.
+F esc-valv-2025
+
+#C car-m02 | mir | Miocardiopatía hipertrófica obstructiva
+V Varón de 24 años, futbolista aficionado, remitido por un presíncope durante un partido. Un tío falleció de forma súbita a los 31 años. Tiene un soplo sistólico en el borde esternal izquierdo que aumenta con la maniobra de Valsalva y al ponerse de pie, y disminuye en cuclillas. El ECG muestra ondas Q estrechas en cara lateral y voltajes altos.
+Q ¿Qué hallazgo espera encontrar en el ecocardiograma?
++ Hipertrofia septal asimétrica con movimiento sistólico anterior de la mitral | Es el sustrato de la obstrucción dinámica del tracto de salida, que aumenta al bajar la precarga.
+- Válvula aórtica bicúspide con gradiente fijo | El soplo de la estenosis aórtica disminuye con Valsalva, porque pasa menos flujo.
+- Prolapso de la valva posterior mitral | El soplo también cambia con la precarga, pero suele haber clic mesosistólico y no explica la hipertrofia.
+- Comunicación interventricular muscular | Su soplo es holosistólico y aumenta al incrementar la poscarga.
+E Menos volumen en el ventrículo (Valsalva, ponerse de pie, nitratos) aumenta la obstrucción y el soplo. El primer fármaco es un betabloqueante no vasodilatador.
+F esc-mcp-2023
+
+#C car-m03 | mir | Fibrilación auricular preexcitada (Wolff-Parkinson-White)
+V Varón de 29 años, con episodios previos de palpitaciones, que llega con mal estado general. TA 76/40 mmHg. El ECG muestra una taquicardia irregular a 230 lpm con complejos QRS anchos de morfología variable. En un ECG antiguo se observa PR corto y onda delta.
+Q ¿Cuál es el tratamiento inmediato?
++ Cardioversión eléctrica sincronizada | Fibrilación auricular conducida por una vía accesoria con inestabilidad hemodinámica: puede degenerar en fibrilación ventricular.
+- Verapamilo intravenoso | Frena el nodo AV y puede favorecer la conducción por la vía accesoria, además de bajar más la presión.
+- Digoxina intravenosa | Acorta el periodo refractario de la vía accesoria y puede desencadenar fibrilación ventricular.
+- Adenosina en bolo rápido | Está contraindicada en taquicardias irregulares de QRS ancho con preexcitación.
+E Regla: rápido, irregular y ancho es FA preexcitada hasta demostrar lo contrario. El tratamiento definitivo es la ablación de la vía.
+F esc-tsv-2019, aha-acls-2025
+
+#C car-m04 | mir | Amiloidosis cardiaca por transtiretina
+V Varón de 81 años con insuficiencia cardiaca y FEVI de 55 %. Fue operado de túnel carpiano bilateral hace 8 años. Mareos al levantarse desde que toma enalapril. Ecocardiograma: paredes engrosadas de 16 mm. ECG: voltajes bajos en derivaciones de miembros. Cadenas ligeras libres e inmunofijación en suero y orina, normales.
+Q ¿Qué prueba permite confirmar el diagnóstico sin biopsia?
++ Gammagrafía ósea con trazadores marcados con tecnecio | Una captación miocárdica de grado 2 o 3 sin proteína monoclonal confirma amiloidosis por transtiretina.
+- Coronariografía | Descarta enfermedad coronaria, pero no explica el engrosamiento con voltaje bajo.
+- Prueba de esfuerzo con consumo de oxígeno | Mide la capacidad funcional, no la causa.
+- Determinación de enzima alfa-galactosidasa A | Estudia la enfermedad de Fabry, que suele dar voltajes altos y empezar antes.
+E Pistas: paredes gruesas con ECG de bajo voltaje, túnel carpiano bilateral, estenosis de canal lumbar e intolerancia a antihipertensivos. Si hay proteína monoclonal se necesita biopsia.
+F attr-2016, esc-mcp-2023
+
+#C car-m05 | mir | Torsades de pointes por QT largo adquirido
+V Mujer de 68 años ingresada por neumonía, tratada con claritromicina. Toma además haloperidol y una tiazida. Sufre síncopes breves. El monitor registra rachas de taquicardia ventricular polimórfica cuyos complejos giran alrededor de la línea de base. Entre rachas el QTc es de 590 ms. Potasio 2.9 mEq/L. TA 118/70 mmHg entre episodios.
+Q Además de retirar los fármacos implicados y corregir el potasio, ¿qué tratamiento administraría?
++ Sulfato de magnesio intravenoso | Es el tratamiento de elección para las recurrencias de torsades, aunque el magnesio sérico sea normal.
+- Amiodarona intravenosa | Prolonga más el QT y puede empeorar la arritmia.
+- Procainamida intravenosa | También prolonga el QT.
+- Adenosina intravenosa | No actúa sobre arritmias ventriculares por posdespolarizaciones y no aporta nada aquí.
+E Si recurre, se acelera la frecuencia con marcapasos o isoproterenol para acortar el QT. Si no hay pulso, desfibrilación.
+F aha-acls-2025, esc-av-2022
+
+#C car-m06 | mir | Síndrome de takotsubo
+V Mujer de 67 años con dolor torácico opresivo que comenzó tras recibir la noticia del fallecimiento de su hermano. El ECG muestra elevación del ST de V2 a V5. La troponina está discretamente elevada. La coronariografía urgente no muestra lesiones. La ventriculografía muestra acinesia apical con hipercontractilidad de la base.
+Q ¿Qué es cierto sobre este cuadro?
++ La función ventricular suele recuperarse en semanas | La disfunción es transitoria y sobrepasa el territorio de una sola coronaria; el eco de control confirma la recuperación.
+- Precisa fibrinólisis inmediata | No hay oclusión trombótica: solo añade riesgo de sangrado.
+- La dobutamina es de elección si hay obstrucción del tracto de salida | Las catecolaminas aumentan la obstrucción y perpetúan el daño.
+- Su mortalidad en fase aguda es nula | Puede complicarse con choque, arritmias, trombo apical y rotura.
+E Es un diagnóstico de exclusión: al inicio se maneja como síndrome coronario agudo. Con hipotensión, buscar primero obstrucción del tracto de salida.
+F esc-sca-2023
+
+#C car-m07 | mir | Pericarditis constrictiva
+V Varón de 52 años que recibió radioterapia mediastínica por un linfoma hace 20 años. Presenta ascitis, edemas y fatiga. La presión venosa yugular es alta y aumenta con la inspiración. Se ausculta un ruido protodiastólico seco. BNP casi normal. El TC muestra pericardio engrosado y calcificado.
+Q ¿Qué dato hemodinámico es más característico de esta enfermedad y ayuda a separarla de la miocardiopatía restrictiva?
++ Discordancia de las presiones sistólicas de ambos ventrículos con la respiración | El pericardio rígido fija el volumen total: al inspirar sube la presión del ventrículo derecho y baja la del izquierdo.
+- Presión sistólica pulmonar mayor de 60 mmHg | La hipertensión pulmonar importante orienta a restricción.
+- Gradiente entre aorta y ventrículo izquierdo | Indica obstrucción a la salida del ventrículo izquierdo.
+- Salto oximétrico entre aurícula y ventrículo derechos | Señala un cortocircuito de izquierda a derecha.
+E El signo de Kussmaul y la morfología en raíz cuadrada pueden verse en ambas. En la constrictiva crónica el tratamiento es la pericardiectomía.
+F esc-peri-2025, gpc-pericarditis
+
+#C car-m08 | mir | Insuficiencia mitral primaria grave asintomática
+V Mujer de 58 años, asintomática, con prolapso de la valva posterior mitral. Está en ritmo sinusal. Ecocardiograma: insuficiencia mitral grave por rotura de una cuerda tendinosa, FEVI de 57 % y diámetro telesistólico del ventrículo izquierdo de 42 mm. El riesgo quirúrgico es bajo y la reparación se considera factible y duradera.
+Q ¿Cuál es la conducta recomendada?
++ Cirugía de reparación mitral | FEVI de 60 % o menos, o diámetro telesistólico de 40 mm o más, indican disfunción ventricular y cirugía aunque no haya síntomas.
+- Seguimiento clínico hasta que aparezcan síntomas | Esperar permite que la disfunción se vuelva irreversible.
+- Reparación percutánea de borde a borde | En la insuficiencia primaria se reserva para pacientes con riesgo quirúrgico alto.
+- Enalapril para retrasar la cirugía | Los vasodilatadores no sustituyen la intervención en la insuficiencia primaria crónica.
+E En insuficiencia mitral grave la FEVI debe ser supranormal porque parte de la sangre escapa a la aurícula: 57 % ya es disfunción.
+F esc-valv-2025
+
+#C car-m09 | mir | Aneurisma de aorta abdominal asintomático
+V Varón de 71 años, exfumador, sin síntomas. En una ecografía pedida por otro motivo se descubre una dilatación de la aorta abdominal infrarrenal. El angio-TC mide un diámetro máximo de 57 mm, con anatomía favorable. Hace vida normal y su riesgo quirúrgico es aceptable.
+Q ¿Cuál es la conducta más adecuada?
++ Reparación electiva del aneurisma | En varones se recomienda reparar desde 55 mm, cuando el riesgo de rotura supera al de la intervención.
+- Ecografía de control en 3 años | Ese intervalo corresponde a aneurismas pequeños, de 30 a 39 mm.
+- Tratamiento con doxiciclina para frenar el crecimiento | No ha demostrado frenar el crecimiento.
+- Cirugía solo si aparece dolor | El dolor puede anunciar la rotura, que tiene una mortalidad muy alta.
+E En mujeres el umbral es de 50 mm. También se considera reparar si crece 10 mm o más en un año. Dejar de fumar ayuda a frenar el crecimiento.
+F esc-aorta-2024
+
+#C car-m10 | mir | Síndrome de Brugada
+V Varón de 36 años que sufre un síncope brusco mientras duerme, con respiración agónica presenciada por su pareja y recuperación espontánea. Su padre murió de forma súbita a los 40 años. El ECG basal muestra en V1 y V2 un ST elevado de 3 mm, convexo y descendente, seguido de onda T negativa. El ecocardiograma es normal.
+Q ¿Cuál es el tratamiento más indicado?
++ Desfibrilador automático implantable | Patrón de Brugada tipo 1 espontáneo con síncope de probable origen arrítmico: el desfibrilador es la medida que previene la muerte súbita.
+- Flecainida diaria | Los bloqueadores de sodio desenmascaran el patrón y pueden provocar fibrilación ventricular.
+- Betabloqueante como tratamiento único | Protege en el QT largo congénito y en la taquicardia catecolaminérgica, no en el Brugada.
+- Marcapasos bicameral | No trata la fibrilación ventricular, que es la causa del síncope.
+E Tratar la fiebre pronto y evitar los fármacos que figuran en las listas de riesgo. La quinidina es alternativa si no se puede implantar el desfibrilador.
+F esc-av-2022
+
+#C car-m11 | mir | Taquicardia supraventricular paroxística estable
+V Mujer de 32 años con palpitaciones de inicio brusco desde hace 40 minutos. TA 116/72 mmHg, sin dolor torácico ni disnea. El ECG muestra una taquicardia regular de QRS estrecho a 186 lpm, sin ondas P visibles. No tiene asma ni toma medicación.
+Q ¿Cuál es el primer paso del tratamiento?
++ Maniobra de Valsalva modificada, con elevación pasiva de las piernas | En la paciente estable se empieza por maniobras vagales; la versión modificada es más eficaz que la clásica.
+- Cardioversión eléctrica sincronizada | Se usa de entrada si hay inestabilidad, o si fallan las medidas previas.
+- Amiodarona intravenosa | No es de primera línea en taquicardia de QRS estrecho con corazón sano.
+- Adenosina antes de cualquier maniobra | Es el siguiente paso si las maniobras vagales fallan.
+E Secuencia: maniobras vagales, adenosina 6 mg y luego 12 mg, y si no cede verapamilo, diltiazem o betabloqueante.
+F esc-tsv-2019, aha-acls-2025
+
+#C car-m12 | mir | Tromboembolia pulmonar con inestabilidad hemodinámica
+V Varón de 60 años con cáncer de próstata en tratamiento, sin cirugías recientes, que sufre disnea súbita y síncope. TA 74/46 mmHg pese a noradrenalina, FC 128 lpm, SatO2 84 %. El ecocardiograma a pie de cama muestra ventrículo derecho dilatado e hipocinético. El angio-TC confirma trombos en ambas arterias pulmonares principales. No hay contraindicaciones para fibrinólisis.
+Q ¿Qué tratamiento está indicado junto con heparina no fraccionada?
++ Fibrinólisis sistémica | La embolia con choque (categoría E de la guía AHA/ACC de 2026, alto riesgo en la ESC) es la situación en que el beneficio de la fibrinólisis supera al riesgo de sangrado.
+- Apixabán oral y observación | Los anticoagulantes orales directos son para el paciente estable.
+- Filtro de vena cava como tratamiento único | No desobstruye la arteria pulmonar.
+- Expansión con 2 litros de cristaloide | La sobrecarga distiende el ventrículo derecho y reduce más el gasto; como mucho, bolos pequeños.
+E En el paciente normotenso no se usa fibrinólisis de rutina, aunque el ventrículo derecho esté dilatado. Si falla o está contraindicada: trombectomía por catéter o embolectomía quirúrgica, según la experiencia del centro.
+F aha-tep-2026, esc-tep-2019
+
+#C car-m13 | mir | Aldosteronismo primario
+V Mujer de 44 años con hipertensión pese a dosis plenas de amlodipino, valsartán e hidroclorotiazida, con buena adherencia. Refiere calambres. TA 164/102 mmHg. Potasio 2.8 mEq/L, sodio 145 mEq/L, bicarbonato 31 mEq/L. Creatinina normal y ecografía renal sin alteraciones.
+Q ¿Qué prueba solicitaría en primer lugar?
++ Cociente aldosterona/renina en plasma | Hipertensión resistente con hipopotasemia y alcalosis metabólica obligan a descartar aldosteronismo primario.
+- Metanefrinas en plasma | Estudian el feocromocitoma, que cursa con crisis de cefalea, sudor y palpitaciones.
+- Cateterismo de venas suprarrenales | Sirve para lateralizar una vez confirmado el diagnóstico, no como primera prueba.
+- Arteriografía renal | La estenosis de la arteria renal cursa con renina alta y la ecografía no la sugiere; no se empieza por un estudio invasivo.
+E Se corrige el potasio antes de la prueba, porque la hipopotasemia baja la aldosterona y puede dar un falso negativo. El valsartán y el diurético suben la renina: un cociente alto a pesar de ellos apoya más el diagnóstico.
+F aha-has-2025, esc-has-2024
+
+#C car-m14 | mir | Endocarditis aórtica con absceso perivalvular
+V Varón de 47 años, usuario de drogas por vía intravenosa, con endocarditis aórtica por Staphylococcus aureus sensible a meticilina en su quinto día de cloxacilina. Persiste la fiebre. El ECG, que al ingreso tenía un PR de 160 ms, muestra ahora un PR de 280 ms. No tiene signos de insuficiencia cardiaca.
+Q ¿Cuál es la actitud más adecuada?
++ Ecocardiograma transesofágico y valoración de cirugía urgente | Un trastorno de conducción nuevo en endocarditis aórtica indica extensión perivalvular o absceso, que es indicación quirúrgica.
+- Añadir gentamicina y continuar 6 semanas | El absceso no se resuelve con antibiótico solo; la gentamicina no se recomienda en estafilococo sobre válvula nativa.
+- Cambiar a vancomicina | Es inferior a la cloxacilina frente a cepas sensibles a meticilina.
+- Implantar un marcapasos definitivo y completar el antibiótico | No trata la causa y se evita dejar material nuevo durante una bacteriemia activa.
+E Indicaciones de cirugía: insuficiencia cardiaca, infección no controlada (absceso, fiebre o cultivos persistentes) y prevención de embolia por vegetación grande.
+F esc-ei-2023
+
+// ===================== USMLE =====================
+
+#C car-u01 | usmle | Rotura de músculo papilar posteromedial
+V Una mujer de 64 años tuvo un infarto inferior hace 4 días. De forma súbita presenta disnea grave. TA 82/50 mmHg, FC 122 lpm. Hay estertores en ambos campos pulmonares y un soplo sistólico apical nuevo irradiado a la axila. No se palpa frémito.
+Q La estructura dañada recibe su irrigación, en la mayoría de las personas, solo de:
++ La arteria descendente posterior | El músculo papilar posteromedial tiene irrigación única por esta rama, casi siempre de la coronaria derecha, por lo que se rompe con más frecuencia.
+- La arteria descendente anterior y la circunfleja | Es la doble irrigación del músculo anterolateral, que por eso rara vez se rompe.
+- Las arterias septales anteriores | Irrigan los dos tercios anteriores del tabique; su infarto se asocia a rotura septal.
+- La rama marginal aguda | Irriga la pared libre del ventrículo derecho.
+- La arteria del nodo sinusal | Irriga el nodo sinusal y parte de la aurícula; su oclusión causa bradicardia.
+E Edema pulmonar agudo con soplo apical, 2 a 7 días tras un infarto inferior: rotura papilar. Con frémito y salto oximétrico, pensar en rotura del tabique.
+F sp-papilar
+
+#C car-u02 | usmle | Rotura de la pared libre del ventrículo izquierdo
+V Un hombre de 70 años tuvo un infarto anterior hace 5 días, sin reperfusión. De pronto pierde el conocimiento. El monitor muestra ritmo organizado, sin pulso palpable. Hay ingurgitación yugular. La ecografía muestra líquido con coágulos en el pericardio.
+Q ¿Qué proceso microscópico predomina en la zona del infarto en este momento y explica la complicación?
++ Fagocitosis del miocardio necrótico por macrófagos | Entre los días 3 y 7 los macrófagos digieren el tejido muerto y la pared queda más blanda, antes de que haya colágeno que la sostenga.
+- Fibras onduladas sin infiltrado inflamatorio | Es un cambio de las primeras horas.
+- Cicatriz densa de colágeno tipo I | Tarda semanas en completarse y se relaciona con aneurisma verdadero, no con rotura temprana.
+- Infiltrado de linfocitos y células gigantes | Es típico de la miocarditis de células gigantes.
+- Depósito de inmunocomplejos en el pericardio | Se propone para el síndrome de Dressler, semanas después del infarto.
+E Cronología: horas, arritmias; días 1 a 3, neutrófilos y pericarditis; días 3 a 7, macrófagos y roturas; semanas, Dressler y aneurisma.
+F sp-ruptura
+
+#C car-u03 | usmle | Tetralogía de Fallot, crisis de hipoxia
+V Un niño de 18 meses se pone cianótico e irritable al llorar. La madre notó que, cuando camina mucho, se pone en cuclillas y mejora. Hay un soplo expulsivo en el borde esternal izquierdo superior que se atenúa durante la crisis. La radiografía muestra un corazón con la punta elevada.
+Q ¿Por qué la posición en cuclillas mejora la oxigenación?
++ Aumenta la resistencia vascular sistémica y reduce el cortocircuito de derecha a izquierda | Al subir la poscarga del ventrículo izquierdo, más sangre pasa a los pulmones a través de la obstrucción pulmonar.
+- Disminuye la resistencia vascular sistémica | Ocurriría lo contrario: más sangre desoxigenada pasaría a la aorta y empeoraría la cianosis.
+- Disminuye el retorno venoso al corazón derecho | Las cuclillas aumentan el retorno venoso.
+- Cierra de forma transitoria la comunicación interventricular | El defecto es amplio y no cambia con la postura.
+- Relaja el infundíbulo por estímulo beta adrenérgico | El estímulo beta aumenta el espasmo infundibular; por eso ayudan los betabloqueadores.
+E El grado de obstrucción pulmonar determina la cianosis. En la crisis: rodillas al pecho, oxígeno, calmar, volumen y, si no cede, fenilefrina o betabloqueador.
+F sp-fallot
+
+#C car-u04 | usmle | Coartación de la aorta en síndrome de Turner
+V Una adolescente de 15 años consulta porque no ha tenido menstruación. Mide 1.42 m, tiene cuello ancho y tórax en escudo. TA 152/90 mmHg en el brazo derecho y 104/70 mmHg en la pierna derecha. Los pulsos femorales son débiles y tardíos. La radiografía muestra muescas en el borde inferior de las costillas.
+Q ¿Qué produce las muescas costales?
++ Dilatación de las arterias intercostales por circulación colateral | La sangre rodea la coartación por las torácicas internas y las intercostales, que se dilatan y erosionan las costillas.
+- Tracción de los músculos intercostales por esfuerzo respiratorio | El esfuerzo muscular no erosiona el hueso de esta forma.
+- Osteopenia por déficit de estrógenos | Reduce la densidad ósea, pero no causa muescas localizadas.
+- Compresión por un ventrículo izquierdo hipertrófico | El corazón no contacta con el borde inferior de varias costillas.
+- Osteodistrofia por hiperparatiroidismo | Causa resorción subperióstica, sobre todo en manos.
+E En síndrome de Turner (45,X) se buscan válvula aórtica bicúspide y coartación. Hipertensión en brazos con pulsos femorales débiles es la clave.
+F sp-coartacion
+
+#C car-u05 | usmle | Intoxicación por digoxina
+V Un hombre de 78 años con fibrilación auricular e insuficiencia cardiaca tiene náusea, confusión y visión amarillenta de 3 días. La semana pasada tuvo gastroenteritis. Creatinina 2.4 mg/dL (basal 1.1) y potasio 6.1 mEq/L. El ECG muestra taquicardia auricular con bloqueo AV.
+Q ¿Cuál es el mecanismo por el que el fármaco responsable aumenta la contractilidad?
++ Inhibición de la Na+/K+-ATPasa, que reduce la salida de calcio por el intercambiador Na+/Ca2+ | Sube el sodio intracelular, sale menos calcio y queda más disponible para la contracción.
+- Inhibición de la fosfodiesterasa 3, que aumenta el AMPc | Es el mecanismo de la milrinona.
+- Estímulo de receptores beta 1 | Es el mecanismo de la dobutamina.
+- Sensibilización de la troponina C al calcio | Es el mecanismo del levosimendán.
+- Bloqueo de canales de calcio tipo L | Es el de verapamilo y diltiazem, que reducen la contractilidad.
+E La falla renal la acumula. La hiperpotasemia es un marcador de gravedad en la intoxicación aguda. Tratamiento: fragmentos Fab antidigoxina.
+F sp-digoxina
+
+#C car-u06 | usmle | Angioedema por inhibidor de la ECA
+V Un hombre de 51 años inició un fármaco para la hipertensión hace 3 semanas. Llega con edema de labios y lengua de 2 horas, sin urticaria ni prurito. No comió nada nuevo. Refiere tos seca desde hace 10 días. SatO2 97 %, voz algo apagada.
+Q La acumulación de ¿qué sustancia explica este cuadro?
++ Bradicinina | La enzima convertidora de angiotensina la degrada; al inhibirla se acumula y causa vasodilatación, edema y tos.
+- Histamina | Causaría urticaria y prurito, como en la anafilaxia.
+- Angiotensina II | Disminuye con este grupo de fármacos.
+- Leucotrieno C4 | Participa en el asma por ácido acetilsalicílico, no en este cuadro.
+- Aldosterona | Disminuye con el fármaco; su exceso no causa angioedema.
+E Prioridad: vía aérea. Responde mal a antihistamínicos, corticoides y adrenalina. No volver a dar un IECA y evitar sacubitrilo.
+F sp-ieca
+
+#C car-u07 | usmle | Hipotiroidismo por amiodarona
+V Una mujer de 69 años toma desde hace 14 meses un antiarrítmico por fibrilación auricular recurrente. Consulta por cansancio, estreñimiento y piel seca. FC 52 lpm. Tiene un tono gris azulado en la cara. TSH 24 mUI/L y T4 libre baja.
+Q ¿Qué otra vigilancia periódica requiere el fármaco que toma?
++ Pruebas de función hepática y valoración pulmonar | La amiodarona puede causar hepatotoxicidad y neumonitis o fibrosis pulmonar, además de alterar la tiroides.
+- Audiometría y función vestibular | Corresponde a aminoglucósidos.
+- Biometría hemática semanal | Se hace con clozapina u otros fármacos que causan agranulocitosis.
+- Anticuerpos antihistona | Se relacionan con lupus por procainamida o hidralazina.
+- Ecocardiograma por riesgo de valvulopatía | Se vigila con agonistas ergóticos.
+E Antes de iniciarla: TSH, enzimas hepáticas, radiografía de tórax y ECG; después TSH y enzimas hepáticas cada 6 meses. Por su contenido de yodo puede causar hipo o hipertiroidismo.
+F sp-amiodarona
+
+#C car-u08 | usmle | Síndrome de Jervell y Lange-Nielsen
+V Un niño de 7 años con sordera neurosensorial congénita pierde el conocimiento al asustarse con una alarma y se recupera solo. Los padres son primos y están sanos. Un hermano con sordera murió de forma súbita a los 5 años. El QTc es de 560 ms.
+Q ¿Qué corriente iónica está alterada con más probabilidad?
++ Corriente rectificadora tardía de potasio | Las variantes bialélicas en KCNQ1 o KCNE1 reducen la salida de potasio: se retrasa la repolarización y se altera la endolinfa del oído interno.
+- Corriente rápida de sodio con pérdida de función | Se asocia al síndrome de Brugada.
+- Corriente marcapasos If | Su alteración causa bradicardia sinusal.
+- Liberación de calcio del retículo sarcoplásmico | Es la alteración de la taquicardia ventricular catecolaminérgica, con QT normal en reposo.
+- Corriente de calcio tipo L con ganancia de función | Causa el síndrome de Timothy, con sindactilia y rasgos autistas.
+E Sordera con QT largo: Jervell y Lange-Nielsen, autosómico recesivo. Sin sordera: Romano-Ward, autosómico dominante. Base del tratamiento: betabloqueador.
+F gr-jln
+
+#C car-u09 | usmle | Ateroembolia tras cateterismo
+V Un hombre de 73 años con aterosclerosis grave fue sometido a coronariografía por vía femoral hace 2 semanas. Ahora tiene dedos de los pies azulados y dolorosos con pulsos pedios conservados, y piel con patrón reticular violáceo en las piernas. Creatinina 3.1 mg/dL (previa 1.2), eosinofilia y complemento bajo.
+Q ¿Qué mostraría la biopsia renal?
++ Hendiduras en forma de aguja en la luz de las arteriolas | Son los espacios que dejan los cristales de colesterol, disueltos al procesar la muestra.
+- Necrosis tubular con cilindros granulosos | Es la lesión por contraste o isquemia, que aparece en 1 a 3 días y no causa eosinofilia ni dedos azules.
+- Semilunas en más de la mitad de los glomérulos | Indican glomerulonefritis rápidamente progresiva.
+- Nódulos mesangiales de Kimmelstiel-Wilson | Corresponden a nefropatía diabética.
+- Microangiopatía con trombos de fibrina | Se ve en el síndrome hemolítico urémico y la púrpura trombótica trombocitopénica.
+E Pulsos conservados con dedos azules: el daño es de vaso pequeño. El inicio en semanas y la eosinofilia lo separan de la nefropatía por contraste.
+F sp-ateroembolia
+
+#C car-u10 | usmle | Enfermedad de Kawasaki
+V Un niño de 3 años tiene fiebre de 39.5 °C desde hace 6 días que no cede con antibiótico. Presenta conjuntivitis bilateral sin secreción, labios fisurados, lengua en fresa, exantema en el tronco, edema de manos y un ganglio cervical de 2 cm.
+Q ¿Qué tratamiento reduce el riesgo de la complicación más temida?
++ Inmunoglobulina intravenosa más ácido acetilsalicílico | Dada en los primeros 10 días, la inmunoglobulina baja el riesgo de aneurismas coronarios de cerca de 25 % a menos de 5 %.
+- Penicilina benzatínica | Trata la faringitis estreptocócica y previene fiebre reumática, no este cuadro.
+- Ribavirina | No tiene papel: no es una infección viral que la requiera.
+- Ibuprofeno solo | No previene los aneurismas e interfiere con el efecto antiplaquetario del ácido acetilsalicílico.
+- Vitamina A | Se usa en el sarampión, que cursa con tos, coriza y manchas de Koplik.
+E Es una de las pocas indicaciones de ácido acetilsalicílico en niños. Se hace ecocardiograma al diagnóstico y en el seguimiento.
+F aha-kawasaki-2024
+
+#C car-u11 | usmle | Hipercolesterolemia familiar
+V Un hombre de 34 años tiene nódulos firmes en ambos tendones de Aquiles y un arco corneal. Su padre tuvo un infarto a los 42 años. LDL 286 mg/dL y triglicéridos 110 mg/dL. Con rosuvastatina a dosis alta y ezetimiba, el LDL es de 148 mg/dL. Se agrega evolocumab.
+Q ¿Cómo reduce el LDL este último fármaco?
++ Evita la degradación del receptor de LDL en el hepatocito | Bloquea a PCSK9, la proteína que lleva al receptor al lisosoma; hay más receptores en la superficie y se depura más LDL.
+- Inhibe la HMG-CoA reductasa | Es el mecanismo de las estatinas.
+- Bloquea la absorción intestinal de colesterol en NPC1L1 | Es el mecanismo de la ezetimiba.
+- Secuestra ácidos biliares en el intestino | Es el mecanismo de la colestiramina.
+- Activa PPAR-alfa y la lipoproteína lipasa | Es el mecanismo de los fibratos, que bajan sobre todo los triglicéridos.
+E Xantomas tendinosos con LDL de 190 mg/dL o más en adulto: hipercolesterolemia familiar, autosómica dominante, casi siempre por defecto del receptor de LDL.
+F sp-hipercol
+
+#C car-u12 | usmle | Insuficiencia aórtica crónica
+V Un hombre de 48 años nota latidos fuertes en el cuello y la cabeza al acostarse. TA 164/52 mmHg. El pulso sube y colapsa rápido, y la cabeza se mueve con cada latido. Hay un soplo diastólico decreciente en el borde esternal izquierdo que se oye mejor sentado, inclinado y en espiración.
+Q ¿Qué cambio explica que la presión sistólica esté elevada?
++ Aumento del volumen sistólico total | El ventrículo expulsa el volumen normal más el que regresó en diástole; ese volumen mayor eleva la presión sistólica.
+- Aumento de la resistencia vascular periférica | Elevaría también la diastólica, que aquí es baja.
+- Disminución del volumen telediastólico del ventrículo izquierdo | El volumen telediastólico está aumentado por la regurgitación.
+- Obstrucción del tracto de salida | Da pulso pequeño y tardío, con presión de pulso estrecha.
+- Rigidez de la aorta propia de la edad | Eleva la sistólica en ancianos, pero no explica el soplo ni el pulso colapsante.
+E Presión de pulso amplia: sube la sistólica por más volumen expulsado y baja la diastólica porque la sangre regresa al ventrículo.
+F sp-ia
+
+#C car-u13 | usmle | Síndrome de Marfan
+V Un hombre de 22 años, de 1.96 m, con brazos largos y tórax excavado, acude a revisión para jugar baloncesto. Tiene luxación del cristalino hacia arriba. Su madre murió por rotura aórtica a los 39 años. El ecocardiograma muestra dilatación de la raíz aórtica de 46 mm.
+Q ¿Qué proteína está alterada?
++ Fibrilina 1 | Forma las microfibrillas que sostienen a la elastina y regulan al TGF-beta; su defecto debilita la media de la aorta y el ligamento suspensorio del cristalino.
+- Colágeno tipo I | Su defecto causa osteogénesis imperfecta, con fracturas y escleras azules.
+- Colágeno tipo III | Se altera en el Ehlers-Danlos vascular, con rotura de arterias, intestino o útero.
+- Cistationina beta sintasa | Su déficit causa homocistinuria: hábito parecido, pero cristalino luxado hacia abajo y trombosis.
+- Elastina | Su pérdida se relaciona con el síndrome de Williams y la estenosis supravalvular aórtica.
+E Autosómico dominante. Se indican betabloqueador o ARA II, control por imagen y evitar deportes de contacto o de esfuerzo intenso. Cristalino: Marfan, arriba; homocistinuria, abajo.
+F sp-marfan
+
+#C car-u14 | usmle | Dolor torácico asociado a cocaína
+V Un hombre de 30 años tiene dolor torácico opresivo y ansiedad una hora después de inhalar cocaína. Temperatura 37.9 °C, TA 178/106 mmHg, FC 124 lpm, pupilas dilatadas. El ECG muestra taquicardia sinusal sin cambios del ST. La primera troponina es normal. Ya recibió ácido acetilsalicílico.
+Q ¿Cuál es el siguiente fármaco más apropiado?
++ Lorazepam intravenoso | Las benzodiazepinas reducen la descarga simpática central: bajan frecuencia, presión y ansiedad, y alivian el dolor.
+- Propranolol intravenoso | El bloqueo beta deja sin oposición el estímulo alfa y puede empeorar el vasoespasmo coronario.
+- Alteplasa intravenosa | No hay elevación del ST ni infarto que justifique fibrinólisis.
+- Haloperidol intramuscular | Puede bajar el umbral convulsivo, prolongar el QT y dificultar la pérdida de calor.
+- Fenilefrina intravenosa | Es un agonista alfa: aumentaría la presión y el vasoespasmo.
+E Si persisten el dolor o la hipertensión: nitroglicerina o fentolamina. Se observa con ECG y troponinas seriadas durante 9 a 12 horas.
+F aha-cocaina-2008

@@ -1,21 +1,37 @@
-"""Pasa la depuración y las repetidas a las tarjetas cuyo texto cambió por la verificación médica.
+"""Pasa la depuración, las repetidas y las ligas a las tarjetas y preguntas cuyo texto cambió por la verificación médica.
 
-El id de una tarjeta sale de su texto: al corregirla cambia, y `estudio-depuracion.json` y
-`anki/repetidas/mapa.json` seguirían apuntando a la vieja. Uso: python3 tools-verificacion/ids.py [sitio]
-Correrlo después de banco.js y cada vez que se rearme la depuración o las repetidas. Idempotente.
+El id de una tarjeta sale de su texto: al corregirla cambia, y `estudio-depuracion.json`,
+`anki/repetidas/mapa.json` y `tools-ligas/*.tsv` seguirían apuntando a la vieja. Uso: python3 tools-verificacion/ids.py [sitio]
+Correrlo después de banco.js (y luego `python3 tools-ligas/build.py`) y cada vez que se rearme la depuración o las repetidas. Idempotente.
 """
-import json, os, sys
+import glob, json, os, sys
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 # id anterior → id nuevo
 IDS = {
+    "cRFs27QKAi": "cbojQcfUHQ",
+    "cat6pnLXIY": "clxviqExl7",
     "cag8QgWDxw": "cz2UvIrzMN",
     "cRZIWS3EXq": "c018YZ173P",
-    "cJXUxo1850": "cmK1DnCKSo",
+    "cfggY1wmjz": "c9ekr9CgGO",
+    "ckGTIC58wV": "cBrmxe3bFi",
     "c1rdZeQ49m": "cuYXuR_Qo2",
     "cw7n_CunOd": "cr8hlZh-w8",
+    "cG9eil5vP-": "cy9dObWoxN",
+    "cLdX1L_sbz": "clCp3rHdJT",
+    "c313Q5aU75": "cCQWZFU4xK",
+    "cJXUxo1850": "cmK1DnCKSo",
+    "ck0dpcjUB9": "c5mPbuKJtA",
+    "cL__ldBWkf": "cDvXrIK3a-",
+    "q30o92D8yp": "qVIXUNkHaE",
+    "qgqt0Xfysz": "q96w6Pf7BH",
+    "qvyLYv5ahZ": "qGjFFWpPTS",
+    "qWzlnN7OKm": "qWyjGDXK00",
+    "qMJ9grJLr6": "qYV5mKOpAa",
+    "q4hocf8QKr": "qUQTlBo9Pc",
 }
-banco = {x[0] for x in json.load(open(os.path.join(SITE, "estudio-banco.json"), encoding="utf-8"))["c"]}
+B = json.load(open(os.path.join(SITE, "estudio-banco.json"), encoding="utf-8"))
+banco = {x[0] for x in B["c"] + B["q"]}
 falta = [n for n in IDS.values() if n not in banco]
 if falta:
     raise SystemExit("no están en el banco (¿cambió otra vez el texto?): " + ", ".join(falta))
@@ -35,4 +51,9 @@ s = open(ruta, encoding="utf-8").read()
 for viejo, nuevo in IDS.items():
     n += s.count(viejo); s = s.replace(viejo, nuevo)
 open(ruta, "w", encoding="utf-8").write(s)
+for ruta in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools-ligas", "s*.tsv")):
+    s = open(ruta, encoding="utf-8").read()
+    for viejo, nuevo in IDS.items():
+        n += s.count(viejo + "\t"); s = s.replace(viejo + "\t", nuevo + "\t")
+    open(ruta, "w", encoding="utf-8").write(s)
 print("referencias pasadas:", n)

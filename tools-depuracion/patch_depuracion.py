@@ -25,7 +25,7 @@ if "/*dep1*/" not in s:
     BANK.depN=BANK.c.length-keep.length;BANK.c=keep;
   }
   function loadBank(){""", "loadBank")
-    s = sub(s, "      return BANK});\n    return bankP;", """      return fetch("estudio-depuracion.json",{cache:"force-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(D=>{if(D)depurar(D);return BANK})});
+    s = sub(s, "      return BANK});\n    return bankP;", """      return fetch("estudio-depuracion.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(D=>{if(D)depurar(D);return BANK})});
     return bankP;""", "return BANK")
     s = sub(s, "x={k:SRS.hash(c.f+\"|\"+c.b),st:SRS.deckStore(M)", "x={k:c.k0||SRS.hash(c.f+\"|\"+c.b),st:SRS.deckStore(M)", "decks key")
     s = sub(s, '["repetidas","Repetidas",', '["depuracion","Depuración",\'<svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>\'],["repetidas","Repetidas",', "TABS")

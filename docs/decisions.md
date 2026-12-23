@@ -48,3 +48,8 @@
 - La alarma del Monitor solo suena por algo real: examen en 3 días o menos, o el pendiente más urgente.
 - 23 dic 2026: Marcos pidió otra vez quitar todo lo de la universidad, «solo textos visibles». Ya casi no quedaba en `site/`: el diccionario inglés la había vuelto a meter al rearmarse desde `tools-i18n/en.tsv`. Se limpiaron las fuentes y `tools-venta/revisar.py` corre en cada PR. Se quedan: nombre del repo y URL de Pages, nombre de la app de Mac ya instalada (`productName`: de él depende la carpeta de datos) y las llaves internas de sincronización y cifrado.
 - 23 dic 2026 (después): Marcos pidió limpiar también el resto del repo (documentación, scripts, copia del artefacto) sin romper la app. `armar.py` perdió la tabla de reemplazos (ya no hay nada que reemplazar) y `revisar.py` revisa todo el repo.
+
+## 23 dic 2026 · Revisión de pendientes de Anki como decisión por defecto
+- Marcos pidió que las decidiéramos nosotros. Van en los datos del sitio y no en su almacenamiento: así no se escribe nada en sus aparatos, su decisión siempre gana y cada una se regresa con «Volver a revisar».
+- Una tarjeta corta no se fusiona en una lista larga si el dato ya lo pregunta otra. Lo corregido con guías lleva † y, si cambia una cifra de sus apuntes, casi siempre dice también la suya.
+- Dos tarjetas son repetidas solo si contestar una contesta por completo la otra.

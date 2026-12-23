@@ -64,6 +64,15 @@
 - [x] Diccionario inglés, fuentes de guías, avisos al cel, ventana de la Mac y enlace de la clave sin la universidad; `tools-venta/revisar.py` lo vigila en cada PR.
 - [x] También documentación, scripts, copia del artefacto y escudo viejo; `revisar.py` revisa todo el repo.
 
+## 23 dic 2026 · Pendientes de Anki revisadas
+- [x] 277 tarjetas de depuración: 200 corregidas, 67 se quedan igual y 10 retiradas; otras 11 fuera de la lista se ajustaron por repetir el mismo error. Quedan 13,832 en Estudio normal.
+- [x] 163 grupos repetidos: 18 confirmados y 145 descartados.
+- [x] Todo se ve con su motivo en Estudio → Depuración → Revisión manual y en Tarjetas repetidas, y se puede deshacer una por una.
+
 ## 23 dic 2026 · Verificación médica, parte 1: Cardiología
 - [x] 15 temas, 154 tarjetas y 80 preguntas revisados; 22 puntos corregidos o actualizados, con registro y fuentes en `docs/verificacion-medica.md`.
-- [ ] Siguen las demás materias, una por PR. Obstetricia al final; Nefrología espera a Marcos.
+
+## 23 dic 2026 · Verificación médica, parte 2: Gastroenterología
+- [x] 28 temas de la guía (y sus copias en Esófago y Hepatobiliar) contrastados; `tools-verificacion/patch_gastro.py`.
+- [x] Las mismas correcciones en exámenes, simulacros, casos y simulador (`patch_gastro_extra.py`); `ids.py` conserva la depuración y las repetidas de las tarjetas que cambiaron.
+- [ ] Siguen las demás materias, una por parte. Obstetricia al final; Nefrología espera a Marcos.

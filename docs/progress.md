@@ -99,3 +99,7 @@
 ## 23 dic 2026 · Verificación médica, parte 3: todas las demás materias
 - [x] Farmacología (`patch_farmaco.py`), 4º, 5º, Infectología y Salud Pública (`patch_general.py`), y Dermatología, Obstetricia, Microbiología y Fisiología Clínica en su fuente. Registro en `verificacion-medica.md`.
 - [ ] Nefrología y las respuestas «por confirmar» esperan a Marcos. Las tarjetas de Anki no se han revisado una por una.
+
+## 23 dic 2026 · Banco de imágenes
+- [x] `tools-imagenes/` → `site/x/imagenes/`: 77 preguntas con imagen (17 ECG, 22 radiografía y tomografía, 21 dermatología, 17 histología). Todas las imágenes CC BY, con crédito al contestar.
+- [x] Estudio → Modo examen, Otros materiales, Mi progreso y sincronización entre aparatos. `node tools-imagenes/test.js` corre en cada PR.

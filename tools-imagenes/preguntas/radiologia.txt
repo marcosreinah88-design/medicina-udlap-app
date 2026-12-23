@@ -1,0 +1,246 @@
+@id radiologia
+@n Radiografías y tomografías
+
+#P neumotorax | enarm | Neumotórax
+V Hombre de 22 años, alto y delgado, con dolor torácico derecho súbito y disnea. Presión arterial de 124/78 mmHg y saturación de 93 %.
+Q ¿Qué dato obligaría a descomprimir de inmediato, sin esperar más estudios?
++ Hipotensión con tráquea desviada al lado contrario | Indica neumotórax a tensión: el aire comprime el corazón y las cavas. Es un diagnóstico clínico y se descomprime sin esperar imagen.
+- Tabaquismo activo | Es factor de riesgo de recurrencia, no de urgencia.
+- Dolor que aumenta al inspirar | Es habitual en cualquier neumotórax y no indica tensión.
+- Antecedente de un neumotórax previo | Influye en la decisión de pleurodesis, no en la descompresión inmediata.
+I Hemitórax derecho hiperclaro y sin trama vascular. El pulmón colapsado se ve como un muñón junto al hilio. El mediastino está casi centrado.
+E La línea pleural visceral sin trama por fuera es neumotórax. Si hay choque, no se pide radiografía: se descomprime.
+F msd-neumotorax, msd-ntx-tension
+
+#P consolidacion | mir | Consolidación del lóbulo superior derecho
+V Mujer de 49 años con fiebre, tos y expectoración de seis días. Hay estertores en la parte alta del hemitórax derecho.
+Q La opacidad homogénea de mayor tamaño termina abajo en un borde recto y horizontal. ¿En qué lóbulo está?
++ Superior derecho | Ese borde es la cisura menor, que separa el lóbulo superior del medio. Una consolidación que se apoya en ella desde arriba está en el lóbulo superior.
+- Medio derecho | Quedaría por debajo de la cisura menor y borraría el borde derecho del corazón.
+- Inferior derecho | Estaría más abajo y borraría el hemidiafragma derecho.
+- Segmento apical del inferior derecho | Es posterior; en la proyección frontal no lo limita la cisura menor.
+I Opacidad en el campo superior derecho con broncograma aéreo y borde inferior recto, la cisura menor. Hay opacidades parcheadas en otras zonas.
+E Signo de la silueta: si borra el borde cardiaco derecho es lóbulo medio; si borra el diafragma es inferior. En una consolidación apical también se piensa en tuberculosis.
+F msd-nac, ats-nac-2025
+
+#P neumoperitoneo | enarm | Neumoperitoneo por perforación
+V Hombre de 56 años que toma diclofenaco a diario. Tiene dolor epigástrico súbito e intenso desde hace cuatro horas, con abdomen en madera y frecuencia cardiaca de 116.
+Q ¿Cuál es la conducta más adecuada?
++ Reanimación, antibióticos y cirugía urgente | Aire libre más irritación peritoneal es una víscera perforada, aquí muy probablemente una úlcera péptica.
+- Endoscopia digestiva alta | Insuflar aire con una perforación libre empeora la contaminación.
+- Inhibidor de la bomba de protones y alta | La perforación con peritonitis es una urgencia. El fármaco solo es complementario.
+- Tránsito con bario | El bario en el peritoneo causa una peritonitis grave. Si hace falta contraste, se usa hidrosoluble.
+I Media luna de aire entre el hemidiafragma derecho y el hígado (flecha), en una placa de pie.
+E Placa de tórax de pie: es la proyección simple más útil para ver aire libre. Su ausencia no descarta perforación; la tomografía es más sensible. El manejo no quirúrgico se reserva para casos muy seleccionados.
+F msd-perforacion, msd-ulcera
+
+#P miliar | enarm | Tuberculosis miliar
+V Hombre de 34 años con fiebre vespertina, sudores nocturnos y pérdida de 9 kg en dos meses. Vive con VIH sin tratamiento.
+Q ¿Cuál es el diagnóstico más probable?
++ Tuberculosis miliar | Micronódulos difusos en ambos pulmones por diseminación hematógena, con cuadro consuntivo e inmunosupresión.
+- Neumonía neumocócica | Da una consolidación lobar con broncograma y un inicio agudo.
+- Edema agudo pulmonar | Predomina alrededor de los hilios, con cardiomegalia y derrame, y evoluciona en horas.
+- Neumonía por Pneumocystis | Da un infiltrado en vidrio despulido de predominio perihiliar, no nódulos de tamaño uniforme.
+I Incontables nódulos milimétricos distribuidos por ambos campos pulmonares (flechas), como granos de mijo.
+E En la forma miliar la baciloscopia suele ser negativa. Se buscan bacilos en varias muestras, se hace prueba molecular y cultivo, y se valora si hay meningitis.
+F msd-tb-extra, sp-miliar, nom-006-tb
+
+#P volvulo | mir | Vólvulo de sigmoides
+V Joven de 16 años con estreñimiento crónico que presenta distensión y dolor abdominal de un día, sin evacuar ni canalizar gases. No hay irritación peritoneal ni fiebre, y el lactato es normal.
+Q ¿Cuál es el tratamiento inicial?
++ Descompresión endoscópica | Si no hay datos de isquemia ni perforación, la sigmoidoscopia desenrolla el asa y permite revisar la mucosa. Después se programa la resección, porque recurre a menudo.
+- Resección de sigmoides de urgencia | Es la conducta si hay peritonitis, isquemia o falla la descompresión.
+- Laxantes por vía oral | Hay una obstrucción mecánica: aumentan la presión y el riesgo de perforación.
+- Enema de bario terapéutico | No es el tratamiento de elección y es peligroso si hay isquemia.
+I Asa de colon enorme, sin haustras, que se dobla sobre sí misma desde la pelvis. Las dos paredes juntas forman la línea central: signo del grano de café.
+E Grano de café que sale de la pelvis: sigmoides. En adultos mayores con estreñimiento es lo típico; en jóvenes hay que pensar en Hirschsprung.
+F sp-volvulo, msd-obstruccion
+
+#P epidural | enarm | Hematoma epidural
+V Hombre de 21 años golpeado en la sien con un bate. Perdió la conciencia un momento, despertó y platicó, y dos horas después está somnoliento con la pupila derecha dilatada.
+Q ¿Qué vaso se lesiona con mayor frecuencia en este cuadro?
++ Arteria meníngea media | Corre bajo el hueso temporal y se rompe con su fractura. El sangrado arterial separa la duramadre del hueso.
+- Venas puente | Su ruptura causa el hematoma subdural, en forma de semiluna.
+- Aneurisma de la arteria comunicante anterior | Causa hemorragia subaracnoidea, con sangre en cisternas y surcos.
+- Arterias lenticuloestriadas | Se rompen en la hemorragia intraparenquimatosa por hipertensión.
+I Colección hiperdensa biconvexa, en forma de lente, sobre la convexidad derecha. Comprime el ventrículo y desvía la línea media.
+E Epidural: lente, no cruza suturas, intervalo lúcido, arteria. Subdural: semiluna, sí cruza suturas, venas. Con deterioro o efecto de masa, evacuación urgente.
+F msd-tce
+
+#P subdural | mir | Hematoma subdural
+V Mujer de 79 años que toma apixabán. La familia nota confusión y torpeza del lado izquierdo desde hace un día. No recuerda haberse golpeado.
+Q ¿Cuál es el origen más frecuente de este sangrado?
++ Ruptura de venas puente | Van de la corteza a los senos durales. Con la atrofia cerebral quedan estiradas y se rompen con traumatismos mínimos.
+- Ruptura de la arteria meníngea media | Causa el hematoma epidural, con forma de lente.
+- Ruptura de un aneurisma sacular | Llena de sangre las cisternas y los surcos.
+- Transformación hemorrágica de un infarto | La sangre queda dentro del parénquima, en un territorio arterial.
+I Colección hiperdensa en semiluna que sigue la convexidad derecha (flecha), con desviación de la línea media.
+E Un anciano anticoagulado con cambios del estado mental necesita tomografía aunque nadie recuerde un golpe. Hiperdenso es agudo; isodenso, subagudo; hipodenso, crónico.
+F msd-tce
+
+#P hsa | usmle | Hemorragia subaracnoidea
+V Mujer de 48 años con cefalea súbita, «la peor de su vida», y rigidez de nuca. Está somnolienta, sin déficit focal.
+Q Con esta tomografía, ¿cuál es el siguiente estudio?
++ Angiografía por tomografía de vasos cerebrales | La hemorragia ya está confirmada. Falta buscar un aneurisma, la causa espontánea más frecuente, para tratarlo pronto.
+- Punción lumbar | Se hace cuando la tomografía es negativa y la sospecha persiste. Aquí no agrega nada.
+- Electroencefalograma | Serviría si se sospechan crisis. No busca la causa del sangrado.
+- Resonancia con difusión | Es para infarto cerebral agudo.
+- Doppler transcraneal | Vigila el vasoespasmo en los días siguientes. No es el estudio para encontrar la causa.
+I Sangre hiperdensa que rellena las cisternas de la base (flecha). Las astas temporales de los ventrículos están dilatadas: hay hidrocefalia.
+E Si se confirma el aneurisma: asegurarlo pronto, nimodipino para reducir la isquemia tardía y vigilancia de resangrado, hidrocefalia y vasoespasmo.
+F msd-hsa
+
+#P diseccion | enarm | Disección aórtica tipo A
+V Hombre de 62 años con hipertensión mal controlada. Tiene dolor torácico desgarrante que se corre a la espalda. Hay diferencia de 30 mmHg entre ambos brazos.
+Q ¿Cuál es el tratamiento definitivo?
++ Cirugía urgente de la aorta ascendente | La disección que afecta la aorta ascendente es tipo A de Stanford. Sin cirugía la mortalidad aumenta cada hora por taponamiento, infarto o ruptura.
+- Solo betabloqueador y vigilancia | Es la base en la tipo B no complicada. En la tipo A es el puente mientras se llega al quirófano.
+- Trombólisis intravenosa | Confundirla con un infarto y trombolizar puede ser fatal.
+- Endoprótesis de aorta descendente | Se usa en la tipo B complicada. No resuelve la lesión de la aorta ascendente.
+I Línea oscura que divide la luz de la aorta ascendente (flecha): es el colgajo de la íntima, que separa la luz verdadera de la falsa.
+E Primero control del impulso: betabloqueador intravenoso y analgesia, meta de frecuencia menor de 60. Después: tipo A, cirugía; tipo B sin complicaciones, tratamiento médico.
+F esc-aorta-2024
+
+#P doble-burbuja | enarm | Atresia duodenal
+V Recién nacido de dos días con vómito biliar desde las primeras tomas. El embarazo cursó con polihidramnios. El abdomen no está distendido.
+Q ¿Con qué alteración cromosómica se asocia con mayor frecuencia?
++ Trisomía 21 | Alrededor de una tercera parte de los pacientes con atresia duodenal tiene síndrome de Down. También se buscan cardiopatías.
+- Trisomía 18 | Se asocia sobre todo a onfalocele, cardiopatía y manos con dedos encimados.
+- Trisomía 13 | Predominan labio y paladar hendidos, holoprosencefalia y polidactilia.
+- Monosomía del X | Se asocia a coartación de aorta, linfedema y alteraciones renales.
+I Dos burbujas de aire: la del estómago y la del duodeno proximal dilatado (rotuladas en inglés). No hay gas en el resto del intestino.
+E Doble burbuja sin gas distal: atresia duodenal. Si hay gas distal, pensar en malrotación con vólvulo, que es una urgencia.
+F msd-duodeno
+
+#P nec | mir | Enterocolitis necrosante
+V Lactante que nació prematura y se alimenta con fórmula. Presenta distensión abdominal, vómito, evacuaciones con sangre y letargo. No hay aire libre en la radiografía.
+Q ¿Cuál es el manejo inicial?
++ Ayuno, descompresión gástrica, antibióticos y nutrición parenteral | Es el manejo médico cuando no hay perforación, con radiografías seriadas y valoración por cirugía.
+- Laparotomía inmediata | Se indica si hay neumoperitoneo o deterioro pese al tratamiento médico.
+- Enema con aire para reducir | Es el tratamiento de la invaginación intestinal. Aquí puede perforar.
+- Cambiar a fórmula hidrolizada y observar | Sería para alergia a la proteína de la leche. La neumatosis indica una enfermedad grave.
+I Asas dilatadas y burbujas o líneas de gas dentro de la pared intestinal (flechas): neumatosis.
+E Neumatosis intestinal en un prematuro es enterocolitis necrosante. Gas en la porta indica gravedad y aire libre indica cirugía. La leche humana protege.
+F msd-nec
+
+#P sarcoidosis | mir | Sarcoidosis
+V Mujer de 36 años con tos seca de tres meses, artralgias y nódulos dolorosos en las piernas. El calcio está ligeramente elevado y la prueba de tuberculosis es negativa.
+Q ¿Qué se espera encontrar en la biopsia?
++ Granulomas no caseificantes | Son el hallazgo típico de la sarcoidosis. El diagnóstico exige además un cuadro compatible y descartar infección.
+- Granulomas con necrosis caseosa | Orientan a tuberculosis u hongos.
+- Células de Reed-Sternberg | Corresponden a linfoma de Hodgkin, que suele dar adenopatía asimétrica o una masa mediastinal anterior.
+- Depósitos de amiloide | Se ven con rojo Congo y no explican la adenopatía hiliar simétrica.
+I Ambos hilios agrandados y lobulados, de forma simétrica (flechas).
+E Adenopatía hiliar bilateral, eritema nodoso y artralgias con fiebre es síndrome de Löfgren, de buen pronóstico. La hipercalcemia viene de la vitamina D que activa el granuloma.
+F msd-sarcoidosis
+
+#P oclusion | enarm | Oclusión de intestino delgado
+V Mujer de 52 años con cólico abdominal, vómito y distensión de dos días. Tuvo una histerectomía hace ocho años. No hay hernias en la exploración.
+Q ¿Cuál es la causa más frecuente de este cuadro?
++ Adherencias posquirúrgicas | Son la primera causa de oclusión de intestino delgado en adultos, y más con una cirugía abdominal previa.
+- Cáncer de colon | Es la primera causa de oclusión del intestino grueso.
+- Vólvulo de sigmoides | Da un asa única gigante de colon, en grano de café.
+- Íleo biliar | Es raro. Se acompaña de aire en la vía biliar y un cálculo ectópico.
+I Asas centrales dilatadas con pliegues que cruzan toda la luz (válvulas conniventes) y niveles hidroaéreos escalonados, en una placa de pie.
+E Delgado: asas centrales, pliegues completos. Colon: asas periféricas, haustras incompletas. Fiebre, taquicardia, dolor continuo o lactato alto sugieren estrangulación y piden cirugía.
+F msd-obstruccion
+
+#P derrame | mir | Derrame pleural masivo
+V Hombre de 45 años con disnea progresiva de tres semanas. En el hemitórax izquierdo hay matidez, y faltan el murmullo vesicular y las vibraciones vocales.
+Q ¿Qué explica mejor la imagen?
++ Derrame pleural masivo | Opaca todo el hemitórax y empuja el mediastino al lado contrario. Lo siguiente es toracocentesis diagnóstica y de alivio, guiada por ultrasonido.
+- Atelectasia de todo el pulmón izquierdo | También opaca el hemitórax, pero jala el mediastino hacia el lado enfermo.
+- Neumonectomía izquierda antigua | El mediastino se desplaza hacia el lado operado y habría antecedente quirúrgico.
+- Neumonía lobar | No desplaza el mediastino. Mostraría broncograma aéreo y vibraciones vocales aumentadas.
+I Hemitórax izquierdo completamente blanco (flecha), con la tráquea y el corazón desplazados a la derecha.
+E Hemitórax blanco: ¿hacia dónde va el mediastino? Si se aleja, hay líquido o masa; si se acerca, hay colapso o falta de pulmón. Después se aplican los criterios de Light.
+F msd-derrame, msd-derrame-tabla
+
+#P edema-pulmonar | enarm | Edema agudo pulmonar cardiogénico
+V Hombre de 58 años con hipertensión sin tratamiento. Llega con disnea súbita, ortopnea y estertores en ambos pulmones. Presión arterial de 178/104 mmHg y saturación de 86 %.
+Q Además de oxígeno, ¿cuál es el tratamiento inicial?
++ Furosemida intravenosa y vasodilatador | Baja la congestión y la poscarga. Con presión sistólica alta el vasodilatador está permitido, y la ventilación no invasiva ayuda si persiste la insuficiencia respiratoria.
+- Antibiótico de amplio espectro | No hay fiebre ni expectoración. Las opacidades son bilaterales, perihiliares y con corazón grande.
+- Cristaloides intravenosos en bolo | Empeoran la congestión.
+- Betabloqueador intravenoso a dosis plena | Puede hundir el gasto en la fase aguda. Se inicia a dosis bajas cuando el paciente ya está estable.
+I Opacidades alrededor de ambos hilios (flechas) con silueta cardiaca agrandada.
+E Orientan a origen cardiogénico: cardiomegalia, distribución perihiliar, redistribución a los vértices, líneas B de Kerley y derrame. En el SDRA el corazón suele ser normal.
+F aha-ic-2022, esc-ic-2026
+
+#P apendicitis | enarm | Apendicitis aguda con apendicolito
+V Mujer de 29 años con dolor que empezó en el ombligo y migró a la fosa iliaca derecha hace 18 horas. Tiene fiebre de 38 °C y prueba de embarazo negativa.
+Q ¿Cuál es el tratamiento más adecuado?
++ Apendicectomía laparoscópica | Es el tratamiento estándar. El apendicolito aumenta la probabilidad de falla y complicaciones si solo se usan antibióticos.
+- Solo antibióticos y alta | Es una alternativa en casos no complicados y sin apendicolito, con el paciente informado.
+- Drenaje percutáneo | Se usa en abscesos periapendiculares organizados.
+- Colonoscopia | No tiene lugar en el cuadro agudo.
+I Apéndice engrosado con una imagen blanca y densa en su interior, el apendicolito (flecha), y la grasa de alrededor con estrías.
+E Datos en tomografía: diámetro mayor de 6 mm, pared que realza, grasa estriada y apendicolito. En embarazadas y niños se empieza con ultrasonido.
+F wses-apendice-2020
+
+#P cadera | mir | Fractura del cuello femoral
+V Mujer de 81 años que cayó de su altura. La pierna izquierda está acortada y en rotación externa. No puede apoyar.
+Q ¿Qué complicación es característica de este tipo de fractura cuando está desplazada?
++ Necrosis avascular de la cabeza femoral | El cuello es intracapsular y por él suben los vasos retinaculares. El desplazamiento los rompe; por eso en ancianos se suele preferir la artroplastia.
+- Lesión del nervio ciático | Es más propia de la luxación posterior de cadera.
+- Síndrome compartimental del muslo | Es raro y se asocia a traumatismos de alta energía de la diáfisis.
+- Lesión de la arteria poplítea | Se relaciona con luxación de rodilla.
+I Trazo de fractura en el cuello del fémur izquierdo (flecha), con pérdida de la alineación entre la cabeza y la diáfisis.
+E Intracapsular desplazada: riesgo de necrosis y falta de unión. Extracapsular (transtrocantérica): consolida mejor, sangra más y se fija. Operar pronto, de preferencia en 48 horas.
+F msd-cadera
+
+#P acm | mir | Infarto de la arteria cerebral media
+V Mujer de 70 años que hace dos horas dejó de hablar y de mover el lado derecho del cuerpo. La mirada está desviada a la izquierda.
+Q ¿Qué vaso señala la flecha y explica el cuadro?
++ Arteria cerebral media izquierda | Se ve blanca por el trombo en su interior. Afasia, hemiparesia derecha y mirada hacia la lesión corresponden a su territorio.
+- Arteria cerebral media derecha | Daría hemiparesia izquierda y negligencia. En la tomografía, el lado derecho de la imagen es el izquierdo del paciente.
+- Arteria cerebral posterior izquierda | Su infarto da hemianopsia homónima derecha.
+- Arteria basilar | Está en la línea media, frente al tronco. Su oclusión da alteración de la conciencia y déficits de nervios craneales.
+I Línea blanca en el trayecto de la cerebral media izquierda (flecha). Ya se pierde la diferencia entre sustancia gris y blanca en ese lado.
+E Arteria hiperdensa es un signo temprano de trombo en un vaso grande. En ventana: trombólisis si no hay contraindicación y valorar trombectomía sin esperar a que haga efecto.
+F aha-evc-2026
+
+#P acalasia | mir | Acalasia
+V Mujer de 39 años con disfagia para sólidos y líquidos desde hace dos años, regurgitación nocturna y pérdida de 5 kg. La endoscopia no muestra tumor.
+Q ¿Qué se espera en la manometría?
++ Falta de relajación del esfínter esofágico inferior y aperistalsis | Es la definición de acalasia. Se debe a la pérdida de neuronas inhibitorias del plexo mientérico.
+- Esfínter inferior hipotenso y ondas débiles | Es el patrón de la esclerosis sistémica, que se manifiesta con reflujo.
+- Contracciones de amplitud muy alta con relajación normal | Corresponde a esófago hipercontráctil.
+- Contracciones prematuras simultáneas con relajación normal | Corresponde a espasmo esofágico distal.
+I Esófago dilatado con nivel de bario que se afila de golpe en la unión con el estómago (flecha): pico de pájaro.
+E Disfagia a sólidos y líquidos desde el inicio es motora; si empieza con sólidos y avanza a líquidos es obstructiva. La endoscopia descarta cáncer (pseudoacalasia). También se piensa en Chagas.
+F msd-acalasia, msd-chagas
+
+#P epiglotitis | enarm | Epiglotitis
+V Hombre de 57 años con diabetes. Tiene fiebre, dolor intenso al tragar y voz apagada desde hace un día. Está sentado hacia adelante y babea. La orofaringe se ve casi normal.
+Q ¿Cuál es la prioridad?
++ Asegurar la vía aérea en un sitio controlado | Puede obstruirse de forma súbita. Se llama a los más expertos, con equipo listo para intubar o hacer una vía aérea quirúrgica. Después, antibiótico intravenoso.
+- Explorar la garganta con abatelenguas | Puede desencadenar espasmo y obstrucción si no se está preparado.
+- Acostarlo para una tomografía de cuello | En decúbito puede perder la vía aérea.
+- Dar amoxicilina oral y alta | Retrasa el tratamiento de una urgencia. La orofaringe normal con mucho dolor es una pista, no un dato tranquilizador.
+I Epiglotis engrosada y redondeada (flecha), como la huella de un pulgar, en la proyección lateral de cuello.
+E Dolor de garganta intenso con orofaringe normal: pensar en epiglotitis. Con la vacuna contra Haemophilus influenzae tipo b ahora se ve más en adultos.
+F msd-epiglotitis
+
+#P cisticercosis | enarm | Neurocisticercosis
+V Hombre de 32 años, originario de una zona rural, con una primera crisis convulsiva. La exploración es normal.
+Q ¿Cómo se adquiere esta enfermedad?
++ Al ingerir huevos de Taenia solium | Los huevos vienen de las heces de una persona con teniasis, en agua, alimentos o manos contaminadas. La larva se enquista en el cerebro.
+- Al comer carne de cerdo mal cocida con cisticercos | Así se adquiere la teniasis intestinal, es decir, el gusano adulto. No causa por sí misma la cisticercosis.
+- Por picadura de un artrópodo | No interviene ningún vector.
+- Por contacto con gatos | Es la vía de la toxoplasmosis, que en inmunosupresión da lesiones con realce en anillo.
+I Lesiones redondas con un punto blanco excéntrico o central, el escólex (flechas gruesas): imagen en diana.
+E El escólex dentro del quiste es prácticamente diagnóstico. Primero se controlan las crisis. Si hay quistes viables se dan antiparasitario y corticoide; las calcificaciones no se desparasitan.
+F msd-cisticercosis
+
+#P tep-tc | usmle | Embolia pulmonar en silla de montar
+V Mujer de 51 años con cáncer de ovario que presenta síncope y disnea. Presión arterial de 76/44 mmHg pese a líquidos y norepinefrina. No tiene cirugía reciente ni antecedentes de sangrado.
+Q Además de anticoagular con heparina, ¿cuál es el tratamiento más adecuado?
++ Trombólisis sistémica | Es una embolia pulmonar con choque y sin contraindicaciones. La reperfusión inmediata reduce la carga del ventrículo derecho.
+- Solo anticoagulante oral directo | Es adecuado en embolia de bajo riesgo. No basta si hay choque.
+- Filtro de vena cava inferior | Se considera si la anticoagulación está contraindicada. No disuelve el trombo.
+- Cristaloides en volúmenes grandes | Distienden más el ventrículo derecho y bajan el gasto.
+- Ácido acetilsalicílico y clopidogrel | Son para trombosis arterial coronaria.
+I Defecto de llenado gris dentro del contraste blanco, a caballo sobre la bifurcación del tronco pulmonar (flecha).
+E Lo que define el riesgo es la hemodinamia, no el tamaño del trombo. Con choque: reperfusión. Si la trombólisis está contraindicada o falla: catéter o cirugía.
+F aha-tep-2026, esc-tep-2019

@@ -1,0 +1,189 @@
+@m cefalea | Dolor de cabeza | cefalea, migraña, hemorragia subaracnoidea, meningitis, jaqueca
+@f snnoop10, aafp-ottawa-2018, msd-migrana, msd-hsa, msd-meningitis, msd-acg, umich-meningitis, ficha-sumatriptan, ficha-nimodipino, ficha-ketorolaco, ficha-metoclopramida, pmc-migrana-urg, nom-004
+@a inf-meningitis, nrl-evc, car-crisis
+@c glasgow
+! La peor de su vida o máxima en segundos | Hemorragia subaracnoidea: tomografía simple ya; punción o angiotomografía si es negativa y pasaron más de 6 h.
+! Fiebre con rigidez de nuca o confusión | Meningitis: hemocultivos, dexametasona y antibiótico sin esperar la tomografía.
+! Déficit focal, convulsión o somnolencia | Tomografía urgente.
+! 50 años o más con dolor en la sien o visión alterada | Arteritis de células gigantes: esteroide de inmediato, antes de la biopsia.
+! Embarazo o posparto | Pensar en preeclampsia y trombosis venosa cerebral.
+! Ojo rojo, dolor ocular y visión borrosa | Glaucoma agudo: Oftalmología urgente.
+! Anticoagulante o golpe reciente | Tomografía simple.
+? ¿Empezó de golpe, máximo en menos de 1 min? | inicio súbito en trueno
+? ¿Es la peor de su vida? | intensidad mayor a cualquier cefalea previa
+? ¿Fiebre? | fiebre
+? ¿Cuello rígido o doloroso? | dolor o rigidez de cuello
+? ¿Debilidad, visión doble o habla rara? | síntomas neurológicos focales
+? ¿Se desmayó o convulsionó? | síncope o convulsión
+? ¿Cambió su patrón o es nueva después de los 50? | cefalea nueva o cambio de patrón
+? ¿Empeora al acostarse, toser o hacer esfuerzo? | aumento al acostarse, toser o con el esfuerzo
+? ¿Náusea, o le molestan la luz y el ruido? | náusea, fotofobia o fonofobia
+? ¿Golpe en la cabeza? | traumatismo craneal reciente
+? ¿Cáncer, VIH o inmunosupresión? | cáncer o inmunosupresión
+? ¿Toma analgésicos casi diario? | uso frecuente de analgésicos
+E Rigidez de nuca | rigidez de nuca
+E Déficit focal | déficit focal
+E Papiledema | papiledema
+E Arteria temporal dolorosa o sin pulso | arteria temporal dolorosa o sin pulso
+E Pupilas desiguales u ojo rojo | anisocoria u ojo rojo
+E Petequias o púrpura | petequias o púrpura
+P Exploración neurológica y fondo de ojo | Sin alarma y con exploración normal, no se necesita imagen.
+P Presión arterial y temperatura | Emergencia hipertensiva e infección.
+P Glucosa capilar | Si hay confusión.
+P Prueba de embarazo | Mujer en edad fértil: cambia el tratamiento.
+S Cefalea en trueno | Tomografía simple. Hecha en las primeras 6 h y bien leída, prácticamente descarta.
+S Meningitis | Hemocultivos y punción lumbar; tomografía antes si hay déficit focal, papiledema, convulsión, inmunosupresión o conciencia alterada.
+S Arteritis | Velocidad de sedimentación y proteína C reactiva.
+S Trombosis venosa | Venografía por tomografía o resonancia.
+D Metoclopramida | Migraña y náusea | 10 mg IV lento, en 15 min | Puede dar inquietud o distonía. No dar en epilepsia, oclusión ni feocromocitoma.
+D Ketorolaco | Migraña | 30 mg IV, una dosis | 15 mg con 65 años o más, menos de 50 kg o daño renal. No dar si se sospecha hemorragia, ni con úlcera, anticoagulante, falla renal o embarazo.
+D Sumatriptán | Migraña sin riesgo vascular | 6 mg SC; se puede repetir a la hora. Máximo 12 mg al día | No dar con cardiopatía isquémica, evento cerebral previo, hipertensión sin control, migraña hemipléjica, IMAO ni ergotamina en 24 h.
+D Dexametasona | Sospecha de meningitis | 10 mg IV cada 6 h por 4 días | Antes o junto con la primera dosis de antibiótico.
+D Ceftriaxona | Sospecha de meningitis | 2 g IV cada 12 h | No retrasarla por la tomografía ni la punción.
+D Vancomicina | Meningitis, junto con ceftriaxona | 15-20 mg/kg IV cada 8-12 h | Pasar lento, no más de 1 g por hora. Ajustar por función renal y niveles.
+C 15 | 20 | 0 | mg
+D Ampicilina | Meningitis con más de 50 años, embarazo o inmunosupresión | 2 g IV cada 4 h | Cubre Listeria. Preguntar alergia.
+D Nimodipino | Hemorragia subaracnoidea confirmada | 60 mg VO cada 4 h por 21 días | La presentación oral nunca se pasa por la vena. Vigilar presión; en cirrosis, 30 mg cada 4 h.
+D Prednisona | Arteritis de células gigantes | 40-60 mg VO al día | Con síntomas visuales: metilprednisolona 500-1 000 mg IV al día, 3-5 días.
+N1 Inicia hace ___ con cefalea en ___, de inicio ___ (súbito/gradual), tipo ___, intensidad ___/10, duración ___, con ___.
+N2 Cefalea ___ (primaria, probable ___ / secundaria, a descartar ___).
+N3 Analgesia, exploración neurológica seriada, imagen o punción si hay datos de alarma y revaloración en ___ h.
+
+@m evc | Debilidad o habla rara de golpe | EVC, ictus, embolia, infarto cerebral, derrame, parálisis facial, hemiparesia, ACV
+@f aha-evc-2026, evtoday-evc-2026, guia-evc-uic, pmc-pa-evc, gpc-evc, aafp-aas-evc, nom-004
+@a nrl-evc
+@c nihss, abcd2, glasgow
+! Déficit súbito, visto bien hace 24 h o menos, o sin hora conocida | Código ictus: tomografía simple en 20-25 min. Trombólisis hasta 4.5 h; trombectomía, hasta 24 h en casos elegidos.
+! Glucosa menor de 60 mg/dL | Corregirla: imita un infarto cerebral.
+! Glasgow de 8 o menos, o vómito con somnolencia | Asegurar la vía aérea.
+! Cefalea intensa, vómito o anticoagulante | Pensar en hemorragia: revertir anticoagulante si se confirma.
+! Mejoró por completo | Sigue siendo urgente: isquemia transitoria con riesgo alto en las primeras 48 h.
+? ¿Empezó hace menos de 4.5 h? | inicio hace menos de 4.5 h
+? ¿Debilidad de un lado? | debilidad de un lado del cuerpo
+? ¿Habla mal o no entiende? | alteración del lenguaje
+? ¿Se le fue la cara de lado? | desviación de la cara
+? ¿Perdió la vista o ve doble? | alteración visual
+? ¿Vértigo o no puede caminar? | vértigo o inestabilidad para caminar
+? ¿Convulsionó al inicio? | convulsión al inicio
+? ¿Toma anticoagulante? ¿Última dosis? | uso de anticoagulantes
+? ¿Cirugía, golpe en la cabeza o sangrado reciente? | cirugía, traumatismo craneal o sangrado reciente
+? ¿Fibrilación auricular? | fibrilación auricular conocida
+? ¿Antes era independiente? | independencia funcional previa
+E Asimetría facial | asimetría facial
+E Caída de un brazo o una pierna | caída de extremidad del mismo lado
+E Afasia o disartria | afasia o disartria
+E Mirada desviada | desviación de la mirada
+E Pérdida de campo visual | pérdida de campo visual
+E Ataxia | ataxia
+P Glucosa capilar | Es el único laboratorio que debe esperarse antes de trombolizar.
+P Tomografía simple de cráneo | Descarta hemorragia.
+P NIHSS y peso | Gravedad y dosis.
+P Biometría, plaquetas, INR y TTP | No retrasan la trombólisis, salvo anticoagulante o sospecha de coagulopatía.
+P ECG | Fibrilación auricular o infarto.
+S Gran vaso (NIHSS de 6 o más) | Angiotomografía de cuello y cráneo para trombectomía.
+S Hora desconocida o más de 4.5 h | Perfusión o resonancia para seleccionar.
+S Isquemia transitoria | Resonancia, carótidas y ritmo cardiaco en 24 h.
+D Tenecteplasa | Infarto con déficit incapacitante, 4.5 h o menos | 0.25 mg/kg IV en un solo bolo. Máximo 25 mg | No dar con hemorragia en la tomografía, sangrado activo, plaquetas menores de 100 000, INR mayor de 1.7, ni cirugía de cráneo o trauma craneal grave recientes. Con anticoagulante directo, decidir con Neurología. Presión menor de 185/110 antes.
+C 0.25 | 0.25 | 25 | mg
+D Alteplasa | Alternativa a tenecteplasa | 0.9 mg/kg IV: 10 % en bolo de 1 min y el resto en 60 min. Máximo 90 mg | Suspender y repetir tomografía si hay cefalea intensa, vómito o deterioro.
+C 0.9 | 0.9 | 90 | mg | Dosis total
+D Labetalol | Presión de más de 185/110 antes de trombolizar | 10-20 mg IV en 1-2 min; se puede repetir una vez | Después de trombolizar: menos de 180/105 por 24 h. No dar con asma o bradicardia.
+D Nicardipino | Alternativa a labetalol | 5 mg/h IV; subir 2.5 mg/h cada 5-15 min. Máximo 15 mg/h | Sin trombólisis ni trombectomía, no se trata si es de 220/120 o menos.
+D Ácido acetilsalicílico | Infarto cerebral sin trombólisis | 160-325 mg al día, en las primeras 24-48 h | Solo tras descartar hemorragia y probar la deglución. Si hubo trombólisis, esperar 24 h. Con NIHSS de 3 o menos se agrega clopidogrel por 21 días.
+D Dextrosa al 50 % | Glucosa menor de 60 mg/dL | 50 mL IV | Repetir glucosa capilar a los 15 min.
+N1 Visto bien por última vez a las ___ del ___. Inicia con ___. Llegada a las ___; tomografía a las ___.
+N2 Evento vascular cerebral ___ (isquémico/hemorrágico/transitorio), NIHSS de ___ puntos, territorio ___.
+N3 Código ictus, control de presión con meta de ___, ___ (trombólisis/trombectomía/antiagregante), ayuno hasta valorar deglución e interconsulta a Neurología.
+
+@m alerta | Somnoliento o confundido | alteración del estado de alerta, coma, delirium, intoxicación, inconsciente, estupor, confusión, hipoglucemia
+@f msd-coma, msd-delirium, msd-hipoglucemia, ficha-naloxona, ficha-flumazenil, msd-wernicke, nom-004
+@a nrl-evc, nrl-ee, inf-sepsis, end-cad, urg-tce
+@c glasgow, osmolaridad, sodio-corregido
+! Todo paciente con alerta alterada | Glucosa capilar ya. Vía aérea, respiración y circulación antes de buscar la causa.
+! Glasgow de 8 o menos, o no protege la vía aérea | Preparar intubación.
+! Pupila fija, postura anormal o respiración irregular | Herniación: cabecera a 30°, manitol o salina hipertónica y tomografía.
+! Fiebre o rigidez de nuca | Meningitis o sepsis: antibiótico sin demora.
+! Pupilas pequeñas y FR menor de 12 | Opioides: ventilar y dar naloxona.
+! Golpe, anticoagulante o déficit focal | Tomografía simple.
+? ¿Empezó de golpe? | inicio súbito
+? ¿Cambia a lo largo del día? | curso fluctuante
+? ¿Fiebre? | fiebre
+? ¿Dolor de cabeza antes? | cefalea previa
+? ¿Convulsionó? | convulsión
+? ¿Golpe en la cabeza? | traumatismo craneal
+? ¿Alcohol o drogas? | consumo de alcohol o drogas
+? ¿Medicamento nuevo, sedantes u opioides? | uso de sedantes, opioides o medicamento nuevo
+? ¿Diabetes? ¿Insulina o pastillas? | diabetes en tratamiento
+? ¿Enfermedad del hígado o riñón? | enfermedad hepática o renal
+? ¿Ideas de hacerse daño? | ideación suicida o ingesta intencional
+E Pupilas anormales | pupilas anormales
+E Déficit focal | déficit focal
+E Rigidez de nuca | rigidez de nuca
+E Falla la atención (meses del año al revés) | inatención
+E Asterixis o ictericia | asterixis o ictericia
+E Golpes o mordedura de lengua | huellas de trauma o mordedura de lengua
+P Glucosa capilar | Antes que cualquier otro estudio.
+P Electrolitos, calcio, urea y creatinina | Sodio, uremia e hipercalcemia.
+P Biometría y pruebas hepáticas | Infección y falla hepática.
+P Gasometría | Hipoxia, hipercapnia o acidosis.
+P Examen de orina | No atribuir la confusión a bacteriuria sin síntomas.
+P ECG | Tóxicos, isquemia o arritmia.
+S Déficit focal, trauma o sin causa clara | Tomografía simple.
+S Fiebre | Cultivos y punción lumbar.
+S Tóxicos | Tamizaje, paracetamol y salicilatos.
+S No despierta tras convulsión | Electroencefalograma.
+D Dextrosa al 50 % | Hipoglucemia | 50 mL IV (25 g); repetir si sigue baja | Medir a los 15 min y seguir con dextrosa al 5-10 %. Con sulfonilurea, vigilar 24 h.
+D Glucagón | Hipoglucemia sin vena | 1 mg IM o SC | Sirve poco con desnutrición, alcohol o falla hepática.
+D Tiamina | Alcoholismo o desnutrición | 100 mg IV; con sospecha de Wernicke, 500 mg IV en 30 min cada 8 h por 2 días | Antes o junto con la glucosa, pero sin retrasar la glucosa.
+D Naloxona | Opioides con respiración deprimida | 0.4-2 mg IV; repetir cada 2-3 min. Si no responde con 10 mg, dudar del diagnóstico | Si usa opioides a diario, se puede empezar con 0.1 mg. La meta es que respire, no que despierte. Dura menos que el opioide: vigilar.
+D Flumazenil | Solo sedación causada en el hospital | 0.2 mg IV en 15 s; repetir cada min. Máximo 1 mg | No dar en intoxicación desconocida, uso crónico de benzodiacepinas, epilepsia o antidepresivos tricíclicos: provoca convulsiones.
+N1 Visto en su estado habitual por última vez hace ___. Informa ___ (familiar/paramédico). Inicia con ___. Glucosa capilar al llegar: ___ mg/dL.
+N2 Alteración del estado de alerta, Glasgow de ___ (O__ V__ M__), a descartar ___ (metabólica/tóxica/infecciosa/estructural).
+N3 Vía aérea y monitor, corregir glucosa, laboratorios, tomografía si ___, y revaloración neurológica cada ___.
+
+@m convulsion | Convulsión | crisis convulsiva, epilepsia, estado epiléptico, ataque
+@f aes-ee-2016, pmc-ee-2020, nhs-ee, msd-hipoglucemia, nom-004
+@a nrl-ee, gin-hta
+@c glasgow, sodio-corregido
+! Dura 5 min o más, o se repite sin despertar | Estado epiléptico: benzodiacepina en dosis completa ya.
+! Glucosa menor de 60 mg/dL | Dextrosa IV, con tiamina si hay alcoholismo.
+! Embarazo o posparto reciente | Eclampsia: sulfato de magnesio y Obstetricia.
+! Fiebre, rigidez de nuca o inmunosupresión | Meningitis o encefalitis: tratamiento empírico.
+! No recupera su estado en 30-60 min | Puede seguir en crisis sin moverse: electroencefalograma.
+! Golpe, anticoagulante o déficit focal | Tomografía simple.
+? ¿Ya había convulsionado antes? | crisis previas
+? ¿Duró 5 min o más? | duración de 5 min o más
+? ¿Empezó en una sola parte del cuerpo? | inicio focal
+? ¿Se mordió la lengua o se orinó? | mordedura de lengua o relajación de esfínteres
+? ¿Quedó confundido después? | confusión posterior
+? ¿Epilepsia y dejó o cambió su medicamento? | suspensión o cambio del antiepiléptico
+? ¿Dejó el alcohol o las pastillas para dormir? | suspensión reciente de alcohol o sedantes
+? ¿Fiebre? | fiebre
+? ¿Golpe en la cabeza? | traumatismo craneal
+? ¿Está embarazada o en posparto? | embarazo o puerperio
+E Movimientos sutiles en cara u ojos | movimientos sutiles en cara u ojos
+E Déficit focal | déficit focal posterior a la crisis
+E Rigidez de nuca | rigidez de nuca
+E Lesión de lengua | lesión de lengua
+E Hombro doloroso o deformado | hombro doloroso o deformado
+P Glucosa capilar | Durante la crisis.
+P Sodio, calcio, magnesio y creatinina | Causas corregibles.
+P Nivel de antiepiléptico | Si ya toma alguno.
+P Prueba de embarazo | Mujer en edad fértil.
+S Primera crisis, déficit o trauma | Tomografía simple; después resonancia.
+S Fiebre o inmunosupresión | Punción lumbar.
+S No despierta | Electroencefalograma.
+D Midazolam | Crisis de 5 min o más, sin vena | 10 mg IM, una dosis (más de 40 kg) | Tener listo oxígeno y bolsa. Con menos de 40 kg: 5 mg.
+D Lorazepam | Crisis de 5 min o más, con vena | 0.1 mg/kg IV. Máximo 4 mg por dosis; se repite una vez | El error más común es quedarse corto en la dosis.
+C 0.1 | 0.1 | 4 | mg
+D Diazepam | Si no hay lorazepam | 0.15-0.2 mg/kg IV. Máximo 10 mg por dosis; se repite una vez | No usar IM. Vigilar respiración.
+C 0.15 | 0.2 | 10 | mg
+D Levetiracetam | Segunda línea, si sigue tras la benzodiacepina | 60 mg/kg IV en 10-15 min. Máximo 4 500 mg | Ajustar el mantenimiento por función renal.
+C 60 | 60 | 4500 | mg
+D Valproato | Segunda línea | 40 mg/kg IV en 10 min. Máximo 3 000 mg | No dar en embarazo, y evitarlo en edad fértil si hay otra opción. Tampoco con daño hepático o enfermedad mitocondrial.
+C 40 | 40 | 3000 | mg
+D Fenitoína | Segunda línea | 20 mg/kg IV, a no más de 50 mg/min. Máximo 2 000 mg | Con ECG y presión continuos. Solo en solución salina y vena grande. No dar con bloqueo cardiaco.
+C 20 | 20 | 2000 | mg
+N1 Presenta crisis a las ___, de ___ min de duración, con ___, presenciada por ___. Recuperó su estado habitual en ___ min.
+N2 Crisis ___ (única/estado epiléptico), ___ (provocada por ___ / primera no provocada / epilepsia conocida).
+N3 Vía aérea y monitor, corregir causa, ___ (fármaco y hora de la dosis), imagen si procede. No conducir hasta valoración por Neurología.

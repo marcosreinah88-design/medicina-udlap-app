@@ -1,0 +1,48 @@
+@m embarazo | Embarazada con sangrado o presión alta | embarazo, preeclampsia, eclampsia, ectópico, aborto, placenta previa, desprendimiento, posparto, obstetricia
+@f gpc-preeclampsia, aafp-preeclampsia-2016, magee-2020, aafp-1t-2019, aafp-ectopico-2014, msd-previa, msd-dppni, aafp-hpp-2023, oms-hpp-2025, mg-toxicidad, nom-004
+@a gin-hta, gin-sangrado, gin-hpp
+@c indice-choque, bishop
+! Sangrado abundante, hipotensión o FC mayor de 110 | Dos vías gruesas, cruce de sangre, activar código obstétrico.
+! Sangrado después de la semana 20 | Sin tacto vaginal hasta descartar placenta previa por ultrasonido.
+! 160/110 mmHg o más | Bajar la presión en 30-60 min. Si es preeclampsia, además sulfato de magnesio.
+! Convulsión | Eclampsia: sulfato de magnesio, de lado y con oxígeno.
+! Cefalea intensa, luces, dolor en epigastrio o falta de aire | Preeclampsia grave o HELLP: laboratorio urgente.
+! Dolor y sangrado con prueba positiva, sin saco visto | Ectópico hasta demostrar lo contrario.
+! Útero duro con dolor continuo | Desprendimiento: vigilancia fetal y Obstetricia ya.
+? ¿Sangra más que una regla? | sangrado mayor que una menstruación
+? ¿Dolor abdominal? | dolor abdominal
+? ¿Dolor de cabeza que no se quita? | cefalea persistente
+? ¿Ve luces o borroso? | fosfenos o visión borrosa
+? ¿Dolor en la boca del estómago? | epigastralgia
+? ¿Se mueve menos el bebé? | disminución de movimientos fetales
+? ¿Salida de líquido? | salida de líquido transvaginal
+? ¿Contracciones? | contracciones
+? ¿Ya le vieron el embarazo dentro del útero? | ultrasonido previo que confirme embarazo intrauterino
+? ¿Ectópico, cesárea o cirugía pélvica antes? | ectópico, cesárea o cirugía pélvica previa
+? ¿Presión alta antes o en otro embarazo? | hipertensión previa o en otro embarazo
+? ¿Es Rh negativo? | ser Rh negativo
+E Útero doloroso o tenso | útero doloroso o hipertónico
+E Reflejos aumentados o clonus | hiperreflexia o clonus
+E Edema de cara o manos | edema de cara o manos
+E Irritación peritoneal | datos de irritación peritoneal
+E Sangrado activo al espejo | sangrado activo a la especuloscopia
+E Estertores | estertores
+P Presión en ambos brazos, FCF y tono uterino | Confirmar la presión a los 15 min si es de 160/110 o más.
+P Grupo y Rh, cruce de sangre | A toda embarazada que sangra.
+P Biometría con plaquetas | Anemia y HELLP: plaquetas menores de 100 000.
+P Creatinina, transaminasas y proteínas en orina | Gravedad: creatinina mayor de 1.1 o transaminasas al doble.
+P Ultrasonido | Primer trimestre: ubicar el embarazo. Después: placenta y feto.
+S Sin saco visible | hCG cuantitativa y repetir a las 48 h.
+S HELLP | DHL, bilirrubinas y frotis.
+S Desprendimiento | Fibrinógeno y tiempos de coagulación. El ultrasonido normal no lo descarta.
+D Sulfato de magnesio | Preeclampsia grave o eclampsia | 4-6 g IV en 15-20 min y luego 1-2 g/h | Vigilar reflejos, respiración y orina cada hora. Con falla renal, bajar la infusión. Evitar en miastenia.
+D Gluconato de calcio al 10 % | Intoxicación por magnesio | 1 g (10 mL) IV lento; se puede repetir. Suspender el magnesio | Sospechar si se pierden los reflejos o la FR es menor de 12.
+D Labetalol | 160/110 o más | 10-20 mg IV; si no baja, 20-40 mg y luego 40-80 mg cada 10-30 min. Máximo 300 mg | No dar con asma, bradicardia o falla cardiaca.
+D Hidralazina | 160/110 o más | 5 mg IV; repetir 5-10 mg cada 20-40 min. Máximo 20 mg | Riesgo de hipotensión materna y sufrimiento fetal.
+D Nifedipino oral | 160/110 o más, sin vena | 10 mg VO; repetir a los 30-45 min si sigue alta. Máximo 30 mg en total | Tragar la cápsula entera, nunca sublingual ni mordida.
+D Inmunoglobulina anti-D | Rh negativo con sangrado | 300 µg IM en las primeras 72 h | Antes de la semana 12 puede omitirse según ACOG 2024: seguir la norma del hospital.
+D Oxitocina | Hemorragia posparto | 10-40 UI en 500-1 000 mL IV, o 10 UI IM | No en bolo IV rápido: baja la presión. Dar masaje uterino.
+D Ácido tranexámico | Hemorragia posparto | 1 g IV en 10 min, en las primeras 3 h | Se puede repetir una vez si sigue o reinicia el sangrado. No dar con trombosis activa.
+N1 Gesta ___, partos ___, cesáreas ___, abortos ___; embarazo de ___ semanas por ___. Inicia hace ___ con ___. Control prenatal: ___.
+N2 Embarazo de ___ semanas con ___ (amenaza de aborto / ectópico / placenta previa / desprendimiento / preeclampsia con o sin datos de gravedad).
+N3 Vigilancia materna y fetal, laboratorio, ultrasonido, control de presión con meta menor de 160/110, y valoración por Obstetricia a las ___.

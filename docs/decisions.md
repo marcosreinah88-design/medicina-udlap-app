@@ -104,3 +104,10 @@
 - Al reconstruir se ven los textos de las ramas a propósito: son la pista para ubicar el paso tapado.
 - Donde las guías difieren (puerta-aguja, curva de glucosa, zona discriminatoria) el paso muestra ambas cifras o lo dice en «En tu examen».
 - El reviewer (Haiku) marcó como error cifras que sí están en la guía vigente (200 J en fibrilación auricular, SpO2 90-98 % posparo, osmolalidad efectiva mayor de 300, 1 h de observación en anafilaxia leve): se dejaron. Se corrigieron huecos reales (60-99 latidos en el neonato, IIb de Forrest, *Listeria* sin tomografía, gravedad con CURB-65 bajo).
+
+## 23 dic 2026 · Modo guardia
+- La nota solo incluye lo que se contestó: lo que no se preguntó no aparece como «Niega».
+- Las respuestas viven en `sessionStorage` y nunca se sincronizan: aunque no lleven nombre, son datos de un paciente. La app no pide nombre ni expediente.
+- El cálculo por peso solo sale en dosis que de verdad van por kilo, con su tope. Paracetamol no lo lleva porque desde 50 kg la dosis es fija.
+- Donde las fuentes difieren (vitamina K en sangrado digestivo, anti-D antes de la semana 12) la hoja dice ambas cosas y manda a decidir con el adscrito.
+- Neutropenia febril no lleva fármaco: la dosis no se pudo confirmar en una guía abierta.

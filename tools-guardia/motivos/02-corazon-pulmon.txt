@@ -1,0 +1,141 @@
+@m torax | Dolor en el pecho | dolor torácico, infarto, angina, precordial, disección, pericarditis
+@f aha-sca-2025, msd-dolor-toracico, msd-sca-farmacos, esc-aorta-2024, ficha-enoxaparina, ficha-morfina, pmc-nitratos, nom-004
+@a car-dolor, car-tep
+@c heart, timi-sest, killip, wells-tep, perc
+! Cualquier dolor torácico | ECG en 10 min o menos y mostrarlo de inmediato. Si no es claro y sigue el dolor, repetirlo.
+! Elevación del ST | Código infarto: angioplastia en 120 min o menos, o fibrinólisis si no se alcanza.
+! Dolor desgarrante a la espalda, pulsos o presión distintos entre brazos | Pensar en disección: angiotomografía. No dar anticoagulante.
+! Hipoxia, taquicardia o pierna hinchada | Pensar en embolia pulmonar: Wells y angiotomografía.
+! Hipotensión, yugulares llenas y ruidos apagados | Pensar en taponamiento: ecocardiograma a pie de cama.
+! Dolor súbito, un pulmón sin ruidos e hipotensión | Neumotórax a tensión: descomprimir sin esperar la radiografía.
+? ¿Es opresivo? | dolor opresivo
+? ¿Se va al brazo, cuello o mandíbula? | irradiación a brazo, cuello o mandíbula
+? ¿Aparece con el esfuerzo? | relación con el esfuerzo
+? ¿Sudó o tuvo náusea? | diaforesis o náusea
+? ¿Falta de aire? | disnea
+? ¿Fue súbito, máximo desde el inicio? | inicio súbito de máxima intensidad
+? ¿Aumenta al respirar o al acostarse? | aumento con la respiración o al acostarse
+? ¿Se desmayó? | síncope
+? ¿Hipertensión, diabetes, colesterol alto o tabaco? | factores de riesgo cardiovascular
+? ¿Infarto, stent o cirugía cardiaca antes? | cardiopatía isquémica previa
+? ¿Viaje largo, cirugía, cáncer o trombosis? | factores de riesgo de trombosis
+? ¿Cocaína o anfetaminas? | uso de cocaína o anfetaminas
+? ¿Usó sildenafil o tadalafil en los últimos 2 días? | uso reciente de sildenafil o tadalafil
+E Diferencia de pulsos o de presión entre brazos | asimetría de pulsos o de presión entre brazos
+E Soplo nuevo | soplo nuevo
+E Frote pericárdico | frote pericárdico
+E Estertores | estertores
+E Yugulares ingurgitadas | ingurgitación yugular
+E Edema o dolor en una sola pierna | edema o dolor unilateral de pierna
+E Dolor que se reproduce al palpar | dolor reproducible a la palpación
+P ECG de 12 derivaciones | En 10 min o menos. Con cambios inferiores, agregar derecha y posterior.
+P Troponina | De alta sensibilidad: repetir a la 1-2 h. Convencional: a las 3-6 h.
+P Radiografía de tórax | Neumotórax, neumonía, mediastino ancho.
+P Biometría, creatinina, electrolitos y glucosa | Antes de anticoagulante y contraste.
+S Embolia pulmonar | Wells; dímero D si es improbable, angiotomografía si es probable.
+S Disección | Angiotomografía de aorta.
+S Pericarditis o taponamiento | Ecocardiograma y proteína C reactiva.
+S Riesgo bajo | HEART de 0 a 3 con troponinas negativas: valorar alta con seguimiento.
+D Ácido acetilsalicílico | Sospecha de infarto | 162-325 mg masticados, una vez | No dar si hay sospecha de disección, sangrado activo o alergia.
+D Nitroglicerina o isosorbida sublingual | Dolor isquémico | Nitroglicerina 0.4 mg cada 5 min, máximo 3 dosis | No dar con PAS menor de 90, infarto del ventrículo derecho, ni sildenafil en 24 h o tadalafil en 48 h. La isosorbida tiene otra dosis: ver la presentación.
+D Ticagrelor | Infarto, según Hemodinamia | 180 mg VO de carga; luego 90 mg cada 12 h | No dar con hemorragia intracraneal previa o sangrado activo. Después, el ácido acetilsalicílico no debe pasar de 100 mg al día.
+D Clopidogrel | Infarto, si no hay ticagrelor o habrá fibrinólisis | 300 mg VO de carga (600 mg si va a angioplastia); luego 75 mg al día | Con fibrinólisis y más de 75 años: sin carga, 75 mg.
+D Heparina no fraccionada | Infarto confirmado | Bolo de 60 UI/kg IV (máximo 4 000 UI) y luego 12 UI/kg/h (máximo 1 000 UI/h) | Descartar disección y sangrado. Control con TTP.
+C 60 | 60 | 4000 | UI | Bolo
+D Enoxaparina | Infarto sin elevación del ST o embolia | 1 mg/kg SC cada 12 h | Depuración menor de 30 mL/min: 1 mg/kg cada 24 h. No mezclar con heparina.
+C 1 | 1 | 0 | mg
+D Morfina | Dolor que no cede | 2 a 4 mg IV lento; repetir cada 5-15 min | Puede bajar la presión y retrasar el efecto del antiagregante oral.
+N1 Inicia hace ___ (hora: ___) con dolor torácico en ___, tipo ___, intensidad ___/10, irradiado a ___, duración ___, en ___ (reposo/esfuerzo). ECG a las ___ con ___.
+N2 Dolor torácico en estudio, HEART de ___ puntos, a descartar ___.
+N3 Monitor, ECG y troponinas seriadas, tratamiento según resultado. Interconsulta a Cardiología: ___.
+
+@m disnea | Falta de aire | disnea, asma, EPOC, neumonía, edema pulmonar, insuficiencia cardiaca, embolia, ahogo
+@f msd-disnea, msd-crisis-asma, gina-2026, msd-exac-epoc, bts-oxigeno, ficha-furosemida, aafp-nac-2020, ficha-enoxaparina, nom-004
+@a neu-asma, neu-nac, car-tep, inf-sepsis
+@c curb-65, wells-tep, perc, pafi
+! Habla con palabras sueltas, usa músculos accesorios o está cianótico | Oxígeno, monitor y sala de choque.
+! Somnolencia, confusión o tórax silente | Falla respiratoria inminente: preparar vía aérea y avisar a Terapia Intensiva.
+! Un hemitórax sin ruidos con hipotensión | Neumotórax a tensión: descomprimir sin esperar la radiografía.
+! Estridor o hinchazón de cara y lengua | Vía aérea alta: si es anafilaxia, adrenalina 0.5 mg IM en el muslo.
+! Disnea súbita con dolor o síncope | Pensar en embolia pulmonar.
+! PaCO2 normal o alta en una crisis asmática | Se está agotando: Terapia Intensiva.
+? ¿Empezó de golpe? | inicio súbito
+? ¿Se ahoga al acostarse o de noche? | ortopnea o disnea paroxística nocturna
+? ¿Tos con flema? | tos con expectoración
+? ¿Fiebre? | fiebre
+? ¿Le silba el pecho? | sibilancias
+? ¿Dolor en el pecho? | dolor torácico
+? ¿Tosió sangre? | hemoptisis
+? ¿Se le hincharon las piernas? | edema de miembros inferiores
+? ¿Asma o EPOC? | antecedente de asma o EPOC
+? ¿Intubado o en terapia por asma? | intubación o terapia intensiva previa por asma
+? ¿Fuma o cocinó con leña? | tabaquismo o exposición a humo de leña
+? ¿Cirugía, viaje largo, cáncer o trombosis? | factores de riesgo de trombosis
+E Uso de músculos accesorios | uso de músculos accesorios
+E Sibilancias | sibilancias
+E Estertores en ambas bases | estertores bibasales
+E Estertores o matidez de un solo lado | estertores o matidez unilateral
+E Yugulares ingurgitadas | ingurgitación yugular
+E Edema de una sola pierna | edema unilateral de pierna
+P Oximetría continua | Meta de 94-98 %; con EPOC o riesgo de retener CO2, 88-92 %.
+P Radiografía de tórax | Neumonía, edema, neumotórax o derrame.
+P ECG | Isquemia, arritmia o sobrecarga derecha.
+P Gasometría | Si SpO2 menor de 92 %, somnolencia o EPOC.
+P Biometría, química y electrolitos | Infección, función renal y potasio.
+S Falla cardiaca | BNP o NT-proBNP, troponina y ecocardiograma.
+S Embolia pulmonar | Wells, dímero D o angiotomografía.
+S Neumonía | CURB-65, cultivos si es grave, prueba de influenza y COVID-19.
+S Asma | Flujo máximo (PEF) antes y después del broncodilatador.
+D Oxígeno | SpO2 baja | Titular a 94-98 %; en EPOC, 88-92 % con Venturi o puntas | En la crisis asmática, 92-95 %. El exceso de oxígeno puede elevar el CO2 en EPOC.
+D Salbutamol nebulizado | Asma o EPOC | 2.5-5 mg cada 20 min, 3 dosis; luego cada 1-4 h | Baja el potasio y da taquicardia.
+D Ipratropio nebulizado | Junto con salbutamol si es grave | 0.5 mg cada 20 min, 3 dosis | En EPOC, después 0.25-0.5 mg cada 4-6 h. Cuidado con glaucoma y retención urinaria.
+D Prednisona | Asma o EPOC | 40-50 mg VO al día por 5 días (asma, 5-7) | Darla en la primera hora. Vigilar glucosa.
+D Hidrocortisona | Asma, si no puede tomar | 200 mg IV al día, en dosis divididas | Por vía oral funciona igual si la tolera.
+D Sulfato de magnesio | Asma grave que no mejora | 2 g IV en 20 min, dosis única | Vigilar presión y reflejos; cuidado en falla renal.
+D Furosemida | Edema agudo pulmonar | 40 mg IV en 1-2 min; si no responde en 1 h, 80 mg | Vigilar potasio y presión. Si ya la toma, suele necesitar más.
+D Nitroglicerina IV | Edema pulmonar con presión alta | Iniciar 5 µg/min y subir cada 5 min | No dar con PAS menor de 90 ni sildenafil o tadalafil reciente.
+D Ceftriaxona + azitromicina | Neumonía hospitalizada | Ceftriaxona 1-2 g IV cada 24 h + azitromicina 500 mg al día | La azitromicina alarga el QT. Preguntar alergia.
+D Enoxaparina | Embolia pulmonar estable | 1 mg/kg SC cada 12 h | Depuración menor de 30 mL/min: cada 24 h. Con sospecha alta se inicia antes de la imagen.
+C 1 | 1 | 0 | mg
+N1 Inicia hace ___ con disnea de ___ (reposo/pequeños/medianos esfuerzos), de inicio ___, SpO2 de ___ % al aire ambiente.
+N2 Insuficiencia respiratoria ___ (sí/no) por probable ___.
+N3 Oxígeno con meta de ___ %, monitor, tratamiento según causa y revaloración en ___ min. Interconsulta: ___.
+
+@m presion | Presión muy alta | hipertensión, crisis hipertensiva, emergencia hipertensiva, urgencia hipertensiva, TA alta
+@f pronam-has, aha-has-2025, aafp-ha-aguda-2026, aafp-ha-grave-2026, msd-emergencia-ha, ficha-labetalol, ficha-nicardipino, ficha-nitroprusiato, esc-aorta-2024, nom-004
+@a car-crisis, gin-hta, nrl-evc
+@c pam
+! Déficit focal, confusión, convulsión o visión borrosa | Emergencia: tomografía. No bajar la presión de golpe.
+! Dolor torácico o edema pulmonar | ECG, troponina y tratamiento IV con monitor.
+! Dolor desgarrante a la espalda | Disección: primero betabloqueador IV; meta de FC de 60 o menos y PAS menor de 120.
+! Embarazo o posparto con 160/110 o más | Tratar en 30-60 min; si es preeclampsia, además sulfato de magnesio.
+! Orina escasa o creatinina que sube | Daño renal agudo: hospitalizar.
+? ¿Dolor de cabeza intenso? | cefalea intensa
+? ¿Visión borrosa o doble? | alteraciones visuales
+? ¿Debilidad, habla rara o confusión? | déficit neurológico o confusión
+? ¿Dolor en el pecho o espalda? | dolor torácico o dorsal
+? ¿Falta de aire? | disnea
+? ¿Orina menos? | disminución de la orina
+? ¿Dejó su medicamento? | suspensión del tratamiento
+? ¿Cocaína, anfetaminas o descongestionantes? | uso de simpaticomiméticos
+? ¿Está embarazada o en posparto? | embarazo o puerperio
+E Déficit neurológico focal | déficit neurológico focal
+E Hemorragias o papiledema en fondo de ojo | hemorragias o papiledema en fondo de ojo
+E Estertores | estertores
+E Diferencia de presión entre brazos | diferencia de presión entre brazos
+E Edema | edema
+P Repetir la toma | En ambos brazos, sentado, tras 5 min de reposo y con brazalete correcto.
+P Buscar daño agudo | Sin síntomas ni datos en la exploración, no hacen falta estudios de urgencia de rutina.
+P Creatinina, electrolitos y orina | Si se sospecha daño de órgano.
+P ECG | Isquemia o hipertrofia.
+S Síntomas neurológicos | Tomografía simple de cráneo.
+S Dolor torácico | Troponina, radiografía y angiotomografía si se sospecha disección.
+S Edema pulmonar | Radiografía y BNP.
+D Sin daño de órgano: ajustar vía oral | 180/110 o más sin síntomas de alarma | Reiniciar o ajustar su tratamiento de base; amlodipino 5-10 mg VO al día es una opción | Bajar en días, no en minutos. No dar nifedipino sublingual ni fármacos IV: aumentan el daño.
+D Labetalol | Emergencia | 20 mg IV en 2 min; luego 20-80 mg cada 10 min. Máximo 300 mg | No dar con asma, bloqueo AV, bradicardia o falla cardiaca aguda.
+D Nicardipino | Emergencia | 5 mg/h IV; subir 2.5 mg/h cada 5-15 min. Máximo 15 mg/h | Precaución con estenosis aórtica grave.
+D Nitroprusiato | Emergencia, si no hay otra opción | 0.3 µg/kg/min IV y titular. Máximo 10 µg/kg/min por no más de 10 min | Solo con monitor continuo. Riesgo de cianuro. Evitar en embarazo, falla renal o presión intracraneal alta.
+D Meta de descenso | Emergencia | Bajar la presión media 20-25 % en la primera hora | Excepciones: disección, evento vascular cerebral y embarazo. Ver el algoritmo.
+N1 Acude por presión arterial de ___/___ mmHg, detectada hace ___, con síntomas ___. Tratamiento habitual: ___; última dosis: ___.
+N2 ___ (hipertensión grave sin daño agudo / emergencia hipertensiva con daño en ___).
+N3 Repetir toma, buscar daño de órgano, ___ (ajuste oral / tratamiento IV con meta de ___ mmHg en ___ h) y seguimiento en ___.

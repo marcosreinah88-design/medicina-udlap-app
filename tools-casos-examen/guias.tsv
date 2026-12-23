@@ -1,0 +1,231 @@
+# Guía de cada caso: id <TAB> página <TAB> llave del subtema (site/subtemas.json). Sin línea = la app no tiene guía de ese tema.
+car-e01	s3/fisiologia-clinica/index.html	cardiopatia isquemica e insuficiencia cardiaca › infarto agudo de miocardio
+car-e02	s7/cardiologia/index.html	estenosis mitral › etiologia y clasificacion
+car-e03	s7/cardiologia/index.html	estenosis mitral › tratamiento medico y anticoagulacion
+car-e04	s7/cardiologia/index.html	hipertension arterial › tratamiento
+car-e05	s7/cardiologia/index.html	urgencia y emergencia hipertensiva › emergencia hipertensiva
+car-e06	s7/cardiologia/index.html	insuficiencia cardiaca cronica › tratamiento de la fevi reducida: los 4 pilares
+car-e07	s7/cardiologia/index.html	pericarditis aguda › tratamiento
+car-e08	s7/cardiologia/index.html	derrame pericardico y taponamiento › clinica y diagnostico del taponamiento
+car-e10	s7/cardiologia/index.html	endocarditis infecciosa › tratamiento antibiotico
+car-e11	s7/cardiologia/index.html	tromboembolia pulmonar (tep) › categorias aha/acc y tratamiento
+car-e12	s7/cardiologia/index.html	bloqueos auriculoventriculares › atropina, marcapasos y causas
+car-e13	s7/cardiologia/index.html	patologia de la aorta › diseccion de aorta
+car-m01	s5/imagenologia/index.html	imagen cardiaca › valvulopatias y endocarditis
+car-m02	s5/imagenologia/index.html	imagen cardiaca › miocardiopatias hipertrofica, dilatada y arritmogenica
+car-m06	s7/cardiologia/index.html	choque cardiogenico › miocardiopatia de takotsubo
+car-m07	s7/cardiologia/index.html	pericarditis constrictiva › tratamiento
+car-m08	s7/cardiologia/index.html	insuficiencia mitral › cuando intervenir y tratamiento
+car-m09	s7/cardiologia/index.html	patologia de la aorta › aneurisma de aorta
+car-m11	s4/apps/simulacion-iv.html	 › taquicardia con pulso (>150)
+car-m12	s7/cardiologia/index.html	tromboembolia pulmonar (tep) › categorias aha/acc y tratamiento
+car-m13	s7/cardiologia/index.html	hipertension arterial › causas secundarias que hay que reconocer
+car-m14	s7/cardiologia/index.html	endocarditis infecciosa › indicaciones de cirugia
+car-u01	s7/cardiologia/index.html	insuficiencia mitral › cuando intervenir y tratamiento
+car-u02	s3/fisiologia-clinica/index.html	cardiopatia isquemica e insuficiencia cardiaca › infarto agudo de miocardio
+car-u03	s5/imagenologia/index.html	imagen cardiaca › cardiopatias congenitas en imagen
+car-u04	s5/imagenologia/index.html	imagen cardiaca › cardiopatias congenitas en imagen
+car-u07	s4/apps/farmacologia-ii.html	hipotiroidismo › levotiroxina sodica (t4)
+car-u11	s4/apps/nutricion.html	enfermedades relacionadas con la alimentacion › dislipidemia y diabetes
+car-u12	s5/imagenologia/index.html	imagen cardiaca › valvulopatias y endocarditis
+cir-e01	s5/imagenologia/index.html	abdomen e higado › apendicitis
+cir-e02	s5/hepatobiliar/index.html	litiasis biliar › tratamiento de la litiasis vesicular
+cir-e03	s5/imagenologia/index.html	abdomen e higado › ileo y obstruccion del intestino delgado
+cir-e04	s3/anatomia/index.html	region inguinal y aparato reproductor masculino › pliegues umbilicales y hernias inguinales
+cir-e05	s5/imagenologia/index.html	abdomen › isquemia mesenterica y hemorragia digestiva
+cir-e06	s5/imagenologia/index.html	abdomen › gas extraluminal y calcificaciones abdominales
+cir-e07	s5/cirugia/index.html	fistula anal › cuadro clinico: evoluciones tras drenar un absceso
+cir-m01	s5/imagenologia/index.html	abdomen › diverticulitis aguda y diferenciales de fosa iliaca
+cir-m02	s5/imagenologia/index.html	abdomen › esofago: trastornos motores y patologia estructural
+cir-m03	s5/cirugia/index.html	fisura anal › tratamiento medico
+cir-u01	s3/anatomia/index.html	region inguinal y aparato reproductor masculino › pliegues umbilicales y hernias inguinales
+cir-u02	s4/apps/cirugia.html	postoperatorio › fiebre postoperatoria: las 5 w
+cir-u03	s5/imagenologia/index.html	abdomen e higado › obstruccion del intestino grueso
+der-e01	s6/dermatologia/index.html	ectoparasitosis y parasitosis cutaneas › tratamiento de la escabiasis
+der-e02	s6/dermatologia/index.html	cancer de piel › melanoma: concepto y abcde
+der-e04	s6/dermatologia/index.html	ectoparasitosis y parasitosis cutaneas › leishmaniasis cutanea
+der-e05	s6/dermatologia/index.html	infecciones bacterianas de la piel › tratamiento
+der-e06	s6/dermatologia/index.html	farmacodermias › ssj y net: tratamiento
+der-m02	s6/dermatologia/index.html	psoriasis › formas clinicas
+der-m03	s6/dermatologia/index.html	sindromes reaccionales: generalidades › eritema nudoso
+der-u01	s6/dermatologia/index.html	cancer de piel › carcinoma basocelular: diagnostico y tratamiento
+der-u03	s6/dermatologia/index.html	acne › tratamiento sistemico
+end-e02	s4/apps/farmacologia-ii.html	otros hipoglucemiantes › inhibidores de sglt2
+end-e03	s4/apps/farmacologia-ii.html	farmacos tiroideos y antitiroideos › tratar el hipertiroidismo
+end-e06	s6/nefrologia/index.html	calcio, pth y vitamina d › hipercalcemia
+end-e07	s4/apps/farmacologia-ii.html	hipotiroidismo › levotiroxina sodica (t4)
+end-e08	s4/apps/farmacologia-ii.html	secretagogos › sulfonilureas
+end-m01	s5/imagenologia/index.html	abdomen › glandulas suprarrenales
+end-m02	s5/imagenologia/index.html	abdomen › glandulas suprarrenales
+end-u03	s6/nefrologia/index.html	trastornos del sodio y del agua › diabetes insipida
+gas-e01	s5/gastro/index.html	hipertension portal y cirrosis descompensada: baveno viii › hemorragia variceal aguda: las primeras 12 horas
+gas-e02	s5/gastro/index.html	hipertension portal y cirrosis descompensada: baveno viii › encefalopatia, shr-lra, pbe e infecciones
+gas-e03	s5/gastro/index.html	pancreatitis aguda › manejo hospitalario
+gas-e04	s4/apps/farmacologia-ii.html	antiparasitarios › amebiasis (e. histolytica): eleccion segun cuadro
+gas-e05	s5/gastro/index.html	infeccion por helicobacter pylori › tratamiento
+gas-e06	s5/gastro/index.html	colangitis aguda: guias de tokio 2018 › drenaje, causa, cid y traslado
+gas-e07	s6/artefactos/infectologia.html	infecciones gastrointestinales bacterianas › clostridioides difficile
+gas-e08	s5/gastro/index.html	acalasia › tratamiento
+gas-e09	s5/gastro/index.html	hipertension portal y cirrosis descompensada: baveno viii › encefalopatia, shr-lra, pbe e infecciones
+gas-m01	s5/gastro/index.html	colangitis biliar primaria › tratamiento modificador de la enfermedad
+gas-m02	s5/gastro/index.html	enfermedad celiaca › tratamiento y seguimiento
+gas-m03	s5/gastro/index.html	hepatitis virales de la a a la e › serologia del vhb: como leerla
+gas-m04	s5/gastro/index.html	colitis ulcerosa (cuci) › colitis grave aguda
+gas-u03	s5/gastro/index.html	deteccion y referencia oportuna del cancer gastrointestinal (amg) › colon: estratificacion de riesgo (enunciado 11)
+gin-e01	s6/obstetricia/index.html	trastornos hipertensivos y preeclampsia › datos de severidad
+gin-e02	s6/obstetricia/index.html	hemorragias de la segunda mitad del embarazo › clasificacion general de la hemorragia obstetrica
+gin-e03	s6/obstetricia/index.html	hemorragias de la segunda mitad del embarazo › dppni: clinica y conducta
+gin-e04	s6/obstetricia/index.html	hemorragias de la segunda mitad del embarazo › placenta previa: cuadro clinico, diagnostico y termino
+gin-e05	s6/obstetricia/index.html	embarazo ectopico › opciones de tratamiento y cuidados posquirurgicos
+gin-e06	s6/obstetricia/index.html	diabetes y embarazo › tratamiento farmacologico: insulina y orales
+gin-e08	s6/obstetricia/index.html	trabajo de parto y parto › atencion del parto
+gin-m01	s5/imagenologia/index.html	ginecologia y mama › cancer de ovario, endometrio y cervix
+gin-m03	s6/obstetricia/index.html	enfermedad trofoblastica gestacional › manejo de la mola hidatiforme
+gin-u02	s6/obstetricia/index.html	control prenatal › tamizajes: anemia, isoinmunizacion, vih y sifilis, bacteriuria, sgb
+hem-e01	s4/apps/hematologia.html	metabolismo del hierro y anemia ferropenica › tratamiento
+hem-e03	s4/apps/hematologia.html	leucemias agudas y lla › tratamiento (~2‑3 anos en total)
+hem-e04	s4/apps/hematologia.html	citometria hematica (biometria) › neutropenia (cuenta absoluta = leucocitos × (% neutrofilos + % bandas))
+hem-e05	s4/apps/hematologia.html	mieloma multiple › tratamiento
+hem-e06	s4/apps/cirugia.html	hemostasia, hemorragia y transfusion › reacciones transfusionales
+hem-m01	s4/apps/hematologia.html	anemias hemoliticas microangiopaticas › purpura trombocitopenica trombotica (ptt)
+hem-m02	s4/apps/hematologia.html	leucemia mieloide aguda › lma promielocitica (m3, lpa)
+hem-u01	s4/apps/hematologia.html	hemolisis intracorpuscular › enzimopatias
+hem-u02	s4/apps/hematologia.html	hemolisis intracorpuscular › hemoglobinopatias estructurales: drepanocitosis
+inf-e02	s4/apps/farmacologia-ii.html	antimicobacterianos › esquema (6 meses)
+inf-e04	s6/artefactos/infectologia.html	infecciones gastrointestinales bacterianas › salmonella typhi y no typhi
+inf-e05	s4/apps/farmacologia-ii.html	antagonistas del folato › trimetoprim-sulfametoxazol (cotrimoxazol)
+inf-e06	s6/dermatologia/index.html	molusco contagioso y lesiones genitales › sifilis: la gran imitadora
+inf-e08	s3/fisiologia-clinica/index.html	choque › tipos
+inf-m01	s5/otorrino/index.html	infecciones de faringe › mononucleosis infecciosa
+inf-m03	s6/artefactos/infectologia.html	infeccion cardiovascular › trypanosoma cruzi (enfermedad de chagas)
+inf-u02	s6/artefactos/infectologia.html	infecciones del sistema nervioso central › cryptococcus neoformans
+inf-u03	s6/artefactos/infectologia.html	infecciones del sistema nervioso central › neurocisticercosis (taenia solium)
+nef-e01	s6/nefrologia/index.html	trastornos del potasio › hiperpotasemia: tratamiento
+nef-e02	s6/nefrologia/index.html	lesion renal aguda › prerrenal o necrosis tubular: indices urinarios
+nef-e03	s6/nefrologia/index.html	sindrome nefrotico y edema › nefrotico o nefritico
+nef-e04	s6/nefrologia/index.html	sindrome nefrotico y edema › que es y por que se hincha
+nef-e05	s6/nefrologia/index.html	trastornos del sodio y del agua › corregir la hiponatremia sin danar
+nef-e06	s4/apps/farmacologia-ii.html	otros hipoglucemiantes › inhibidores de sglt2
+nef-e07	s6/nefrologia/index.html	nefritis intersticial y rabdomiolisis › rabdomiolisis
+nef-m03	s5/imagenologia/index.html	genitourinario y ginecologia › patologia renal: quistes, litiasis, ivu y carcinoma
+nef-u01	s6/nefrologia/index.html	nefritis intersticial y rabdomiolisis › nefritis intersticial aguda
+nef-u02	s6/nefrologia/index.html	acido-base › acidosis metabolica y brecha anionica
+nef-u03	s6/nefrologia/index.html	sindrome nefrotico y edema › que es y por que se hincha
+neu-e01	s3/fisiologia-clinica/index.html	sistema respiratorio › asma
+neu-e02	s3/fisiologia-clinica/index.html	sistema respiratorio › asma
+neu-e03	s5/imagenologia/index.html	torax › epoc: bronquitis cronica y enfisema
+neu-e04	s5/imagenologia/index.html	torax › epoc: bronquitis cronica y enfisema
+neu-e05	s5/imagenologia/index.html	torax › neumonia
+neu-e06	s5/imagenologia/index.html	torax › empiema, absceso y embolismos septicos
+neu-e07	s5/imagenologia/index.html	torax › neumotorax
+neu-e08	s5/imagenologia/index.html	torax › neumonias intersticiales idiopaticas
+neu-m01	s5/imagenologia/index.html	torax › sarcoidosis, histiocitosis x, lam y neumonia eosinofila
+neu-m02	s5/imagenologia/index.html	torax › neumonitis por hipersensibilidad, neumoconiosis y asbesto
+neu-m03	s5/imagenologia/index.html	torax › neumonitis por hipersensibilidad, neumoconiosis y asbesto
+neu-u01	s3/fisiologia-clinica/index.html	sistema respiratorio › lesion pulmonar aguda y sdra
+neu-u03	s6/nefrologia/index.html	trastornos del sodio y del agua › siadh
+nrl-e01	s6/neurologia/index.html	evento vascular cerebral › trombolisis intravenosa
+nrl-e02	s6/neurologia/index.html	evento vascular cerebral › hemorragia subaracnoidea
+nrl-e03	s6/neurologia/index.html	infecciones del sistema nervioso › meningitis bacteriana
+nrl-e04	s6/neurologia/index.html	neuropatias: guillain-barre y diabetica › tratamiento de guillain-barre
+nrl-e05	s6/neurologia/index.html	epilepsia › estado epileptico
+nrl-e06	s6/neurologia/index.html	cefalea › tratamiento agudo y preventivo
+nrl-e07	s6/neurologia/index.html	enfermedad de parkinson › tratamiento
+nrl-m02	s6/neurologia/index.html	enfermedades desmielinizantes › tratamiento de la esclerosis multiple
+nrl-m03	s6/neurologia/index.html	demencias y deterioro cognitivo › otras demencias que se confunden
+nrl-u01	s6/neurologia/index.html	semiologia neurologica y localizacion › sindromes alternos del tallo
+nrl-u02	s6/artefactos/infectologia.html	infecciones del sistema nervioso central › encefalitis por vhs-1
+nrl-u03	s6/neurologia/index.html	conciencia y coma › hipertension intracraneal y herniacion
+ped-e02	s5/imagenologia/index.html	pediatria › piloro, invaginacion y meckel
+ped-e03	s5/imagenologia/index.html	pediatria › piloro, invaginacion y meckel
+ped-e04	s5/gastro/index.html	diarrea aguda › tratamiento: rehidratacion, sintomaticos y antibioticos
+ped-e06	s5/otorrino/index.html	croup y diferenciales › croup: datos
+ped-m02	s5/imagenologia/index.html	pediatria › musculoesqueletico pediatrico: cadera y maltrato
+ped-u01	s5/imagenologia/index.html	pediatria › dificultad respiratoria neonatal
+ped-u02	s5/imagenologia/index.html	pediatria › trastornos digestivos del recien nacido
+ped-u03	s5/imagenologia/index.html	pediatria › wilms vs neuroblastoma
+psi-e01	s3/fisiologia-clinica/index.html	sistema nervioso: bases y depresion › depresion
+psi-e02	s5/psiquiatria/index.html	trastorno bipolar i y ii › episodio maniaco
+psi-e03	s5/psiquiatria/index.html	patologias en las adicciones: alcohol y cannabis › trastorno por consumo de alcohol
+psi-e04	s5/psiquiatria/index.html	esquizofrenia y otros trastornos psicoticos › esquizofrenia
+psi-e06	s5/psiquiatria/index.html	trastorno de panico y agorafobia › trastorno de panico
+psi-m01	s5/psiquiatria/index.html	trastornos de la conducta alimentaria › anorexia nerviosa
+psi-m02	s5/psiquiatria/index.html	trastornos neuropsiquiatricos › delirium
+psi-m03	s5/psiquiatria/index.html	toc y trastornos relacionados › criterios dsm‑5 del toc
+psi-u01	s3/farmacologia/index.html	antiinflamatorios y analgesicos › analgesicos opioides
+psi-u03	s5/psiquiatria/index.html	trastorno de conversion › criterios dsm‑5‑tr
+reu-e04	s6/artefactos/infectologia.html	artritis septica y tenosinovitis infecciosa › artritis septica
+reu-m03	s4/apps/hematologia.html	hemostasia y coagulacion › trombofilias
+sap-e02	s3/microbiologia/index.html	salud publica y vigilancia epidemiologica › vigilancia epidemiologica
+sap-e04	s6/artefactos/salud-publica.html	 › historia natural de la enfermedad y triada epidemiologica
+urg-e01	s4/apps/simulacion-iv.html	 › torax que mata
+urg-e02	s4/apps/cirugia.html	hemostasia, hemorragia y transfusion › choque hemorragico (atls)
+urg-e03	s3/farmacologia/index.html	adrenergicos y antiadrenergicos › antidotos del sistema autonomo
+urg-e04	s3/simulacion-iii/index.html	liquidos y soluciones intravenosas › cristaloides y coloides
+urg-e05	s5/imagenologia/index.html	musculoesqueletico y mama › fracturas
+urg-e07	s3/simulacion-iii/index.html	choque y paro: las h y las t › anafilaxia
+urg-m01	s5/imagenologia/index.html	neurorradiologia › sangre en tc/rm y traumatismo craneoencefalico
+urg-m03	s5/imagenologia/index.html	musculoesqueletico › muneca y mano
+urg-u01	s3/farmacologia/index.html	antiinflamatorios y analgesicos › paracetamol, ketorolaco y aine en situaciones especiales
+ped-e09	s4/apps/inmunologia.html	respuesta inmune contra microorganismos › sarampion
+ped-e12	s5/imagenologia/index.html	pediatria › trastornos digestivos del recien nacido
+ped-e13	s5/imagenologia/index.html	pediatria › torax y esofago pediatrico
+ped-e15	s5/imagenologia/index.html	pediatria › musculoesqueletico pediatrico: cadera y maltrato
+ped-e16	s5/imagenologia/index.html	pediatria › genitourinario pediatrico y reflujo
+gin-e09	s6/obstetricia/index.html	trastornos hipertensivos y preeclampsia › manejo
+gin-e10	s6/obstetricia/index.html	ruptura prematura de membranas › manejo segun edad gestacional
+gin-e11	s6/obstetricia/index.html	parto pretermino › tratamiento: cuando intervenir y las 4 intervenciones clave
+gin-e12	s6/obstetricia/index.html	aborto › manejo del aborto inevitable, en evolucion, incompleto, diferido y septico
+gin-e13	s5/imagenologia/index.html	ginecologia y mama › cancer de ovario, endometrio y cervix
+gin-e14	s5/imagenologia/index.html	ginecologia y mama › cancer de mama: in situ e invasivo
+gin-e16	s6/obstetricia/index.html	puerperio fisiologico y lactancia › planificacion familiar despues del parto
+cir-e08	s5/gastro/index.html	deteccion y referencia oportuna del cancer gastrointestinal (amg) › estomago: endoscopia y referencia (enunciados 8–9)
+cir-e09	s5/imagenologia/index.html	abdomen › patologia escrotal
+cir-e10	s6/nefrologia/index.html	litiasis renal › colico renal: diagnostico y manejo
+cir-e11	s5/imagenologia/index.html	abdomen › uretra y prostata
+cir-e12	s5/cirugia/index.html	enfermedad hemorroidal › tratamiento
+urg-e09	s4/apps/simulacion-iv.html	 › algoritmo de paro: dos ramas
+urg-e10	s4/apps/cirugia.html	hemostasia, hemorragia y transfusion › choque hemorragico (atls)
+urg-e13	s5/imagenologia/index.html	musculoesqueletico › hombro: manguito rotador e inestabilidad
+sap-e08	s3/microbiologia/index.html	salud publica y vigilancia epidemiologica › medidas de frecuencia
+sap-e09	s3/microbiologia/index.html	salud publica y vigilancia epidemiologica › medidas de frecuencia
+inf-e10	s4/apps/farmacologia-ii.html	antipaludicos › primaquina
+inf-e11	s4/apps/farmacologia-ii.html	micosis sistemicas › azoles (generalidades)
+gas-e10	s5/gastro/index.html	erge y trastornos motores del esofago › diagnostico de la erge
+nrl-e08	s6/neurologia/index.html	evento vascular cerebral › hemorragia intracerebral
+psi-e07	s5/psiquiatria/index.html	trastorno de ansiedad generalizada › criterios dsm‑5
+der-e08	s6/dermatologia/index.html	dermatitis › dermatitis atopica
+neu-e09	s5/otorrino/index.html	saos › tratamiento
+nef-e08	s6/artefactos/infectologia.html	infecciones del tracto urinario › sindromes especificos
+hem-e07	s4/apps/hematologia.html	cobalamina (b12), acido folico y anemia megaloblastica › tratamiento
+hem-e08	s4/apps/hematologia.html	linfoma de hodgkin › tratamiento
+cir-m04	s5/imagenologia/index.html	abdomen › pancreatitis cronica, autoinmune y tumores pancreaticos
+cir-m06	s5/imagenologia/index.html	abdomen e higado › obstruccion del intestino grueso
+der-m06	s6/dermatologia/index.html	cancer de piel › carcinoma epidermoide: variedades y tratamiento
+end-m05	s6/nefrologia/index.html	calcio, pth y vitamina d › hipocalcemia
+gas-m05	s5/gastro/index.html	enfermedad de crohn › metas de tratamiento (stride ii) y estrategia
+gas-m07	s5/esofago/index.html	esofago de barrett › tratamiento
+gin-m04	s5/imagenologia/index.html	ginecologia y mama › ovario y pelvis: endometriosis, cistoadenoma y teratoma
+gin-m05	s5/imagenologia/index.html	ginecologia y mama › cancer de ovario, endometrio y cervix
+gin-m06	s5/gastro/index.html	pruebas de funcion hepatica alteradas › hospitalizados, uci, oncologia y embarazo
+hem-m04	s4/apps/hematologia.html	leucemia mieloide cronica › tratamiento
+hem-m05	s4/apps/hematologia.html	neoplasias mieloproliferativas (ph negativas) › policitemia vera
+inf-m05	s4/apps/farmacologia-ii.html	cestodos › albendazol
+nef-m05	s4/apps/hematologia.html	anemias hemoliticas microangiopaticas › sindrome uremico hemolitico (suh)
+nef-m06	s7/cardiologia/index.html	hipertension arterial › causas secundarias que hay que reconocer
+neu-m04	s5/imagenologia/index.html	torax › cancer de pulmon, metastasis y tumores pleurales
+neu-m05	s5/imagenologia/index.html	torax › aspergilosis y pneumocystis
+neu-m06	s5/imagenologia/index.html	torax › neumonias intersticiales idiopaticas
+nrl-m04	s6/neurologia/index.html	semiologia neurologica y localizacion › motoneurona superior e inferior
+nrl-m05	s6/neurologia/index.html	cefalea › racimos, tensional y neuralgia del trigemino
+nrl-m06	s6/neurologia/index.html	demencias y deterioro cognitivo › otras demencias que se confunden
+psi-m04	s5/psiquiatria/index.html	trastornos de la conducta alimentaria › bulimia nerviosa
+psi-m05	s5/psiquiatria/index.html	estres postraumatico y estres agudo › criterios dsm‑5 del tept
+sap-m06	s3/farmacologia/index.html	farmacovigilancia › fases de los ensayos clinicos
+urg-m04	s5/imagenologia/index.html	neurorradiologia › sangre en tc/rm y traumatismo craneoencefalico
+urg-m06	s3/farmacologia/index.html	adrenergicos y antiadrenergicos › antidotos del sistema autonomo
+der-u04	s6/dermatologia/index.html	infecciones bacterianas de la piel › de la superficie a lo profundo
+hem-u04	s4/apps/hematologia.html	hemolisis intracorpuscular › membranopatias
+inf-u04	s6/artefactos/infectologia.html	infecciones del sistema nervioso central › toxoplasmosis cerebral (toxoplasma gondii)
+nrl-u04	s3/fisiologia-clinica/index.html	enfermedades neurodegenerativas › corea de huntington
+nrl-u05	s6/neurologia/index.html	semiologia neurologica y localizacion › sindromes medulares

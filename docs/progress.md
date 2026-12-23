@@ -103,3 +103,10 @@
 ## 23 dic 2026 · Banco de imágenes
 - [x] `tools-imagenes/` → `site/x/imagenes/`: 77 preguntas con imagen (17 ECG, 22 radiografía y tomografía, 21 dermatología, 17 histología). Todas las imágenes CC BY, con crédito al contestar.
 - [x] Estudio → Modo examen, Otros materiales, Mi progreso y sincronización entre aparatos. `node tools-imagenes/test.js` corre en cada PR.
+
+## 2026-12-23 · Entrenador de simulacros según tus fallos
+- [x] 171 preguntas nuevas (117 casos): ENARM 280 (un examen completo), MIR 105 (medio), USMLE 80 (4 bloques). Revisadas por 3 agentes y corregidas.
+- [x] Simulacro de hasta 280 con pausa, reparto parejo o por debilidad, y aciertos por especialidad.
+- [x] Plan de hoy con repaso espaciado, temas flojos (guía y tarjetas), casos nuevos y simulacro semanal; renglón en «Plan para hoy».
+- [ ] Faltan 105 preguntas para un MIR completo y más bloques de USMLE.
+- [ ] 126 casos sin guía en la app (la materia o el tema todavía no existe).

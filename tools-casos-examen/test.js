@@ -21,6 +21,13 @@ function leer(f) {
 const https = (u) => typeof u === "string" && /^https:\/\/\S+$/.test(u);
 const ID = /^[a-z0-9][a-z0-9-]*$/;
 
+// Llaves de las guías: el enlace «Repasar la guía» de cada caso debe existir en site/subtemas.json
+const RUTA_SUB = path.join(__dirname, "..", "site", "subtemas.json");
+const guias = new Set();
+const sub = JSON.parse(fs.readFileSync(RUTA_SUB, "utf8"));
+Object.keys(sub).forEach((p) => sub[p].forEach((t) => t[1].forEach((s) => guias.add(p + "|" + s[1]))));
+let conGuia = 0;
+
 const indice = leer("indice.json");
 if (indice) {
   if (indice.v !== 1 || !Array.isArray(indice.esp)) err("indice.json: formato v1 esperado {v, esp:[...]}");
@@ -50,6 +57,11 @@ const idsPreg = new Set();
     if (!c.t) err(where + ": falta tema");
     if (c.l !== undefined && c.l !== "en") err(where + ": l solo puede ser \"en\"");
     if (!c.v) err(where + ": falta viñeta");
+    if (c.g !== undefined) {
+      conGuia++;
+      if (!Array.isArray(c.g) || c.g.length !== 6 || !c.g[2]) err(where + ": g debe ser [página, llave, subtema, tarjetas, preguntas, tema]");
+      else if (!guias.has(c.g[0] + "|" + c.g[1])) err(where + ": la guía no existe en subtemas.json (" + c.g[0] + " · " + c.g[1] + ")");
+    }
     if (!Array.isArray(c.qs) || c.qs.length < 1 || c.qs.length > 3) { err(where + ": debe tener de 1 a 3 preguntas"); return; }
     c.qs.forEach((q) => {
       const w = where + " pregunta " + q.id;
@@ -81,4 +93,4 @@ if (errores.length) {
   errores.forEach((m) => console.error("  - " + m));
   process.exit(1);
 }
-console.log("Casos clínicos: " + idsCaso.size + " casos y " + idsPreg.size + " preguntas válidos.");
+console.log("Casos clínicos: " + idsCaso.size + " casos y " + idsPreg.size + " preguntas válidos; " + conGuia + " casos con guía.");

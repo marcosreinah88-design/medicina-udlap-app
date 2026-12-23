@@ -141,3 +141,78 @@ Q ¿Cuál es la complicación más probable?
 - Sarcoidosis | Puede agrandar las parótidas, pero de los dos lados y sin estos anticuerpos.
 E Datos de alarma: parótida persistente o dura, púrpura palpable, C4 bajo y crioglobulinas. Anti-Ro en el embarazo: riesgo de bloqueo cardiaco fetal.
 F msd-sjogren
+
+#C reu-e06 | enarm | Artrosis de rodilla
+V Mujer de 62 años, IMC 33, con dolor en ambas rodillas al caminar que mejora con reposo, y rigidez de 10 minutos en la mañana. Hay crepitación, sin calor ni derrame. Sedimentación normal. Toma enalapril y tuvo una úlcera gástrica.
+Q ¿Qué tratamiento tiene la recomendación más fuerte?
++ Ejercicio, bajar de peso y antiinflamatorio tópico | Mejoran dolor y función con poco riesgo, sobre todo con antecedente de úlcera.
+- Glucosamina con condroitina | Se recomienda en contra por falta de efecto.
+- Tramadol como primera opción | Se deja para casos elegidos.
+- Metotrexato | Es para artritis inflamatoria.
+E Perder 5 % del peso o más ya disminuye el dolor.
+F aafp-artrosis-2021
+Q ¿Qué se espera en la radiografía?
++ Espacio articular reducido de forma desigual, osteofitos y esclerosis bajo el cartílago | Es el patrón mecánico típico.
+- Erosiones en los márgenes y osteopenia alrededor de la articulación | Es de la artritis reumatoide.
+- Calcificación lineal del cartílago como único dato | Es de la enfermedad por pirofosfato de calcio.
+- Erosión con borde sobresaliente | Es de la gota crónica.
+E La intensidad de la imagen no siempre coincide con el dolor. El reemplazo de rodilla se considera cuando falla lo demás y limita la vida diaria.
+F aafp-artrosis-2021, msd-artrosis
+
+#C reu-e07 | enarm | Osteoporosis
+V Mujer de 69 años que se fracturó una vértebra al levantar una cubeta. Mide 4 cm menos que hace 10 años. Fuma. Calcio, fósforo, creatinina y hormona paratiroidea normales. Aún no tiene densitometría.
+Q ¿Qué se necesita para el diagnóstico?
++ Nada más: la fractura por fragilidad basta | Una fractura vertebral o de cadera con un golpe mínimo define la enfermedad.
+- Densitometría con T de −2.5 o menos | Es otra forma de diagnosticar, pero no es indispensable aquí.
+- Biopsia de hueso | Solo se usa en casos excepcionales.
+- Fosfatasa alcalina elevada | Suele ser normal; si está alta hay que buscar otra causa.
+E La densitometría se pide de todos modos, para tener un punto de partida.
+F aafp-osteoporosis-2023
+Q ¿Cuál es el tratamiento inicial?
++ Alendronato 70 mg por semana, con calcio y vitamina D suficientes | Reduce fracturas de vértebra y cadera.
+- Calcio y vitamina D solos | No bastan después de una fractura.
+- Estrógeno como primera opción | A esta edad los riesgos superan al beneficio.
+- Calcitonina nasal | Es menos eficaz y ya no se prefiere.
+E Se toma en ayunas, con agua y sin acostarse por 30 minutos. A los 5 años se valora un descanso. Con filtrado menor de 35 mL/min se prefiere denosumab.
+F aafp-osteoporosis-2023
+
+#C reu-m04 | mir | Polimialgia reumática
+V Mujer de 72 años con dolor y rigidez en hombros y caderas desde hace 5 semanas, que duran más de una hora por la mañana. No puede levantarse de la silla por el dolor. Fuerza normal. VSG 74 mm/h, CK normal, factor reumatoide negativo. No tiene cefalea ni síntomas visuales.
+Q ¿Cuál es el tratamiento?
++ Prednisona 15 mg al día con descenso lento | La mejoría en pocos días es característica.
+- Prednisona 60 mg al día | Esa dosis es para la arteritis de células gigantes.
+- Estatina | No tiene relación y puede causar mialgia.
+- Solo paracetamol | No controla la inflamación.
+E Hay que preguntar en cada visita por cefalea, claudicación mandibular y visión: puede coexistir arteritis de células gigantes.
+F ccjm-pmr
+
+#C reu-m05 | mir | Enfermedad de Behçet
+V Hombre de 30 años de origen turco con aftas orales dolorosas 6 veces al año, úlceras escrotales que dejan cicatriz, y ahora ojo rojo con visión borrosa. En el sitio de una punción venosa apareció una pústula al segundo día.
+Q ¿Qué complicación es la que más urge tratar?
++ Uveítis posterior o panuveítis | Puede dejar ceguera; se trata con corticoide sistémico e inmunosupresor.
+- Cáncer de colon | No es una complicación típica.
+- Fibrosis pulmonar | No forma parte del cuadro habitual.
+- Insuficiencia suprarrenal | No se asocia a la enfermedad.
+E Aftas orales recurrentes más úlceras genitales, lesión ocular, lesión cutánea o patergia. La colchicina ayuda en las lesiones de piel y mucosas.
+F msd-behcet
+
+#C reu-m06 | mir | Poliarteritis nodosa
+V Hombre de 47 años con fiebre, pérdida de peso, dolor testicular, dolor abdominal tras comer y caída del pie derecho. Presión 168/102 mmHg. Orina sin cilindros. ANCA negativos. AgHBs positivo. La angiografía muestra microaneurismas en arterias mesentéricas y renales.
+Q ¿Qué órgano suele estar respetado en esta enfermedad?
++ El pulmón | La enfermedad afecta arterias medianas, sin glomerulonefritis ni capilaritis pulmonar.
+- El nervio periférico | La mononeuritis múltiple es muy frecuente.
+- El riñón | Se afectan sus arterias, con hipertensión e infartos.
+- El intestino | La isquemia mesentérica es una complicación grave.
+E Si se asocia a hepatitis B se trata con antiviral, un curso corto de corticoide y plasmaféresis.
+F msd-pan
+
+#C reu-u04 | usmle | Artritis reactiva
+V Hombre de 27 años con dolor e inflamación de la rodilla derecha y el tobillo izquierdo, dolor en el talón y ojos rojos. Hace 3 semanas tuvo ardor al orinar y secreción uretral. El líquido de la rodilla tiene 18 000 leucocitos/µL, sin cristales y con cultivo negativo.
+Q ¿Qué infección es la causa más probable del cuadro?
++ Chlamydia trachomatis | Es el desencadenante genitourinario más común; la articulación se inflama sin crecer bacterias en ella.
+- Neisseria gonorrhoeae | Causa tenosinovitis, pústulas y artritis con invasión directa.
+- Staphylococcus aureus | Daría artritis séptica con cultivo positivo.
+- Parvovirus B19 | Causa una artritis simétrica de manos.
+- Borrelia burgdorferi | Causa artritis de rodilla tardía, sin uretritis.
+E También la desencadenan Salmonella, Shigella, Yersinia y Campylobacter. Se trata con antiinflamatorios, y se trata la infección genital y a la pareja.
+F msd-reactiva

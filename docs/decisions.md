@@ -80,3 +80,9 @@
 ## 23 dic 2026 · Banco de imágenes
 - Las imágenes salen solo del depósito abierto de PMC con licencia CC BY/CC0, comprobada por artículo. Aunque el artículo sea abierto, no se usan las figuras que el pie atribuye a terceros.
 - Al sincronizar, si los dos aparatos contestaron la misma pregunta gana la respuesta más reciente completa, no la suma.
+
+## 23 dic 2026 · Entrenador de simulacros
+- Se amplió el banco de casos en vez de hacer una página aparte: mismo avance, mismos ids, y el artefacto ya no admite archivos nuevos.
+- El plan se fija una vez al día para que no cambie mientras se contesta. Los temas flojos se ocultan hasta terminar el repaso, porque el nombre del tema da la respuesta.
+- El simulacro a medias no se sincroniza: dos aparatos con el mismo reloj se pisarían.
+- Cada caso guarda la llave del subtema (no su posición), así una guía puede crecer sin romper los enlaces; `test.js` avisa si la llave ya no existe.

@@ -12,7 +12,7 @@
      DESC_OLD es la copia vieja sin cifrar: si aparece, se junta con lo de este aparato y se borra. */
   const DESC="Medicina UDLAP · sincronización cifrada (no borrar)",DESC_OLD="Medicina UDLAP · sincronización (no borrar)";
   const GID=P+"gist2",BASE=P+"base2",BID=P+"bid",LCHK=P+"lchk";
-  const SKIP=new Set(["carrera-theme"]);
+  const SKIP=new Set(["carrera-theme","carrera-banco-casos-sim"]);
   const GD=window.Guardado||null;/* guardado.js: IndexedDB */
   const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{if(GD)return GD.crudo(k,v);try{localStorage.setItem(k,v);return true}catch(e){return false}},del=k=>{try{localStorage.removeItem(k)}catch(e){}};
   /* sin espacio: lo que no se pudo guardar NO puede quedar en la base, o la siguiente mezcla lo tomaría como «borrado aquí» y lo borraría en los dos aparatos */
@@ -109,6 +109,8 @@
       /* última guía leída: gana la más reciente, completa */
       if(k==="carrera-ultimo"&&a&&b)return (a.t||0)>=(b.t||0)?l:r;
       /*imagenes*/if(k==="carrera-banco-imagenes"&&a&&b&&a.r&&b.r){const r2=Object.assign({},b.r);for(const id in a.r)r2[id]=newer(a.r[id],b.r[id]);return JSON.stringify(Object.assign({},b,a,{r:r2}))}/*/imagenes*/
+      /* plan de simulacros del día: igual que carrera-ultimo (gana el más reciente, completo) */
+      if(k==="carrera-plan-casos"&&a&&b)return (a.t||0)>=(b.t||0)?l:r;
       if(k==="carrera-depuracion-dec"&&a&&b&&a.d&&b.d){const d=Object.assign({},b.d);for(const id in a.d){const x=a.d[id],y=d[id];if(!y||(x&&(x.t||0)>=(y.t||0)))d[id]=x}return JSON.stringify(Object.assign({},b,a,{d}))}
       if(k==="carrera-repetidas-dec"&&a&&b&&a.d&&b.d){const d=Object.assign({},b.d);for(const id in a.d){const x=a.d[id],y=d[id];if(!y||(x&&(x.t||0)>=(y.t||0)))d[id]=x}return JSON.stringify(Object.assign({},b,a,{d}))}
       /* con base: lo que estaba en la base y uno de los dos aparatos borró, se queda borrado */
@@ -117,6 +119,12 @@
       if(Array.isArray(a)&&Array.isArray(b)&&a.concat(b).every(e=>e&&typeof e==="object"&&"id" in e))return JSON.stringify(byId(a,b,o));
       if(a&&b&&Array.isArray(a.items)&&Array.isArray(b.items))return JSON.stringify(Object.assign({},b,a,{items:byId(a.items,b.items,o&&o.items)}));
       if(a&&b&&Array.isArray(a.exams)&&Array.isArray(b.exams))return JSON.stringify(Object.assign({},b,a,{exams:byId(a.exams,b.exams,o&&o.exams),done:(()=>{const d=Object.assign({},b.done,a.done);if(o&&o.done)for(const x in o.done)if(!(a.done&&x in a.done)||!(b.done&&x in b.done))delete d[x];return d})(),tasks:byId(a.tasks||[],b.tasks||[],o&&o.tasks)}));
+      /* banco de casos del entrenador: por pregunta (r) gana la respuesta más reciente (u); los simulacros (s) se juntan por id
+         (respeta lo borrado en la base) y se quedan los 30 más recientes, ordenados por u */
+      if(k==="carrera-banco-casos"&&a&&b&&a.r&&b.r&&typeof a.r==="object"&&typeof b.r==="object"){
+        const r={};for(const id of new Set([...Object.keys(a.r),...Object.keys(b.r)])){const e=newer(a.r[id],b.r[id]);if(e)r[id]=e}
+        const sa=Array.isArray(a.s)?a.s:[],sb=Array.isArray(b.s)?b.s:[],s=byId(sa,sb,o&&Array.isArray(o.s)?o.s:null).sort((x,y)=>(x.u||0)-(y.u||0)).slice(-30);
+        return JSON.stringify(Object.assign({},b,a,{r,s}))}
       /* lo demás (subrayados, favoritos, casos, datos de la portada…): se junta por partes con la misma regla de tres bandas */
       const isO=v=>v&&typeof v==="object"&&!Array.isArray(v);
       if(isO(a)&&isO(b))return JSON.stringify(deep(a,b,isO(o)?o:null,first));

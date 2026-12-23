@@ -205,3 +205,78 @@ Q ¿Qué proceso celular está alterado?
 - Unión de extremos no homólogos | Su defecto se asocia a inmunodeficiencia y sensibilidad a la radiación.
 E Lynch: tumores del colon derecho con pocos pólipos, más cáncer de endometrio. Se vigila con colonoscopia cada 1 a 2 años desde los 20 a 25 años.
 F msd-ccr
+
+#C gas-e10 | enarm | Enfermedad por reflujo gastroesofágico
+V Mujer de 38 años con ardor detrás del esternón y regurgitación ácida 4 veces por semana desde hace 6 meses, peor al acostarse. Sin disfagia, sangrado ni pérdida de peso.
+Q ¿Cuál es la conducta inicial?
++ Inhibidor de bomba una vez al día, antes de comer, por 8 semanas | Con síntomas típicos y sin alarma se trata sin más estudios.
+- Endoscopia antes de tratar | Se pide si hay alarma, falla del tratamiento o varios factores de riesgo de Barrett.
+- Serie esofagogastroduodenal | No sirve para diagnosticar esta enfermedad.
+- Funduplicatura | Se considera con enfermedad demostrada y según preferencia o falla del tratamiento.
+E Se toma 30 a 60 minutos antes del alimento. Ayudan bajar de peso, no cenar tarde y elevar la cabecera.
+F acg-erge-2022
+Q Tras 8 semanas de tratamiento correcto sigue igual. ¿Qué sigue?
++ Endoscopia, de preferencia 2 a 4 semanas después de suspender el inhibidor | Suspenderlo permite ver esofagitis y, si es normal, medir la exposición al ácido.
+- Agregar metoclopramida | No se recomienda sin gastroparesia demostrada.
+- Triple esquema para H. pylori sin prueba | No es causa de este cuadro y hay que demostrar la infección.
+- Mantener el fármaco por un año | Sin diagnóstico objetivo se expone a tratamiento innecesario.
+E Si la endoscopia es normal, sigue el estudio de pH fuera de tratamiento.
+F acg-erge-2022
+
+#C gas-e11 | enarm | Carcinoma hepatocelular
+V Hombre de 61 años con cirrosis por hepatitis C, Child-Pugh A. En el ultrasonido de vigilancia hay un nódulo de 3 cm. La tomografía trifásica muestra que se tiñe en fase arterial y se lava en fase portal, con cápsula. Alfafetoproteína 38 ng/mL.
+Q ¿Cómo se confirma el diagnóstico?
++ Con esa imagen basta | En un paciente con cirrosis, realce arterial con lavado y cápsula en un nódulo de este tamaño es diagnóstico.
+- Biopsia obligatoria | Se reserva para imagen no concluyente o pacientes sin cirrosis.
+- Alfafetoproteína mayor de 400 ng/mL | Un valor bajo no lo descarta y uno alto no basta.
+- Repetir el ultrasonido en 6 meses | Retrasa el tratamiento de una lesión ya caracterizada.
+E El patrón típico corresponde a la categoría LI-RADS 5.
+F aasld-chc-2023
+Q ¿Cada cuánto se vigila a una persona con cirrosis para detectarlo a tiempo?
++ Ultrasonido con alfafetoproteína cada 6 meses | Es el intervalo que encuentra más tumores tratables.
+- Tomografía cada 3 meses | Irradia sin mostrar beneficio como tamizaje.
+- Ultrasonido cada 2 años | El intervalo es demasiado largo.
+- Solo si hay dolor o ictericia | Los síntomas aparecen en etapas avanzadas.
+E Un solo tumor de hasta 5 cm, o hasta 3 de 3 cm o menos (criterios de Milán), puede ser candidato a trasplante.
+F aasld-chc-2023
+
+#C gas-m05 | mir | Enfermedad de Crohn
+V Hombre de 25 años con diarrea sin sangre, dolor en fosa ilíaca derecha, pérdida de 8 kg y una fístula perianal. La colonoscopia muestra úlceras lineales en íleon terminal y colon derecho, con zonas de mucosa normal entre ellas. El recto está respetado.
+Q ¿Qué hallazgo histológico apoya más el diagnóstico?
++ Granulomas no caseosos con inflamación transmural | Son característicos, aunque los granulomas faltan en muchas biopsias.
+- Inflamación limitada a la mucosa con abscesos en las criptas | Es el patrón de la colitis ulcerosa.
+- Atrofia de vellosidades con linfocitos intraepiteliales | Orienta a enfermedad celíaca.
+- Macrófagos PAS positivos en la lámina propia | Orientan a enfermedad de Whipple.
+E La fístula perianal es dato de mal pronóstico: se drena la infección y se inicia pronto un anti-TNF. Dejar de fumar mejora la evolución.
+F msd-crohn
+
+#C gas-m06 | mir | Hemocromatosis hereditaria
+V Hombre de 49 años con cansancio, dolor en las articulaciones metacarpofalángicas segunda y tercera, y diabetes reciente. La piel está bronceada. ALT 78 U/L, ferritina 1450 ng/mL, saturación de transferrina 82 %.
+Q ¿Cuál es el siguiente paso?
++ Estudio genético del gen HFE | Ferritina y saturación altas obligan a buscar la mutación C282Y en homocigosis.
+- Biopsia hepática en primer lugar | Ya no es necesaria para el diagnóstico si la genética es positiva.
+- Medir ceruloplasmina | Evalúa la enfermedad de Wilson.
+- Iniciar deferoxamina | Se usa si no se puede hacer sangrías.
+E El tratamiento son las flebotomías, con ferritina de mantenimiento de 50 a 100 ng/mL. Se estudia a los familiares de primer grado.
+F msd-hemocromatosis, easl-hemocromatosis-2022
+
+#C gas-m07 | mir | Esófago de Barrett
+V Hombre de 58 años, obeso y fumador, con pirosis de 15 años. La endoscopia muestra epitelio de color salmón que sube 2 cm sobre la unión gastroesofágica. Las biopsias muestran metaplasia intestinal sin displasia.
+Q ¿Cuál es el seguimiento recomendado?
++ Inhibidor de bomba y endoscopia de control en 5 años | Es el intervalo para un segmento menor de 3 cm sin displasia.
+- Ablación por radiofrecuencia ahora | Se indica si hay displasia confirmada.
+- Esofagectomía | Se reserva para cáncer que no se puede tratar por endoscopia.
+- Ningún seguimiento | Hay riesgo, aunque bajo, de adenocarcinoma.
+E Con 3 cm o más, el control es a los 3 años. Las biopsias se toman en los 4 cuadrantes cada 2 cm.
+F acg-barrett-2022
+
+#C gas-u04 | usmle | Enfermedad de Whipple
+V Hombre de 54 años, granjero, con dolor en varias articulaciones desde hace años. Ahora tiene diarrea grasosa, pérdida de 12 kg, ganglios inflamados y fallas de memoria. La biopsia de duodeno muestra macrófagos cargados de gránulos PAS positivos y resistentes a diastasa.
+Q ¿Cuál es el tratamiento?
++ Ceftriaxona intravenosa y después trimetoprima con sulfametoxazol por un año | Penetra en el sistema nervioso, donde quedan las recaídas.
+- Dieta sin gluten | Trata la enfermedad celíaca, que tiene atrofia de vellosidades con linfocitos.
+- Prednisona sola | Puede empeorar la infección.
+- Enzimas pancreáticas | No corrigen la causa.
+- Rifaximina por 2 semanas | Se usa en sobrecrecimiento bacteriano.
+E La causa es Tropheryma whipplei. La PCR distingue de Mycobacterium avium, que también es PAS positivo pero ácido-alcohol resistente.
+F msd-whipple

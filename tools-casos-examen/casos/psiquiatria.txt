@@ -144,3 +144,89 @@ Q ¿Cómo se establece este diagnóstico?
 - Por la preocupación de tener una enfermedad grave sin síntomas importantes | Es el trastorno de ansiedad por enfermedad.
 E Explicar que el síntoma es real y tratable mejora el pronóstico. Tratamiento: educación, fisioterapia y terapia cognitivo-conductual.
 F msd-funcional
+
+#C psi-e07 | enarm | Trastorno de ansiedad generalizada
+V Mujer de 34 años que desde hace 9 meses se preocupa casi todos los días por el trabajo, el dinero y la salud de sus hijos, aunque todo marcha bien. No logra controlarlo. Tiene tensión muscular, irritabilidad, cansancio y duerme mal. No tiene ataques súbitos. TSH normal.
+Q ¿Cuál es el tratamiento farmacológico de primera línea?
++ Escitalopram | Los inhibidores de la recaptura de serotonina o de serotonina y noradrenalina son la primera elección.
+- Alprazolam diario por un año | Las benzodiacepinas causan dependencia y no son de primera línea.
+- Haloperidol | No hay síntomas psicóticos.
+- Litio | Es para trastorno bipolar.
+E La terapia cognitivo-conductual es igual de válida, sola o combinada. El fármaco tarda de 4 a 6 semanas.
+F aafp-ansiedad-2022
+Q Mejora por completo a los 3 meses. ¿Cuánto más debe seguir el fármaco?
++ Al menos 6 a 12 meses después de la respuesta | Suspender antes aumenta la recaída.
+- Suspenderlo de inmediato | Puede haber recaída y síntomas por retiro.
+- Solo tomarlo los días de más preocupación | Su efecto depende del uso diario.
+- De por vida en todos los casos | Se revisa de forma individual tras un periodo estable.
+E El criterio de tiempo para el diagnóstico es de 6 meses o más, con al menos 3 síntomas en adultos.
+F aafp-ansiedad-2022
+
+#C psi-e08 | enarm | Trastorno por déficit de atención e hiperactividad
+V Niño de 8 años que desde los 5 pierde sus útiles, no termina las tareas, se levanta del asiento e interrumpe a los demás. Pasa igual en casa, en la escuela y en el futbol. Reprobó dos materias. Audición, visión e inteligencia normales.
+Q ¿Qué dato es indispensable para el diagnóstico?
++ Síntomas en dos o más ambientes, desde antes de los 12 años | Si solo ocurren en un lugar, hay que buscar otra causa.
+- Electroencefalograma alterado | No forma parte del diagnóstico.
+- Respuesta a un estimulante | También mejora la atención en niños sin el trastorno.
+- Resonancia con volumen frontal reducido | No se usa para diagnosticar.
+E Se obtiene información de padres y maestros con escalas validadas, y se buscan ansiedad, trastornos del aprendizaje y del sueño.
+F aap-tdah-2019
+Q ¿Cuál es el tratamiento recomendado a esta edad?
++ Metilfenidato con terapia conductual en casa y escuela | De los 6 a los 11 años la combinación es lo recomendado.
+- Solo dieta sin azúcar ni colorantes | No ha demostrado un beneficio útil.
+- Risperidona | No trata los síntomas centrales.
+- Esperar a la adolescencia | Se retrasa el tratamiento y se acumula el daño escolar y social.
+E Vigilar apetito, peso, talla, sueño, presión y pulso. Entre los 4 y 5 años se empieza con entrenamiento a los padres.
+F aap-tdah-2019
+
+#C psi-m04 | mir | Bulimia nerviosa
+V Mujer de 21 años con IMC de 22 que, 4 veces por semana desde hace un año, come grandes cantidades sin control y luego se provoca el vómito. Tiene erosión del esmalte dental y callosidades en los nudillos. Potasio 2.9 mEq/L.
+Q ¿Qué fármaco está contraindicado?
++ Bupropión | Aumenta el riesgo de convulsiones en los trastornos de la conducta alimentaria con vómitos.
+- Fluoxetina | Es el fármaco de elección, en dosis de 60 mg al día.
+- Cloruro de potasio | Hay que reponerlo.
+- Sertralina | Es una alternativa posible.
+E El tratamiento con más respaldo es la terapia cognitivo-conductual. A diferencia de la anorexia, el peso es normal o alto.
+F msd-bulimia
+
+#C psi-m05 | mir | Trastorno de estrés postraumático
+V Hombre de 33 años que hace 5 meses sobrevivió a un choque en el que murió su hermano. Tiene pesadillas y revive la escena, evita conducir, se sobresalta con ruidos y se siente distante de su familia. No duerme bien.
+Q ¿Cuál es el tratamiento de primera elección?
++ Psicoterapia centrada en el trauma | La exposición prolongada, el procesamiento cognitivo o la desensibilización con movimientos oculares se recomiendan antes que el fármaco.
+- Lorazepam diario | Las benzodiacepinas se desaconsejan: no mejoran el trastorno y crean dependencia.
+- Una sola sesión en la que cuente todo lo ocurrido | No previene ni trata, y puede dañar.
+- Haloperidol | Revivir el trauma no es psicosis.
+E Se diagnostica después de 1 mes; antes se habla de trastorno por estrés agudo. Si se prefiere fármaco: sertralina, paroxetina o venlafaxina.
+F vadod-tept-2023
+
+#C psi-m06 | mir | Acatisia por antipsicóticos
+V Hombre de 24 años con un primer episodio psicótico, tratado con haloperidol desde hace 6 días. Las voces han disminuido, pero no puede quedarse sentado, camina sin parar y siente una inquietud interna insoportable. No hay rigidez ni fiebre.
+Q ¿Cuál es la conducta más adecuada?
++ Bajar la dosis o cambiar de antipsicótico, y dar propranolol si persiste | Es un efecto adverso motor, no un empeoramiento de la psicosis.
+- Aumentar el haloperidol | Se confunde con agitación y empeora el problema.
+- Dantroleno | Se usa en el síndrome neuroléptico maligno, con rigidez y fiebre.
+- Añadir metoclopramida | También bloquea la dopamina y la empeora.
+E La acatisia aumenta el abandono del tratamiento y el riesgo de suicidio: hay que preguntar por ella.
+F pmc-acatisia
+
+#C psi-u04 | usmle | Síndrome serotoninérgico
+V Mujer de 33 años que toma sertralina y ayer recibió linezolid. Hoy está agitada, con temperatura de 39.1 °C, sudoración, diarrea, pupilas dilatadas, reflejos exaltados y clonus en los tobillos.
+Q ¿Qué hallazgo ayuda más a distinguirlo del síndrome neuroléptico maligno?
++ Clonus con hiperreflexia | Aquí domina la hiperactividad neuromuscular de inicio en horas; en el otro, la rigidez en tubo de plomo con reflejos disminuidos, en días.
+- Fiebre | Aparece en ambos.
+- Taquicardia | Aparece en ambos.
+- Alteración del estado mental | Aparece en ambos.
+- Sudoración | Aparece en ambos.
+E Se suspenden los fármacos, se dan benzodiacepinas y soporte; la ciproheptadina es el antídoto en casos moderados.
+F msd-serotoninergico
+
+#C psi-u05 | usmle | Intoxicación por litio
+V Hombre de 58 años con trastorno bipolar estable con litio. Hace 2 semanas inició un tratamiento para la presión. Llega con temblor grueso, marcha inestable, vómito y confusión, y convulsiona en urgencias. Litio 3.4 mEq/L, creatinina 2.1 mg/dL.
+Q ¿Cuál es el tratamiento más adecuado?
++ Hemodiálisis | La convulsión y la alteración de la conciencia la indican con cualquier nivel.
+- Carbón activado | No adsorbe el litio.
+- Furosemida | No sirve para eliminarlo, y la depleción de volumen favorece que el riñón retenga litio.
+- Poliestireno sódico y observación | No es el tratamiento recomendado en un caso grave.
+- Bajar la dosis de litio a la mitad | No resuelve la intoxicación.
+E Suben el litio las tiazidas, los IECA, los ARA-II y los antiinflamatorios. Tras la diálisis el nivel puede rebotar: se repite la medición.
+F extrip-litio

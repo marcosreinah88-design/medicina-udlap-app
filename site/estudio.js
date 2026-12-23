@@ -622,7 +622,7 @@ Todo en español de México, con guías mexicanas (GPC, NOM) cuando aplique. ${t
   let exam=null,exTimer=null;
   const qprog=()=>{const m=new Map();list(K.qprog).forEach(p=>m.set(p.id,p));return m};
 /*casosex*/
-const CASOS_CARD=`<div style="margin:0 0 20px;padding-bottom:18px;border-bottom:1px solid var(--line)"><h3>Casos clínicos ENARM · MIR · USMLE</h3><p class="es-help">Casos originales por especialidad, con explicación de cada opción y simulacro cronometrado.</p><div class="btns"><button class="cbtn sec" type="button" data-casos-go>Abrir casos clínicos</button></div></div>`;
+const CASOS_CARD=`<div style="margin:0 0 20px;padding-bottom:18px;border-bottom:1px solid var(--line)"><h3>Entrenador ENARM · MIR · USMLE</h3><p class="es-help">Simulacros de hasta examen completo con reloj, puntaje por especialidad y un plan diario según lo que fallas. Cada opción viene explicada.</p><div class="btns"><button class="cbtn sec" type="button" data-casos-go>Abrir el entrenador</button></div></div>`;
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-casos-go]");if(b)location.hash="mat-casos-examen"});
 /*/casosex*/
 /*imagenes*/

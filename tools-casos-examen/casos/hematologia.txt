@@ -137,3 +137,89 @@ Q ¿Cómo actúa el fármaco que se usa en la forma leve más común?
 - Aumenta la producción de plaquetas en la médula | Son los agonistas de trombopoyetina, y su cuenta es normal.
 E Es el trastorno hemorrágico hereditario más frecuente. El factor de von Willebrand protege al factor VIII, por eso puede alargarse el TTPa.
 F msd-vwd
+
+#C hem-e07 | enarm | Anemia por deficiencia de vitamina B12
+V Mujer de 64 años con cansancio, hormigueo en los pies y caídas en la oscuridad. Toma metformina desde hace 12 años. Lengua roja y lisa. No percibe la vibración en los tobillos. Hemoglobina 8.9 g/dL, VCM 118 fL, neutrófilos hipersegmentados.
+Q La vitamina B12 sale en 240 pg/mL (límite bajo). ¿Qué estudio aclara la duda?
++ Ácido metilmalónico | Sube cuando falta la vitamina en el tejido; en la falta de folato es normal.
+- Homocisteína sola | Sube tanto en la falta de B12 como en la de folato.
+- Ferritina | Evalúa hierro, y el volumen corpuscular está alto.
+- Electroforesis de hemoglobina | Busca hemoglobinopatías.
+E Se considera deficiencia por debajo de 180 pg/mL; entre 180 y 350 se confirma con ácido metilmalónico.
+F aafp-b12-2025
+Q ¿Por qué no se debe dar solo ácido fólico?
++ Corrige la anemia, pero el daño neurológico avanza | El folato no repara la mielina; el retraso puede dejar secuelas.
+- Porque baja las plaquetas | No tiene ese efecto.
+- Porque bloquea la absorción de hierro | No es así.
+- Porque causa hemólisis | No la produce.
+E Con síntomas neurológicos se prefiere la vía intramuscular al inicio; sin ellos, la vía oral en dosis alta es igual de útil.
+F aafp-b12-2025
+
+#C hem-e08 | enarm | Linfoma de Hodgkin
+V Mujer de 24 años con un ganglio cervical izquierdo de 4 cm, firme y sin dolor, desde hace 2 meses. Tiene sudores nocturnos, fiebre vespertina y bajó 8 kg. La radiografía muestra el mediastino ensanchado.
+Q ¿Cómo se hace el diagnóstico?
++ Biopsia excisional del ganglio | Se necesita ver la arquitectura y las células de Reed-Sternberg.
+- Aspiración con aguja fina | No es suficiente para clasificarlo.
+- Biopsia de médula ósea | Sirve para etapificar en casos elegidos, no para el diagnóstico inicial.
+- Prueba terapéutica con antibiótico | Retrasa el diagnóstico de un cuadro muy sospechoso.
+E En la forma clásica, las células son CD15 y CD30 positivas.
+F msd-hodgkin
+Q Tiene ganglios en el cuello y el mediastino, ninguno por debajo del diafragma, con los síntomas descritos. ¿En qué etapa está?
++ II B | Dos regiones del mismo lado del diafragma, con fiebre, sudores o pérdida de peso.
+- I A | Sería una sola región y sin síntomas.
+- III B | Tendría ganglios a ambos lados del diafragma.
+- IV A | Tendría un órgano extraganglionar afectado y sin síntomas.
+E Se etapifica con PET-CT. La base del tratamiento es ABVD (doxorrubicina, bleomicina, vinblastina y dacarbazina), con cambios según la etapa. Antes se ofrece preservar la fertilidad.
+F msd-hodgkin
+
+#C hem-m04 | mir | Leucemia mieloide crónica
+V Hombre de 52 años asintomático con esplenomegalia. Leucocitos 118 000/µL con mielocitos, metamielocitos y neutrófilos maduros, basófilos 5 %, blastos 1 %, plaquetas 610 000/µL.
+Q ¿Qué prueba confirma el diagnóstico y define el tratamiento?
++ Detección del gen de fusión BCR::ABL1 | Está en todos los casos; se trata con inhibidores de tirosina cinasa, como imatinib.
+- Mutación JAK2 V617F | Es de la policitemia vera y otras neoplasias mieloproliferativas.
+- Translocación t(15;17) | Define la leucemia promielocítica aguda.
+- Inmunofenotipo CD5 y CD23 | Es de la leucemia linfocítica crónica.
+E La respuesta se sigue midiendo BCR::ABL1 en sangre: 10 % o menos a los 3 meses es el primer objetivo.
+F eln-lmc-2025
+
+#C hem-m05 | mir | Policitemia vera
+V Mujer de 64 años con prurito al salir de la ducha, cefalea y enrojecimiento doloroso de las manos. Bazo palpable. Hemoglobina 18.9 g/dL, hematocrito 57 %, leucocitos 14 000/µL, plaquetas 560 000/µL. Saturación de oxígeno 97 %.
+Q ¿Qué resultado es más probable?
++ Eritropoyetina baja con mutación JAK2 | La médula produce de forma autónoma y frena la eritropoyetina.
+- Eritropoyetina alta con JAK2 negativo | Indica una causa secundaria, como hipoxia o tumor renal.
+- Cromosoma Filadelfia positivo | Corresponde a la leucemia mieloide crónica.
+- Ferritina muy alta | Suele ser baja, por consumo de hierro.
+E Se trata con flebotomías hasta un hematocrito menor de 45 % y ácido acetilsalicílico en dosis baja. A los 60 años o más, o con trombosis previa, se añade un citorreductor.
+F msd-pv
+
+#C hem-m06 | mir | Hemofilia A adquirida
+V Mujer de 73 años sin antecedentes de sangrado, con hematomas extensos en brazos y muslo desde hace 2 semanas. Hemoglobina 7.8 g/dL, plaquetas normales, TP normal, TTPa 92 segundos. Al mezclar con plasma normal e incubar, el TTPa sigue prolongado.
+Q ¿Cuál es la causa?
++ Autoanticuerpo contra el factor VIII | TTPa largo que no corrige con la mezcla, junto con sangrado, indica un inhibidor.
+- Déficit congénito de factor IX | Corregiría con la mezcla y es excepcional en una mujer de esta edad.
+- Anticoagulante lúpico | Tampoco corrige, pero causa trombosis, no sangrado.
+- Déficit de vitamina K | Alarga sobre todo el TP y corrige con la mezcla.
+E El sangrado se controla con factor VII activado, complejo protrombínico activado o factor VIII porcino; el inhibidor se elimina con inmunosupresores. Buscar neoplasia o autoinmunidad.
+F pmc-hemofilia-adq
+
+#C hem-u04 | usmle | Esferocitosis hereditaria
+V Mujer de 19 años con ictericia intermitente y cálculos en la vesícula. A su padre le quitaron el bazo de joven. Bazo palpable. Hemoglobina 10.2 g/dL, reticulocitos 9 %, concentración media de hemoglobina corpuscular 37 g/dL. Coombs directo negativo.
+Q ¿Cuál es el defecto primario?
++ Proteínas que anclan la membrana al citoesqueleto, como ankirina o espectrina | La célula pierde membrana, se vuelve redonda y rígida, y queda atrapada en el bazo.
+- Anticuerpos contra la membrana | El Coombs directo sería positivo.
+- Enzima que mantiene el glutatión reducido | Es el déficit de G6PD, con células mordidas y crisis por oxidantes.
+- Cadena beta de la globina | Causa talasemia o drepanocitosis.
+- Anclaje GPI de proteínas que frenan el complemento | Es la hemoglobinuria paroxística nocturna.
+E Se confirma con unión a eosina-5-maleimida por citometría. La esplenectomía se reserva para casos graves, con vacunas antes.
+F msd-esferocitosis
+
+#C hem-u05 | usmle | Hemofilia A
+V Niño de 18 meses con la rodilla hinchada tras una caída leve. Un tío materno tuvo sangrados desde pequeño. Plaquetas y tiempo de protrombina normales. Tiempo parcial de tromboplastina 85 segundos, que corrige al mezclar con plasma normal.
+Q ¿Qué probabilidad tiene la hermana del niño de ser portadora, si la madre lo es y el padre está sano?
++ 50 % | Se hereda ligada al X: recibe el X normal del padre y uno de los dos de la madre.
+- 0 % | Sería así si la madre no fuera portadora.
+- 25 % | Es la probabilidad de que cualquier embarazo dé un varón afectado.
+- 67 % | Se usa para hermanos sanos en herencia autosómica recesiva.
+- 100 % | Sería así si el padre tuviera la enfermedad.
+E Falta el factor VIII. Se trata con factor VIII recombinante o profilaxis con emicizumab; la desmopresina sirve en formas leves.
+F msd-hemofilia

@@ -2,6 +2,14 @@
 # Para otro semestre: agregarlo aquí y seguir LEEME.md.
 import re
 GUIAS={
+ 's3':{
+  's3/farmacologia/index.html':['farmacologia','anki-farmacologia'],
+  's3/anatomia/index.html':['anatomia','anki-anatomia'],
+  's3/fisiologia-clinica/index.html':['fisiologia-clinica'],
+  's3/microbiologia/index.html':['microbiologia','anki-microbiologia'],
+  's3/simulacion-iii/index.html':['simulacion-iii','anki-simulacion-iii'],
+  's3/propedeutica/index.html':['propedeutica'],
+ },
  's4':{
   's4/apps/hematologia.html':['hematologia','anki-hematologia'],
   's4/apps/farmacologia-ii.html':['farmacologia-ii','anki-farmacologia-ii'],
@@ -20,7 +28,7 @@ GUIAS={
  },
 }
 # guías que no cubren todo lo de su mazo (fármacos o temas sin subtema): el parecido engaña, así que todo se revisa a mano
-ESTRICTAS={'farmacologia-ii','inmunologia','nutricion'}
+ESTRICTAS={'farmacologia-ii','inmunologia','nutricion','farmacologia','anatomia','fisiologia-clinica','microbiologia','simulacion-iii','propedeutica'}
 # guías que repiten los temas de otra con las mismas llaves
 IGUAL={'s5/esofago/index.html':'s5/gastro/index.html','s5/hepatobiliar/index.html':'s5/gastro/index.html'}
 # subtemas que no llevan práctica: casos (regalarían el diagnóstico), autoevaluación, notas

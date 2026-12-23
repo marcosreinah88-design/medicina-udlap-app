@@ -1,7 +1,7 @@
 # Tarjetas y preguntas ligadas a cada subtema
 
 `site/ligas/<sem>.json` dice qué tarjetas y preguntas de Estudio van con cada subtema. Lo usa `site/practica.js`.
-Hecho: **5º** (gastro, esófago, hepatobiliar, cirugía, oftalmo, otorrino, psiquiatría, imagenología) y **4º** (hematología, farmacología II, inmunología, simulación IV, nutrición, cirugía).
+Hecho: **5º** (gastro, esófago, hepatobiliar, cirugía, oftalmo, otorrino, psiquiatría, imagenología), **4º** (hematología, farmacología II, inmunología, simulación IV, nutrición, cirugía) y **3º** (farmacología, anatomía, fisiología clínica, microbiología, simulación III, propedéutica).
 
 ## Agregar otro semestre
 1. `guias.py`: qué grupos de Estudio van con cada guía. `salta()` excluye casos y autoevaluación (regalan el diagnóstico).

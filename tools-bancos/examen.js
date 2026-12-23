@@ -119,6 +119,21 @@
     } catch (e) {}
   }
 
+  /* Preguntas que cambiaron de id: pasa su avance al id nuevo (gana el intento más reciente). */
+  function migrar() {
+    try {
+      var cur = readRec(), hubo = false;
+      ALL.forEach(function (q) {
+        var a = q.ant && cur.r[q.ant], b = cur.r[q.id];
+        if (!a) return;
+        if (!b || (a.u || 0) > (b.u || 0)) cur.r[q.id] = a;
+        delete cur.r[q.ant];
+        hubo = true;
+      });
+      if (hubo) localStorage.setItem(KEY, JSON.stringify(cur));
+    } catch (e) {}
+  }
+
   /* ---------- carga de datos ---------- */
   function useData(d) {
     if (!d || !Array.isArray(d.parciales)) throw new Error("formato");
@@ -134,6 +149,7 @@
       });
       if (!(p.id in UI.parc)) UI.parc[p.id] = true;
     });
+    migrar();
     showHome("", false);
   }
   function fail(msg) {
@@ -399,7 +415,7 @@
 
     var meta = el("div", "bx-meta");
     meta.appendChild(el("span", "bx-num", "Pregunta " + (S.i + 1) + " de " + n));
-    meta.appendChild(el("span", "", q._pn));
+    meta.appendChild(el("span", "", q._pn + (q.num ? " · n.º " + q.num + " del examen" : "")));
     wrap.appendChild(meta);
 
     var card = el("section", "bx-card");

@@ -63,3 +63,8 @@
 ## 23 dic 2026 · Sin la universidad en textos visibles
 - [x] Diccionario inglés, fuentes de guías, avisos al cel, ventana de la Mac y enlace de la clave sin la universidad; `tools-venta/revisar.py` lo vigila en cada PR.
 - [x] También documentación, scripts, copia del artefacto y escudo viejo; `revisar.py` revisa todo el repo.
+
+## 23 dic 2026 · Exámenes de Obstetricia: parciales 2 y 3
+- [x] «Sin identificar» pasa a Parcial 2 con el número real de cada pregunta (55 de 60) y Parcial 3 nuevo (47 de 50). El avance guardado se pasa solo a los ids nuevos (`id_anterior` → `migrar()` en `examen.js`).
+- [x] Guía de Obstetricia: 3 temas al final (Hodge y registro fetal; placentación, amenorrea y adolescente; repaso del tercer parcial). Quedan 25 temas y 173 subtemas.
+- [ ] Faltan en el banco: parcial 2, preguntas 14, 31, 32, 34 y 35; parcial 3, preguntas 13, 30 y 35.

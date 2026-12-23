@@ -63,3 +63,7 @@
 ## 23 dic 2026 · Sin la universidad en textos visibles
 - [x] Diccionario inglés, fuentes de guías, avisos al cel, ventana de la Mac y enlace de la clave sin la universidad; `tools-venta/revisar.py` lo vigila en cada PR.
 - [x] También documentación, scripts, copia del artefacto y escudo viejo; `revisar.py` revisa todo el repo.
+
+## 23 dic 2026 · Verificación médica, parte 1: Cardiología
+- [x] 15 temas, 154 tarjetas y 80 preguntas revisados; 22 puntos corregidos o actualizados, con registro y fuentes en `docs/verificacion-medica.md`.
+- [ ] Siguen las demás materias, una por PR. Obstetricia al final; Nefrología espera a Marcos.

@@ -320,7 +320,8 @@
     return out}
   /*rep2*/ /* grupos que confirmas tú (llave carrera-repetidas-dec): pendientes revisadas y tarjetas nuevas enlazadas */
   const REPK="carrera-repetidas-dec";let repRaw=null,repBase=null,repX=null;
-  function repDec(){try{const v=JSON.parse(localStorage.getItem(REPK)||"null");return v&&v.d&&typeof v.d==="object"?v.d:{}}catch(e){return {}}}
+  /*rep3*/ /* por defecto, las decisiones que vienen en mapa.json ("d", revisión ya hecha); tu decisión en localStorage siempre gana */
+  function repDec(){let d={};try{const v=JSON.parse(localStorage.getItem(REPK)||"null");d=v&&v.d&&typeof v.d==="object"?v.d:{}}catch(e){}return Object.assign({},(REP.d&&REP.d.d)||{},d)}
   function repAll(){let raw=null;try{raw=localStorage.getItem(REPK)}catch(e){}
     if(repX&&raw===repRaw&&repBase===REP.m)return repX;repRaw=raw;repBase=REP.m;
     const g=REP.g.map(x=>x.slice()),m=new Map(REP.m||[]),d=repDec();

@@ -36,7 +36,7 @@
   /*dep1*/ /* depuración de Estudio normal: estudio-depuracion.json retira, corrige y enriquece tarjetas del banco (ids = almacén|llave como en srs.js) */
   function depurar(D){
     const R=new Set(D.r||[]),E=D.e||{},A=D.a||{},h=s=>{let x=5381;for(let i=0;i<s.length;i++)x=(x*33^s.charCodeAt(i))>>>0;return x.toString(36)};
-    const seen=new Map(),keep=[],U=depDec();/*dep2*/
+    const seen=new Map(),keep=[],U=Object.assign({},D.m||{},depDec());/*dep2*//*dep3*/
     for(const c of BANK.c){
       const an=c.src==="anki"&&String(c.gid).startsWith("anki-");
       let id=an?c.gid.slice(5)+"|"+h(c.f+"|"+c.b):"repaso|"+c.id;
@@ -63,7 +63,7 @@
       /* guías que no traen tarjetas (solo preguntas): sus preguntas también sirven como tarjetas */
       const withCards=new Set(BANK.c.map(c=>c.gid));
       BANK.q.filter(q=>!withCards.has(q.gid)).forEach(q=>BANK.c.push({id:"x"+q.id,mat:q.mat,gid:q.gid,t:q.t,f:q.q,b:q.o[q.a]+(q.e?" · "+q.e:""),src:"guia"}));
-      return fetch("estudio-depuracion.json",{cache:"force-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(D=>{if(D)depurar(D);return BANK})});
+      return fetch("estudio-depuracion.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(D=>{if(D)depurar(D);return BANK})});
     return bankP;
   }
   const myCards=()=>list(K.cards).filter(x=>x.f&&x.b);

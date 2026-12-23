@@ -2,6 +2,7 @@
 Uso: python3 tools-depuracion/patch_revision.py [sitio]
 - estudio.js (/*dep2*/): al cargar el banco aplica TUS decisiones (llave carrera-depuracion-dec): «retirar» la quita,
   «aplicar»/«editar» cambian frente/reverso (las de tu Anki conservan su avance con c.k0). Al decidir, el banco se rehace solo.
+- estudio.js (/*dep3*/): las decisiones por defecto de estudio-depuracion.json (clave «m») cuentan como decisión; la tuya gana.
 - sync.js / respaldo.js: carrera-depuracion-dec se junta por decisión (gana la más reciente; deshacer deja s:"x").
 La pantalla de revisión vive en depuracion.js (no la toca este parche)."""
 import sys, os
@@ -29,6 +30,12 @@ if "/*dep2*/" not in s:
             "  function loadBank(){", "estudio.js listener")
     escribir(s, "estudio.js"); print("estudio.js: decisiones de revisión manual")
 else: print("estudio.js ya estaba")
+# dep3: las decisiones que vienen en estudio-depuracion.json (clave «m») son el valor por defecto; la tuya en localStorage gana
+s = leer("estudio.js")
+if "/*dep3*/" not in s:
+    s = sub(s, "U=depDec();/*dep2*/", "U=Object.assign({},D.m||{},depDec());/*dep2*//*dep3*/", "estudio.js dep3")
+    escribir(s, "estudio.js"); print("estudio.js: valores por defecto de la revisión (dep3)")
+else: print("estudio.js dep3 ya estaba")
 
 s = leer("sync.js")
 if "carrera-depuracion-dec" not in s:

@@ -170,3 +170,4 @@ html.dark .cx {
   .cx *, .cx *::before, .cx *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 html.reduce-motion .cx *, html.reduce-motion .cx *::before, html.reduce-motion .cx *::after { transition: none !important; animation: none !important; }
+.cx input[type="checkbox"],.cx input[type="radio"]{flex:none}

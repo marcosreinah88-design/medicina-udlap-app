@@ -1,0 +1,139 @@
+// Banco de Hematología y Oncología. Casos ficticios y originales. Formato en tools-casos-examen/LEEME.md
+@id hematologia
+@n Hematología y Oncología
+
+// ===================== ENARM =====================
+
+#C hem-e01 | enarm | Anemia ferropénica
+V Hombre de 61 años con cansancio y deseo de masticar hielo. Hb 8.9 g/dL, VCM 70 fL, ferritina 8 ng/mL, saturación de transferrina 6 %. Niega sangrado visible. No toma AINE.
+Q Además de dar hierro, ¿qué estudio es indispensable?
++ Endoscopia y colonoscopia | En un hombre adulto la ferropenia se considera pérdida digestiva hasta demostrar lo contrario, incluido el cáncer de colon.
+- Aspirado de médula ósea | La ferritina baja ya confirma la falta de hierro.
+- Electroforesis de hemoglobina | Se pide si se sospecha talasemia, que cursa con ferritina normal o alta.
+- Ninguno, si responde al hierro | La respuesta no excluye un tumor que sangra.
+E Los reticulocitos suben a la semana. Tras normalizar la Hb, se sigue con hierro unos 3 meses para llenar los depósitos.
+F msd-ferropenia, msd-ccr
+Q ¿Qué indicación mejora la absorción y la tolerancia del hierro oral?
++ Una toma al día o en días alternos, lejos de antiácidos y lácteos | Las dosis frecuentes elevan la hepcidina y reducen la absorción de la siguiente toma.
+- Tres tomas al día con leche | El calcio disminuye la absorción y hay más molestias digestivas.
+- Tomarlo con omeprazol | El hierro necesita acidez para absorberse.
+- Suspenderlo si las heces se ponen negras | Es un efecto esperado, sin importancia.
+E Hierro intravenoso: intolerancia, malabsorción, enfermedad inflamatoria intestinal, enfermedad renal o pérdidas mayores que la absorción.
+F msd-ferropenia
+
+#C hem-e02 | enarm | Trombocitopenia inmunitaria en niños
+V Niña de 4 años con petequias y moretones desde ayer. Hace 2 semanas tuvo un cuadro viral. Está activa, sin sangrado de mucosas, adenopatías ni visceromegalias. Plaquetas 14 000/µL, Hb y leucocitos normales. El frotis muestra plaquetas escasas y grandes.
+Q ¿Cuál es la conducta?
++ Observación y evitar traumatismos y AINE | Con sangrado solo en piel, la mayoría se recupera sola en semanas o meses.
+- Transfusión de plaquetas | Se destruyen de inmediato; se reserva para hemorragia que pone en riesgo la vida.
+- Esplenectomía | Se considera en casos crónicos refractarios.
+- Aspirado de médula ósea | No hace falta con cuadro típico; se pide si hay datos atípicos.
+E Se trata (corticoide corto, inmunoglobulina o anti-D) según el sangrado y la calidad de vida, más que por la cifra.
+F msd-pti
+
+#C hem-e03 | enarm | Leucemia linfoblástica aguda
+V Niño de 5 años con palidez, dolor en las piernas que lo despierta, fiebre y moretones desde hace 3 semanas. Tiene adenopatías y hepatoesplenomegalia. Hb 6.8 g/dL, plaquetas 22 000/µL, leucocitos 48 000/µL con 70 % de blastos.
+Q Al iniciar la quimioterapia sube el potasio, el fósforo y el ácido úrico, y baja el calcio. ¿Qué se debió dar para prevenirlo?
++ Hidratación intensa con alopurinol o rasburicasa | Previenen el síndrome de lisis tumoral, frecuente en leucemias con muchas células.
+- Restricción hídrica con furosemida | Favorece la precipitación de urato y fosfato en el túbulo.
+- Calcio intravenoso de rutina | Si no hay síntomas, puede precipitar con el fosfato.
+- Vitamina K | No tiene relación con este síndrome.
+E Rasburicasa contraindicada en deficiencia de glucosa-6-fosfato deshidrogenasa. Buen pronóstico: edad de 1 a 10 años, menos de 50 000 leucocitos y t(12;21).
+F msd-lla, msd-quimio
+
+#C hem-e04 | enarm | Neutropenia febril
+V Mujer de 49 años, 9 días después de quimioterapia por cáncer de mama, con T 38.6 °C. TA 98/60 mmHg. Neutrófilos 200/µL. El catéter no tiene datos de infección y la radiografía de tórax es normal.
+Q ¿Cuál es el tratamiento inicial?
++ Cefepima o piperacilina con tazobactam en la primera hora, tras tomar cultivos | Se necesita un betalactámico activo contra Pseudomonas de inmediato.
+- Ciprofloxacino con amoxicilina y clavulanato en casa | Es para pacientes de bajo riesgo, estables; ella tiene presión limítrofe.
+- Vancomicina sola | No cubre gramnegativos; se agrega si hay infección de piel, de catéter, neumonía o inestabilidad.
+- Esperar los cultivos | La infección puede matar en horas.
+E Si la fiebre sigue de 4 a 7 días: buscar hongo y agregar antimicótico. No se hacen tactos rectales.
+F sp-nf, idsa-nf
+
+#C hem-e05 | enarm | Mieloma múltiple
+V Hombre de 68 años con dolor lumbar de 4 meses. Hb 9.1 g/dL, creatinina 2.3 mg/dL, calcio 12.1 mg/dL, proteínas totales 10.8 g/dL. La radiografía muestra fracturas por aplastamiento y lesiones en sacabocado en el cráneo.
+Q ¿Qué estudios confirman el diagnóstico?
++ Electroforesis con inmunofijación, cadenas ligeras libres y médula ósea | Demuestran la proteína monoclonal y 10 % o más de células plasmáticas.
+- Gammagrafía ósea | Detecta poco estas lesiones, porque son líticas puras.
+- Antígeno prostático | El cáncer de próstata da lesiones blásticas y no eleva las proteínas.
+- Biopsia renal como primer estudio | No hace falta al inicio y no confirma el origen.
+E CRAB: calcio, riñón (renal), anemia, hueso (bone). Se evitan AINE y contraste. La tira reactiva detecta mal las cadenas ligeras.
+F msd-mieloma
+
+#C hem-e06 | enarm | Reacción hemolítica aguda por transfusión | en
+V A 54-year-old man is receiving packed red blood cells after surgery. Ten minutes after the start he develops chills, flank pain, and a feeling of doom. Temperature rises from 36.7 to 38.9 °C, blood pressure falls to 84/50 mmHg, and his urine is dark red.
+Q What is the first action?
++ Stop the transfusion and keep the line open with saline | Severity depends on the volume infused, so stopping it comes before anything else.
+- Slow the transfusion and give acetaminophen | That could be fatal; a simple febrile reaction does not cause hypotension or dark urine.
+- Give furosemide and continue | It is used for circulatory overload, which causes hypertension and dyspnea.
+- Give epinephrine and restart at a lower rate | Anaphylaxis shows wheezing, hives or angioedema, and the unit is never restarted.
+E Next: check patient and unit identity, repeat crossmatch, direct Coombs, hemolysis and clotting tests. The usual cause is a clerical ABO error.
+F msd-transfusion
+
+// ===================== MIR =====================
+
+#C hem-m01 | mir | Púrpura trombocitopénica trombótica
+V Mujer de 37 años con petequias, cefalea y confusión fluctuante. Hb 8.1 g/dL, plaquetas 11 000/µL, creatinina 1.2 mg/dL, LDH 1 400 U/L, Coombs directo negativo, tiempos de coagulación normales. El frotis muestra abundantes esquistocitos.
+Q ¿Cuál es la actitud inmediata?
++ Recambio plasmático urgente con corticoides, tras extraer muestra para ADAMTS13 | Sin tratamiento la mortalidad ronda el 90 %; no se espera el resultado.
+- Transfundir plaquetas | Se evitan salvo hemorragia grave, por el riesgo de más trombosis.
+- Esperar la actividad de ADAMTS13 | El resultado confirma, pero puede tardar días.
+- Heparina a dosis plena | Los tiempos normales descartan coagulación intravascular, y no está indicada.
+E Se añaden caplacizumab y rituximab. Anemia microangiopática más trombocitopenia sin otra causa: tratar como PTT.
+F isth-ptt, msd-ptt
+
+#C hem-m02 | mir | Leucemia promielocítica aguda
+V Varón de 39 años con epistaxis y hematomas. Leucocitos 1 900/µL con blastos con múltiples bastones de Auer, plaquetas 15 000/µL, fibrinógeno 70 mg/dL, dímero D muy alto.
+Q ¿Qué fármaco debe iniciarse ya, ante la sola sospecha?
++ Ácido todo-trans-retinoico | Hace madurar a los promielocitos y corrige la coagulopatía, que es la principal causa de muerte temprana.
+- Imatinib | Es para la leucemia mieloide crónica con BCR::ABL1.
+- Rituximab | Es para neoplasias de células B.
+- Hidroxiurea como único tratamiento | Solo reduce el recuento y no trata la coagulopatía.
+E t(15;17), PML::RARA. Con trióxido de arsénico se cura la gran mayoría. Vigilar el síndrome de diferenciación: fiebre, disnea e infiltrados; se trata con dexametasona.
+F msd-lma
+
+#C hem-m03 | mir | Trombocitopenia inducida por heparina
+V Mujer de 66 años, en el séptimo día de heparina no fraccionada tras una artroplastia. Las plaquetas pasaron de 260 000 a 88 000/µL y la pierna izquierda está hinchada. La ecografía confirma trombosis venosa profunda.
+Q ¿Cuál es la conducta?
++ Suspender toda heparina e iniciar argatrobán u otro anticoagulante no heparínico | Los anticuerpos contra el factor plaquetario 4 activan las plaquetas y causan trombosis.
+- Cambiar a enoxaparina | Tiene reacción cruzada con esos anticuerpos.
+- Transfundir plaquetas y seguir con heparina | Alimenta la trombosis.
+- Iniciar warfarina sola | Al bajar la proteína C puede causar gangrena de la extremidad.
+E Escala 4T: magnitud de la caída, tiempo (días 5 a 10), trombosis y otras causas.
+F msd-tih
+
+// ===================== USMLE =====================
+
+#C hem-u01 | usmle | Crisis hemolítica por deficiencia de G6PD
+V Hombre de 25 años de ascendencia africana que, 3 días después de tomar trimetoprima con sulfametoxazol, presenta ictericia y orina oscura. Hb 8.4 g/dL (antes 14), reticulocitos altos, Coombs negativo. El frotis muestra células «mordidas» y cuerpos de Heinz.
+Q ¿Qué molécula no puede regenerar el eritrocito?
++ NADPH | Sin él no se recicla el glutatión reducido, y la hemoglobina oxidada precipita en cuerpos de Heinz.
+- ATP | Es lo que falta en la deficiencia de piruvato cinasa.
+- 2,3-bisfosfoglicerato | Regula la afinidad por el oxígeno, no el daño oxidativo.
+- NADH | Se produce en la glucólisis y mantiene reducido el hierro de la hemoglobina.
+- Acetil-CoA | No se forma en el eritrocito, que carece de mitocondrias.
+E La actividad enzimática puede salir normal durante la crisis, porque ya se destruyeron las células viejas: repetir a los 3 meses. Desencadenan sulfas, dapsona, primaquina, rasburicasa y habas.
+F msd-g6pd
+
+#C hem-u02 | usmle | Síndrome torácico agudo en enfermedad de células falciformes
+V Mujer de 19 años con enfermedad de células falciformes, hospitalizada por dolor óseo. Al segundo día presenta fiebre, dolor torácico, SatO2 87 % y un infiltrado nuevo en la radiografía. Hb 6.4 g/dL (basal 8.2).
+Q Además de oxígeno, analgesia y antibiótico, ¿qué tratamiento está indicado?
++ Transfusión, simple o de recambio | Reduce la proporción de hemoglobina S y mejora la oxigenación en este síndrome.
+- Diurético intravenoso intenso | La deshidratación favorece la falciformación.
+- Trombólisis | No hay datos de embolia masiva.
+- Hidroxiurea como tratamiento agudo | Previene crisis a largo plazo porque aumenta la hemoglobina F, pero tarda meses.
+- Esplenectomía | A esa edad suele haber ya asplenia funcional.
+E Es la primera causa de muerte en adultos con esta enfermedad. Espirometría incentiva para prevenirlo. No pasar de 10 a 11 g/dL de Hb, por la viscosidad.
+F msd-falciforme
+
+#C hem-u03 | usmle | Enfermedad de von Willebrand
+V Mujer de 17 años con menstruaciones abundantes desde la menarca y sangrado prolongado tras una extracción dental. Su madre tiene el mismo problema. Plaquetas 240 000/µL, TP normal, TTPa ligeramente prolongado.
+Q ¿Cómo actúa el fármaco que se usa en la forma leve más común?
++ Libera factor de von Willebrand y factor VIII del endotelio | Es la desmopresina, útil en el tipo 1, que es una deficiencia parcial.
+- Sustituye la vitamina K para carboxilar factores | Corrige el déficit de los factores II, VII, IX y X.
+- Bloquea el receptor P2Y12 | Es un antiagregante y aumentaría el sangrado.
+- Inhibe la trombina de forma directa | Es un anticoagulante, como el dabigatrán.
+- Aumenta la producción de plaquetas en la médula | Son los agonistas de trombopoyetina, y su cuenta es normal.
+E Es el trastorno hemorrágico hereditario más frecuente. El factor de von Willebrand protege al factor VIII, por eso puede alargarse el TTPa.
+F msd-vwd

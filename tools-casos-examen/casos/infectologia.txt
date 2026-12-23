@@ -1,0 +1,180 @@
+// Banco de Infectología. Casos ficticios y originales. Formato en tools-casos-examen/LEEME.md
+@id infectologia
+@n Infectología
+
+// ===================== ENARM =====================
+
+#C inf-e01 | enarm | Dengue con signos de alarma
+V Mujer de 27 años, residente de una zona costera, en el quinto día de fiebre, cefalea retroocular y mialgias. La fiebre cedió hoy, pero tiene dolor abdominal intenso y continuo y ha vomitado 4 veces en la última hora. TA 108/74 mmHg, FC 98 lpm, llenado capilar de 2 segundos. Hematocrito 46 % (ayer 40 %), plaquetas 62 000/µL.
+Q ¿Cómo se clasifica y cuál es el manejo inicial?
++ Dengue con signos de alarma; hospitalizar y dar cristaloide 10 mL/kg en la primera hora, con reevaluación | El dolor abdominal continuo, el vómito persistente y el hematocrito en ascenso son signos de alarma; todavía no hay choque.
+- Dengue sin signos de alarma; manejo en casa con vida suero oral | Tiene al menos tres signos de alarma; en casa puede pasar a choque.
+- Dengue grave; cristaloide 20 mL/kg en 15 minutos | Esa carga es para el choque, y ella conserva presión, pulso y llenado capilar.
+- Dengue con signos de alarma; transfundir plaquetas | No se transfunden plaquetas de forma profiláctica.
+E La fase crítica empieza cuando baja la fiebre (días 3 a 7). Ese es el momento de mayor vigilancia, no el de dar de alta.
+F cdc-dengue-es
+Q ¿Qué analgésico y antipirético se puede usar?
++ Paracetamol | Es el único recomendado en dengue; se respeta la dosis máxima diaria.
+- Ibuprofeno | Aumenta el riesgo de sangrado y de daño renal.
+- Ácido acetilsalicílico | Inhibe la función plaquetaria y favorece el sangrado.
+- Metamizol con dexametasona | El corticoide no aporta beneficio en dengue.
+E Prueba según el día: NS1 o PCR en los primeros días; IgM a partir del quinto o sexto.
+F cdc-dengue-es
+
+#C inf-e02 | enarm | Tuberculosis pulmonar
+V Hombre de 38 años con tos con flemas de 6 semanas, fiebre vespertina, sudoración nocturna y pérdida de 7 kg. La radiografía muestra infiltrado con cavidad en el lóbulo superior derecho. La baciloscopia es positiva. Nunca ha recibido tratamiento y la prueba molecular no detecta resistencia a rifampicina.
+Q ¿Cuál es el esquema de tratamiento primario?
++ Isoniacida, rifampicina, pirazinamida y etambutol 2 meses, seguidos de isoniacida y rifampicina 4 meses | Es el esquema estándar para tuberculosis sensible sin tratamiento previo.
+- Isoniacida sola por 9 meses | Es un esquema de infección latente; en enfermedad activa seleccionaría resistencia.
+- Rifampicina e isoniacida por 3 meses | También es para infección latente y sería insuficiente.
+- Levofloxacino, linezolid y bedaquilina | Se reservan para tuberculosis resistente.
+E Efectos adversos: isoniacida, neuropatía (se previene con piridoxina); etambutol, neuritis óptica; pirazinamida, hiperuricemia; rifampicina, orina naranja e inducción enzimática.
+F nom-006-tb
+Q Vive con su hijo de 3 años, asintomático. ¿Qué se hace con el niño?
++ Buscar tuberculosis activa y, si se descarta, dar tratamiento preventivo | Los menores de 5 años en contacto tienen alto riesgo de formas graves, incluso con vacuna BCG.
+- Vigilar y tratar solo si aparece tos | A esa edad puede progresar a meningitis o enfermedad miliar en semanas.
+- Repetir la vacuna BCG | No protege después de la exposición ni está indicada la revacunación.
+- Iniciar los cuatro antifímicos sin estudiarlo | Ese esquema es para enfermedad activa demostrada o muy probable.
+E El caso se notifica y se estudian los contactos. A todo paciente con tuberculosis se le ofrece prueba de VIH y se le mide la glucosa.
+F nom-006-tb
+
+#C inf-e03 | enarm | Brucelosis
+V Hombre de 42 años que elabora queso con leche de cabra sin pasteurizar. Lleva 5 semanas con fiebre que sube por la tarde, sudor de olor fuerte, dolor lumbar y cansancio. Hay esplenomegalia leve y dolor en la articulación sacroiliaca. Leucocitos 4 200/µL.
+Q ¿Qué tratamiento es el adecuado?
++ Doxiciclina 6 semanas con un aminoglucósido o rifampicina | La bacteria vive dentro de las células: se requieren dos fármacos y curso largo para evitar recaídas.
+- Doxiciclina sola 7 días | La monoterapia corta tiene muchas recaídas.
+- Ceftriaxona en dosis única | No penetra bien en la célula ni dura lo suficiente.
+- Penicilina benzatínica semanal por 3 semanas | Es el esquema de la sífilis latente tardía.
+E El diagnóstico se confirma con hemocultivo o serología (rosa de Bengala y luego aglutinación). Hay que avisar al laboratorio: es un riesgo para su personal.
+F msd-brucelosis
+
+#C inf-e04 | enarm | Fiebre tifoidea
+V Mujer de 19 años con fiebre que ha ido subiendo durante 9 días, cefalea, estreñimiento y dolor abdominal. T 39.6 °C con FC 78 lpm. Tiene hepatoesplenomegalia leve y máculas rosadas en el tronco. Leucocitos 3 900/µL. Regresó hace 3 semanas de una comunidad sin agua potable.
+Q ¿Qué cultivo tiene la mayor sensibilidad para confirmar el diagnóstico?
++ Mielocultivo | La médula ósea conserva la bacteria incluso con antibiótico previo; en la práctica se empieza con hemocultivo.
+- Coprocultivo en la primera semana | Suele hacerse positivo después, a partir de la tercera semana.
+- Urocultivo | Tiene baja sensibilidad.
+- Exudado faríngeo | No tiene utilidad en este cuadro.
+E Hemocultivo: más útil en la primera semana. La reacción de Widal tiene falsos positivos y falsos negativos; no confirma por sí sola.
+F msd-tifoidea
+Q En la tercera semana presenta dolor abdominal súbito con rigidez y aire libre bajo el diafragma. ¿Qué explica la complicación?
++ Necrosis de las placas de Peyer del íleon terminal | La hiperplasia y necrosis del tejido linfoide ileal causan perforación o hemorragia, casi siempre en la tercera semana.
+- Trombosis de la arteria mesentérica superior | Ocurre en pacientes con fibrilación auricular o aterosclerosis.
+- Úlcera duodenal por hipersecreción ácida | No guarda relación con la infección.
+- Megacolon tóxico por toxina | Es una complicación de C. difficile o de la colitis ulcerosa.
+E Perforación tifoídica: cirugía y ampliar el antibiótico para cubrir flora intestinal.
+F msd-tifoidea
+
+#C inf-e05 | enarm | Neumonía por Pneumocystis jirovecii en VIH
+V Hombre de 33 años con disnea progresiva de 3 semanas, tos seca y fiebre. Tiene candidosis oral. SatO2 86 % al aire ambiente, PaO2 58 mmHg. La radiografía muestra infiltrado intersticial bilateral difuso y la DHL está elevada. La prueba de VIH es positiva y tiene 74 linfocitos CD4/µL.
+Q ¿Cuál es el tratamiento?
++ Trimetoprima con sulfametoxazol 21 días y prednisona | Es la primera línea; con PaO2 menor de 70 mmHg se agrega corticoide porque reduce la mortalidad.
+- Trimetoprima con sulfametoxazol sin corticoide | La hipoxemia obliga a agregar corticoide en las primeras 72 horas.
+- Ceftriaxona con azitromicina | Trata la neumonía bacteriana, no este agente.
+- Fluconazol en dosis alta | El agente es un hongo sin ergosterol en su membrana, por lo que los azoles no sirven.
+E Profilaxis con CD4 menor de 200/µL. El antirretroviral se inicia en las primeras 2 semanas de tratar la infección.
+F msd-pjp, msd-vih
+
+#C inf-e06 | enarm | Sífilis
+V Hombre de 26 años con exantema no pruriginoso en tronco, palmas y plantas, adenopatías y malestar. Hace 2 meses tuvo una úlcera indolora en el pene que sanó sola. VDRL 1:64 y prueba treponémica positiva. No tiene síntomas neurológicos ni alergias. Prueba de VIH negativa.
+Q ¿Cuál es el tratamiento?
++ Penicilina benzatínica 2.4 millones de UI intramuscular, dosis única | Cubre sífilis primaria, secundaria y latente temprana.
+- Penicilina benzatínica 2.4 millones de UI semanal por 3 dosis | Es para sífilis latente tardía o de duración desconocida.
+- Penicilina cristalina intravenosa 10 a 14 días | Es para neurosífilis, sífilis ocular u ótica.
+- Azitromicina 1 g en dosis única | No se recomienda por la resistencia del treponema.
+E A las pocas horas puede haber fiebre y cefalea (reacción de Jarisch-Herxheimer): no es alergia. La respuesta se mide con la caída de 4 veces del VDRL.
+F cdc-its-aafp
+
+#C inf-e07 | enarm | Exposición al virus de la rabia
+V Niño de 7 años mordido en la mano por un perro callejero que huyó. La herida es profunda y sangró. Nunca ha recibido vacuna antirrábica. Llega una hora después.
+Q Además de lavar la herida con agua y jabón, ¿qué procede?
++ Inmunoglobulina infiltrada en la herida y vacuna antirrábica desde hoy | Es una exposición grave (categoría III) por un animal que no se puede observar.
+- Solo vacuna antirrábica | En la exposición grave sin vacunación previa falta la protección inmediata de la inmunoglobulina.
+- Observación 10 días antes de decidir | Solo se puede esperar si el animal está sano, localizado y en observación, según el riesgo.
+- Suturar de inmediato y dar antibiótico | El cierre primario favorece la infección y la inoculación; si es necesario, se hace después de infiltrar.
+E Vacuna intramuscular los días 0, 3, 7 y 14. Inmunoglobulina humana: máximo 20 UI/kg, toda la posible en la herida, y a más tardar el día 7.
+F ops-rabia-2025
+
+#C inf-e08 | enarm | Choque séptico de foco urinario | en
+V A 68-year-old woman is brought to the emergency department with fever, flank pain and confusion. Blood pressure is 82/46 mmHg (mean 58), heart rate 122/min, respiratory rate 26/min, SpO2 94%. Lactate is 4.8 mmol/L. She weighs 60 kg. Urinalysis shows pyuria and nitrites.
+Q What is the best initial management?
++ Obtain cultures, start broad-spectrum antibiotics, and give balanced crystalloids toward 30 mL/kg over 3 hours | In septic shock, antibiotics are given immediately; about 1,800 mL is the suggested initial volume for her.
+- Wait for the urine culture before starting antibiotics | Each hour of delay in shock raises mortality.
+- Give hydrocortisone before fluids or vasopressors | Steroids are considered when shock needs ongoing vasopressor support.
+- Order an abdominal CT before any treatment | Imaging to find an obstructed kidney matters, but it must not delay resuscitation.
+E Use balanced crystalloids rather than 0.9% saline when possible, and reassess often. An infected obstructed kidney must be drained urgently.
+F ssc-2026, ssc-2026-epo
+Q After fluids, her mean arterial pressure is still 54 mmHg. What is the first-line vasopressor and the usual target?
++ Norepinephrine, with a mean pressure around 65 mmHg | It is the first choice; in patients aged 65 or older, 60 to 65 mmHg is an accepted starting range.
+- Dopamine, with a mean pressure of 65 mmHg | It causes more arrhythmias than norepinephrine.
+- Phenylephrine, with a mean pressure of 85 mmHg | It is not first line, and higher routine targets do not improve survival.
+- Vasopressin alone, with a mean pressure of 75 mmHg | It is added to norepinephrine, not used as the first single agent.
+E Vasopressors can be started through a good peripheral line; do not wait for a central catheter.
+F ssc-2026, ssc-2026-epo
+
+// ===================== MIR =====================
+
+#C inf-m01 | mir | Mononucleosis infecciosa
+V Mujer de 18 años con fiebre, odinofagia intensa y astenia de 10 días. Presenta amígdalas con exudado, adenopatías cervicales posteriores y esplenomegalia. Le dieron amoxicilina y al segundo día apareció un exantema maculopapular generalizado. Linfocitos 62 %, muchos atípicos. AST y ALT ligeramente elevadas.
+Q ¿Qué recomendación es correcta?
++ Evitar deportes de contacto al menos 3 a 4 semanas por el riesgo de rotura esplénica | La esplenomegalia hace al bazo vulnerable, sobre todo en las primeras semanas.
+- Registrarla como alérgica a penicilinas de por vida | El exantema se debe a la interacción con la infección y no suele indicar alergia verdadera.
+- Tratar con aciclovir para acortar el cuadro | No modifica la evolución clínica en personas sanas.
+- Dar corticoides de forma sistemática | Se reservan para compromiso de la vía aérea u otras complicaciones graves.
+E El anticuerpo heterófilo puede ser negativo la primera semana. Si es negativo con cuadro similar: citomegalovirus, toxoplasma o VIH agudo.
+F msd-mono
+
+#C inf-m02 | mir | Tétanos
+V Varón de 61 años, sin vacunas documentadas, que se clavó una astilla en el jardín hace 9 días. Presenta dificultad para abrir la boca, rigidez de nuca y espasmos dolorosos con el ruido. Está consciente y afebril.
+Q ¿Cuál es el mecanismo de la toxina?
++ Bloquea la liberación de glicina y GABA en las interneuronas inhibidoras | Sin inhibición, las motoneuronas se activan en exceso y aparecen rigidez y espasmos.
+- Bloquea la liberación de acetilcolina en la placa motora | Es la toxina botulínica, que causa parálisis flácida.
+- Aumenta el AMP cíclico intestinal | Es la toxina del cólera, con diarrea acuosa.
+- Actúa como superantígeno sobre los linfocitos T | Es el mecanismo del síndrome de choque tóxico.
+E Tratamiento: inmunoglobulina antitetánica, desbridamiento, metronidazol, benzodiacepinas y soporte. La enfermedad no deja inmunidad, así que también se vacuna.
+F msd-tetanos
+
+#C inf-m03 | mir | Enfermedad de Chagas crónica
+V Mujer de 49 años, nacida en una zona rural de Bolivia y residente en España desde hace 15 años. Consulta por palpitaciones. El ECG muestra bloqueo de rama derecha con hemibloqueo anterior izquierdo, y el ecocardiograma un aneurisma apical del ventrículo izquierdo.
+Q ¿Cómo se confirma la sospecha etiológica?
++ Dos pruebas serológicas con técnicas distintas para Trypanosoma cruzi | En la fase crónica hay muy pocos parásitos en sangre y el diagnóstico es serológico.
+- Gota gruesa | Es útil en la fase aguda, cuando hay parasitemia.
+- Coronariografía | Puede hacer falta para otros diagnósticos, pero no confirma la infección.
+- Biopsia endomiocárdica sistemática | Es invasiva y no se necesita con serología concordante.
+E Tratamiento con benznidazol en fase aguda, congénita, reactivación y en mujeres en edad fértil. En la cardiopatía avanzada no cambia la evolución.
+F msd-chagas
+
+// ===================== USMLE =====================
+
+#C inf-u01 | usmle | Uretritis gonocócica e infección por clamidia
+V Hombre de 23 años con secreción uretral purulenta y ardor al orinar desde hace 3 días. El Gram muestra diplococos gramnegativos dentro de neutrófilos. No se dispone hoy de prueba para Chlamydia. Pesa 78 kg y no tiene alergias.
+Q ¿Cuál es el tratamiento más adecuado?
++ Ceftriaxona 500 mg intramuscular en dosis única y doxiciclina 100 mg cada 12 horas por 7 días | Se cubre la gonorrea y, como no se ha descartado, también la clamidia.
+- Ceftriaxona 500 mg intramuscular sola | Sería suficiente si se hubiera descartado clamidia.
+- Azitromicina 1 g oral sola | No trata de forma confiable la gonorrea por resistencia.
+- Ciprofloxacino 500 mg oral en dosis única | Hay resistencia extendida y ya no se recomienda.
+- Penicilina benzatínica intramuscular | Trata la sífilis, no la gonorrea.
+E Hay que tratar a las parejas de los últimos 60 días, ofrecer prueba de VIH y sífilis, y repetir la prueba a los 3 meses.
+F cdc-its-aafp
+
+#C inf-u02 | usmle | Meningitis criptocócica
+V Hombre de 40 años con VIH sin tratamiento y 32 linfocitos CD4/µL. Tiene cefalea progresiva de 3 semanas, fiebre y visión doble. La presión de apertura del líquido cefalorraquídeo es de 38 cmH2O y se ven levaduras encapsuladas con tinta china.
+Q ¿Qué característica del microorganismo inhibe la fagocitosis?
++ Cápsula de polisacárido | La cápsula de glucuronoxilomanano evita la fagocitosis y es el antígeno que se detecta en sangre y líquido cefalorraquídeo.
+- Dimorfismo térmico | Es propio de Histoplasma, Coccidioides y otros; Cryptococcus es levadura a cualquier temperatura.
+- Producción de esférulas con endosporas | Es característica de Coccidioides.
+- Hifas tabicadas con ramificación en ángulo agudo | Corresponden a Aspergillus.
+- Proteína M en la pared | Es un factor de virulencia de Streptococcus pyogenes.
+E Inducción con anfotericina B y flucitosina, luego fluconazol. La presión alta se trata con punciones repetidas. El antirretroviral se retrasa 4 a 6 semanas.
+F msd-vih, msd-cripto
+
+#C inf-u03 | usmle | Neurocisticercosis
+V Mujer de 35 años que creció en una zona rural de México, con una primera crisis convulsiva. La resonancia muestra dos quistes corticales con un punto excéntrico en su interior y edema alrededor de uno. No hay hipertensión intracraneal.
+Q ¿Cómo se adquirió la lesión cerebral?
++ Ingestión de huevos de Taenia solium por contaminación fecal | Los huevos liberan oncosferas que cruzan el intestino y forman cisticercos en los tejidos.
+- Consumo de carne de cerdo mal cocida con cisticercos | Así se adquiere la teniasis intestinal, no la cisticercosis directa.
+- Picadura de un triatomino | Transmite Trypanosoma cruzi.
+- Contacto con heces de gato | Transmite Toxoplasma, que da lesiones con realce en anillo en pacientes inmunodeprimidos.
+- Inhalación de esporas del suelo | Es la vía de los hongos endémicos.
+E Primero se controla la crisis con antiepiléptico; después, corticoide y luego albendazol (con praziquantel si hay más de 2 quistes viables). Antes del antiparasitario se hace un examen de fondo de ojo.
+F msd-cisticercosis

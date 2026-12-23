@@ -1,0 +1,173 @@
+// Banco de Ginecología y Obstetricia. Casos ficticios y originales. Formato en tools-casos-examen/LEEME.md
+@id ginecologia-obstetricia
+@n Ginecología y Obstetricia
+
+// ===================== ENARM =====================
+
+#C gin-e01 | enarm | Preeclampsia con datos de severidad
+V Primigesta de 19 años, 35 semanas, con cefalea intensa y fosfenos. TA 168/114 mmHg confirmada a los 15 minutos. Proteinuria 2+, plaquetas 92 000/µL, AST 88 U/L, creatinina 0.9 mg/dL. Feto con frecuencia cardiaca normal.
+Q ¿Cuál es el manejo inmediato?
++ Sulfato de magnesio y labetalol, hidralazina o nifedipino oral de acción corta | El magnesio previene la eclampsia, y la presión de 160/110 mmHg o más se trata en los primeros 30 a 60 minutos.
+- Reposo y repetir los estudios en una semana | Tiene varios datos de severidad y riesgo de eclampsia.
+- Enalapril intravenoso | Los IECA causan daño renal fetal.
+- Diazepam para prevenir convulsiones | Es inferior al magnesio.
+E Toxicidad del magnesio: primero se pierde el reflejo rotuliano, luego viene la depresión respiratoria. Antídoto: gluconato de calcio.
+F aafp-hta-emb-2024
+Q Ya estabilizada, ¿cuál es la conducta obstétrica?
++ Interrumpir el embarazo sin esperar a la semana 37 | Con datos de severidad se termina el embarazo desde las 34 semanas; la vía depende de las condiciones obstétricas.
+- Manejo expectante hasta las 37 semanas | Es para preeclampsia sin datos de severidad.
+- Cesárea obligatoria | La preeclampsia no es indicación de cesárea por sí sola.
+- Corticoide y esperar 48 horas en todos los casos | No se retrasa el nacimiento a esta edad gestacional con enfermedad grave.
+E Prevención en embarazos de riesgo: ácido acetilsalicílico en dosis baja desde las 12 a 16 semanas.
+F aafp-hta-emb-2024
+
+#C gin-e02 | enarm | Hemorragia posparto por atonía uterina
+V Mujer de 32 años, multípara, con sangrado abundante 15 minutos después de un parto de un bebé de 4 200 g. La bolsa graduada marca 700 mL. FC 116 lpm, TA 94/60 mmHg. El útero está blando y por arriba del ombligo; la placenta salió completa.
+Q ¿Cuál es la primera respuesta?
++ Aplicar en conjunto masaje uterino, oxitocina, ácido tranexámico, líquidos y revisión del canal de parto | El paquete completo se da de inmediato, no paso a paso; así se redujo la hemorragia grave.
+- Dar oxitocina y esperar 30 minutos antes de otra medida | El retraso aumenta la hemorragia y la mortalidad.
+- Histerectomía inmediata | Es el último recurso si fallan las medidas previas.
+- Legrado uterino | La placenta salió completa y el útero está atónico.
+E La guía de la OMS, FIGO e ICM de 2025 pide actuar con 500 mL, o con 300 mL si hay signos vitales anormales. Tranexámico: 1 g intravenoso en las primeras 3 horas.
+F oms-hpp-2025
+Q El sangrado continúa. Se piensa en ergonovina y en carboprost. ¿Cuál es una contraindicación de la ergonovina?
++ Hipertensión arterial | Causa vasoconstricción intensa y puede provocar una crisis hipertensiva o un evento cerebral.
+- Asma | Es la contraindicación del carboprost, que causa broncoespasmo.
+- Alergia a la penicilina | No tiene relación.
+- Multiparidad | No contraindica su uso.
+E Las 4 T: tono, trauma, tejido y trombina. El tono es la causa más frecuente.
+F oms-hpp-2025, msd-parto
+
+#C gin-e03 | enarm | Desprendimiento prematuro de placenta
+V Mujer de 29 años, 34 semanas, con hipertensión crónica y tabaquismo. Tiene dolor abdominal súbito y sangrado oscuro escaso. El útero está duro y muy doloroso. TA 88/54 mmHg, FC 128 lpm. La frecuencia cardiaca fetal es de 90 lpm.
+Q ¿Cuál es la conducta?
++ Reanimar a la madre y hacer cesárea urgente | Hay inestabilidad materna y sufrimiento fetal; el sangrado visible no refleja la pérdida real.
+- Ultrasonido y esperar el resultado | El diagnóstico es clínico, y un ultrasonido normal no lo descarta.
+- Tocolíticos y corticoide | Están contraindicados con este compromiso.
+- Tacto vaginal repetido y conducción del parto | El nacimiento no es inminente y el feto está grave.
+E Dolor, útero duro y sangrado oscuro: desprendimiento. Sangrado rojo sin dolor: placenta previa. Vigilar fibrinógeno por riesgo de coagulación intravascular.
+F msd-dppni
+
+#C gin-e04 | enarm | Placenta previa
+V Mujer de 33 años con dos cesáreas previas, 31 semanas, con sangrado rojo brillante indoloro que ya cedió. TA 116/72 mmHg, útero blando, feto con buen trazo.
+Q ¿Qué se debe evitar hasta conocer la localización de la placenta?
++ Tacto vaginal | Puede desencadenar una hemorragia masiva si la placenta cubre el orificio.
+- Ultrasonido transvaginal | Es seguro y es el mejor método para el diagnóstico.
+- Monitoreo fetal | Es parte de la valoración.
+- Tipo de sangre y pruebas cruzadas | Hay que tenerlas listas.
+E Placenta previa más cesárea previa: buscar acretismo. Con acretismo se planea cesárea con histerectomía entre las 34 y 35 semanas 6 días.
+F msd-previa
+
+#C gin-e05 | enarm | Embarazo ectópico
+V Mujer de 26 años con 7 semanas de amenorrea, dolor pélvico izquierdo leve y manchado. Está estable. hCG 3 200 mUI/mL. El ultrasonido transvaginal muestra útero vacío y una masa anexial de 2.4 cm, sin actividad cardiaca ni líquido libre. Función hepática, renal y hemograma normales. Puede acudir a sus citas.
+Q ¿Cuál es el tratamiento más adecuado?
++ Metotrexato intramuscular con control de hCG los días 4 y 7 | Cumple los criterios: estable, masa pequeña, sin latido, hCG menor de 5 000 y buen seguimiento.
+- Salpingectomía de urgencia | Es para ruptura, inestabilidad o contraindicación del metotrexato.
+- Repetir la hCG en 2 semanas | Hay una masa anexial compatible y riesgo de ruptura.
+- Misoprostol vaginal | Actúa en el útero; el embarazo está fuera.
+E Si la hCG no baja al menos 15 % entre los días 4 y 7: segunda dosis o cirugía. Rh negativo: inmunoglobulina anti-D.
+F msd-ectopico
+
+#C gin-e06 | enarm | Diabetes gestacional
+V Mujer de 30 años, 26 semanas, IMC 31. Curva de tolerancia con 75 g: ayuno 96 mg/dL, 1 hora 172 mg/dL, 2 horas 148 mg/dL. En la primera consulta su glucosa era normal.
+Q ¿Cómo se interpreta?
++ Diabetes gestacional, porque basta un valor alterado | Los cortes son 92, 180 y 153 mg/dL; el ayuno de 96 ya hace el diagnóstico.
+- Normal, porque solo un valor está alterado | La regla de dos valores es de la prueba de 100 g.
+- Diabetes pregestacional | Se define con 126 mg/dL o más en ayuno, HbA1c de 6.5 % o más, o 200 mg/dL a las 2 horas.
+- Prueba no válida; repetir en 4 semanas | La prueba es válida y repetirla retrasa el tratamiento.
+E Metas: ayuno menor de 95, 1 hora menor de 140, 2 horas menor de 120 mg/dL. Si no se logran con dieta y ejercicio: insulina.
+F ada-dmg
+Q ¿Qué control necesita después del parto?
++ Curva de 75 g entre las 4 y 12 semanas, y luego estudio cada 1 a 3 años | Tiene mucho mayor riesgo de diabetes tipo 2.
+- HbA1c a las 2 semanas | Es poco fiable por los cambios de la sangre en el embarazo y el parto.
+- Ninguno, porque se resuelve al nacer el bebé | El riesgo persiste toda la vida.
+- Insulina hasta los 6 meses | La mayoría la suspende justo después del parto.
+E La lactancia y bajar de peso reducen el riesgo.
+F ada-dmg
+
+#C gin-e07 | enarm | Enfermedad pélvica inflamatoria
+V Mujer de 21 años con dolor pélvico de 4 días, flujo purulento y sangrado tras relaciones. T 38 °C, dolor al mover el cuello uterino y a la palpación anexial. Prueba de embarazo negativa. Tolera la vía oral y el ultrasonido no muestra absceso.
+Q ¿Cuál es el tratamiento ambulatorio?
++ Ceftriaxona 500 mg intramuscular, más doxiciclina y metronidazol orales por 14 días | Cubre gonococo, clamidia y anaerobios.
+- Azitromicina 1 g en dosis única | No cubre los gérmenes ni la duración necesarios.
+- Metronidazol solo 7 días | Es el tratamiento de la vaginosis bacteriana.
+- Esperar el cultivo | Tratar tarde aumenta la infertilidad y el dolor crónico.
+E Hospitalizar: embarazo, absceso, vómito, duda con apendicitis o falta de respuesta en 72 horas. Tratar a las parejas. El dispositivo intrauterino puede dejarse si mejora.
+F cdc-its-aafp, msd-epi
+
+#C gin-e08 | enarm | Distocia de hombros | en
+V During a vaginal delivery, the baby's head emerges and then retracts against the perineum. Gentle downward traction does not deliver the anterior shoulder. The mother has gestational diabetes, and the estimated fetal weight is 4,300 g.
+Q What maneuver should be done first?
++ Hyperflexion of the mother's thighs (McRoberts) with suprapubic pressure | It is simple and resolves a large share of cases.
+- Fundal pressure | It worsens impaction and can rupture the uterus.
+- Strong traction on the head | It increases the risk of brachial plexus injury.
+- Immediate cesarean delivery | The head must first be replaced (Zavanelli), which is a last resort.
+E Call for help and note the time. If the first maneuvers fail: delivery of the posterior arm or internal rotation. Check for hemorrhage and for newborn clavicle or brachial plexus injury.
+F msd-distocia
+
+// ===================== MIR =====================
+
+#C gin-m01 | mir | Cáncer de endometrio
+V Mujer de 62 años, con obesidad y diabetes, que presenta sangrado vaginal desde hace 2 semanas. La menopausia fue a los 51. La ecografía transvaginal muestra un endometrio de 11 mm.
+Q ¿Cuál es el siguiente paso?
++ Biopsia endometrial | Todo sangrado posmenopáusico con endometrio engrosado exige estudio histológico.
+- Terapia hormonal | No se indica con sangrado sin estudiar.
+- Citología cervical como única prueba | No detecta de forma fiable este tumor.
+- Control ecográfico en 6 meses | Retrasa el diagnóstico.
+E Hasta 4 mm el riesgo es muy bajo, pero si el sangrado persiste se biopsia igual. Factores: obesidad, estrógenos sin oposición, tamoxifeno y síndrome de Lynch.
+F msd-endometrio
+
+#C gin-m02 | mir | Torsión de ovario
+V Mujer de 24 años con dolor súbito e intenso en la fosa iliaca derecha mientras hacía deporte, con vómitos. La prueba de embarazo es negativa. La ecografía muestra un ovario derecho de 8 cm con un quiste y folículos en la periferia; se detecta algo de flujo en el Doppler.
+Q ¿Cuál es la conducta?
++ Laparoscopia urgente con destorsión y conservación del ovario | La presencia de flujo no descarta la torsión, y la mayoría de los ovarios se recuperan aunque se vean oscuros.
+- Analgesia y repetir la ecografía en 6 semanas | El retraso causa la pérdida del ovario.
+- Ooforectomía sistemática | Se reserva para necrosis evidente o sospecha de cáncer.
+- Antibiótico intravenoso | No hay fiebre, flujo ni dolor al mover el cuello uterino.
+E Mayor riesgo con masas de 5 cm o más y en la estimulación ovárica. Más frecuente en el lado derecho.
+F msd-torsion
+
+#C gin-m03 | mir | Enfermedad trofoblástica gestacional
+V Mujer de 41 años, 10 semanas de amenorrea, con sangrado y náusea intensa. El útero es mayor de lo esperado. hCG 240 000 mUI/mL. La ecografía muestra una imagen «en copos de nieve» sin feto.
+Q Tras la evacuación por aspiración, ¿qué es lo más importante?
++ Medir hCG de forma seriada y usar anticoncepción eficaz | Si la hCG se estanca o sube indica neoplasia trofoblástica, y un embarazo confundiría el control.
+- Histerectomía en todas | Solo se considera si no desea más hijos y tiene riesgo alto.
+- Quimioterapia preventiva para todas | Se reserva para neoplasia confirmada.
+- Buscar un nuevo embarazo cuanto antes | Impediría interpretar la hCG.
+E Mola completa: 46,XX de origen paterno, sin feto. Mola parcial: triploide, con partes fetales. Pedir radiografía de tórax y TSH.
+F msd-ett
+
+// ===================== USMLE =====================
+
+#C gin-u01 | usmle | Síndrome ovárico metabólico poliendocrino (antes ovario poliquístico)
+V Mujer de 25 años con 4 a 5 menstruaciones al año, acné y vello en el mentón. IMC 33. Testosterona ligeramente alta; prolactina, TSH y 17-hidroxiprogesterona normales. Prueba de embarazo negativa. No desea embarazo.
+Q Si no se trata, ¿qué riesgo tiene el endometrio?
++ Hiperplasia y cáncer por estrógeno sin oposición de progesterona | Sin ovulación no hay cuerpo lúteo que produzca progesterona.
+- Atrofia por falta de estrógeno | Los niveles de estrógeno son normales o altos.
+- Endometriosis por reflujo menstrual | Tiene pocas menstruaciones, y ese es otro mecanismo.
+- Adherencias por infección | Es el síndrome de Asherman, que ocurre tras un legrado.
+- Ningún riesgo mientras sea joven | La exposición prolongada aumenta el riesgo desde edades tempranas.
+E El manual MSD ya usa el nombre nuevo (PMOS); los exámenes pueden seguir diciendo SOP o PCOS. Tratamiento: anticonceptivo combinado y cambios en el estilo de vida. Si busca embarazo: letrozol o clomifeno.
+F msd-sop
+
+#C gin-u02 | usmle | Isoinmunización Rh
+V Mujer de 27 años, Rh negativo, que acude a las 28 semanas de su segundo embarazo. Su primer hijo es Rh positivo y ella no recibió inmunoglobulina. El Coombs indirecto es positivo, con anti-D 1:64.
+Q ¿Cuál es el mejor estudio no invasivo para detectar anemia fetal?
++ Doppler de la arteria cerebral media | La anemia baja la viscosidad y aumenta la velocidad máxima del flujo.
+- Repetir la inmunoglobulina anti-D y vigilar | Ya no sirve si la madre está sensibilizada.
+- Perfil biofísico semanal únicamente | Se altera tarde.
+- Medir el fondo uterino | No detecta anemia.
+- Bilirrubina materna | No refleja la hemólisis fetal.
+E Prevención en no sensibilizadas: anti-D a las 28 semanas y en las 72 horas tras el parto, y también tras sangrado, aborto o amniocentesis. Los anticuerpos dañinos son IgG, que cruzan la placenta.
+F msd-rh
+
+#C gin-u03 | usmle | Vaginosis bacteriana
+V Mujer de 28 años con flujo gris, delgado y con olor a pescado. No tiene ardor ni prurito. El pH vaginal es de 5.2 y la prueba de aminas es positiva.
+Q ¿Qué se espera ver al microscopio?
++ Células epiteliales cubiertas de cocobacilos | Son las células clave, propias de la vaginosis por Gardnerella y otros anaerobios.
+- Protozoos móviles con flagelos | Son Trichomonas, con flujo verdoso espumoso y cuello uterino «en fresa».
+- Pseudohifas con levaduras | Son Candida, con pH normal y prurito intenso.
+- Diplococos gramnegativos dentro de neutrófilos | Son gonococos, causa de cervicitis.
+- Células gigantes multinucleadas | Indican herpes, con vesículas dolorosas.
+E Criterios de Amsel, 3 de 4: flujo homogéneo, pH mayor de 4.5, olor a aminas y células clave. Tratamiento: metronidazol 7 días.
+F cdc-its-aafp

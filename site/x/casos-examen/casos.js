@@ -807,6 +807,10 @@
     });
     wrap.appendChild(fx);
 
+    var sa = el("div", "cx-row");
+    if (IDX.esp.length > 1) sa.appendChild(btn("cx-btn", "Simulacro con varias especialidades", function () { simSetup(null); }));
+    wrap.appendChild(sa);
+
     var ss = el("section", "cx-sec");
     ss.appendChild(el("h2", "", "Especialidades"));
     var grid = el("div", "cx-grid");
@@ -829,10 +833,6 @@
     });
     ss.appendChild(grid);
     wrap.appendChild(ss);
-
-    var sa = el("div", "cx-row");
-    if (IDX.esp.length > 1) sa.appendChild(btn("cx-btn", "Simulacro con varias especialidades", function () { simSetup(null); }));
-    wrap.appendChild(sa);
 
     var sims = readProg().s.slice(-5).reverse();
     if (sims.length) {

@@ -1,0 +1,173 @@
+// Banco de Endocrinología. Casos ficticios y originales. Formato en tools-casos-examen/LEEME.md
+@id endocrinologia
+@n Endocrinología
+
+// ===================== ENARM =====================
+
+#C end-e01 | enarm | Cetoacidosis diabética
+V Mujer de 22 años con diabetes tipo 1 que dejó la insulina hace 3 días. Tiene vómito, dolor abdominal y respiración profunda y rápida. TA 96/60 mmHg, FC 124 lpm. Glucosa 486 mg/dL, pH 7.12, bicarbonato 9 mEq/L, beta-hidroxibutirato 6.8 mmol/L, potasio 3.1 mEq/L, sodio 131 mEq/L.
+Q Ya se iniciaron cristaloides. ¿Cuál es el siguiente paso?
++ Reponer potasio y retrasar la insulina hasta que pase de 3.5 mEq/L | La insulina mete potasio a la célula; empezar con 3.1 puede causar arritmia mortal.
+- Bolo de insulina rápida 0.1 U/kg de inmediato | Empeoraría la hipopotasemia.
+- Bicarbonato de sodio intravenoso | Solo se considera con pH menor de 7.0, y además baja el potasio.
+- Insulina glargina subcutánea y observación | No es suficiente para una cetoacidosis grave.
+E Potasio menor de 3.5: primero potasio. Entre 3.5 y 5: insulina y potasio a la vez. Mayor de 5: insulina y vigilar.
+F ada-crisis-2024, ccjm-crisis
+Q Seis horas después la glucosa es de 230 mg/dL, el pH de 7.22 y el bicarbonato de 13 mEq/L. ¿Qué se hace?
++ Agregar dextrosa a los líquidos y continuar la insulina intravenosa | La glucosa se corrige antes que la cetosis; la insulina se mantiene hasta resolver la acidosis.
+- Suspender la insulina porque la glucosa ya es menor de 250 mg/dL | La cetoacidosis reaparecería.
+- Pasar a hipoglucemiante oral | No tiene lugar en la diabetes tipo 1.
+- Restringir líquidos | Aún hay déficit de volumen por corregir.
+E Antes de quitar la infusión se aplica insulina basal subcutánea 1 a 2 horas antes.
+F ada-crisis-2024, ccjm-crisis
+
+#C end-e02 | enarm | Diabetes tipo 2 con enfermedad renal crónica
+V Hombre de 57 años con diabetes tipo 2 desde hace 9 años, en tratamiento con metformina. HbA1c 7.8 %, TFGe 48 mL/min/1.73 m², cociente albúmina/creatinina 380 mg/g, TA 128/76 mmHg con losartán a dosis plena. Potasio 4.4 mEq/L.
+Q ¿Qué fármaco conviene agregar por su beneficio renal y cardiovascular?
++ Un inhibidor de SGLT2 como empagliflozina o dapagliflozina | Frena la pérdida de función renal y reduce hospitalizaciones por insuficiencia cardiaca, aparte del control de la glucosa.
+- Glibenclamida | Causa hipoglucemia, sobre todo con función renal reducida, y no protege al riñón.
+- Pioglitazona | Retiene líquidos y no ha demostrado esta protección.
+- Enalapril junto con losartán | La combinación aumenta la hiperpotasemia y la lesión renal aguda sin mejorar el pronóstico.
+E Con TFGe menor de 45 se reduce la metformina, y con menos de 30 se suspende. Se evita la ayuda doble IECA más ARA-II.
+F ada-2026, pronam-dm2
+
+#C end-e03 | enarm | Hipertiroidismo por enfermedad de Graves
+V Mujer de 34 años con palpitaciones, pérdida de 6 kg, temblor e intolerancia al calor. Tiene bocio difuso con soplo, FC 112 lpm y exoftalmos leve. TSH menor de 0.01 mUI/L, T4 libre 4.2 ng/dL. Está en la semana 7 de embarazo.
+Q ¿Cuál es el tratamiento más adecuado en este momento?
++ Propiltiouracilo a la dosis eficaz más baja | Se prefiere en el primer trimestre por el menor riesgo de malformaciones frente al metimazol.
+- Metimazol | Se asocia a aplasia cutánea, atresia de coanas y otras malformaciones en el primer trimestre.
+- Yodo radiactivo | Está contraindicado en el embarazo porque destruye la tiroides fetal.
+- Tiroidectomía urgente | Se reserva para intolerancia o fracaso de los fármacos, de preferencia en el segundo trimestre.
+E Fuera del embarazo el metimazol es la primera elección. Fiebre o faringitis con antitiroideo: suspender y pedir biometría por riesgo de agranulocitosis.
+F msd-hiperti
+Q Si meses después del parto presentara fiebre de 40 °C, delirio y FC de 160 lpm tras una infección, ¿qué orden de fármacos es correcto?
++ Propranolol y tionamida primero, y el yodo al menos 1 hora después | Si el yodo se da antes, sirve de sustrato para fabricar más hormona.
+- Yodo primero y tionamida al día siguiente | Aumentaría la síntesis hormonal.
+- Ácido acetilsalicílico para bajar la fiebre | Desplaza a la hormona de sus proteínas y eleva la fracción libre.
+- Levotiroxina intravenosa | Es el tratamiento del coma mixedematoso, el cuadro contrario.
+E Tormenta tiroidea: betabloqueador, tionamida, yodo, hidrocortisona y tratar la causa.
+F msd-hiperti, msd-tormenta
+
+#C end-e04 | enarm | Insuficiencia suprarrenal primaria en crisis
+V Mujer de 40 años con vitíligo, cansancio y antojo de sal desde hace meses. Tras una gastroenteritis llega con dolor abdominal, TA 74/40 mmHg y confusión. Tiene hiperpigmentación en los pliegues de las palmas. Sodio 124 mEq/L, potasio 6.0 mEq/L, glucosa 58 mg/dL.
+Q ¿Qué se administra de inmediato?
++ Hidrocortisona 100 mg intravenosa, solución salina y glucosa | Es una urgencia que se trata por sospecha, sin esperar la confirmación.
+- Fludrocortisona oral | Es parte del tratamiento crónico; a dosis altas de hidrocortisona no hace falta en la fase aguda.
+- Esperar la prueba de estimulación con ACTH | El retraso puede ser mortal; se toma muestra de cortisol y ACTH y se trata.
+- Solución salina hipertónica al 3 % | El sodio se corrige con volumen y corticoide; no hay convulsiones ni coma.
+E Hiperpigmentación e hiperpotasemia indican origen primario (ACTH alta y falta de aldosterona). En la forma secundaria no aparecen.
+F msd-addison
+Q Ya estable, ¿qué indicación previene otra crisis?
++ Duplicar o triplicar la dosis de hidrocortisona durante enfermedades con fiebre | El estrés aumenta la necesidad de cortisol y su glándula no puede responder.
+- Suspender el corticoide cuando se sienta bien | El reemplazo es de por vida.
+- Reducir la sal de la dieta | Pierde sodio por falta de aldosterona; restringirlo la perjudica.
+- Tomar el corticoide solo cuando haya síntomas | El tratamiento es diario.
+E Debe llevar identificación médica y saber usar hidrocortisona inyectable si vomita.
+F msd-addison
+
+#C end-e05 | enarm | Nódulo tiroideo
+V Mujer de 45 años con un nódulo tiroideo descubierto por palpación, sin síntomas. TSH 1.9 mUI/L. El ultrasonido muestra un nódulo sólido, hipoecoico, de 1.6 cm, con microcalcificaciones y bordes irregulares.
+Q ¿Cuál es el siguiente paso?
++ Biopsia por aspiración con aguja fina guiada por ultrasonido | Con TSH normal y datos de alta sospecha se biopsia desde 1 cm.
+- Gammagrafía tiroidea | Se pide cuando la TSH está baja, para buscar un nódulo hiperfuncionante.
+- Levotiroxina para reducir el nódulo | No se recomienda por su poca eficacia y sus riesgos.
+- Ultrasonido de control en 12 meses | Retrasaría el diagnóstico de una lesión sospechosa.
+E Primer estudio ante un nódulo: TSH y ultrasonido. TSH baja: gammagrafía. TSH normal o alta: aguja fina según el ultrasonido.
+F msd-nodulo
+
+#C end-e06 | enarm | Hiperparatiroidismo primario
+V Mujer de 58 años con un estudio de rutina: calcio 11.6 mg/dL (albúmina normal), fósforo 2.3 mg/dL, PTH 96 pg/mL (normal 15 a 65) y calcio urinario alto. Tuvo dos cólicos renales en los últimos 3 años.
+Q ¿Cuál es el tratamiento definitivo?
++ Paratiroidectomía | Está indicada por la litiasis y por el calcio más de 1 mg/dL arriba del límite.
+- Vitamina D en dosis altas y vigilancia | No corrige el exceso autónomo de PTH.
+- Furosemida diaria | No trata la causa y puede favorecer nuevos cálculos.
+- Cinacalcet como primera opción | Baja el calcio en quien no puede operarse, pero no cura.
+E Calcio alto con PTH alta o «normal»: hiperparatiroidismo primario. Con PTH baja: cáncer, vitamina D o enfermedad granulomatosa. Calcio urinario bajo: hipercalcemia hipocalciúrica familiar, que no se opera.
+F msd-hiperpara
+
+#C end-e07 | enarm | Hipotiroidismo grave con coma mixedematoso
+V Mujer de 74 años encontrada somnolienta en invierno. T 33.8 °C, FC 44 lpm, TA 92/58 mmHg, FR 9 rpm. Piel seca, edema que no deja fóvea y una cicatriz en el cuello. Sodio 122 mEq/L, glucosa 62 mg/dL.
+Q ¿Qué tratamiento hormonal se inicia?
++ Hidrocortisona intravenosa y después levotiroxina intravenosa | Si coexiste insuficiencia suprarrenal, dar hormona tiroidea sola puede desencadenar una crisis.
+- Levotiroxina oral a dosis de mantenimiento | La absorción intestinal es mala y la respuesta sería muy lenta.
+- Metimazol | Es un antitiroideo y empeoraría el cuadro.
+- Levotiroxina intravenosa, y corticoide solo si no responde | El corticoide se da antes, hasta descartar insuficiencia suprarrenal.
+E Buscar el desencadenante: infección, frío, sedantes, infarto. El recalentamiento es pasivo; el activo externo puede provocar vasodilatación y choque.
+F msd-hipoti
+
+#C end-e08 | enarm | Hipoglucemia por sulfonilurea en paciente mayor | en
+V An 81-year-old man with type 2 diabetes and chronic kidney disease (eGFR 28 mL/min) is found confused and sweating. He takes glyburide (glibenclamide). Capillary glucose is 34 mg/dL. He wakes up after 25 g of intravenous dextrose, and glucose rises to 128 mg/dL.
+Q What is the best next step?
++ Admit him for observation with frequent glucose checks | The effect of this drug can last more than 24 hours, especially in kidney disease, and hypoglycemia often returns.
+- Discharge him after a meal | Early discharge is unsafe because recurrence is likely.
+- Give glucagon every 4 hours | Its effect is brief and it can trigger more insulin release.
+- Restart the drug at half the dose tonight | It should be stopped in a frail older adult with reduced kidney function.
+E If hypoglycemia recurs despite dextrose, octreotide blocks insulin release. In older adults, choose drugs with low hypoglycemia risk and relax the HbA1c target.
+F msd-hipoglucemia, ada-2026
+
+// ===================== MIR =====================
+
+#C end-m01 | mir | Feocromocitoma
+V Varón de 41 años con crisis de cefalea, sudoración y palpitaciones, durante las que la presión llega a 220/120 mmHg. Metanefrinas libres en plasma 5 veces por encima del límite. La TC muestra una masa suprarrenal derecha de 4 cm.
+Q ¿Cuál es la preparación correcta antes de la cirugía?
++ Bloqueo alfa durante 7 a 14 días con dieta rica en sal, y bloqueo beta después si hace falta | El bloqueo alfa controla la presión y permite recuperar volumen; el beta se añade solo cuando ya está establecido.
+- Bloqueo beta desde el primer día | Deja sin oposición la vasoconstricción alfa y puede causar una crisis hipertensiva.
+- Operar de inmediato sin preparación | La manipulación del tumor libera catecolaminas con riesgo de muerte.
+- Biopsia con aguja de la masa | Está contraindicada antes de descartar este tumor.
+E Se ofrece estudio genético a todos los pacientes (RET, VHL, SDHx, NF1).
+F msd-feo
+
+#C end-m02 | mir | Síndrome de Cushing: diagnóstico diferencial
+V Mujer de 36 años con obesidad central, estrías violáceas anchas, debilidad proximal e hipertensión reciente. No toma corticoides. El cortisol libre urinario y el cortisol salival nocturno están elevados en dos ocasiones. ACTH 68 pg/mL (normal 10 a 60).
+Q ¿Cuál es la siguiente prueba?
++ Resonancia magnética de hipófisis | Confirmado el exceso de cortisol, una ACTH normal o alta indica origen dependiente de ACTH, casi siempre hipofisario.
+- TC de suprarrenales | Sería el paso si la ACTH estuviera suprimida.
+- Suprarrenalectomía bilateral | Es un último recurso cuando fracasan otras opciones.
+- Repetir la prueba de supresión con 1 mg de dexametasona | El hipercortisolismo ya está confirmado con dos pruebas distintas.
+E Orden: confirmar el exceso de cortisol, medir ACTH y después pedir la imagen. Si la hipófisis no aclara el origen, cateterismo de senos petrosos.
+F msd-cushing
+
+#C end-m03 | mir | Acromegalia
+V Varón de 47 años al que le han crecido las manos y los pies; el anillo ya no le entra. Tiene apnea del sueño, sudoración y diabetes reciente. Comenta que ve peor «por los lados».
+Q ¿Cuál es la mejor prueba inicial?
++ IGF-1 sérico | Es estable durante el día y refleja la secreción total de hormona de crecimiento.
+- Hormona de crecimiento al azar | Se secreta en pulsos, por lo que un valor aislado no sirve.
+- Radiografía de silla turca | No demuestra el exceso hormonal y es poco sensible.
+- Prolactina como única prueba | Puede estar alta por el tumor, pero no diagnostica este cuadro.
+E Se confirma si la hormona de crecimiento no se suprime con 75 g de glucosa. Tratamiento de elección: cirugía transesfenoidal. Hay que hacer colonoscopia y vigilar el corazón.
+F msd-acromegalia
+
+// ===================== USMLE =====================
+
+#C end-u01 | usmle | Hiperplasia suprarrenal congénita por deficiencia de 21-hidroxilasa
+V Recién nacido de 12 días con vómito, mala ganancia de peso y letargo. En la exploración hay genitales ambiguos; el cariotipo es 46,XX. Sodio 122 mEq/L, potasio 7.1 mEq/L, glucosa 44 mg/dL. La 17-hidroxiprogesterona está muy elevada.
+Q ¿Qué patrón hormonal corresponde a la deficiencia enzimática?
++ Cortisol y aldosterona bajos con andrógenos altos | Sin 21-hidroxilasa los precursores se desvían hacia andrógenos y se pierde sal.
+- Cortisol bajo, 11-desoxicorticosterona alta y andrógenos altos | Es la deficiencia de 11-beta-hidroxilasa, que cursa con hipertensión.
+- Cortisol y andrógenos bajos con mineralocorticoides altos | Es la deficiencia de 17-alfa-hidroxilasa, con hipertensión y falta de desarrollo puberal.
+- Cortisol alto y ACTH baja | Es un exceso autónomo de cortisol, no un defecto de síntesis.
+- Todos los esteroides altos | Ningún defecto de síntesis produce este patrón.
+E Urgencia: hidrocortisona, solución salina y glucosa. Regla: si el 1 va al inicio (11, 17) hay hipertensión; si va al final (21, 11) hay virilización.
+F msd-hsc
+
+#C end-u02 | usmle | Carcinoma medular de tiroides en neoplasia endocrina múltiple tipo 2
+V Mujer de 30 años con un nódulo tiroideo y diarrea. La aspiración muestra células fusiformes con depósitos que se tiñen con rojo Congo. La calcitonina está muy elevada. Su madre murió durante una anestesia por una crisis hipertensiva.
+Q Antes de operar la tiroides, ¿qué se debe hacer primero?
++ Medir metanefrinas para descartar feocromocitoma | Si existe y no se trata antes, la anestesia puede desencadenar una crisis mortal, como quizá le ocurrió a la madre.
+- Dar yodo radiactivo | Las células C no captan yodo.
+- Iniciar levotiroxina para suprimir la TSH | El tumor no depende de TSH.
+- Pedir gammagrafía ósea | No cambia la seguridad inmediata de la cirugía.
+- Pedir anticuerpos antitiroglobulina | No tienen relación con este tumor.
+E Células C, calcitonina, amiloide y mutación de RET. MEN 2A: medular, feocromocitoma e hiperparatiroidismo. MEN 2B: medular, feocromocitoma, neuromas y hábito marfanoide.
+F msd-nodulo, msd-feo
+
+#C end-u03 | usmle | Deficiencia de arginina vasopresina (diabetes insípida central)
+V Hombre de 28 años que, dos días después de una cirugía por un tumor selar, orina 9 litros al día y tiene mucha sed. Sodio 149 mEq/L, osmolaridad urinaria 90 mOsm/kg, glucosa 92 mg/dL. Tras desmopresina, la osmolaridad urinaria sube a 480 mOsm/kg.
+Q ¿En qué parte de la nefrona actúa el fármaco que corrigió el cuadro?
++ Receptores V2 del túbulo colector | Inserta acuaporina 2 en la membrana apical y permite reabsorber agua.
+- Cotransportador Na-K-2Cl del asa gruesa ascendente | Es el sitio de la furosemida.
+- Cotransportador Na-Cl del túbulo distal | Es el sitio de las tiazidas.
+- Receptor de mineralocorticoides de la célula principal | Es el sitio de la espironolactona.
+- Receptores V1 del músculo liso vascular | Causan vasoconstricción y la desmopresina casi no los activa.
+E Si la orina se concentra más de 50 % con desmopresina, el defecto es central. Si casi no cambia, es nefrogénico (litio, hipercalcemia).
+F msd-avp

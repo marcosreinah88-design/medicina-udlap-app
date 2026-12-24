@@ -269,7 +269,7 @@ function muestra(C,ruta){
   else inicio(C);
 }
 function atras(C){
-  if(C.v==="inicio"||C.pos===C.tope)return C.salir();
+  if(C.v==="inicio"||C.pos===C.tope||(C.cierra&&C.pos===C.cierra))return C.salir();
   var p=C.pos.split("~");C.ir(p.length>1?p[0]:"");
 }
 function escucha(C,caja){
@@ -324,8 +324,10 @@ function ruta(){
 }
 
 /* ---------- sobre una guía ---------- */
-function modal(id){
+/* vista==='mapa': abre directo el mapa completo; desde ahí «Volver» y Escape cierran la ventana */
+function modal(id,vista){
   var a=A[id];if(!a)return false;
+  var mapa=vista==="mapa"?id+"~mapa":"";
   if(!MOD){
     var o=document.createElement("div");o.className="alg al-ov";o.hidden=true;o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Algoritmo");
     o.innerHTML='<div class="al-bar"><button type="button" data-al-atras>Volver</button><b></b><button type="button" data-al-x aria-label="Cerrar">✕</button></div><div class="al-cu"><div class="al-in"></div></div>';
@@ -336,9 +338,9 @@ function modal(id){
     o.querySelector("[data-al-atras]").addEventListener("click",function(){atras(MOD)});
   }
   if(MOD.caja.hidden)MOD.prev=document.activeElement;
-  MOD.tope=id;MOD.caja.hidden=false;MOD.caja.querySelector(".al-bar b").textContent=a.n;
+  MOD.tope=id;MOD.cierra=mapa;MOD.caja.hidden=false;MOD.caja.querySelector(".al-bar b").textContent=a.n;
   MOD.of=document.documentElement.style.overflow;document.documentElement.style.overflow="hidden";
-  MOD.ir(id);return true;
+  MOD.ir(mapa||id);return true;
 }
 function barra(){MOD.caja.querySelector("[data-al-atras]").hidden=MOD.pos===MOD.tope}
 function cierra(){

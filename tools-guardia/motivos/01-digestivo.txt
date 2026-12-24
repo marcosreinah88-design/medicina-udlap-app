@@ -1,4 +1,5 @@
 @m abdomen | Dolor abdominal | abdomen agudo, panza, estómago, apendicitis, colecistitis, pancreatitis, vesícula, oclusión
+@g adulto | Digestivo
 @f msd-dolor-abd, msd-apendicitis, msd-colecistitis, msd-pancreatitis, idsa-intraabdominal, ficha-paracetamol, ficha-ketorolaco, ficha-butilhioscina, ficha-morfina, ficha-ondansetron, nom-004
 @a gas-coledoco, gin-sangrado
 @c alvarado, bisap, indice-choque
@@ -46,6 +47,7 @@ N2 Dolor abdominal en estudio, a descartar ___.
 N3 Ayuno, soluciones IV, analgesia, laboratorios e imagen según sospecha. Revaloración en ___ h. Interconsulta a Cirugía: ___.
 
 @m sangrado | Sangrado digestivo | hematemesis, melena, vómito con sangre, heces negras, hematoquecia, várices, úlcera, STDA, STDB
+@g adulto | Digestivo
 @f acg-stda-2021, ccjm-stda-2024, baveno-7, pmc-varices, aafp-stdb-2024, guia-kcentra, nom-004
 @a gas-stda
 @c glasgow-blatchford, rockall, child-pugh, indice-choque
@@ -90,6 +92,7 @@ N2 Sangrado digestivo ___ (alto/bajo), Glasgow-Blatchford de ___ puntos, probabl
 N3 Ayuno, dos vías, laboratorios y cruce de sangre, tratamiento según origen y endoscopia en ___ h. Vigilar signos cada ___ y hemoglobina cada ___ h.
 
 @m diarrea | Diarrea y vómito | gastroenteritis, deshidratación, evacuaciones, vomitando, infección intestinal
+@g adulto | Digestivo
 @f aafp-diarrea-2022, idsa-diarrea-2017, msf-colera, aafp-cdiff-2022, ficha-ondansetron, nom-004
 @c sodio-corregido, brecha-anionica
 ! Pulso débil, hipotensión, llenado lento o somnolencia | Deshidratación grave: Ringer lactato IV de inmediato.

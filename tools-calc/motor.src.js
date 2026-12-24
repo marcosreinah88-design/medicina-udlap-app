@@ -375,7 +375,7 @@ html.dark #calculadoras .mc-sil,html[data-theme=dark] #calculadoras .mc-sil,body
       '<button type="button" class="mc-star'+(fav?" on":"")+'" data-star aria-pressed="'+fav+'" aria-label="'+L+'" title="'+L+'">'+svgI("star")+'</button></header>'+
       '<div class="mc-cols"><section class="mc-panel" aria-label="Datos">'+d.campos.map(function(c){return fieldHTML(c,C.V,d.id,pts)}).join("")+'</section>'+
       '<div class="mc-resw"><section class="mc-rcard" aria-label="Resultado"><h3 class="mc-rh">Resultado</h3><div class="mc-res-box" aria-live="polite"></div>'+
-      '<div class="mc-acts"><button type="button" class="mc-btn" data-clear>Limpiar</button><button type="button" class="mc-btn mc-pri" data-copy>Copiar resultado</button><span class="mc-msg" role="status"></span></div></section></div></div>'+
+      '<div class="mc-acts"><button type="button" class="mc-btn" data-clear>Limpiar</button><button type="button" class="mc-btn mc-pri" data-copy>Copiar resultado</button>'+(C.usar?'<button type="button" class="mc-btn mc-pri" data-usar>Agregar a la nota</button>':"")+'<span class="mc-msg" role="status"></span></div></section></div></div>'+
       ((d.formula||d.notas||d.ref)?'<div class="mc-more">'+(d.formula?det("Fórmula",d.formula):"")+(d.notas?det("Notas",d.notas):"")+(d.ref?det("Referencia",d.ref):"")+'</div>':"")+
       '<p class="mc-dag">† Complemento: no viene de tus apuntes. Verifica con tu guía clínica.</p></article>';
   }
@@ -468,6 +468,13 @@ html.dark #calculadoras .mc-sil,html[data-theme=dark] #calculadoras .mc-sil,body
     var t=L.join("\n"),ok=function(){setMsg(C,"Copiado")},bad=function(){setMsg(C,"No se pudo copiar")};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){fb(t)?ok():bad()});
     else fb(t)?ok():bad();
+  }
+  /* «Agregar a la nota»: una sola línea (nombre: valor unidad, interpretación) y cierra la ventana */
+  function usarNota(C){
+    var r=C.last;if(!C.d||!r||r.falta||r.error){setMsg(C,"Primero completa los datos");return}
+    var linea=C.d.nombre+": "+fmt(r.valor,C.d.dec)+(C.d.unidad?" "+C.d.unidad:"");
+    var txt=String(r.txt||"").replace(/\s+/g," ").trim();if(txt)linea+=", "+txt;
+    var f=C.usar;modalClose();if(f)f(linea.replace(/\s+/g," ").trim());
   }
 
   /* ===== portada y lista (hub) ===== */
@@ -572,6 +579,7 @@ html.dark #calculadoras .mc-sil,html[data-theme=dark] #calculadoras .mc-sil,body
         x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);x.setAttribute("aria-label",L);x.title=L;drawRecs();return}
       if(x=t.closest("[data-clear]")){if(C.d)renderView(C,C.d);return}
       if(x=t.closest("[data-copy]")){copy(C);return}
+      if(x=t.closest("[data-usar]")){usarNota(C);return}
       if(x=t.closest("[data-goto]")){var b=C.view.querySelector(".mc-res-box");if(b)b.scrollIntoView({block:"center",behavior:reduced()?"auto":"smooth"});return}
       if(x=t.closest("[data-h]")){goH(x.dataset.h);return}
       if(x=t.closest("[data-mclose]")){modalClose();return}
@@ -634,17 +642,19 @@ html.dark #calculadoras .mc-sil,html[data-theme=dark] #calculadoras .mc-sil,body
     ov.addEventListener("click",function(ev){if(ev.target===ov)modalClose()});
     MOD={ov:ov,C:C,prev:null};return MOD;
   }
-  function modal(id){
+  function modal(id,opc){
     var d=find(id);if(!d)return false;
     css();var M=modalMount();
     if(M.ov.hidden)M.prev=document.activeElement;
+    /* usar es de esta apertura: se reemplaza siempre (sin opc.usar queda en null) */
+    M.C.usar=opc&&typeof opc.usar==="function"?opc.usar:null;
     renderView(M.C,d);M.ov.hidden=false;
     var b=M.ov.querySelector(".mc-x");if(b&&b.focus)b.focus({preventScroll:true});
     return true;
   }
   function modalClose(){
     if(!MOD||MOD.ov.hidden)return;
-    MOD.ov.hidden=true;
+    MOD.ov.hidden=true;MOD.C.usar=null;
     if(MOD.prev&&MOD.prev.focus)MOD.prev.focus({preventScroll:true});
   }
 

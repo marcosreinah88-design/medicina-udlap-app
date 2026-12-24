@@ -14,7 +14,14 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 REPO = AQUI.parent
-UNIDADES = ("mg", "mcg", "mL", "UI", "UI/h", "g")
+UNIDADES = ("mg", "mcg", "mL", "UI", "UI/h", "g", "mL/h", "mEq", "mg/h", "mcg/min")
+# grupos de la pantalla de inicio, en este orden, con sus secciones
+GRUPOS = {
+    "adulto": ["Emergencias", "Corazón y pulmón", "Neurología", "Digestivo", "Infecciones",
+               "Riñón y metabolismo", "Trauma y piel", "Intoxicaciones y salud mental", "Ojos, oído y nariz"],
+    "gineco": ["Embarazo y parto", "Ginecología"],
+    "pediatria": ["Urgencias del niño", "Recién nacido"],
+}
 MINIMOS = {"!": 4, "?": 6, "E": 4, "P": 4, "S": 2, "D": 3}
 ETIQUETA = {"!": "alarmas (!)", "?": "preguntas (?)", "E": "exploraciones (E)", "P": "estudios a todos (P)",
             "S": "sospechas (S)", "D": "fármacos (D)"}
@@ -65,7 +72,7 @@ def leer(ruta, motivos, ids):
             if i in ids:
                 fuera(donde, f"id repetido {i} (también en {ids[i]})")
             ids.setdefault(i, donde)
-            m = {"id": i, "n": n, "b": b, "donde": donde, "f": [], "a": [], "c": [],
+            m = {"id": i, "n": n, "b": b, "donde": donde, "g": None, "f": [], "a": [], "c": [],
                  "r": [], "q": [], "e": [], "p": [], "s": [], "d": [], "t": [None, None, None]}
             motivos.append(m)
             continue
@@ -73,7 +80,16 @@ def leer(ruta, motivos, ids):
             ultimo_d = None
             fuera(donde, "antes de «@m» no puede haber datos")
             continue
-        if marca in ("@f", "@a", "@c"):
+        if marca == "@g":
+            ultimo_d = None
+            p = partes(resto, 2, donde)
+            if m["g"]:
+                fuera(donde, f"@g repetido en {m['id']}")
+            elif p and p[1] not in GRUPOS.get(p[0], []):
+                fuera(donde, f"grupo o sección que no existe: {resto}; opciones: {GRUPOS}")
+            elif p:
+                m["g"] = p
+        elif marca in ("@f", "@a", "@c"):
             ultimo_d = None
             clave = {"@f": "f", "@a": "a", "@c": "c"}[marca]
             if m[clave]:
@@ -94,6 +110,11 @@ def leer(ruta, motivos, ids):
                 ultimo_d = {"n": p[0], "p": p[1], "x": p[2], "w": p[3], "donde": donde}
                 m["d"].append(ultimo_d)
         elif marca == "C":
+            # sexto campo opcional: dosis mínima (piso), siempre después de la etiqueta
+            piso = None
+            if resto.count("|") == 5:
+                resto, piso = (x.strip() for x in resto.rsplit("|", 1))
+                piso = numero(piso, donde, "dosis mínima")
             # quinto campo opcional: a qué parte de la dosis corresponde el cálculo
             etiqueta = None
             if resto.count("|") == 4:
@@ -112,10 +133,12 @@ def leer(ruta, motivos, ids):
                 elif None not in (mn, mx, tp):
                     if mn > mx:
                         fuera(donde, f"el mínimo ({mn}) es mayor que el máximo ({mx})")
+                    if piso and tp and piso > tp:
+                        fuera(donde, f"la dosis mínima ({piso}) es mayor que el tope ({tp})")
                     if tp < 0:
                         fuera(donde, "el tope no puede ser negativo (0 = sin tope)")
                     else:
-                        ultimo_d["c"] = [mn, mx, tp, p[3]] + ([etiqueta] if etiqueta else [])
+                        ultimo_d["c"] = [mn, mx, tp, p[3]] + ([etiqueta] if etiqueta else []) + ([piso] if piso else [])
             ultimo_d = None
         elif marca in ("N1", "N2", "N3"):
             ultimo_d = None
@@ -162,6 +185,8 @@ def revisar(m, fuentes, algos, calcs):
     for k, t in enumerate(m["t"]):
         if not t:
             fuera(donde, f"{i}: falta N{k + 1}")
+    if not m["g"]:
+        fuera(donde, f"{i}: falta @g con su grupo y sección")
     if not m["f"]:
         fuera(donde, f"{i}: falta @f con sus fuentes")
     for clave, donde_f in m["f"]:
@@ -184,7 +209,7 @@ def salida(m, fuentes, algos, calcs):
         if "c" in x:
             y["c"] = x["c"]
         d.append(y)
-    return {"id": m["id"], "n": m["n"], "b": m["b"], "f": [k for k, _ in m["f"]],
+    return {"id": m["id"], "n": m["n"], "b": m["b"], "g": m["g"], "f": [k for k, _ in m["f"]],
             "a": [[k, algos[k]] for k, _ in m["a"] if k in algos],
             "c": [[k, calcs[k]] for k, _ in m["c"] if k in calcs],
             "r": m["r"], "q": m["q"], "e": m["e"], "p": m["p"], "s": m["s"], "d": d, "t": m["t"]}
@@ -198,7 +223,7 @@ def armar():
         fuera(f"{AQUI.name}/motivos", "no hay ningún motivo (*.txt con «@m»)")
     fuentes = {}
     for ruta in (REPO / "tools-casos-examen/fuentes.json", REPO / "tools-algoritmos/fuentes.json",
-                 AQUI / "fuentes.json"):
+                 *sorted(AQUI.glob("fuentes*.json"))):
         fuentes.update(json.loads(ruta.read_text("utf-8")))
     algos, calcs = algoritmos_nombres(), calculadoras_nombres()
     for m in motivos:
@@ -206,6 +231,8 @@ def armar():
     if ERRORES:
         raise SystemExit("\n".join(ERRORES))
     usadas = sorted({k for m in motivos for k, _ in m["f"]})
+    orden = [(g, s) for g, ss in GRUPOS.items() for s in ss]
+    motivos.sort(key=lambda m: orden.index(tuple(m["g"])))
     return {"m": [salida(m, fuentes, algos, calcs) for m in motivos],
             "f": {k: [fuentes[k]["t"], fuentes[k]["u"]] for k in usadas}}
 

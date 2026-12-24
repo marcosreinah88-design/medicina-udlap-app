@@ -1,0 +1,519 @@
+@m nino-paro | Niño grave o en paro | niño grave, paro pediátrico, RCP, PALS, choque en niño, no responde, triángulo de evaluación, sepsis
+@g pediatria | Urgencias del niño
+@f aha-pals-2025, msd-rcp-ped, sccm-ninos, msf-ceftriaxona, msd-anafilaxia, nom-004
+! No respira o solo jadea | Abrir vía aérea y ventilar con bolsa. En el niño el paro casi siempre empieza por la respiración.
+! Sin pulso, o pulso menor de 60 con mala perfusión a pesar de ventilar | RCP: 15 compresiones por 2 ventilaciones con dos reanimadores, 30 por 2 si está solo. A 100-120 por minuto.
+! Fibrilación o taquicardia ventricular sin pulso | Descarga de 2 J/kg; la segunda de 4 J/kg; después, 4 o más hasta 10 J/kg sin pasar la dosis de adulto.
+! Llenado capilar lento, piel moteada o somnolencia | Choque aunque la presión sea normal: la presión baja es tardía en el niño.
+! Sin acceso venoso en 1-2 min | Vía intraósea.
+! Manchas moradas que no desaparecen al presionar, con fiebre | Meningococo o sepsis: antibiótico en la primera hora.
+? ¿Dejó de respirar o se puso morado? | apnea o cianosis
+? ¿Fiebre? | fiebre
+? ¿Vómito o diarrea? | vómito o diarrea
+? ¿Se atragantó? | atragantamiento
+? ¿Convulsionó? | convulsión
+? ¿Se golpeó o cayó? | trauma
+? ¿Pudo tomar algún medicamento o tóxico? | posible ingesta de tóxico
+? ¿Tiene cardiopatía u otra enfermedad? | cardiopatía o enfermedad crónica
+? ¿Orina menos? | disminución de la orina
+? ¿Tiene alergias? | alergias
+E Tono flojo o no interactúa | hipotonía o falta de interacción
+E Quejido, aleteo o tiraje | datos de dificultad respiratoria
+E Piel pálida, moteada o azul | palidez, piel moteada o cianosis
+E Llenado capilar mayor de 2 s | llenado capilar lento
+E Pulsos débiles | pulsos débiles
+E Hígado crecido | hepatomegalia
+E Petequias o púrpura | petequias o púrpura
+P Peso real o por cinta de Broselow | Todas las dosis dependen de esto.
+P Glucosa capilar | De inmediato: el niño grave se queda sin reservas.
+P Gasometría, lactato y electrolitos | Potasio y calcio en el paro.
+P Hemocultivo | Antes del antibiótico, sin retrasarlo.
+P Ultrasonido a pie de cama | Derrame, neumotórax y llenado del corazón.
+S Choque séptico | Fiebre y mala perfusión.
+S Choque por pérdida de líquidos | Diarrea, vómito o sangrado.
+S Choque cardiogénico | Hígado grande, estertores o empeora con líquidos: ecocardiograma.
+S Causa respiratoria | Obstrucción, crup, asma o neumonía.
+D Adrenalina en paro | Sin ritmo desfibrilable, cuanto antes; con ritmo desfibrilable, tras la segunda descarga | 0.01 mg/kg IV o intraósea cada 3-5 min. Máximo 1 mg | Usar la de 0.1 mg/mL (0.1 mL/kg): si solo hay de 1 mg/mL, diluir 1 mL a 10 mL.
+C 0.01 | 0.01 | 1 | mg
+D Amiodarona | Fibrilación o taquicardia ventricular que no cede a descargas | 5 mg/kg IV o intraósea; hasta 3 dosis. Máximo 300 mg la primera y 150 mg las siguientes | En paro va en bolo. Con pulso, lenta y con Cardiología.
+C 5 | 5 | 300 | mg | Primera dosis
+D Lidocaína | Alternativa a amiodarona | 1 mg/kg IV o intraósea | No combinar con amiodarona.
+C 1 | 1 | 0 | mg
+D Cristaloide balanceado | Choque sin datos de falla cardiaca | 10-20 mL/kg IV en 5-20 min; revalorar después de cada bolo. Máximo 1 000 mL por bolo | Suspender si crece el hígado o hay estertores. Si sigue con presión baja tras 40 mL/kg, adrenalina o norepinefrina con Terapia Intensiva.
+C 10 | 20 | 1000 | mL | Cada bolo
+D Dextrosa al 10 % | Glucosa baja | 5 mL/kg IV (0.5 g/kg). Máximo 250 mL | No usar dextrosa al 50 % en niños pequeños. Repetir la glucosa a los 15 min.
+C 5 | 5 | 250 | mL
+D Ceftriaxona | Sepsis fuera del periodo neonatal | 50 mg/kg IV cada 12 h. Máximo 2 g por dosis | No juntar con calcio IV. En menores de 1 mes ver «Recién nacido enfermo».
+C 50 | 50 | 2000 | mg | Cada dosis
+N1 Niño de ___ (edad), ___ kg, traído por ___ desde hace ___. Triángulo: apariencia ___, respiración ___, piel ___. Pérdida del pulso a las ___ h; RCP de ___ min.
+N2 ___ (paro o choque ___) por ___.
+N3 Vía ___, líquidos ___ mL/kg, adrenalina ___ dosis, antibiótico a las ___ h, glucosa ___. Terapia Intensiva Pediátrica avisada a las ___ h.
+
+@m nino-fiebre | Niño con fiebre | fiebre en niño, calentura, lactante febril, fiebre sin foco, meningitis, otitis, infección urinaria, sepsis
+@g pediatria | Urgencias del niño
+@f msf-paracetamol, msf-ibuprofeno, msf-amoxicilina, msf-ceftriaxona, msd-meningitis, sccm-ninos, msd-ivu-ninos, nom-004
+@a inf-meningitis
+! Menor de 1 mes con 38 °C o más | Siempre se hospitaliza: hemocultivo, orina, punción lumbar y antibiótico.
+! De 1 a 3 meses con 38 °C o más | Biometría, orina y hemocultivo aunque se vea bien. Valorar punción lumbar con el adscrito.
+! Manchas moradas que no desaparecen al presionar | Meningococo: ceftriaxona ya.
+! Cuello rígido, fontanela abombada o irritable que no se consuela | Meningitis: antibiótico sin esperar la punción.
+! Somnoliento, moteado o respira rápido | Sepsis: líquidos y antibiótico en 1 h.
+! Fiebre de 5 días o más con ojos, labios o manos rojos | Pensar en Kawasaki.
+? ¿Lleva 5 días o más? | fiebre de 5 días o más
+? ¿Come o bebe menos de la mitad? | disminución de la ingesta
+? ¿Orina menos? | disminución de la orina
+? ¿Tos o dificultad para respirar? | tos o dificultad para respirar
+? ¿Vómito o diarrea? | vómito o diarrea
+? ¿Se jala o le duele el oído? | dolor de oído
+? ¿Llora al orinar o huele mal la orina? | datos urinarios
+? ¿Ronchas? | exantema
+? ¿Tiene vacunas incompletas? | esquema de vacunación incompleto
+? ¿Hay alguien enfermo en casa o viajaron? | contacto con enfermos o viaje reciente
+? ¿Convulsionó con la fiebre? | convulsión con fiebre
+E Mal aspecto o no fija la mirada | mal aspecto general
+E Rigidez de cuello o fontanela abombada | rigidez de nuca o fontanela abombada
+E Petequias | petequias
+E Tímpano abombado | tímpano abombado
+E Exudado en amígdalas | exudado amigdalino
+E Tiraje o estertores | tiraje o estertores
+E Dolor en una articulación o no apoya | dolor articular o rechazo a la marcha
+P Examen de orina y urocultivo | Niña menor de 2 años o niño no circuncidado menor de 1 año sin foco. Muestra por sonda, no por bolsa.
+P Biometría y PCR | Menores de 3 meses o mal aspecto.
+P Hemocultivo | Menores de 3 meses, mal aspecto o defensas bajas.
+P Punción lumbar | Menor de 1 mes, o datos de meningitis.
+P Radiografía de tórax | Solo si hay datos respiratorios o saturación baja.
+S Infección viral | Buen aspecto con tos, rinorrea o contacto enfermo.
+S Infección urinaria | La bacteriana más frecuente sin foco.
+S Otitis media | Tímpano abombado, no solo rojo.
+S Meningitis o sepsis | Mal aspecto: cultivos y antibiótico.
+D Paracetamol | Malestar por fiebre | 15 mg/kg VO cada 6 h. Máximo 1 g por dosis y 60 mg/kg al día | En menor de 1 mes, 10 mg/kg por dosis y nunca sin que lo vea un médico. Revisar mg por mL: gotas y jarabe no son iguales.
+C 15 | 15 | 1000 | mg | Cada dosis
+D Ibuprofeno | Malestar por fiebre, desde los 3 meses | 5-10 mg/kg VO cada 8 h. Máximo 400 mg por dosis y 30 mg/kg al día | No dar con deshidratación, vómito, varicela, dengue o sangrado.
+C 5 | 10 | 400 | mg | Cada dosis
+D Amoxicilina | Otitis media que requiere antibiótico | 30 mg/kg VO cada 8 h. Máximo 1 g por dosis | De 2 años o más, un solo oído y sin secreción se puede observar 48 h. Preguntar alergia.
+C 30 | 30 | 1000 | mg | Cada dosis
+D Ceftriaxona | Sospecha de meningitis o sepsis, mayor de 1 mes | 50 mg/kg IV cada 12 h. Máximo 2 g por dosis | No juntar con calcio IV. No retrasarla por estudios.
+C 50 | 50 | 2000 | mg | Cada dosis
+D Vancomicina | Meningitis, junto con ceftriaxona | 15 mg/kg IV cada 6 h. Máximo 1 g por dosis | Pasar en 1 h o más. Vigilar función renal y niveles.
+C 15 | 15 | 1000 | mg | Cada dosis
+D Dexametasona | Meningitis, antes o con el antibiótico | 0.15 mg/kg IV cada 6 h por 4 días. Máximo 10 mg por dosis | No dar si ya recibió antibiótico hace horas ni en recién nacidos.
+C 0.15 | 0.15 | 10 | mg | Cada dosis
+N1 Niño de ___ (edad), ___ kg, con fiebre de ___ °C desde hace ___, con ___. Ingesta ___, pañales mojados ___ en 24 h. Vacunas ___.
+N2 Fiebre ___ (sin foco o por ___) en paciente de ___ aspecto.
+N3 Antipirético ___ mg, estudios ___, antibiótico ___. Alta con datos de alarma y cita en 24-48 h, u hospitalización: ___.
+
+@m nino-respirar | Niño que respira mal | bronquiolitis, asma, crup, laringotraqueítis, neumonía, silbido, tiraje, cuerpo extraño, estridor, tos de perro
+@g pediatria | Urgencias del niño
+@f msd-asma-dosis, msf-magnesio, aafp-crup-2026, jh-crup, msd-crup, aap-bronquiolitis, aafp-neumonia-ninos-2021, msf-amoxicilina, msd-anafilaxia, nom-004
+@c silverman
+! SatO2 menor de 90 %, azul o cansado | Oxígeno y sala de choque. Si deja de esforzarse, va a parar.
+! Estridor en reposo, babea o se sienta inclinado | No acostarlo ni explorar la garganta. Anestesia y Otorrinolaringología.
+! Se atragantó y empezó de golpe | Cuerpo extraño. Si no puede toser: 5 golpes en la espalda y 5 compresiones; en mayores de 1 año, abdominales.
+! Pecho silencioso, no puede hablar o somnoliento | Crisis asmática que pone en riesgo la vida: Terapia Intensiva.
+! Pausas al respirar en menor de 2 meses | Hospitalizar con monitor.
+! Ronchas o hinchazón de la cara junto con la dificultad para respirar | Anafilaxia: adrenalina IM ya.
+? ¿Empezó de golpe mientras comía o jugaba? | inicio súbito al comer o jugar
+? ¿Tos como de perro o voz ronca? | tos perruna o disfonía
+? ¿Le silba el pecho? | sibilancias
+? ¿Fiebre? | fiebre
+? ¿Es la primera vez? | primer episodio
+? ¿Tiene asma o usa inhalador? | asma o uso de inhalador
+? ¿Ha estado en terapia intensiva por esto? | ingreso previo a terapia intensiva
+? ¿Come menos o moja menos pañales? | disminución de la ingesta o la orina
+? ¿Fue prematuro o tiene cardiopatía? | prematurez o cardiopatía
+? ¿Tiene vacunas incompletas? | esquema de vacunación incompleto
+E Tiraje, aleteo o quejido | tiraje, aleteo o quejido
+E Respiración rápida para su edad | taquipnea para la edad
+E Sibilancias | sibilancias
+E Estertores en un solo lado | estertores localizados
+E Estridor en reposo | estridor en reposo
+E Ruidos disminuidos en un lado | ruidos respiratorios disminuidos de un lado
+P SatO2 | A todos. Meta de 92-95 %.
+P Contar la respiración 1 min completo | Rápida: más de 60 en menor de 2 meses, 50 de 2 a 12 meses, 40 de 1 a 5 años.
+P Radiografía de tórax | Solo si es grave, hay fiebre con foco o sospecha de cuerpo extraño. No de rutina en bronquiolitis, asma ni crup.
+P Gasometría | Si está cansado: un CO2 normal en crisis grave es mala señal.
+S Bronquiolitis | Menor de 2 años con catarro y sibilancias: clínica, sin estudios.
+S Asma | Mejora con salbutamol.
+S Crup | Tos perruna y estridor: clínica.
+S Neumonía | Fiebre, respiración rápida y estertores.
+S Cuerpo extraño | Inicio súbito; radiografía normal no lo descarta: broncoscopia.
+D Oxígeno y aspiración nasal | SatO2 baja | Puntas o mascarilla, meta de 92-95 % | En bronquiolitis es el tratamiento, junto con líquidos. No sirven salbutamol, corticoides ni antibiótico de rutina.
+D Salbutamol nebulizado | Asma | 0.15 mg/kg cada 20 min, 3 dosis. Mínimo 2.5 mg y máximo 5 mg por dosis | En inhalador con espaciador: 4-10 disparos cada 20 min. Baja el potasio.
+C 0.15 | 0.15 | 5 | mg | Cada dosis | 2.5
+D Ipratropio nebulizado | Asma moderada o grave, junto con salbutamol | 0.25-0.5 mg cada 20 min, 3 dosis | Solo en las primeras horas.
+D Prednisolona o prednisona | Asma, en la primera hora | 1-2 mg/kg VO al día por 3-5 días. Máximo al día: 20 mg en menores de 2 años, 30 mg de 3 a 5 y 40 mg de 6 a 11 | Si vomita, metilprednisolona IV 1-2 mg/kg al día.
+C 1 | 2 | 40 | mg | Al día, sin pasar de 20 mg si es menor de 2 años ni de 30 mg de 3 a 5,
+D Sulfato de magnesio | Asma grave que no mejora | 40 mg/kg IV en 20 min, dosis única. Máximo 2 g | Vigilar presión y respiración.
+C 40 | 40 | 2000 | mg
+D Dexametasona | Crup de cualquier gravedad | 0.6 mg/kg VO, IM o IV, una dosis. Máximo 12 mg | Otras guías ponen el máximo en 10 o 16 mg. VO funciona igual.
+C 0.6 | 0.6 | 12 | mg
+D Adrenalina racémica nebulizada | Crup con estridor en reposo | 0.5 mL de solución al 2.25 % diluida en salina; se puede repetir a las 2 h | Si solo hay adrenalina de 1 mg/mL, la dosis es otra: usar el protocolo del hospital. Vigilar 2-4 h: el estridor puede volver.
+D Amoxicilina | Neumonía que se va a casa | 30 mg/kg VO cada 8 h por 5-7 días. Máximo 1 g por dosis | Preguntar alergia. Hospitalizar con SatO2 menor de 90-92 %, menor de 3-6 meses o si no bebe.
+C 30 | 30 | 1000 | mg | Cada dosis
+D Adrenalina IM | Anafilaxia | 0.01 mg/kg de 1 mg/mL en el muslo; repetir cada 5-15 min. Máximo 0.5 mg | Es el primer fármaco, antes que salbutamol o antihistamínico.
+C 0.01 | 0.01 | 0.5 | mg
+N1 Niño de ___ (edad), ___ kg, con ___ desde hace ___. SatO2 ___ % al aire, FR ___. Episodios previos: ___. Ingesta: ___.
+N2 Dificultad respiratoria ___ (leve, moderada o grave) por ___.
+N3 Oxígeno a ___ L, ___ cada ___ min, corticoide a las ___ h. Revaloración a la hora: ___. Destino: ___.
+
+@m nino-diarrea | Niño con diarrea o vómito | diarrea en niño, vómito, gastroenteritis, deshidratación, suero oral, plan A, plan B, plan C, zinc, rotavirus
+@g pediatria | Urgencias del niño
+@f msf-diarrea, msf-deshidratacion, msf-desnutricion, msf-ondansetron, msf-paracetamol, nom-004
+@a ped-deshidratacion
+@c holliday-segar
+! Letárgico, no puede beber o pliegue muy lento | Plan C: Ringer lactato IV ya.
+! Vómito verde | Obstrucción hasta demostrar lo contrario: ayuno y Cirugía.
+! Sangre en heces con palidez u orina escasa | Síndrome urémico hemolítico: biometría y creatinina. No dar antibiótico sin decidirlo con el adscrito.
+! Vómito sin diarrea con dolor de cabeza, somnolencia o respiración profunda | Pensar en meningitis, presión intracraneal o cetoacidosis: glucosa.
+! Desnutrición grave | Los líquidos IV rápidos pueden matarlo: usar el plan para desnutrido.
+! Menor de 2 meses | Hospitalizar o valorar con el adscrito aunque se vea bien.
+? ¿Bebe con mucha sed? | sed intensa
+? ¿No quiere o no puede beber? | rechazo o incapacidad para beber
+? ¿Vomita todo? | vómito de todo lo que toma
+? ¿El vómito es verde? | vómito biliar
+? ¿Sangre en las heces? | sangre en heces
+? ¿Fiebre? | fiebre
+? ¿Orinó en las últimas 6 horas? | orina en las últimas 6 h
+? ¿Dolor de panza que va y viene con llanto? | dolor abdominal tipo cólico
+? ¿Le dieron loperamida, antibiótico o un remedio? | tratamiento previo
+? ¿Toma pecho? | lactancia materna
+E Ojos hundidos | ojos hundidos
+E Pliegue que regresa lento | pliegue cutáneo lento
+E Irritable o letárgico | irritabilidad o letargo
+E Boca seca o sin lágrimas | mucosas secas
+E Llenado capilar mayor de 2 s | llenado capilar lento
+E Abdomen distendido o rígido | distensión o rigidez abdominal
+P Peso | Compararlo con el anterior: es la mejor medida de lo perdido.
+P Glucosa capilar | Si está somnoliento o come poco.
+P Electrolitos y creatinina | Solo en deshidratación grave, plan C o diagnóstico dudoso.
+P Coprocultivo | Con sangre, fiebre alta, viaje o brote. No de rutina.
+S Gastroenteritis viral | Clínica, sin estudios.
+S Disentería | Sangre y fiebre: cultivo.
+S Invaginación | Cólicos, vómito y heces como jalea: ultrasonido.
+S Cetoacidosis | Glucosa capilar y cetonas.
+D Suero oral, plan A | Sin deshidratación | Después de cada evacuación: 50-100 mL en menores de 2 años y 100-200 mL desde los 2 años | Seguir pecho y comida. Nada de refresco ni bebida deportiva.
+D Suero oral, plan B | Deshidratación con 2 signos o más | 75 mL/kg en 4 h, a cucharadas | Si vomita, esperar 10 min y seguir más lento. Si no se puede, sonda a 20 mL/kg/h.
+C 75 | 75 | 0 | mL | Total en 4 h
+D Ringer lactato, plan C, primera parte | Deshidratación grave sin desnutrición | 30 mL/kg IV: en 1 h si es menor de 1 año, en 30 min si es mayor | Si el pulso sigue débil, repetir. Dar suero oral en cuanto beba.
+C 30 | 30 | 0 | mL
+D Ringer lactato, plan C, segunda parte | Después de recuperar el pulso | 70 mL/kg IV: en 5 h si es menor de 1 año, en 2.5 h si es mayor | Revisar cada 15-30 min y reclasificar al terminar.
+C 70 | 70 | 0 | mL
+D Ondansetrón | Vómito que impide el suero oral, desde los 6 meses | 0.15 mg/kg VO, una dosis. Máximo 4 mg | Alarga el QT. No dar loperamida ni metoclopramida.
+C 0.15 | 0.15 | 4 | mg
+D Zinc | Toda diarrea en menores de 5 años | 20 mg VO al día por 10-14 días; 10 mg en menores de 6 meses | Dar aunque ya haya mejorado.
+N1 Niño de ___ (edad), ___ kg (previo ___ kg), con ___ evacuaciones y ___ vómitos en 24 h desde hace ___. Última orina hace ___ h.
+N2 Gastroenteritis con deshidratación ___ (sin signos, con signos o grave).
+N3 Plan ___: ___ mL en ___ h. Revaloración a las ___ h. Zinc ___ mg. Datos de alarma explicados a ___.
+
+@m nino-convulsion | Niño con convulsión | convulsión en niño, crisis febril, epilepsia, ataque, estado epiléptico, fiebre y convulsión
+@g pediatria | Urgencias del niño
+@f jh-estado-epileptico, pmc-ee-2020, msd-cfebril, aes-ee-2016, msd-rcp-ped, nom-004
+! Lleva 5 min o más, o no despierta entre una y otra | Estado epiléptico: benzodiacepina ya.
+! Glucosa menor de 60 mg/dL | Dextrosa al 10 % IV.
+! Fiebre con cuello rígido, petequias o no recupera su estado | Meningitis: antibiótico sin esperar la punción.
+! Menor de 6 meses o recién nacido | No es crisis febril: hospitalizar y buscar causa.
+! Duró más de 15 min, fue de un lado o se repitió en 24 h | Crisis febril compleja: observar y buscar causa.
+! Golpe, moretones o historia que no cuadra | Tomografía y pensar en maltrato.
+? ¿Duró más de 5 minutos? | duración mayor de 5 min
+? ¿Fue en todo el cuerpo? | crisis generalizada
+? ¿Se repitió hoy? | crisis repetidas en 24 h
+? ¿Tenía fiebre? | fiebre
+? ¿Ya había convulsionado? | convulsiones previas
+? ¿Toma medicamento para convulsiones? | uso de antiepiléptico
+? ¿Se saltó dosis? | omisión del antiepiléptico
+? ¿Se golpeó? | trauma craneal
+? ¿Pudo tomar algo? | posible ingesta de tóxico
+? ¿Hay familiares con crisis febriles o epilepsia? | antecedente familiar de crisis
+? ¿Se desarrolla más lento que otros niños? | retraso del desarrollo
+E Sigue convulsionando | crisis activa
+E No recupera su estado normal | alteración de la conciencia
+E Debilidad de un lado | déficit motor focal
+E Rigidez de cuello o fontanela abombada | rigidez de nuca o fontanela abombada
+E Foco de infección | foco infeccioso
+E Moretones o manchas en la piel | equimosis o manchas en la piel
+P Glucosa capilar | A todos, de inmediato.
+P Sodio, calcio y magnesio | Menores de 6 meses, vómito, diarrea o si no recupera.
+P Punción lumbar | Con datos de meningitis. En crisis febril simple con buen aspecto no se hace.
+P Tomografía | Trauma, déficit o no recupera. No en crisis febril simple.
+P Nivel del antiepiléptico | Si ya lo toma.
+S Crisis febril simple | 6 meses a 5 años, generalizada, menos de 15 min, una en 24 h: no requiere estudios.
+S Epilepsia | Buscar dosis perdidas o infección; electroencefalograma.
+S Infección del sistema nervioso | Punción lumbar.
+S Alteración metabólica | Glucosa, sodio y calcio.
+D Midazolam IM o intranasal | 5 min o más, sin vena | IM 0.2 mg/kg; intranasal 0.2-0.3 mg/kg. Máximo 10 mg | Vigilar respiración con oxígeno y bolsa a la mano. No buscar vena antes de darlo.
+C 0.2 | 0.2 | 10 | mg | IM
+D Lorazepam | 5 min o más, con vena | 0.1 mg/kg IV. Máximo 4 mg; repetir una vez a los 5 min | Más de 2 dosis de benzodiacepina deprime la respiración: pasar a la segunda línea.
+C 0.1 | 0.1 | 4 | mg
+D Diazepam IV | Si no hay lorazepam | 0.15-0.2 mg/kg IV. Máximo 10 mg; repetir una vez | No usar IM.
+C 0.15 | 0.2 | 10 | mg
+D Diazepam rectal | Sin vena ni midazolam | 0.2-0.5 mg/kg rectal. Máximo 20 mg | La dosis más alta es para los más pequeños.
+C 0.2 | 0.5 | 20 | mg
+D Levetiracetam | Segunda línea, si sigue tras 2 dosis | 60 mg/kg IV en 10 min. Máximo 4 500 mg | Es la opción más sencilla. Ajustar el mantenimiento por función renal.
+C 60 | 60 | 4500 | mg
+D Valproato | Segunda línea, desde los 2 años | 40 mg/kg IV en 10 min. Máximo 3 000 mg | No dar con daño hepático ni sospecha de enfermedad mitocondrial.
+C 40 | 40 | 3000 | mg
+D Dextrosa al 10 % | Glucosa baja | 5 mL/kg IV (0.5 g/kg). Máximo 250 mL | Repetir la glucosa a los 15 min.
+C 5 | 5 | 250 | mL
+N1 Niño de ___ (edad), ___ kg, con convulsión de ___ min a las ___ h, ___ (generalizada o de un lado), con temperatura de ___ °C. Recuperó en ___ min. Previas: ___.
+N2 ___ (crisis febril simple, compleja, estado epiléptico o crisis provocada por ___).
+N3 Benzodiacepina a las ___ h (___ mg), segunda línea ___. Causa: ___. Observación ___ h. Se explica a la familia qué hacer si se repite.
+
+@m nino-abdomen | Niño con dolor de panza | dolor abdominal en niño, apendicitis, invaginación, estreñimiento, vómito verde, torsión, hernia
+@g pediatria | Urgencias del niño
+@f msd-apendicitis, msd-invaginacion, msd-torsion-testicular, msf-paracetamol, msf-ondansetron, msf-ceftriaxona, msf-metronidazol, msf-morfina, sccm-ninos, nom-004
+@c alvarado
+! Vómito verde | Obstrucción o malrotación con vólvulo: Cirugía ya.
+! Llanto en crisis con piernas encogidas, palidez o heces como jalea | Invaginación: ultrasonido y Cirugía.
+! Abdomen rígido o dolor al caminar o brincar | Peritonitis: ayuno, antibiótico y Cirugía.
+! Niño varón con dolor bajo | Revisar siempre los testículos: torsión.
+! Bulto en la ingle que no se mete | Hernia atorada: Cirugía ya.
+! Respira profundo, bebe y orina mucho | Cetoacidosis: glucosa capilar.
+! Moretones o historia que no cuadra | Trauma o maltrato: ultrasonido, enzimas hepáticas y Trabajo Social.
+? ¿Empezó en el ombligo y se pasó abajo a la derecha? | migración del dolor a fosa iliaca derecha
+? ¿Vomitó? | vómito
+? ¿El vómito es verde? | vómito biliar
+? ¿Perdió el hambre? | hiporexia
+? ¿Fiebre? | fiebre
+? ¿Diarrea? | diarrea
+? ¿Evacúa duro o cada varios días? | estreñimiento
+? ¿Sangre en heces? | sangre en heces
+? ¿Le arde al orinar? | disuria
+? ¿Tos o dolor de garganta? | tos u odinofagia
+? ¿Se golpeó el abdomen? | trauma abdominal
+? Si ya regla: ¿tiene retraso? | retraso menstrual
+E Dolor abajo a la derecha | dolor en fosa iliaca derecha
+E Rigidez o rebote | datos de irritación peritoneal
+E Le duele al brincar | dolor al brincar
+E Masa palpable | masa abdominal palpable
+E Testículo doloroso o alto | dolor o elevación testicular
+E Bulto en la ingle | hernia inguinal palpable
+E Manchas moradas en las piernas | púrpura en piernas
+P Ultrasonido | Primera opción para apendicitis, invaginación y ovario. Con testículo doloroso no debe retrasar la cirugía.
+P Biometría y PCR | Normales no descartan apendicitis temprana.
+P Examen de orina | Infección; leucocitos también salen en apendicitis.
+P Glucosa capilar | Siempre.
+P Prueba de embarazo | En adolescentes que ya reglan.
+S Apendicitis | Ultrasonido y Cirugía. En menores de 5 años suele llegar perforada.
+S Invaginación | De 3 meses a 3 años; ultrasonido y enema.
+S Estreñimiento | Diagnóstico de descarte, con abdomen blando.
+S Neumonía de la base | Tos, fiebre y respiración rápida.
+S Púrpura de Henoch-Schönlein | Púrpura en piernas, dolor articular; examen de orina.
+D Paracetamol | Dolor | 15 mg/kg VO o IV cada 6 h. Máximo 1 g por dosis y 60 mg/kg al día | Quitar el dolor no oculta la apendicitis.
+C 15 | 15 | 1000 | mg | Cada dosis
+D Morfina | Dolor intenso, mayor de 6 meses | 0.05 mg/kg IV cada 10 min, hasta un total de 0.1 mg/kg (máximo 5 mg por fracción); repetir a las 4 h si hace falta | Con monitor, bolsa y naloxona a la mano. Decidir con el adscrito.
+C 0.05 | 0.05 | 5 | mg | Cada fracción
+D Ondansetrón | Vómito, sin obstrucción, desde los 6 meses | 0.15 mg/kg VO. Máximo 4 mg | No dar con vómito verde. Alarga el QT.
+C 0.15 | 0.15 | 4 | mg
+D Cristaloide balanceado | Choque o deshidratación grave | 10-20 mL/kg IV y revalorar. Máximo 1 000 mL por bolo | Ayuno mientras lo ve Cirugía.
+C 10 | 20 | 1000 | mL | Cada bolo
+D Ceftriaxona + metronidazol | Apendicitis o peritonitis | Ceftriaxona 50-100 mg/kg IV cada 24 h (máximo 2 g) + metronidazol 10 mg/kg IV cada 8 h (máximo 500 mg por dosis) | Preguntar alergia. Decidir con Cirugía.
+C 50 | 100 | 2000 | mg | Ceftriaxona
+N1 Niño de ___ (edad), ___ kg, con dolor en ___ desde hace ___ h, con vómito ___ (color ___), fiebre ___. Última evacuación: ___. Último alimento: ___ h.
+N2 Dolor abdominal a descartar ___. Alvarado ___ puntos.
+N3 Ayuno, analgesia, ultrasonido a las ___ h. Interconsulta a Cirugía Pediátrica: ___. Revaloración cada ___ h.
+
+@m nino-ronchas | Niño con manchas o ronchas | exantema, ronchas, sarampión, varicela, Kawasaki, meningococo, urticaria, anafilaxia, púrpura, escarlatina
+@g pediatria | Urgencias del niño
+@f msd-anafilaxia, msf-ceftriaxona, msd-kawasaki, aha-kawasaki-2024, msd-sarampion, cdc-faringitis, msf-paracetamol, nom-004
+@a urg-anafilaxia
+! Manchas moradas que no desaparecen al presionar, con fiebre | Meningococo: ceftriaxona en minutos y sala de choque.
+! Ronchas con vómito, silbido, ronquera o desmayo | Anafilaxia: adrenalina IM ya.
+! Fiebre de 5 días o más con ojos, labios, lengua o manos rojos | Kawasaki: ecocardiograma e inmunoglobulina.
+! Piel que se desprende, ampollas o llagas en boca y ojos | Stevens-Johnson o piel escaldada: suspender fármacos y hospitalizar.
+! Fiebre, tos, ojos rojos y manchas que bajan de la cara | Sarampión: aislar en aire y notificar de inmediato.
+! Moretones con palidez o sin golpe | Leucemia o plaquetas bajas: biometría hoy.
+? ¿Fiebre? | fiebre
+? ¿Lleva 5 días o más con fiebre? | fiebre de 5 días o más
+? ¿Le da comezón? | prurito
+? ¿Comió algo nuevo o le picó un insecto? | alimento nuevo o picadura
+? ¿Tomó un medicamento nuevo? | medicamento nuevo
+? ¿Tos, ojos rojos o escurrimiento? | tos, conjuntivitis o rinorrea
+? ¿Tiene vacunas incompletas? | esquema de vacunación incompleto
+? ¿Alguien cerca está igual? | contacto con caso similar
+? ¿Dolor de garganta? | odinofagia
+? ¿Dolor de panza o articulaciones? | dolor abdominal o articular
+E Manchas que no blanquean al presionar | petequias o púrpura
+E Habones | habones
+E Vesículas en distintas etapas | vesículas en distintas etapas
+E Labios o lengua rojos | labios o lengua eritematosos
+E Hinchazón de manos o pies | edema de manos o pies
+E Puntos blancos dentro de la mejilla | manchas de Koplik
+E Llenado capilar mayor de 2 s | llenado capilar lento
+P Prueba del vaso | Presionar con un vidrio: si no desaparece, es urgencia hasta aclarar.
+P Biometría con plaquetas | Toda mancha que no blanquea.
+P Coagulación, hemocultivo y PCR | Púrpura con fiebre.
+P Examen de orina | Púrpura en piernas: riñón. También en Kawasaki.
+P Muestra para sarampión | Suero y exudado faríngeo, por Epidemiología.
+S Exantema viral | Buen aspecto y blanquea.
+S Kawasaki | Criterios clínicos y ecocardiograma. Puede ser incompleto en menores de 1 año.
+S Escarlatina | Piel de lija y lengua de fresa: prueba de estreptococo.
+S Púrpura de Henoch-Schönlein | Púrpura en piernas y glúteos con plaquetas normales.
+S Trombocitopenia inmune | Buen aspecto, plaquetas bajas y resto normal.
+D Adrenalina IM | Anafilaxia | 0.01 mg/kg de 1 mg/mL en el muslo; repetir cada 5-15 min. Máximo 0.5 mg | Es el primer fármaco. Acostado, no ponerlo de pie de golpe.
+C 0.01 | 0.01 | 0.5 | mg
+D Ceftriaxona | Púrpura con fiebre, mayor de 1 mes | 50 mg/kg IV cada 12 h; IM si no hay vena. Máximo 2 g por dosis | No esperar la punción ni el traslado.
+C 50 | 50 | 2000 | mg | Cada dosis
+D Inmunoglobulina IV | Kawasaki, en los primeros 10 días | 2 g/kg IV en 10-12 h, dosis única | Con Cardiología. El ácido acetilsalicílico se agrega según la guía; retrasar vacunas de virus vivos 11 meses.
+C 2 | 2 | 0 | g
+D Amoxicilina | Escarlatina o faringitis por estreptococo | 50 mg/kg VO una vez al día por 10 días. Máximo 1 g | Preguntar alergia.
+C 50 | 50 | 1000 | mg | Dosis al día
+D Paracetamol | Fiebre con malestar | 15 mg/kg VO cada 6 h. Máximo 1 g por dosis y 60 mg/kg al día | Sin ácido acetilsalicílico en varicela o influenza: riesgo de Reye.
+C 15 | 15 | 1000 | mg | Cada dosis
+N1 Niño de ___ (edad), ___ kg, con manchas ___ (planas, elevadas o vesículas) que iniciaron en ___ hace ___, con fiebre de ___ días. Blanquean: ___. Vacunas: ___. Contactos: ___.
+N2 Exantema ___, probable ___.
+N3 Aislamiento ___, estudios ___, tratamiento ___. Notificación a Epidemiología: ___. Datos de alarma explicados.
+
+@m nino-golpe | Niño que se golpeó la cabeza | trauma de cráneo en niño, se cayó, TCE pediátrico, PECARN, caída de la cama, chichón, maltrato
+@g pediatria | Urgencias del niño
+@f pecarn, aafp-maltrato-2013, pmc-tce-ninos, jh-estado-epileptico, msf-paracetamol, nom-004
+@c glasgow
+! Glasgow de 8 o menos, o baja 2 puntos | Asegurar vía aérea, tomografía y Neurocirugía.
+! Pupila grande, postura anormal o pulso lento con presión alta | Herniación: cabecera a 30°, solución hipertónica y Neurocirugía.
+! Glasgow de 14 o menos, fractura palpable o datos de fractura de base | Riesgo alto: tomografía.
+! Fontanela abombada, vómito repetido o convulsión | Tomografía u observación según el conjunto.
+! Historia que cambia, demora en traerlo o moretones en un bebé que no camina | Maltrato: hospitalizar y Trabajo Social. No regresar a casa sin valorar.
+! Somnoliento o «no es él» según la mamá | Cuenta como alteración de la conciencia.
+? ¿Perdió el conocimiento? | pérdida de conocimiento
+? ¿Vomitó? | vómito
+? ¿Lo notan distinto a lo normal? | conducta distinta a la habitual según la familia
+? ¿Dolor de cabeza muy fuerte? | cefalea intensa
+? ¿Convulsionó? | convulsión
+? ¿Cayó de más de 90 cm (menor de 2 años) o de 1.5 m (mayor)? | caída de altura peligrosa
+? ¿Fue atropellado o choque de auto? | mecanismo grave
+? ¿Alguien vio la caída? | caída presenciada
+? ¿Tiene problema para coagular? | trastorno de la coagulación
+? ¿La historia cambió o tardaron en traerlo? | historia inconsistente o demora en la atención
+E Chichón que no es en la frente (menor de 2 años) | hematoma de cuero cabelludo no frontal
+E Hundimiento o fractura palpable | fractura de cráneo palpable
+E Ojos de mapache, moretón tras la oreja o líquido claro | datos de fractura de base de cráneo
+E Somnoliento o agitado | somnolencia o agitación
+E Debilidad o pupilas distintas | déficit focal o anisocoria
+E Moretones en tronco, orejas o cuello | equimosis en tronco, orejas o cuello
+P Regla PECARN | Riesgo muy bajo: sin tomografía. Riesgo medio: observar 4-6 h o tomografía según experiencia y síntomas.
+P Tomografía de cráneo | Solo riesgo alto o si empeora: evita radiación innecesaria.
+P Glucosa capilar | Si está somnoliento o convulsionó.
+P Biometría y coagulación | Con hematoma grande, sangrado o trastorno conocido.
+P Fondo de ojo y serie ósea | Con sospecha de maltrato en menores de 2 años.
+S Trauma leve | Observación y alta con instrucciones.
+S Hemorragia intracraneal | Tomografía.
+S Maltrato | Lesiones de distinta edad o que no concuerdan.
+S Conmoción | Reposo relativo 24-48 h y regreso gradual a escuela y deporte.
+D Solución salina al 3 % | Herniación o presión intracraneal alta | 2-5 mL/kg IV en 10-20 min | Avisar a Neurocirugía. Sodio no mayor de 160 mEq/L.
+C 2 | 5 | 0 | mL
+D Manitol al 20 % | Alternativa, con presión normal | 0.5-1 g/kg IV | No dar con presión baja: empeora el choque.
+C 0.5 | 1 | 0 | g
+D Levetiracetam | Convulsión que no cede con benzodiacepina | 60 mg/kg IV en 10 min. Máximo 4 500 mg | Primero midazolam o lorazepam.
+C 60 | 60 | 4500 | mg
+D Paracetamol | Dolor | 15 mg/kg VO cada 6 h. Máximo 1 g por dosis y 60 mg/kg al día | No dar ibuprofeno si puede haber sangrado.
+C 15 | 15 | 1000 | mg | Cada dosis
+N1 Niño de ___ (edad), ___ kg, cae de ___ cm sobre ___ a las ___ h, presenciado por ___. Pérdida de conocimiento ___, vómitos ___, conducta ___. Glasgow ___.
+N2 Trauma craneoencefálico ___ con riesgo ___ por PECARN.
+N3 Observación hasta las ___ h con Glasgow cada ___. Tomografía: ___. Instrucciones por escrito a ___. Trabajo Social: ___.
+
+@m nino-toxico | Niño que tragó o se atragantó con algo | intoxicación en niño, se tomó, pila de botón, moneda, cuerpo extraño, cloro, sosa, imán, medicamento, atragantado
+@g pediatria | Urgencias del niño
+@f aha-antidotos-2025, msf-carbon, msd-paracetamol, aafp-cuerpo-extrano-2026, msd-rcp-ped, nom-004
+! No puede toser, llorar ni hablar | Atragantado: 5 golpes en la espalda y 5 compresiones en el pecho; en mayores de 1 año, compresiones abdominales. Si se desmaya, RCP.
+! Pila de botón | Radiografía ya. En el esófago quema en pocas horas: endoscopia de urgencia. Si tiene más de 1 año, puede darse miel mientras llega.
+! Dos o más imanes, o imán con metal | Endoscopia o Cirugía: perforan el intestino.
+! Sosa, destapacaños, cloro concentrado o ácido | No provocar vómito, no carbón, nada por boca. Endoscopia.
+! Gasolina, thinner o petróleo | No provocar vómito ni lavar: el daño es al pulmón. Observar 6 h con saturación.
+! Pastilla de un adulto (presión, corazón, diabetes, opioide, antidepresivo) | Una sola puede matar: observar con monitor aunque se vea bien.
+! Respira poco y pupilas chicas | Opioide: ventilar y naloxona.
+? ¿Se sabe qué fue y trajeron el envase? | producto identificado
+? ¿Fue hace menos de 1 hora? | evento hace menos de 1 h
+? ¿Tose, silba o babea desde entonces? | tos, sibilancias o sialorrea desde el evento
+? ¿Vomitó? | vómito
+? ¿Le duele al tragar? | odinofagia
+? ¿Pudo ser pila, imán u objeto con filo? | ingesta de pila, imán u objeto punzante
+? ¿Hay medicamentos de adultos en casa? | acceso a medicamentos de adultos
+? ¿Está más dormido o agitado? | somnolencia o agitación
+? ¿Otro niño también tomó? | otros niños expuestos
+? ¿Ya le dieron leche, agua o algo para vomitar? | manejo previo en casa
+? Si es adolescente: ¿fue a propósito? | ingesta intencional
+E Babeo o no puede tragar | sialorrea o disfagia
+E Ruidos distintos entre los dos lados | ruidos respiratorios asimétricos
+E Quemaduras en labios o boca | quemaduras orales
+E Pupilas chicas o grandes | alteración del tamaño de las pupilas
+E Somnolencia | somnolencia
+E Olor a químico o solvente | olor a químico o solvente
+P Radiografía de cuello, tórax y abdomen | De frente y de lado. La pila tiene doble borde; la moneda no. El plástico y la comida no se ven.
+P Glucosa capilar | Siempre: alcohol y fármacos de diabetes la bajan.
+P ECG | Con fármacos o producto desconocido.
+P Nivel de paracetamol a las 4 h | Si pudo tomarlo.
+P SatO2 continua | Hidrocarburos, opioides o cuerpo extraño.
+S Cuerpo extraño en la vía aérea | Radiografía normal no lo descarta: broncoscopia.
+S Cuerpo extraño en el esófago | Radiografía y endoscopia.
+S Intoxicación por medicamento | Toxíndrome, ECG y centro de toxicología.
+S Cáustico | Endoscopia en las primeras 24 h.
+D Naloxona | Opioide con respiración deprimida | 0.1 mg/kg IV, IM o intraósea. Máximo 2 mg; repetir cada 2-3 min | Dura menos que el opioide: vigilar varias horas.
+C 0.1 | 0.1 | 2 | mg
+D Carbón activado | Primera hora, despierto, con un tóxico que se adsorbe | Menor de 1 año: 1 g/kg VO. De 1 a 12 años: 25 g. Mayor de 12: 50 g | No con cáusticos, hidrocarburos, alcohol, hierro ni litio, ni si está somnoliento. No forzarlo por sonda.
+C 1 | 1 | 25 | g | Solo menor de 1 año,
+D N-acetilcisteína | Paracetamol en dosis tóxica o nivel alto | 150 mg/kg IV en 60 min; luego 50 mg/kg en 4 h y 100 mg/kg en 16 h | En niños se diluye en poco volumen: seguir el protocolo del hospital para no bajar el sodio.
+C 150 | 150 | 0 | mg | Primera dosis, en 60 min
+D Atropina | Insecticida con secreciones o broncoespasmo | 0.02 mg/kg IV; duplicar cada 5 min hasta secar los pulmones. Máximo 2 mg la primera dosis | Quitar ropa y lavar la piel, con guantes.
+C 0.02 | 0.02 | 2 | mg | Primera dosis
+D Dextrosa al 10 % | Glucosa baja | 5 mL/kg IV (0.5 g/kg). Máximo 250 mL | Con sulfonilurea la glucosa vuelve a bajar: hospitalizar 24 h.
+C 5 | 5 | 250 | mL
+N1 Niño de ___ (edad), ___ kg, ingiere o aspira ___ (cantidad ___) a las ___ h, presenciado por ___. Síntomas: ___. Manejo en casa: ___.
+N2 ___ (intoxicación por ___, ingesta de cáustico o cuerpo extraño en ___).
+N3 Centro de toxicología a las ___ h. ___ (antídoto, endoscopia o broncoscopia) a las ___ h. Observación ___ h. Prevención en casa explicada.
+
+@m bebe | Recién nacido enfermo o amarillo | recién nacido, neonato, sepsis neonatal, ictericia, bilirrubina, fototerapia, hipoglucemia neonatal, no come, bebé amarillo
+@g pediatria | Recién nacido
+@f msf-recien-nacido, msd-hipoglucemia-rn, msd-atb-neonatal, msd-sepsis-neonatal, msf-gentamicina, aap-bili-2022, aap-sepsis-2018, msf-vitamina-k, msf-paracetamol, nom-004
+@a ped-neonato
+@c apgar, silverman
+! Temperatura de 38 °C o más, o menor de 35.5 °C | Sepsis: cultivos, punción lumbar y antibiótico en 1 h.
+! Pausas al respirar, quejido o más de 60 por minuto | Oxígeno, calentar y Neonatología.
+! No come, flojo o cuesta despertarlo | Glucosa capilar ya y buscar sepsis.
+! Amarillo en las primeras 24 h de vida | Siempre anormal: bilirrubina, grupo, Rh y Coombs.
+! Amarillo con llanto agudo, cuello arqueado o muy dormido | Encefalopatía por bilirrubina: fototerapia intensa y exanguinotransfusión.
+! Vómito verde o panza distendida | Malrotación o enterocolitis: ayuno, sonda y Cirugía.
+! Choque o azul que no mejora con oxígeno en la primera semana | Cardiopatía dependiente del conducto: Neonatología y Cardiología para prostaglandina.
+! Heces blancas o sin color | Atresia de vías biliares: bilirrubina directa.
+? ¿Nació antes de la semana 37? | prematurez
+? ¿La mamá tuvo fiebre o infección en el parto? | fiebre o infección materna
+? ¿La bolsa se rompió 18 horas o más antes? | ruptura de membranas de 18 h o más
+? ¿Se puso amarillo el primer día? | ictericia en las primeras 24 h
+? ¿Come menos o se cansa al comer? | mala alimentación
+? ¿Moja menos de 6 pañales al día? | disminución de pañales mojados
+? ¿Un hermano necesitó fototerapia? | hermano con fototerapia
+? ¿La mamá es O o Rh negativo? | madre O o Rh negativo
+? ¿Ha perdido peso? | pérdida de peso
+? ¿Convulsión o movimientos raros? | convulsión o movimientos anormales
+? ¿La mamá tiene diabetes? | madre con diabetes
+E Color amarillo hasta piernas o plantas | ictericia hasta piernas o plantas
+E Flojo o reflejo de succión débil | hipotonía o succión débil
+E Tiraje o quejido | tiraje o quejido
+E Ombligo rojo o con pus | onfalitis
+E Fontanela abombada | fontanela abombada
+E Pulsos femorales débiles | pulsos femorales débiles
+E Llenado capilar mayor de 3 s | llenado capilar lento
+P Glucosa capilar | A todo recién nacido enfermo.
+P Bilirrubina total y directa | A ojo no sirve. Ubicarla en la gráfica por horas de vida y semanas.
+P Hemocultivo, biometría y PCR | Sospecha de sepsis.
+P Punción lumbar | Fiebre o mal aspecto; si está inestable, después del antibiótico.
+P Grupo, Rh y Coombs | Del bebé y la mamá si hay ictericia temprana.
+P SatO2 en mano derecha y un pie | Una diferencia de más de 3 % sugiere cardiopatía.
+S Sepsis neonatal | Puede no tener fiebre: basta que «no se vea bien».
+S Ictericia fisiológica o por poca leche | Empieza después de 24 h, buen aspecto.
+S Hemólisis | Primeras 24 h, Coombs positivo o sube rápido.
+S Cardiopatía | Cianosis, pulsos débiles o soplo: ecocardiograma.
+S Error del metabolismo | Vómito, letargo, acidosis o amonio alto.
+D Ampicilina | Sepsis, más de 2 kg | 50 mg/kg IV cada 8 h; con meningitis, 100 mg/kg cada 8 h | Con 2 kg o menos se espacia cada 12 h.
+C 50 | 50 | 0 | mg | Cada dosis, sin meningitis
+D Gentamicina | Junto con ampicilina | 5 mg/kg IV cada 24 h | Con menos de 2 kg en la primera semana cambia la dosis o el intervalo: seguir el protocolo de Neonatología. Medir niveles y creatinina.
+C 5 | 5 | 0 | mg
+D Cefotaxima | Meningitis o si no se puede gentamicina | 50 mg/kg IV cada 12 h hasta los 7 días; cada 8 h de 8 a 28 días | No usar ceftriaxona en recién nacidos amarillos o con calcio IV.
+C 50 | 50 | 0 | mg | Cada dosis
+D Dextrosa al 10 % | Glucosa menor de 45 mg/dL con síntomas, o que no sube al comer | 2 mL/kg IV en 5-10 min y luego infusión de 4-8 mg/kg/min | Nunca al 50 %. Repetir la glucosa a los 30 min.
+C 2 | 2 | 0 | mL
+D Fototerapia | Bilirrubina en el umbral de la guía AAP 2022 para sus horas de vida, semanas y riesgos | Luz azul intensa con la mayor piel descubierta y ojos tapados; seguir el pecho | Si está a 2 mg/dL o menos del umbral de exanguinotransfusión, es urgencia: Neonatología ya. El sol no es tratamiento.
+D Fenobarbital | Convulsión neonatal, tras corregir glucosa y calcio | 20 mg/kg IV en 30 min; si sigue, 10 mg/kg más. Máximo total 40 mg/kg | Vigilar respiración.
+C 20 | 20 | 0 | mg | Primera dosis
+D Vitamina K | Sangrado, o si no la recibió al nacer | Preventiva: 1 mg IM una vez (0.5 mg con menos de 1.5 kg). Con sangrado: 1 mg IV lento o IM cada 8 h según coagulación | Preguntar si nació en casa.
+N1 Recién nacido de ___ días, ___ semanas, peso al nacer ___ g y actual ___ g, parto ___. Acude por ___ desde hace ___. Alimentación ___, pañales ___ al día. Riesgos maternos: ___.
+N2 ___ (sepsis probable, ictericia o hipoglucemia) en recién nacido de ___ h de vida. Bilirrubina ___ mg/dL, umbral de fototerapia ___.
+N3 Calor, glucosa ___, cultivos a las ___ h, antibiótico a las ___ h, fototerapia ___. Neonatología: ___.

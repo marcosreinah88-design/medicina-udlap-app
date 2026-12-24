@@ -52,7 +52,10 @@ function device(srv, token, cap = Infinity) {
     removeItem: (k) => data.delete(k),
   };
   ls.setItem("__medsync_token", token);
-  const win = {
+  /* sessionStorage: solo de esta pestaña, nunca se sincroniza */
+  const ses = new Map();
+  const ss = { getItem: (k) => (ses.has(k) ? ses.get(k) : null), setItem: (k, v) => ses.set(k, String(v)), removeItem: (k) => ses.delete(k) };
+  const win = { sessionStorage: ss,
     __MEDSYNC_API: API, localStorage: ls, location: { protocol: "http:", hostname: "localhost", href: "http://localhost/", hash: "" },
     document: { readyState: "loading", hidden: false, getElementById: () => null, createElement: () => ({ style: {}, querySelector: () => ({}) }), body: { appendChild() {} }, head: { appendChild() {} } },
     navigator: { onLine: true, userAgent: "prueba" },
@@ -63,7 +66,7 @@ function device(srv, token, cap = Infinity) {
   win.window = win; win.self = win;
   vm.createContext(win);
   vm.runInContext(SRC, win);
-  return { ls, data, run: (manual, force) => win.__medSyncRun(manual, force), merge: (k, l, r) => win.__medMerge(k, l, r) };
+  return { ls, ss, data, run: (manual, force) => win.__medSyncRun(manual, force), merge: (k, l, r) => win.__medMerge(k, l, r) };
 }
 
 let fails = 0, total = 0;
@@ -179,6 +182,35 @@ function check(name, cond, info) { total++; if (cond) console.log("  ✓ " + nam
     const a = JSON.parse(A.ls.getItem(K)), b = JSON.parse(B.ls.getItem(K));
     check("la ruta repetida queda con la más reciente", a.r["car-tep/1"].u === 30 && b.r["car-tep/1"].ok === 1);
     check("se juntan las rutas y los mapas de los dos", [a, b].every((x) => x.r["car-tep/2"] && x.r["gin-hta/1"] && x.m["car-tep"] && x.m["gin-hta"]));
+  }
+
+  console.log("8. Notas de guardia: se juntan por motivo, gana la más reciente, un borrado no revive y f igual");
+  {
+    const K = "carrera-guardia-mias", s = server(), A = device(s, "ghp_misma"), B = device(s, "ghp_misma");
+    A.ls.setItem(K, JSON.stringify({ v: 1, m: { dolor: { t: "nota A", u: 10 } }, f: { t: "f-A", u: 10 } })); await A.run(true); await B.run(true);
+    A.ls.setItem(K, JSON.stringify({ v: 1, m: { dolor: { t: "nota A", u: 10 }, fiebre: { t: "fiebre de A", u: 20 } }, f: { t: "f-A", u: 10 } }));
+    B.ls.setItem(K, JSON.stringify({ v: 1, m: { dolor: { t: "dolor editado en B", u: 30 }, tos: { t: "tos de B", u: 25 } }, f: { t: "f-B", u: 40 } }));
+    await A.run(true); await B.run(true); await A.run(true);
+    const a = JSON.parse(A.ls.getItem(K)), b = JSON.parse(B.ls.getItem(K));
+    check("motivos distintos de dos aparatos se juntan (fiebre de A, tos de B)", [a, b].every((x) => x.m.fiebre && x.m.tos));
+    check("mismo motivo: gana la más reciente (dolor de B)", a.m.dolor.t === "dolor editado en B" && b.m.dolor.u === 30);
+    check("f: gana el de u mayor (f-B) en los dos", a.f.t === "f-B" && b.f.t === "f-B");
+
+    const s2 = server(), C = device(s2, "ghp_x"), D = device(s2, "ghp_x");
+    C.ls.setItem(K, JSON.stringify({ v: 1, m: { dolor: { t: "texto", u: 10 } }, f: { t: "", u: 0 } })); await C.run(true); await D.run(true);
+    C.ls.setItem(K, JSON.stringify({ v: 1, m: { dolor: { t: "", u: 50 } }, f: { t: "", u: 0 } })); await C.run(true);
+    D.ls.setItem(K, JSON.stringify({ v: 1, m: { dolor: { t: "texto", u: 10 }, tos: { t: "tos de D", u: 60 } }, f: { t: "", u: 0 } }));
+    await D.run(true); await C.run(true); await D.run(true);
+    check("borrado (t vacío con u mayor) no revive en ningún aparato", JSON.parse(D.ls.getItem(K)).m.dolor.t === "" && JSON.parse(C.ls.getItem(K)).m.dolor.t === "");
+    check("lo que sí se agregó en D llega a C", JSON.parse(C.ls.getItem(K)).m.tos.t === "tos de D");
+
+    const M = JSON.parse(A.merge(K, JSON.stringify({ v: 1, m: { x: { t: "a", u: 1 } } }), JSON.stringify({ v: 1, f: { t: "b", u: 2 } })));
+    check("tolera que falte m o f en uno de los lados", !!M.m.x && M.f.t === "b");
+
+    const G = device(server(), "ghp_g");
+    G.ss.setItem("guardia-sesion", JSON.stringify({ x: 1 }));
+    G.ls.setItem("carrera-mio", "x"); await G.run(true); await G.run(true);
+    check("guardia-sesion (sessionStorage) no entra a la sincronización", G.ls.getItem("guardia-sesion") === null && G.ss.getItem("guardia-sesion") !== null);
   }
 
   console.log(`\n${total - fails}/${total} pruebas bien`);

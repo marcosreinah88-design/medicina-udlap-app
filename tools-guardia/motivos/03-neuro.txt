@@ -1,4 +1,5 @@
 @m cefalea | Dolor de cabeza | cefalea, migraña, hemorragia subaracnoidea, meningitis, jaqueca
+@g adulto | Neurología
 @f snnoop10, aafp-ottawa-2018, msd-migrana, msd-hsa, msd-meningitis, msd-acg, umich-meningitis, ficha-sumatriptan, ficha-nimodipino, ficha-ketorolaco, ficha-metoclopramida, pmc-migrana-urg, nom-004
 @a inf-meningitis, nrl-evc, car-crisis
 @c glasgow
@@ -50,6 +51,7 @@ N2 Cefalea ___ (primaria, probable ___ / secundaria, a descartar ___).
 N3 Analgesia, exploración neurológica seriada, imagen o punción si hay datos de alarma y revaloración en ___ h.
 
 @m evc | Debilidad o habla rara de golpe | EVC, ictus, embolia, infarto cerebral, derrame, parálisis facial, hemiparesia, ACV
+@g adulto | Neurología
 @f aha-evc-2026, evtoday-evc-2026, guia-evc-uic, pmc-pa-evc, gpc-evc, aafp-aas-evc, nom-004
 @a nrl-evc
 @c nihss, abcd2, glasgow
@@ -96,6 +98,7 @@ N2 Evento vascular cerebral ___ (isquémico/hemorrágico/transitorio), NIHSS de 
 N3 Código ictus, control de presión con meta de ___, ___ (trombólisis/trombectomía/antiagregante), ayuno hasta valorar deglución e interconsulta a Neurología.
 
 @m alerta | Somnoliento o confundido | alteración del estado de alerta, coma, delirium, intoxicación, inconsciente, estupor, confusión, hipoglucemia
+@g adulto | Neurología
 @f msd-coma, msd-delirium, msd-hipoglucemia, ficha-naloxona, ficha-flumazenil, msd-wernicke, nom-004
 @a nrl-evc, nrl-ee, inf-sepsis, end-cad, urg-tce
 @c glasgow, osmolaridad, sodio-corregido
@@ -142,6 +145,7 @@ N2 Alteración del estado de alerta, Glasgow de ___ (O__ V__ M__), a descartar _
 N3 Vía aérea y monitor, corregir glucosa, laboratorios, tomografía si ___, y revaloración neurológica cada ___.
 
 @m convulsion | Convulsión | crisis convulsiva, epilepsia, estado epiléptico, ataque
+@g adulto | Neurología
 @f aes-ee-2016, pmc-ee-2020, nhs-ee, msd-hipoglucemia, nom-004
 @a nrl-ee, gin-hta
 @c glasgow, sodio-corregido

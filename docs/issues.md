@@ -26,3 +26,4 @@
 - 2026-12-23 · `resumeSim` nunca entraba a su `catch`: un simulacro con casos que ya no existen se quedaba sin poder descartarse solo. Corregido.
 - 2026-12-23 · Un botón nuevo de Estudio usaba `data-sem`, que la portada ya usa para abrir semestres. Lección: antes de poner un `data-…`, buscar si otra parte de la app lo escucha en todo el documento.
 - 2026-12-23 · Modo guardia: una pregunta al revés («¿evacúa?» con la frase «ausencia de evacuaciones») haría que la nota diga lo contrario. Lección: en `?` y `E`, contestar «Sí» siempre debe confirmar la frase; leer cada una con «Refiere» y con «Niega».
+- 2026-12-24 · Modo guardia: los workers `builder` no tienen acceso a la web, así que no pueden escribir dosis con fuente. Lección: primero `researcher` busca y cita las dosis, y el brief de escritura ya las lleva. El cupo de WebFetch (100 por hora) lo comparten todos los agentes.

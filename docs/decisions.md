@@ -111,3 +111,9 @@
 - El cálculo por peso solo sale en dosis que de verdad van por kilo, con su tope. Paracetamol no lo lleva porque desde 50 kg la dosis es fija.
 - Donde las fuentes difieren (vitamina K en sangrado digestivo, anti-D antes de la semana 12) la hoja dice ambas cosas y manda a decidir con el adscrito.
 - Neutropenia febril no lleva fármaco: la dosis no se pudo confirmar en una guía abierta.
+
+## 24 dic 2026 · Modo guardia, ampliación
+- Marcos pidió las cuatro mejoras («Has todos»). Pediatría entra con peso de 0.5 a 80 kg y toda dosis por kilo lleva cálculo.
+- Las notas del hospital se guardan y sincronizan porque no son de un paciente; lo que se marca sigue solo en `sessionStorage`.
+- Regla de contenido: una dosis que no se vio en una página abierta no se escribe; se cambia por otro fármaco o se manda al protocolo del hospital.
+- Alacrán: las fuentes mexicanas difieren en el número de frascos. Se pone la GPC y se avisa que Puebla y Veracruz usan otros.

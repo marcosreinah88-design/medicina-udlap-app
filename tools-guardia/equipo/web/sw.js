@@ -1,6 +1,6 @@
 // Service worker de la lista de guardia: red primero (3 s), si falla, lo guardado.
 // Nunca toca /api/: la lista siempre va a la red.
-const VERSION = "guardia-equipo-v1";
+const VERSION = "guardia-equipo-v2";
 const PRECARGA = [
   "/", "/index.html", "/pagina.js", "/equipo.js", "/manifest.webmanifest",
   "/icon.svg", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png",

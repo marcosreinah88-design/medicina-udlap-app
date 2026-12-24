@@ -77,7 +77,7 @@
     d: (v) => texto(v, LIM.d),
     v: (v) => texto(v, LIM.d),
   };
-  const CAMPOS_T = { c: V.cama, q: V.q, h: V.hora, u: V.bit, a: V.id, x: V.bit, r: V.r, m: V.motivo, b: V.bit };
+  const CAMPOS_T = { c: V.cama, q: V.q, h: V.hora, u: V.bit, a: V.id, x: V.bit, s: V.bit, r: V.r, m: V.motivo, b: V.bit }; // s = 1: ya se mandó, falta el resultado
   const CAMPOS_P = { n: V.pnombre, j: V.bit }; // j = 1: no juega en el marcador
   const CAMPOS_C = { g: V.estado, d: V.d, v: V.v };
 
@@ -361,7 +361,7 @@
     while (usados.has(k)) k++;
     e.t[id] = {
       c: [val.c, ts, a], q: [val.q, ts, a], h: [val.h, ts, a],
-      u: [d.u ? 1 : 0, ts, a], a: [val.a, ts, a], x: [0, ts, a],
+      u: [d.u ? 1 : 0, ts, a], a: [val.a, ts, a], x: [0, ts, a], // `s` se escribe hasta que se manda: así la lista llena sigue cabiendo
       r: ["", ts, a], m: [val.m, ts, a], b: [0, ts, a], k,
     };
     return id;
@@ -386,8 +386,8 @@
       const v = (k, d) => (r[k] ? r[k][0] : d);
       filas.push({
         id, c: v("c", ""), q: v("q", ""), h: v("h", ""), u: v("u", 0), a: v("a", ""),
-        x: v("x", 0), r: v("r", ""), m: v("m", ""), k: r.k ?? 0,
-        ht: r.h ? r.h[1] : 0, xt: r.x ? r.x[1] : 0, xa: r.x ? r.x[2] : "",
+        x: v("x", 0), s: v("s", 0), r: v("r", ""), m: v("m", ""), k: r.k ?? 0,
+        ht: r.h ? r.h[1] : 0, st: r.s && r.s[0] === 1 ? r.s[1] : 0, sa: r.s ? r.s[2] : "", xt: r.x ? r.x[1] : 0, xa: r.x ? r.x[2] : "",
       });
     }
     filas.sort(
@@ -397,12 +397,23 @@
         cmp(p.k, q.k) ||
         cmp(p.id, q.id)
     );
-    return filas.map(({ id, c, q, h, u, a, x, r, m, k, ht, xt, xa }) => ({ id, c, q, h, u, a, x, r, m, k, ht, xt, xa }));
+    return filas;
   }
 
   function nombrePersona(e, a) {
     const p = tiene(e.p, a) ? e.p[a] : null;
     return (p && p.n && p.n[0]) || "Sin nombre";
+  }
+
+  // El cuadro de cada pendiente: 0 vacío (sin hacer), 1 mitad en diagonal (ya se mandó, falta el resultado), 2 lleno (listo).
+  const cuadro = (t) => (t.x ? 2 : t.s ? 1 : 0);
+  // Cambia el cuadro; solo escribe lo que cambia. Lo lleno conserva `s`: así «Deshacer» regresa a la mitad.
+  function ponCuadro(e, autor, id, n) {
+    const r = tiene(e.t, id) ? e.t[id] : null;
+    if (!r) return;
+    const x = n === 2 ? 1 : 0;
+    if ((r.x ? r.x[0] : 0) !== x) pon(e, autor, ["t", id, "x"], x);
+    if (n < 2 && (r.s ? r.s[0] : 0) !== n) pon(e, autor, ["t", id, "s"], n);
   }
 
   function textoLista(e) {
@@ -420,7 +431,7 @@
     const bloques = claves.map((a) => {
       const nom = a === "" ? "Sin asignar" : nombrePersona(e, a);
       const lineas = grupos.get(a).map(
-        (t) => "- " + (t.c ? "Cama " + t.c : "Sin cama") + ": " + t.q + (t.h ? " (" + t.h + ")" : "") + (t.u ? " URGENTE" : "")
+        (t) => (t.s ? "◪ " : "□ ") + (t.c ? "Cama " + t.c : "Sin cama") + ": " + t.q + (t.h ? " (" + t.h + ")" : "") + (t.u ? " URGENTE" : "") + (t.s ? " - falta resultado" : "")
       );
       return ["*" + nom + "*", ...lineas].join("\n");
     });
@@ -461,15 +472,16 @@
       const d = info.d ? info.d[0] : "";
       const vg = info.v ? info.v[0] : "";
       const mias = tareas.filter((t) => t.c === cama);
-      const pend = mias.filter((t) => !t.x && t.q).map((t) => t.q);
+      const pend = mias.filter((t) => !t.x && !t.s && t.q).map((t) => t.q);
+      const falta = mias.filter((t) => !t.x && t.s && t.q).map((t) => t.q);
       const hechos = mias.filter((t) => t.x && t.q).map((t) => t.q + (t.r ? " (" + t.r + ")" : ""));
-      const lineas = [d, vg ? "Vigilar: " + vg : "", pend.length ? "Pendiente: " + pend.join("; ") : "", hechos.length ? "Hecho: " + hechos.join("; ") : ""].filter(Boolean);
+      const lineas = [d, vg ? "Vigilar: " + vg : "", pend.length ? "Pendiente: " + pend.join("; ") : "", falta.length ? "Falta resultado: " + falta.join("; ") : "", hechos.length ? "Hecho: " + hechos.join("; ") : ""].filter(Boolean);
       if (!lineas.length) continue;
       bloques.push(["Cama " + cama + (ETQ[g] ? " · " + ETQ[g] : ""), ...lineas].join("\n"));
     }
     // Tareas sin cama, al final.
     const sinCama = tareas.filter((t) => !t.c);
-    const pendSin = sinCama.filter((t) => !t.x && t.q).map((t) => "- " + t.q);
+    const pendSin = sinCama.filter((t) => !t.x && t.q).map((t) => "- " + t.q + (t.s ? " (falta resultado)" : ""));
     const hechSin = sinCama.filter((t) => t.x && t.q).map((t) => t.q + (t.r ? " (" + t.r + ")" : ""));
     const lineasSin = [...pendSin, hechSin.length ? "Hecho: " + hechSin.join("; ") : ""].filter(Boolean);
     if (lineasSin.length) bloques.push(["Pendientes sin cama", ...lineasSin].join("\n"));
@@ -493,7 +505,7 @@
     if (d.getTime() < desde) d.setDate(d.getDate() + 1);
     return d.getTime();
   }
-  const aTiempo = (t) => { const v = vence(t); return !!v && t.xt <= v + GRACIA; };
+  const aTiempo = (t) => { const v = vence(t); return !!v && (t.st ? Math.min(t.st, t.xt) : t.xt) <= v + GRACIA; }; // lo que se mandó a tiempo cuenta, aunque el resultado tarde
   // Puntos de una tarea hecha. Son de quien la tomó; si nadie la tomó, de quien la marcó.
   const puntos = (t) =>
     PUNTOS.hecho + (t.u ? PUNTOS.urgente : 0) + (aTiempo(t) ? PUNTOS.tiempo : 0) + (t.r ? PUNTOS.resultado : 0);
@@ -849,6 +861,6 @@
   globalThis.GuardiaDatos = {
     nuevoSecreto, secretoDe, llaves, cifra, descifra, vacio, junta, pon, tarea,
     normCama, lista, textoLista, textoEntrega, caduca, sincro,
-    marcador, marcadorLimpio, pico, textoMarcador, vence, puntos, duenoDe, PREMIOS, PUNTOS,
+    marcador, marcadorLimpio, pico, textoMarcador, vence, puntos, duenoDe, cuadro, ponCuadro, PREMIOS, PUNTOS,
   };
 })();

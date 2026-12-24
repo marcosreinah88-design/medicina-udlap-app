@@ -1,4 +1,4 @@
-<!--i18n--><script src="i18n.js"></script><!--/i18n--><style id="aireTop">@media (min-width:901px){header.hero.gut{padding-top:92px}}header.hero h1>span:last-child{margin-top:.36em}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://guardia-equipo.vercel.app; frame-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!--i18n--><script src="i18n.js"></script><!--/i18n--><style id="aireTop">@media (min-width:901px){header.hero.gut{padding-top:92px}}header.hero h1>span:last-child{margin-top:.36em}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://www.googleapis.com https://guardia-equipo.vercel.app; frame-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>/* no dejar que otra página meta esta app dentro de un marco para engañar al tocar (clickjacking) */if(window.top!==window.self){try{void window.top.location.href}catch(e){try{window.stop()}catch(_){}location.replace("about:blank")}}</script>
 <title>Carrera de Medicina</title>
@@ -3742,6 +3742,8 @@ if(location.hash.startsWith("#mat-")&&location.hash!=="#mat-anking")OtrosLib.ope
 })()</script><!--/algoritmos-->
 <!--guardia--><style>@media (max-width:760px){#guardBtn{display:none}}</style><script>(function(){
   var s=null;
+  /* vuelta de Google al conectar la carpeta de resultados */
+  if(/[?&]state=ge\./.test(location.search)){window.__GUARDIA_VUELTA=location.search;history.replaceState(null,"",location.pathname+"#guardia~equipo~entrega")}
   function abre(){if(window.Guardia||s||!/^#guardia(~|$)/.test(location.hash))return;
     s=document.createElement("script");s.src="guardia.js";
     s.onerror=function(){s.remove();s=null;if(/^#guardia/.test(location.hash))location.hash=""};document.body.appendChild(s)}

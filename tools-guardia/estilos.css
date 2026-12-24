@@ -44,6 +44,14 @@ h1 .gd-etq{vertical-align:middle;margin-left:8px;font-size:.85rem}
 .gd-tab.on{color:var(--gd-go);border-bottom-color:var(--gd-go)}
 .gd-pan{min-height:50vh}
 /* marcas: 44 px mínimo; lleno y verde cuando está puesta */
+/* cuadro de pendientes: vacío, mitad en diagonal, lleno */
+.gd-cua{position:relative;display:inline-block;flex:none;width:22px;height:22px;border:2.5px solid var(--gd-go);border-radius:5px;background:var(--gd-c);vertical-align:-5px}
+.gd-cua.gd-c1{background:linear-gradient(to bottom right,transparent 49%,var(--gd-go) 51%) border-box var(--gd-c)}
+.gd-cua.gd-c2{background:var(--gd-go)}
+.gd-tri{display:flex;flex-wrap:wrap;gap:8px}
+.gd-pl .gd-tri{margin-top:10px}
+.gd-pl .gd-tri .gd-tg{margin-top:0}
+.gd-tri .gd-trb{gap:10px;border-color:var(--gd-go)}
 .gd-tg{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1.5px solid var(--gd-l);border-radius:12px;background:var(--gd-c);font-weight:700;text-align:center}
 .gd-tg.on{background:var(--gd-go);border-color:var(--gd-go);color:var(--gd-got)}
 .gd-tg:disabled{opacity:.55;cursor:default}

@@ -184,6 +184,12 @@ revisar("nota: lo no marcado no aparece", !llena.includes("Paracetamol") && !lle
 const sinPeso = G.nota(pru, resp, "", fecha);
 revisar("nota: sin peso no hay cálculo", sinPeso.includes("- Heparina no fraccionada: Bolo de 60 UI/kg IV. Máximo 4000 UI.") && !sinPeso.includes(", peso"));
 
+// ---- cuadro de los estudios: 1 pedido, 2 falta resultado, 3 con resultado
+const nMitad = G.nota(pru, { ...resp, p: { 0: 2 }, s: {} }, "62", fecha), nLleno = G.nota(pru, { ...resp, p: { 0: 3 }, s: { 0: 3 } }, "62", fecha);
+revisar("nota: lo ya mandado sigue en se solicita", nMitad.includes("Se solicita: Biometría hemática."));
+revisar("nota: con resultado deja su espacio y sale de se solicita", nLleno.includes("Biometría hemática: ___\nDímero D: ___") && !nLleno.includes("Se solicita"));
+revisar("nota: con resultado la sospecha sigue en diagnóstico", nLleno.includes("A descartar: Embolia pulmonar."));
+
 // ---- plantilla propia: $& y campos desconocidos
 const pru2 = { id: "p2", n: "A $& B", g: ["adulto", "Digestivo"], t: ["n1", "n2", "P $1 y $'"], q: [], e: [], r: [], p: [], s: [], d: [], c: [] };
 revisar("plantilla propia: $& y $' quedan literales", G.nota(pru2, {}, "", fecha, "Motivo: {motivo}. Plan: {plan} $& fin\n{paciente}\nNada: {desconocido}") === "Motivo: A $& B. Plan: P $1 y $' $& fin\nNada: {desconocido}");
@@ -251,7 +257,7 @@ revisar("sin dependencias externas", !/https?:\/\//.test(codigo.replace(/https:\
   revisar("equipo: la cama de Mandar no va a sessionStorage ni a localStorage", !/CAMA_M[^;]*(sessionStorage|localStorage)/.test(codigo));
   const webJs = path.join(EQ, "web", "equipo.js");
   const web = fs.existsSync(webJs) ? fs.readFileSync(webJs, "utf8") : "";
-  ["qr.min.js", "datos.src.js", "pantallas.src.js"].forEach((f) => {
+  ["qr.min.js", "datos.src.js", "carpeta.src.js", "pantallas.src.js"].forEach((f) => {
     revisar(`bundle: site/guardia.js lleva ${f} actual`, codigo.includes(leeEq(f)));
     revisar(`bundle: web/equipo.js lleva ${f} actual`, web.includes(leeEq(f)));
   });
@@ -259,7 +265,8 @@ revisar("sin dependencias externas", !/https?:\/\//.test(codigo.replace(/https:\
   revisar("bundle: el CSS de equipo está en site/guardia.js", codigo.includes("ge-cama-b"));
   const sync = leerSi("sync.js"), resp = leerSi("respaldo.js");
   revisar("sync: guardia-equipo en SKIP (no viaja ni se borra)", /SKIP=new Set\(\[[^\]]*"guardia-equipo"/.test(sync));
-  revisar("respaldo: guardia-equipo fuera de exportar e importar", /SECRET=.*\|guardia-equipo\$\)/.test(resp));
+  revisar("guardia-carpeta (llave de Drive) no viaja en la sincronía ni en el respaldo", /SKIP=new Set\(\[[^\]]*"guardia-carpeta"/.test(sync) && /SECRET=.*\|guardia-carpeta\$\)/.test(resp));
+  revisar("respaldo: guardia-equipo fuera de exportar e importar", /SECRET=.*\|guardia-equipo\$/.test(resp));
   ["index.html", "app.html"].forEach((f) => {
     revisar(`CSP de ${f} permite https://guardia-equipo.vercel.app`, /connect-src[^;]*https:\/\/guardia-equipo\.vercel\.app/.test(leerSi(f)));
   });

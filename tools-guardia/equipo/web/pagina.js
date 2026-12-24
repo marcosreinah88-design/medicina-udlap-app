@@ -1,6 +1,11 @@
 // Página para compañeros: abre la lista con el link (#g=<secreto>). Sin cuenta ni app.
 (function () {
   "use strict";
+  // Vuelta de Google al conectar la carpeta: se quita el código de la barra.
+  if (/[?&]state=ge\./.test(location.search)) {
+    window.__GUARDIA_VUELTA = location.search;
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
   var caja = document.getElementById("caja");
   var pantalla = null;
   var vigila = null;

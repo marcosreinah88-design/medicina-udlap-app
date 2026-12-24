@@ -11,8 +11,10 @@ import re
 import sys
 from pathlib import Path
 
-CARGADOR = """<!--guardia--><style>@media (max-width:760px){#guardBtn{display:none}}</style><script>(function(){
+CARGADOR = r"""<!--guardia--><style>@media (max-width:760px){#guardBtn{display:none}}</style><script>(function(){
   var s=null;
+  /* vuelta de Google al conectar la carpeta de resultados */
+  if(/[?&]state=ge\./.test(location.search)){window.__GUARDIA_VUELTA=location.search;history.replaceState(null,"",location.pathname+"#guardia~equipo~entrega")}
   function abre(){if(window.Guardia||s||!/^#guardia(~|$)/.test(location.hash))return;
     s=document.createElement("script");s.src="guardia.js";
     s.onerror=function(){s.remove();s=null;if(/^#guardia/.test(location.hash))location.hash=""};document.body.appendChild(s)}

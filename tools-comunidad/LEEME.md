@@ -1,0 +1,112 @@
+# Comunidad por materia (versión de prueba)
+
+Página aparte de la app personal: práctica, fallas del grupo por tema, apuntes y preguntas de los compañeros, y tarjetas traídas de Gizmo. No lleva AnKing, Dr. Leal, CTO, exámenes ni el modo guardia. Plan aprobado por Marcos el 24 dic 2026; nadie está invitado todavía.
+
+| Archivo | Qué es |
+|---|---|
+| `base.sql` | Tablas, permisos y funciones. Se corre una vez en Postgres 15 o más (Supabase). Idempotente. |
+| `semilla.py` | Saca de `site/estudio-banco.json` las preguntas de la guía `gastro` (solo ese grupo, nunca los exámenes) y escribe `semilla.sql` (no se sube al repo). |
+| `local.mjs` | Servidor de prueba: sirve `web/` y contesta `/rest/v1/rpc/<función>` con un Postgres local por `psql`. Sin dependencias. |
+| `web/datos.js` | Cliente. Expone `ComunidadDatos`. |
+| `web/gizmo.js` | Convierte texto o PDF en tarjetas. Expone `ComunidadGizmo`. |
+| `web/pantallas.js`, `web/comunidad.css`, `web/index.html` | Pantallas. |
+| `web/importar.js` | Lee archivos de otras apps (Anki, Excel, CSV, PDF, texto). Expone `ComunidadImportar`; usa `gizmo.js` para PDF y texto. |
+| `web/vendor/` | pdf.js (Apache 2.0), solo se baja al elegir un PDF. |
+| `test-base.mjs`, `test-gizmo.mjs`, `test-importar.mjs` | Pruebas. |
+
+## Privacidad
+- Se guarda apodo, respuestas, aportes y tarjetas. Nunca nombre, correo ni teléfono.
+- Se entra con el link del grupo (`#g=<invitación>`) y un apodo. La base devuelve un **código personal** que sirve para entrar en otro aparato; la base solo guarda su SHA-256.
+- Tablas con RLS activa y sin políticas, y sin permisos para `anon`, `authenticated` ni `public`. Lo único que se puede llamar son las funciones de abajo. Las auxiliares (`c_falla`, `c_codigo`, `c_hash`…) no tienen EXECUTE para `anon`, `authenticated` ni `public`, aunque Supabase lo da por defecto en funciones nuevas; `base.sql` lo quita de forma explícita.
+- El porcentaje del grupo sale solo si contestaron **5 personas o más** en ese tema. Antes de eso la función devuelve `null`; el número real nunca viaja.
+- Nadie, tampoco quien administra, recibe las respuestas de otra persona.
+- Las tarjetas son privadas. Compartir una crea un aporte.
+
+## Funciones
+Índices base 0: `opcion`, `correcta`, `i`, `mia` y `reparto` empiezan en 0 (la primera opción es la 0).
+
+Todas: `POST /rest/v1/rpc/<nombre>` con cuerpo `{"p": {…}}` y respuesta JSON. En SQL: `create function public.<nombre>(p jsonb) returns jsonb`, `security definer`, `set search_path = ''`. `k` es el código personal. Un error se lanza con `raise exception using errcode='P0001', message='<clave>'`; claves: `codigo`, `invitacion`, `apodo`, `lleno`, `permiso`, `datos`, `tope`, `no_existe`.
+
+| Función | Recibe | Devuelve |
+|---|---|---|
+| `c_entrar` | `{g, apodo}` | `{k, apodo}`. Apodo de 2 a 20 caracteres, único en el grupo sin importar mayúsculas. Máximo 30 personas. Máximo 60 entradas por grupo y día (`tope`; cuenta solo las que entran). |
+| `c_estado` | `{k}` | `{yo:{id,apodo,rol}, grupo:{nombre,personas}, materia, minimo:5, temas:[{id,nombre,grupo,personas,tu,contestadas,total}], nuevos:[{id,tipo,titulo,apodo,estado,mio,fuente}], por_revisar, tarjetas:{total,hoy}}` + `grupo.invitacion` solo si quien llama es `admin`. |
+| `c_practica` | `{k, tema?, n?}` | `{preguntas:[{id,tema,texto,opciones}]}` sin la respuesta. `n` de 1 a 30, 10 si falta. Primero las no contestadas, luego las falladas, luego el resto; al azar dentro de cada grupo. |
+| `c_responder` | `{k, pregunta, opcion}` | `{ok, correcta, porque, puntos, racha}`. Una pregunta de un reto que no ha terminado da `datos` (si no, la correcta se vería antes de tiempo). |
+| `c_subir` | `{k, tipo, tema, titulo, cuerpo, fuente, clinico}` | `{id, estado:"revisar"}` |
+| `c_aporte` | `{k, id}` | el aporte completo: `{id,tipo,tema,titulo,cuerpo,fuente,clinico,estado,nota,apodo,mio}` |
+| `c_pendientes` | `{k}` | `{aportes:[igual que c_aporte]}` que esta persona puede revisar |
+| `c_revisar` | `{k, id, si, nota?}` | `{estado}` |
+| `c_borrar_aporte` | `{k, id}` | `{}` solo el propio, o cualquiera del grupo si es admin |
+| `c_personas` | `{k}` | `{personas:[{id,apodo,rol}]}` solo admin |
+| `c_rol` | `{k, persona, rol}` | `{}` solo admin; `rol` = `alumno` o `medico`; no puede cambiar a un admin |
+| `c_tarjetas_guardar` | `{k, tema?, tarjetas:[{f,r}]}` | `{guardadas, repetidas}`. Hasta 500 por llamada y 5 000 por persona; frente hasta 1 000 letras y reverso hasta 4 000 (los mismos topes están en pantallas.js). Se saltan las que ya tiene (mismo frente y reverso). |
+| `c_tarjetas` | `{k, hoy?, desde?}` | `{tarjetas:[{id,tema,f,r,caja}], total}`. `total` = todas las tarjetas de la persona. Sin `hoy`: 200 por página; `desde` = cuántas se saltan (0 si falta). Con `hoy:true` solo las que tocan, máximo 50 |
+| `c_tarjeta_repaso` | `{k, id, bien}` | `{caja, toca, puntos, racha}`. Bien: sube de caja y vuelve a los 1, 3, 7, 16, 35, 90 días (cajas 1 a 6), pero solo la primera vez del día; un segundo bien el mismo día no cambia nada. Mal: caja 0 y toca hoy. Puntos: 2 solo en el primer repaso del día de cada tarjeta. |
+| `c_tarjeta_borrar` | `{k, id}` | `{}` |
+| `c_salir` | `{k}` | `{}` borra persona, respuestas y tarjetas y aportes propios. El último admin no puede (`permiso`). |
+| `c_nueva_invitacion` | `{k}` | `{invitacion}` nueva; la anterior deja de servir (`invitacion`). Solo `admin`. |
+| `c_quitar_persona` | `{k, persona}` | `{}`; borra a esa persona igual que `c_salir`. Solo `admin`; no a un admin (ni a sí mismo: para eso, `c_salir`). |
+
+Reglas de `c_estado`: `grupo` y `tu` son porcentajes enteros de **fallas** contando solo el **primer intento** de cada persona en cada pregunta. `personas` del tema es el número de quienes han contestado, con tope 5 (para decir «faltan 2»). `temas` va ordenado por `grupo` descendente (nulos al final) y luego por orden de la guía. `nuevos`: los 20 más recientes, aprobados del grupo más los propios en cualquier estado.
+
+Aportes: `tipo` = `apunte` (cuerpo `{texto}`), `pregunta` (cuerpo `{texto, opciones:[2 a 5], correcta, porque}`) o `tarjeta` (cuerpo `{f, r}`). `fuente` obligatoria. Titulo hasta 120, fuente hasta 300, textos hasta 8 000 (opciones hasta 400). Todo entra en `revisar`. Lo revisa un `admin`; si `clinico` es verdadero (dosis o tratamiento), **solo** un `medico`. Nadie revisa lo suyo, salvo un admin en un aporte no clínico. Al aprobar una `pregunta` se vuelve practicable para ese grupo; al borrarla o rechazarla deja de serlo. Máximo 100 aportes en `revisar` por persona.
+
+Preparar el grupo (solo desde el editor de SQL, sin permiso para nadie más): `select c_crear_grupo('Nombre del grupo', 'gastro', 'Apodo del admin')` → `{invitacion, k}`.
+
+## Tablas
+`c_grupo(id, nombre, materia, invitacion, entrar_dia, entrar_n)`, `c_persona(id, grupo, apodo, codigo_hash, rol, creado)`, `c_tema(id, materia, nombre, orden)`, `c_pregunta(id text, tema, grupo null = de todos, aporte null, texto, opciones jsonb, correcta, porque)`, `c_respuesta(persona, pregunta, primera boolean, ultima boolean, veces, ts, acierto_dia, pk(persona,pregunta))`, `c_aporte(...)`, `c_tarjeta(id, persona, tema null, f, r, caja, toca date, ts, repaso_dia, bien_dia)`. Las columnas nuevas de tablas ya creadas están en el bloque `alter table` de `base.sql`. Borrado en cascada. Ids `uuid` salvo tema (`int`) y pregunta.
+
+## Cliente
+`ComunidadDatos.crea({url, clave, guarda=localStorage, fetch})` → objeto con `llama(nombre, p)` (agrega `k`; con `clave` manda los encabezados `apikey` y `Authorization: Bearer`), `codigo()`, `ponCodigo(k)`, `olvida()`. Lanza `Error` con `.clave` (una de las de arriba, o `red`).
+`ComunidadGizmo.deTexto(texto)` → `{tarjetas:[{f,r}], dudosas:[{f,r,motivo}]}`; `ComunidadGizmo.deRenglones(paginas)` igual, con `paginas=[[{x,y,ancho,alto,t}]]`; `ComunidadGizmo.dePDF(File|ArrayBuffer)` → promesa de lo mismo; todo se lee en el aparato, el PDF nunca se sube.
+
+## Juego
+Pedido de Marcos (24 dic 2026): «bonito, dinámico y entretenido», como las apps para estudiar con amigos. Diseño propio: no se copian marcas, figuras, colores ni sonidos de otras apps.
+
+- **Avatar**: `avatar` entero de 0 a 11 (animales de México dibujados en SVG). `c_entrar` recibe `avatar` opcional (si falta, 0); `c_avatar {k, avatar}` lo cambia. Todo objeto con `apodo` lleva también `avatar`.
+- **Puntos** (los calcula la base, nunca el cliente): acierto la primera vez que se contesta 10; acierto en otro caso 4, o 0 si ya hubo un acierto a esa pregunta hoy; falla 1 solo la primera vez que se contesta esa pregunta ese día (si no, 0); tarjeta repasada 2 solo una vez por tarjeta por día; aporte aprobado 25. Tabla `c_puntos(persona, dia date, puntos, pk(persona,dia))`. El día es el de `America/Mexico_City`.
+- **Racha**: días seguidos con puntos, terminando hoy o ayer.
+- `c_responder` devuelve además `puntos` (ganados) y `racha`. `c_tarjeta_repaso` también.
+- `c_estado` agrega `juego:{hoy, semana, racha, meta:50}`, `liga:[{id,apodo,avatar,puntos,yo}]` (puntos desde el lunes, de mayor a menor, solo quien tenga puntos; quien elija no salir en la liga no aparece) y `retos:[{id,tema,apodo,avatar,fase,jugadores}]` del grupo en `sala` de los últimos 15 minutos. `yo` lleva `avatar` y `en_liga`.
+- `c_liga {k, si}` activa o quita a la persona de la liga. Predeterminado: sale.
+
+### Reto en vivo
+De 1 a 30 jugadores del mismo grupo contestan a la vez. **El reloj es el de la base**; no hay anfitrión que avance: cada llamada a `c_reto` avanza la fase si ya toca (con `select … for update`). Se espera solo a quien sigue activo y llamó a `c_reto` en los últimos 10 s (columna `visto`); la pregunta dura 20 s igual como máximo.
+
+| Función | Recibe | Devuelve |
+|---|---|---|
+| `c_reto_crear` | `{k, tema?, n?}` | `{reto}`. `n` = 5, 8 (si falta) o 12. Quien crea queda unido. |
+| `c_reto_unir` | `{k, reto}` | `{}` solo en `sala` (`no_existe` si ya empezó o caducó) |
+| `c_reto_empezar` | `{k, reto}` | `{}` solo quien lo creó |
+| `c_reto` | `{k, reto}` | el estado, abajo |
+| `c_reto_responder` | `{k, reto, i, opcion}` | `{}`; una sola respuesta por pregunta; tarde o repetida = `datos` |
+| `c_reto_salir` | `{k, reto}` | `{}`. En `sala`: si sale quien creó, el reto se borra; si sale otra persona, sale de la lista. Después de empezar queda como jugador inactivo: conserva puntos y lugar, no se le espera y ya no puede contestar (`datos`). |
+
+Fases: `sala` → `cuenta` (3 s) → `pregunta` (20 a 60 s según lo largo del texto, o en cuanto contestaron todos) → `resultado` (8 a 15 s según la explicación) → siguiente `pregunta` … → `fin`.
+
+`c_reto` devuelve `{fase, i, total, tema, creador:true|false, quedan_ms, dura_ms, jugadores:[{id,apodo,avatar,puntos,lugar,yo,contesto,activo}], pregunta:{texto,opciones}|null, mia, correcta, porque, reparto, gane}`.
+- `correcta`, `porque`, `reparto` (cuántos eligieron cada opción), `mia` y `gane` (puntos de esta pregunta) solo en `resultado`; en `pregunta` son `null`, salvo `mia`. `reparto` solo si contestaron 5 o más; si no, `null` (no se ve quién eligió qué). **La respuesta correcta nunca viaja antes.** `puntos` de los demás tampoco cambia hasta `resultado`.
+- Puntos por acierto: 500 a 1000 según rapidez (`500 + 500 * restante / duración`), más 100 por cada acierto seguido previo, hasta 300. Falla: 0.
+- Al llegar a `fin` se suman a `c_puntos`: 5 por jugar y 20, 12 y 6 a los tres primeros (solo si jugaron 2 o más). Una sola vez.
+- Las respuestas del reto cuentan como las de práctica para las fallas del grupo (primer intento), pero no dan puntos de práctica.
+- Un reto se borra 24 h después de creado (se limpia al crear otro). Tablas `c_reto(id, grupo, creador, tema, preguntas text[], i, fase, desde timestamptz, cerrado, creado)`, `c_reto_jugador(reto, persona, puntos, seguidas, activo, visto)`, `c_reto_resp(reto, i, persona, opcion, ok, puntos, ts)`.
+- En el reto, los jugadores sí ven los puntos de cada quien: por eso unirse es voluntario y la sala lo dice.
+
+## Traer de otras apps
+Pedido de Marcos (24 dic 2026). Todo se lee en el aparato; el archivo nunca se sube. Las tarjetas quedan privadas. Nombres de otras apps solo en texto, sin logos.
+
+| App | Cómo salen las tarjetas (revisado 24 dic 2026) | Se lee como |
+|---|---|---|
+| Gizmo | En el navegador: My decks → tres puntos → Print → Guardar como PDF. Cada tarjeta sale con las etiquetas «Front» y «Back». | PDF |
+| Anki | Exportar el mazo (.apkg) | `.apkg`, `.colpkg` o texto |
+| Quizlet | Solo en quizlet.com y solo mazos que hizo esa persona: tres puntos → Export → Copy text | texto pegado |
+| Knowt | En la web: Materials → tres puntos → Export as PDF | PDF |
+| RemNote | Tres puntos → Export → Anki (Only Cards) | `.apkg` |
+| Brainscape | Menú del mazo → exportar. Pide su plan de paga | Excel o CSV |
+| Kahoot | Reports → tres puntos → Download report (hay que haberlo jugado). También su plantilla de Excel | `.xlsx` |
+| Excel, Google Sheets, Flashcard Lab | Guardar como CSV o Excel; columna 1 frente, columna 2 reverso | `.csv`, `.xlsx` |
+
+`ComunidadImportar.deArchivo(File)` → promesa de `{origen, mazos:[{nombre, tarjetas:[{f,r}], dudosas:[{f,r,motivo}]}]}`; `ComunidadImportar.deTexto(texto)` igual con un mazo; `ComunidadImportar.aCSV(tarjetas)` → texto CSV con BOM para descargar las propias. El tipo se decide por el contenido, no por la extensión. Errores con `.clave`: `archivo_grande` (más de 200 MB; PDF 20 MB), `archivo_malo`, `archivo_vacio`, `pdf_sin_texto`, `navegador_viejo`.
+
+En `c_practica` y `c_reto`, cada pregunta lleva `pista`: el tema, solo si no es un caso clínico (en un caso, decir el tema regala el diagnóstico).

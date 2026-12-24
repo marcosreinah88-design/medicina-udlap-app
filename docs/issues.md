@@ -31,3 +31,7 @@
 
 - 24 dic 2026 · `tools-guardia/equipo/test.js` fallaba a veces: su reloj falso esperaba tres vueltas, pero WebCrypto corre en hilos reales. Ahora espera a que no quede ningún cifrado en curso. Se reprodujo retrasando el cifrado unos milisegundos.
 - 24 dic 2026 · Un aviso que aparece y se va dentro de la página mueve la lista y el toque cae en otra tarea. Los avisos de lo que hacen otros van flotantes.
+
+- 24 dic 2026 · Comunidad: el PDF tipo Gizmo perdía sin avisar la primera tarjeta de cada página, porque «Front» se tomaba como encabezado repetido. Lección: al quitar encabezados, comparar el texto exacto y nunca las etiquetas; contar tarjetas de entrada y de salida.
+- 24 dic 2026 · Comunidad: una sola tarjeta de Anki muy larga tumbaba toda la importación, y las pruebas por separado no lo veían. Lección: probar del archivo a la base, y que lo que no cabe se quede fuera con aviso.
+- 24 dic 2026 · Comunidad: el servidor local no mandaba la política de contenido de producción. Ahora usa los encabezados de `web/vercel.json`.

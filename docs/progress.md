@@ -151,3 +151,11 @@
 
 ## 24 dic 2026 · Electrocardiograma de la guardia
 - [x] El trazo es una línea de tiempo con horas: avanza hasta la hora actual y late cuando se marca hecho un pendiente. Franja en los 60 minutos más pesados. En Marcador, un trazo por persona con el tiempo desde su último latido. También en resultados e imagen.
+
+## 24 dic 2026 · Comunidad por materia (versión de prueba)
+- [x] `tools-comunidad/`: página aparte con práctica, reto en vivo, liga semanal, fallas del grupo, apuntes y tarjetas propias. Gastroenterología, gente inventada.
+- [x] Traer tarjetas de Gizmo, Anki, Quizlet, Knowt, RemNote, Brainscape, Kahoot y Excel o Sheets, revisarlas y descargarlas.
+- [x] Reto completo con cinco celulares simulados contra la base real; seis importaciones de principio a fin.
+- [ ] Ponerla en línea solo para Marcos (falta su cuenta gratis de Supabase). Nadie invitado.
+- [ ] Probar con un PDF real de Gizmo y un reporte real de Kahoot (los de prueba se armaron imitando el formato).
+- [ ] Que un médico revise las 690 preguntas, sobre todo las 55 con dosis, antes de invitar a alguien.

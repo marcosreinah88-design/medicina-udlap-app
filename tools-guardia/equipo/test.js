@@ -64,7 +64,19 @@ function estadoAleatorio(r) {
 
 // ---- reloj con timers manuales
 const microtareas = () => new Promise((res) => setTimeout(res, 2));
-async function vaciar() { for (let i = 0; i < 3; i++) { await new Promise((r) => setImmediate(r)); } await microtareas(); }
+// El cifrado corre en hilos reales: el reloj falso espera a que no quede ninguno en curso antes de avanzar.
+let cifrando = 0;
+for (const m of ["importKey", "deriveBits", "deriveKey", "digest", "encrypt", "decrypt"]) {
+  const s = globalThis.crypto.subtle, real = s[m].bind(s);
+  Object.defineProperty(s, m, { configurable: true, value: (...x) => { cifrando++; return real(...x).finally(() => { cifrando--; }); } });
+}
+async function vaciar() {
+  for (let quietas = 0; quietas < 3;) {
+    await new Promise((r) => setImmediate(r));
+    quietas = cifrando ? 0 : quietas + 1;
+  }
+  await microtareas();
+}
 function reloj() {
   let desfase = 0, seq = 0, cola = [];
   return {
@@ -452,6 +464,45 @@ async function enServidor(Z, sec) {
     revisar("tope de 150 tareas vivas", lleno);
     const k = await G.llaves(G.nuevoSecreto());
     revisar("150 vivas y 400 borradas caben en 120 000", (await G.cifra(k.llave, k.id, st)).length < 119000);
+  });
+
+  await prueba("marcador: puntos, lugares, premios y cierre", async () => {
+    const H = 3600000, now = Date.now(), e = G.vacio("Marca", "ana1", now - 8 * H);
+    for (const [id, n] of [["ana1", "Ana"], ["luis", "Luis"], ["eva1", "Eva"]]) G.pon(e, id, ["p", id, "n"], n);
+    const hace = (h, d) => {
+      const id = G.tarea(e, d.por || "ana1", { c: "5", q: "Dato secreto", u: d.u, a: d.a });
+      const t = e.t[id];
+      for (const f of Object.keys(t)) if (Array.isArray(t[f])) t[f][1] = now - (h + 1) * H;
+      if (d.hora) { const z = new Date(now - h * H + d.hora * 60000); t.h = [String(z.getHours()).padStart(2, "0") + ":" + String(z.getMinutes()).padStart(2, "0"), now - (h + 1) * H, "ana1"]; }
+      if (d.r) t.r[0] = d.r;
+      if (d.x) t.x = [1, now - h * H, d.x];
+      return id;
+    };
+    hace(6, { a: "ana1", x: "ana1", u: 1, r: "9" });      // 10 + 5 + 2
+    hace(5, { a: "ana1", x: "luis", u: 1 });               // 15 para Ana, aunque la marcó Luis
+    hace(4, { x: "luis", hora: 30 });                      // sin dueño: 10 + 5 a tiempo para Luis
+    hace(3, { a: "luis", x: "luis", hora: -40 });          // tarde: 10
+    hace(2, { a: "luis" });
+    const m = G.marcador(e), de = (id) => m.filas.find((f) => f.id === id);
+    revisar("puntos de quien la tomó o la marcó", de("ana1").pts === 32 && de("luis").pts === 25 && de("eva1").pts === 0);
+    revisar("lugares y último lugar", de("ana1").l === 1 && de("luis").l === 2 && de("eva1").cafe === 1 && !de("luis").cafe);
+    revisar("a tiempo solo con hora cumplida", de("luis").p === 1);
+    revisar("premio de urgentes", m.premios.some((x) => x.k === "codigo" && x.id === "ana1" && x.v === 2));
+    revisar("total y pendientes", m.total === 4 && m.pend === 1 && m.pulso.reduce((a, b) => a + b, 0) === 4);
+    G.pon(e, "eva1", ["p", "eva1", "j"], 1);
+    const m2 = G.marcador(e);
+    revisar("quien no juega no paga el café", m2.filas[2].id === "eva1" && m2.filas[2].cafe === 0 && m2.filas[1].cafe === 1);
+    const otra = JSON.parse(JSON.stringify(e));
+    G.pon(e, "ana1", ["fin"], 1);
+    const j = G.junta(otra, e);
+    revisar("al terminar queda el marcador y nada más", j.z && j.z[0].total === 4 && !Object.keys(j.t).length && !Object.keys(j.p).length && !JSON.stringify(j).includes("secreto"));
+    revisar("junta igual en los dos sentidos", JSON.stringify(G.junta(e, otra).z) === JSON.stringify(j.z));
+    revisar("sin terminar, un marcador ajeno se ignora", !G.junta({ ...otra, z: j.z }, otra).z);
+    const malo = G.marcadorLimpio({ filas: [{ id: "__proto__" }, { id: "abcd", n: 5, pts: "x", h: Infinity }], premios: [{ k: "constructor", id: "abcd", v: 1 }], pulso: "no" });
+    revisar("marcador ajeno se limpia", malo.filas.length === 1 && malo.filas[0].pts === 0 && !malo.premios.length && !malo.pulso.length);
+    revisar("texto para el grupo", /Ana: 32 puntos \(2 hechos\)/.test(G.textoMarcador(m, true)) && /Eva paga el café/.test(G.textoMarcador(m, true)));
+    const solo = G.vacio("Solo", "ana1"); G.pon(solo, "ana1", ["p", "ana1", "n"], "Ana");
+    revisar("una sola persona: sin último lugar ni premios", !G.marcador(solo).filas[0].cafe && !G.marcador(solo).premios.length);
   });
 
   await prueba("borrado en servidor: se recrea con el cambio", async () => {

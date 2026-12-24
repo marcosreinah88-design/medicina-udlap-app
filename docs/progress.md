@@ -144,3 +144,7 @@
 - [x] En la app: mandar lo marcado en un motivo a los pendientes y abrir la hoja desde cada tarea.
 - [x] Pruebas con cuatro celulares simulados y 35 % de fallas de red: los cuatro terminan con la misma lista.
 - [ ] Probarlo en celulares reales durante una guardia.
+
+## 24 dic 2026 · Pendientes del equipo: diseño nuevo y marcador
+- [x] Encabezado con el pulso del turno (un latido por cada pendiente hecho), placa de cama, agregar en un renglón, «Primero» (urgente o atrasado) y «Después».
+- [x] Pestaña «Marcador»: podio, puntos, premios, último lugar «paga el café», imagen y texto para el grupo, «No jugar». Resultados finales iguales en todos los aparatos.

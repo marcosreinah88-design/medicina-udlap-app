@@ -28,3 +28,6 @@
 - 2026-12-23 · Modo guardia: una pregunta al revés («¿evacúa?» con la frase «ausencia de evacuaciones») haría que la nota diga lo contrario. Lección: en `?` y `E`, contestar «Sí» siempre debe confirmar la frase; leer cada una con «Refiere» y con «Niega».
 - 2026-12-24 · Modo guardia: los workers `builder` no tienen acceso a la web, así que no pueden escribir dosis con fuente. Lección: primero `researcher` busca y cita las dosis, y el brief de escritura ya las lleva. El cupo de WebFetch (100 por hora) lo comparten todos los agentes.
 - 2026-12-24 · Pendientes del equipo: la primera versión decidía la caducidad con la hora del cel; un reloj adelantado vaciaba la lista de todos. Lección: en datos compartidos la hora la da el servidor, y borrar por caducidad nunca se manda.
+
+- 24 dic 2026 · `tools-guardia/equipo/test.js` fallaba a veces: su reloj falso esperaba tres vueltas, pero WebCrypto corre en hilos reales. Ahora espera a que no quede ningún cifrado en curso. Se reprodujo retrasando el cifrado unos milisegundos.
+- 24 dic 2026 · Un aviso que aparece y se va dentro de la página mueve la lista y el toque cae en otra tarea. Los avisos de lo que hacen otros van flotantes.

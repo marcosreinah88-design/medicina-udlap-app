@@ -137,3 +137,10 @@
 - [x] Dosis mínima (piso) en los cálculos por kilo.
 - [ ] Falta que un médico revise las dosis. Las revisaron agentes contra fuentes públicas.
 - [ ] Sin dosis a propósito, por no confirmarla en una fuente abierta: ácido acetilsalicílico en Kawasaki, adrenalina de 1 mg/mL nebulizada en crup, vasopresores en pediatría, dosis inicial de lactulosa y etanol en metanol.
+
+## 24 dic 2026 · Pendientes del equipo
+- [x] Lista compartida de la guardia: cama, qué hacer, hora, urgente, quién la toma, hecho con resultado. Link o QR, sin cuenta ni app.
+- [x] Entrega de guardia por cama para copiar y lista por persona para WhatsApp.
+- [x] En la app: mandar lo marcado en un motivo a los pendientes y abrir la hoja desde cada tarea.
+- [x] Pruebas con cuatro celulares simulados y 35 % de fallas de red: los cuatro terminan con la misma lista.
+- [ ] Probarlo en celulares reales durante una guardia.

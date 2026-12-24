@@ -211,6 +211,15 @@ function check(name, cond, info) { total++; if (cond) console.log("  ✓ " + nam
     G.ss.setItem("guardia-sesion", JSON.stringify({ x: 1 }));
     G.ls.setItem("carrera-mio", "x"); await G.run(true); await G.run(true);
     check("guardia-sesion (sessionStorage) no entra a la sincronización", G.ls.getItem("guardia-sesion") === null && G.ss.getItem("guardia-sesion") !== null);
+
+    /* «guardia-equipo» (lista de pendientes del equipo): ni viaja a otro aparato ni se borra al sincronizar */
+    const s3 = server(), E1 = device(s3, "ghp_e"), E2 = device(s3, "ghp_e");
+    E1.ls.setItem("guardia-equipo", "mia"); E1.ls.setItem("carrera-mio", "x");
+    await E1.run(true); await E2.run(true); await E1.run(true);
+    check("guardia-equipo no viaja a otro aparato (sí llega carrera-mio)", E2.ls.getItem("guardia-equipo") === null && E2.ls.getItem("carrera-mio") === "x");
+    check("guardia-equipo no se borra al sincronizar", E1.ls.getItem("guardia-equipo") === "mia");
+    E2.ls.setItem("guardia-equipo", "otra"); await E2.run(true); await E1.run(true); await E2.run(true);
+    check("guardia-equipo de otro aparato no pisa ni borra la de este", E1.ls.getItem("guardia-equipo") === "mia" && E2.ls.getItem("guardia-equipo") === "otra");
   }
 
   console.log(`\n${total - fails}/${total} pruebas bien`);

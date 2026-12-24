@@ -59,7 +59,7 @@ let SEED = "[]"; try { SEED = fs.readFileSync(path.join(__dirname, "seed-cto.jso
 
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; " +
   "font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com " +
-  "https://generativelanguage.googleapis.com; frame-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; " +
+  "https://generativelanguage.googleapis.com https://guardia-equipo.vercel.app; frame-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; " +
   "base-uri 'self'; form-action 'none'";
 const SEC_HEADERS = { "content-security-policy": CSP, "x-content-type-options": "nosniff", "referrer-policy": "no-referrer",
   "cross-origin-opener-policy": "same-origin", "permissions-policy": "camera=(), microphone=(), geolocation=(), usb=(), serial=(), hid=(), payment=()" };

@@ -1,8 +1,9 @@
 /* Modo guardia: colores propios (mismo patrón claro/oscuro que tools-algoritmos/estilos.css). Prefijo .gd / gd-. */
-.gd{--gd-p:#f3f5f2;--gd-c:#fff;--gd-t:#0e2219;--gd-m:#4a5f55;--gd-l:#c3cfc6;--gd-go:#00573c;--gd-got:#fff;--gd-na:#9a3f0c;--gd-rj:#b3261e;--gd-av:#fdf1e8;--gd-fd:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--gd-p);color:var(--gd-t);font:400 16px/1.5 var(--gd-fd)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .gd{--gd-p:#08130e;--gd-c:#102019;--gd-t:#e6efea;--gd-m:#b4c7bc;--gd-l:#3a5246;--gd-go:#4cc38f;--gd-got:#06140d;--gd-na:#ff9a5c;--gd-rj:#ff8f85;--gd-av:#2a1b10}}
-html[data-theme=dark] .gd,html.dark .gd,body.dark .gd{--gd-p:#08130e;--gd-c:#102019;--gd-t:#e6efea;--gd-m:#b4c7bc;--gd-l:#3a5246;--gd-go:#4cc38f;--gd-got:#06140d;--gd-na:#ff9a5c;--gd-rj:#ff8f85;--gd-av:#2a1b10}
+.gd{color-scheme:light;--gd-p:#f3f5f2;--gd-c:#fff;--gd-t:#0e2219;--gd-m:#4a5f55;--gd-l:#c3cfc6;--gd-go:#00573c;--gd-got:#fff;--gd-na:#9a3f0c;--gd-rj:#b3261e;--gd-av:#fdf1e8;--gd-fd:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--gd-p);color:var(--gd-t);font:400 16px/1.5 var(--gd-fd)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .gd{--gd-p:#08130e;--gd-c:#102019;--gd-t:#e6efea;--gd-m:#b4c7bc;--gd-l:#3a5246;--gd-go:#4cc38f;--gd-got:#06140d;--gd-na:#ff9a5c;--gd-rj:#ff8f85;--gd-av:#2a1b10;color-scheme:dark}}
+html[data-theme=dark] .gd,html.dark .gd,body.dark .gd{--gd-p:#08130e;--gd-c:#102019;--gd-t:#e6efea;--gd-m:#b4c7bc;--gd-l:#3a5246;--gd-go:#4cc38f;--gd-got:#06140d;--gd-na:#ff9a5c;--gd-rj:#ff8f85;--gd-av:#2a1b10;color-scheme:dark}
 .gd *{box-sizing:border-box}
+.gd input,.gd select,.gd textarea{color-scheme:inherit}
 .gd button,.gd input,.gd textarea{font:inherit;color:inherit}
 .gd button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gd :focus-visible{outline:3px solid #f26b21;outline-offset:2px}
@@ -117,3 +118,12 @@ h1 .gd-etq{vertical-align:middle;margin-left:8px;font-size:.85rem}
 @media (prefers-reduced-motion:reduce){.gd *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 html.reduce-motion .gd *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 @media (min-width:760px){.gd-in{padding-top:8px}.gd-acc .gd-b{flex:0 1 auto}}
+/* tarjeta «Pendientes del equipo» en la pantalla de inicio, y sección «Mandar a pendientes» en Pedir y Dosis */
+.gd-eqc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:64px;margin-top:16px;padding:14px 16px;text-align:left;border:1.5px solid var(--gd-go);border-radius:16px;background:var(--gd-c);font-weight:400;overflow-wrap:anywhere}
+.gd-eqc-t{font-weight:800;font-size:1.05rem;color:var(--gd-go)}
+.gd-eqc-s{color:var(--gd-m);font-weight:600;font-size:.92rem}
+.gd-mand{margin-top:22px;padding:14px;background:var(--gd-c);border:1px solid var(--gd-l);border-radius:16px}
+.gd-mand > .gd-sec{margin:0 0 6px}
+.gd-mand .gd-busca{margin-top:6px}
+.gd-mand .gd-b{margin-top:12px;width:100%}
+.gd-mand .gd-no{min-height:0}

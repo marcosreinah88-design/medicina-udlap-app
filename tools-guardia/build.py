@@ -243,7 +243,7 @@ def compacto(x):
 
 EQUIPO = AQUI / "equipo"
 WEB = EQUIPO / "web"
-FUENTES_EQUIPO = ("qr.min.js", "datos.src.js", "pantallas.src.js")
+FUENTES_EQUIPO = ("qr.min.js", "datos.src.js", "carpeta.src.js", "pantallas.src.js")
 
 
 def css_compacto(*rutas):

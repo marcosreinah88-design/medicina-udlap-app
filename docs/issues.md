@@ -32,3 +32,4 @@
 - 24 dic 2026 · `tools-guardia/equipo/test.js` fallaba a veces: su reloj falso esperaba tres vueltas, pero WebCrypto corre en hilos reales. Ahora espera a que no quede ningún cifrado en curso. Se reprodujo retrasando el cifrado unos milisegundos.
 - 24 dic 2026 · Un aviso que aparece y se va dentro de la página mueve la lista y el toque cae en otra tarea. Los avisos de lo que hacen otros van flotantes.
 - 24 dic 2026 · En Pendientes del equipo cada toque se veía 250 ms tarde: la pausa que evita repintar con el dedo encima también frenaba el propio toque. Ahora el toque la levanta.
+- 24 dic 2026 · Si la pantalla se repinta mientras está abierto el selector de fotos, el campo de archivo nuevo ya no recibe la elección. El campo se crea una vez y se reutiliza.

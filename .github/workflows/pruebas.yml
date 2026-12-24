@@ -32,7 +32,7 @@ jobs:
       - name: Pendientes del equipo (pantallas y sincronía del cliente)
         run: node tools-guardia/equipo/test.js
       - name: Pendientes del equipo (servidor, sin npm install ni @vercel/blob)
-        run: node --test tools-guardia/equipo/test-servidor.mjs
+        run: node --test tools-guardia/equipo/test-servidor.mjs tools-guardia/equipo/test-carpeta.mjs
       - name: Sincronización
         run: node tools-dev/test-sync.js
       - name: Práctica por subtema

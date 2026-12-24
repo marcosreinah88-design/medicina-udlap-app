@@ -5,6 +5,7 @@ Lista de pendientes compartida del turno. Quien tiene la app la usa en `#guardia
 | Archivo | Qué es |
 |---|---|
 | `datos.src.js` | Datos, mezcla, cifrado y sincronización. Sin DOM. Expone `GuardiaDatos`. |
+| `carpeta.src.js` | Resultados (foto o PDF) en la carpeta de cada quien. Sin DOM. Expone `GuardiaCarpeta`. |
 | `pantallas.src.js` | Pantallas. Expone `GuardiaEquipo.monta(caja, opciones)`. |
 | `estilos.css` | Clases `ge-`, sobre los colores `--gd-*` de `../estilos.css`. |
 | `qr.min.js` | Generador de QR (MIT). Expone `GuardiaQR.qrcode`. |
@@ -31,6 +32,15 @@ Cada campo es `[valor, ts, autor]`. Al juntar dos copias gana, campo por campo, 
 ## El cuadro
 Como en papel: vacío (sin hacer), mitad en diagonal (ya se mandó, falta el resultado) y lleno (listo). `cuadro(tarea)` lo calcula: `x=1` lleno, si no `s=1` mitad, si no vacío; se cambia con `ponCuadro`. Cada toque llena más; lleno, se vacía. «Deshacer» regresa un paso. Lo mandado sigue contando como pendiente, deja de salir «Atrasado» y conserva los puntos de «a tiempo» si se mandó a su hora. En las hojas de motivo el mismo cuadro va en «Pedir» (1 pedido, 2 falta resultado, 3 con resultado, solo en la sesión) y «Mandar a pendientes» lleva el estado; lo que ya tiene resultado no se manda.
 
+## Carpeta de resultados
+La app no guarda fotos ni PDF. Cada quien elige dónde se quedan: su Google Drive (se crean las carpetas solas) u otro lugar (menú de compartir del celular o descarga). Los archivos van directo del aparato a Google; el servidor de la guardia solo cambia y renueva las llaves (`api/drive.js`, `lib/drive.js`) y no guarda nada.
+- Permiso `drive.file`: la app solo ve lo que ella creó. Conexión por código con PKCE y regreso a la misma página (`state=ge.…`).
+- Acomodo predeterminado: `Resultados de guardia / Guardia / Cama 5 / fecha hora estudio`. Se editan los niveles, su orden, el nombre del archivo y la carpeta principal. Si las carpetas no dicen la cama, va en el nombre; sin nivel Guardia, la carpeta de la cama lleva la fecha, porque la cama 5 de otra guardia es otra persona.
+- Cada carpeta lleva una marca en `appProperties` (`gecarp`) y cada archivo la de su paciente (`geres`): si la persona renombra o mueve algo en Drive, se sigue encontrando.
+- Las fotos se vuelven a dibujar (máx. 2600 px, JPEG) para quitar ubicación y datos del celular.
+- La llave vive en `guardia-carpeta` (localStorage), fuera de la sincronización y del respaldo.
+- Activar Drive: en Vercel, proyecto `guardia-equipo`, variables `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` (nunca en el repo) y volver a publicar. Cliente de Google tipo «Aplicación web», con regreso a `https://marcosreinah88-design.github.io/medicina-udlap-app/app.html` y `https://guardia-equipo.vercel.app/`. Sin ellas solo sale «Otro lugar».
+
 ## Marcador
 Un juego entre compañeros; `marcador(estado)` lo calcula en cada aparato, no se guarda mientras la guardia sigue. Hecho 10, urgente +5, a tiempo +5 (hasta 15 min después de la hora), con resultado +2 (`PUNTOS`). Los puntos son de quien tomó la tarea; si nadie la tomó, de quien la marcó. Quien queda al final «paga el café» solo con dos o más personas, tres o más hechos y diferencia de puntos. Premios en `PREMIOS`; empatan por el orden de la tabla. Cada quien puede salirse con «No jugar».
 
@@ -48,6 +58,6 @@ Al terminar, quien cierra trae primero lo último del servidor y deja `z:[marcad
 - Límites gratis de Vercel Blob al mes: 10 000 lecturas y 2 000 escrituras. Pasarse lo apaga 30 días; por eso el ritmo de consulta baja cuando nadie toca la pantalla y se detiene con la pantalla apagada.
 
 ## Rearmar y probar
-`python3 tools-guardia/build.py` → `node tools-guardia/equipo/test.js` → `node --test tools-guardia/equipo/test-servidor.mjs` → firmar `site/`.
+`python3 tools-guardia/build.py` → `node tools-guardia/equipo/test.js` → `node --test tools-guardia/equipo/test-servidor.mjs tools-guardia/equipo/test-carpeta.mjs` → firmar `site/`.
 Ver en navegador: `node tools-guardia/equipo/local.mjs 8091` (almacén en memoria).
 En la app de Mac y en el Repositorio principal la red está cerrada a este servidor: ahí sale un botón que abre la lista en el navegador.

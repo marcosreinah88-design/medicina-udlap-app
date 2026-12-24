@@ -270,7 +270,7 @@ async function enServidor(Z, sec) {
     G.pon(e, "ana", ["c", "5", "v"], "Diuresis");
     const t2 = lista2(e, "Gasometría");
     revisar("textoLista: exacto", G.textoLista(e) ===
-      "*Pendientes de Guardia lunes*\n\n*Sin asignar*\n- Cama 6: Gasometría\n- Sin cama: Llamar a Cirugía\n\n*Dra. Ana*\n- Cama 5: BH de control (22:00) URGENTE");
+      "*Pendientes de Guardia lunes*\n\n*Sin asignar*\n□ Cama 6: Gasometría\n□ Sin cama: Llamar a Cirugía\n\n*Dra. Ana*\n□ Cama 5: BH de control (22:00) URGENTE");
     G.pon(e, "ana", ["t", t2, "r"], "pH 7.31");
     G.pon(e, "ana", ["t", t2, "x"], 1);
     revisar("textoEntrega: exacto", G.textoEntrega(e, "24/12/2026") ===
@@ -464,6 +464,33 @@ async function enServidor(Z, sec) {
     revisar("tope de 150 tareas vivas", lleno);
     const k = await G.llaves(G.nuevoSecreto());
     revisar("150 vivas y 400 borradas caben en 120 000", (await G.cifra(k.llave, k.id, st)).length < 119000);
+  });
+
+  await prueba("cuadro: vacío, mitad y lleno", async () => {
+    const e = G.vacio("Cuadro", "ana", T0), id = G.tarea(e, "ana", { c: "5", q: "BH" });
+    G.tarea(e, "ana", { c: "5", q: "EGO" });
+    const de = (st) => G.lista(st).find((t) => t.id === id);
+    revisar("nace vacío", G.cuadro(de(e)) === 0);
+    const viejo = JSON.parse(ser(e));
+    for (const t of Object.values(viejo.t)) delete t.s;
+    revisar("lista de una versión anterior, sin el campo, es vacío", G.cuadro(de(viejo)) === 0);
+    G.ponCuadro(viejo, "luis", id, 1);
+    revisar("versión anterior: se puede mandar", G.cuadro(de(viejo)) === 1);
+    G.ponCuadro(e, "luis", id, 1);
+    revisar("mitad: ya se mandó, sigue pendiente y dice quién", G.cuadro(de(e)) === 1 && !de(e).x && de(e).sa === "luis" && G.marcador(e).total === 0);
+    revisar("WhatsApp: mitad con su cuadro y en palabras", G.textoLista(e).includes("◪ Cama 5: BH - falta resultado") && G.textoLista(e).includes("□ Cama 5: EGO"));
+    revisar("entrega: lo mandado va aparte de lo pendiente", /Pendiente: EGO\nFalta resultado: BH/.test(G.textoEntrega(e, "24/12/2026")));
+    const a = JSON.parse(ser(e)), b = JSON.parse(ser(e));
+    G.ponCuadro(a, "ana", id, 2); G.ponCuadro(b, "luis", id, 1);
+    revisar("lleno gana al juntar con quien no lo cambió", G.cuadro(de(G.junta(a, b))) === 2 && ser(G.junta(a, b)) === ser(G.junta(b, a)));
+    revisar("juntar con una versión que no conoce el campo no lo borra", G.cuadro(de(G.junta(e, viejo))) >= 1);
+    const ts = JSON.stringify(a.t[id]);
+    G.ponCuadro(a, "ana", id, 2);
+    revisar("repetir el mismo estado no escribe nada", JSON.stringify(a.t[id]) === ts);
+    G.ponCuadro(a, "ana", id, 0);
+    revisar("vaciar quita las dos marcas", G.cuadro(de(a)) === 0 && a.t[id].s[0] === 0);
+    const H = 3600000, now = Date.now(), base = { x: 1, u: 0, r: "", h: new Date(now - 3 * H).toTimeString().slice(0, 5), ht: now - 4 * H, xt: now };
+    revisar("mandado a tiempo cuenta aunque el resultado tarde", G.puntos({ ...base, st: now - 3 * H }) === 15 && G.puntos({ ...base, st: 0 }) === 10);
   });
 
   await prueba("marcador: puntos, lugares, premios y cierre", async () => {

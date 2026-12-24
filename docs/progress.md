@@ -151,3 +151,5 @@
 
 ## 24 dic 2026 · Electrocardiograma de la guardia
 - [x] El trazo es una línea de tiempo con horas: avanza hasta la hora actual y late cuando se marca hecho un pendiente. Franja en los 60 minutos más pesados. En Marcador, un trazo por persona con el tiempo desde su último latido. También en resultados e imagen.
+- [x] Pedido de Marcos: sin trazos por persona ni la palabra «latidos». Al tocar la gráfica sale quién hizo el pendiente, qué fue, la hora y la cama; con flechas se pasa al de al lado. En los resultados finales solo queda hora y persona.
+- [x] Cuadro de tres estados (vacío, mitad en diagonal, lleno) en Pendientes, Entrega, lista para WhatsApp y «Pedir» de cada motivo; filtro «Falta resultado».

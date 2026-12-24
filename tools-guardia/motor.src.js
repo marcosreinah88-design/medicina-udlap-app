@@ -116,8 +116,10 @@ function campos(m,r,p,f){
   var si=marcados(mq,q,1).map(function(x){return x[1]}),no=marcados(mq,q,0).map(function(x){return x[1]});
   var ci=marcados(me,e,1).map(function(x){return x[1]}),sn=marcados(me,e,0).map(function(x){return x[1]});
   var alarmas=marcados(mr,al,1).map(function(x){return sinPunto(x[0])});
-  var pedidos=marcados(mp,es,1).map(function(x){return sinPunto(x[0])});
-  var sosp=marcados(ms,sos,1);
+  var pedidos=mp.filter(function(x,i){return es[i]===1||es[i]===2}).map(function(x){return sinPunto(x[0])});
+  var sosp=ms.filter(function(x,i){return sos[i]>0}),sospP=ms.filter(function(x,i){return sos[i]===1||sos[i]===2});
+  /* cuadro lleno: ya hay resultado, se deja el espacio para escribirlo */
+  var conRes=marcados(mp,es,3).map(function(x){return sinPunto(x[0])}).concat(marcados(ms,sos,3).map(function(x){return sinPunto(x[1])}));
   var indic=marcados(md,dr,1);
   var escalas=mc.filter(function(c){return k[c[0]]}).map(function(c){return sinPunto(k[c[0]])});
   /* paciente: «mujer de 54 años»; solo si se llenó algo */
@@ -136,9 +138,9 @@ function campos(m,r,p,f){
   var ex="Estado general y mental ___.";
   if(ci.length)ex+=" Con "+lista(ci)+".";
   if(sn.length)ex+=" Sin "+lista(sn)+".";
-  var resultados="___"+(escalas.length?"\nEscalas: "+escalas.join("; ")+".":"");
+  var resultados=(conRes.length?conRes.map(function(x){return x+": ___"}).join("\n"):"___")+(escalas.length?"\nEscalas: "+escalas.join("; ")+".":"");
   var diagnostico=m.t[1]+(sosp.length?" A descartar: "+sosp.map(function(x){return sinPunto(x[0])}).join("; ")+".":"");
-  var se=pedidos.concat(sosp.map(function(x){return sinPunto(x[1])}));
+  var se=pedidos.concat(sospP.map(function(x){return sinPunto(x[1])}));
   var plan=m.t[2];
   if(se.length)plan+="\nSe solicita: "+se.join("; ")+".";
   if(indic.length)plan+="\nIndicaciones:\n"+indic.map(function(d){
@@ -287,6 +289,15 @@ function tg(blk,i,v,on,txtOn,txtOff,dis){
   return el("button",{type:"button",cls:"gd-tg"+(on?" on":""),"aria-pressed":on?"true":"false",disabled:!!dis,
     "data-gd-a":"mk","data-gd-x":blk,"data-gd-i":i,"data-gd-v":v},[on?txtOn:txtOff]);
 }
+/* estudios: el cuadro de pendientes. Pedido, vacío; ya se mandó, mitad en diagonal; con resultado, lleno. Cada toque avanza */
+var CUADRO=["Pedido","Falta resultado","Con resultado"];
+function trio(blk,i,v,q,dis){
+  if(!v)return tg(blk,i,1,false,"Pedido","Pedir",dis);
+  return el("div",{cls:"gd-tri"},[
+    el("button",{type:"button",cls:"gd-tg gd-trb",disabled:!!dis,"aria-label":CUADRO[v-1]+": "+q,"data-gd-a":"cua","data-gd-x":blk,"data-gd-i":i,"data-gd-v":1},[
+      el("span",{cls:"gd-cua gd-c"+(v-1),"aria-hidden":"true"}),CUADRO[v-1]]),
+    el("button",{type:"button",cls:"gd-b gd-trq",disabled:!!dis,"aria-label":"Quitar: "+q,"data-gd-a":"mk","data-gd-x":blk,"data-gd-i":i,"data-gd-v":v},["Quitar"])]);
+}
 function alarmas(m,x,pend){
   var k=[el("h2",{cls:"gd-sec"},["Señales de alarma"]),
     el("ul",{cls:"gd-al"},m.r.map(function(r,i){
@@ -345,8 +356,8 @@ function calcFila(c,x,pend){
 /* lo marcado en Pedir y Dosis que se puede mandar a pendientes. Estudios: su nombre; «según sospecha»: el texto de los estudios; fármacos: sin la dosis */
 function marcadosPara(m,x){
   var out=[];
-  (m.p||[]).forEach(function(p,i){if(x.p[i]===1)out.push({q:sinPunto(p[0]),m:m.id})});
-  (m.s||[]).forEach(function(s,i){if(x.s[i]===1)out.push({q:sinPunto(s[1]),m:m.id})});
+  (m.p||[]).forEach(function(p,i){if(x.p[i]===1||x.p[i]===2)out.push({q:sinPunto(p[0]),m:m.id,s:x.p[i]-1})});
+  (m.s||[]).forEach(function(s,i){if(x.s[i]===1||x.s[i]===2)out.push({q:sinPunto(s[1]),m:m.id,s:x.s[i]-1})});
   (m.d||[]).forEach(function(d,i){if(x.d[i]===1)out.push({q:"Aplicar: "+sinPunto(d.n),m:m.id})});
   return out;
 }
@@ -372,11 +383,11 @@ function mandarAccion(C){
   if(C.pend||!C.m)return;
   var inp=C.el.querySelector("#gdMandaCama");
   CAMA_M=String(inp?inp.value:CAMA_M).trim().slice(0,14);
-  var lista=marcadosPara(C.m,sesion()).map(function(it){return {q:recorta(it.q,160),m:it.m}});
+  var lista=marcadosPara(C.m,sesion()).map(function(it){return {q:recorta(it.q,160),m:it.m,s:it.s||0}});
   var ok=null;
   try{ok=lista.length?GuardiaEquipo.mandar({url:urlEq()},lista,CAMA_M):null}catch(e){ok=null}
   var donde=CAMA_M?" a la cama "+CAMA_M:"";
-  MANDA_ST=ok?(ok.n===0?"Ya estaban en la lista.":(ok.n===1?"1 pendiente enviado":ok.n+" pendientes enviados")+donde+"."):
+  MANDA_ST=ok?(ok.n===0?(ok.av?"Ya estaban en la lista. Se marcó lo que ya se mandó.":"Ya estaban en la lista."):(ok.n===1?"1 pendiente enviado":ok.n+" pendientes enviados")+donde+"."):
     "No se pudo mandar. Comparte primero la lista con tu equipo.";
   repinta(C,'[data-gd-a="mandar"]');
 }
@@ -384,9 +395,9 @@ function pedir(m,x,pend){
   var out=[];
   if(m.c.length)out.push(el("h2",{cls:"gd-sec"},["Escalas y cálculos"]),el("ul",{cls:"gd-calcs"},m.c.map(function(c){return calcFila(c,x,pend)})));
   out.push(el("h2",{cls:"gd-sec"},["A todos"]),
-    el("ul",{cls:"gd-pl"},m.p.map(function(p,i){return el("li",{},[el("strong",{},[p[0]]),el("p",{},[p[1]]),tg("p",i,1,x.p[i]===1,"Pedido","Pedir",pend)])})),
+    el("ul",{cls:"gd-pl"},m.p.map(function(p,i){return el("li",{},[el("strong",{},[p[0]]),el("p",{},[p[1]]),trio("p",i,x.p[i],p[0],pend)])})),
     el("h2",{cls:"gd-sec"},["Según sospecha"]),
-    el("ul",{cls:"gd-pl"},m.s.map(function(s,i){return el("li",{},[el("strong",{},[s[0]]),el("p",{},[s[1]]),tg("s",i,1,x.s[i]===1,"Pedido","Pedir",pend)])})));
+    el("ul",{cls:"gd-pl"},m.s.map(function(s,i){return el("li",{},[el("strong",{},[s[0]]),el("p",{},[s[1]]),trio("s",i,x.s[i],s[0],pend)])})));
   var ms=mandarSeccion(m,x,pend);if(ms)out.push(ms);
   return out;
 }
@@ -487,7 +498,14 @@ function marca(C,blk,i,v){
   if(!o)return;
   if(o[i]===v)delete o[i];else o[i]=v;
   guarda();
-  repinta(C,'[data-gd-a="mk"][data-gd-x="'+blk+'"][data-gd-i="'+i+'"][data-gd-v="'+v+'"]');
+  var fila='[data-gd-x="'+blk+'"][data-gd-i="'+i+'"]';
+  repinta(C,(blk==="p"||blk==="s")?'[data-gd-a]'+fila:'[data-gd-a="mk"]'+fila+'[data-gd-v="'+v+'"]');
+}
+function avanza(C,blk,i){
+  var o=sesion()[blk];
+  if(!o||!o[i])return;
+  o[i]=o[i]%3+1;guarda();
+  repinta(C,'[data-gd-a="cua"][data-gd-x="'+blk+'"][data-gd-i="'+i+'"]');
 }
 function repinta(C,selFoco){
   var sc=C.el.parentNode,y=sc?sc.scrollTop:0;
@@ -603,6 +621,7 @@ function escucha(C,caja){
     var d=b.dataset,a=d.gdA,x=d.gdX;
     if(a==="ir"){if(x===C.pos)muestra(C,x);else C.ir(x)}
     else if(a==="tab")cambiaTab(C,x);
+    else if(a==="cua")avanza(C,x,+d.gdI);
     else if(a==="mk")marca(C,x,+d.gdI,+d.gdV);
     else if(a==="grupo")cambiaGrupo(C,x);
     else if(a==="cero"){nuevaHoja(x);motivo(C,M[x],C.tab)}

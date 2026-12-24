@@ -184,6 +184,12 @@ revisar("nota: lo no marcado no aparece", !llena.includes("Paracetamol") && !lle
 const sinPeso = G.nota(pru, resp, "", fecha);
 revisar("nota: sin peso no hay cálculo", sinPeso.includes("- Heparina no fraccionada: Bolo de 60 UI/kg IV. Máximo 4000 UI.") && !sinPeso.includes(", peso"));
 
+// ---- cuadro de los estudios: 1 pedido, 2 falta resultado, 3 con resultado
+const nMitad = G.nota(pru, { ...resp, p: { 0: 2 }, s: {} }, "62", fecha), nLleno = G.nota(pru, { ...resp, p: { 0: 3 }, s: { 0: 3 } }, "62", fecha);
+revisar("nota: lo ya mandado sigue en se solicita", nMitad.includes("Se solicita: Biometría hemática."));
+revisar("nota: con resultado deja su espacio y sale de se solicita", nLleno.includes("Biometría hemática: ___\nDímero D: ___") && !nLleno.includes("Se solicita"));
+revisar("nota: con resultado la sospecha sigue en diagnóstico", nLleno.includes("A descartar: Embolia pulmonar."));
+
 // ---- plantilla propia: $& y campos desconocidos
 const pru2 = { id: "p2", n: "A $& B", g: ["adulto", "Digestivo"], t: ["n1", "n2", "P $1 y $'"], q: [], e: [], r: [], p: [], s: [], d: [], c: [] };
 revisar("plantilla propia: $& y $' quedan literales", G.nota(pru2, {}, "", fecha, "Motivo: {motivo}. Plan: {plan} $& fin\n{paciente}\nNada: {desconocido}") === "Motivo: A $& B. Plan: P $1 y $' $& fin\nNada: {desconocido}");

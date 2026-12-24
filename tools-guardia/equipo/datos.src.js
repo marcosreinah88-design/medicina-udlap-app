@@ -141,9 +141,10 @@
   function marcadorLimpio(m) {
     if (!m || typeof m !== "object" || !Array.isArray(m.filas)) return undefined;
     const num = (x, max) => (typeof x === "number" && Number.isFinite(x) ? Math.max(0, Math.min(max, Math.round(x))) : 0);
-    const filas = [];
-    for (const f of m.filas.slice(0, 60)) {
+    const filas = [], lugar = new Map(); // lugar: posición original → posición ya limpia
+    for (const [i, f] of m.filas.slice(0, 60).entries()) {
       if (!f || typeof f !== "object" || typeof f.id !== "string" || !RE_ID.test(f.id)) continue;
+      lugar.set(i, filas.length);
       filas.push({
         id: f.id, n: texto(f.n, LIM.nombre) || "Sin nombre", pts: num(f.pts, 99999), h: num(f.h, 999), u: num(f.u, 999),
         p: num(f.p, 999), pend: num(f.pend, 999), l: num(f.l, 99), cafe: f.cafe ? 1 : 0, j: f.j ? 1 : 0,
@@ -153,8 +154,12 @@
     for (const x of Array.isArray(m.premios) ? m.premios.slice(0, 12) : []) {
       if (x && PREMIOS_K.includes(x.k) && filas.some((f) => f.id === x.id)) premios.push({ k: x.k, id: x.id, v: num(x.v, 9999) });
     }
-    const pulso = (Array.isArray(m.pulso) ? m.pulso.slice(0, 32) : []).map((x) => num(x, 999));
-    return { n: texto(m.n, LIM.guardia) || "", total: num(m.total, 9999), pend: num(m.pend, 9999), dur: num(m.dur, 10 * DIA), filas, premios, pulso };
+    const dur = num(m.dur, 10 * DIA), lat = [];
+    for (const x of Array.isArray(m.lat) ? m.lat.slice(0, VIVAS_MAX) : []) {
+      if (Array.isArray(x) && Number.isFinite(x[0])) lat.push([num(x[0], Math.floor(dur / 60000)), lugar.has(x[1]) ? lugar.get(x[1]) : -1]);
+    }
+    lat.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    return { ini: num(m.ini, 1e14), n: texto(m.n, LIM.guardia) || "", total: num(m.total, 9999), pend: num(m.pend, 9999), dur, filas, premios, lat };
   }
 
   // Deja un estado de datos ajenos en forma segura. Tolera null, tipos raros y __proto__.
@@ -545,14 +550,27 @@
       mejor("nota", (f) => f.r, 2);
       mejor("dedo", (f) => f.pide, 3);
     }
-    // Pulso del turno: cuántos pendientes se hicieron en cada tramo desde el inicio.
-    const N = 28, ini = e.ini ?? hoy(), dur = Math.max(hoy() - ini, 60000), pulso = Array(N).fill(0);
-    for (const t of hechas) pulso[Math.max(0, Math.min(N - 1, Math.floor(((t.xt - ini) / dur) * N)))]++;
+    // Latidos: [minuto desde el inicio, posición de la persona en filas], uno por pendiente hecho.
+    const ini = e.ini ?? hoy(), dur = Math.max(hoy() - ini, 60000), pos = new Map(filas.map((f, i) => [f.id, i]));
+    const lat = hechas.map((t) => [
+      Math.max(0, Math.min(Math.floor(dur / 60000), Math.floor((t.xt - ini) / 60000))), pos.get(duenoDe(t)) ?? -1,
+    ]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     return {
       n: (e.n && e.n[0]) || "", total: hechas.length, pend: ts.length - hechas.length, dur,
       filas: filas.map(({ id, n, pts, h, u, p, pend, l, cafe, j }) => ({ id, n, pts, h, u, p, pend, l, cafe, j })),
-      premios, pulso,
+      premios, lat, ini,
     };
+  }
+
+  // La hora con más pendientes hechos: {d: minuto en que empieza, n: cuántos}. null si no pasa de 2.
+  function pico(lat) {
+    let g = null;
+    for (let i = 0, j = 0; i < lat.length; i++) {
+      if (j < i) j = i;
+      while (j < lat.length && lat[j][0] < lat[i][0] + 60) j++;
+      if (j - i > (g ? g.n : 2)) g = { d: lat[i][0], n: j - i };
+    }
+    return g;
   }
 
   const cuantos = (n, uno, varios) => n + " " + (n === 1 ? uno : varios);
@@ -831,6 +849,6 @@
   globalThis.GuardiaDatos = {
     nuevoSecreto, secretoDe, llaves, cifra, descifra, vacio, junta, pon, tarea,
     normCama, lista, textoLista, textoEntrega, caduca, sincro,
-    marcador, marcadorLimpio, textoMarcador, vence, puntos, duenoDe, PREMIOS, PUNTOS,
+    marcador, marcadorLimpio, pico, textoMarcador, vence, puntos, duenoDe, PREMIOS, PUNTOS,
   };
 })();

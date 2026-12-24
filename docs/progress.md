@@ -148,3 +148,6 @@
 ## 24 dic 2026 · Pendientes del equipo: diseño nuevo y marcador
 - [x] Encabezado con el pulso del turno (un latido por cada pendiente hecho), placa de cama, agregar en un renglón, «Primero» (urgente o atrasado) y «Después».
 - [x] Pestaña «Marcador»: podio, puntos, premios, último lugar «paga el café», imagen y texto para el grupo, «No jugar». Resultados finales iguales en todos los aparatos.
+
+## 24 dic 2026 · Electrocardiograma de la guardia
+- [x] El trazo es una línea de tiempo con horas: avanza hasta la hora actual y late cuando se marca hecho un pendiente. Franja en los 60 minutos más pesados. En Marcador, un trazo por persona con el tiempo desde su último latido. También en resultados e imagen.

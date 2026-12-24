@@ -142,7 +142,7 @@ test('deTexto: CSV con comillas, comas dentro de campos y saltos de línea', () 
   const r = plano(G.deTexto(csv));
   assert.deepEqual(r.tarjetas, [
     { f: 'Pregunta, con coma', r: 'Respuesta "q"' },
-    { f: 'multi línea', r: 'ok' },
+    { f: 'multi\nlínea', r: 'ok' },
   ]);
   assert.deepEqual(r.dudosas, [{ f: 'solo', r: '', motivo: 'Falta la respuesta' }]);
 });
@@ -481,7 +481,7 @@ const GIZMO48 = [
 ];
 GIZMO48[7] = ['¿Cómo se llama el dolor de espalda en inglés?', 'Se le llama back pain; suele ser de origen mecánico.'];
 
-// Parte el reverso en dos párrafos (en el espacio más cercano a la mitad); se une con espacio al leer.
+// Parte el reverso en dos párrafos (en el espacio más cercano a la mitad).
 function enDosParrafos(t) {
   const m = t.indexOf(' ', Math.floor(t.length / 2));
   if (m < 0) return `<p>${t}</p>`;
@@ -543,7 +543,7 @@ test(
         assert.deepEqual(res.dudosas, [], `diseño ${d}: dudosas ${JSON.stringify(res.dudosas.slice(0, 3))}`);
         assert.equal(res.tarjetas.length, 48, `diseño ${d}: ${res.tarjetas.length} tarjetas`);
         assert.deepEqual(res.tarjetas.map((t) => t.f), GIZMO48.map(([f]) => f), `diseño ${d}: frentes`);
-        assert.deepEqual(res.tarjetas.map((t) => t.r), GIZMO48.map(([, r]) => r), `diseño ${d}: reversos`);
+        assert.deepEqual(res.tarjetas.map((t) => t.r.replace(/\s+/g, ' ')), GIZMO48.map(([, r]) => r), `diseño ${d}: reversos`);
       }
     } finally {
       servidor.close();
@@ -562,4 +562,67 @@ test('deRenglones: «Front» y frentes que solo cambian de número arriba de cad
   const r = G.deRenglones(paginas);
   assert.deepEqual(JSON.parse(JSON.stringify(r)), {
     tarjetas: [1, 2, 3, 4].map((n) => ({ f: `¿Qué valora la escala ${n}?`, r: n === 2 ? '1/2' : `Respuesta ${n}` })), dudosas: [] });
+});
+
+// La hoja que imprime Gizmo (medida el 24 dic 2026 en dos mazos públicos de app.gizmo.ai): título a la derecha en
+// cada página, recuadros con «Front» y «Back», las palabras que tapa al final del reverso, y recuadros sin
+// etiquetas con sus frases para completar. Aquí el contenido es propio.
+const FRASES = [
+  'La triada de Charcot incluye fiebre, ictericia y dolor en el hipocondrio derecho, y orienta a una colangitis aguda que hay que drenar',
+  'El signo de Murphy orienta a colecistitis',
+  'Vesícula biliar',
+  'El potasio normal va de 3.5 a 5.0 mEq/L',
+];
+const PASOS = [
+  ['Pasos para leer un electrocardiograma', '1. Revisa la calibración y la frecuencia\n2. Busca una onda P antes de cada QRS, porque así se reconoce el ritmo sinusal en casi todos los trazos\n3. Mide PR, QRS y QT', 'QRS\nonda P'],
+  ['Causas de ictericia', '- Hemólisis\n- Hepatitis\n- Obstrucción', 'Hepatitis'],
+];
+function hojaGizmo() {
+  const lado = (l, t) => `<div class="side"><div class="side-label">${l}</div><div class="side-text">${t.replace(/\n/g, '<br>')}</div></div>`;
+  const cajas = [];
+  for (let v = 0; v < 6; v++) {
+    for (const [f, r, claves] of PASOS) cajas.push(`${lado('Front', `${f} ${v}`)}<hr>${lado('Back', `${r}\n\n${claves}`)}`);
+    for (const x of FRASES) cajas.push(`<div class="side"><div class="side-text">${x}${v ? `, serie ${v}` : ''}</div></div>`);
+  }
+  return `<style>*{box-sizing:border-box}html,body{margin:0;font:12pt/1.45 sans-serif}table{width:100%;border-collapse:collapse}thead{display:table-header-group}
+    .cab{display:flex;justify-content:space-between;padding:0 0 10px;margin:0 0 8px;border-bottom:1px solid #ccc}.tit{font-size:11pt;font-weight:600}
+    .card{break-inside:avoid;border:1px solid #ccc;border-radius:8px;padding:14px 16px;margin:0 0 14px}.side-label{font-size:9pt;font-weight:700;margin-bottom:4px}
+    .side-text{white-space:pre-wrap;overflow-wrap:anywhere}hr{border:0;border-top:1px dashed #ccc;margin:12px 0}</style>
+    <table><thead><tr><th><div class="cab"><i></i><div class="tit">Mazo de prueba</div></div></th></tr></thead>
+    <tbody>${cajas.map((c) => `<tr><td><article class="card">${c}</article></td></tr>`).join('')}</tbody></table>`;
+}
+
+test('dePDF: hoja real de Gizmo, con frases sin etiquetas y palabras tapadas al final', { skip: SALTAR, timeout: 55000 }, async () => {
+  const browser = await chromium.launch();
+  const servidor = sirveWeb();
+  try {
+    const gen = await browser.newPage();
+    await gen.setContent(hojaGizmo(), { waitUntil: 'load' });
+    const pdf = await gen.pdf({ format: 'A4', margin: { top: '14mm', bottom: '14mm', left: '12mm', right: '12mm' } });
+    await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok));
+    const pg = await browser.newPage();
+    await pg.goto(`http://127.0.0.1:${servidor.address().port}/`);
+    await pg.waitForFunction(() => typeof globalThis.ComunidadGizmo !== 'undefined');
+    const res = await pg.evaluate((arr) => globalThis.ComunidadGizmo.dePDF(new Uint8Array(arr).buffer), Array.from(pdf));
+    const tarjetas = [];
+    const frases = [];
+    for (let v = 0; v < 6; v++) {
+      for (const [f, r] of PASOS) tarjetas.push({ f: `${f} ${v}`, r });
+      for (const x of FRASES) frases.push(`${x}${v ? `, serie ${v}` : ''}`);
+    }
+    assert.deepEqual(res.tarjetas, tarjetas);
+    assert.deepEqual(res.dudosas.filter((d) => !d.frase), []);
+    assert.deepEqual(res.dudosas.map((d) => d.f), frases);
+  } finally {
+    servidor.close();
+    await browser.close();
+  }
+});
+
+test('tapa: deja la puntuación fuera y sugiere cifras, siglas o la palabra con más peso', () => {
+  assert.deepEqual(plano(G.tapa('La causa es (Escherichia), casi siempre.', 3)), { f: 'La causa es (_____), casi siempre.', r: 'Escherichia' });
+  const sugerida = (x) => G.tapa(x, G.tapaSugerida(x)).r;
+  assert.equal(sugerida('El signo de Murphy orienta a colecistitis'), 'colecistitis');
+  assert.equal(sugerida('La TSH baja orienta a hipertiroidismo primario'), 'TSH');
+  assert.equal(G.tapaSugerida('es de la'), -1);
 });

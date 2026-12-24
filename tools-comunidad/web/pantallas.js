@@ -1617,9 +1617,13 @@
 
   function trArma() {
     var todas = [];
+    tr.titulos = 0;
     tr.mazos.forEach(function (m) {
       if (!m.sel) return;
-      m.dudosas.forEach(function (d) { todas.push({ f: d.f || '', r: d.r || '', motivo: d.motivo || 'Revísala' }); });
+      m.dudosas.forEach(function (d) {
+        if (d.frase) { trFrase(d.f, todas); return; }
+        todas.push({ f: d.f || '', r: d.r || '', motivo: d.motivo || 'Revísala' });
+      });
       m.tarjetas.forEach(function (t) { todas.push({ f: t.f || '', r: t.r || '', motivo: muyLarga(t.f || '', t.r || '') || null }); });
     });
     tr.tarjetas = todas;
@@ -1627,6 +1631,15 @@
     tr.error = '';
     tr.paso = 'revisar';
     trPinta();
+  }
+
+  // Gizmo imprime sus frases para completar sin decir qué palabra tapa: se propone una y se cambia tocando otra.
+  function trFrase(texto, todas) {
+    var G = window.ComunidadGizmo;
+    var i = texto.split(/\s+/).length > 3 ? G.tapaSugerida(texto) : -1;
+    if (i < 0) { tr.titulos++; return; }
+    var c = G.tapa(texto, i);
+    todas.push({ f: c.f, r: c.r, motivo: null, frase: texto, tapa: i });
   }
 
   function trMazos() {
@@ -1673,6 +1686,21 @@
 
   // Las que se leyeron bien van en un renglón; se abren solo para corregirlas.
   function trEditor(t) {
+    if (t.frase && !t.abierta) {
+      var linea = h('p', { class: 'tr-frase' });
+      t.frase.split(/\s+/).filter(Boolean).forEach(function (p, i) {
+        linea.appendChild(h('button', { type: 'button', class: 'pal', 'aria-pressed': String(i === t.tapa), text: p, on: { click: function () {
+          var c = window.ComunidadGizmo.tapa(t.frase, i);
+          if (!c.r) return;
+          t.tapa = i;
+          t.f = c.f;
+          t.r = c.r;
+          linea.querySelectorAll('.pal').forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === i)); });
+        } } }));
+        linea.appendChild(document.createTextNode(' '));
+      });
+      return h('div', { class: 'tr-fila' }, linea, trQuitar(t));
+    }
     if (!t.motivo && !t.abierta && trCompleta(t)) {
       return h('div', { class: 'tr-fila' },
         h('div', { class: 'tr-txt' }, h('b', { text: t.f }), h('span', { text: t.r })),
@@ -1694,6 +1722,9 @@
     var dudosas = todas.filter(function (t) { return t.motivo; });
     var orden = dudosas.concat(todas.filter(function (t) { return !t.motivo; }));
     var n = todas.length;
+    var frases = todas.filter(function (t) { return t.frase; }).length;
+    var notaFrases = frases ? h('p', { class: 'nota', text: (frases === 1 ? 'Hay 1 frase para completar. ' : 'Hay ' + frases + ' frases para completar. ') + 'Lo marcado se tapa al repasar; toca otra palabra para cambiarla.' }) : null;
+    var notaTitulos = tr.titulos ? h('p', { class: 'nota', text: tr.titulos === 1 ? 'Dejamos fuera 1 título sin respuesta.' : 'Dejamos fuera ' + tr.titulos + ' títulos sin respuesta.' }) : null;
     var tema = temasSelect('tr-tema');
     tema.value = tr.tema;
     tema.addEventListener('change', function () { tr.tema = tema.value; });
@@ -1720,7 +1751,8 @@
     return [
       h('div', null,
         h('h1', { text: n ? 'Encontré ' + n + (n === 1 ? ' tarjeta' : ' tarjetas') : 'No encontré tarjetas' }),
-        h('p', { class: 'nota', text: dudosas.length ? 'Revisa ' + dudosas.length + ' que no se leyeron bien. Van primero.' : 'Todas se leyeron bien. Puedes revisarlas antes de guardar.' })),
+        h('p', { class: 'nota', text: dudosas.length ? 'Revisa ' + dudosas.length + ' que no se leyeron bien. Van primero.' : 'Todas se leyeron bien. Puedes revisarlas antes de guardar.' }),
+        notaFrases, notaTitulos),
       tope,
       h('div', { class: 'seccion' }, orden.slice(0, tr.visibles).map(trEditor)),
       mas,

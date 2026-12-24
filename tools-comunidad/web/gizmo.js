@@ -124,14 +124,16 @@
 
   // Único punto donde se decide tarjeta o duda.
   function emite(f, r, out) {
-    f = normWS(f);
-    r = normWS(r);
+    const limpia = (x) => String(x).split(/\n/).map(normWS).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    f = limpia(f);
+    r = limpia(r);
     if (!f && !r) return;
     let motivo = null;
     if (!f) motivo = 'Falta la pregunta';
     else if (!r) motivo = 'Falta la respuesta';
     else if (esOpcionMultiple(f + ' ' + r)) motivo = 'Parece de opción múltiple';
     else if (f.length > TOPE_CAR || r.length > TOPE_CAR) motivo = 'Muy larga';
+    else if ((f + r).includes('□')) motivo = 'Tenía un signo que no se pudo leer';
     if (motivo) {
       // Nunca se recorta: la persona decide qué hacer con el texto completo.
       out.dudosas.push({ f, r, motivo });
@@ -339,20 +341,83 @@
     return { hasF: false, hasB: false, sec: 'f', dos: false, colF: null, colB: null, cells: [] };
   }
 
+  // Renglón pegado al anterior o renglón nuevo de verdad: si la siguiente palabra cabía, el corte
+  // lo puso quien escribió la tarjeta (listas, pasos).
+  const RE_LISTA = /^(\d{1,2}[.)]|[-–•*·])\s/;
+  function uneRenglones(cells, ancho) {
+    let acc = '';
+    let ant = null;
+    for (const c of cells) {
+      if (!ant) acc = c.t;
+      else if (c.blanco) acc += '\n\n' + c.t;
+      else {
+        const palabra = c.t.split(/\s/)[0].length * c.h * 0.55;
+        const cabia = ant.fin !== undefined && c.fin !== undefined && ant.fin + c.h * 0.4 + palabra < ancho - c.h;
+        if (RE_LISTA.test(c.t) || cabia) acc += '\n' + c.t;
+        else acc += (/\p{L}-$/u.test(acc) ? '' : ' ') + c.t; // el navegador no parte palabras: ese guion es de la palabra
+      }
+      ant = c;
+    }
+    return acc;
+  }
+
+  // Gizmo repite al final del reverso, tras un renglón en blanco, las palabras que tapa. No son parte de la respuesta.
+  function sinPalabrasTapadas(r) {
+    const i = r.lastIndexOf('\n\n');
+    if (i < 0) return r;
+    const antes = r.slice(0, i).toLowerCase();
+    const cola = r.slice(i + 2).split('\n').map((x) => x.trim().toLowerCase()).filter(Boolean);
+    if (cola.length && cola.every((x) => x.length <= 60 && antes.includes(x))) return r.slice(0, i).trim();
+    return r;
+  }
+
   function porEtiquetas(filas, out) {
     const tarjetas = [];
     const pre = [];
     let cur = null;
+    // Alto de renglón típico. El hueco entre dos recuadros de Gizmo mide 3.3 renglones; un renglón en blanco, 2.
+    const difs = [];
+    for (let i = 1; i < filas.length; i++) {
+      const d = filas[i].y - filas[i - 1].y;
+      if (filas[i].pi === filas[i - 1].pi && d > 0.6 * (filas[i].h || 10)) difs.push(d);
+    }
+    difs.sort((a, b) => a - b);
+    const paso = difs.length ? percentil(difs, 0.1) : 0;
+    // Solo en la hoja de Gizmo (con su título) se sabe dónde termina el renglón; en otras no se adivina.
+    const ancho = filas.gizmo ? filas.reduce((m, f) => Math.max(m, f.fin || 0), 0) : 0;
+    const arriba = filas.reduce((m, f, i) => (f.geo && f.celdas.some(esLabelF) && (!i || filas[i - 1].pi !== f.pi) ? Math.min(m, f.y) : m), Infinity);
+    let ant = null;
+    let abrioPagina = false; // la tarjeta actual empezó en el primer renglón de su página
     for (const fila of filas) {
       const celdas = fila.celdas.slice().sort((a, b) => a.x - b.x);
       const rowF = celdas.some(esLabelF);
       const rowB = celdas.some(esLabelB);
+      const otraPag = !ant || ant.pi !== fila.pi;
+      const hueco = !otraPag && paso ? (fila.y - ant.y) / paso : 0;
       // Un renglón con «Front» empieza tarjeta (salvo que la actual aún no tenga reverso ni
       // se haya iniciado por esta misma etiqueta).
-      if (rowF && (!cur || cur.hasB || cur.hasF)) {
+      if (rowF && (!cur || cur.hasB || cur.hasF || cur.frase)) {
         cur = nuevaTarjetaEtq();
         tarjetas.push(cur);
+        abrioPagina = otraPag;
+      } else if (!rowF && !rowB && fila.geo && !(cur && cur.hasF && !cur.hasB)) {
+        // Recuadro sin etiquetas: Gizmo imprime así sus frases para completar.
+        let sigue = !!cur;
+        if (cur && cur.cells.some((c) => c.sec === cur.sec)) {
+          if (!otraPag) sigue = hueco <= 2.8;
+          else if (/^\p{Ll}/u.test(fila.texto)) sigue = true; // empieza en minúscula: viene de la página anterior
+          else if (arriba === Infinity) sigue = !saltoPagina(ant.texto, ant.ratio, fila.texto);
+          // La continuación va sin el margen del recuadro, más arriba que un «Front» al inicio de página.
+          else sigue = fila.y < arriba - 0.4 * fila.h || (abrioPagina && ant.ratio > 0.8);
+        }
+        if (!sigue && (cur || !otraPag || fila.x <= 1.5 * filas.izq)) {
+          cur = nuevaTarjetaEtq();
+          cur.frase = true;
+          tarjetas.push(cur);
+          abrioPagina = otraPag;
+        }
       }
+      ant = fila;
       for (const c of celdas) {
         if (esLabelF(c)) {
           if (!cur) {
@@ -376,13 +441,20 @@
           continue;
         }
         if (!cur) pre.push(c.t);
-        else cur.cells.push({ x: c.x, t: c.t, sec: cur.sec });
+        else cur.cells.push({ x: c.x, t: c.t, sec: cur.sec, h: fila.h || 10, fin: celdas.length === 1 ? fila.fin : undefined, blanco: hueco > 1.6 && !otraPag });
       }
     }
     if (pre.length) {
       out.dudosas.push({ f: joinPartes(pre), r: '', motivo: 'Antes de la primera etiqueta' });
     }
+    const yaFrase = new Set();
     for (const t of tarjetas) {
+      if (t.frase) {
+        const texto = normWS(joinPartes(t.cells.map((c) => c.t)));
+        if (texto && !yaFrase.has(texto)) out.dudosas.push({ f: texto, r: '', motivo: 'Frase suelta', frase: true });
+        yaFrase.add(texto);
+        continue;
+      }
       let f;
       let r;
       if (t.dos && t.colF !== null && t.colB !== null && t.colF !== t.colB) {
@@ -394,8 +466,9 @@
         f = joinPartes(fc);
         r = joinPartes(rc);
       } else {
-        f = joinPartes(t.cells.filter((c) => c.sec === 'f').map((c) => c.t));
-        r = joinPartes(t.cells.filter((c) => c.sec === 'r').map((c) => c.t));
+        const quitaPrimero = (l) => l.map((c, i) => (i ? c : { ...c, blanco: false }));
+        f = uneRenglones(quitaPrimero(t.cells.filter((c) => c.sec === 'f')), ancho);
+        r = sinPalabrasTapadas(uneRenglones(quitaPrimero(t.cells.filter((c) => c.sec === 'r')), ancho));
       }
       emite(f, r, out);
     }
@@ -589,7 +662,7 @@
       const celdas = celdasDe(its);
       if (!celdas.length) continue;
       const h = its.reduce((m, it) => Math.max(m, it.h), 0);
-      lineas.push({ y: gr.y, h, celdas, texto: celdas.map((c) => c.t).join(' ') });
+      lineas.push({ y: gr.y, h, celdas, x: its[0].x, fin: its.reduce((m, it) => Math.max(m, it.x + it.w), 0), texto: celdas.map((c) => c.t).join(' ') });
     }
     return lineas;
   }
@@ -614,6 +687,12 @@
     // Se comparan con todo y números: «¿Escala 1?» y «¿Escala 6?» arriba de dos páginas son tarjetas distintas.
     const igual = (x) => normWS(x).toLowerCase();
     const ES_ETIQUETA = /^(front|back|frente|reverso|anverso|t[ée]rmino|definici[óo]n|term|definition|question|answer|pregunta|respuesta|[qapr])(\s*:)?(\s+(back|reverso|definici[óo]n|definition|answer|respuesta))?$/i;
+
+    // Título del mazo: primer renglón de cada página, pegado a la derecha (Gizmo pone ahí el nombre).
+    const izq = Math.min(...P.flatMap((p) => p.lineas.map((l) => l.x)));
+    const alaDerecha = (p) => p.lineas.length > 1 && !ES_ETIQUETA.test(p.lineas[0].texto.trim()) && p.lineas[0].x > izq + 12 * p.lineas[0].h && p.lineas[0].y < 0.15 * p.H;
+    const conTitulo = P.length > 0 && P.every(alaDerecha) && new Set(P.map((p) => igual(p.lineas[0].texto))).size === 1;
+    if (conTitulo) P.forEach((p) => p.lineas.shift());
 
     // Encabezados y pies: en franja superior/inferior y (patrón de página) o repetidos.
     const enBanda = (l, H) => l.y < 0.07 * H || l.y + l.h > 0.93 * H;
@@ -643,8 +722,10 @@
     // así que no hace falta adivinar por espacios (funciona aunque la tarjeta cruce de página).
     const filasEtq = [];
     P.forEach((p, pi) =>
-      p.lineas.forEach((l) => filasEtq.push({ pi, y: l.y, celdas: l.celdas }))
+      p.lineas.forEach((l) => filasEtq.push({ pi, y: l.y, h: l.h, x: l.x, fin: l.fin, ratio: (l.y + l.h) / p.H, geo: true, texto: l.texto, celdas: l.celdas }))
     );
+    filasEtq.gizmo = conTitulo;
+    filasEtq.izq = filasEtq.reduce((m, f) => Math.min(m, f.x), Infinity);
     if (modoEtiquetas(filasEtq)) {
       return porEtiquetas(filasEtq, { tarjetas: [], dudosas: [] });
     }
@@ -747,6 +828,42 @@
     return parseTexto(L.join('\n'), { csv: false });
   }
 
+  // Qué palabra tapar en una frase: cifras, siglas y nombres primero; luego la más larga.
+  const VACIAS = new Set(('para como cuando donde desde hasta sobre entre pero porque también esta este esto estas estos cada todos todas puede pueden tiene tienen debe deben siempre mayor menor muy más menos según sino ' +
+    'that this with from which when where what have been will their there your into also used uses other such they than then these those only some very about over more most').split(' '));
+  function nucleo(p) {
+    const m = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}%°²³]*)$/u.exec(p);
+    return { antes: m[1], centro: m[2], despues: m[3] };
+  }
+  function tapaSugerida(frase) {
+    const pal = frase.split(/\s+/).filter(Boolean);
+    let mejor = -1;
+    let max = -1;
+    pal.forEach((p, i) => {
+      const c = nucleo(p).centro;
+      if (!c || VACIAS.has(c.toLowerCase())) return;
+      let v = -1;
+      if (/\d/.test(c)) v = 9;
+      else if (c.length >= 2 && c === c.toUpperCase() && /\p{L}/u.test(c)) v = 8;
+      else if (c.length >= 4) v = Math.min(6, c.length / 2) + (i > 0 && /^\p{Lu}/u.test(c) ? 1.5 : 0);
+      if (v < 0) return;
+      v += i / pal.length; // en empate, la de más adelante: el principio da el contexto
+      if (v > max) { max = v; mejor = i; }
+    });
+    return mejor;
+  }
+  // Tarjeta para completar: la palabra `i` se tapa en el frente y es el reverso.
+  function tapa(frase, i) {
+    const pal = frase.split(/\s+/).filter(Boolean);
+    if (!(i >= 0 && i < pal.length)) return { f: frase, r: '' };
+    const n = nucleo(pal[i]);
+    pal[i] = n.antes + '_____' + n.despues;
+    return { f: pal.join(' '), r: n.centro };
+  }
+
+  // La letra Inter guarda algunos signos junto a mayúsculas y cifras con códigos privados. Los demás se marcan con □.
+  const INTER = { '\ue081': '(', '\ue082': ')', '\ue088': '-', '\ue092': ':', '\ue09d': '+', '\ue09f': 'x', '\u02bc': '’' };
+
   async function dePDF(entrada) {
     let buf;
     if (typeof Blob !== 'undefined' && entrada instanceof Blob) {
@@ -785,10 +902,11 @@
         const items = [];
         for (const it of tc.items) {
           if (!it.str || !it.str.trim()) continue;
+          const str = it.str.replace(/[\ue000-\uf8ff\u02bc]/g, (c) => INTER[c] || '□');
           const tr = it.transform;
           const pt = vp.convertToViewportPoint(tr[4], tr[5]);
           const h = it.height || Math.abs(tr[3]) || 10;
-          items.push({ x: pt[0], y: pt[1] - h, ancho: it.width || 0, alto: h, t: it.str });
+          items.push({ x: pt[0], y: pt[1] - h, ancho: it.width || 0, alto: h, t: str });
           letras += it.str.trim().length;
         }
         items.altoPagina = vp.height;
@@ -813,5 +931,7 @@
     deTexto: parseTextoPublico,
     deRenglones,
     dePDF,
+    tapa,
+    tapaSugerida,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

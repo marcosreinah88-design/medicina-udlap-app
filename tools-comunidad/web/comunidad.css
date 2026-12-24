@@ -699,3 +699,8 @@ html.reduce-motion .reto-correcta { transition: none; }
 .tr-txt b, .tr-txt span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; white-space: pre-line; }
 .tr-txt span { color: var(--muted); }
 .tr-quitar { align-self: flex-start; color: var(--error); }
+
+/* Frases para completar: la palabra marcada es la que se tapa */
+.tr-frase { flex: 1; min-width: 0; line-height: 1.9; font-size: 16px; }
+.pal { border: 0; background: none; color: inherit; font: inherit; padding: 3px 1px; border-radius: 6px; text-align: left; }
+.pal[aria-pressed='true'] { background: var(--or); color: var(--or-texto); font-weight: 800; padding: 3px 6px; }

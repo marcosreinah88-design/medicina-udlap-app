@@ -257,7 +257,7 @@ revisar("sin dependencias externas", !/https?:\/\//.test(codigo.replace(/https:\
   revisar("equipo: la cama de Mandar no va a sessionStorage ni a localStorage", !/CAMA_M[^;]*(sessionStorage|localStorage)/.test(codigo));
   const webJs = path.join(EQ, "web", "equipo.js");
   const web = fs.existsSync(webJs) ? fs.readFileSync(webJs, "utf8") : "";
-  ["qr.min.js", "datos.src.js", "pantallas.src.js"].forEach((f) => {
+  ["qr.min.js", "datos.src.js", "carpeta.src.js", "pantallas.src.js"].forEach((f) => {
     revisar(`bundle: site/guardia.js lleva ${f} actual`, codigo.includes(leeEq(f)));
     revisar(`bundle: web/equipo.js lleva ${f} actual`, web.includes(leeEq(f)));
   });
@@ -265,7 +265,8 @@ revisar("sin dependencias externas", !/https?:\/\//.test(codigo.replace(/https:\
   revisar("bundle: el CSS de equipo está en site/guardia.js", codigo.includes("ge-cama-b"));
   const sync = leerSi("sync.js"), resp = leerSi("respaldo.js");
   revisar("sync: guardia-equipo en SKIP (no viaja ni se borra)", /SKIP=new Set\(\[[^\]]*"guardia-equipo"/.test(sync));
-  revisar("respaldo: guardia-equipo fuera de exportar e importar", /SECRET=.*\|guardia-equipo\$\)/.test(resp));
+  revisar("guardia-carpeta (llave de Drive) no viaja en la sincronía ni en el respaldo", /SKIP=new Set\(\[[^\]]*"guardia-carpeta"/.test(sync) && /SECRET=.*\|guardia-carpeta\$\)/.test(resp));
+  revisar("respaldo: guardia-equipo fuera de exportar e importar", /SECRET=.*\|guardia-equipo\$/.test(resp));
   ["index.html", "app.html"].forEach((f) => {
     revisar(`CSP de ${f} permite https://guardia-equipo.vercel.app`, /connect-src[^;]*https:\/\/guardia-equipo\.vercel\.app/.test(leerSi(f)));
   });

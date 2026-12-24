@@ -130,3 +130,7 @@
 ## 24 dic 2026 · Cuadro de pendientes
 - Tres estados, como en papel: vacío, mitad en diagonal (ya se mandó, falta el resultado) y lleno. Se guarda en un campo nuevo (`s`) y `x` conserva su significado, así las guardias abiertas y las versiones anteriores siguen sirviendo. `s` solo se escribe al mandar, porque una lista llena está cerca del tope de 120 000 caracteres.
 - Tocar un pico de la gráfica dice de quién es y qué fue. En pantalla se dice «pendientes», nunca «latidos», y no hay desglose por persona (pedido de Marcos).
+
+## 24 dic 2026 · Carpeta de resultados
+- Drive con permiso `drive.file` y no carpeta compartida del equipo: cada quien es dueño de lo suyo y la app no ve el resto de su Drive. El secreto de Google vive en Vercel; se descartó el flujo sin servidor porque Google ya no lo recomienda y pediría entrar cada hora.
+- Alternativa para quien no quiera Drive: el menú de compartir del celular. En iPhone una página no puede crear carpetas en Archivos.

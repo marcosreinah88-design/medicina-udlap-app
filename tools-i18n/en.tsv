@@ -4323,3 +4323,66 @@ Cómo va	Status
 Falta resultado ({0})	Awaiting result ({0})
 Quitar:	Remove:
 Ya estaban en la lista. Se marcó lo que ya se mandó.	They were already on the list. What was sent is now marked.
+Mi carpeta de resultados	My results folder
+Resultados en mi Drive	Results in my Drive
+Subir resultado	Upload result
+Subir foto o PDF	Upload photo or PDF
+La app no guarda tus resultados. Elige dónde se quedan:	The app does not store your results. Choose where they go:
+Mi Google Drive	My Google Drive
+Crea tu carpeta y la ordena por paciente	Creates your folder and sorts it by patient
+Otro lugar	Somewhere else
+Eliges cada vez: Archivos, iCloud, OneDrive u otra app	You choose each time: Files, iCloud, OneDrive or another app
+Revisando si Google Drive está disponible…	Checking whether Google Drive is available…
+Sin conexión no se puede conectar Google Drive.	Google Drive cannot be connected while offline.
+Google Drive todavía no está activado.	Google Drive is not enabled yet.
+Se guardan en tu Google Drive. Solo tú los ves, y la app no puede ver el resto de tu Drive.	They are saved in your Google Drive. Only you can see them, and the app cannot see the rest of your Drive.
+Se guardan donde tú elijas cada vez.	They are saved wherever you choose each time.
+Así quedan	How they look
+Así se guarda	How it is saved
+Nombre de la carpeta principal	Main folder name
+Carpetas, de afuera hacia adentro	Folders, from outside in
+Nombre de cada archivo	Name of each file
+Los cambios valen para lo que subas después. En tu Drive puedes renombrar o mover las carpetas y la app las sigue encontrando.	Changes apply to what you upload next. In your Drive you can rename or move the folders and the app will still find them.
+Volver al predeterminado	Back to default
+Desconectar mi Drive	Disconnect my Drive
+Cambiar de lugar	Change location
+Todavía no subes resultados de esta cama.	You have not uploaded results for this bed yet.
+Tapa el nombre y el expediente antes de tomar la foto.	Cover the name and record number before taking the photo.
+Agregar otro	Add another
+Elegir foto o PDF	Choose photo or PDF
+Subir a mi Drive	Upload to my Drive
+Elegir dónde guardar	Choose where to save
+Cambiar el acomodo	Change the layout
+Abrir la carpeta en Drive	Open the folder in Drive
+Buscando…	Searching…
+Preparando…	Preparing…
+Subiendo {0} de {1}…	Uploading {0} of {1}…
+Abriendo Google…	Opening Google…
+Conectando tu Drive…	Connecting your Drive…
+Tu Drive quedó conectado.	Your Drive is connected.
+Drive desconectado. Tus archivos siguen en tu Drive.	Drive disconnected. Your files are still in your Drive.
+Quedó el acomodo predeterminado.	The default layout is set.
+Guardado en tu Drive.	Saved to your Drive.
+Guardado en tu Drive. El pendiente quedó listo.	Saved to your Drive. The task is done.
+Listo.	Done.
+Listo. El pendiente quedó listo.	Done. The task is complete.
+Se descargó en este aparato.	Downloaded to this device.
+Se descargó en este aparato. El pendiente quedó listo.	Downloaded to this device. The task is done.
+Solo se pueden subir fotos o PDF.	Only photos or PDFs can be uploaded.
+El archivo pesa más de 30 MB.	The file is larger than 30 MB.
+No se pudo abrir la foto. Prueba con una captura de pantalla o un PDF.	The photo could not be opened. Try a screenshot or a PDF.
+Sin conexión. Intenta otra vez.	No connection. Try again.
+Google pide que conectes tu Drive otra vez.	Google asks you to connect your Drive again.
+No se pudo conectar con Google. Intenta otra vez.	Could not connect to Google. Try again.
+No se conectó tu Drive. Puedes intentarlo cuando quieras.	Your Drive was not connected. You can try again anytime.
+No se pudo terminar la conexión. Elige otra vez «Mi Google Drive».	The connection could not be completed. Try connecting again.
+Falta dar permiso para guardar en tu Drive. Elige otra vez «Mi Google Drive».	Permission to save to your Drive is missing. Try connecting again.
+Tu Google Drive está lleno.	Your Google Drive is full.
+Google Drive no aceptó el archivo. Intenta otra vez.	Google Drive did not accept the file. Try again.
+Paciente	Patient
++ Guardia	+ Shift
++ Paciente	+ Patient
++ Estudio	+ Study
++ Fecha	+ Date
++ Hora	+ Time
++ Cama	+ Bed

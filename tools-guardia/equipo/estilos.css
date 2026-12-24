@@ -11,7 +11,7 @@
 .ge .ge-invb{flex:0 0 auto;min-height:44px;padding:8px 16px;background:#fff;border-color:#fff;color:#003b29;border-radius:999px}
 /* papel del electrocardiograma: rejilla por horas, franja en la hora más pesada, línea hasta la hora actual */
 .ge-ecg{margin-top:12px}
-.ge-papel{position:relative}
+.ge-papel{display:block;position:relative}
 .ge-papel svg{display:block;width:100%;height:100%;overflow:visible}
 .ge-papel path{fill:none;vector-effect:non-scaling-stroke}
 .ge-onda{stroke:var(--ge-na);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -26,12 +26,22 @@
 .ge-pes b{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
 .ge-pes span span{white-space:nowrap}
 .ge-mu{flex:none;width:12px;height:12px;border-radius:3px;background:rgba(191,224,209,.45);transform:translateY(1px)}
-.ge-derc{margin-top:0;padding:14px 18px}
-.ge-dl + .ge-dl{margin-top:12px;padding-top:12px;border-top:1px solid rgba(191,224,209,.2)}
-.ge-dn{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-bottom:4px;line-height:1.25}
-.ge-dn > strong{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
-.ge-dn > span:last-child{color:var(--ge-h2);font-size:.86rem;font-weight:600}
-.ge-dn .ge-ava{box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+/* se toca la gráfica completa: gana el pico más cercano al dedo */
+.ge-graf{display:block;width:100%;padding:0;border:0;background:none;color:inherit;touch-action:manipulation}
+.ge-sel{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;border-radius:2px;background:#fff}
+.ge-sel::after{content:"";position:absolute;left:-4px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff}
+.ge-det{display:flex;align-items:flex-start;gap:8px;margin-top:8px;padding:10px 6px 10px 12px;border-radius:14px;background:#0c4d37}
+.ge-det ul{list-style:none;display:grid;gap:10px;flex:1 1 auto;min-width:0;max-height:220px;overflow:auto}
+.ge-det li{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.ge-det .ge-ava{margin-top:2px;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+.ge-dt{min-width:0;overflow-wrap:anywhere;line-height:1.3}
+.ge-dt strong{display:block;font-weight:700}
+.ge-dq{color:var(--ge-h2);font-size:.9rem;font-weight:600}
+.ge-mvs{display:flex;flex:none;margin:-4px 0}
+.ge-mv{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:none;color:#fff}
+.ge-mv:disabled{opacity:.35;cursor:default}
+.ge-mv .ge-ico{width:22px;height:22px}
+@media (max-width:420px){.ge-det{flex-direction:column;padding:12px}.ge-det ul{width:100%}.ge-mvs{align-self:flex-end;margin:-4px -8px -8px 0}}
 .ge-pieh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-top:10px}
 .ge-cta{display:flex;gap:16px;font-weight:600;color:var(--ge-h2)}
 .ge-fin .ge-cta{margin-top:10px}
@@ -75,9 +85,16 @@
 .ge-t + .ge-t{border-top:1px solid var(--gd-l)}
 .ge-t.ge-urg{background:var(--gd-av)}
 .ge-fila{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:start}
-.ge-chk{position:relative;width:44px;height:44px;padding:0;border:2.5px solid var(--gd-m);border-radius:50%;background:var(--gd-c)}
-.ge-chk[aria-pressed=true]{background:var(--gd-go);border-color:var(--gd-go)}
-.ge-chk[aria-pressed=true]::after{content:"";position:absolute;left:14px;top:7px;width:8px;height:16px;border:solid var(--gd-got);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.ge-chk{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:none;cursor:pointer}
+.ge-chk .gd-cua{width:34px;height:34px;border-width:3px;border-radius:8px}
+.ge-filtros [data-ge-x=falta]{grid-column:1/-1}
+.ge-ley{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;color:var(--gd-m);font-size:.88rem;font-weight:600}
+.ge-ley span{display:inline-flex;align-items:center;gap:6px}
+.ge-ley .gd-cua,.ge-pl .gd-cua{width:16px;height:16px;border-width:2px;border-radius:4px}
+.ge-pl .gd-cua{margin-right:8px;vertical-align:-2px}
+.ge-fr{color:var(--gd-t);font-weight:800}
+.ge-seg.ge-segc .gd-tg{flex-direction:column;gap:6px;padding:8px 4px;font-size:.9rem;line-height:1.2}
+.ge-segc .gd-tg.on .gd-cua{border-color:currentColor}
 .ge-pop{animation:ge-pop .28s ease-out}
 @keyframes ge-pop{40%{transform:scale(1.14)}}
 .ge-txt{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;min-width:0;width:100%;min-height:52px;padding:0;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
@@ -164,7 +181,7 @@
 .ge-acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .ge-acc > *{flex:1 1 auto;text-align:center}
 .ge-in .ge-acc .gd-b{min-height:48px}
-@media (max-width:359px){.ge-txt{grid-template-columns:48px minmax(0,1fr);gap:10px}.ge-quien{margin-left:58px}.ge-placa b{font-size:1.25rem}.ge-hero{padding:16px 14px 14px}.ge-derc{padding:14px}}
+@media (max-width:359px){.ge-txt{grid-template-columns:48px minmax(0,1fr);gap:10px}.ge-quien{margin-left:58px}.ge-placa b{font-size:1.25rem}.ge-hero{padding:16px 14px 14px}}
 .ge .gd-tab{min-width:0}
 .ge .ge-tog[aria-pressed=true]{background:var(--gd-go);border-color:var(--gd-go);color:var(--gd-got)}
 .ge a.gd-b{text-decoration:none;color:inherit}

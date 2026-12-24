@@ -2686,7 +2686,6 @@ fracción excretada de urea	fractional excretion of urea
 Fracción excretada de urea (FEUrea)	Fractional excretion of urea (FEUrea)
 Fracturas y quemaduras	Fractures and burns
 Frecuencia cardiaca	Heart rate
-Frecuencia cardiaca > {0} latidos por minuto	Heart rate > {0} beats per minute
 Frecuencia cardiaca >{0} lpm	Heart rate >{0} bpm
 Frecuencia cardiaca dividida entre presión sistólica. Alerta de choque o hipovolemia.	Heart rate divided by systolic blood pressure. Alert for shock or hypovolemia.
 Frecuencia cardiaca ≥ {0} lpm	Heart rate ≥ {0} bpm
@@ -4304,15 +4303,23 @@ Dedo señalador	Pointing finger
 {0} encargo a otros	{0} task handed to others
 {0} encargos a otros	{0} tasks handed to others
 Lo más pesado:	Busiest:
-El pulso de cada quien	Everyone's pulse
-Sin latidos todavía	No beats yet
-Sin latidos	No beats
-Último latido: ahora	Last beat: now
-Último latido: hace {0} min	Last beat: {0} min ago
-Último latido: hace {0} h	Last beat: {0} h ago
-Último latido: hace {0} h {1} min	Last beat: {0} h {1} min ago
-1 latido	1 beat
-{0} latido	{0} beat
-{0} latidos	{0} beats
 {0}:{1} a {2}:{3}	{0}:{1} to {2}:{3}
-Cada latido es un pendiente marcado hecho. Que alguien no tenga latidos no quiere decir que no esté trabajando.	Each beat is a to-do marked done. No beats does not mean someone is not working.
+Toca la gráfica para ver cada pendiente.	Tap the chart to see each to-do.
+Ver los pendientes hechos en la gráfica	See the completed to-dos on the chart
+Pendiente anterior	Previous to-do
+Pendiente siguiente	Next to-do
+Sin hacer	Not done
+Falta resultado	Awaiting result
+Con resultado	Result in
+Mandado {0}:{1} por	Sent {0}:{1} by
+Ya se mandó. Falta el resultado.	Sent. Awaiting the result.
+Ya quedó listo	It is done
+No falta ningún resultado.	No results outstanding.
+Falta resultado:	Awaiting result:
+Marcar que ya se mandó	Mark as sent
+Marcar listo	Mark as done
+Vaciar el cuadro	Empty the box
+Cómo va	Status
+Falta resultado ({0})	Awaiting result ({0})
+Quitar:	Remove:
+Ya estaban en la lista. Se marcó lo que ya se mandó.	They were already on the list. What was sent is now marked.

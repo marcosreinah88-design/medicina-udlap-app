@@ -126,3 +126,7 @@
 
 ## 24 dic 2026 · Marcador de guardia
 - Los puntos premian terminar, cumplir la hora y anotar el resultado; agregar tareas no da puntos, para que nadie las invente. El último lugar es en broma («paga el café») y cada quien puede no jugar. La pantalla dice que no mide la calidad de la atención.
+
+## 24 dic 2026 · Cuadro de pendientes
+- Tres estados, como en papel: vacío, mitad en diagonal (ya se mandó, falta el resultado) y lleno. Se guarda en un campo nuevo (`s`) y `x` conserva su significado, así las guardias abiertas y las versiones anteriores siguen sirviendo. `s` solo se escribe al mandar, porque una lista llena está cerca del tope de 120 000 caracteres.
+- Tocar un pico de la gráfica dice de quién es y qué fue. En pantalla se dice «pendientes», nunca «latidos», y no hay desglose por persona (pedido de Marcos).

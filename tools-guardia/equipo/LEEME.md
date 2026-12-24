@@ -22,16 +22,19 @@ Lista de pendientes compartida del turno. Quien tiene la app la usa en `#guardia
 ```
 { v:1,
   n:[nombre, ts, autor], ini: ms de creación, fin:[0|1, ts, autor],
-  t:{ <id>: { c:[cama], q:[qué hay que hacer], h:["HH:MM" o ""], u:[0|1 urgente], a:[id de persona o ""], x:[0|1 hecho], r:[resultado], m:[id del motivo o ""], b:[0|1 borrado], k: ms de creación } },
+  t:{ <id>: { c:[cama], q:[qué hay que hacer], h:["HH:MM" o ""], u:[0|1 urgente], a:[id de persona o ""], x:[0|1 hecho], s:[0|1 ya se mandó; falta si nunca se mandó], r:[resultado], m:[id del motivo o ""], b:[0|1 borrado], k: ms de creación } },
   p:{ <id>: { n:[nombre], j:[0|1 no juega en el marcador] } },
   c:{ <cama normalizada>: { g:["" | "estable" | "vigilar" | "grave"], d:[resumen], v:[qué vigilar] } } }
 ```
 Cada campo es `[valor, ts, autor]`. Al juntar dos copias gana, campo por campo, el `ts` mayor; si empatan, el autor mayor en orden de texto. `ts = max(Date.now(), mayor ts visto + 1)`, para que un cel con la hora mal no gane siempre ni pierda siempre. `fin` y `b` son la excepción: el 1 gana siempre, y una tarea borrada conserva solo esa marca. Tope: 150 tareas vivas. Juntar es conmutativo, asociativo e idempotente. `ini` y `k`: gana el menor.
 
+## El cuadro
+Como en papel: vacío (sin hacer), mitad en diagonal (ya se mandó, falta el resultado) y lleno (listo). `cuadro(tarea)` lo calcula: `x=1` lleno, si no `s=1` mitad, si no vacío; se cambia con `ponCuadro`. Cada toque llena más; lleno, se vacía. «Deshacer» regresa un paso. Lo mandado sigue contando como pendiente, deja de salir «Atrasado» y conserva los puntos de «a tiempo» si se mandó a su hora. En las hojas de motivo el mismo cuadro va en «Pedir» (1 pedido, 2 falta resultado, 3 con resultado, solo en la sesión) y «Mandar a pendientes» lleva el estado; lo que ya tiene resultado no se manda.
+
 ## Marcador
 Un juego entre compañeros; `marcador(estado)` lo calcula en cada aparato, no se guarda mientras la guardia sigue. Hecho 10, urgente +5, a tiempo +5 (hasta 15 min después de la hora), con resultado +2 (`PUNTOS`). Los puntos son de quien tomó la tarea; si nadie la tomó, de quien la marcó. Quien queda al final «paga el café» solo con dos o más personas, tres o más hechos y diferencia de puntos. Premios en `PREMIOS`; empatan por el orden de la tabla. Cada quien puede salirse con «No jugar».
 
-`lat` lleva un latido por pendiente hecho: `[minuto desde el inicio, posición en filas]`. Con eso se dibuja el electrocardiograma: el papel abarca 12 h (luego 24, 36, 48 y 72), la línea llega a la hora actual y se redibuja cada 30 s. `pico(lat)` da los 60 minutos con más hechos, desde tres.
+`lat` lleva un pico por pendiente hecho: `[minuto desde el inicio, posición en filas]`. Con eso se dibuja el electrocardiograma: el papel abarca 12 h (luego 24, 36, 48 y 72), la línea llega a la hora actual y se redibuja cada 30 s. Al tocarla, `eligePico` busca el pico más cercano al dedo. En pantalla se dice «pendientes», nunca «latidos» (pedido de Marcos). `pico(lat)` da los 60 minutos con más hechos, desde tres.
 
 Al terminar, quien cierra trae primero lo último del servidor y deja `z:[marcador, ts, autor]`: solo apodos y conteos, para que todos vean el mismo resultado. `z` solo vale con `fin=1`. Cada aparato lo conserva 7 días o hasta empezar otra guardia.
 

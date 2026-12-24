@@ -31,6 +31,8 @@ Cada campo es `[valor, ts, autor]`. Al juntar dos copias gana, campo por campo, 
 ## Marcador
 Un juego entre compañeros; `marcador(estado)` lo calcula en cada aparato, no se guarda mientras la guardia sigue. Hecho 10, urgente +5, a tiempo +5 (hasta 15 min después de la hora), con resultado +2 (`PUNTOS`). Los puntos son de quien tomó la tarea; si nadie la tomó, de quien la marcó. Quien queda al final «paga el café» solo con dos o más personas, tres o más hechos y diferencia de puntos. Premios en `PREMIOS`; empatan por el orden de la tabla. Cada quien puede salirse con «No jugar».
 
+`lat` lleva un latido por pendiente hecho: `[minuto desde el inicio, posición en filas]`. Con eso se dibuja el electrocardiograma: el papel abarca 12 h (luego 24, 36, 48 y 72), la línea llega a la hora actual y se redibuja cada 30 s. `pico(lat)` da los 60 minutos con más hechos, desde tres.
+
 Al terminar, quien cierra trae primero lo último del servidor y deja `z:[marcador, ts, autor]`: solo apodos y conteos, para que todos vean el mismo resultado. `z` solo vale con `fin=1`. Cada aparato lo conserva 7 días o hasta empezar otra guardia.
 
 ## Servidor: `api/g.js`

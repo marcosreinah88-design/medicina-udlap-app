@@ -481,7 +481,7 @@ function sinGuardia(w){
     w.appendChild(el("section",{cls:"ge-hero ge-fin"},[
       el("h1",{cls:"gd-h1"},["Resultados"]),
       el("p",{cls:"ge-est"},[suelto(res.m.n)," · ",duracion(res.m.dur)]),
-      tira(res.m),
+      tira(res.m,true),
       cuentas(res.m)
     ]));
     w.appendChild(tablero(res.m,true));
@@ -508,23 +508,108 @@ function sinGuardia(w){
   }
   if(OP.salir&&OP.app)w.appendChild(el("button",{type:"button",cls:"gd-b gd-w","data-ge-a":"volver"},["Volver"]));
 }
-/* pulso del turno: un latido por cada tramo en que se hizo algo; más alto si fueron varios */
-function trazo(pulso,W,H,cada){
-  var n=pulso.length,b=H*0.62,d="M0 "+b,max=Math.max.apply(null,pulso.concat([1])),i;
-  for(i=0;i<n;i++){
-    var x=i*W/n,p=W/n,v=pulso[i];
-    if(v){
-      var a=(0.45+0.55*v/max)*(b-2),f=function(q,y){return " L"+(x+p*q).toFixed(1)+" "+y.toFixed(1)};
-      d+=f(.2,b)+f(.32,b+H*.1)+f(.5,b-a)+f(.68,b+H*.28)+f(.8,b);
-    }
-    d+=" L"+(x+p).toFixed(1)+" "+b;
+/* ---------- electrocardiograma de la guardia ----------
+   El eje es el tiempo: la línea llega hasta la hora actual y late cuando se marca hecho un pendiente. */
+var VENT=[12,24,36,48,72];
+function hhmm(ms){var d=new Date(ms);return dd2(d.getHours())+":"+dd2(d.getMinutes())}
+/* {ini, min: minutos que abarca el papel, hasta: minuto en que va la línea, horas:[[minuto,etiqueta]]} */
+function eje(m,final){
+  var hasta=Math.floor(m.dur/60000),h=hasta/60,w=0,paso=0,horas=[],i;
+  if(final)w=Math.max(60,hasta);
+  else{for(i=0;i<VENT.length&&!w;i++)if(h<VENT[i])w=VENT[i]*60;w=w||72*60}
+  [1,2,3,4,6,8,12].forEach(function(p){if(!paso&&w/60/p<=6)paso=p});
+  paso=paso||12;
+  var d=new Date(m.ini);d.setMinutes(0,0,0);
+  for(i=0;i<100;i++){
+    d.setHours(d.getHours()+1);
+    var x=(d.getTime()-m.ini)/60000;
+    if(x>w)break;
+    if(d.getHours()%paso===0)horas.push([x,dd2(d.getHours())+":00"]);
   }
+  return {ini:m.ini,min:w,hasta:Math.min(hasta,w),horas:horas};
+}
+/* trazo SVG: línea isoeléctrica con un complejo por latido; los que caen casi juntos se suman en uno más alto */
+function trazo(mins,ej,W,H,an){
+  var b=H*.66,fin=ej.hasta/ej.min*W,d="M0 "+b.toFixed(1),x=0,i=0,gs=[],max=3;
+  function p(px,y){d+=" L"+Math.max(0,Math.min(W,px)).toFixed(1)+" "+y.toFixed(1)}
+  while(i<mins.length){
+    var g=mins[i]/ej.min*W,n=1;
+    while(i+n<mins.length&&mins[i+n]/ej.min*W-g<an)n++;
+    gs.push([g,n]);max=Math.max(max,n);i+=n;
+  }
+  gs.forEach(function(q){
+    var c=Math.max(q[0],x+an*.5),a=(.5+.5*(q[1]-1)/(max-1))*(b-2);
+    p(c-an*.5,b);p(c-an*.3,b+H*.07);p(c,b-a);p(c+an*.28,b+H*.26);p(c+an*.5,b);
+    x=c+an*.5;
+  });
+  if(fin>x)p(fin,b);
   return d;
 }
-function tira(m){
-  var p=m?m.pulso:[0,0,0,1,0,0,0,0,2,0,0,0,1,0,0,0,0,0,2,0,0,1,0,0];
-  if(!p.length)p=[0];
-  return sv("svg",{viewBox:"0 0 336 44","class":"ge-tira","aria-hidden":"true",preserveAspectRatio:"none"},[sv("path",{d:trazo(p,336,44)})]);
+function minutos(m,quien){
+  return m.lat.filter(function(l){return quien===undefined||l[1]===quien}).map(function(l){return l[0]});
+}
+function pct(v,ej){return (v/ej.min*100).toFixed(2)+"%"}
+function papel(m,ej,quien,H,vivo){
+  var pk=GuardiaDatos.pico(m.lat),W=336,k=[],g="";
+  ej.horas.forEach(function(h){var x=(h[0]/ej.min*W).toFixed(1);g+="M"+x+" 0V"+H});
+  if(pk)k.push(sv("rect",{"class":"ge-pico",x:pk.d/ej.min*W,y:0,width:Math.max(6,Math.min(60,ej.min-pk.d)/ej.min*W),height:H}));
+  k.push(sv("path",{"class":"ge-reja",d:g||"M0 0"}));
+  if(ej.hasta<ej.min)k.push(sv("path",{"class":"ge-falta",d:"M"+(ej.hasta/ej.min*W).toFixed(1)+" "+(H*.66)+"H"+W}));
+  k.push(sv("path",{"class":"ge-onda",d:trazo(minutos(m,quien),ej,W,H,W/48)}));
+  return el("div",{cls:"ge-papel",style:"height:"+H+"px"},[
+    sv("svg",{viewBox:"0 0 "+W+" "+H,preserveAspectRatio:"none","aria-hidden":"true"},k),
+    vivo?el("i",{cls:"ge-ya",style:"left:"+pct(ej.hasta,ej)+";top:66%"}):null
+  ]);
+}
+function horasEje(ej){
+  return el("div",{cls:"ge-horas","aria-hidden":"true"},ej.horas.filter(function(h){var p=h[0]/ej.min;return p>.05&&p<.95}).map(function(h){
+    return el("span",{style:"left:"+pct(h[0],ej)},[h[1]]);
+  }));
+}
+function textoPico(m){
+  var pk=GuardiaDatos.pico(m.lat);
+  return pk?hhmm(m.ini+pk.d*60000)+" a "+hhmm(m.ini+Math.min(pk.d+60,Math.max(pk.d+1,m.dur/60000))*60000):"";
+}
+/* encabezado: el pulso de todos. Sin guardia, un trazo de muestra */
+function tira(m,final){
+  if(!m){
+    var ej={ini:0,min:600,hasta:600,horas:[]},q=[60,170,195,300,420,440,460];
+    return el("div",{cls:"ge-ecg"},[el("div",{cls:"ge-papel",style:"height:48px"},[sv("svg",{viewBox:"0 0 336 48",preserveAspectRatio:"none","aria-hidden":"true"},[sv("path",{"class":"ge-onda",d:trazo(q,ej,336,48,7)})])])]);
+  }
+  var e=eje(m,final),pk=GuardiaDatos.pico(m.lat);
+  return el("div",{cls:"ge-ecg","data-ge-ecg":final?"fin":"vivo"},[
+    papel(m,e,undefined,64,!final),horasEje(e),
+    pk?el("p",{cls:"ge-pes"},[el("i",{cls:"ge-mu"}),el("span",{},["Lo más pesado: ",el("b",{},[textoPico(m)])," · ",el("span",{},[cuenta(pk.n,"hecho","hechos")])])]):null
+  ]);
+}
+/* marcador: una derivación por persona, todas con el mismo eje */
+function derivaciones(m,final){
+  var ej=eje(m,final),hoyMin=Math.floor(m.dur/60000);
+  var ps=m.filas.map(function(f,i){return {f:f,i:i}}).filter(function(x){return !x.f.j}).slice(0,12);
+  if(!m.lat.length||!ps.length)return null;
+  return el("section",{cls:"ge-der","data-ge-der":final?"fin":"vivo"},[
+    el("h2",{cls:"gd-sec"},["El pulso de cada quien"]),
+    el("div",{cls:"ge-hero ge-derc"},ps.map(function(x){
+      var ms=minutos(m,x.i),u=ms.length?hoyMin-ms[ms.length-1]:-1;
+      var tx=u<0?"Sin latidos todavía":final?cuenta(ms.length,"latido","latidos"):u<1?"Último latido: ahora":"Último latido: hace "+duracion(u*60000);
+      if(u<0&&final)tx="Sin latidos";
+      return el("div",{cls:"ge-dl"},[
+        el("p",{cls:"ge-dn"},[avatar(x.f.id,x.f.n),el("strong",{},[suelto(x.f.n)]),el("span",{},[tx])]),
+        papel(m,ej,x.i,40,!final)
+      ]);
+    }).concat([horasEje(ej)])),
+    el("p",{cls:"gd-nota"},["Cada latido es un pendiente marcado hecho. Que alguien no tenga latidos no quiere decir que no esté trabajando."])
+  ]);
+}
+/* la línea avanza sola: se redibuja sin tocar el resto de la pantalla */
+function pintaPulso(){
+  if(!ROOT||!SINC||OCUP)return;
+  var m=null;
+  [["[data-ge-ecg=vivo]",tira],["[data-ge-der=vivo]",derivaciones]].forEach(function(x){
+    var n=ROOT.querySelector(x[0]);if(!n)return;
+    m=m||GuardiaDatos.marcador(est());
+    var nv=x[1](m,false);if(nv)n.replaceWith(nv);
+  });
 }
 function cuentas(m){
   return el("p",{cls:"ge-cta"},[
@@ -540,7 +625,7 @@ function conGuardia(w){
       el("div",{cls:"ge-tit"},[el("h1",{cls:"gd-h1","data-no-i18n":true},[nom]),el("p",{cls:"ge-est","data-ge-est":true},[estadoTexto()])]),
       el("button",{type:"button",cls:"gd-b ge-invb","data-ge-a":"invita"},["Invitar"])
     ]),
-    UI.uniendo?null:tira(m),
+    UI.uniendo?null:tira(m,false),
     UI.uniendo?null:el("div",{cls:"ge-pieh"},[
       cuentas(m),
       el("p",{cls:"ge-avas"},gente.slice(0,gente.length>4?3:4).map(function(p){return avatar(p.id,p.n)}).concat(
@@ -768,6 +853,7 @@ function tablero(m,final){
       el("span",{cls:"ge-pp"},[el("b",{},[String(f.pts)]),el("small",{},[f.pts===1?"punto":"puntos"])])
     ]);
   })));
+  if(hay){var de=derivaciones(m,final);if(de)w.appendChild(de)}
   if(m.premios.length){
     w.appendChild(el("h2",{cls:"gd-sec"},[final?"Premios":"Premios hasta ahora"]));
     w.appendChild(el("ul",{cls:"ge-prs"},m.premios.map(function(x){
@@ -794,7 +880,7 @@ function tablero(m,final){
 function imagenMarcador(m,final){
   var W=1080,c=document.createElement("canvas"),x,y=0,juegan=m.filas.filter(function(f){return !f.j}).slice(0,8),pr=m.premios.slice(0,4);
   var cafe=m.filas.filter(function(f){return f.cafe}),fam='"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif';
-  c.width=W;c.height=520+juegan.length*104+(pr.length?90+Math.ceil(pr.length/2)*170:0)+(cafe.length?170:0)+90;
+  c.width=W;c.height=548+juegan.length*104+(pr.length?90+Math.ceil(pr.length/2)*170:0)+(cafe.length?170:0)+90;
   x=c.getContext("2d");
   function t(s,px,py,tam,peso,col,al,max){
     x.font=peso+" "+tam+"px "+fam;x.fillStyle=col;x.textAlign=al||"left";x.textBaseline="alphabetic";s=txt(s);
@@ -806,9 +892,14 @@ function imagenMarcador(m,final){
   x.fillStyle="#003b29";x.fillRect(0,0,W,c.height);
   t(final?"Resultados":"Así va el marcador",72,136,76,800,"#fff");
   t([m.n,duracion(m.dur)].filter(Boolean).join(" · "),72,196,36,600,"#bfe0d1","left",W-144);
-  x.save();x.translate(0,232);x.strokeStyle="#f58a4b";x.lineWidth=6;x.lineJoin=x.lineCap="round";x.stroke(new Path2D(trazo(m.pulso.length?m.pulso:[0],W,150)));x.restore();
-  t(m.total+(m.total===1?" pendiente hecho":" pendientes hechos")+" entre todos",72,444,36,700,"#fff");
-  y=484;
+var ej=eje(m,final),pk=GuardiaDatos.pico(m.lat),LX=48,LW=W-96;
+  x.save();x.translate(LX,226);
+  if(pk){x.fillStyle="#1d6148";x.fillRect(pk.d/ej.min*LW,0,Math.max(14,Math.min(60,ej.min-pk.d)/ej.min*LW),150)}
+  x.strokeStyle="#1d6148";x.lineWidth=2;ej.horas.forEach(function(h){var hx=h[0]/ej.min*LW;x.beginPath();x.moveTo(hx,0);x.lineTo(hx,150);x.stroke()});
+  x.strokeStyle="#f58a4b";x.lineWidth=5;x.lineJoin=x.lineCap="round";x.stroke(new Path2D(trazo(minutos(m),ej,LW,150,LW/48)));x.restore();
+  ej.horas.forEach(function(h){var p=h[0]/ej.min;if(p>.04&&p<.96)t(h[1],LX+p*LW,412,26,600,"#bfe0d1","center")});
+  t(pk?cuenta(m.total,"hecho","hechos")+". Lo más pesado: "+textoPico(m):m.total+(m.total===1?" pendiente hecho":" pendientes hechos")+" entre todos",72,472,34,700,"#fff","left",W-144);
+  y=512;
   juegan.forEach(function(f){
     var uno=f.l===1&&f.h;
     caja(48,y,W-96,92,24,uno?"#fff":"#0c4d37");
@@ -1063,7 +1154,7 @@ function onVis(){if(SINC)SINC.visible(document.visibilityState==="visible"&&!!RO
 function onTick(){
   if(!ROOT)return;
   if(caducada())return;
-  pintaEstado();
+  pintaEstado();pintaPulso();
 }
 /* otra pestaña del mismo aparato cambió el almacén: se junta, no se pisa */
 function reemplaza(dst,src){

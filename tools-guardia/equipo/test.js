@@ -488,7 +488,7 @@ async function enServidor(Z, sec) {
     revisar("lugares y último lugar", de("ana1").l === 1 && de("luis").l === 2 && de("eva1").cafe === 1 && !de("luis").cafe);
     revisar("a tiempo solo con hora cumplida", de("luis").p === 1);
     revisar("premio de urgentes", m.premios.some((x) => x.k === "codigo" && x.id === "ana1" && x.v === 2));
-    revisar("total y pendientes", m.total === 4 && m.pend === 1 && m.pulso.reduce((a, b) => a + b, 0) === 4);
+    revisar("total y pendientes", m.total === 4 && m.pend === 1 && m.lat.length === 4 && m.lat[0][0] === 120 && m.filas[m.lat[0][1]].id === "ana1");
     G.pon(e, "eva1", ["p", "eva1", "j"], 1);
     const m2 = G.marcador(e);
     revisar("quien no juega no paga el café", m2.filas[2].id === "eva1" && m2.filas[2].cafe === 0 && m2.filas[1].cafe === 1);
@@ -498,8 +498,10 @@ async function enServidor(Z, sec) {
     revisar("al terminar queda el marcador y nada más", j.z && j.z[0].total === 4 && !Object.keys(j.t).length && !Object.keys(j.p).length && !JSON.stringify(j).includes("secreto"));
     revisar("junta igual en los dos sentidos", JSON.stringify(G.junta(e, otra).z) === JSON.stringify(j.z));
     revisar("sin terminar, un marcador ajeno se ignora", !G.junta({ ...otra, z: j.z }, otra).z);
-    const malo = G.marcadorLimpio({ filas: [{ id: "__proto__" }, { id: "abcd", n: 5, pts: "x", h: Infinity }], premios: [{ k: "constructor", id: "abcd", v: 1 }], pulso: "no" });
-    revisar("marcador ajeno se limpia", malo.filas.length === 1 && malo.filas[0].pts === 0 && !malo.premios.length && !malo.pulso.length);
+    const malo = G.marcadorLimpio({ filas: [{ id: "__proto__" }, { id: "abcd", n: 5, pts: "x", h: Infinity }], premios: [{ k: "constructor", id: "abcd", v: 1 }], lat: [[5, 1], [Infinity, 0], [1e9, 0], "x"], dur: 6e5 });
+    revisar("marcador ajeno se limpia", malo.filas.length === 1 && malo.filas[0].pts === 0 && !malo.premios.length && JSON.stringify(malo.lat) === "[[5,0],[10,-1]]");
+    const L = (...x) => x.map((q) => [q, 0]);
+    revisar("hora más pesada", JSON.stringify(G.pico(L(0, 10, 200, 210, 220, 259, 260, 400))) === '{"d":200,"n":4}' && G.pico(L(1, 2)) === null && G.pico([]) === null);
     revisar("texto para el grupo", /Ana: 32 puntos \(2 hechos\)/.test(G.textoMarcador(m, true)) && /Eva paga el café/.test(G.textoMarcador(m, true)));
     const solo = G.vacio("Solo", "ana1"); G.pon(solo, "ana1", ["p", "ana1", "n"], "Ana");
     revisar("una sola persona: sin último lugar ni premios", !G.marcador(solo).filas[0].cafe && !G.marcador(solo).premios.length);

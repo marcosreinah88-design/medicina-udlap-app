@@ -12,7 +12,7 @@ const revisar = (n, bien, extra = "") => { if (!bien) fallas++; console.log((bie
 async function hasta(fn, ms = 25000) { const t = Date.now(); while (Date.now() - t < ms) { if (fn()) return true; await pausa(300); } return false; }
 
 const registro = [];
-const pide = async (u, o) => { const r = await fetch(u, o); registro.push((o.method || "GET") + " " + r.status); return r; };
+const pide = async (u, o) => { const r = await fetch(u, o); const j = await r.clone().json().catch(() => ({})); registro.push((o.method || "GET") + " " + r.status + (j.e ? " " + j.e.slice(0, 12) : "")); return r; };
 const cel = (sec, estado, nueva) => G.sincro({ url: BASE + "/api/g", secreto: sec, estado, nueva, fetch: pide });
 
 for (const p of ["/", "/equipo.js", "/pagina.js", "/sw.js"]) {

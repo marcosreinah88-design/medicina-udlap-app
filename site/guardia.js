@@ -595,7 +595,8 @@ var GuardiaQR=(()=>{var F=Object.defineProperty;var V=Object.getOwnPropertyDescr
           bien();
           persiste();
           r409++;
-          if (r409 > 5 || !sucio) return; // el envío siguiente lo programa programa()
+          if (!sucio) return;
+          if (r409 > 5) { falla(409); return; } // sigue chocando: esperar en vez de gastar el cupo
           await espera(100 + Math.random() * 500);
           if (parado) return;
           continue;

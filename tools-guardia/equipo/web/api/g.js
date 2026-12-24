@@ -7,6 +7,9 @@ import {
 } from "@vercel/blob";
 import { crear } from "../lib/nucleo.js";
 
+// get() devuelve a veces el etag débil (W/"…", por la compresión) y put() solo acepta el fuerte en ifMatch.
+const fuerte = (e) => (typeof e === "string" ? e.replace(/^W\//, "") : e);
+
 const DIA = 24 * 3600 * 1000;
 
 // Errores de cuota o de servicio: el núcleo responde 503.
@@ -36,9 +39,9 @@ export const almacen = {
       ifNoneMatch: etag || undefined,
     });
     if (!r) return null;
-    if (r.statusCode === 304) return { igual: true, e: r.blob.etag };
+    if (r.statusCode === 304) return { igual: true, e: etag };
     const d = await new Response(r.stream).text();
-    return { e: r.blob.etag, d };
+    return { e: fuerte(r.blob.etag), d };
   },
 
   async escribe(id, d, { e, nueva }) {
@@ -53,7 +56,7 @@ export const almacen = {
         ? { ...base, allowOverwrite: false }
         // ifMatch e allowOverwrite:false son incompatibles en el SDK: aquí va true
         : { ...base, allowOverwrite: true, ifMatch: e });
-      return { e: r.etag };
+      return { e: fuerte(r.etag) };
     } catch (x) {
       return traduceEscritura(x, nueva);
     }

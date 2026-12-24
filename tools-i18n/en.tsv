@@ -4193,9 +4193,7 @@ Copiar lista para WhatsApp	Copy list for WhatsApp
 Lista copiada.	List copied.
 No se pudo copiar. Selecciona el texto en «Ver texto».	Could not copy. Select the text in «View text».
 Terminar guardia	End shift
-Terminar guardia borra la lista en todos los aparatos.	Ending the shift deletes the list on all devices.
 Toca otra vez: se borra para todos	Tap again: deleted for everyone
-Terminaste la guardia. Se borró en todos los aparatos.	You ended the shift. It was deleted on all devices.
 Salir de esta guardia	Leave this shift
 Salir de esta guardia solo la quita de este aparato. La lista sigue para el equipo.	Leaving only removes it from this device. The list stays for the team.
 Toca otra vez para salir	Tap again to leave
@@ -4227,3 +4225,81 @@ No se pudo mandar. Comparte primero la lista con tu equipo.	Could not send. Shar
 {0} pendientes · {1} mío · {2} urgentes	{0} to-dos · {1} mine · {2} urgent
 {0} pendientes · {1} míos · {2} urgente	{0} to-dos · {1} mine · {2} urgent
 {0} pendientes · {1} míos · {2} urgentes	{0} to-dos · {1} mine · {2} urgent
+Terminar guardia borra la lista en todos los aparatos. Solo queda el marcador final.	Ending the shift deletes the list on all devices. Only the final scoreboard stays.
+Terminaste la guardia. La lista se borró en todos los aparatos.	You ended the shift. The list was deleted on all devices.
+Terminando…	Ending…
+Marcador	Scoreboard
+Resultados	Results
+Siguiente guardia	Next shift
+Primero	First
+Después	Then
+Cuando marquen el primer pendiente hecho, aquí aparece quién va ganando.	Once the first to-do is marked done, you will see who is winning here.
+Lo mejor de la guardia	Best of the shift
+Va ganando	In the lead
+Paga el café	Buys the coffee
+Va a pagar el café	On track to buy the coffee
+Premios	Awards
+Premios hasta ahora	Awards so far
+No juegan:	Not playing:
+Compartir imagen	Share image
+Cómo se cuentan los puntos	How points work
+Pendiente hecho	To-do done
+Si era urgente	If it was urgent
+Si tenía hora y se hizo a tiempo	If it had a time and was done on time
+Con resultado anotado	With the result written down
+Los puntos son de quien tomó el pendiente. Si nadie lo tomó, de quien lo marcó hecho.	Points go to whoever took the to-do. If nobody took it, to whoever marked it done.
+Es un juego: no mide la calidad de la atención. Marca hecho solo lo que ya se hizo.	It is a game: it does not measure quality of care. Only mark what has really been done.
+Verlos	View them
+Esta guardia	This shift
+Estás en el marcador	You are on the scoreboard
+No estás en el marcador	You are not on the scoreboard
+No jugar	Don't play
+Volver a jugar	Play again
+Marcador copiado.	Scoreboard copied.
+Imagen descargada.	Image downloaded.
+No se pudo hacer la imagen. Usa «Copiar como texto».	Could not make the image. Use «Copy as text».
+puntos para	points for
+hecho	done
+hechos	done
+pendiente	to-do
+pendientes	to-dos
+punto	point
+puntos	points
+(tú)	(you)
+Código rojo	Code red
+Reloj suizo	Swiss watch
+Búho de guardia	Night owl
+Rayo	Lightning
+Todo por escrito	All in writing
+Dedo señalador	Pointing finger
+{0} min por pendiente	{0} min per to-do
+1 hecho	1 done
+{0} hecho	{0} done
+{0} hechos	{0} done
+1 urgente	1 urgent
+{0} urgente	{0} urgent
+{0} urgentes	{0} urgent
+1 pendiente	1 to-do
+{0} pendiente	{0} to-do
+{0} pendientes	{0} to-dos
+1 persona	1 person
+{0} persona	{0} person
+{0} personas	{0} people
+1 pendiente libre	1 free to-do
+{0} pendiente libre	{0} free to-do
+{0} pendientes libres	{0} free to-dos
+1 urgente resuelto	1 urgent to-do solved
+{0} urgente resuelto	{0} urgent to-do solved
+{0} urgentes resueltos	{0} urgent to-dos solved
+1 pendiente a tiempo	1 to-do on time
+{0} pendiente a tiempo	{0} to-do on time
+{0} pendientes a tiempo	{0} to-dos on time
+1 hecho de madrugada	1 done before dawn
+{0} hecho de madrugada	{0} done before dawn
+{0} hechos de madrugada	{0} done before dawn
+1 resultado anotado	1 result written down
+{0} resultado anotado	{0} result written down
+{0} resultados anotados	{0} results written down
+1 encargo a otros	1 task handed to others
+{0} encargo a otros	{0} task handed to others
+{0} encargos a otros	{0} tasks handed to others

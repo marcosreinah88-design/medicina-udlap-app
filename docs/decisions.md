@@ -123,3 +123,6 @@
 - Todo va cifrado con una llave que viaja solo en el link, después de `#`. El servidor no puede leer la lista.
 - Límite gratis de Blob al mes: 10 000 lecturas y 2 000 escrituras; pasarse lo apaga 30 días. Por eso la consulta baja de 8 s a 5 min cuando nadie toca la pantalla.
 - Solo número de cama, nunca nombres. La lista no entra a la sincronización Mac↔cel ni al respaldo.
+
+## 24 dic 2026 · Marcador de guardia
+- Los puntos premian terminar, cumplir la hora y anotar el resultado; agregar tareas no da puntos, para que nadie las invente. El último lugar es en broma («paga el café») y cada quien puede no jugar. La pantalla dice que no mide la calidad de la atención.

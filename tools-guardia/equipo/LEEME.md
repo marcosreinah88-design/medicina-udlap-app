@@ -14,7 +14,7 @@ Lista de pendientes compartida del turno. Quien tiene la app la usa en `#guardia
 
 ## Privacidad
 - El link lleva la llave después de `#`; el navegador nunca la manda al servidor. La lista viaja y se guarda cifrada (AES-256-GCM). El servidor solo ve un id y texto ilegible.
-- Nunca se pide nombre ni expediente: solo cama.
+- Nunca se pide nombre ni expediente: solo cama. La imagen del marcador lleva apodos y conteos, nada de camas ni tareas.
 - La guardia caduca 72 h después de crearse: cada aparato borra su copia al abrirla y el servidor borra el texto cifrado en los días siguientes. Al terminarla se vacía para todos.
 - La copia local (`guardia-equipo`) no entra a la sincronización Mac↔cel ni al respaldo.
 
@@ -23,10 +23,15 @@ Lista de pendientes compartida del turno. Quien tiene la app la usa en `#guardia
 { v:1,
   n:[nombre, ts, autor], ini: ms de creación, fin:[0|1, ts, autor],
   t:{ <id>: { c:[cama], q:[qué hay que hacer], h:["HH:MM" o ""], u:[0|1 urgente], a:[id de persona o ""], x:[0|1 hecho], r:[resultado], m:[id del motivo o ""], b:[0|1 borrado], k: ms de creación } },
-  p:{ <id>: { n:[nombre] } },
+  p:{ <id>: { n:[nombre], j:[0|1 no juega en el marcador] } },
   c:{ <cama normalizada>: { g:["" | "estable" | "vigilar" | "grave"], d:[resumen], v:[qué vigilar] } } }
 ```
 Cada campo es `[valor, ts, autor]`. Al juntar dos copias gana, campo por campo, el `ts` mayor; si empatan, el autor mayor en orden de texto. `ts = max(Date.now(), mayor ts visto + 1)`, para que un cel con la hora mal no gane siempre ni pierda siempre. `fin` y `b` son la excepción: el 1 gana siempre, y una tarea borrada conserva solo esa marca. Tope: 150 tareas vivas. Juntar es conmutativo, asociativo e idempotente. `ini` y `k`: gana el menor.
+
+## Marcador
+Un juego entre compañeros; `marcador(estado)` lo calcula en cada aparato, no se guarda mientras la guardia sigue. Hecho 10, urgente +5, a tiempo +5 (hasta 15 min después de la hora), con resultado +2 (`PUNTOS`). Los puntos son de quien tomó la tarea; si nadie la tomó, de quien la marcó. Quien queda al final «paga el café» solo con dos o más personas, tres o más hechos y diferencia de puntos. Premios en `PREMIOS`; empatan por el orden de la tabla. Cada quien puede salirse con «No jugar».
+
+Al terminar, quien cierra trae primero lo último del servidor y deja `z:[marcador, ts, autor]`: solo apodos y conteos, para que todos vean el mismo resultado. `z` solo vale con `fin=1`. Cada aparato lo conserva 7 días o hasta empezar otra guardia.
 
 ## Servidor: `api/g.js`
 - `GET /api/g?id=<id>&e=<etag>` → 200 `{e,d}`; 200 `{e,igual:1}` si no cambió; 404 `{error}` si no existe.

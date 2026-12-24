@@ -78,7 +78,7 @@
     v: (v) => texto(v, LIM.d),
   };
   const CAMPOS_T = { c: V.cama, q: V.q, h: V.hora, u: V.bit, a: V.id, x: V.bit, r: V.r, m: V.motivo, b: V.bit };
-  const CAMPOS_P = { n: V.pnombre };
+  const CAMPOS_P = { n: V.pnombre, j: V.bit }; // j = 1: no juega en el marcador
   const CAMPOS_C = { g: V.estado, d: V.d, v: V.v };
 
   // Triplete [valor, ts, autor] de datos ajenos. Descarta ts no finito o > 24 h al futuro.
@@ -136,6 +136,27 @@
     return r;
   }
 
+  // Marcador final (lo que queda al terminar): solo apodos y conteos. Nada de camas ni tareas.
+  const PREMIOS_K = ["codigo", "reloj", "buho", "rayo", "nota", "dedo"];
+  function marcadorLimpio(m) {
+    if (!m || typeof m !== "object" || !Array.isArray(m.filas)) return undefined;
+    const num = (x, max) => (typeof x === "number" && Number.isFinite(x) ? Math.max(0, Math.min(max, Math.round(x))) : 0);
+    const filas = [];
+    for (const f of m.filas.slice(0, 60)) {
+      if (!f || typeof f !== "object" || typeof f.id !== "string" || !RE_ID.test(f.id)) continue;
+      filas.push({
+        id: f.id, n: texto(f.n, LIM.nombre) || "Sin nombre", pts: num(f.pts, 99999), h: num(f.h, 999), u: num(f.u, 999),
+        p: num(f.p, 999), pend: num(f.pend, 999), l: num(f.l, 99), cafe: f.cafe ? 1 : 0, j: f.j ? 1 : 0,
+      });
+    }
+    const premios = [];
+    for (const x of Array.isArray(m.premios) ? m.premios.slice(0, 12) : []) {
+      if (x && PREMIOS_K.includes(x.k) && filas.some((f) => f.id === x.id)) premios.push({ k: x.k, id: x.id, v: num(x.v, 9999) });
+    }
+    const pulso = (Array.isArray(m.pulso) ? m.pulso.slice(0, 32) : []).map((x) => num(x, 999));
+    return { n: texto(m.n, LIM.guardia) || "", total: num(m.total, 9999), pend: num(m.pend, 9999), dur: num(m.dur, 10 * DIA), filas, premios, pulso };
+  }
+
   // Deja un estado de datos ajenos en forma segura. Tolera null, tipos raros y __proto__.
   function limpia(e) {
     if (e === null || typeof e !== "object") e = {};
@@ -145,6 +166,8 @@
     if (n) r.n = n;
     const fin = campo(e.fin, V.bit);
     if (fin) r.fin = fin;
+    const z = fin && fin[0] === 1 ? campo(e.z, marcadorLimpio) : null;
+    if (z) r.z = z;
     if (e.t && typeof e.t === "object") {
       for (const id of Object.keys(e.t)) {
         if (!RE_ID.test(id)) continue;
@@ -246,7 +269,11 @@
     const inis = [A.ini, B.ini].filter((x) => x !== undefined);
     r.ini = inis.length ? Math.min(...inis) : hoy();
     r.t = nulo(); r.p = nulo(); r.c = nulo();
-    // Guardia terminada: no queda nada de tareas, camas ni personas.
+    // Guardia terminada: no queda nada de tareas, camas ni personas; solo el marcador final.
+    if (fin && fin[0] === 1) {
+      const z = gana(A.z, B.z, false);
+      if (z) r.z = z;
+    }
     if (!(fin && fin[0] === 1)) {
       for (const id of unionClaves(A.t, B.t)) {
         const rec = fusionaRegistro(A.t[id], B.t[id], CAMPOS_T);
@@ -304,6 +331,10 @@
     if (v === undefined) throw new Error("valor no válido para " + clave);
     dest[clave] = [v, ts, a];
     if (ruta[0] === "t" && clave === "b" && v === 1) e.t[ruta[1]] = poda(dest);
+    if (ruta[0] === "fin" && v === 1 && !e.z) {
+      const m = marcador(e);
+      if (m.total) e.z = [marcadorLimpio(m), ts, a];
+    }
     if (ruta[0] === "fin" && v === 1) { e.t = nulo(); e.c = nulo(); e.p = nulo(); }
   }
 
@@ -351,7 +382,7 @@
       filas.push({
         id, c: v("c", ""), q: v("q", ""), h: v("h", ""), u: v("u", 0), a: v("a", ""),
         x: v("x", 0), r: v("r", ""), m: v("m", ""), k: r.k ?? 0,
-        xt: r.x ? r.x[1] : 0, xa: r.x ? r.x[2] : "",
+        ht: r.h ? r.h[1] : 0, xt: r.x ? r.x[1] : 0, xa: r.x ? r.x[2] : "",
       });
     }
     filas.sort(
@@ -361,7 +392,7 @@
         cmp(p.k, q.k) ||
         cmp(p.id, q.id)
     );
-    return filas.map(({ id, c, q, h, u, a, x, r, m, k, xt, xa }) => ({ id, c, q, h, u, a, x, r, m, k, xt, xa }));
+    return filas.map(({ id, c, q, h, u, a, x, r, m, k, ht, xt, xa }) => ({ id, c, q, h, u, a, x, r, m, k, ht, xt, xa }));
   }
 
   function nombrePersona(e, a) {
@@ -440,6 +471,112 @@
     if (!bloques.length) return "Sin pendientes registrados.";
     const cabeza = "*Entrega de " + (nombre || "guardia") + "*" + (fechaTxt ? " · " + fechaTxt : "");
     return [cabeza, ...bloques].join("\n\n");
+  }
+
+  // ---- marcador: un juego entre compañeros, no una medida de la atención
+
+  const PUNTOS = { hecho: 10, urgente: 5, tiempo: 5, resultado: 2 };
+  const GRACIA = 15 * 60000;
+
+  // Momento en que vence una tarea con hora: la primera vez que da esa hora desde que se le puso (con 30 min de margen).
+  function vence(t) {
+    if (!t.h || !t.ht) return 0;
+    const [hh, mm] = t.h.split(":").map(Number);
+    const desde = t.ht - 30 * 60000;
+    const d = new Date(desde);
+    d.setHours(hh, mm, 0, 0);
+    if (d.getTime() < desde) d.setDate(d.getDate() + 1);
+    return d.getTime();
+  }
+  const aTiempo = (t) => { const v = vence(t); return !!v && t.xt <= v + GRACIA; };
+  // Puntos de una tarea hecha. Son de quien la tomó; si nadie la tomó, de quien la marcó.
+  const puntos = (t) =>
+    PUNTOS.hecho + (t.u ? PUNTOS.urgente : 0) + (aTiempo(t) ? PUNTOS.tiempo : 0) + (t.r ? PUNTOS.resultado : 0);
+  const duenoDe = (t) => t.a || t.xa;
+
+  function marcador(e) {
+    const ts = lista(e);
+    const hechas = ts.filter((t) => t.x);
+    const gente = new Map();
+    const ficha = (id) => {
+      if (!gente.has(id)) {
+        const p = tiene(e.p, id) ? e.p[id] : null;
+        gente.set(id, { id, n: nombrePersona(e, id), pts: 0, h: 0, u: 0, p: 0, pend: 0, l: 0, cafe: 0, j: p && p.j && p.j[0] === 1 ? 1 : 0, r: 0, noche: 0, pide: 0, mins: [] });
+      }
+      return gente.get(id);
+    };
+    for (const id of Object.keys(e.p || {})) if (e.p[id].n) ficha(id);
+    for (const t of ts) if (!t.x && RE_ID.test(t.a)) ficha(t.a).pend++;
+    for (const t of hechas) {
+      const id = duenoDe(t);
+      if (!RE_ID.test(id)) continue;
+      const f = ficha(id);
+      f.pts += puntos(t); f.h++;
+      if (t.u) f.u++;
+      if (aTiempo(t)) f.p++;
+      if (t.r) f.r++;
+      if (new Date(t.xt).getHours() < 6) f.noche++;
+      const ra = e.t[t.id].a;
+      const min = ra && ra[0] ? (t.xt - ra[1]) / 60000 : 0;
+      if (min >= 1) f.mins.push(min);
+      const pidio = e.t[t.id].q ? e.t[t.id].q[2] : "";
+      if (pidio && pidio !== id && gente.has(pidio)) gente.get(pidio).pide++;
+    }
+    const filas = [...gente.values()].sort((a, b) => a.j - b.j || b.pts - a.pts || b.h - a.h || cmp(a.n, b.n) || cmp(a.id, b.id));
+    const juegan = filas.filter((f) => !f.j);
+    juegan.forEach((f, i) => { f.l = i && juegan[i - 1].pts === f.pts ? juegan[i - 1].l : i + 1; });
+    // El último lugar solo se anuncia cuando ya hay juego: dos o más personas, tres o más hechos y diferencia de puntos.
+    const minimoPts = juegan.length ? juegan[juegan.length - 1].pts : 0;
+    if (juegan.length >= 2 && hechas.length >= 3 && juegan[0].pts > minimoPts) for (const f of juegan) if (f.pts === minimoPts) f.cafe = 1;
+
+    const premios = [];
+    const mejor = (k, val, min) => {
+      let g = null;
+      for (const f of juegan) if (val(f) >= min && (!g || val(f) > val(g))) g = f;
+      if (g) premios.push({ k, id: g.id, v: val(g) });
+    };
+    if (juegan.length >= 2) {
+      mejor("codigo", (f) => f.u, 2);
+      mejor("reloj", (f) => f.p, 2);
+      mejor("buho", (f) => f.noche, 2);
+      const media = (f) => { const m = f.mins.slice().sort((a, b) => a - b); return m[Math.floor((m.length - 1) / 2)]; };
+      const rap = juegan.filter((f) => f.mins.length >= 3).sort((a, b) => media(a) - media(b))[0];
+      if (rap) premios.push({ k: "rayo", id: rap.id, v: Math.max(1, Math.round(media(rap))) });
+      mejor("nota", (f) => f.r, 2);
+      mejor("dedo", (f) => f.pide, 3);
+    }
+    // Pulso del turno: cuántos pendientes se hicieron en cada tramo desde el inicio.
+    const N = 28, ini = e.ini ?? hoy(), dur = Math.max(hoy() - ini, 60000), pulso = Array(N).fill(0);
+    for (const t of hechas) pulso[Math.max(0, Math.min(N - 1, Math.floor(((t.xt - ini) / dur) * N)))]++;
+    return {
+      n: (e.n && e.n[0]) || "", total: hechas.length, pend: ts.length - hechas.length, dur,
+      filas: filas.map(({ id, n, pts, h, u, p, pend, l, cafe, j }) => ({ id, n, pts, h, u, p, pend, l, cafe, j })),
+      premios, pulso,
+    };
+  }
+
+  const cuantos = (n, uno, varios) => n + " " + (n === 1 ? uno : varios);
+  // [título, detalle con el dato]
+  const PREMIOS = {
+    codigo: ["Código rojo", (v) => cuantos(v, "urgente resuelto", "urgentes resueltos")],
+    reloj: ["Reloj suizo", (v) => cuantos(v, "pendiente a tiempo", "pendientes a tiempo")],
+    buho: ["Búho de guardia", (v) => cuantos(v, "hecho de madrugada", "hechos de madrugada")],
+    rayo: ["Rayo", (v) => v + " min por pendiente"],
+    nota: ["Todo por escrito", (v) => cuantos(v, "resultado anotado", "resultados anotados")],
+    dedo: ["Dedo señalador", (v) => cuantos(v, "encargo a otros", "encargos a otros")],
+  };
+  const juntaNombres = (ns) => (ns.length < 2 ? ns.join("") : ns.slice(0, -1).join(", ") + " y " + ns[ns.length - 1]);
+
+  function textoMarcador(m, final) {
+    const de = (id) => (m.filas.find((f) => f.id === id) || {}).n || "";
+    const med = ["", "\u{1F947}", "\u{1F948}", "\u{1F949}"];
+    const bloques = ["*" + (final ? "Resultados" : "Así va el marcador") + (m.n ? " de " + m.n : "") + "*\n" + cuantos(m.total, "pendiente hecho", "pendientes hechos") + " entre todos"];
+    const juegan = m.filas.filter((f) => !f.j);
+    if (juegan.length) bloques.push(juegan.map((f) => (med[f.l] || f.l + ".") + " " + f.n + ": " + cuantos(f.pts, "punto", "puntos") + " (" + cuantos(f.h, "hecho", "hechos") + ")").join("\n"));
+    if (m.premios.length) bloques.push(m.premios.map((x) => "*" + PREMIOS[x.k][0] + ":* " + de(x.id) + ", " + PREMIOS[x.k][1](x.v)).join("\n"));
+    const cafe = juegan.filter((f) => f.cafe).map((f) => f.n);
+    if (cafe.length) bloques.push("\u2615 " + (final ? "" : "Por ahora, ") + juntaNombres(cafe) + (cafe.length > 1 ? " pagan" : " paga") + " el café.");
+    return bloques.join("\n\n");
   }
 
   const caduca = (e, ahora) => ahora - e.ini >= 72 * 3600000;
@@ -694,5 +831,6 @@
   globalThis.GuardiaDatos = {
     nuevoSecreto, secretoDe, llaves, cifra, descifra, vacio, junta, pon, tarea,
     normCama, lista, textoLista, textoEntrega, caduca, sincro,
+    marcador, marcadorLimpio, textoMarcador, vence, puntos, duenoDe, PREMIOS, PUNTOS,
   };
 })();

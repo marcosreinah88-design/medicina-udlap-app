@@ -1,0 +1,43 @@
+# Guardia en equipo
+
+Lista de pendientes compartida del turno. Quien tiene la app la usa en `#guardia~equipo`; el resto abre un link en cualquier navegador, sin cuenta ni app. La misma lógica y las mismas pantallas sirven para los dos.
+
+| Archivo | Qué es |
+|---|---|
+| `datos.src.js` | Datos, mezcla, cifrado y sincronización. Sin DOM. Expone `GuardiaDatos`. |
+| `pantallas.src.js` | Pantallas. Expone `GuardiaEquipo.monta(caja, opciones)`. |
+| `estilos.css` | Clases `ge-`, sobre los colores `--gd-*` de `../estilos.css`. |
+| `qr.min.js` | Generador de QR (MIT). Expone `GuardiaQR.qrcode`. |
+| `build.py` | Junta todo: dentro de `site/guardia.js` (lo llama `../build.py`) y en `web/equipo.js`. |
+| `web/` | Lo que publica Vercel (proyecto `guardia-equipo`, raíz `tools-guardia/equipo/web`): página, service worker y `api/g.js`. |
+| `test.js` | Pruebas sin navegador ni internet. |
+
+## Privacidad
+- El link lleva la llave después de `#`; el navegador nunca la manda al servidor. La lista viaja y se guarda cifrada (AES-256-GCM). El servidor solo ve un id y texto ilegible.
+- Nunca se pide nombre ni expediente: solo cama.
+- La guardia caduca 72 h después de crearse: cada aparato borra su copia al abrirla y el servidor borra el texto cifrado en los días siguientes. Al terminarla se vacía para todos.
+- La copia local (`guardia-equipo`) no entra a la sincronización Mac↔cel ni al respaldo.
+
+## Datos (`estado`)
+```
+{ v:1,
+  n:[nombre, ts, autor], ini: ms de creación, fin:[0|1, ts, autor],
+  t:{ <id>: { c:[cama], q:[qué hay que hacer], h:["HH:MM" o ""], u:[0|1 urgente], a:[id de persona o ""], x:[0|1 hecho], r:[resultado], m:[id del motivo o ""], b:[0|1 borrado], k: ms de creación } },
+  p:{ <id>: { n:[nombre] } },
+  c:{ <cama normalizada>: { g:["" | "estable" | "vigilar" | "grave"], d:[resumen], v:[qué vigilar] } } }
+```
+Cada campo es `[valor, ts, autor]`. Al juntar dos copias gana, campo por campo, el `ts` mayor; si empatan, el autor mayor en orden de texto. `ts = max(Date.now(), mayor ts visto + 1)`, para que un cel con la hora mal no gane siempre ni pierda siempre. `fin` y `b` son la excepción: el 1 gana siempre, y una tarea borrada conserva solo esa marca. Tope: 150 tareas vivas. Juntar es conmutativo, asociativo e idempotente. `ini` y `k`: gana el menor.
+
+## Servidor: `api/g.js`
+- `GET /api/g?id=<id>&e=<etag>` → 200 `{e,d}`; 200 `{e,igual:1}` si no cambió; 404 `{error}` si no existe.
+- `POST /api/g`, cuerpo `text/plain` con JSON `{id,d,e}` (o `{id,d,nueva:1}`) → 200 `{e}`; 409 `{e,d}` con lo que hay si alguien guardó antes; 404 si ya no existe; 400, 413 (más de 120 000 caracteres), 429, 503.
+- `POST` lleva además `w`, la clave de escritura (sale del secreto). `id` es el resumen SHA-256 de `w`: quien solo vea el id en un registro puede leer texto cifrado, pero no escribir (403).
+- Toda respuesta trae `t`, la hora del servidor. Con ella cada cel corrige su reloj; la caducidad nunca se decide con la hora del cel.
+- `api/limpia.js`: cron diario que borra listas sin cambios en 4 días. Pide `CRON_SECRET` (vive solo en Vercel).
+- `id`: 32 hexadecimales. `d`: base64url. Va con CORS `*` (no hay cookies ni sesión) y `text/plain` para no gastar una petición previa.
+- Límites gratis de Vercel Blob al mes: 10 000 lecturas y 2 000 escrituras. Pasarse lo apaga 30 días; por eso el ritmo de consulta baja cuando nadie toca la pantalla y se detiene con la pantalla apagada.
+
+## Rearmar y probar
+`python3 tools-guardia/build.py` → `node tools-guardia/equipo/test.js` → `node --test tools-guardia/equipo/test-servidor.mjs` → firmar `site/`.
+Ver en navegador: `node tools-guardia/equipo/local.mjs 8091` (almacén en memoria).
+En la app de Mac y en el Repositorio principal la red está cerrada a este servidor: ahí sale un botón que abre la lista en el navegador.

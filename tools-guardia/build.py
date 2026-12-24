@@ -5,7 +5,7 @@ Valida cada motivo antes de escribir: mínimos de contenido, N1/N2/N3, fuentes (
 (tools-algoritmos/algoritmos), calculadoras (tools-calc/defs) y los números de cada C. Si algo falla,
 se detiene y lista cada error como archivo:línea. El formato está en tools-guardia/LEEME.md.
 
-Uso: python3 tools-guardia/build.py [salida, por defecto site/guardia.js]
+Uso: python3 tools-guardia/build.py [salida site, por defecto site/guardia.js] [salida web, por defecto equipo/web/equipo.js]
 """
 import json
 import re
@@ -241,20 +241,51 @@ def compacto(x):
     return json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
-def main():
+EQUIPO = AQUI / "equipo"
+WEB = EQUIPO / "web"
+FUENTES_EQUIPO = ("qr.min.js", "datos.src.js", "pantallas.src.js")
+
+
+def css_compacto(*rutas):
+    """CSS del motor y de equipo juntos, sin comentarios ni saltos de línea."""
+    texto = "\n".join(r.read_text("utf-8") for r in rutas)
+    return re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", texto, flags=re.S))
+
+
+def junto(eq=EQUIPO, para_web=False):
+    """JS de la lista de guardia: qr + datos + pantallas. En web (equipo.js) inserta también el CSS."""
+    for nombre in FUENTES_EQUIPO:
+        if not (eq / nombre).exists():
+            raise SystemExit(f"falta {eq.name}/{nombre} (lo escriben los agentes de equipo)")
+    partes = [(eq / n).read_text("utf-8") for n in FUENTES_EQUIPO]
+    if para_web:
+        css = css_compacto(AQUI / "estilos.css", eq / "estilos.css")
+        inserta = ('(function(){var s=document.createElement("style");s.id="geCss";'
+                   's.textContent=' + compacto(css) + ';document.head.appendChild(s);})();')
+        partes.insert(0, inserta)
+    return "\n;\n".join(partes) + "\n"
+
+
+def main(salida_site=None, salida_web=None, eq=EQUIPO):
+    if not (eq / "estilos.css").exists():
+        raise SystemExit(f"falta {eq.name}/estilos.css (lo escriben los agentes de equipo)")
     datos = armar()
     motor = (AQUI / "motor.src.js").read_text("utf-8")
-    css = (AQUI / "estilos.css").read_text("utf-8")
-    css = re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", css, flags=re.S))
+    css = css_compacto(AQUI / "estilos.css", eq / "estilos.css")
     for marca, valor in (("/*DATOS*/null", compacto(datos)), ('/*CSS*/""', compacto(css))):
         if motor.count(marca) != 1:
             raise SystemExit(f"motor.src.js debe tener una vez {marca}")
         motor = motor.replace(marca, valor)
-    salida_js = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "site/guardia.js"
-    salida_js.parent.mkdir(parents=True, exist_ok=True)
-    salida_js.write_text(motor, "utf-8")
-    print(f"{len(datos['m'])} motivos, {len(datos['f'])} fuentes, {salida_js.stat().st_size // 1024} KB")
+    motor = junto(eq) + "\n;\n" + motor
+    salida_site = Path(salida_site) if salida_site else REPO / "site/guardia.js"
+    salida_site.parent.mkdir(parents=True, exist_ok=True)
+    salida_site.write_text(motor, "utf-8")
+    salida_web = Path(salida_web) if salida_web else WEB / "equipo.js"
+    salida_web.parent.mkdir(parents=True, exist_ok=True)
+    salida_web.write_text(junto(eq, para_web=True), "utf-8")
+    print(f"{len(datos['m'])} motivos, {len(datos['f'])} fuentes, {salida_site.stat().st_size // 1024} KB; "
+          f"web: {salida_web.stat().st_size // 1024} KB")
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:3])

@@ -117,3 +117,9 @@
 - Las notas del hospital se guardan y sincronizan porque no son de un paciente; lo que se marca sigue solo en `sessionStorage`.
 - Regla de contenido: una dosis que no se vio en una página abierta no se escribe; se cambia por otro fármaco o se manda al protocolo del hospital.
 - Alacrán: las fuentes mexicanas difieren en el número de frascos. Se pone la GPC y se avisa que Puebla y Veracruz usan otros.
+
+## 24 dic 2026 · Pendientes del equipo
+- Servidor propio en Vercel (función + Blob privado) y no ntfy.sh, que bloquea publicar desde páginas ajenas. Upstash da más cupo gratis, pero pide que Marcos acepte términos; queda como plan B si se llega al límite.
+- Todo va cifrado con una llave que viaja solo en el link, después de `#`. El servidor no puede leer la lista.
+- Límite gratis de Blob al mes: 10 000 lecturas y 2 000 escrituras; pasarse lo apaga 30 días. Por eso la consulta baja de 8 s a 5 min cuando nadie toca la pantalla.
+- Solo número de cama, nunca nombres. La lista no entra a la sincronización Mac↔cel ni al respaldo.

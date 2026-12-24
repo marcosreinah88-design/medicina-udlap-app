@@ -9,7 +9,7 @@
 if(window.Respaldo)return;
 var APP="carrera-medicina",VER=2,LAST="carrera-respaldo-ultimo";
 /* fuera del respaldo: claves y lo que solo sirve en este aparato */
-var SECRET=/^(__medsync_|medicina-push|carrera-anking-clave$|carrera-respaldo-ultimo$|carrera-banco-casos-sim$)/;
+var SECRET=/^(__medsync_|medicina-push|carrera-anking-clave$|carrera-respaldo-ultimo$|carrera-banco-casos-sim$|guardia-equipo$)/;
 var MAXB=40*1024*1024;
 function ls(){try{return window.localStorage}catch(e){return null}}
 function snap(){var o={},s=ls();if(!s)return o;try{for(var i=0;i<s.length;i++){var k=s.key(i);if(k&&!SECRET.test(k))o[k]=s.getItem(k)}}catch(e){}return o}

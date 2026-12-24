@@ -1,0 +1,697 @@
+// Guardia en equipo: datos, mezcla, cifrado y sincronización. Sin DOM.
+// Expone globalThis.GuardiaDatos. Ver LEEME.md de esta carpeta.
+(function () {
+  "use strict";
+
+  const C = globalThis.crypto;
+  const te = new TextEncoder();
+  const td = new TextDecoder();
+  const DIA = 86400000;
+  const VIVAS_MAX = 150; // tareas sin borrar por guardia: con esto la lista cifrada cabe en el servidor
+
+  // Reloj corregido con la hora del servidor: un cel con la hora mal no gana, no pierde ni caduca la guardia.
+  let desfase = 0;
+  const hoy = () => Date.now() + desfase;
+  const RE_SECRETO = /^[A-Za-z0-9_-]{22}$/;
+  const RE_ID = /^[a-z0-9]{4,16}$/;
+  const RE_MOTIVO = /^[a-z0-9-]{2,40}$/;
+  const RE_HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
+  const ESTADOS = ["", "estable", "vigilar", "grave"];
+  const LIM = { cama: 14, q: 160, r: 160, d: 200, v: 200, nombre: 24, guardia: 40 };
+
+  // ---- utilidades
+
+  const nulo = () => Object.create(null);
+  const tiene = (o, k) => o !== null && typeof o === "object" && Object.prototype.hasOwnProperty.call(o, k);
+  const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+  // JSON con claves ordenadas: sirve para comparar estados sin depender del orden de inserción.
+  const ser = (x) =>
+    JSON.stringify(x, (k, v) =>
+      v && typeof v === "object" && !Array.isArray(v)
+        ? Object.fromEntries(Object.keys(v).sort().map((c) => [c, v[c]]))
+        : v
+    );
+
+  function b64u(bytes) {
+    let s = "";
+    for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function deB64u(s) {
+    const std = s.replace(/-/g, "+").replace(/_/g, "/");
+    const bin = atob(std.padEnd(Math.ceil(std.length / 4) * 4, "="));
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  const hex = (bytes) => Array.from(bytes, (x) => x.toString(16).padStart(2, "0")).join("");
+  function azar(n, abc) {
+    const b = C.getRandomValues(new Uint8Array(n));
+    return Array.from(b, (x) => abc[x % abc.length]).join("");
+  }
+
+  function texto(v, max) {
+    if (typeof v !== "string") return undefined;
+    return v.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, " ").trim().slice(0, max).trim();
+  }
+  // Cama sin «cama» inicial, en minúsculas y sin acentos. Idempotente.
+  function normCama(s) {
+    if (typeof s !== "string") return "";
+    let x = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+    while (/^cama\b/.test(x)) x = x.replace(/^cama\b\s*/, "");
+    return x.slice(0, LIM.cama).trim();
+  }
+
+  // Validadores por campo. Devuelven el valor limpio o undefined si no sirve.
+  const V = {
+    nombre: (v) => texto(v, LIM.guardia),
+    pnombre: (v) => texto(v, LIM.nombre),
+    cama: (v) => (typeof v === "string" ? normCama(v) : undefined),
+    bit: (v) => (v === 0 || v === 1 ? v : undefined),
+    hora: (v) => (v === "" || (typeof v === "string" && RE_HORA.test(v)) ? v : undefined),
+    id: (v) => (v === "" || (typeof v === "string" && RE_ID.test(v)) ? v : undefined),
+    motivo: (v) => (v === "" || (typeof v === "string" && RE_MOTIVO.test(v)) ? v : undefined),
+    estado: (v) => (ESTADOS.includes(v) ? v : undefined),
+    q: (v) => texto(v, LIM.q),
+    r: (v) => texto(v, LIM.r),
+    d: (v) => texto(v, LIM.d),
+    v: (v) => texto(v, LIM.d),
+  };
+  const CAMPOS_T = { c: V.cama, q: V.q, h: V.hora, u: V.bit, a: V.id, x: V.bit, r: V.r, m: V.motivo, b: V.bit };
+  const CAMPOS_P = { n: V.pnombre };
+  const CAMPOS_C = { g: V.estado, d: V.d, v: V.v };
+
+  // Triplete [valor, ts, autor] de datos ajenos. Descarta ts no finito o > 24 h al futuro.
+  function campo(f, valida) {
+    if (!Array.isArray(f) || f.length < 3) return null;
+    const [val, ts, autor] = f;
+    if (typeof ts !== "number" || !Number.isFinite(ts) || ts > hoy() + DIA) return null;
+    if (typeof autor !== "string") return null;
+    const v = valida(val);
+    if (v === undefined) return null;
+    return [v, ts, autor.slice(0, 40)];
+  }
+  // Registro (t, p o c) limpio, o null si no le queda ningún campo válido.
+  function registro(src, campos) {
+    if (!src || typeof src !== "object") return null;
+    const r = nulo();
+    let algo = false;
+    for (const f of Object.keys(campos)) {
+      const c = campo(src[f], campos[f]);
+      if (c) { r[f] = c; algo = true; }
+    }
+    return algo ? r : null;
+  }
+
+  // Orden total para resolver un campo: gana ts mayor; empate, autor mayor; último desempate, valor.
+  // Con porValor (fin) gana el 1: una guardia terminada no vuelve a abrirse.
+  function cmpTrip(x, y, porValor) {
+    if (porValor && x[0] !== y[0]) return x[0] < y[0] ? -1 : 1;
+    if (x[1] !== y[1]) return x[1] < y[1] ? -1 : 1;
+    if (x[2] !== y[2]) return x[2] < y[2] ? -1 : 1;
+    return cmp(JSON.stringify(x[0]), JSON.stringify(y[0]));
+  }
+  const gana = (x, y, porValor) => (!x ? y : !y ? x : cmpTrip(x, y, porValor) >= 0 ? x : y);
+  const minimo = (x, y) => (x === undefined ? y : y === undefined ? x : Math.min(x, y));
+  const unionClaves = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].sort();
+
+  function fusionaRegistro(x, y, campos) {
+    if (!x) return y || null;
+    if (!y) return x;
+    const r = nulo();
+    for (const f of Object.keys(campos)) {
+      const g = gana(x[f], y[f], f === "b");
+      if (g) r[f] = g;
+    }
+    const k = minimo(x.k, y.k);
+    if (k !== undefined) r.k = k;
+    return Object.keys(r).length ? r : null;
+  }
+
+  // Una tarea borrada no vuelve: solo queda su marca, para que la lista no crezca.
+  function poda(rec) {
+    if (!rec.b || rec.b[0] !== 1) return rec;
+    const r = nulo();
+    r.b = rec.b;
+    return r;
+  }
+
+  // Deja un estado de datos ajenos en forma segura. Tolera null, tipos raros y __proto__.
+  function limpia(e) {
+    if (e === null || typeof e !== "object") e = {};
+    const r = { t: nulo(), p: nulo(), c: nulo() };
+    if (typeof e.ini === "number" && Number.isFinite(e.ini) && e.ini > hoy() - 10 * DIA && e.ini < hoy() + DIA) r.ini = e.ini;
+    const n = campo(e.n, V.nombre);
+    if (n) r.n = n;
+    const fin = campo(e.fin, V.bit);
+    if (fin) r.fin = fin;
+    if (e.t && typeof e.t === "object") {
+      for (const id of Object.keys(e.t)) {
+        if (!RE_ID.test(id)) continue;
+        const src = e.t[id];
+        const rec = registro(src, CAMPOS_T);
+        if (!rec || !(rec.q || rec.b)) continue;
+        if (typeof src.k === "number" && Number.isFinite(src.k)) rec.k = src.k;
+        r.t[id] = poda(rec);
+      }
+    }
+    if (e.p && typeof e.p === "object") {
+      for (const id of Object.keys(e.p)) {
+        if (!RE_ID.test(id)) continue;
+        const rec = registro(e.p[id], CAMPOS_P);
+        if (rec) r.p[id] = rec;
+      }
+    }
+    if (e.c && typeof e.c === "object") {
+      for (const k0 of Object.keys(e.c)) {
+        const k = normCama(k0);
+        if (!k) continue;
+        const rec = registro(e.c[k0], CAMPOS_C);
+        if (rec) r.c[k] = fusionaRegistro(r.c[k], rec, CAMPOS_C);
+      }
+    }
+    return r;
+  }
+
+  // ---- secreto y cifrado
+
+  function nuevoSecreto() {
+    return b64u(C.getRandomValues(new Uint8Array(16)));
+  }
+
+  // Saca el secreto de un link (…/#g=XXXX, con texto alrededor) o de un secreto solo.
+  function secretoDe(texto0) {
+    if (typeof texto0 !== "string") return null;
+    const m = /#g=([A-Za-z0-9_-]{22})(?![A-Za-z0-9_-])/.exec(texto0);
+    if (m) return m[1];
+    const s = texto0.trim();
+    return RE_SECRETO.test(s) ? s : null;
+  }
+
+  // Deriva del secreto la clave de escritura (w), el id público y la llave AES-GCM.
+  async function llaves(secreto) {
+    if (typeof secreto !== "string" || !RE_SECRETO.test(secreto)) throw new Error("secreto no válido");
+    const raw = deB64u(secreto);
+    const base = await C.subtle.importKey("raw", raw, "HKDF", false, ["deriveBits", "deriveKey"]);
+    const salt = te.encode("guardia-equipo/v1");
+    const idBits = await C.subtle.deriveBits(
+      { name: "HKDF", hash: "SHA-256", salt, info: te.encode("escribe") }, base, 128
+    );
+    const llave = await C.subtle.deriveKey(
+      { name: "HKDF", hash: "SHA-256", salt, info: te.encode("llave") },
+      base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]
+    );
+    // El id que ve el servidor es el resumen de la clave de escritura: con el id se lee, pero no se escribe.
+    const escribe = new Uint8Array(idBits);
+    const id = hex(new Uint8Array(await C.subtle.digest("SHA-256", escribe)).slice(0, 16));
+    return { id, llave, w: hex(escribe) };
+  }
+
+  // iv(12) + ct en base64url. El id va como datos adicionales: otra guardia no descifra.
+  async function cifra(llave, id, estado) {
+    const iv = C.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(
+      await C.subtle.encrypt({ name: "AES-GCM", iv, additionalData: te.encode(id) }, llave, te.encode(JSON.stringify(estado)))
+    );
+    const out = new Uint8Array(12 + ct.length);
+    out.set(iv, 0);
+    out.set(ct, 12);
+    return b64u(out);
+  }
+  async function descifra(llave, id, d) {
+    if (typeof d !== "string" || !/^[A-Za-z0-9_-]+$/.test(d)) throw new Error("formato no válido");
+    const bytes = deB64u(d);
+    if (bytes.length < 29) throw new Error("texto demasiado corto");
+    const pt = await C.subtle.decrypt(
+      { name: "AES-GCM", iv: bytes.slice(0, 12), additionalData: te.encode(id) }, llave, bytes.slice(12)
+    );
+    return JSON.parse(td.decode(pt));
+  }
+
+  // ---- estado
+
+  function vacio(nombre, autor, ahora) {
+    const a = String(autor || "").slice(0, 40);
+    const t = Number.isFinite(ahora) ? ahora : hoy();
+    return { v: 1, n: [texto(nombre, LIM.guardia) || "", t, a], ini: t, fin: [0, t, a], t: nulo(), p: nulo(), c: nulo() };
+  }
+
+  function junta(a, b) {
+    const A = limpia(a), B = limpia(b);
+    const r = { v: 1 };
+    const n = gana(A.n, B.n, false);
+    if (n) r.n = n;
+    const fin = gana(A.fin, B.fin, true);
+    if (fin) r.fin = fin;
+    const inis = [A.ini, B.ini].filter((x) => x !== undefined);
+    r.ini = inis.length ? Math.min(...inis) : hoy();
+    r.t = nulo(); r.p = nulo(); r.c = nulo();
+    // Guardia terminada: no queda nada de tareas, camas ni personas.
+    if (!(fin && fin[0] === 1)) {
+      for (const id of unionClaves(A.t, B.t)) {
+        const rec = fusionaRegistro(A.t[id], B.t[id], CAMPOS_T);
+        if (rec) r.t[id] = poda(rec);
+      }
+      for (const id of unionClaves(A.p, B.p)) {
+        const rec = fusionaRegistro(A.p[id], B.p[id], CAMPOS_P);
+        if (rec) r.p[id] = rec;
+      }
+      for (const k of unionClaves(A.c, B.c)) {
+        const rec = fusionaRegistro(A.c[k], B.c[k], CAMPOS_C);
+        if (rec) r.c[k] = rec;
+      }
+    }
+    return r;
+  }
+
+  // Mayor ts visto en el estado (para que un cambio nuevo siempre gane).
+  function maxTs(e) {
+    let m = 0;
+    const mira = (x) => { if (Array.isArray(x) && typeof x[1] === "number" && x[1] > m) m = x[1]; };
+    mira(e.n); mira(e.fin);
+    for (const id of Object.keys(e.t || {})) for (const f of Object.keys(e.t[id])) mira(e.t[id][f]);
+    for (const id of Object.keys(e.p || {})) for (const f of Object.keys(e.p[id])) mira(e.p[id][f]);
+    for (const k of Object.keys(e.c || {})) for (const f of Object.keys(e.c[k])) mira(e.c[k][f]);
+    return m;
+  }
+  const tsNuevo = (e) => Math.max(hoy(), maxTs(e) + 1);
+
+  // Cambia un campo. ruta: ["t",id,campo] | ["p",id,"n"] | ["c",cama,campo] | ["n"] | ["fin"]
+  function pon(e, autor, ruta, valor) {
+    const ts = tsNuevo(e);
+    const a = String(autor || "").slice(0, 40);
+    let dest, clave, valida;
+    if (ruta[0] === "t") {
+      if (!tiene(e.t, ruta[1])) throw new Error("no existe la tarea");
+      dest = e.t[ruta[1]]; clave = ruta[2]; valida = CAMPOS_T[clave];
+    } else if (ruta[0] === "p") {
+      if (!RE_ID.test(ruta[1])) throw new Error("id de persona no válido");
+      if (!tiene(e.p, ruta[1])) e.p[ruta[1]] = nulo();
+      dest = e.p[ruta[1]]; clave = ruta[2]; valida = CAMPOS_P[clave];
+    } else if (ruta[0] === "c") {
+      const cama = normCama(ruta[1]);
+      if (!cama) throw new Error("cama no válida");
+      if (!tiene(e.c, cama)) e.c[cama] = nulo();
+      dest = e.c[cama]; clave = ruta[2]; valida = CAMPOS_C[clave];
+    } else if (ruta[0] === "n" && ruta.length === 1) {
+      dest = e; clave = "n"; valida = V.nombre;
+    } else if (ruta[0] === "fin" && ruta.length === 1) {
+      dest = e; clave = "fin"; valida = V.bit;
+    } else {
+      throw new Error("ruta no válida");
+    }
+    const v = valida ? valida(valor) : undefined;
+    if (v === undefined) throw new Error("valor no válido para " + clave);
+    dest[clave] = [v, ts, a];
+    if (ruta[0] === "t" && clave === "b" && v === 1) e.t[ruta[1]] = poda(dest);
+    if (ruta[0] === "fin" && v === 1) { e.t = nulo(); e.c = nulo(); e.p = nulo(); }
+  }
+
+  // Crea una tarea y devuelve su id.
+  function tarea(e, autor, d) {
+    if (Object.keys(e.t).filter((x) => !(e.t[x].b && e.t[x].b[0] === 1)).length >= VIVAS_MAX) throw new Error("lista llena");
+    const ts = tsNuevo(e);
+    const a = String(autor || "").slice(0, 40);
+    const val = {
+      c: V.cama(d.c ?? ""), q: V.q(d.q ?? ""), h: V.hora(d.h ?? ""),
+      a: V.id(d.a ?? ""), m: V.motivo(d.m ?? ""),
+    };
+    for (const f of Object.keys(val)) if (val[f] === undefined) throw new Error("tarea: " + f + " no válido");
+    let id;
+    do { id = azar(8, "abcdefghijklmnopqrstuvwxyz0123456789"); } while (tiene(e.t, id));
+    // k único dentro de la guardia: así el orden de tareas creadas en el mismo ms es estable.
+    const usados = new Set(Object.keys(e.t).map((x) => e.t[x].k));
+    let k = Math.floor(hoy());
+    while (usados.has(k)) k++;
+    e.t[id] = {
+      c: [val.c, ts, a], q: [val.q, ts, a], h: [val.h, ts, a],
+      u: [d.u ? 1 : 0, ts, a], a: [val.a, ts, a], x: [0, ts, a],
+      r: ["", ts, a], m: [val.m, ts, a], b: [0, ts, a], k,
+    };
+    return id;
+  }
+
+  const hayLugar = (e) => Object.keys(e.t || {}).length + Object.keys(e.c || {}).length + Object.keys(e.p || {}).length > 0;
+
+  // Tareas no borradas, ya sin ts. No hechas primero; urgentes; por hora desde el inicio; luego k.
+  // Hechas: la más reciente primero.
+  function lista(e) {
+    const inicio = new Date(e.ini ?? Date.now());
+    const minIni = inicio.getHours() * 60 + inicio.getMinutes();
+    const off = (h) => {
+      if (!h) return Infinity;
+      const [hh, mm] = h.split(":").map(Number);
+      return (hh * 60 + mm - minIni + 1440) % 1440;
+    };
+    const filas = [];
+    for (const id of Object.keys(e.t || {})) {
+      const r = e.t[id];
+      if (r.b && r.b[0] === 1) continue;
+      const v = (k, d) => (r[k] ? r[k][0] : d);
+      filas.push({
+        id, c: v("c", ""), q: v("q", ""), h: v("h", ""), u: v("u", 0), a: v("a", ""),
+        x: v("x", 0), r: v("r", ""), m: v("m", ""), k: r.k ?? 0,
+        xt: r.x ? r.x[1] : 0, xa: r.x ? r.x[2] : "",
+      });
+    }
+    filas.sort(
+      (p, q) =>
+        cmp(p.x, q.x) ||
+        (p.x ? cmp(q.xt, p.xt) : cmp(q.u, p.u) || cmp(off(p.h), off(q.h))) ||
+        cmp(p.k, q.k) ||
+        cmp(p.id, q.id)
+    );
+    return filas.map(({ id, c, q, h, u, a, x, r, m, k, xt, xa }) => ({ id, c, q, h, u, a, x, r, m, k, xt, xa }));
+  }
+
+  function nombrePersona(e, a) {
+    const p = tiene(e.p, a) ? e.p[a] : null;
+    return (p && p.n && p.n[0]) || "Sin nombre";
+  }
+
+  function textoLista(e) {
+    const nombre = (e.n && e.n[0]) || "";
+    const cabeza = "*Pendientes" + (nombre ? " de " + nombre : "") + "*";
+    const pend = lista(e).filter((t) => !t.x);
+    if (!pend.length) return cabeza + "\n\nSin pendientes.";
+    // Grupos por persona; «Sin asignar» primero.
+    const grupos = new Map();
+    for (const t of pend) {
+      if (!grupos.has(t.a)) grupos.set(t.a, []);
+      grupos.get(t.a).push(t);
+    }
+    const claves = [...grupos.keys()].sort((x, y) => (x === "" ? -1 : y === "" ? 1 : 0));
+    const bloques = claves.map((a) => {
+      const nom = a === "" ? "Sin asignar" : nombrePersona(e, a);
+      const lineas = grupos.get(a).map(
+        (t) => "- " + (t.c ? "Cama " + t.c : "Sin cama") + ": " + t.q + (t.h ? " (" + t.h + ")" : "") + (t.u ? " URGENTE" : "")
+      );
+      return ["*" + nom + "*", ...lineas].join("\n");
+    });
+    return [cabeza, ...bloques].join("\n\n");
+  }
+
+  // Orden natural: «2» antes que «10».
+  function natural(x, y) {
+    const a = x.match(/\d+|\D+/g) || [];
+    const b = y.match(/\d+|\D+/g) || [];
+    for (let i = 0; i < Math.min(a.length, b.length); i++) {
+      const p = a[i], q = b[i];
+      if (p === q) continue;
+      if (/^\d/.test(p) && /^\d/.test(q)) {
+        const d = Number(p) - Number(q);
+        if (d) return d;
+        continue;
+      }
+      return p < q ? -1 : 1;
+    }
+    return a.length - b.length;
+  }
+
+  function textoEntrega(e, fecha) {
+    const nombre = (e.n && e.n[0]) || "";
+    const fechaTxt =
+      typeof fecha === "string" ? fecha
+        : fecha instanceof Date || typeof fecha === "number" ? new Date(fecha).toLocaleDateString("es-MX")
+          : "";
+    const tareas = lista(e);
+    const camas = new Set(Object.keys(e.c || {}).filter(Boolean));
+    for (const t of tareas) if (t.c) camas.add(t.c);
+    const ETQ = { estable: "Estable", vigilar: "Vigilar", grave: "Grave" };
+    const bloques = [];
+    for (const cama of [...camas].sort(natural)) {
+      const info = (tiene(e.c, cama) ? e.c[cama] : null) || {};
+      const g = info.g ? info.g[0] : "";
+      const d = info.d ? info.d[0] : "";
+      const vg = info.v ? info.v[0] : "";
+      const mias = tareas.filter((t) => t.c === cama);
+      const pend = mias.filter((t) => !t.x && t.q).map((t) => t.q);
+      const hechos = mias.filter((t) => t.x && t.q).map((t) => t.q + (t.r ? " (" + t.r + ")" : ""));
+      const lineas = [d, vg ? "Vigilar: " + vg : "", pend.length ? "Pendiente: " + pend.join("; ") : "", hechos.length ? "Hecho: " + hechos.join("; ") : ""].filter(Boolean);
+      if (!lineas.length) continue;
+      bloques.push(["Cama " + cama + (ETQ[g] ? " · " + ETQ[g] : ""), ...lineas].join("\n"));
+    }
+    // Tareas sin cama, al final.
+    const sinCama = tareas.filter((t) => !t.c);
+    const pendSin = sinCama.filter((t) => !t.x && t.q).map((t) => "- " + t.q);
+    const hechSin = sinCama.filter((t) => t.x && t.q).map((t) => t.q + (t.r ? " (" + t.r + ")" : ""));
+    const lineasSin = [...pendSin, hechSin.length ? "Hecho: " + hechSin.join("; ") : ""].filter(Boolean);
+    if (lineasSin.length) bloques.push(["Pendientes sin cama", ...lineasSin].join("\n"));
+    if (!bloques.length) return "Sin pendientes registrados.";
+    const cabeza = "*Entrega de " + (nombre || "guardia") + "*" + (fechaTxt ? " · " + fechaTxt : "");
+    return [cabeza, ...bloques].join("\n\n");
+  }
+
+  const caduca = (e, ahora) => ahora - e.ini >= 72 * 3600000;
+
+  // ---- sincronización
+
+  // o: {url, secreto, estado, e, nueva, guarda(estado, meta), avisa(info), fetch, ahora, tiempo}
+  // tiempo (opcional) = {set(fn, ms) → id, clear(id)}; sirve para pruebas sin esperar.
+  function sincro(o) {
+    const ahora = o.ahora || (() => Date.now());
+    const f = o.fetch || globalThis.fetch;
+    const tm = o.tiempo || { set: (fn, ms) => setTimeout(fn, ms), clear: (h) => clearTimeout(h) };
+    const guarda = o.guarda || (() => {});
+    const avisa = o.avisa || (() => {});
+    const url = o.url;
+
+    let estado = o.estado;
+    let e = o.e ?? null;
+    let llave = null, id = null, w = null, valido = false, oido = false;
+    const listo = llaves(o.secreto).then(
+      (k) => { llave = k.llave; id = k.id; w = k.w; valido = true; },
+      () => {}
+    );
+
+    let sucio = !!o.nueva, cambios = 0, ultimo = o.ultimo || 0;
+    let ultimaAct = -Infinity, ultimaLectura = -Infinity, ultimoCambio = -Infinity;
+    let vis = true, parado = true, enCurso = false, enviando = false, noExiste = false;
+    let base = "al-dia", fallos = 0, esperaHasta = 0, tProx = null;
+
+    const reloj = () => ahora() + desfase;
+    const terminada = () => !!estado.fin && estado.fin[0] === 1;
+    // La caducidad solo se decide con la hora del servidor, nunca con la del cel.
+    const caducada = () => oido && caduca(estado, reloj());
+    const cerrada = () => terminada() || caducada();
+    // Si terminó o caducó, vacía tareas, camas y personas. Solo «terminada» se manda: caducar borra lo de este aparato.
+    function cierraSi() {
+      if (!cerrada()) return;
+      if (!terminada()) sucio = false;
+      if (!hayLugar(estado)) return;
+      estado = { ...estado, t: nulo(), c: nulo(), p: nulo() };
+      if (terminada()) sucio = true;
+    }
+    // Aprende la hora del servidor. La primera vez baja a «ahora» lo que este cel marcó en el futuro.
+    function oye(t) {
+      if (typeof t !== "number" || !Number.isFinite(t)) return;
+      const dif = t - ahora();
+      desfase = Math.abs(dif) > 120000 ? dif : 0;
+      if (oido) return;
+      oido = true;
+      const tope = reloj(), mal = tope + 600000;
+      const baja = (r) => {
+        for (const f of Object.keys(r)) if (Array.isArray(r[f]) && r[f][1] > mal) r[f] = [r[f][0], tope, r[f][2]];
+      };
+      const x = JSON.parse(JSON.stringify(estado));
+      baja(x);
+      for (const g of ["t", "p", "c"]) for (const k of Object.keys(x[g] || {})) baja(x[g][k]);
+      if (e === null && o.nueva && Math.abs(x.ini - tope) > 600000 && desfase) x.ini = tope;
+      estado = x;
+    }
+    const info = () => ({
+      estatus: cerrada() ? "cerrada" : noExiste ? "no-existe" : enviando ? "enviando" : base,
+      ultimo,
+      sucio,
+    });
+    const persiste = () => guarda(estado, { e, sucio, ultimo });
+    const notifica = () => avisa(info());
+    const espera = (ms) => new Promise((res) => tm.set(res, ms));
+    const tasa = () => {
+      const d = ahora() - ultimaAct;
+      return d < 45000 ? 8000 : d < 180000 ? 20000 : d < 600000 ? 60000 : 300000;
+    };
+    function bien() { fallos = 0; esperaHasta = 0; base = "al-dia"; ultimo = ahora(); }
+    function falla(st) {
+      enviando = false;
+      base = st === 503 ? "llena" : st === 413 || st === 400 ? "muy-grande" : "sin-red";
+      fallos++;
+      if (base !== "sin-red") { esperaHasta = ahora() + 600000; return; }
+      esperaHasta = ahora() + [5, 10, 20, 40, 60][Math.min(fallos - 1, 4)] * 1000;
+    }
+
+    async function peticion(m, cuerpo, destino) {
+      const op = { method: m };
+      if (cuerpo) {
+        op.headers = { "Content-Type": "text/plain;charset=UTF-8" };
+        op.body = JSON.stringify(cuerpo);
+      }
+      let res;
+      try { res = await f(destino || url, op); } catch (err) { return { status: 0, json: null }; }
+      let json = null;
+      try { json = await res.json(); } catch (err) { json = null; }
+      if (json) oye(json.t);
+      return { status: res.status, json };
+    }
+
+    async function lee() {
+      const cuando = cambios;
+      ultimaLectura = ahora();
+      const q = url + (url.includes("?") ? "&" : "?") + "id=" + id + (e !== null ? "&e=" + encodeURIComponent(e) : "");
+      const r = await peticion("GET", null, q);
+      if (r.status === 200 && r.json && r.json.igual) { bien(); return; }
+      if (r.status === 404) { noExiste = true; return; }
+      if (r.status !== 200 || !r.json) { falla(r.status); return; }
+      let remoto;
+      try { remoto = await descifra(llave, id, r.json.d); } catch (err) { falla(0); return; }
+      const canon = junta(remoto, remoto);
+      const antes = ser(estado);
+      e = r.json.e ?? e;
+      estado = junta(estado, remoto);
+      cierraSi();
+      sucio = cambios !== cuando || ser(estado) !== ser(canon);
+      if (ser(estado) !== antes) ultimaAct = ahora(); // cambio recibido: consultar más seguido
+      bien();
+    }
+
+    async function envia() {
+      let r409 = 0;
+      for (;;) {
+        // Guardia nueva: antes de crearla se pregunta la hora, para que nazca con la fecha correcta.
+        if (e === null && !oido) {
+          const h = await peticion("GET", null, url + (url.includes("?") ? "&" : "?") + "id=" + id);
+          if (!oido) { falla(h.status); return; }
+          cierraSi();
+          if (caducada()) return;
+        }
+        const cuando = cambios;
+        const snap = estado;
+        enviando = true;
+        let d;
+        try { d = await cifra(llave, id, snap); } catch (err) { falla(0); return; }
+        const cuerpo = e === null ? { id, w, d, nueva: 1 } : { id, w, d, e };
+        const r = await peticion("POST", cuerpo);
+        enviando = false;
+        if (r.status === 200 && r.json) {
+          e = r.json.e ?? e;
+          bien();
+          sucio = cambios !== cuando;
+          return;
+        }
+        if (r.status === 409 && r.json) {
+          let remoto;
+          try { remoto = await descifra(llave, id, r.json.d); } catch (err) { falla(0); return; }
+          e = r.json.e ?? e;
+          const canon = junta(remoto, remoto);
+          estado = junta(estado, remoto);
+          cierraSi();
+          sucio = cambios !== cuando || ser(estado) !== ser(canon);
+          bien();
+          persiste();
+          r409++;
+          if (r409 > 5 || !sucio) return; // el envío siguiente lo programa programa()
+          await espera(100 + Math.random() * 500);
+          if (parado) return;
+          continue;
+        }
+        if (r.status === 404) {
+          // Ya no existe: se vuelve a crear solo si no caducó ni terminó.
+          if (cuerpo.nueva || cerrada()) { noExiste = true; return; }
+          e = null;
+          continue;
+        }
+        falla(r.status);
+        return;
+      }
+    }
+
+    async function ciclo() {
+      if (enCurso || parado || !valido) return;
+      enCurso = true;
+      try {
+        cierraSi();
+        if (sucio) { if (!noExiste) await envia(); }
+        else if (!noExiste && !cerrada()) await lee();
+      } catch (err) {
+        falla(0);
+      }
+      enCurso = false;
+      persiste();
+      notifica();
+      programa();
+    }
+
+    function programa() {
+      if (tProx !== null) { tm.clear(tProx); tProx = null; }
+      if (parado || !valido || enCurso) return;
+      let cuando = null;
+      if (sucio) {
+        if (!noExiste) cuando = Math.max(ultimoCambio + 1200, esperaHasta);
+      } else if (vis && !noExiste && !cerrada()) {
+        cuando = Math.max(ultimaLectura + tasa(), esperaHasta);
+      }
+      if (cuando === null) return;
+      tProx = tm.set(() => { tProx = null; ciclo(); }, Math.max(0, cuando - ahora()));
+    }
+
+    function ya() {
+      if (parado || !valido || enCurso) return;
+      if (!sucio && !vis) return;
+      if (tProx !== null) { tm.clear(tProx); tProx = null; }
+      const cuando = sucio
+        ? Math.max(0, esperaHasta - ahora())
+        : Math.max(ultimaLectura + 2000, esperaHasta) - ahora();
+      tProx = tm.set(() => { tProx = null; ciclo(); }, Math.max(0, cuando));
+    }
+
+    function cambia(fn) {
+      const r = fn(estado);
+      if (r !== undefined && r !== null && typeof r === "object") estado = r;
+      cierraSi();
+      cambios++;
+      sucio = true;
+      noExiste = false;
+      ultimoCambio = ahora();
+      ultimaAct = ahora();
+      persiste();
+      notifica();
+      programa();
+    }
+
+    async function arranca() {
+      parado = false;
+      await listo;
+      if (!valido) { base = "sin-red"; notifica(); return; }
+      ultimaAct = ahora();
+      cierraSi();
+      persiste();
+      notifica();
+      programa();
+    }
+
+    function para() {
+      parado = true;
+      if (tProx !== null) { tm.clear(tProx); tProx = null; }
+    }
+
+    function actividad() {
+      ultimaAct = ahora();
+      if (!enCurso) programa();
+    }
+
+    function visible(b) {
+      vis = !!b;
+      if (vis) ya(); else programa();
+    }
+
+    return {
+      get estado() { return estado; },
+      cambia, arranca, para, actividad, visible, ya, info,
+    };
+  }
+
+  globalThis.GuardiaDatos = {
+    nuevoSecreto, secretoDe, llaves, cifra, descifra, vacio, junta, pon, tarea,
+    normCama, lista, textoLista, textoEntrega, caduca, sincro,
+  };
+})();

@@ -24,6 +24,7 @@ var ORIG=["NOTA DE INGRESO","Fecha y hora: {fecha}","Motivo de consulta: {motivo
 var CAMPOS_SESION=["q","e","r","p","s","d","v","k"];
 var M={};DATOS.m.forEach(function(m){M[m.id]=m});
 var HUB=null,S=null,CONF=null,EDITA="",BORRADOR={},FMT_AB=false,CARGAS={};
+var CAMA_M="",MANDA_ST="";
 
 /* ---------- utilidades ---------- */
 function norm(s){return String(s==null?"":s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
@@ -36,6 +37,7 @@ function el(tag,attrs,kids){
   (kids||[]).forEach(function(c){if(c===null||c===undefined||c===false)return;e.appendChild(typeof c==="string"?document.createTextNode(c):c)});
   return e;
 }
+function cuenta(n,uno,varios){return n+" "+(n===1?uno:varios)}
 function grupoNom(g){for(var i=0;i<GRUPOS.length;i++)if(GRUPOS[i][0]===g)return GRUPOS[i][1];return ""}
 function grupoDe(m){return m.g?m.g[0]:"adulto"}
 function esPed(m){return grupoDe(m)==="pediatria"}
@@ -174,11 +176,53 @@ function pinta(C,nodos){
   var s=C.el.parentNode;if(s)s.scrollTop=0;
   var h=C.el.querySelector("h1");if(h)h.focus({preventScroll:true});
 }
+/* ---------- pendientes del equipo (tools-guardia/equipo) ---------- */
+/* solo con red: el servidor no se alcanza desde la app de Mac ni desde el artefacto */
+function puedeRed(){
+  var h=String(location.hostname||"");
+  return location.protocol!=="app:"&&(/(^|\.)github\.io$/.test(h)||h==="localhost"||h==="127.0.0.1");
+}
+function urlEq(){
+  return typeof window.__GUARDIA_EQUIPO_URL==="string"&&window.__GUARDIA_EQUIPO_URL?window.__GUARDIA_EQUIPO_URL:"https://guardia-equipo.vercel.app";
+}
+function resumenEq(){return window.GuardiaEquipo&&GuardiaEquipo.resumen?GuardiaEquipo.resumen():null}
+/* monta la pantalla de pendientes dentro del hub; quita() al salir (ver quitaEq) */
+function equipo(C,tab){
+  quitaEq(C);
+  C.v="equipo";C.m=null;C.pend=null;C.tab=null;C.pos="equipo"+(tab?"~"+tab:"");
+  EDITA="";BORRADOR={};
+  C.el.textContent="";
+  var caja=el("div",{cls:"gd-eqv"});
+  C.el.appendChild(caja);
+  var sc=C.el.parentNode;if(sc)sc.scrollTop=0;
+  if(!window.GuardiaEquipo){caja.appendChild(el("p",{cls:"gd-no",role:"status"},["No se pudo abrir la lista del equipo."]));return}
+  C.eq=GuardiaEquipo.monta(caja,{
+    url:urlEq(),app:true,puedeRed:puedeRed(),
+    ir:function(t){C.pos="equipo~"+t;try{history.replaceState(null,"","#guardia~"+C.pos)}catch(e){}},
+    salir:function(){C.ir("")},
+    abreMotivo:function(id){C.ir(id+"~alarma")},
+    nombreMotivo:function(id){return M[id]?M[id].n:null}
+  });
+  C.eq.ruta(tab||"pendientes");
+}
+function quitaEq(C){
+  if(C&&C.eq){var q=C.eq;C.eq=null;try{q.quita()}catch(e){}}
+}
+/* recorta a un máximo de caracteres sin partir una palabra */
+function recorta(s,max){
+  s=String(s==null?"":s).trim();
+  if(s.length<=max)return s;
+  var c=s.slice(0,max),i=c.lastIndexOf(" ");
+  return (i>0?c.slice(0,i):c).replace(/[\s,;:.]+$/,"");
+}
 function inicio(C){
-  var x=sesion(),g=grupoGuardado();
+  var x=sesion(),g=grupoGuardado(),r=resumenEq();
   C.v="inicio";C.m=null;C.pend=null;C.pos="";EDITA="";BORRADOR={};
   var nodos=[el("h1",{cls:"gd-h1",tabindex:"-1"},["Modo guardia"]),el("p",{cls:"gd-sub"},["Elige el motivo de consulta."])];
   if(x.m&&M[x.m]&&marcas(x))nodos.push(el("button",{type:"button",cls:"gd-b p gd-w","data-gd-a":"ir","data-gd-x":x.m},["Seguir con: "+M[x.m].n]));
+  nodos.push(el("button",{type:"button",cls:"gd-eqc","data-gd-a":"ir","data-gd-x":"equipo"},[
+    el("span",{cls:"gd-eqc-t"},["Pendientes del equipo"]),
+    el("span",{cls:"gd-eqc-s"},[r?cuenta(r.pend,"pendiente","pendientes")+" · "+cuenta(r.mios,"mío","míos")+" · "+cuenta(r.urg,"urgente","urgentes"):"Una lista para toda tu guardia"])]));
   nodos.push(el("div",{cls:"gd-gr",role:"group","aria-label":"Grupo de pacientes"},GRUPOS.map(function(p){
     var on=p[0]===g;
     return el("button",{type:"button",cls:"gd-gb"+(on?" on":""),"aria-pressed":on?"true":"false","data-gd-a":"grupo","data-gd-x":p[0]},[p[1]]);
@@ -218,7 +262,7 @@ function rejilla(q){
 function motivo(C,m,tab){
   var x=sesion(),pend=null;
   if(x.m!==m.id){if(x.m&&M[x.m]&&marcas(x))pend=M[x.m];else nuevaHoja(m.id)}
-  if(!C.m||C.m.id!==m.id){EDITA="";BORRADOR={}}
+  if(!C.m||C.m.id!==m.id){EDITA="";BORRADOR={};MANDA_ST=""}
   C.v="motivo";C.m=m;C.tab=tab;C.pend=pend;C.pos=m.id+"~"+tab;
   var tabs=el("div",{cls:"gd-tabs",role:"tablist","aria-label":"Secciones del motivo"},PESTANAS.map(function(p){
     var on=p[0]===tab;
@@ -298,6 +342,44 @@ function calcFila(c,x,pend){
   if(t)k.push(el("p",{cls:"gd-calc-t"},[t]),el("button",{type:"button",cls:"gd-b","data-gd-a":"quita","data-gd-x":c[0],disabled:!!pend},["Quitar"]));
   return el("li",{cls:"gd-calc"+(t?" on":"")},k);
 }
+/* lo marcado en Pedir y Dosis que se puede mandar a pendientes. Estudios: su nombre; «según sospecha»: el texto de los estudios; fármacos: sin la dosis */
+function marcadosPara(m,x){
+  var out=[];
+  (m.p||[]).forEach(function(p,i){if(x.p[i]===1)out.push({q:sinPunto(p[0]),m:m.id})});
+  (m.s||[]).forEach(function(s,i){if(x.s[i]===1)out.push({q:sinPunto(s[1]),m:m.id})});
+  (m.d||[]).forEach(function(d,i){if(x.d[i]===1)out.push({q:"Aplicar: "+sinPunto(d.n),m:m.id})});
+  return out;
+}
+/* la cama y el último mensaje viven solo en memoria (no en sessionStorage) */
+function mandarSeccion(m,x,pend){
+  if(pend)return null;
+  var lista=marcadosPara(m,x);
+  if(!lista.length)return null;
+  var k=[el("h2",{cls:"gd-sec"},["Mandar a pendientes"])];
+  if(!puedeRed()||!resumenEq()){
+    k.push(el("p",{cls:"gd-nota"},["Para mandarlos, primero comparte la lista con tu equipo."]),
+      el("button",{type:"button",cls:"gd-b p","data-gd-a":"ir","data-gd-x":"equipo"},["Compartir pendientes con mi equipo"]));
+    return el("section",{cls:"gd-mand"},k);
+  }
+  var inp=el("input",{id:"gdMandaCama",cls:"gd-busca",type:"text",maxlength:"14",autocomplete:"off",spellcheck:"false"});
+  inp.value=CAMA_M;
+  k.push(el("label",{cls:"gd-lbl","for":"gdMandaCama"},["Cama"]),inp,
+    el("button",{type:"button",cls:"gd-b p gd-w","data-gd-a":"mandar"},["Mandar "+lista.length+" a pendientes"]),
+    el("p",{id:"gdMandaSt",cls:"gd-no",role:"status"},[MANDA_ST]));
+  return el("section",{cls:"gd-mand"},k);
+}
+function mandarAccion(C){
+  if(C.pend||!C.m)return;
+  var inp=C.el.querySelector("#gdMandaCama");
+  CAMA_M=String(inp?inp.value:CAMA_M).trim().slice(0,14);
+  var lista=marcadosPara(C.m,sesion()).map(function(it){return {q:recorta(it.q,160),m:it.m}});
+  var ok=null;
+  try{ok=lista.length?GuardiaEquipo.mandar({url:urlEq()},lista,CAMA_M):null}catch(e){ok=null}
+  var donde=CAMA_M?" a la cama "+CAMA_M:"";
+  MANDA_ST=ok?(ok.n===0?"Ya estaban en la lista.":(ok.n===1?"1 pendiente enviado":ok.n+" pendientes enviados")+donde+"."):
+    "No se pudo mandar. Comparte primero la lista con tu equipo.";
+  repinta(C,'[data-gd-a="mandar"]');
+}
 function pedir(m,x,pend){
   var out=[];
   if(m.c.length)out.push(el("h2",{cls:"gd-sec"},["Escalas y cálculos"]),el("ul",{cls:"gd-calcs"},m.c.map(function(c){return calcFila(c,x,pend)})));
@@ -305,6 +387,7 @@ function pedir(m,x,pend){
     el("ul",{cls:"gd-pl"},m.p.map(function(p,i){return el("li",{},[el("strong",{},[p[0]]),el("p",{},[p[1]]),tg("p",i,1,x.p[i]===1,"Pedido","Pedir",pend)])})),
     el("h2",{cls:"gd-sec"},["Según sospecha"]),
     el("ul",{cls:"gd-pl"},m.s.map(function(s,i){return el("li",{},[el("strong",{},[s[0]]),el("p",{},[s[1]]),tg("s",i,1,x.s[i]===1,"Pedido","Pedir",pend)])})));
+  var ms=mandarSeccion(m,x,pend);if(ms)out.push(ms);
   return out;
 }
 function tarjeta(d,i,v,pd,x,pend){
@@ -349,7 +432,7 @@ function dosisPanel(m,x,pend){
     el("p",{cls:"gd-nota"},["Dosis de la fuente citada. Confirma cada una con tu residente o médico adscrito."]),
     el("label",{cls:"gd-lbl","for":"gdPeso"},[pd?"Peso en kg":"Peso en kg (opcional)"]),
     pd?el("p",{cls:"gd-nota"},["Pésalo: en niños casi toda dosis va por kilo"]):null,
-    inp,msg,out];
+    inp,msg,out,mandarSeccion(m,x,pend)];
 }
 /* formato propio de la nota: solo se muestra una vez con la plantilla original si no hay una guardada */
 function fmtBox(){
@@ -498,12 +581,18 @@ function nueva(C,b){
   var st=C.el.querySelector("#gdSt");if(st)st.textContent="Hoja nueva. Lo anterior se borró.";
 }
 function rehacer(C){var x=sesion();delete x.txt;delete x.tg;delete x.tf;guarda();pintaPanel(C)}
-function atras(C){if(C.v==="motivo")C.ir("");else C.salir()}
+function atras(C){if(C.v==="motivo"||C.v==="equipo")C.ir("");else C.salir()}
 
 /* ---------- navegación ---------- */
 function muestra(C,r){
   var p=r.split("~"),m=M[p[0]];
   C.pos=r;
+  if(p[0]==="equipo"){
+    document.title="Pendientes del equipo · Modo guardia";
+    if(C.eq)C.eq.ruta(p[1]||"pendientes");else equipo(C,p[1]);
+    return;
+  }
+  quitaEq(C);
   if(!m){inicio(C);return}
   motivo(C,m,PESTANAS.some(function(t){return t[0]===p[1]})?p[1]:"alarma");
 }
@@ -527,6 +616,7 @@ function escucha(C,caja){
     else if(a==="hosp")hospAccion(C,x);
     else if(a==="fmt")fmtAccion(C,x);
     else if(a==="reint")reintenta(C);
+    else if(a==="mandar")mandarAccion(C);
   });
   caja.addEventListener("toggle",function(e){if(e.target&&e.target.id==="gdFmtBox")FMT_AB=e.target.open},true);
   caja.addEventListener("keydown",function(e){
@@ -549,6 +639,7 @@ function escucha(C,caja){
       y.txt=t.value;guarda()}
     else if(t.id==="gdHosp"){BORRADOR.hosp=t.value;EDITA="hosp"}
     else if(t.id==="gdFmt"){BORRADOR.fmt=t.value;EDITA="fmt"}
+    else if(t.id==="gdMandaCama")CAMA_M=t.value.slice(0,14)
     else if(t.hasAttribute&&t.hasAttribute("data-gd-vit")&&C.m){var z=sesion(),val=t.value.trim(),k=t.getAttribute("data-gd-vit");
       if(val)z.v[k]=val;else delete z.v[k];guarda()}
   });
@@ -570,7 +661,7 @@ function ruta(){
   if(!HUB)return;
   var h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}
   if(!/^guardia(~|$)/.test(h)){
-    if(!HUB.caja.hidden){HUB.caja.hidden=true;document.documentElement.style.overflow="";document.title=TITULO;
+    if(!HUB.caja.hidden){quitaEq(HUB);HUB.caja.hidden=true;document.documentElement.style.overflow="";document.title=TITULO;
       if(HUB.prev&&HUB.prev.focus)HUB.prev.focus({preventScroll:true})}
     return}
   if(HUB.caja.hidden){HUB.prev=document.activeElement;HUB.caja.hidden=false;document.documentElement.style.overflow="hidden"}

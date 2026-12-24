@@ -4106,3 +4106,124 @@ Revisa dosis, vía y alergias antes de firmar.	Check dose, route and allergies b
 Agregar a la nota	Add to note
 Apoyo para la guardia. No sustituye el juicio clínico: confirma cada dosis con tu residente o médico adscrito. † Complemento de fuentes públicas (diciembre 2026), no de tus apuntes.	On-call support. It does not replace clinical judgment: confirm every dose with your resident or attending. † Added from public sources (December 2026), not from your notes.
 Campos: {fecha} {motivo} {paciente} {vitales} {antecedentes} {padecimiento} {exploracion} {resultados} {diagnostico} {plan}. Un renglón cuyos campos están vacíos se omite.	Fields: {fecha} {motivo} {paciente} {vitales} {antecedentes} {padecimiento} {exploracion} {resultados} {diagnostico} {plan}. A line whose fields are empty is skipped.
+Pendientes del equipo	Team to-dos
+Una lista para toda tu guardia	One list for your whole shift
+Una lista para todos los de la guardia. Se abre con un link, sin cuenta.	One list for everyone on shift. Opens with a link, no account needed.
+Tu nombre o apodo	Your name or nickname
+Por ejemplo: Ana	For example: Ana
+Nombre de la guardia	Shift name
+Empezar guardia	Start shift
+Ya tengo un link	I already have a link
+Pega el link o el mensaje	Paste the link or message
+Unirme	Join
+Entrar a la guardia	Join the shift
+Entrando a la guardia…	Joining the shift…
+Entrando…	Joining…
+Guardando…	Saving…
+Al día · hace {0} min	Up to date · {0} min ago
+Sin conexión, se guarda aquí	No connection, saved here
+Se llenó el límite gratis del mes: sigue en este aparato, comparte la lista por WhatsApp	The free monthly limit is full: it stays on this device, share the list on WhatsApp
+No está en el servidor	Not on the server
+Aquí no se puede sincronizar. Ábrela en el navegador.	Sync is not available here. Open it in the browser.
+Abrir en el navegador	Open in browser
+Invitar	Invite
+Invitar al equipo	Invite the team
+Quien tenga el link puede ver y cambiar la lista. Compártelo solo con tu equipo.	Anyone with the link can view and change the list. Share it only with your team.
+Copiar link	Copy link
+Link copiado.	Link copied.
+Link	Link
+Compartir por WhatsApp	Share on WhatsApp
+Compartir	Share
+Código QR para entrar a la guardia	QR code to join the shift
+No se pudo dibujar el código. Usa el link.	Could not draw the code. Use the link.
+Usa solo el número de cama. No escribas nombres ni expedientes.	Use only the bed number. Do not write names or record numbers.
+Todos ({0})	All ({0})
+Míos ({0})	Mine ({0})
+Libres ({0})	Free ({0})
+Míos	Mine
+Libres	Free
+Qué hay que hacer	What needs doing
+Ej. BH de control	E.g. CBC check
+Hora y prioridad	Time and priority
+Prioridad	Priority
+URGENTE	URGENT
+Sin asignar	Unassigned
+Escribe qué hay que hacer.	Write what needs doing.
+Hecho. ¿Resultado?	Done. Result?
+Resultado (opcional)	Result (optional)
+Ej. Hb 9.1	E.g. Hb 9.1
+La tomo	I'll take it
+Mía	Mine
+Tomarla yo	Take it myself
+Dejarla libre	Leave it free
+Atrasado	Overdue
+Libre	Free
+Tú	You
+Alguien	Someone
+Hecha por	Done by
+Pendiente:	To do:
+Hecho:	Done:
+Hechos ({0})	Done ({0})
+Marcar hecha:	Mark done:
+Desmarcar:	Unmark:
+Resultado:	Result:
+Qué vigilar	What to watch
+Ej. estable, sin fiebre	E.g. stable, no fever
+Ej. diuresis, Hb	E.g. urine output, Hb
+Estable	Stable
+Vigilar	Watch
+Grave	Serious
+Sin cama	No bed
+Cama	Bed
+Número de cama	Bed number
+Agregar cama	Add bed
+Escribe el número de cama.	Write the bed number.
+Esa cama ya está en la lista.	That bed is already on the list.
+Personas	People
+Cambiar mi nombre	Change my name
+Mi nombre	My name
+Guardar nombre	Save name
+Nombre guardado.	Name saved.
+Escribe tu nombre o apodo.	Write your name or nickname.
+Escribe el nombre de la guardia.	Write the shift name.
+Copiar entrega	Copy handover
+Entrega copiada.	Handover copied.
+Ver texto	View text
+Copiar lista para WhatsApp	Copy list for WhatsApp
+Lista copiada.	List copied.
+No se pudo copiar. Selecciona el texto en «Ver texto».	Could not copy. Select the text in «View text».
+Terminar guardia	End shift
+Terminar guardia borra la lista en todos los aparatos.	Ending the shift deletes the list on all devices.
+Toca otra vez: se borra para todos	Tap again: deleted for everyone
+Terminaste la guardia. Se borró en todos los aparatos.	You ended the shift. It was deleted on all devices.
+Salir de esta guardia	Leave this shift
+Salir de esta guardia solo la quita de este aparato. La lista sigue para el equipo.	Leaving only removes it from this device. The list stays for the team.
+Toca otra vez para salir	Tap again to leave
+Saliste de la guardia en este aparato. La lista sigue para el equipo.	You left the shift on this device. The list stays for the team.
+Esta guardia ya terminó. La lista se borró de este aparato.	This shift has ended. The list was deleted from this device.
+Esa guardia ya no está en el servidor. Se borró de este aparato.	That shift is no longer on the server. It was deleted from this device.
+No encontré esa guardia. Revisa el link.	I could not find that shift. Check the link.
+No encontré el link. Pega el link completo de la guardia.	I could not find the link. Paste the full shift link.
+Todavía no hay pendientes. Agrega el primero arriba.	No to-dos yet. Add the first one above.
+No tienes pendientes.	You have no to-dos.
+No hay pendientes libres.	No free to-dos.
+No quedan pendientes.	No to-dos left.
+Hechos	Done
+Secciones	Sections
+Mandar a pendientes	Send to to-dos
+Mandar {0} a pendientes	Send {0} to to-dos
+Compartir pendientes con mi equipo	Share to-dos with my team
+Para mandarlos, primero comparte la lista con tu equipo.	To send them, first share the list with your team.
+No se pudo mandar. Comparte primero la lista con tu equipo.	Could not send. Share the list with your team first.
+{0} pendiente enviado a la cama {1}.	{0} to-do sent to bed {1}.
+{0} pendientes enviados a la cama {1}.	{0} to-dos sent to bed {1}.
+{0} pendiente enviado.	{0} to-do sent.
+{0} pendientes enviados.	{0} to-dos sent.
+{0} pendiente · {1} mío · {2} urgente	{0} to-do · {1} mine · {2} urgent
+{0} pendiente · {1} mío · {2} urgentes	{0} to-do · {1} mine · {2} urgent
+{0} pendiente · {1} míos · {2} urgente	{0} to-do · {1} mine · {2} urgent
+{0} pendiente · {1} míos · {2} urgentes	{0} to-do · {1} mine · {2} urgent
+{0} pendientes · {1} mío · {2} urgente	{0} to-dos · {1} mine · {2} urgent
+{0} pendientes · {1} mío · {2} urgentes	{0} to-dos · {1} mine · {2} urgent
+{0} pendientes · {1} míos · {2} urgente	{0} to-dos · {1} mine · {2} urgent
+{0} pendientes · {1} míos · {2} urgentes	{0} to-dos · {1} mine · {2} urgent

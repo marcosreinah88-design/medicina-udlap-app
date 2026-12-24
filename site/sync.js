@@ -12,7 +12,7 @@
      DESC_OLD es la copia vieja sin cifrar: si aparece, se junta con lo de este aparato y se borra. */
   const DESC="Medicina UDLAP · sincronización cifrada (no borrar)",DESC_OLD="Medicina UDLAP · sincronización (no borrar)";
   const GID=P+"gist2",BASE=P+"base2",BID=P+"bid",LCHK=P+"lchk";
-  const SKIP=new Set(["carrera-theme","carrera-banco-casos-sim"]);
+  const SKIP=new Set(["carrera-theme","carrera-banco-casos-sim","guardia-equipo"]);
   const GD=window.Guardado||null;/* guardado.js: IndexedDB */
   const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{if(GD)return GD.crudo(k,v);try{localStorage.setItem(k,v);return true}catch(e){return false}},del=k=>{try{localStorage.removeItem(k)}catch(e){}};
   /* sin espacio: lo que no se pudo guardar NO puede quedar en la base, o la siguiente mezcla lo tomaría como «borrado aquí» y lo borraría en los dos aparatos */

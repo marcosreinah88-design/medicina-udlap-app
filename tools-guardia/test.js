@@ -18,6 +18,8 @@ const ventana = {
   document: { title: "", readyState: "loading", addEventListener: nada },
   addEventListener: nada, location: { hash: "" },
   sessionStorage: { getItem: () => null, setItem: nada },
+  /* la lista de equipo (antepuesta al armar) usa estas funciones al cargar */
+  TextEncoder, TextDecoder, btoa, atob, crypto: require("crypto").webcrypto,
 };
 ventana.window = ventana;
 vm.runInNewContext(codigo, ventana);
@@ -224,7 +226,9 @@ for (const f of ["index.html", "app.html"]) {
   const sinComentarios = codigo.replace(/\/\*[\s\S]*?\*\//g, "");
   const usosLocal = [...sinComentarios.matchAll(/localStorage\.\w+\(\s*([A-Za-z_]\w*)/g)].map((x) => x[1]);
   const menciones = (sinComentarios.match(/localStorage/g) || []).length;
-  revisar("localStorage: solo se usa la llave de mis notas", usosLocal.length > 0 && usosLocal.length === menciones && usosLocal.every((u) => u === "CLAVE_MIAS"));
+  /* la lista del equipo usa su propia llave («guardia-equipo», fuera de la sincronía y del respaldo) */
+  const llaveEquipo = /CLAVE="guardia-equipo"/.test(codigo);
+  revisar("localStorage: solo mis notas y la llave del equipo", usosLocal.length > 0 && usosLocal.length === menciones && usosLocal.every((u) => u === "CLAVE_MIAS" || (u === "CLAVE" && llaveEquipo)));
   revisar("localStorage: la llave es «carrera-guardia-mias»", /CLAVE_MIAS="carrera-guardia-mias"/.test(codigo));
   const usosSesion = [...sinComentarios.matchAll(/sessionStorage\.\w+\(\s*([A-Za-z_]\w*)/g)].map((x) => x[1]);
   revisar("sessionStorage: solo sesión y grupo", usosSesion.length > 0 && usosSesion.every((u) => u === "CLAVE" || u === "CLAVE_GRUPO"));
@@ -232,7 +236,34 @@ for (const f of ["index.html", "app.html"]) {
 }
 revisar("sin alert ni confirm", !/\b(alert|confirm)\s*\(/.test(codigo));
 revisar("sin eval", !/\beval\s*\(/.test(codigo));
-revisar("sin dependencias externas", !/https?:\/\//.test(codigo.replace(/https:\/\/[^"\\]*/g, "")) && !/<script\s+src=/.test(codigo));
+revisar("sin dependencias externas", !/https?:\/\//.test(codigo.replace(/https:\/\/[^"\\]*/g, "").replace(/http:\/\/www\.w3\.org\/2000\/svg/g, "")) && !/<script\s+src=/.test(codigo));
+
+// ---- pendientes del equipo (tools-guardia/equipo): ruta, tarjeta, mandar, privacidad, CSP y bundle de la web
+{
+  const EQ = path.join(__dirname, "equipo");
+  const leeEq = (f) => fs.readFileSync(path.join(EQ, f), "utf8");
+  revisar("equipo: ruta #guardia~equipo monta la pantalla", /p\[0\]==="equipo"/.test(codigo) && /function equipo\(C,tab\)/.test(codigo) && /GuardiaEquipo\.monta\(/.test(codigo));
+  revisar("equipo: título «Pendientes del equipo · Modo guardia»", codigo.includes("Pendientes del equipo · Modo guardia"));
+  revisar("equipo: quita() al cambiar de ruta y al cerrar el hub", (codigo.match(/quitaEq\(/g) || []).length >= 4);
+  revisar("equipo: tarjeta de inicio con resumen o texto fijo", /gd-eqc/.test(codigo) && codigo.includes("Una lista para toda tu guardia"));
+  revisar("equipo: sección Mandar a pendientes con GuardiaEquipo.mandar", codigo.includes("Mandar a pendientes") && /GuardiaEquipo\.mandar\(/.test(codigo));
+  revisar("equipo: red solo en github.io, localhost o 127.0.0.1", /github/.test(codigo) && /127\.0\.0\.1/.test(codigo) && /protocol!=="app:"/.test(codigo));
+  revisar("equipo: la cama de Mandar no va a sessionStorage ni a localStorage", !/CAMA_M[^;]*(sessionStorage|localStorage)/.test(codigo));
+  const webJs = path.join(EQ, "web", "equipo.js");
+  const web = fs.existsSync(webJs) ? fs.readFileSync(webJs, "utf8") : "";
+  ["qr.min.js", "datos.src.js", "pantallas.src.js"].forEach((f) => {
+    revisar(`bundle: site/guardia.js lleva ${f} actual`, codigo.includes(leeEq(f)));
+    revisar(`bundle: web/equipo.js lleva ${f} actual`, web.includes(leeEq(f)));
+  });
+  revisar("bundle: web/equipo.js inserta el CSS de la guardia y de equipo", web.includes('s.id="geCss"') && web.includes("ge-cama-b"));
+  revisar("bundle: el CSS de equipo está en site/guardia.js", codigo.includes("ge-cama-b"));
+  const sync = leerSi("sync.js"), resp = leerSi("respaldo.js");
+  revisar("sync: guardia-equipo en SKIP (no viaja ni se borra)", /SKIP=new Set\(\[[^\]]*"guardia-equipo"/.test(sync));
+  revisar("respaldo: guardia-equipo fuera de exportar e importar", /SECRET=.*\|guardia-equipo\$\)/.test(resp));
+  ["index.html", "app.html"].forEach((f) => {
+    revisar(`CSP de ${f} permite https://guardia-equipo.vercel.app`, /connect-src[^;]*https:\/\/guardia-equipo\.vercel\.app/.test(leerSi(f)));
+  });
+}
 
 console.log(`${total - fallas}/${total} pruebas bien: ${motivos.length} motivos, ${Object.keys(fuentes).length} fuentes`);
 process.exit(fallas ? 1 : 0);

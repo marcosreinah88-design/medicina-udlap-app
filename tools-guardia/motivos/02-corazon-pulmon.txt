@@ -1,4 +1,5 @@
 @m torax | Dolor en el pecho | dolor torácico, infarto, angina, precordial, disección, pericarditis
+@g adulto | Corazón y pulmón
 @f aha-sca-2025, msd-dolor-toracico, msd-sca-farmacos, esc-aorta-2024, ficha-enoxaparina, ficha-morfina, pmc-nitratos, nom-004
 @a car-dolor, car-tep
 @c heart, timi-sest, killip, wells-tep, perc
@@ -50,6 +51,7 @@ N2 Dolor torácico en estudio, HEART de ___ puntos, a descartar ___.
 N3 Monitor, ECG y troponinas seriadas, tratamiento según resultado. Interconsulta a Cardiología: ___.
 
 @m disnea | Falta de aire | disnea, asma, EPOC, neumonía, edema pulmonar, insuficiencia cardiaca, embolia, ahogo
+@g adulto | Corazón y pulmón
 @f msd-disnea, msd-crisis-asma, gina-2026, msd-exac-epoc, bts-oxigeno, ficha-furosemida, aafp-nac-2020, ficha-enoxaparina, nom-004
 @a neu-asma, neu-nac, car-tep, inf-sepsis
 @c curb-65, wells-tep, perc, pafi
@@ -102,6 +104,7 @@ N2 Insuficiencia respiratoria ___ (sí/no) por probable ___.
 N3 Oxígeno con meta de ___ %, monitor, tratamiento según causa y revaloración en ___ min. Interconsulta: ___.
 
 @m presion | Presión muy alta | hipertensión, crisis hipertensiva, emergencia hipertensiva, urgencia hipertensiva, TA alta
+@g adulto | Corazón y pulmón
 @f pronam-has, aha-has-2025, aafp-ha-aguda-2026, aafp-ha-grave-2026, msd-emergencia-ha, ficha-labetalol, ficha-nicardipino, ficha-nitroprusiato, esc-aorta-2024, nom-004
 @a car-crisis, gin-hta, nrl-evc
 @c pam

@@ -1,0 +1,317 @@
+@m intoxicacion | Intoxicación o sobredosis | intoxicación, sobredosis, pastillas, paracetamol, opioides, organofosforados, insecticida, tricíclicos, cáustico, toxíndrome
+@g adulto | Intoxicaciones y salud mental
+@f aha-antidotos-2025, aha-intox-2023, msd-paracetamol, msf-carbon, sp-organofosforados, pmc-metanol, ficha-naloxona, nom-004
+@a nrl-ee
+@c glasgow, qtc, brecha-anionica
+! Respira menos de 12 veces por minuto y pupilas chicas | Opioide: ventilar con bolsa y naloxona.
+! Saliva, sudor, diarrea, pupilas chicas y pulso lento | Organofosforado: quitar ropa, lavar, protegerse y atropina.
+! QRS ancho o arritmia | Tricíclico u otro bloqueador de sodio: bicarbonato IV.
+! Tragó un cáustico, gasolina o solvente | No provocar vómito, no lavar ni dar carbón. Endoscopia si es cáustico.
+! Tomó paracetamol, aunque se vea bien | Nivel a las 4 h. Si la dosis fue tóxica o no se sabe la hora, iniciar N-acetilcisteína sin esperar el nivel. El daño al hígado tarda más de un día.
+! Convulsión | Benzodiacepina y glucosa capilar. No fenitoína en intoxicaciones.
+! Fue intencional | No dejarlo solo y valorar riesgo de suicidio.
+? ¿Se sabe qué tomó? | sustancia identificada
+? ¿Fue hace menos de 1 hora? | ingesta hace menos de 1 h
+? ¿Fue a propósito? | ingesta intencional
+? ¿Tomó paracetamol o algo para la gripa? | ingesta de paracetamol
+? ¿Mezcló con alcohol u otras drogas? | consumo de alcohol u otras drogas
+? ¿Vomitó? | vómito
+? ¿Trabaja o estuvo con insecticidas? | exposición a plaguicidas
+? ¿Alguien más está igual en su casa? | otras personas afectadas
+? ¿Toma medicamentos diarios? | medicación habitual
+? ¿Está embarazada? | embarazo
+E Pupilas chicas | miosis
+E Pupilas grandes | midriasis
+E Piel seca, roja y caliente | piel seca y caliente
+E Sudor y saliva en exceso | diaforesis y sialorrea
+E Rigidez, temblor o sacudidas | rigidez, temblor o mioclonías
+E Quemaduras en la boca | quemaduras en la boca
+E Olor a solvente, ajo o alcohol | aliento con olor característico
+P Glucosa capilar | A todos, de inmediato.
+P ECG | QRS y QTc. Repetir a las horas.
+P Nivel de paracetamol | A toda intoxicación intencional, a las 4 h o más.
+P Gasometría, electrolitos y brecha aniónica | Metanol, salicilatos o choque.
+P Creatinina, transaminasas e INR | Base antes de que aparezca el daño.
+P Prueba de embarazo | A toda mujer en edad fértil.
+S Paracetamol | Nivel según el nomograma de Rumack-Matthew.
+S Opioide | Responde a naloxona.
+S Organofosforado | Clínica; colinesterasa si hay.
+S Metanol o etilenglicol | Brecha aniónica y osmolar altas, visión borrosa: Nefrología y Toxicología.
+S Salicilatos | Zumbido, respiración rápida y nivel en sangre.
+D Naloxona | Opioide con respiración deprimida | 0.4-2 mg IV; repetir cada 2-3 min | La meta es que respire, no que despierte. Dura menos que el opioide: vigilar.
+D N-acetilcisteína | Paracetamol en dosis tóxica o nivel alto | 150 mg/kg IV en 60 min; luego 50 mg/kg en 4 h y 100 mg/kg en 16 h | Ideal en las primeras 8 h, pero sirve después. Vigilar ronchas y broncoespasmo.
+C 150 | 150 | 0 | mg | Primera dosis, en 60 min
+D Carbón activado | En la primera hora, despierto y con vía aérea segura | 50 g VO, una dosis | No dar con cáusticos, hidrocarburos, alcohol, litio, hierro ni somnolencia.
+D Atropina | Organofosforado con secreciones o broncoespasmo | 1-2 mg IV; duplicar la dosis cada 5 min hasta secar los pulmones | Sin máximo fijo: la meta es pulmones limpios, FC de 80 o más y buena presión. Las pupilas no guían. Con fiebre, delirio o taquicardia marcada, bajar la dosis.
+D Pralidoxima | Organofosforado, junto con atropina | 2 g IV en 15-30 min | Nunca en bolo ni antes de la atropina.
+D Fomepizol | Metanol o etilenglicol | 15 mg/kg IV de carga; luego 10 mg/kg cada 12 h | Si no hay, etanol con Toxicología. Hemodiálisis con visión alterada, acidosis grave, falla renal o metanol de 50 mg/dL o más.
+C 15 | 15 | 0 | mg | Dosis de carga
+D Bicarbonato de sodio | QRS ancho por tricíclico u otro bloqueador de sodio | 50-150 mEq IV en bolo | Vigilar pH, sodio y potasio. Repetir según el QRS.
+N1 Ingiere o se expone a ___ (cantidad ___, presentación ___) a las ___ h, de forma ___ (intencional o accidental). Síntomas: ___. Vómito: ___.
+N2 Intoxicación por ___, con toxíndrome ___ y gravedad ___.
+N3 Centro de toxicología avisado a las ___ h. Antídoto: ___. Nivel a las ___ h. Vigilancia por ___ h. Psiquiatría si fue intencional: ___.
+
+@m alcohol | Alcohol: intoxicación o abstinencia | alcohol, borracho, ebrio, abstinencia, delirium tremens, temblor, cruda, metanol, Wernicke
+@g adulto | Intoxicaciones y salud mental
+@f msd-alcohol, msd-wernicke, pmc-metanol, nom-004
+@a nrl-ee
+@c cage, audit-c, glasgow
+! No despierta o Glasgow de 8 o menos | Proteger la vía aérea. No atribuirlo solo al alcohol: glucosa y tomografía.
+! Golpe en la cabeza, por leve que sea | Tomografía: el alcohol esconde un hematoma subdural.
+! Temblor, sudor, fiebre, alucinaciones y confusión | Delirium tremens: Terapia Intensiva y benzodiacepina IV.
+! Convulsión 6 a 48 h después de dejar de tomar | Abstinencia grave: benzodiacepina. Descartar otra causa si es la primera.
+! Visión borrosa o respiración rápida tras alcohol adulterado | Metanol: gasometría, Nefrología y Toxicología ya.
+! Confusión, marcha inestable o movimientos raros de los ojos | Wernicke: tiamina IV en dosis alta.
+? ¿Toma todos los días? | consumo diario de alcohol
+? ¿Dejó de tomar o bajó mucho en los últimos 3 días? | suspensión o reducción reciente del alcohol
+? ¿Ha tenido convulsiones o delirium por dejar de tomar? | abstinencia grave previa
+? ¿Temblor o sudor? | temblor o diaforesis
+? ¿Ve, oye o siente cosas que no están? | alucinaciones
+? ¿Se cayó o se golpeó? | caída o trauma
+? ¿Tomó alcohol adulterado o de dudosa procedencia? | consumo de alcohol adulterado
+? ¿Mezcló con pastillas u otras drogas? | consumo de otras sustancias
+? ¿Vomitó sangre? | hematemesis
+? ¿Come poco? | desnutrición o mala alimentación
+E Temblor con los brazos estirados | temblor
+E Confusión o desorientación | confusión o desorientación
+E Movimientos anormales de los ojos | nistagmo u oftalmoplejía
+E Marcha inestable | ataxia
+E Golpes o heridas en la cabeza | lesiones en la cabeza
+E Datos de hígado crónico | datos de hepatopatía crónica
+P Glucosa capilar | De inmediato.
+P Electrolitos, magnesio y fósforo | Suelen estar bajos.
+P Gasometría con brecha aniónica | Metanol o cetoacidosis alcohólica.
+P Biometría, transaminasas, INR y lipasa | Hígado, sangrado y páncreas.
+P Tomografía de cráneo | Con golpe, déficit o si no mejora en horas.
+S Abstinencia | Escala CIWA-Ar y hora del último trago.
+S Hematoma subdural | Tomografía de cráneo.
+S Encefalopatía hepática | Asterixis e hígado crónico.
+S Infección | Neumonía, meningitis o peritonitis: buscar foco.
+D Tiamina | Todo consumo crónico | 100 mg IV; con sospecha de Wernicke, 500 mg IV en 30 min cada 8 h | Antes o junto con la glucosa, sin retrasarla.
+D Fomepizol | Metanol por alcohol adulterado | 15 mg/kg IV de carga; luego 10 mg/kg cada 12 h | Si no hay, etanol con Toxicología. Hemodiálisis con visión alterada o acidosis grave: no esperar el nivel.
+C 15 | 15 | 0 | mg | Dosis de carga
+D Diazepam | Abstinencia | 5-10 mg VO o IV cada hora hasta que ceda. En delirium tremens, cada 10 min hasta que esté tranquilo pero despierte al hablarle | Vigilar respiración con oxímetro. Si no cede, Terapia Intensiva. Con daño hepático o edad avanzada, mejor lorazepam.
+D Lorazepam | Abstinencia con daño hepático | 1-2 mg VO o IV cada hora | Vigilar respiración. No mezclar con otros sedantes.
+D Dextrosa al 50 % | Glucosa menor de 60 mg/dL | 50 mL IV (25 g) | Con tiamina. Repetir la glucosa a los 15 min.
+D Evitar haloperidol de inicio | Agitación por abstinencia | Primero la benzodiacepina | Baja el umbral de convulsión y alarga el QT.
+N1 Consumo de ___ al día por ___ años; último trago hace ___ h. Presenta ___ desde hace ___. Abstinencia grave previa: ___. Golpe en la cabeza: ___.
+N2 ___ (intoxicación aguda, abstinencia leve, moderada o grave, o delirium tremens), CIWA-Ar de ___ puntos.
+N3 Tiamina, benzodiacepina según síntomas cada ___ h, corregir magnesio y potasio, vigilancia de ___. Interconsulta: ___. Referir a tratamiento de adicciones.
+
+@m picadura | Alacrán, araña o serpiente | alacrán, escorpión, araña, viuda negra, violinista, serpiente, víbora, cascabel, nauyaca, faboterápico, picadura
+@g adulto | Intoxicaciones y salud mental
+@f gpc-alacran, ver-latrodectismo, citver-crotalus-2026, citver-bothrops-2026, cdc-tetanos, ficha-paracetamol, nom-004
+! Dificultad para respirar, saliva abundante o movimientos raros de ojos o lengua tras alacrán | Grave: faboterápico IV ya y cuidar la vía aérea.
+! Menor de 5 años, mayor de 65 o embarazada con piquete de alacrán | Riesgo alto: faboterápico temprano y referir.
+! Mordida de serpiente con hinchazón que avanza, sangrado o ampollas | Faboterápico IV, marcar el borde con la hora y pedir coagulación.
+! Párpados caídos, visión doble o debilidad tras serpiente | Coralillo o cascabel neurotóxica: vigilar la respiración y pedir faboterápico específico.
+! Dolor y calambres en abdomen o espalda con presión alta | Viuda negra: parece abdomen agudo.
+! Ronchas, silbido o presión baja al pasar el faboterápico | Detener la infusión y adrenalina IM.
+? ¿Vio o trajo al animal? | identificación del animal
+? ¿Fue hace menos de 6 horas? | evento de menos de 6 h
+? ¿Hormigueo o dolor en el sitio? | dolor o parestesias locales
+? ¿Siente algo atorado en la garganta o mucha saliva? | sensación de cuerpo extraño en la garganta o sialorrea
+? ¿Calambres o rigidez en abdomen o espalda? | espasmos musculares
+? ¿Se está hinchando? | edema progresivo
+? ¿Sangra por encías, nariz u orina? | sangrado
+? ¿Le pusieron torniquete, hielo o le cortaron? | manejo previo con torniquete, hielo o incisión
+? ¿Le han puesto faboterápico antes? | uso previo de faboterápico
+? ¿Es alérgico a algo? | alergias
+E Colmillos o punto de entrada | huella de mordedura o picadura
+E Hinchazón con borde que avanza | edema progresivo
+E Ampollas, moretón o piel negra | flictenas, equimosis o necrosis
+E Movimientos anormales de los ojos | nistagmo
+E Fasciculaciones o agitación | fasciculaciones o agitación
+E Abdomen rígido | rigidez abdominal
+E Párpados caídos | ptosis
+P Biometría y plaquetas | Serpiente: repetir a las 6 h.
+P Tiempos de coagulación y fibrinógeno | Serpiente: pueden alterarse sin sangrado visible.
+P CPK, creatinina y examen de orina | Daño muscular y renal.
+P ECG | Alacrán grave o viuda negra.
+P Medir el contorno del miembro | Cada hora, con la hora anotada.
+S Alacrán | Clínica: leve, moderado o grave.
+S Vipérido (cascabel o nauyaca) | Edema, sangrado y coagulación alterada.
+S Viuda negra | Dolor muscular sin lesión en la piel.
+S Araña violinista | Lesión que se oscurece en días; el diagnóstico es clínico.
+D Faboterápico antialacrán | Alacrán | GPC 2008: leve, observar (1 frasco si es de alto riesgo); moderado, 2 frascos IV; grave, 2 frascos (3 si es de alto riesgo) | Puebla y Veracruz usan otros números de frascos: seguir el protocolo del hospital. Revalorar a los 40-60 min.
+D Faboterápico antiviperino | Cascabel | Grado I: 3-5 frascos; II: 6-10; III: 10-15; IV: 15-20. Diluir en solución salina | Iniciar lento 30 min por riesgo de anafilaxia. En niños se da más, no menos. Para nauyaca, ver su guía.
+D Faboterápico antiarácnido | Viuda negra | Leve 1 frasco, moderado 2, grave 3; IV en 20 mL de salina en 2 min | Tener adrenalina lista. Si no cede, repetir cada hora.
+D Paracetamol | Dolor | 1 g IV o VO cada 6 h. Máximo 4 g al día | Con daño hepático, máximo 3 g. En serpiente no dar antiinflamatorios: aumentan el sangrado.
+D Lo que no se hace | Mordida de serpiente | Sin torniquete, cortes, succión ni hielo | Quitar anillos, inmovilizar y mantener a la altura del corazón, sin elevar.
+D Adrenalina IM | Reacción al faboterápico | 0.01 mg/kg de 1 mg/mL en el muslo. Máximo 0.5 mg; repetir cada 5-15 min | Detener la infusión y reiniciar lento cuando esté estable.
+C 0.01 | 0.01 | 0.5 | mg
+N1 Picadura o mordedura por ___ en ___ a las ___ h. Síntomas: ___. Manejo previo: ___. Contorno del miembro ___ cm a las ___ h.
+N2 Intoxicación por ___, grado ___.
+N3 Faboterápico ___ frascos a las ___ h, repetir a las ___ h según evolución. Laboratorios cada ___ h. Tétanos: ___. Notificar a Epidemiología.
+
+@m agitacion | Paciente agitado o agresivo | agitado, agresivo, psicosis, delirium, sujeción, contención, haloperidol, manía, confusión
+@g adulto | Intoxicaciones y salud mental
+@f unm-agitacion, msd-delirium, msd-antipsicoticos, nom-004
+@c qtc, glasgow
+! Agitación con glucosa baja, hipoxia o fiebre | Es delirium hasta demostrar lo contrario: tratar la causa.
+! Rigidez, fiebre y sudor | Síndrome neuroléptico, serotoninérgico o cocaína: enfriar, benzodiacepina y Terapia Intensiva.
+! Amenaza con un objeto o hay riesgo para otros | Salir, pedir seguridad y no quedarse solo con el paciente.
+! Golpe en la cabeza o déficit neurológico | Tomografía antes de atribuirlo a la mente.
+! Necesita sujeción | Boca arriba, nunca boca abajo; revisar cada 15 min y retirar pronto.
+! Mayor de 40 años sin antecedente psiquiátrico | Buscar causa médica.
+? ¿Empezó en horas o días? | inicio agudo
+? ¿Tiene diagnóstico psiquiátrico? | antecedente psiquiátrico
+? ¿Dejó su medicamento? | abandono de tratamiento
+? ¿Tomó alcohol o drogas? | consumo de alcohol o drogas
+? ¿Dejó de tomar alcohol en estos días? | suspensión reciente de alcohol
+? ¿Oye o ve cosas que otros no? | alucinaciones
+? ¿Siente que lo persiguen? | ideas de persecución
+? ¿Ha pensado en hacerse daño o dañar a alguien? | ideas de daño a sí mismo o a otros
+? ¿Fiebre o infección reciente? | fiebre o infección reciente
+? ¿Se golpeó la cabeza? | trauma craneal
+E Desorientación o atención que fluctúa | desorientación o fluctuación de la atención
+E Fiebre | fiebre
+E Pupilas grandes o piel seca | midriasis o piel seca
+E Rigidez o clonus | rigidez o clonus
+E Lesiones o golpes | lesiones traumáticas
+E Aliento alcohólico | aliento alcohólico
+P Glucosa capilar y SatO2 | En cuanto se pueda tocar.
+P Signos vitales con temperatura | Fiebre cambia todo el plan.
+P ECG | QTc antes o justo después del antipsicótico.
+P Electrolitos, creatinina, biometría y orina | Causa médica e infección.
+P Tomografía de cráneo | Golpe, déficit, anticoagulante o causa no clara.
+S Delirium | Atención alterada y fluctuante; buscar infección, fármacos y retención de orina.
+S Intoxicación o abstinencia | Historia y toxíndrome.
+S Psicosis o manía | Orientado, con antecedente: Psiquiatría.
+S Dolor o necesidad no atendida | Preguntar antes de sedar.
+D Hablarle primero | Todos | Una sola persona, voz baja, dos salidas libres, ofrecer agua y opciones | Muchos se calman sin fármaco. Ofrecer la vía oral antes que la inyección.
+D Haloperidol | Psicosis o agitación grave | 5 mg IM. Máximo 10 mg | No dar con QTc de 500 ms o más, Parkinson o abstinencia de alcohol. En ancianos, dosis mucho menor.
+D Olanzapina | Alternativa a haloperidol | 10 mg IM. Máximo 30 mg al día | No juntar con benzodiacepina inyectada: riesgo de paro respiratorio.
+D Midazolam | Cocaína, abstinencia o causa desconocida | 5-10 mg IM | Vigilar respiración con oxímetro. Evitar con alcohol u opioides encima.
+N1 Inicia hace ___ con ___. Antecedente psiquiátrico: ___. Consumo: ___. Lo trae ___. Intentos de calmarlo: ___.
+N2 Agitación psicomotriz por ___ (causa médica, sustancias o psiquiátrica). Orientación: ___.
+N3 Fármaco ___ a las ___ h. Sujeción de ___ a ___ h, motivo ___ y revisión cada 15 min. Estudios: ___. Interconsulta a Psiquiatría: ___.
+
+@m suicidio | Ideas o intento de suicidio | suicidio, intento, autolesión, depresión, ideas de muerte, crisis emocional, línea de la vida
+@g adulto | Intoxicaciones y salud mental
+@f gob-linea-vida, msd-depresion, msd-paracetamol, msf-carbon, nom-004
+@c phq-9, glasgow
+! Llega tras un intento | Primero lo médico: vía aérea, glucosa, ECG y nivel de paracetamol.
+! Tiene un plan, los medios y fecha | Riesgo inminente: no dejarlo solo y Psiquiatría ahora.
+! Quiere irse | Hablar con calma, avisar al adscrito y a su familia. No firma alta voluntaria sin valoración.
+! Oye voces que le ordenan hacerse daño | Psicosis: hospitalizar.
+! Agitación, no duerme o acaba de salir de un hospital psiquiátrico | Aumenta el riesgo en los próximos días.
+! Es menor de edad o hay violencia en casa | Trabajo Social y no regresar a un lugar inseguro.
+? ¿Ha pensado que sería mejor no estar vivo? | ideas de muerte
+? ¿Ha pensado en quitarse la vida? | ideación suicida
+? ¿Ha pensado cómo lo haría? | plan suicida
+? ¿Tiene a la mano con qué hacerlo? | acceso a medios
+? ¿Lo ha intentado antes? | intentos previos
+? ¿Tomó o se hizo algo hoy? | autolesión o ingesta reciente
+? ¿Toma alcohol o drogas? | consumo de alcohol o drogas
+? ¿Tiene depresión u otro diagnóstico? | diagnóstico psiquiátrico
+? ¿Pasó algo fuerte en estos días? | pérdida o crisis reciente
+? ¿Hay alguien que lo acompañe y con quien cuente? | red de apoyo
+E Heridas recientes o cicatrices | autolesiones recientes o cicatrices
+E Datos de intoxicación | datos de intoxicación
+E Agitación o inquietud | agitación o inquietud
+E Desesperanza o llanto | desesperanza o llanto
+E Alucinaciones durante la entrevista | alucinaciones
+P Glucosa, signos vitales y ECG | Si pudo tomar algo.
+P Nivel de paracetamol a las 4 h o más | Aunque lo niegue: es tratable y no da síntomas al inicio.
+P Electrolitos, creatinina y transaminasas | Base si hubo ingesta.
+P Prueba de embarazo | A toda mujer en edad fértil.
+S Depresión | PHQ-9 y Psiquiatría.
+S Trastorno bipolar | Preguntar por épocas sin dormir y con mucha energía antes de dar antidepresivo.
+S Consumo de sustancias | Revalorar cuando esté sobrio: el riesgo no se quita solo.
+S Violencia | Preguntar a solas.
+D Acompañamiento y lugar seguro | Todos, desde que llega | Alguien siempre con el paciente, sin cinturones, medicamentos ni objetos con filo cerca | Preguntar por suicidio no lo provoca. Hablar a solas, sin juzgar y sin prometer secreto.
+D Plan de seguridad | Antes de cualquier alta | Escribir con el paciente: señales de aviso, qué lo calma, a quién llamar y cómo retirar los medios de casa | El alta la decide Psiquiatría o el adscrito, con familiar presente y cita en días.
+D Línea de la Vida | Paciente y familia | 800 911 2000, gratuita | Anotarla en la hoja de alta. En peligro inmediato, 911.
+D N-acetilcisteína | Si tomó paracetamol en dosis tóxica | 150 mg/kg IV en 60 min; luego 50 mg/kg en 4 h y 100 mg/kg en 16 h | Ideal en las primeras 8 h, pero sirve después.
+C 150 | 150 | 0 | mg | Primera dosis, en 60 min
+N1 Acude por ___ (ideas o intento). Método: ___, hora: ___. Plan: ___. Intentos previos: ___. Factores de riesgo: ___. Factores que lo protegen: ___.
+N2 Riesgo suicida ___ (bajo, moderado o alto) con ___. Estado médico: ___.
+N3 Acompañamiento permanente por ___. Valoración por Psiquiatría a las ___ h. Familiar informado: ___. Plan de seguridad: ___. Destino: ___.
+
+@m vertigo | Mareo o vértigo | mareo, vértigo, todo da vueltas, VPPB, neuritis vestibular, HINTS, Epley, Dix-Hallpike, Menière
+@g adulto | Neurología
+@f aafp-vertigo-2005, aafp-mareo-2023, gpc-evc, nom-004
+@a nrl-evc
+@c abcd2, nihss
+! No puede sentarse o caminar solo | Pensar en evento vascular del cerebelo: activar el código y resonancia.
+! Visión doble, voz rara, dificultad para tragar o debilidad | Evento vascular posterior hasta demostrar lo contrario.
+! Dolor de cabeza o de cuello súbito e intenso | Hemorragia o disección vertebral: angiotomografía.
+! Se desmayó, tiene palpitaciones o dolor de pecho | No es vértigo: ECG y seguir el motivo de desmayo.
+! Sordera nueva de un lado | Puede ser vascular o sordera súbita: Otorrinolaringología hoy.
+! Fiebre con dolor de oído y vértigo | Laberintitis u otitis complicada: antibiótico y Otorrinolaringología.
+? ¿Siente que todo da vueltas? | sensación de giro
+? ¿Dura menos de 1 minuto y aparece al mover la cabeza? | episodios de menos de 1 min con cambios de posición
+? ¿Es continuo desde hace horas o días? | vértigo continuo
+? ¿Náusea o vómito? | náusea o vómito
+? ¿Oye menos o tiene zumbido? | hipoacusia o acúfeno
+? ¿Visión doble, voz rara o debilidad? | diplopía, disartria o debilidad
+? ¿Dolor de cabeza o cuello nuevo? | cefalea o dolor cervical nuevo
+? ¿Tuvo gripa hace poco? | infección viral reciente
+? ¿Tiene presión alta, diabetes o arritmia? | factores de riesgo vascular
+? ¿Empezó un medicamento nuevo? | medicamento nuevo
+E Nistagmo que cambia de dirección o es vertical | nistagmo vertical o que cambia de dirección
+E Impulso cefálico normal con vértigo continuo | impulso cefálico normal
+E Desviación vertical de un ojo al taparlo | desviación ocular vertical
+E Dix-Hallpike positivo | maniobra de Dix-Hallpike positiva
+E Marcha inestable | marcha inestable
+E Falla en la prueba dedo-nariz | dismetría
+P Glucosa capilar | A todos.
+P ECG y presión acostado y de pie | Arritmia o caída de la presión.
+P Prueba HINTS | Solo sirve si el vértigo es continuo y hay nistagmo. Un dato central obliga a estudiar.
+P Resonancia con difusión | Si se sospecha causa central. La tomografía no descarta infarto del cerebelo.
+S Vértigo posicional benigno | Dix-Hallpike; no necesita imagen.
+S Neuritis vestibular | Impulso cefálico anormal y nistagmo hacia un solo lado.
+S Evento vascular posterior | Resonancia y angiotomografía.
+S Enfermedad de Menière | Crisis de horas con zumbido y audición que baja.
+D Maniobra de Epley | Vértigo posicional benigno | Una vez en urgencias; se puede repetir | Es el tratamiento. Los fármacos no lo curan.
+D Dimenhidrinato | Vértigo intenso con vómito | 25-100 mg VO, IM o IV cada 4-8 h. Máximo 400 mg al día | Usarlo pocos días: retrasa la recuperación. Da sueño; cuidado en ancianos y glaucoma.
+D Meclizina | Alternativa por boca | 12.5-50 mg VO cada 4-8 h | Igual: pocos días.
+D Metoclopramida | Vómito | 5-10 mg VO o IV lento cada 6 h | Puede dar inquietud o distonía. No dar en epilepsia ni Parkinson.
+N1 Inicia hace ___ con vértigo ___ (en episodios de ___ s o continuo), desencadenado por ___, con ___. Audición: ___.
+N2 Síndrome vertiginoso ___ (periférico o central), probable ___. HINTS: ___.
+N3 ___ (Epley, sintomáticos o resonancia). Camina solo: ___. Alta con datos de alarma o interconsulta a Neurología: ___.
+
+@m garganta | Dolor de garganta u oído | dolor de garganta, amigdalitis, faringitis, absceso periamigdalino, otitis, dolor de oído, estreptococo, mastoiditis
+@g adulto | Ojos, oído y nariz
+@f cdc-faringitis, aafp-otitis-ext-2012, ficha-cipro-dexa, ficha-paracetamol, nom-004
+@c centor
+! Babea, no puede tragar o tiene estridor | Epiglotitis o absceso: sentado, sin explorar a la fuerza, Anestesia y Otorrinolaringología.
+! No abre bien la boca, voz de papa caliente y úvula desviada | Absceso periamigdalino: drenar y antibiótico.
+! Piso de la boca duro y elevado | Angina de Ludwig: vía aérea y Cirugía ya.
+! Cuello rígido, hinchado o con dolor al moverlo | Absceso profundo de cuello: tomografía con contraste.
+! Oreja empujada hacia afuera con dolor detrás | Mastoiditis: antibiótico IV y Otorrinolaringología.
+! Diabético con dolor intenso de oído y secreción | Otitis externa maligna: tomografía y hospitalizar.
+? ¿Fiebre? | fiebre
+? ¿Tos o escurrimiento de nariz? | tos o rinorrea
+? ¿Puede tragar solo con mucho dolor? | odinofagia intensa
+? ¿No puede tragar su saliva? | incapacidad para tragar saliva
+? ¿Le cuesta abrir la boca? | trismus
+? ¿Le sale líquido del oído? | otorrea
+? ¿Oye menos? | hipoacusia
+? ¿Nadó o se metió algo al oído? | natación o manipulación del oído
+? ¿Ronchas en la piel? | exantema
+? ¿Es alérgico a la penicilina? | alergia a penicilina
+E Exudado en amígdalas | exudado amigdalino
+E Ganglios dolorosos al frente del cuello | adenopatía cervical anterior dolorosa
+E Úvula desviada | úvula desviada
+E Tímpano abombado o rojo | tímpano abombado o eritematoso
+E Dolor al jalar la oreja o apretar el trago | dolor a la tracción del pabellón
+E Bazo palpable | esplenomegalia
+P Escala de Centor | Con 0-1 puntos no se necesita prueba ni antibiótico.
+P Prueba rápida de estreptococo o cultivo | Con 2 puntos o más.
+P Otoscopia de los dos oídos | Comparar y ver si el tímpano está perforado.
+P Tomografía de cuello con contraste | Si hay sospecha de absceso profundo.
+S Faringitis viral | Tos, ronquera y rinorrea: solo síntomas.
+S Faringitis por estreptococo | Prueba rápida o cultivo.
+S Mononucleosis | Joven, ganglios atrás del cuello y bazo grande. La amoxicilina le da ronchas.
+S Absceso periamigdalino | Clínico o por ultrasonido.
+D Penicilina benzatínica | Estreptococo confirmado | 1 200 000 UI IM, una dosis | Preguntar alergia y observar 30 min. Menos de 27 kg: 600 000 UI.
+D Amoxicilina | Estreptococo confirmado, por boca | 1 g VO al día, o 500 mg cada 12 h, por 10 días | Preguntar alergia. Completar los 10 días.
+D Clindamicina | Alergia a penicilina | 300 mg VO cada 8 h por 10 días | Riesgo de diarrea por C. difficile.
+D Azitromicina | Alergia a penicilina, alternativa | 500 mg VO el primer día y luego 250 mg al día, 4 días más | Hay resistencia. Alarga el QT.
+D Ciprofloxacino + dexametasona en gotas óticas | Otitis externa | 4 gotas cada 12 h por 7 días | Se puede usar aunque el tímpano esté perforado; neomicina no. Limpiar el canal antes.
+D Paracetamol | Dolor o fiebre | 1 g VO cada 6 h. Máximo 4 g al día | Con daño hepático, máximo 3 g.
+N1 Inicia hace ___ con dolor de ___ (garganta u oído), fiebre de ___ °C, tos ___, dificultad para tragar ___.
+N2 ___ (faringoamigdalitis u otitis), Centor de ___ puntos, a descartar ___.
+N3 Prueba rápida ___. Tratamiento: ___ por ___ días. Datos de alarma por escrito y revaloración en 48-72 h.

@@ -4074,3 +4074,35 @@ Paciente nuevo	New patient
 Toca otra vez para borrar	Tap again to clear
 Nota copiada.	Note copied.
 Nota de ingreso	Admission note
+Grupo de pacientes	Patient group
+Adultos	Adults
+Gineco-obstetricia	OB-GYN
+Todavía no hay motivos en este grupo.	No complaints in this group yet.
+Mapa completo	Full map
+Presente	Present
+Pedido	Ordered
+Indicar	Prescribe
+Indicado	Prescribed
+TA	BP
+FC	HR
+FR	RR
+Temp	Temp
+Glucosa	Glucose
+Escalas y cálculos	Scores and calculators
+No se pudo abrir. Revisa tu conexión.	Could not open. Check your connection.
+Pésalo: en niños casi toda dosis va por kilo	Weigh them: in children almost every dose is per kilo
+Peso en kg	Weight in kg
+Lo de tu hospital	Your hospital's notes
+Agregar lo de mi hospital	Add my hospital's notes
+Dosis, claves o contactos de tu hospital. No escribas datos de pacientes.	Your hospital's doses, codes or contacts. Do not write patient data.
+No se pudo guardar en este aparato.	Could not save on this device.
+Mi formato de nota	My note format
+Plantilla	Template
+Guardar formato	Save format
+Volver al original	Restore original
+Formato guardado.	Format saved.
+Formato original restaurado.	Original format restored.
+Revisa dosis, vía y alergias antes de firmar.	Check dose, route and allergies before signing.
+Agregar a la nota	Add to note
+Apoyo para la guardia. No sustituye el juicio clínico: confirma cada dosis con tu residente o médico adscrito. † Complemento de fuentes públicas (diciembre 2026), no de tus apuntes.	On-call support. It does not replace clinical judgment: confirm every dose with your resident or attending. † Added from public sources (December 2026), not from your notes.
+Campos: {fecha} {motivo} {paciente} {vitales} {antecedentes} {padecimiento} {exploracion} {resultados} {diagnostico} {plan}. Un renglón cuyos campos están vacíos se omite.	Fields: {fecha} {motivo} {paciente} {vitales} {antecedentes} {padecimiento} {exploracion} {resultados} {diagnostico} {plan}. A line whose fields are empty is skipped.

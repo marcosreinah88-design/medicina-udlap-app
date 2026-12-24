@@ -25,7 +25,15 @@ const G = ventana.Guardia;
 if (!G) { console.error("✗ guardia.js no expone window.Guardia"); process.exit(1); }
 
 const motivos = G.datos.m, fuentes = G.datos.f;
-const CLASES_OK = ["mg", "mcg", "mL", "UI", "UI/h", "g"];
+const CLASES_OK = ["mg", "mcg", "mL", "UI", "UI/h", "g", "mL/h", "mEq", "mg/h", "mcg/min"];
+// secciones por grupo (mismas que GRUPOS en build.py)
+const SECCIONES = {
+  adulto: ["Emergencias", "Corazón y pulmón", "Neurología", "Digestivo", "Infecciones", "Riñón y metabolismo", "Trauma y piel", "Intoxicaciones y salud mental", "Ojos, oído y nariz"],
+  gineco: ["Embarazo y parto", "Ginecología"],
+  pediatria: ["Urgencias del niño", "Recién nacido"],
+};
+// fármacos de pediatría con «/kg» en la dosis que pueden ir sin cálculo; «motivo|fármaco». Vacía al inicio.
+const EXCEPCIONES_KG = [];
 const norm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 // ---- datos completos
@@ -101,6 +109,98 @@ revisar("peso válido aparece en signos vitales", con.includes(", peso 62.5 kg."
 const mal = G.nota(m0, { q: {}, e: {} }, "251", fecha);
 revisar("peso inválido no aparece en la nota", !mal.includes(", peso"));
 
+// ---- grupos y secciones
+for (const m of motivos) {
+  const g = m.g || [];
+  revisar(`${m.id}: grupo y sección válidos`, g.length === 2 && SECCIONES[g[0]] !== undefined && SECCIONES[g[0]].includes(g[1]));
+}
+revisar("hay al menos un motivo de adultos y uno de gineco", motivos.some((m) => m.g[0] === "adulto") && motivos.some((m) => m.g[0] === "gineco"));
+
+// ---- peso por grupo
+revisar("peso pediátrico: 0.5 kg válido", G.peso(0.5, true) === 0.5);
+revisar("peso pediátrico: 80 kg válido", G.peso(80, true) === 80);
+revisar("peso pediátrico: 81 kg no calcula", G.peso(81, true) === null);
+revisar("peso pediátrico: coma decimal", G.peso("0,5", true) === 0.5);
+revisar("peso adulto: 20 kg no calcula", G.peso(20, false) === null);
+revisar("dosis pediátrica por kilo: 15 mg/kg a 10 kg = 150 mg", G.linea([15, 15, 1000, "mg"], 10, true) === "Para 10 kg: 150 mg");
+revisar("dosis mínima: 0.15 mg/kg a 10 kg sube a 2.5 mg", G.linea([0.15, 0.15, 5, "mg", "Cada dosis", 2.5], 10, true) === "Cada dosis para 10 kg: 2.5 mg");
+revisar("dosis sin ped usa el rango adulto", G.linea([15, 15, 1000, "mg"], 10) === "");
+
+// ---- redondeo: menos de 1 con hasta 3 decimales
+revisar("0.045 mg no se vuelve 0.05", G.linea([0.045, 0.045, 0, "mg"], 1, true) === "Para 1 kg: 0.045 mg");
+revisar("redondeo: 0.0456 → 0.046", G.redondea(0.0456) === "0.046");
+revisar("redondeo: 12.345 → 12.3", G.redondea(12.345) === "12.3");
+
+// ---- nota: sin marcas igual que el formato de hoy
+const esperada = [
+  "NOTA DE INGRESO",
+  "Fecha y hora: 23/12/2026 14:05",
+  `Motivo de consulta: ${m0.n}.`,
+  "Signos vitales: TA ___/___ mmHg, FC ___ lpm, FR ___ rpm, Temp ___ °C, SatO2 ___ %, glucosa capilar ___ mg/dL.",
+  "Antecedentes: alergias ___; enfermedades ___; medicamentos ___; cirugías ___.",
+  `Padecimiento actual: ${m0.t[0]}`,
+  "Exploración física: Estado general y mental ___.",
+  "Resultados relevantes: ___",
+  `Diagnóstico: ${m0.t[1]}`,
+  `Plan: ${m0.t[2]}`,
+  "Pronóstico: ___",
+  "Elaboró: ___",
+].join("\n");
+revisar("nota sin marcas igual a la de hoy", G.nota(m0, {}, "", fecha) === esperada);
+revisar("formato original igual a la nota sin formato", G.nota(m0, {}, "", fecha, G.original) === esperada);
+revisar("formato vacío usa el original", G.nota(m0, {}, "", fecha, "   ") === esperada);
+
+// ---- nota con marcas (motivo de prueba)
+const pru = {
+  id: "prueba", n: "Dolor torácico", b: "", g: ["adulto", "Corazón y pulmón"], t: ["Dolor en pecho", "Síndrome coronario agudo", "Monitor y ECG"],
+  q: [["¿Dolor?", "dolor opresivo"], ["¿Disnea?", "disnea"]], e: [["Piel", "palidez"], ["Pulmones", "estertores"]],
+  r: [["Hipotensión", "Vía"], ["Dolor persistente", "Avisar"]], p: [["Biometría hemática", "anemia"]], s: [["Embolia pulmonar", "Dímero D"]],
+  d: [
+    { n: "Heparina no fraccionada", p: "anticoagulación", x: "Bolo de 60 UI/kg IV. Máximo 4000 UI", w: "", c: [60, 60, 4000, "UI", "Bolo"] },
+    { n: "Paracetamol", p: "dolor", x: "1 g IV", w: "" },
+    { n: "Morfina", p: "dolor", x: "2 mg IV", w: "" },
+  ],
+  c: [["heart", "HEART"]], f: [], a: [],
+};
+const resp = {
+  v: { edad: "54", sexo: "mujer", ta: "120/80", fc: "88" },
+  q: { 0: 1, 1: 0 }, e: { 0: 1, 1: 0 }, r: { 0: 1 }, p: { 0: 1 }, s: { 0: 1 }, d: { 0: 1, 2: 1 },
+  k: { heart: "HEART: 4 puntos, riesgo moderado" },
+};
+const llena = G.nota(pru, resp, "62", fecha);
+revisar("nota: paciente en una línea", llena.includes("Paciente: mujer de 54 años."));
+revisar("nota: signos vitales llenos sustituyen a los ___", llena.includes("TA 120/80 mmHg, FC 88 lpm, FR ___ rpm") && llena.includes(", peso 62 kg."));
+revisar("nota: datos de alarma solo los presentes", llena.includes("Datos de alarma: Hipotensión.") && !llena.includes("Dolor persistente"));
+revisar("nota: refiere y niega", llena.includes("Refiere dolor opresivo.") && llena.includes("Niega disnea."));
+revisar("nota: exploración con y sin", llena.includes("Con palidez.") && llena.includes("Sin estertores."));
+revisar("nota: escalas con su texto", llena.includes("Resultados relevantes: ___\nEscalas: HEART: 4 puntos, riesgo moderado."));
+revisar("nota: sospecha en diagnóstico", llena.includes("Diagnóstico: Síndrome coronario agudo A descartar: Embolia pulmonar."));
+revisar("nota: se solicita con estudios pedidos y de sospecha", llena.includes("Se solicita: Biometría hemática; Dímero D."));
+revisar("nota: indicados con cálculo por peso", llena.includes("- Heparina no fraccionada: Bolo de 60 UI/kg IV. Máximo 4000 UI. (Bolo para 62 kg: 3720 UI)"));
+revisar("nota: indicado sin cálculo", llena.includes("- Morfina: 2 mg IV."));
+revisar("nota: lo no marcado no aparece", !llena.includes("Paracetamol") && !llena.includes("Dolor persistente"));
+const sinPeso = G.nota(pru, resp, "", fecha);
+revisar("nota: sin peso no hay cálculo", sinPeso.includes("- Heparina no fraccionada: Bolo de 60 UI/kg IV. Máximo 4000 UI.") && !sinPeso.includes(", peso"));
+
+// ---- plantilla propia: $& y campos desconocidos
+const pru2 = { id: "p2", n: "A $& B", g: ["adulto", "Digestivo"], t: ["n1", "n2", "P $1 y $'"], q: [], e: [], r: [], p: [], s: [], d: [], c: [] };
+revisar("plantilla propia: $& y $' quedan literales", G.nota(pru2, {}, "", fecha, "Motivo: {motivo}. Plan: {plan} $& fin\n{paciente}\nNada: {desconocido}") === "Motivo: A $& B. Plan: P $1 y $' $& fin\nNada: {desconocido}");
+
+// ---- pediatría: toda dosis con «/kg» lleva cálculo (salvo excepciones)
+for (const m of motivos.filter((x) => x.g[0] === "pediatria")) {
+  for (const d of m.d) {
+    if (!/\/kg/.test(d.x)) continue;
+    revisar(`${m.id}: ${d.n} con /kg lleva cálculo`, !!d.c || EXCEPCIONES_KG.includes(`${m.id}|${d.n}`));
+  }
+}
+
+// ---- polaridad: las frases de interrogatorio y exploración no empiezan con negación
+for (const m of motivos) {
+  for (const it of m.q.concat(m.e)) {
+    revisar(`${m.id}: «${it[1]}» no empieza con no, sin o ausencia`, !/^(no |sin |ausencia)/.test(norm(it[1])));
+  }
+}
+
 // ---- conexiones con el hub
 for (const f of ["index.html", "app.html"]) {
   const h = leerSi(f);
@@ -119,8 +219,17 @@ for (const f of ["index.html", "app.html"]) {
 }
 
 // ---- reglas del código
-revisar("guardia.js no usa localStorage", !/localStorage/.test(codigo));
-revisar("guardia.js usa sessionStorage para la sesión", /sessionStorage/.test(codigo) && /guardia-sesion/.test(codigo));
+// la única llave de localStorage es «carrera-guardia-mias»; «guardia-sesion» solo va con sessionStorage
+{
+  const sinComentarios = codigo.replace(/\/\*[\s\S]*?\*\//g, "");
+  const usosLocal = [...sinComentarios.matchAll(/localStorage\.\w+\(\s*([A-Za-z_]\w*)/g)].map((x) => x[1]);
+  const menciones = (sinComentarios.match(/localStorage/g) || []).length;
+  revisar("localStorage: solo se usa la llave de mis notas", usosLocal.length > 0 && usosLocal.length === menciones && usosLocal.every((u) => u === "CLAVE_MIAS"));
+  revisar("localStorage: la llave es «carrera-guardia-mias»", /CLAVE_MIAS="carrera-guardia-mias"/.test(codigo));
+  const usosSesion = [...sinComentarios.matchAll(/sessionStorage\.\w+\(\s*([A-Za-z_]\w*)/g)].map((x) => x[1]);
+  revisar("sessionStorage: solo sesión y grupo", usosSesion.length > 0 && usosSesion.every((u) => u === "CLAVE" || u === "CLAVE_GRUPO"));
+  revisar("sessionStorage: la sesión es «guardia-sesion» y el grupo «guardia-grupo»", /CLAVE="guardia-sesion"/.test(codigo) && /CLAVE_GRUPO="guardia-grupo"/.test(codigo));
+}
 revisar("sin alert ni confirm", !/\b(alert|confirm)\s*\(/.test(codigo));
 revisar("sin eval", !/\beval\s*\(/.test(codigo));
 revisar("sin dependencias externas", !/https?:\/\//.test(codigo.replace(/https:\/\/[^"\\]*/g, "")) && !/<script\s+src=/.test(codigo));

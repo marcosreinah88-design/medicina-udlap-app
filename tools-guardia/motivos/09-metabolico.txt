@@ -1,0 +1,307 @@
+@m hipoglucemia | Azúcar baja | hipoglucemia, glucosa baja, azúcar baja, mareo, temblor, desmayo, insulina, sulfonilurea, diabetes
+@g adulto | Riñón y metabolismo
+@f msd-hipoglucemia, msd-insulinoma, pi-hipoglucemia, nom-004
+@a end-dm2
+! Glucosa menor de 70 mg/dL con síntomas, o menor de 54 mg/dL | Tratar ya con glucosa por vía oral si traga o por vía IV si no. Repetir la glucosa cada 15 min.
+! Confusión, convulsión o no despierta | Glucosa capilar de inmediato. Si no hay vía IV, dar glucagón IM. Cuidar la vía aérea.
+! Hipoglucemia por sulfonilurea o insulina de acción prolongada | Puede repetirse en horas. Vigilar la glucosa por más tiempo del que parece necesario.
+! Glucosa baja sin diabetes ni medicamentos | Pensar en insulinoma, falla hepática o renal, sepsis o desnutrición.
+! La glucosa no sube después del tratamiento | Buscar otra causa y valorar admisión con vigilancia continua.
+? ¿Tiene diabetes? | diabetes
+? ¿Usa insulina? | uso de insulina
+? ¿Toma sulfonilurea, como glibenclamida o glimepirida? | uso de sulfonilurea
+? ¿Comió poco o se saltó comidas? | ingesta escasa o ayuno prolongado
+? ¿Tomó alcohol? | ingesta de alcohol
+? ¿Vómito o diarrea? | vómito o diarrea
+? ¿Temblor, sudor o palpitaciones antes de la confusión? | síntomas adrenérgicos
+? ¿Se desmayó o tuvo una convulsión? | pérdida de la conciencia o convulsión
+? ¿Dejó de tomar o cambió la dosis de su insulina? | omisión o cambio de la dosis de insulina
+? ¿Tiene enfermedad del riñón o del hígado? | enfermedad renal o hepática
+? ¿Tomó más pastillas de las indicadas? | ingesta de más medicamento de lo indicado
+E Glucosa capilar menor de 70 mg/dL | glucosa capilar menor de 70 mg/dL
+E Sudoración o temblor | sudoración o temblor
+E Alteración de la conciencia u orientación | alteración de la conciencia u orientación
+E Déficit neurológico focal | déficit neurológico focal
+E Ictericia o hepatomegalia | ictericia o hepatomegalia
+E Pupilas dilatadas o aliento con olor a alcohol | pupilas dilatadas o aliento alcohólico
+P Glucosa capilar | Repetir cada 15 min hasta llegar a 70 mg/dL o más.
+P Glucosa plasmática y electrolitos | Confirma la cifra y revisa potasio y función renal.
+P Creatinina, pruebas de función hepática y biometría | Causa renal, hepática o infecciosa.
+P Gasometría y lactato | Si hay acidosis o choque.
+P ECG | Arritmia o intervalo QT alargado.
+S Insulinoma | Glucosa e insulina en ayuno, con péptido C. Solo si hay hipoglucemia sin causa clara.
+S Hipoglucemia por medicamento | Vigilancia prolongada de la glucosa y revisión de la dosis.
+S Causa hepática o renal | Pruebas de función hepática y creatinina.
+S Sepsis o desnutrición | Lactato, cultivos según la clínica.
+D Glucosa por boca | Despierto y traga bien | 15-20 g VO (gel, jugo o 3-4 cucharaditas de azúcar en agua); repetir a los 15 min si sigue baja | No dar nada por boca si está somnoliento. Después, un alimento con carbohidratos.
+D Dextrosa al 50 % | No puede tragar y hay vena | 50 mL IV (25 g); repetir si sigue baja | Usar vena grande: si se sale, daña el tejido. Seguir con dextrosa al 5-10 %.
+D Dextrosa al 10 % | Alternativa al 50 %, con menos daño a la vena | 150-160 mL IV | Vigilar volumen en falla cardiaca o renal.
+D Glucagón | No hay vena | 1 mg IM o SC | Sirve poco con desnutrición, alcohol o daño hepático. No dar con insulinoma ni feocromocitoma. Provoca vómito.
+D Tiamina | Alcoholismo o desnutrición | 100 mg IV | Antes o junto con la glucosa, sin retrasarla.
+N1 Inicia hace ___ con síntomas de hipoglucemia, glucosa capilar de ___ mg/dL a las ___ h, uso de ___ (insulina o sulfonilurea), última comida hace ___.
+N2 Hipoglucemia ___ (por medicamento / sin causa aparente), a descartar ___.
+N3 Glucosa capilar cada ___ min, tratamiento según guía y revaloración en ___ h. Interconsulta a Endocrinología: ___.
+
+@m potasio | Potasio alto o bajo | potasio, hiperpotasemia, hipopotasemia, hiperkalemia, K alto, K bajo, arritmia, debilidad
+@g adulto | Riñón y metabolismo
+@f msd-hiperk, ukka-hiperk, msd-hipok, nsw-potasio, nom-004
+@a nef-hiperk
+@c ckd-epi, cockcroft-gault
+! Potasio de 6.5 mmol/L o más, o cambios en el ECG | Hiperpotasemia urgente: monitor, ECG y calcio IV de inmediato.
+! Ondas T altas, QRS ancho o pulso lento | Mismo manejo urgente. El ECG manda más que la cifra.
+! Potasio menor de 2.5 mmol/L o arritmia con potasio bajo | Reponer con monitor cardiaco continuo. Revisar magnesio.
+! Debilidad que sube hasta parálisis | Puede ser potasio alto o bajo: potasio y ECG ya.
+! Potasio alto con daño renal agudo o rabdomiólisis | Riesgo de arritmia. Tratar la causa y valorar diálisis si no responde.
+? ¿Tiene enfermedad renal? | enfermedad renal
+? ¿Toma espironolactona, IECA, ARA II o suplementos de potasio? | uso de espironolactona, IECA, ARA II o suplementos de potasio
+? ¿Toma diuréticos o laxantes? | uso de diuréticos o laxantes
+? ¿Vómito o diarrea prolongados? | vómito o diarrea prolongados
+? ¿Debilidad en brazos o piernas? | debilidad muscular
+? ¿Palpitaciones o desmayo? | palpitaciones o pérdida de la conciencia
+? ¿Dolor muscular intenso u orina oscura? | dolor muscular intenso u orina oscura
+? ¿Toma digoxina? | uso de digoxina
+? ¿Toma antiinflamatorios no esteroideos? | uso de antiinflamatorios no esteroideos
+? ¿Tiene diabetes tratada con insulina? | diabetes tratada con insulina
+? ¿Sufrió aplastamiento, quemadura extensa o golpe grave? | trauma por aplastamiento, quemadura extensa o golpe grave
+? ¿Ayuno o poca ingesta de alimentos? | ingesta escasa de alimentos
+E Debilidad o parálisis flácida | debilidad o parálisis flácida
+E Arritmia o pulso irregular | arritmia o pulso irregular
+E Bradicardia | bradicardia
+E Edema de piernas | edema de piernas
+E Dolor muscular a la palpación | dolor muscular a la palpación
+E Deshidratación | signos de deshidratación
+P ECG de 12 derivaciones | Ondas T altas, QRS ancho u onda P ausente si hay potasio alto. Aplanamiento de T u onda U si es bajo.
+P Potasio sérico en muestra no hemolizada | Una muestra hemolizada da falsa hiperpotasemia. Repetir si hay duda.
+P Creatinina, glucosa y gasometría | Causa renal, acidosis y glucemia.
+P Magnesio | Si está bajo, el potasio no se corrige.
+P CK | Si hay dolor muscular o orina oscura.
+S Hiperpotasemia por daño renal o medicamentos | Creatinina, gasometría y revisión de medicamentos.
+S Hipopotasemia por pérdida digestiva o diurético | Magnesio, potasio urinario y gasometría.
+S Rabdomiólisis | CK y examen de orina para mioglobina.
+S Seudohiperpotasemia | Repetir el potasio en muestra no hemolizada.
+D Gluconato de calcio al 10 % | Potasio alto con cambios en el ECG | 10-20 mL IV en 5-10 min; repetir si el ECG sigue alterado | Protege el corazón, no baja el potasio. Cuidado si toma digoxina. No mezclar con bicarbonato.
+D Insulina rápida + dextrosa | Potasio alto, para meterlo a la célula | 5-10 UI IV con 50 mL de dextrosa al 50 %; seguir con dextrosa al 10 % a 50 mL/h | Medir la glucosa cada hora: la hipoglucemia puede tardar horas. Si la glucosa ya pasa de 250 mg/dL, dar la insulina sin dextrosa.
+D Salbutamol nebulizado | Junto con la insulina | 10-20 mg nebulizados en 10 min | Es más que la dosis de asma. Da taquicardia: evitar con infarto o angina.
+D Cloruro de potasio IV | Potasio bajo con arritmia, debilidad o que no tolera la vía oral | No más de 10 mEq/h; por vena periférica, no más de 40 mEq/L | Nunca en bolo ni sin diluir: causa paro. Con monitor y confirmando que orina. Corregir el magnesio.
+D Potasio por boca | Potasio bajo sin síntomas graves ni cambios en el ECG | 20-80 mEq al día, repartidos | Irrita el estómago: con alimento. Cuidado con daño renal, IECA, ARA II o espironolactona.
+N1 Inicia hace ___ con ___. Potasio de ___ mmol/L a las ___ h, ECG con ___.
+N2 Trastorno de potasio ___ (alto / bajo) por probable ___, con arritmia ___ (sí / no).
+N3 Monitor cardiaco, ECG seriado y potasio de control en ___ h. Tratamiento según causa. Interconsulta: ___.
+
+@m sodio | Sodio alto o bajo | sodio, hiponatremia, hipernatremia, natremia, sed, confusión, convulsión, diabetes insípida
+@g adulto | Riñón y metabolismo
+@f msd-hiponatremia, ese-hipona, pmc-hipona-2016, aafp-sodio-2015, nom-004
+@a nef-hipona
+@c sodio-corregido, adrogue-madias, deficit-agua
+! Sodio menor de 120 mEq/L con confusión, convulsión o coma | Hiponatremia grave: solución salina hipertónica y vigilancia estrecha. Consultar al adscrito.
+! Corrección de más de 8 mEq/L en 24 h (10 si el riesgo es bajo) | Riesgo de desmielinización. Vigilar el sodio cada 2 a 4 h.
+! Sodio mayor de 160 mEq/L con alteración de la conciencia | Hipernatremia grave: corregir despacio y vigilar.
+! Orina muy abundante con sodio alto | Pensar en diabetes insípida. Vigilar la diuresis y el sodio.
+! Hiponatremia de inicio rápido con síntomas graves | Riesgo de edema cerebral: tratamiento urgente con monitor.
+? ¿Sed muy intensa? | sed intensa
+? ¿Orina mucho, sobre todo de noche? | poliuria o nicturia
+? ¿Vómito o diarrea? | vómito o diarrea
+? ¿Toma diuréticos? | uso de diuréticos
+? ¿Toma ISRS o carbamazepina? | uso de ISRS o carbamazepina
+? ¿Toma mucha agua en poco tiempo? | ingesta excesiva de agua
+? ¿Confusión, somnolencia o convulsión? | alteración de la conciencia o convulsión
+? ¿Dolor de cabeza o náusea? | cefalea o náusea
+? ¿Tiene insuficiencia cardiaca, cirrosis o enfermedad renal? | insuficiencia cardiaca, cirrosis o enfermedad renal
+? ¿Tuvo cirugía reciente? | cirugía reciente
+? ¿Toma desmopresina o tiene diabetes insípida? | uso de desmopresina o diabetes insípida
+? ¿Tuvo pérdida importante de líquidos, quemaduras o sudor excesivo? | pérdida importante de líquidos
+E Edema o ascitis | edema o ascitis
+E Mucosas secas o deshidratación | mucosas secas o deshidratación
+E Alteración de la conciencia u orientación | alteración de la conciencia u orientación
+E Hipotensión o taquicardia | hipotensión o taquicardia
+E Déficit neurológico focal | déficit neurológico focal
+P Sodio y glucosa en plasma | La glucosa alta baja el sodio: corregirlo antes de decidir.
+P Osmolalidad en plasma y en orina | Clasifica la causa.
+P Sodio, potasio y creatinina en orina | Distingue causa renal y volumen.
+P Cortisol matutino y TSH | Hipotiroidismo o insuficiencia suprarrenal.
+S Hiponatremia hipovolémica | Sodio urinario y respuesta al volumen.
+S Hiponatremia por secreción inadecuada de hormona antidiurética | Osmolalidad urinaria alta, con sodio urinario alto.
+S Diabetes insípida | Osmolalidad plasmática alta con orina diluida. Confirmar con el adscrito.
+S Hiponatremia por agua en exceso | Antecedente de ingesta de agua y osmolalidad urinaria baja.
+D Solución salina al 3 % | Sodio bajo con convulsión, coma o vómito con somnolencia | 100-150 mL IV en 10-20 min; repetir según respuesta | La meta es quitar los síntomas: suelen bastar 4-6 mEq/L. Medir el sodio después de cada bolo.
+D Límite de corrección | Sodio bajo crónico o de tiempo desconocido | No subir más de 8-10 mEq/L en 24 h | Con alcoholismo, desnutrición, daño hepático o potasio bajo, no pasar de 8. Si se corrige de más, avisar al adscrito.
+D Restricción de líquidos | Sodio bajo por secreción inadecuada, sin síntomas graves | Restringir líquidos y tratar la causa | No restringir si está deshidratado: ahí se dan líquidos.
+D Agua por boca o dextrosa al 5 % | Sodio alto | Bajar no más de 0.5 mEq/L por hora y 8-10 mEq/L en 24 h | Calcular el déficit de agua. Con presión baja, primero solución salina.
+N1 Inicia hace ___ con ___, sodio de ___ mEq/L a las ___ h, osmolalidad de ___ mOsm/kg.
+N2 Trastorno de sodio ___ (alto / bajo) por probable ___, con síntomas ___ (sí / no).
+N3 Monitor de sodio cada ___ h, límite de corrección de ___ mEq/L en 24 h. Restricción de líquidos o tratamiento según causa. Interconsulta: ___.
+
+@m orina-poca | Orina poco o no puede orinar | orina escasa, oliguria, anuria, no orina, retención urinaria, sonda, insuficiencia renal, lesión renal aguda, globo vesical
+@g adulto | Riñón y metabolismo
+@f msd-lra, msd-hiperk, aafp-hpb-2023, nom-004
+@a nef-hiperk
+@c ckd-epi, cockcroft-gault
+! Orina menos de 0.5 mL/kg/h por 6 h o más | Lesión renal aguda: valorar la causa y la sonda. Vigilar la diuresis cada hora.
+! Globo vesical doloroso sin salida de orina | Retención aguda: sonda vesical y vigilar la diuresis.
+! Potasio de 6.5 mmol/L o más, o cambios en el ECG | Hiperpotasemia urgente: calcio IV, monitor y ECG.
+! Acidosis grave, potasio que no responde, edema pulmonar o confusión por urea | Diálisis urgente: consultar a Nefrología de inmediato.
+! Creatinina que sube 0.3 mg/dL en 48 h, o a 1.5 veces la basal en 7 días | Lesión renal aguda: hospitalizar.
+? ¿Casi no orina? | orina escasa
+? ¿Dolor o sensación de vejiga llena sin poder orinar? | retención urinaria
+? ¿Tiene próstata agrandada o cirugía urológica previa? | hiperplasia prostática o cirugía urológica previa
+? ¿Tiene sonda vesical? | sonda vesical
+? ¿Vómito, diarrea o poca ingesta de líquidos? | pérdida de líquidos o ingesta escasa
+? ¿Tomó antiinflamatorios, IECA o ARA II? | uso de antiinflamatorios, IECA o ARA II
+? ¿Tiene diabetes, hipertensión o enfermedad renal? | diabetes, hipertensión o enfermedad renal
+? ¿Tuvo infección o sepsis recientes? | infección o sepsis recientes
+? ¿Fiebre o dolor en la espalda baja? | fiebre o dolor lumbar
+? ¿Hinchazón de piernas o falta de aire? | edema o disnea
+? ¿Contraste yodado o cirugía mayor recientes? | contraste yodado o cirugía mayor recientes
+? ¿Toma litio o aminoglucósidos? | uso de litio o aminoglucósidos
+E Globo vesical a la palpación | globo vesical a la palpación
+E Edema de piernas | edema de piernas
+E Estertores | estertores
+E Hipotensión | hipotensión
+E Dolor en flanco | dolor en flanco
+E Mucosas secas | mucosas secas
+P Creatinina y nitrógeno ureico | Base para clasificar la lesión renal.
+P Potasio, sodio y bicarbonato | Hiperpotasemia y acidosis.
+P Biometría y química sanguínea | Causa infecciosa y función general.
+P Examen general de orina | Sedimento y cilindros.
+P Ultrasonido de vías urinarias | Hidronefrosis, retención o litiasis.
+S Retención urinaria | Ultrasonido de vejiga y revisión de la sonda.
+S Lesión renal prerrenal | Sodio urinario y respuesta al volumen.
+S Lesión renal intrínseca | Sedimento, proteinuria y valoración con Nefrología.
+S Obstrucción alta | Ultrasonido con hidronefrosis.
+D Gluconato de calcio al 10 % | Potasio alto con cambios en el ECG | 10-20 mL IV en 5-10 min | Protege el corazón, no baja el potasio. Cuidado si toma digoxina.
+D Insulina rápida + dextrosa | Potasio alto | 5-10 UI IV con 50 mL de dextrosa al 50 % | Medir la glucosa cada hora. En falla renal la insulina dura más.
+D Tamsulosina | Retención por próstata, al colocar la sonda | 0.4 mg VO al día | Mareo al pararse. Avisar si tendrá cirugía de cataratas.
+D Solución balanceada | Lesión renal por falta de volumen | Bolos de 250-500 mL IV y revalorar | Suspender si hay estertores o edema. No forzar la orina con diurético si está seco.
+D Suspender nefrotóxicos | Toda lesión renal aguda | Quitar antiinflamatorios, IECA, ARA II, aminoglucósidos y metformina | Ajustar la dosis de los demás fármacos a la función renal.
+N1 Inicia hace ___ con orina de ___ mL en ___ h, sonda ___ (sí / no), creatinina de ___ mg/dL.
+N2 Lesión renal aguda ___ (prerrenal / renal / posrenal) por probable ___.
+N3 Diuresis y creatinina cada ___ h, potasio de control en ___ h. Sonda o tratamiento según causa. Interconsulta a Nefrología: ___.
+
+@m orinar | Ardor al orinar | ardor al orinar, disuria, cistitis, infección urinaria, pielonefritis, ITU, embarazo, orina turbia
+@g adulto | Infecciones
+@f aafp-pielonefritis-2020, aafp-ivu-2024, nom-004
+@a inf-sepsis
+! Fiebre, dolor en el costado o vómito | Pielonefritis: urocultivo antes del antibiótico y valorar hospitalización.
+! Embarazo con ardor o fiebre | Pielonefritis en el embarazo es urgencia: urocultivo y valorar admisión.
+! Confusión, presión baja o frecuencia cardiaca alta | Sepsis urinaria: sala de choque y antibiótico lo antes posible.
+! Hombre con ardor o fiebre | Infección urinaria complicada: descartar prostatitis y retención.
+! Sangre en la orina con dolor tipo cólico | Pensar en litiasis o hemorragia: ultrasonido.
+? ¿Urgencia o frecuencia para orinar? | urgencia o frecuencia urinaria
+? ¿Orina turbia o con mal olor? | orina turbia o fétida
+? ¿Sangre en la orina? | hematuria
+? ¿Fiebre o escalofríos? | fiebre o escalofríos
+? ¿Dolor en la espalda baja o en el costado? | dolor lumbar o en flanco
+? ¿Náusea o vómito? | náusea o vómito
+? ¿Está embarazada o puede estarlo? | embarazo o posibilidad de embarazo
+? ¿Infecciones urinarias antes? | infección urinaria previa
+? ¿Tiene diabetes, cálculos o sonda urinaria? | diabetes, litiasis o sonda urinaria
+? ¿Tuvo relaciones sexuales recientes? | relaciones sexuales recientes
+? ¿Tomó antibiótico en los últimos 3 meses? | antibiótico reciente
+E Puñopercusión lumbar dolorosa | puñopercusión lumbar dolorosa
+E Fiebre o taquicardia | fiebre o taquicardia
+E Dolor a la palpación suprapúbica | dolor a la palpación suprapúbica
+E Próstata dolorosa | próstata dolorosa a la exploración
+E Hipotensión | hipotensión
+P Examen general de orina | Leucocitos, nitritos y sedimento.
+P Urocultivo | Antes del antibiótico.
+P Biometría, creatinina y electrolitos | Respuesta a la infección y función renal.
+P Hemocultivos | Si hay fiebre alta o datos de sepsis.
+P Ultrasonido de vías urinarias | Litiasis, absceso o retención si no responde.
+S Cistitis | Examen de orina y urocultivo.
+S Pielonefritis | Urocultivo, biometría y creatinina. Ultrasonido si no mejora en 48 a 72 h.
+S ITU en el embarazo | Urocultivo antes del antibiótico y otro de control.
+S Prostatitis o ITU complicada en hombre | Urocultivo y ultrasonido.
+D Nitrofurantoína | Cistitis en la mujer | 100 mg VO cada 12 h por 5 días (liberación prolongada) | No sirve en pielonefritis. No dar con daño renal avanzado, en el primer trimestre si hay otra opción, ni cerca del término.
+D Fosfomicina | Cistitis, alternativa | 3 g VO, una sola dosis | No sirve en pielonefritis.
+D Trimetoprima-sulfametoxazol | Cistitis, si la resistencia local es menor de 20 % | 160/800 mg VO cada 12 h por 3 días; en hombre, 7 días | No dar en embarazo ni alergia a sulfas. Puede subir el potasio.
+D Ceftriaxona | Pielonefritis que se hospitaliza o embarazo con pielonefritis | 1 g IV cada 24 h | Preguntar alergia. Ajustar con el urocultivo. Con choque u obstrucción: más amplio y drenaje.
+D Ciprofloxacino | Pielonefritis leve que se va a casa | 500 mg VO cada 12 h por 7 días | No dar en embarazo. Riesgo de rotura de tendón y QT largo. Si la resistencia local pasa de 10 %, iniciar con ceftriaxona 1 g una vez.
+N1 Inicia hace ___ con ardor al orinar, frecuencia ___, fiebre de ___ °C, dolor lumbar ___ (sí / no), embarazo ___ (sí / no).
+N2 Infección de vías urinarias ___ (cistitis / pielonefritis / complicada), a descartar ___.
+N3 Examen general de orina y urocultivo antes del antibiótico. Tratamiento según guía, con revaloración en ___ h. Interconsulta: ___.
+
+@m ictericia | Piel u ojos amarillos | ictericia, piel amarilla, ojos amarillos, colangitis, hepatitis, bilirrubina, falla hepática, colestasis, cirrosis
+@g adulto | Digestivo
+@f msd-coledoco, asge-colangitis, msd-encefalopatia, msd-cirrosis, ucsf-colangitis, uw-pbe, msd-paracetamol, nom-004
+@a gas-coledoco
+@c child-pugh, meld-na
+! Fiebre, dolor en la parte alta derecha del abdomen e ictericia | Colangitis: hemocultivos y antibiótico. Valorar hospitalización y drenaje de la vía biliar.
+! Ictericia con confusión, presión baja o fiebre | Colangitis grave: sala de choque y drenaje urgente de la vía biliar.
+! Ictericia con confusión o asterixis | Encefalopatía hepática: buscar el desencadenante (sangrado, infección o medicamento).
+! Sangrado digestivo en paciente con cirrosis | Sangrado por várices: vía IV, monitor y hospitalizar.
+! Ictericia de inicio rápido en paciente joven o con medicamento nuevo | Hepatitis aguda o toxicidad: pruebas hepáticas y revisar medicamentos.
+? ¿Fiebre o escalofríos? | fiebre o escalofríos
+? ¿Dolor en la parte alta derecha del abdomen? | dolor en hipocondrio derecho
+? ¿Orina oscura o heces claras? | orina oscura o heces claras
+? ¿Picazón en la piel? | prurito
+? ¿Náusea o vómito? | náusea o vómito
+? ¿Bajó de peso sin querer? | pérdida de peso no intencionada
+? ¿Consume alcohol de forma diaria o en exceso? | consumo elevado de alcohol
+? ¿Tomó medicamentos nuevos o remedios naturales? | uso reciente de medicamentos o remedios herbolarios
+? ¿Tiene hepatitis, cirrosis o trasplante? | enfermedad hepática previa o trasplante
+? ¿Tuvo cólicos biliares o litiasis de la vesícula? | cólicos biliares o litiasis biliar
+? ¿Tiene sangrado o vómito con sangre? | hemorragia digestiva
+? ¿Confusión o sueño invertido? | alteración de la conciencia o sueño invertido
+E Dolor o hepatomegalia en hipocondrio derecho | dolor o hepatomegalia en hipocondrio derecho
+E Signo de Murphy | signo de Murphy
+E Ascitis | ascitis
+E Asterixis | asterixis
+E Arañas vasculares o eritema palmar | arañas vasculares o eritema palmar
+P Bilirrubinas total y directa, transaminasas y fosfatasa alcalina | Patrón hepatocelular o colestásico.
+P Biometría y tiempo de protrombina con INR | Función de síntesis del hígado.
+P Ultrasonido de hígado y vías biliares | Dilatación de la vía biliar o litiasis.
+P Albúmina, creatinina y electrolitos | Para calcular Child-Pugh y MELD-Na.
+P Hemocultivos y lactato | Si hay fiebre o datos de colangitis.
+S Colangitis | Hemocultivos y ultrasonido. Después, CPRE según la guía ASGE.
+S Hepatitis viral o por medicamento | Serologías y revisión de medicamentos.
+S Colestasis de otra causa | Ultrasonido y valoración con Gastroenterología.
+S Falla hepática aguda | INR, lactato y valoración de encefalopatía. Interconsulta urgente.
+D Ceftriaxona + metronidazol | Colangitis sin choque | Ceftriaxona 1-2 g IV cada 24 h + metronidazol 500 mg IV cada 8 h | Tomar hemocultivos antes. Sin drenaje, el antibiótico no basta.
+D Piperacilina-tazobactam | Colangitis grave o adquirida en el hospital | 4.5 g IV cada 6 h | Preguntar alergia a penicilina. Ajustar a la función renal. Drenaje en menos de 24 h si es grave.
+D Lactulosa | Encefalopatía hepática | Titular hasta lograr 2-3 evacuaciones blandas al día; la dosis inicial depende de la presentación | El exceso deshidrata y empeora la confusión. Buscar sangrado, infección y potasio bajo.
+D Cefotaxima + albúmina | Ascitis infectada (250 neutrófilos/mm³ o más) | Cefotaxima 2 g IV cada 8 h por 5 días + albúmina 1.5 g/kg el día 1 y 1 g/kg el día 3 | Puncionar la ascitis antes de tratar. Vigilar sobrecarga de volumen.
+D N-acetilcisteína | Daño hepático por paracetamol | 150 mg/kg IV en 60 min; luego 50 mg/kg en 4 h y 100 mg/kg en 16 h | Vigilar ronchas y broncoespasmo durante la primera hora.
+C 150 | 150 | 0 | mg | Primera dosis, en 60 min
+N1 Inicia hace ___ con ictericia de ___ días de evolución, fiebre ___, dolor en hipocondrio derecho ___, orina oscura ___. Consumo de alcohol: ___.
+N2 Ictericia ___ (hepatocelular / colestásica) por probable ___. Child-Pugh ___ si hay cirrosis.
+N3 Hemocultivos, bilirrubinas e INR, ultrasonido de vías biliares. Tratamiento según causa. Interconsulta a Gastroenterología: ___.
+
+@m testiculo | Dolor en el testículo | testículo, escroto, torsión testicular, epididimitis, dolor escrotal, hinchazón escrotal
+@g adulto | Riñón y metabolismo
+@f msd-torsion-testicular, cdc-epididimitis, aafp-torsion-2006, ficha-ketorolaco, ficha-morfina, nom-004
+! Dolor súbito e intenso en el testículo, con náusea o testículo alto | Torsión: cirugía en menos de 6 h. No retrasar por estudios si la clínica es clara.
+! Testículo horizontal o en posición alta, sin reflejo cremastérico | Torsión probable: urología de inmediato.
+! Hinchazón con fiebre | Descartar torsión antes de pensar en epididimitis.
+! Dolor testicular después de un golpe, con hematoma | Valorar ruptura testicular: ultrasonido y urología.
+! Dolor escrotal con fiebre alta y sonda urinaria | Pensar en infección complicada o absceso.
+? ¿Dolor de inicio súbito? | inicio súbito del dolor
+? ¿Náusea o vómito? | náusea o vómito
+? ¿Fiebre? | fiebre
+? ¿Ardor al orinar o secreción por el pene? | disuria o secreción uretral
+? ¿Golpe o trauma en la zona? | trauma escrotal
+? ¿Dolor parecido antes que se quitó solo? | episodios previos de dolor que se resolvieron solos
+? ¿Pareja sexual nueva o relaciones sin protección? | pareja nueva o relaciones sin protección
+? ¿Aumento de tamaño o hinchazón del testículo? | aumento de volumen escrotal
+? ¿Dolor en la ingle o en el abdomen bajo? | dolor inguinal o abdominal bajo
+? ¿Sangre en la orina? | hematuria
+? ¿Tiene diabetes? | diabetes
+? ¿Hizo un esfuerzo intenso o levantó peso antes del dolor? | esfuerzo intenso previo
+E Testículo en posición alta u horizontal | testículo en posición alta u horizontal
+E Reflejo cremastérico presente | reflejo cremastérico
+E Epidídimo engrosado y doloroso | epidídimo engrosado y doloroso
+E Escroto rojo o caliente | escroto rojo o caliente
+E Hidrocele o masa escrotal | hidrocele o masa escrotal
+P Ultrasonido Doppler de testículos | Flujo testicular. No retrasar la cirugía si la clínica es clara.
+P Examen general de orina | Hematuria, leucocitos y nitritos.
+P Urocultivo y pruebas de infecciones de transmisión sexual | Si se sospecha epididimitis.
+P Biometría y proteína C reactiva | Respuesta inflamatoria.
+S Torsión testicular | Urología de inmediato. Cirugía en menos de 6 h.
+S Epididimitis | Urocultivo y pruebas de infecciones de transmisión sexual.
+S Torsión del apéndice testicular | Dolor localizado y flujo normal en el Doppler.
+S Orquitis | Fiebre con antecedente viral o paperas. Doppler y valoración por Urología.
+D Ketorolaco | Dolor | 30 mg IV; luego cada 6 h. Máximo 120 mg al día y 5 días | 15 mg (máximo 60 mg al día) con 65 años o más, menos de 50 kg o daño renal. No dar con sangrado, úlcera, anticoagulante o alergia a antiinflamatorios.
+D Morfina | Dolor intenso | 4 a 6 mg IV en 4-5 min; revalorar a los 15 min antes de repetir | No retrasa ni oculta el diagnóstico de torsión. Vigilar respiración.
+D Ceftriaxona + doxiciclina | Epididimitis con sospecha de transmisión sexual | Ceftriaxona 500 mg IM una vez + doxiciclina 100 mg VO cada 12 h por 10 días | Solo después de descartar torsión. Tratar a la pareja.
+N1 Inicia hace ___ con dolor en el testículo ___ (izquierdo / derecho), de inicio ___, intensidad ___/10, náusea ___, fiebre ___.
+N2 Dolor testicular a descartar torsión, epididimitis u otra causa.
+N3 Urología de inmediato si hay sospecha de torsión, con ultrasonido Doppler. Hora de inicio del dolor: ___. Interconsulta: ___.

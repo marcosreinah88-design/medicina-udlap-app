@@ -1,4 +1,5 @@
 @m fiebre | Fiebre o sepsis | infección, sepsis, choque séptico, escalofrío, bacteriemia, neutropenia
+@g adulto | Infecciones
 @f ssc-2026, sepsis3, pmc-vasopresores, aafp-pielonefritis-2020, aafp-nac-2020, idsa-intraabdominal, ficha-paracetamol, nom-004
 @a inf-sepsis, inf-meningitis, neu-nac
 @c qsofa, sofa, sirs, curb-65
@@ -48,6 +49,7 @@ N2 ___ (infección sin sepsis / sepsis / choque séptico) de foco ___.
 N3 Cultivos a las ___, antibiótico (___) a las ___, líquidos ___ mL, control del foco y repetir lactato en ___ h.
 
 @m glucosa | Azúcar muy alta | hiperglucemia, cetoacidosis, estado hiperosmolar, diabetes descontrolada, CAD, EHH
+@g adulto | Riñón y metabolismo
 @f ada-crisis-2024, nom-004
 @a end-cad, nef-hiperk
 @c brecha-anionica, osmolaridad, sodio-corregido, delta-ratio, winter
@@ -92,6 +94,7 @@ N2 ___ (cetoacidosis leve/moderada/grave / estado hiperosmolar / hiperglucemia s
 N3 Líquidos, potasio, insulina ___ UI/h desde las ___, glucosa cada hora, electrolitos y gasometría cada 2-4 h, y tratar el detonante.
 
 @m renal | Dolor de costado o de espalda | cólico renal, litiasis, piedras, pielonefritis, lumbalgia, cintura, riñón
+@g adulto | Riñón y metabolismo
 @f eau-litiasis-2025, nice-ng118, aafp-pielonefritis-2020, aafp-tamsulosina, nhs-cauda, msd-lumbalgia, ficha-ketorolaco, ficha-metamizol, ficha-paracetamol, nom-004
 @c qsofa, ckd-epi
 ! Fiebre con obstrucción o piedra | Drenaje urgente (catéter o nefrostomía) y antibiótico de inmediato.
@@ -134,6 +137,7 @@ N2 Probable ___ (cólico renal / pielonefritis / lumbalgia mecánica), sin/con d
 N3 Analgesia, orina y función renal, imagen según sospecha. Alta con datos de alarma si controla el dolor y tolera vía oral, o ingreso por ___.
 
 @m alergia | Reacción alérgica | anafilaxia, ronchas, urticaria, angioedema, picadura, hinchazón de cara
+@g adulto | Emergencias
 @f wao-2020, msd-anafilaxia, pmc-anafilaxia-2014, nom-004
 @a urg-anafilaxia
 ! Piel más dificultad para respirar, hipotensión o vómito repetido | Anafilaxia: adrenalina IM en el muslo ya.

@@ -127,4 +127,13 @@
 - [x] `tools-guardia/` → `site/guardia.js`: 15 motivos con datos de alarma, preguntas, estudios, dosis (calculadora por peso) y nota de ingreso según la NOM-004.
 - [x] Atajo en la portada, sin internet, inglés en la interfaz y prueba en cada PR.
 - [ ] Falta que un médico revise las dosis. Las revisaron agentes contra fuentes públicas.
-- [ ] Solo adultos: pediatría queda pendiente si Marcos la pide.
+- [x] Pediatría y más urgencias: ver la ampliación del 24 dic.
+
+## 24 dic 2026 · Modo guardia, ampliación
+- [x] De 15 a 59 motivos: 42 de adulto, 7 de gineco-obstetricia y 10 de pediatría, con grupos y secciones en la pantalla de inicio.
+- [x] Escalas y mapas de algoritmos se abren dentro de la hoja; el resultado de la escala puede pasar a la nota.
+- [x] «Lo de tu hospital» por motivo y «Mi formato de nota», guardados en el aparato y sincronizados.
+- [x] La nota se llena con alarmas, respuestas, signos vitales, estudios, sospechas y fármacos marcados.
+- [x] Dosis mínima (piso) en los cálculos por kilo.
+- [ ] Falta que un médico revise las dosis. Las revisaron agentes contra fuentes públicas.
+- [ ] Sin dosis a propósito, por no confirmarla en una fuente abierta: ácido acetilsalicílico en Kawasaki, adrenalina de 1 mg/mL nebulizada en crup, vasopresores en pediatría, dosis inicial de lactulosa y etanol en metanol.

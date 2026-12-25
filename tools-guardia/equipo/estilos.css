@@ -224,3 +224,7 @@ html.reduce-motion .ge *{transition:none!important;animation:none!important;scro
 .ge-hm:empty{display:none}
 .ge-hm.ge-mal{color:var(--gd-rj)}
 @media (min-width:700px){.ge-velo{align-items:center}.ge-hoja{border-radius:22px}}
+.ge-fin{margin-top:28px}
+.ge-finc{margin-top:28px;padding:16px;background:var(--gd-c);border:2px solid var(--gd-rj);border-radius:18px}
+.ge-finc .gd-sec{margin:0}
+.ge-finc p{margin-top:8px}

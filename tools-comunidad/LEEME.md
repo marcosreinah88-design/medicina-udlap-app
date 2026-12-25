@@ -61,8 +61,15 @@ Preparar el grupo (solo desde el editor de SQL, sin permiso para nadie más): `s
 `c_grupo(id, nombre, materia, invitacion, entrar_dia, entrar_n)`, `c_persona(id, grupo, apodo, codigo_hash, rol, creado)`, `c_tema(id, materia, nombre, orden)`, `c_pregunta(id text, tema, grupo null = de todos, aporte null, texto, opciones jsonb, correcta, porque)`, `c_respuesta(persona, pregunta, primera boolean, ultima boolean, veces, ts, acierto_dia, pk(persona,pregunta))`, `c_aporte(...)`, `c_tarjeta(id, persona, tema null, f, r, caja, toca date, ts, repaso_dia, bien_dia)`. Las columnas nuevas de tablas ya creadas están en el bloque `alter table` de `base.sql`. Borrado en cascada. Ids `uuid` salvo tema (`int`) y pregunta.
 
 ## Cliente
-`ComunidadDatos.crea({url, clave, guarda=localStorage, fetch})` → objeto con `llama(nombre, p)` (agrega `k`; con `clave` manda los encabezados `apikey` y `Authorization: Bearer`), `codigo()`, `ponCodigo(k)`, `olvida()`. Lanza `Error` con `.clave` (una de las de arriba, o `red`).
+`ComunidadDatos.crea({url, clave, guarda=localStorage, fetch})` → objeto con `llama(nombre, p)` (agrega `k`; la clave pública `sb_publishable_…` va solo en el encabezado `apikey`, nunca en `Authorization`), `codigo()`, `ponCodigo(k)`, `olvida()`. Lanza `Error` con `.clave` (una de las de arriba, o `red`).
 `ComunidadGizmo.deTexto(texto)` → `{tarjetas:[{f,r}], dudosas:[{f,r,motivo}]}`; `ComunidadGizmo.deRenglones(paginas)` igual, con `paginas=[[{x,y,ancho,alto,t}]]`; `ComunidadGizmo.dePDF(File|ArrayBuffer)` → promesa de lo mismo; todo se lee en el aparato, el PDF nunca se sube.
+
+## En línea (solo prueba de Marcos)
+- **Base:** proyecto de Supabase de Marcos. Lo aplicado está en `supabase/migrations/`, en orden y con la versión que le puso Supabase. `base.sql` sigue siendo la fuente que se lee y se prueba.
+- **Cambiar la base:** se edita `base.sql`, se escribe una migración nueva solo con lo que cambia (nunca se edita una ya aplicada) y se corre `test-migraciones.mjs`, que exige que las migraciones y `base.sql` dejen la misma base. Luego se aplica en Supabase y se compara `HUELLAS=1 node --test tools-comunidad/test-migraciones.mjs` con la consulta `HUELLA` corrida allá.
+- **Página:** proyecto `comunidad-medicina` de Vercel, raíz `tools-comunidad/web`. Al publicar corre `web/armar.mjs`, que copia la página a `salida/` y escribe `config.js` con las variables `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`. Rechaza cualquier clave que no sea la pública.
+- El código personal y la invitación del grupo nunca van al repo ni al PR.
+- El plan gratis de Supabase pausa el proyecto tras cerca de una semana sin uso; los datos se conservan y se reactiva desde su panel.
 
 ## Juego
 Pedido de Marcos (24 dic 2026): «bonito, dinámico y entretenido», como las apps para estudiar con amigos. Diseño propio: no se copian marcas, figuras, colores ni sonidos de otras apps.

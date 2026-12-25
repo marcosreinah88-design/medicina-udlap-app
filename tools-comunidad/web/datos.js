@@ -62,7 +62,8 @@
       var cab = { 'Content-Type': 'application/json' };
       if (clave) {
         cab.apikey = clave;
-        cab.Authorization = 'Bearer ' + clave;
+        // Las claves nuevas de Supabase (sb_publishable_…) van solo en apikey; las viejas son un JWT y van en los dos.
+        if (clave.indexOf('eyJ') === 0) cab.Authorization = 'Bearer ' + clave;
       }
 
       var pedido;

@@ -654,6 +654,21 @@ function cuentas(m){
     el("span",{},[el("b",{},[String(m.pend)])," ",m.pend===1?"pendiente":"pendientes"])
   ]);
 }
+/* al final de las tres pestañas; pide confirmar porque borra la lista de todos */
+function finGuardia(m){
+  if(UI.terminando||UI.conf!=="terminar")return el("button",{type:"button",cls:"gd-b gd-w ge-peligro ge-fin","data-ge-a":"terminar",disabled:!!UI.terminando},[UI.terminando?"Terminando…":"Terminar guardia"]);
+  return el("section",{cls:"ge-finc",role:"status"},[
+    el("h2",{cls:"gd-sec"},["¿Terminar la guardia?"]),
+    m.pend?el("p",{},[el("strong",{},[m.pend===1?"Queda 1 pendiente sin terminar.":"Quedan "+m.pend+" pendientes sin terminar."])]):null,
+    el("p",{},["La lista se borra en todos los celulares del equipo y no se puede recuperar. Solo queda el marcador final."]),
+    el("div",{cls:"ge-botones"},[
+      el("button",{type:"button",cls:"gd-b p","data-ge-a":"no-terminar"},["Seguir en guardia"]),
+      el("button",{type:"button",cls:"gd-b","data-ge-a":"copia-entrega"},["Copiar entrega"]),
+      el("button",{type:"button",cls:"gd-b ge-peligro","data-ge-a":"terminar"},["Sí, terminar"])
+    ]),
+    MSG?el("p",{},[MSG]):null
+  ]);
+}
 function conGuardia(w){
   var e=est(),nom=(e&&e.n&&e.n[0])||"Entrando…";
   var m=GuardiaDatos.marcador(e),gente=personas(e);
@@ -683,6 +698,7 @@ function conGuardia(w){
   else if(UI.tab==="equipo")pan.appendChild(vistaEquipo());
   else pan.appendChild(vistaPendientes());
   w.appendChild(pan);
+  w.appendChild(finGuardia(m));
 }
 function vista(){
   var w=el("div",{cls:"gd-in ge-in"});
@@ -1025,11 +1041,9 @@ function vistaEquipo(){
     el("button",{type:"button",cls:"gd-tg","data-ge-a":"juega"},[jg?"No jugar":"Volver a jugar"])
   ]));
   w.appendChild(el("button",{type:"button",cls:"gd-b gd-w","data-ge-a":"copia-lista"},["Copiar lista para WhatsApp"]));
-  var quiereTerminar=UI.conf==="terminar",quiereSalir=UI.conf==="salir";
-  w.appendChild(el("details",{cls:"gd-de","data-ge-d":"mas",open:!!(DET.mas||UI.terminando||quiereTerminar||quiereSalir)},[
+  var quiereSalir=UI.conf==="salir";
+  w.appendChild(el("details",{cls:"gd-de","data-ge-d":"mas",open:!!(DET.mas||quiereSalir)},[
     el("summary",{},["Más"]),
-    el("p",{cls:"gd-nota"},["Terminar guardia borra la lista en todos los aparatos. Solo queda el marcador final."]),
-    el("button",{type:"button",cls:"gd-b gd-w ge-peligro","data-ge-a":"terminar",disabled:!!UI.terminando},[UI.terminando?"Terminando…":quiereTerminar?"Toca otra vez: se borra para todos":"Terminar guardia"]),
     el("p",{cls:"gd-nota"},["Salir de esta guardia solo la quita de este aparato. La lista sigue para el equipo."]),
     el("button",{type:"button",cls:"gd-b gd-w","data-ge-a":"salir"},[quiereSalir?"Toca otra vez para salir":"Salir de esta guardia"])
   ]));
@@ -1324,6 +1338,7 @@ function acciona(a,x,b){
   case "terminar":
     if(UI.conf==="terminar"){UI.conf="";pideFin()}else{UI.conf="terminar";pinta()}
     break;
+  case "no-terminar":UI.conf="";pinta();break;
   case "salir":
     if(UI.conf==="salir"){UI.conf="";salir()}else{UI.conf="salir";pinta()}
     break;

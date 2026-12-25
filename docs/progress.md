@@ -157,3 +157,4 @@
 ## 24 dic 2026 · Resultados en la carpeta de cada quien
 - [x] Subir foto o PDF desde un pendiente a la carpeta propia (Google Drive u otro lugar), sin guardar nada en la app. Acomodo por paciente predeterminado y editable. Pruebas con un Google simulado.
 - [ ] Activar Google Drive: falta crear el cliente de Google y poner sus dos claves en Vercel (pasos en `tools-guardia/equipo/LEEME.md`).
+- [x] «Terminar guardia» a la vista al final de las tres pestañas, con confirmación que avisa cuántos pendientes quedan (antes estaba en Marcador → Más).

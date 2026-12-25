@@ -43,3 +43,4 @@
 - 24 dic 2026 · Comunidad: al pegar en el editor de SQL, el código queda con otro fin de línea (CRLF) y su huella cambia aunque sea idéntico. La comparación ya lo ignora.
 - 25 dic 2026 · Comunidad: el reto se trababa en el celular por capas más grandes que la pantalla animándose siempre, un reloj redibujado en cada cuadro y dos vueltas a la base por respuesta. Lección: medir con el procesador frenado antes de publicar algo animado.
 - 25 dic 2026 · App personal: el iPhone ignora `user-scalable=no` en una página abierta en Safari. Hay que cancelar los gestos de dos dedos en el código (`tools-movil/movil.js`, `web/app.js`).
+- 24 dic 2026 · Comunidad: romper el hielo a toques seguidos podía contestar por accidente la opción de abajo (lo vio Marcos). Lección: lo que se quita tocando no puede dejar un botón activo en el mismo punto; hay que esperar a que el dedo pare, y probarlo con toques táctiles de más.

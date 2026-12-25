@@ -11,8 +11,11 @@ Página aparte de la app personal: práctica, fallas del grupo por tema, apuntes
 | `web/gizmo.js` | Convierte texto o PDF en tarjetas. Expone `ComunidadGizmo`. |
 | `web/pantallas.js`, `web/comunidad.css`, `web/index.html` | Pantallas. |
 | `web/importar.js` | Lee archivos de otras apps (Anki, Excel, CSV, PDF, texto). Expone `ComunidadImportar`; usa `gizmo.js` para PDF y texto. |
+| `web/reto.js`, `web/reto.css` | Reto en vivo: sala, cuenta, pregunta, resultado y podio. |
+| `web/reloj.js` | Hora compartida con el servidor. Expone `ComunidadReloj`. |
+| `web/efectos.js` | Partículas, sonidos (hechos en el aparato, sin archivos) y vibración. Expone `ComunidadEfectos`; con «Reducir movimiento» no dibuja nada. |
 | `web/vendor/` | pdf.js (Apache 2.0), solo se baja al elegir un PDF. |
-| `test-base.mjs`, `test-gizmo.mjs`, `test-importar.mjs` | Pruebas. |
+| `test-base.mjs`, `test-gizmo.mjs`, `test-importar.mjs`, `test-reloj.mjs` | Pruebas. |
 
 ## Privacidad
 - Se guarda apodo, respuestas, aportes y tarjetas. Nunca nombre, correo ni teléfono.
@@ -72,6 +75,8 @@ Pedido de Marcos (24 dic 2026): «bonito, dinámico y entretenido», como las ap
 - `c_liga {k, si}` activa o quita a la persona de la liga. Predeterminado: sale.
 
 ### Reto en vivo
+El inicio busca retos abiertos cada 8 s mientras está a la vista (unos 8 minutos; luego espera a que se vuelva a abrir la pantalla) y muestra la invitación sola.
+
 De 1 a 30 jugadores del mismo grupo contestan a la vez. **El reloj es el de la base**; no hay anfitrión que avance: cada llamada a `c_reto` avanza la fase si ya toca (con `select … for update`). Se espera solo a quien sigue activo y llamó a `c_reto` en los últimos 10 s (columna `visto`); la pregunta dura 20 s igual como máximo.
 
 | Función | Recibe | Devuelve |
@@ -79,13 +84,15 @@ De 1 a 30 jugadores del mismo grupo contestan a la vez. **El reloj es el de la b
 | `c_reto_crear` | `{k, tema?, n?}` | `{reto}`. `n` = 5, 8 (si falta) o 12. Quien crea queda unido. |
 | `c_reto_unir` | `{k, reto}` | `{}` solo en `sala` (`no_existe` si ya empezó o caducó) |
 | `c_reto_empezar` | `{k, reto}` | `{}` solo quien lo creó |
-| `c_reto` | `{k, reto}` | el estado, abajo |
-| `c_reto_responder` | `{k, reto, i, opcion}` | `{}`; una sola respuesta por pregunta; tarde o repetida = `datos` |
+| `c_reto` | `{k, reto, tengo?}` | el estado, abajo. `tengo` = índice de la pregunta que ya se bajó, para no repetirla |
+| `c_reto_responder` | `{k, reto, i, opcion, t?}` | `{}`; una sola respuesta por pregunta. `t` = hora del toque (ms del servidor): se respeta hasta 1.5 s atrás, para que la red lenta no quite puntos (alterarla daría a lo más 38 puntos por acierto; se acepta). Repetir la misma opción devuelve `{repetida:true}` sin contarla otra vez; otra opción o fuera de tiempo = `datos` |
+| `c_reto_reaccion` | `{k, reto, n}` | `{}`; `n` de 0 a 5; una cada 700 ms |
 | `c_reto_salir` | `{k, reto}` | `{}`. En `sala`: si sale quien creó, el reto se borra; si sale otra persona, sale de la lista. Después de empezar queda como jugador inactivo: conserva puntos y lugar, no se le espera y ya no puede contestar (`datos`). |
 
-Fases: `sala` → `cuenta` (3 s) → `pregunta` (20 a 60 s según lo largo del texto, o en cuanto contestaron todos) → `resultado` (8 a 15 s según la explicación) → siguiente `pregunta` … → `fin`.
+Fases: `sala` → `cuenta` (4 s) → `pregunta` (2.4 s para leer sin opciones, 20 a 60 s para contestar según lo largo del texto o hasta que contesten todos, y 0.7 s de gracia para lo que viene en camino) → `resultado` (1.4 s de suspenso y 8 a 15 s según la explicación) → siguiente `pregunta` … → `fin`.
 
-`c_reto` devuelve `{fase, i, total, tema, creador:true|false, quedan_ms, dura_ms, jugadores:[{id,apodo,avatar,puntos,lugar,yo,contesto,activo}], pregunta:{texto,opciones}|null, mia, correcta, porque, reparto, gane}`.
+`c_reto` devuelve `{fase, i, total, tema, creador:true|false, quedan_ms, dura_ms, jugadores:[{id,apodo,avatar,puntos,lugar,yo,contesto,activo,enlinea,reac:[n,ts]}], mis:{aciertos,racha,mejor}, ahora, desde, abre, cierra, sigue, pregunta:{texto,opciones}|null, mia, correcta, porque, reparto, gane}`.
+- **Sincronía**: `ahora`, `desde`, `abre`, `cierra` y `sigue` son horas del servidor en ms. `reloj.js` calcula cuánto difiere cada aparato con la respuesta de menor viaje, y `reto.js` muestra opciones, cierre, resultado y podio cuando llega esa hora, no cuando llega la respuesta de la red. Los datos viajan durante la lectura y el suspenso, así que un aparato lento alcanza a los demás. Sin red el juego sigue con su reloj y reintenta la respuesta hasta el cierre.
 - `correcta`, `porque`, `reparto` (cuántos eligieron cada opción), `mia` y `gane` (puntos de esta pregunta) solo en `resultado`; en `pregunta` son `null`, salvo `mia`. `reparto` solo si contestaron 5 o más; si no, `null` (no se ve quién eligió qué). **La respuesta correcta nunca viaja antes.** `puntos` de los demás tampoco cambia hasta `resultado`.
 - Puntos por acierto: 500 a 1000 según rapidez (`500 + 500 * restante / duración`), más 100 por cada acierto seguido previo, hasta 300. Falla: 0.
 - Al llegar a `fin` se suman a `c_puntos`: 5 por jugar y 20, 12 y 6 a los tres primeros (solo si jugaron 2 o más). Una sola vez.
@@ -98,7 +105,7 @@ Pedido de Marcos (24 dic 2026). Todo se lee en el aparato; el archivo nunca se s
 
 | App | Cómo salen las tarjetas (revisado 24 dic 2026) | Se lee como |
 |---|---|---|
-| Gizmo | En el navegador: My decks → tres puntos → Print → Guardar como PDF. Cada tarjeta sale con las etiquetas «Front» y «Back». | PDF |
+| Gizmo | En el navegador: My decks → tres puntos → Print → Guardar como PDF. Probado con dos mazos públicos reales (24 dic 2026): las tarjetas de frente y reverso salen con «Front» y «Back»; las de completar no traen etiqueta ni dicen qué palabra se tapa, así que la app sugiere una y la persona la cambia con un toque. | PDF |
 | Anki | Exportar el mazo (.apkg) | `.apkg`, `.colpkg` o texto |
 | Quizlet | Solo en quizlet.com y solo mazos que hizo esa persona: tres puntos → Export → Copy text | texto pegado |
 | Knowt | En la web: Materials → tres puntos → Export as PDF | PDF |

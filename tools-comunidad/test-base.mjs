@@ -403,8 +403,8 @@ test('reto: 3 jugadores, respuesta doble, respuesta tarde, avance por reloj, pre
   assert.equal(await claveDe(llama('c_reto_empezar', { k: S.ana.k, reto: r1 })), 'no_existe');
   assert.equal(await claveDe(llama('c_reto_unir', { k: S.dani.k, reto: r1 })), 'no_existe', 'no se une con el reto empezado');
 
-  // Cuenta regresiva de 3 s: se mueve el reloj en vez de esperar.
-  await sql(`update public.c_reto set desde = clock_timestamp() - interval '4 seconds' where id = '${r1}';`);
+  // Cuenta regresiva de 4 s: se mueve el reloj en vez de esperar.
+  await sql(`update public.c_reto set desde = clock_timestamp() - interval '5 seconds' where id = '${r1}';`);
   let s = await estadoReto(S.ana.k, r1);
   assert.equal(s.fase, 'pregunta');
   assert.equal(s.i, 0);
@@ -434,7 +434,7 @@ test('reto: 3 jugadores, respuesta doble, respuesta tarde, avance por reloj, pre
 
   // Helper: pasar de resultado a la siguiente pregunta.
   const siguiente = async () => {
-    await sql(`update public.c_reto set desde = clock_timestamp() - interval '15 seconds' where id = '${r1}';`);
+    await sql(`update public.c_reto set desde = clock_timestamp() - interval '16 seconds' where id = '${r1}';`);
     return estadoReto(S.ana.k, r1);
   };
   const preguntaDe = async (i) => (await json(`select json_agg(x) from (select id, correcta, jsonb_array_length(opciones) n from public.c_pregunta where id = (select (preguntas)[${i + 1}] from public.c_reto where id = '${r1}')) x;`))[0];
@@ -445,7 +445,7 @@ test('reto: 3 jugadores, respuesta doble, respuesta tarde, avance por reloj, pre
   assert.equal(s.i, 1);
   const p1 = await preguntaDe(1);
   await llama('c_reto_responder', { k: S.ana.k, reto: r1, i: 1, opcion: bien(p1) });
-  await atrasa(r1, s.dura_ms / 1000 + 1);
+  await atrasa(r1, s.dura_ms / 1000 + 4);
   assert.equal(await claveDe(llama('c_reto_responder', { k: S.cata.k, reto: r1, i: 1, opcion: bien(p1) })), 'datos', 'respuesta tarde');
   s = await estadoReto(S.ana.k, r1);
   assert.equal(s.fase, 'resultado');
@@ -467,7 +467,7 @@ test('reto: 3 jugadores, respuesta doble, respuesta tarde, avance por reloj, pre
   const p3 = await preguntaDe(3);
   await llama('c_reto_responder', { k: S.ana.k, reto: r1, i: 3, opcion: bien(p3) });
   await llama('c_reto_responder', { k: S.bea.k, reto: r1, i: 3, opcion: mal(p3) });
-  await atrasa(r1, s.dura_ms / 1000 + 1);
+  await atrasa(r1, s.dura_ms / 1000 + 4);
   s = await estadoReto(S.ana.k, r1);
   assert.equal(s.fase, 'resultado');
   assert.equal(s.jugadores.find((j) => j.apodo === 'Cata').contesto, false);
@@ -494,6 +494,49 @@ test('reto: 3 jugadores, respuesta doble, respuesta tarde, avance por reloj, pre
   await estadoReto(S.bea.k, r1);
   await estadoReto(S.ana.k, r1);
   assert.deepEqual(await puntosHoy(ids), despues, 'los premios se dan una sola vez');
+});
+
+test('reto: misma hora para todos, reintento sin castigo, toque con red lenta y reacciones', async () => {
+  const { reto } = await llama('c_reto_crear', { k: S.ana.k, tema: S.t1, n: 5 });
+  await llama('c_reto_unir', { k: S.bea.k, reto });
+  await llama('c_reto_empezar', { k: S.ana.k, reto });
+  await sql(`update public.c_reto set desde = clock_timestamp() - interval '4100 milliseconds' where id = '${reto}';`);
+  const a = await estadoReto(S.ana.k, reto);
+  const b = await estadoReto(S.bea.k, reto);
+  assert.deepEqual([a.desde, a.abre, a.cierra, a.sigue], [b.desde, b.abre, b.cierra, b.sigue], 'todos reciben las mismas horas');
+  assert.equal(a.abre - a.desde, 2400);
+  assert.equal(a.cierra - a.abre, a.dura_ms);
+  assert.equal(a.sigue - a.cierra, 700);
+  assert.ok(Math.abs(a.ahora - Date.now()) < 2000);
+  assert.equal(a.mis, null, 'la racha revelaría si acertaste antes de tiempo');
+  assert.equal('pregunta' in (await llama('c_reto', { k: S.ana.k, reto, tengo: 0 })), false, 'no repite la pregunta que ya tiene');
+
+  const pr = (await json(`select json_agg(x) from (select correcta, jsonb_array_length(opciones) n from public.c_pregunta where id = (select (preguntas)[1] from public.c_reto where id = '${reto}')) x;`))[0];
+  // La pregunta lleva 10 s abierta. Ana tocó hace 1 s; Bea dice que tocó hace 9 s: solo se le creen 1.5 s.
+  await sql(`update public.c_reto set desde = clock_timestamp() - interval '12400 milliseconds' where id = '${reto}';`);
+  const t = Date.now();
+  await llama('c_reto_responder', { k: S.ana.k, reto, i: 0, opcion: bien(pr), t: t - 1000 });
+  assert.deepEqual(await llama('c_reto_responder', { k: S.ana.k, reto, i: 0, opcion: bien(pr), t: t - 1000 }), { repetida: true });
+  assert.equal(await claveDe(llama('c_reto_responder', { k: S.ana.k, reto, i: 0, opcion: mal(pr), t })), 'datos', 'no se puede cambiar');
+  await llama('c_reto_responder', { k: S.bea.k, reto, i: 0, opcion: bien(pr), t: t - 9000 });
+  assert.deepEqual(await llama('c_reto_responder', { k: S.ana.k, reto, i: 0, opcion: bien(pr), t: t - 1000 }), { repetida: true }, 'el reintento vale aunque ya haya resultado');
+  const ga = await estadoReto(S.ana.k, reto);
+  const gb = await estadoReto(S.bea.k, reto);
+  assert.equal(ga.fase, 'resultado');
+  const T = a.dura_ms / 1000;
+  const da = 500 + (500 * (T - 9)) / T;
+  const max = 500 + (500 * (T - 8.4)) / T;
+  assert.ok(Math.abs(ga.gane - da) < 12, `Ana ${ga.gane} vs ${da}`);
+  assert.ok(gb.gane <= max + 2, `Bea ${gb.gane} no pasa de ${max}`);
+  assert.deepEqual(ga.mis, { aciertos: 1, racha: 1, mejor: 1 });
+
+  await llama('c_reto_reaccion', { k: S.bea.k, reto, n: 3 });
+  await llama('c_reto_reaccion', { k: S.bea.k, reto, n: 4 });
+  const j = (await estadoReto(S.ana.k, reto)).jugadores.find((x) => x.apodo === 'Bea');
+  assert.equal(j.reac[0], 3, 'la segunda, tan seguida, se ignora');
+  assert.equal(await claveDe(llama('c_reto_reaccion', { k: S.bea.k, reto, n: 6 })), 'datos');
+  assert.equal(await claveDe(llama('c_reto_reaccion', { k: S.dani.k, reto, n: 1 })), 'no_existe');
+  await sql(`delete from public.c_reto where id = '${reto}';`);
 });
 
 test('reto: salir en sala, creador que sale borra el reto', async () => {

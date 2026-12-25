@@ -139,4 +139,5 @@
 - Va aparte de la app personal: sin AnKing, Dr. Leal, CTO, exámenes ni modo guardia. Marcos eligió «Solo material propio»: con el grupo se comparte solo lo propio y con fuente; las tarjetas traídas de otras apps quedan privadas.
 - La página solo llama funciones de la base; ninguna tabla se puede leer directo. El porcentaje del grupo sale con 5 personas o más y nadie, ni el administrador, ve las respuestas de otra persona.
 - Los archivos de otras apps se leen en el aparato y no se suben.
+- Reto: todo cambia por la hora del servidor, no por la llegada de la red. Se manda la pregunta 2.4 s antes de abrir las opciones para que un celular lento alcance a los demás. Sin canal en tiempo real: con consultas cortas basta y no gasta conexiones del plan gratis.
 - Aceptado: si dos grupos usan la misma pregunta de la guía, alguien del otro grupo puede ver su respuesta en práctica durante el reto. Bloquearla para todos dejaría que un grupo estorbe a otro.

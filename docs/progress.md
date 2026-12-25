@@ -163,5 +163,8 @@
 - [x] Traer tarjetas de Gizmo, Anki, Quizlet, Knowt, RemNote, Brainscape, Kahoot y Excel o Sheets, revisarlas y descargarlas.
 - [x] Reto completo con cinco celulares simulados contra la base real; seis importaciones de principio a fin.
 - [ ] Ponerla en línea solo para Marcos (falta su cuenta gratis de Supabase). Nadie invitado.
-- [ ] Probar con un PDF real de Gizmo y un reporte real de Kahoot (los de prueba se armaron imitando el formato).
+- [x] Lectura de Gizmo probada con dos mazos públicos reales: 57 tarjetas y 180 frases, todas completas.
+- [x] Reto sincronizado por hora del servidor: cinco celulares simulados muestran las opciones con menos de 50 ms de diferencia, también con red mala (retrasos de hasta 1.1 s y 14 % de llamadas cortadas), sin perder respuestas.
+- [x] Diseño nuevo del reto, inicio y práctica: efectos, reacciones, tabla con rebases y podio por pasos.
+- [ ] Probar un reporte real de Kahoot (el de prueba se armó imitando el formato) y el reto en teléfonos reales.
 - [ ] Que un médico revise las 690 preguntas, sobre todo las 55 con dosis, antes de invitar a alguien.

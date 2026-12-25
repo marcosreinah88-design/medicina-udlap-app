@@ -35,7 +35,7 @@ export const PUBLICAS = new Set([
   'c_entrar', 'c_estado', 'c_practica', 'c_responder', 'c_subir', 'c_aporte', 'c_pendientes',
   'c_revisar', 'c_borrar_aporte', 'c_personas', 'c_rol', 'c_tarjetas_guardar', 'c_tarjetas',
   'c_tarjeta_repaso', 'c_tarjeta_borrar', 'c_salir', 'c_avatar', 'c_liga', 'c_reto_crear',
-  'c_reto_unir', 'c_reto_empezar', 'c_reto', 'c_reto_responder', 'c_reto_salir',
+  'c_reto_unir', 'c_reto_empezar', 'c_reto', 'c_reto_responder', 'c_reto_salir', 'c_reto_reaccion',
   'c_nueva_invitacion', 'c_quitar_persona',
 ]);
 

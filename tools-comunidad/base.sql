@@ -137,6 +137,10 @@ alter table public.c_tarjeta add column if not exists bien_dia date;           -
 alter table public.c_reto_jugador add column if not exists activo boolean not null default true; -- false = salió después de empezar
 alter table public.c_reto_jugador add column if not exists visto timestamptz not null default now(); -- última llamada a c_reto
 
+alter table public.c_reto_jugador add column if not exists reac int;               -- última reacción (0 a 5)
+alter table public.c_reto_jugador add column if not exists reac_ts timestamptz;
+alter table public.c_reto_jugador add column if not exists mejor int not null default 0; -- mejor racha del reto
+
 -- ===================== Auxiliares =====================
 
 create or replace function public.c_falla(c text) returns void
@@ -379,18 +383,27 @@ begin
 end $$;
 
 -- Avanza la máquina de fases del reto según el reloj de la base. Debe llamarse con la fila bloqueada.
+-- Tiempos fijos del reto, en ms. Todos los aparatos los usan con la hora del servidor:
+--   abre    la pregunta se lee antes de que aparezcan las opciones, y da margen a que llegue a todos
+--   gracia  espera después del cierre a respuestas que venían en camino
+--   revela  suspenso antes de mostrar la correcta
+create or replace function public.c_reto_ms(que text) returns int
+language sql immutable set search_path = '' as $$
+  select case que when 'abre' then 2400 when 'gracia' then 700 when 'revela' then 1400 end
+$$;
+
 create or replace function public.c_reto_dura(fase text, preguntas text[], i int) returns int
 language plpgsql security definer set search_path = '' stable as $$
 declare q public.c_pregunta;
 begin
-  if fase = 'cuenta' then return 3000; end if;
+  if fase = 'cuenta' then return 4000; end if;
   if fase not in ('pregunta', 'resultado') then return null; end if;
   select * into q from public.c_pregunta where id = preguntas[i + 1];
   if fase = 'pregunta' then
     -- Un caso largo necesita más tiempo de lectura: de 20 a 60 s.
-    return 1000 * least(60, greatest(20, 12 + ceil((char_length(q.texto) + char_length(q.opciones::text)) / 14.0)::int));
+    return public.c_reto_ms('abre') + public.c_reto_ms('gracia') + 1000 * least(60, greatest(20, 12 + ceil((char_length(q.texto) + char_length(q.opciones::text)) / 14.0)::int));
   end if;
-  return 1000 * least(15, greatest(8, 6 + ceil(char_length(coalesce(q.porque, '')) / 25.0)::int));
+  return 1000 * least(16, greatest(9, 7 + ceil(char_length(coalesce(q.porque, '')) / 25.0)::int));
 end $$;
 
 -- Un caso clínico no dice su tema (sería dar la respuesta); una pregunta suelta sí, porque sin él no se entiende.
@@ -469,12 +482,22 @@ declare
   reparto jsonb := null;
   jugs jsonb;
   ahora timestamptz := clock_timestamp();
+  ms_desde bigint;
+  abre int;
+  yoj public.c_reto_jugador;
 begin
   select * into r from public.c_reto where id = rid;
+  select * into yoj from public.c_reto_jugador where reto = rid and persona = yo_id;
+  ms_desde := floor(extract(epoch from r.desde) * 1000)::bigint;
+  abre := case when r.fase = 'pregunta' then public.c_reto_ms('abre') when r.fase = 'resultado' then public.c_reto_ms('revela') else 0 end;
   dur := public.c_reto_dura(r.fase, r.preguntas, r.i);
   if dur is null and r.fase in ('pregunta', 'resultado') then dur := 20000; end if;
   if dur is not null then
     quedan := greatest(0, floor(extract(epoch from (r.desde + make_interval(secs => dur / 1000.0) - ahora)) * 1000))::bigint;
+    if r.fase = 'pregunta' then
+      dur := dur - public.c_reto_ms('abre') - public.c_reto_ms('gracia');
+      quedan := least(dur, greatest(0, quedan - public.c_reto_ms('gracia')));
+    end if;
   end if;
   if r.fase in ('pregunta', 'resultado') then
     select * into qq from public.c_pregunta where id = r.preguntas[r.i + 1];
@@ -493,16 +516,19 @@ begin
   end if;
   select coalesce(jsonb_agg(jsonb_build_object(
       'id', s.id, 'apodo', s.apodo, 'avatar', s.avatar, 'puntos', s.shown,
-      'lugar', s.lugar, 'yo', s.id = yo_id, 'contesto', s.contesto, 'activo', s.activo)
+      'lugar', s.lugar, 'yo', s.id = yo_id, 'contesto', s.contesto, 'activo', s.activo, 'enlinea', s.enlinea, 'reac', s.reac)
     order by s.lugar, s.apodo), '[]'::jsonb) into jugs
   from (
-    select q.id, q.apodo, q.avatar, b.shown, b.contesto, b.activo,
+    select q.id, q.apodo, q.avatar, b.shown, b.contesto, b.activo, b.enlinea, b.reac,
       rank() over (order by b.shown desc) lugar
     from (
       select j.persona,
         j.puntos - (case when r.fase = 'pregunta' then coalesce(x.puntos, 0) else 0 end) shown,
         x.persona is not null contesto,
-        j.activo
+        j.activo,
+        j.visto > ahora - interval '10 seconds' enlinea,
+        case when j.reac_ts > ahora - interval '5 seconds'
+          then jsonb_build_array(j.reac, floor(extract(epoch from j.reac_ts) * 1000)::bigint) end reac
       from public.c_reto_jugador j
       left join public.c_reto_resp x on x.reto = j.reto and x.persona = j.persona and x.i = r.i
       where j.reto = rid
@@ -517,6 +543,15 @@ begin
     'creador', r.creador = yo_id,
     'quedan_ms', quedan,
     'dura_ms', dur,
+    -- Hora del servidor (ms): con ella cada aparato pone su reloj y todos cambian a la vez.
+    'ahora', floor(extract(epoch from clock_timestamp()) * 1000)::bigint,
+    'desde', ms_desde,
+    'abre', ms_desde + abre,
+    'cierra', case when r.fase = 'pregunta' then ms_desde + abre + dur when dur is not null then ms_desde + dur end,
+    'sigue', case when r.fase = 'pregunta' then ms_desde + abre + dur + public.c_reto_ms('gracia') when dur is not null then ms_desde + dur end,
+    'mis', case when r.fase in ('resultado', 'fin') then jsonb_build_object(
+      'aciertos', (select count(*) from public.c_reto_resp x where x.reto = rid and x.persona = yo_id and x.ok),
+      'racha', yoj.seguidas, 'mejor', yoj.mejor) end,
     'jugadores', jugs,
     'pregunta', case when qq.id is not null then jsonb_build_object('texto', qq.texto, 'opciones', qq.opciones, 'pista', public.c_pista(qq.texto, qq.tema)) end,
     'mia', mia,
@@ -1201,7 +1236,7 @@ end $$;
 
 create or replace function public.c_reto(p jsonb) returns jsonb
 language plpgsql security definer set search_path = '' as $$
-declare yo public.c_persona; r public.c_reto; rid uuid;
+declare yo public.c_persona; r public.c_reto; rid uuid; est jsonb;
 begin
   perform public.c_obj(p);
   yo := public.c_k(p);
@@ -1216,7 +1251,30 @@ begin
   -- Llamar a c_reto cuenta como "sigo aquí" (sin esto no se espera a quien no llama en 10 s).
   update public.c_reto_jugador set visto = clock_timestamp() where reto = rid and persona = yo.id;
   perform public.c_avanza(rid);
-  return public.c_reto_estado(rid, yo.id);
+  est := public.c_reto_estado(rid, yo.id);
+  -- Si el aparato ya tiene esta pregunta no se le vuelve a mandar.
+  if jsonb_typeof(p->'tengo') = 'number' and est->'i' = p->'tengo' then
+    est := est - 'pregunta';
+  end if;
+  return est;
+end $$;
+
+-- Reacción que ven los demás de la sala (0 a 5). Una cada 700 ms; las de más se ignoran.
+create or replace function public.c_reto_reaccion(p jsonb) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare yo public.c_persona; rid uuid; n int;
+begin
+  perform public.c_obj(p);
+  yo := public.c_k(p);
+  rid := public.c_uuid(p->'reto');
+  n := public.c_ent(p->'n', 0, 5);
+  if not exists (select 1 from public.c_reto_jugador j join public.c_reto r on r.id = j.reto
+      where j.reto = rid and j.persona = yo.id and r.grupo = yo.grupo) then
+    perform public.c_falla('no_existe');
+  end if;
+  update public.c_reto_jugador set reac = n, reac_ts = clock_timestamp()
+  where reto = rid and persona = yo.id and activo and (reac_ts is null or reac_ts < clock_timestamp() - interval '700 milliseconds');
+  return '{}'::jsonb;
 end $$;
 
 create or replace function public.c_reto_responder(p jsonb) returns jsonb
@@ -1233,6 +1291,8 @@ declare
   pts int := 0;
   dur numeric;
   restante double precision;
+  toque timestamptz;
+  antes int;
   base int;
   bonus int;
 begin
@@ -1241,9 +1301,20 @@ begin
   rid := public.c_uuid(p->'reto');
   ii := public.c_ent(p->'i', 0, 29);
   op := public.c_ent(p->'opcion', 0, 9);
+  -- La hora del toque la dice el aparato y se le creen hasta 1.5 s, para que la red lenta no quite puntos.
+  -- Aceptado: quien altere la página ganaría a lo más 38 puntos por pregunta acertada.
+  toque := clock_timestamp();
+  if jsonb_typeof(p->'t') = 'number' and (p->>'t') ~ '^[0-9]{12,14}$' then
+    toque := least(toque, greatest(toque - interval '1500 milliseconds', to_timestamp((p->>'t')::numeric / 1000.0)));
+  end if;
   select * into r from public.c_reto where id = rid for update;
   if not found or r.grupo <> yo.grupo then
     perform public.c_falla('no_existe');
+  end if;
+  -- El mismo envío repetido (se cortó la red y el aparato reintentó): ya cuenta, no es error.
+  select x.opcion into antes from public.c_reto_resp x where x.reto = rid and x.i = ii and x.persona = yo.id;
+  if antes is not null and antes = op and jsonb_typeof(p->'t') = 'number' then
+    return jsonb_build_object('repetida', true);
   end if;
   perform public.c_avanza(rid);
   select * into r from public.c_reto where id = rid;
@@ -1268,8 +1339,8 @@ begin
   end if;
   ok := op = qq.correcta;
   if ok then
-    dur := coalesce(public.c_reto_dura('pregunta', r.preguntas, r.i), 20000) / 1000.0;
-    restante := least(dur, greatest(0, extract(epoch from (r.desde + make_interval(secs => dur) - clock_timestamp()))));
+    dur := (public.c_reto_dura('pregunta', r.preguntas, r.i) - public.c_reto_ms('abre') - public.c_reto_ms('gracia')) / 1000.0;
+    restante := least(dur, greatest(0, extract(epoch from (r.desde + make_interval(secs => dur + public.c_reto_ms('abre') / 1000.0) - toque))));
     base := 500 + round(500 * restante / dur)::int;
     bonus := least(jug.seguidas * 100, 300);
     pts := base + bonus;
@@ -1277,7 +1348,8 @@ begin
   insert into public.c_reto_resp (reto, i, persona, opcion, ok, puntos, ts)
   values (rid, ii, yo.id, op, ok, pts, clock_timestamp());
   update public.c_reto_jugador
-  set puntos = puntos + pts, seguidas = case when ok then seguidas + 1 else 0 end
+  set puntos = puntos + pts, seguidas = case when ok then seguidas + 1 else 0 end,
+      mejor = greatest(mejor, case when ok then seguidas + 1 else 0 end)
   where reto = rid and persona = yo.id;
   -- Cuenta para las fallas del grupo (primer intento), sin puntos de práctica.
   perform public.c_anota(yo.id, qq.id, ok, false);
@@ -1381,7 +1453,7 @@ declare
     'c_entrar', 'c_estado', 'c_practica', 'c_responder', 'c_subir', 'c_aporte', 'c_pendientes',
     'c_revisar', 'c_borrar_aporte', 'c_personas', 'c_rol', 'c_tarjetas_guardar', 'c_tarjetas',
     'c_tarjeta_repaso', 'c_tarjeta_borrar', 'c_salir', 'c_avatar', 'c_liga', 'c_reto_crear',
-    'c_reto_unir', 'c_reto_empezar', 'c_reto', 'c_reto_responder', 'c_reto_salir',
+    'c_reto_unir', 'c_reto_empezar', 'c_reto', 'c_reto_responder', 'c_reto_salir', 'c_reto_reaccion',
     'c_nueva_invitacion', 'c_quitar_persona'];
 begin
   for fn in

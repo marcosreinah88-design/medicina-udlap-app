@@ -38,7 +38,17 @@
       try { if (guarda) guarda.removeItem(KEY); } catch (e) { /* nada que borrar */ }
     }
 
-    function llama(nombre, p) {
+    // `espera` (ms): corta la llamada si la red se queda colgada y la reporta como «red».
+    function llama(nombre, p, espera) {
+      var corte = espera && window.AbortController ? new AbortController() : null;
+      var reloj = corte ? setTimeout(function () { corte.abort(); }, espera) : null;
+      var fin = function () { clearTimeout(reloj); };
+      var r = pide(nombre, p, corte && corte.signal);
+      r.then(fin, fin);
+      return r;
+    }
+
+    function pide(nombre, p, senal) {
       var cuerpo = {};
       var k;
       var prop;
@@ -60,14 +70,15 @@
         pedido = f(base + '/rest/v1/rpc/' + encodeURIComponent(nombre), {
           method: 'POST',
           headers: cab,
-          body: JSON.stringify({ p: cuerpo })
+          body: JSON.stringify({ p: cuerpo }),
+          signal: senal || undefined
         });
       } catch (e) {
         return Promise.reject(error('red'));
       }
 
       return Promise.resolve(pedido).then(function (res) {
-        return res.text().then(function (texto) {
+        return res.text().then(null, function () { throw error('red'); }).then(function (texto) {
           var j = null;
           try { j = texto ? JSON.parse(texto) : null; } catch (e) { j = null; }
           if (res.ok) return j || {};

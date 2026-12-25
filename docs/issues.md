@@ -37,3 +37,5 @@
 - 24 dic 2026 · Comunidad: el PDF tipo Gizmo perdía sin avisar la primera tarjeta de cada página, porque «Front» se tomaba como encabezado repetido. Lección: al quitar encabezados, comparar el texto exacto y nunca las etiquetas; contar tarjetas de entrada y de salida.
 - 24 dic 2026 · Comunidad: una sola tarjeta de Anki muy larga tumbaba toda la importación, y las pruebas por separado no lo veían. Lección: probar del archivo a la base, y que lo que no cabe se quede fuera con aviso.
 - 24 dic 2026 · Comunidad: el servidor local no mandaba la política de contenido de producción. Ahora usa los encabezados de `web/vercel.json`.
+- 24 dic 2026 · Comunidad: el reto dependía de cuándo llegaba cada respuesta de la red, y un «Empezar» cortado dejaba a todos en la sala. Lección: medir varios aparatos a la vez con red mala (retrasos, cortes y relojes distintos) antes de dar por bueno un juego en vivo.
+- 24 dic 2026 · Comunidad: quien era sacado del grupo a media partida veía el mismo error cada 3 s. Lección: cada pantalla que consulta sola debe saber qué hacer con cada clave de error.

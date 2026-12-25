@@ -1,11 +1,12 @@
 /* Reto en vivo: escenario a pantalla completa (verde profundo, también en modo claro):
    sala, cuenta, pregunta, resultado y fin con podio. Expone window.ComunidadReto.monta(ctx)
-   que devuelve {destruye}. El reloj es el del servidor (quedan_ms). Todo el texto entra con
-   textContent; el SVG de aquí es constante. */
+   que devuelve {destruye}. Lo que se ve depende de la hora del servidor (reloj.js), así que todos los
+   aparatos cambian a la vez; el sondeo solo trae datos. Todo el texto entra con textContent. */
 (function () {
   'use strict';
 
   var LETRAS = ['A', 'B', 'C', 'D', 'E'];
+  var REACCIONES = [['👏', 'Aplauso'], ['🔥', 'Fuego'], ['😂', 'Risa'], ['😱', 'Susto'], ['🧠', 'Cerebro'], ['❤️', 'Corazón']];
   var CLAVE_ABRIR_RETO = 'comunidad.abrirReto';
   var R_ANILLO = 28;
   var CIRC = 2 * Math.PI * R_ANILLO;
@@ -65,236 +66,330 @@
     var D = ctx.datos;
     var ui = ctx.ui;
     var h = ui.h;
+    var FX = window.ComunidadEfectos;
+    var R = window.ComunidadReloj.crea();
     var id = ctx.id;
     var vivo = true;
     var ocupado = false;
+    var pendiente = false;      // pidieron sondear mientras había una llamada en curso
     var tm = null;
-    var tmReloj = null;
+    var cuadroId = null;
     var errores = 0;
     var intentoUnir = false;
     var ultimo = null;          // última respuesta de c_reto
-    var t0 = 0;                 // hora local de llegada de la respuesta
-    var quedanBase = 0;         // quedan_ms de esa respuesta
-    var durActual = 20000;
-    var claveFase = null;       // fase:i (o sala:firma) de lo pintado
-    var respondido = false;
-    var preguntaVista = null;   // {i, pregunta} por si resultado no la trae
+    var claveFase = null;       // fase:i (o sala) de lo pintado
+    var momento = null;         // parte de la fase que ya se mostró
+    var preguntaVista = null;   // {i, pregunta}: el servidor no la repite
+    var eleccion = null;        // {i, opcion, t, estado}: mi respuesta, aunque la red falle
     var timers = [];
-    var tiempoTxt = null;
-    var anunciado = null;
-    var cuentaNum = null;
-    var cuentaEl = null;
-    var tiempoEl = null;
-    var arcoEl = null;
-    var anilloWrap = null;
-    var barraEl = null;
-    var contesEl = null;
-    var filaEl = null;
-    var esperaEl = null;
-    var botonesRes = [];
-    var contestaron = {};
-    var tablaEl = h('ul', { class: 'tabla-reto', 'aria-label': 'Puntos de la sala' });
+    var vista = {};             // elementos vivos de la pantalla actual
     var filas = new Map();
-    var mostrados = {};
-    var miRacha = 0;
-    var mejorRacha = 0;
-    var aciertos = 0;
+    var enSala = {};
+    var reacVistas = {};
+    var lugares = {};
+    var puntosVistos = {};
+    var bloqueo = null;
+    var pidiendo = false;
+    var ultimaReac = 0;
+    var tablaEl = h('ul', { class: 'tabla-reto', 'aria-label': 'Puntos de la sala' });
     var cuerpo = h('div', { class: 'reto-cuerpo' });
     var raiz = h('section', { class: 'reto pant' });
-    var salirBtn = h('button', { type: 'button', class: 'reto-salir', text: 'Salir', on: { click: function () { ctx.ir('#inicio'); } } });
+    var red = h('p', { class: 'reto-red', role: 'status', hidden: true, text: 'Reconectando…' });
+    var zonaReac = h('div', { class: 'reac-zona', 'aria-hidden': 'true' });
+    var barraReac = h('div', { class: 'reac-barra', role: 'group', 'aria-label': 'Reaccionar', hidden: true },
+      REACCIONES.map(function (r, n) {
+        return h('button', { type: 'button', class: 'reac-btn', 'aria-label': r[1], text: r[0], on: { click: function () { reacciona(n); } } });
+      }));
+    var sonidoBtn = h('button', { type: 'button', class: 'reto-sonido', on: { click: function () {
+      ui.ponSonido(!ui.sonidoOn());
+      pintaSonido();
+      if (ui.sonidoOn()) { FX.despierta(); FX.suena('entra'); }
+    } } });
 
     document.body.classList.add('escena-reto');
     raiz.appendChild(fondo());
-    raiz.appendChild(salirBtn);
+    raiz.appendChild(h('div', { class: 'reto-barra-alta' },
+      h('button', { type: 'button', class: 'reto-salir', text: 'Salir', on: { click: function () { ctx.ir('#inicio'); } } }),
+      red, sonidoBtn));
     raiz.appendChild(cuerpo);
+    raiz.appendChild(zonaReac);
+    raiz.appendChild(barraReac);
     ctx.sala.replaceChildren(raiz);
+    pintaSonido();
 
-    /* ----- Temporizadores propios (se limpian al salir) ----- */
+    function pintaSonido() {
+      var on = ui.sonidoOn();
+      sonidoBtn.replaceChildren(ui.ico(on ? 'sonido' : 'mudo', 22));
+      sonidoBtn.setAttribute('aria-pressed', String(on));
+      sonidoBtn.setAttribute('aria-label', on ? 'Quitar el sonido' : 'Poner sonido');
+    }
+
+    function quieto() { return ui.reducir(); }
 
     function pon(fn, ms) {
-      var t = setTimeout(function () { fn(); }, ms);
-      timers.push(t);
-      return t;
+      timers.push(setTimeout(function () { if (vivo) fn(); }, Math.max(0, ms)));
     }
 
     function limpiaTimers() {
-      timers.forEach(function (t) { clearTimeout(t); });
+      timers.forEach(clearTimeout);
       timers = [];
     }
 
-    /* ----- Sondeo ----- */
+    function ambiente(nombre) { raiz.setAttribute('data-ambiente', nombre); }
+
+    /* ----- Sincronía: sondeo, hora del servidor y reintentos ----- */
 
     function programa(ms) {
       clearTimeout(tm);
       tm = null;
-      if (!vivo || ms === null || ms === undefined || document.hidden) return;
-      tm = setTimeout(sondea, ms);
+      if (!vivo || ms === null || document.hidden) return;
+      tm = setTimeout(sondea, Math.max(0, ms));
+    }
+
+    // Cada cuánto preguntar. Los cambios por reloj se piden justo cuando toca.
+    function siguiente(r) {
+      var base = { sala: 1200, cuenta: 1500, pregunta: eleccion && eleccion.i === r.i ? 600 : 900, resultado: 1500, fin: 1500 }[r.fase] || 1500;
+      if (r.sigue) {
+        var falta = r.sigue - R.ahora();
+        if (falta < base) return Math.max(60, falta + 25);
+      }
+      return base;
     }
 
     function sondea() {
-      if (!vivo || ocupado) return;
+      if (!vivo) return;
+      if (ocupado) { pendiente = true; return; }
       if (document.hidden) { programa(null); return; }
       ocupado = true;
-      D.llama('c_reto', { reto: id }).then(function (r) {
+      var p = { reto: id };
+      if (preguntaVista) p.tengo = preguntaVista.i;
+      var envio = performance.now();
+      D.llama('c_reto', p, ultimo && ultimo.fase !== 'sala' ? 2500 : 5000).then(function (r) {
         ocupado = false;
         if (!vivo) return;
+        R.muestra(envio, performance.now(), Number(r.ahora));
         errores = 0;
-        ui.quitaAviso('red');
+        red.hidden = true;
         aplica(r);
       }, function (e) {
         ocupado = false;
         if (!vivo) return;
-        if (e && e.clave === 'no_existe') { muestraAviso('Este reto ya terminó o ya no existe.'); return; }
+        if (e && e.clave === 'no_existe') { muestraAviso(ultimo ? 'Este reto se cerró.' : 'Este reto ya empezó o ya no existe. Pide el siguiente.'); return; }
         if (e && e.clave === 'red') {
           errores++;
-          ui.avisaErr(e);
-          programa(Math.min(8000, 1000 * Math.pow(2, errores)));
+          if (errores > 1) red.hidden = false;
+          // El juego sigue con el reloj local; se insiste pronto porque los demás no esperan.
+          programa(Math.min(2000, 120 * Math.pow(2, errores - 1)));
           return;
         }
+        if (sinCodigo(e)) return;
         ui.avisaErr(e);
         programa(3000);
+      }).then(function () {
+        if (pendiente && vivo) { pendiente = false; programa(0); }
       });
     }
 
+    // La sacaron del grupo o salió desde otro aparato: el código ya no sirve y hay que volver a entrar.
+    function sinCodigo(e) {
+      if (!e || e.clave !== 'codigo') return false;
+      vivo = false;
+      clearTimeout(tm);
+      ctx.ir('#inicio');
+      return true;
+    }
+
     function aplica(r) {
+      // Una respuesta que se atrasó en la red no regresa el juego a una pantalla anterior.
+      if (ultimo && orden(r) < orden(ultimo)) { programa(200); return; }
+      if (r.pregunta) preguntaVista = { i: r.i, pregunta: r.pregunta };
+      else if (preguntaVista && preguntaVista.i === r.i) r.pregunta = preguntaVista.pregunta;
+      if ((r.fase === 'pregunta' || r.fase === 'resultado') && !r.pregunta) { preguntaVista = null; programa(0); return; }
+
+      var yo = (r.jugadores || []).filter(function (j) { return j.yo; })[0];
+      if (!yo) {
+        if (r.fase !== 'sala') { muestraAviso('Este reto ya empezó y no estabas en la sala.'); return; }
+        une();
+        return;
+      }
       ultimo = r;
-      t0 = performance.now();
-      quedanBase = Number(r.quedan_ms) || 0;
 
-      var yoEsta = (r.jugadores || []).some(function (j) { return j.yo; });
-      if (r.fase === 'sala' && !yoEsta) {
-        if (intentoUnir) { programa(1000); return; }
-        intentoUnir = true;
-        D.llama('c_reto_unir', { reto: id }).then(function () {
-          intentoUnir = false;
-          if (vivo) sondea();
-        }, function (e) {
-          intentoUnir = false;
-          if (!vivo) return;
-          if (e && e.clave === 'no_existe') muestraAviso('Este reto ya empezó. Pide el siguiente.');
-          else ui.avisaErr(e);
-        });
-        return;
-      }
-      if (r.fase !== 'sala' && !yoEsta) {
-        muestraAviso('Este reto ya empezó y no estabas en la sala.');
-        return;
-      }
-
-      if (r.fase === 'pregunta' && r.pregunta) preguntaVista = { i: r.i, pregunta: r.pregunta };
-
-      var firma = r.fase === 'sala' ? 'sala:' + (r.jugadores || []).map(function (j) { return j.id; }).join(',') : r.fase + ':' + r.i;
-      if (firma !== claveFase) {
-        claveFase = firma;
+      var clave = r.fase === 'sala' || r.fase === 'cuenta' || r.fase === 'fin' ? r.fase : r.fase + ':' + r.i;
+      if (clave !== claveFase) {
+        claveFase = clave;
+        momento = null;
+        limpiaTimers();
+        cuerpo.classList.remove('urgente');
+        vista = {};
         if (r.fase === 'sala') pintaSala(r);
         else if (r.fase === 'cuenta') pintaCuenta(r);
         else if (r.fase === 'pregunta') pintaPregunta(r);
         else if (r.fase === 'resultado') pintaResultado(r);
         else if (r.fase === 'fin') pintaFin(r);
-        else muestraAviso('Estado desconocido del reto.');
+        window.scrollTo(0, 0);
+        marca();
+      } else if (r.fase === 'sala') {
+        actualizaSala(r);
       } else if (r.fase === 'pregunta') {
         actualizaPregunta(r);
       }
+      if (r.fase === 'sala' && barraReac.parentNode !== vista.sitio) vista.sitio.appendChild(barraReac);
+      else if (r.fase !== 'sala' && r.fase !== 'fin' && barraReac.parentNode !== raiz) raiz.appendChild(barraReac);
+      barraReac.classList.toggle('muelle', barraReac.parentNode === raiz);
+      barraReac.hidden = !(r.fase === 'sala' || r.fase === 'fin' || r.fase === 'resultado' || (r.fase === 'pregunta' && eleccion && eleccion.i === r.i));
+      vuelanReacciones(r);
+      programa(siguiente(r));
+    }
 
-      if (r.fase === 'fin') { programa(null); return; }
-      programa(r.fase === 'sala' ? 3000 : 1000);
+    function orden(r) {
+      return (r.i || 0) * 10 + { sala: -20, cuenta: -10, pregunta: 1, resultado: 2, fin: 1000 }[r.fase];
+    }
+
+    function une() {
+      if (intentoUnir) { programa(700); return; }
+      intentoUnir = true;
+      D.llama('c_reto_unir', { reto: id }, 6000).then(function () {
+        intentoUnir = false;
+        programa(0);
+      }, function (e) {
+        intentoUnir = false;
+        if (!vivo) return;
+        if (e && e.clave === 'red') { programa(1000); return; }
+        if (sinCodigo(e)) return;
+        if (e && e.clave === 'no_existe') muestraAviso('Este reto ya empezó. Pide el siguiente.');
+        else { ui.avisaErr(e); programa(3000); }
+      });
     }
 
     function muestraAviso(texto) {
       clearTimeout(tm);
       tm = null;
       limpiaTimers();
+      ultimo = null;
+      claveFase = 'aviso';
+      barraReac.hidden = true;
       cuerpo.replaceChildren(h('div', { class: 'reto-aviso' },
         h('h2', { text: 'No se puede seguir' }),
         h('p', { text: texto }),
-        h('button', { type: 'button', class: 'btn btn-p bloque', text: 'Volver al inicio', on: { click: function () { ctx.ir('#inicio'); } } })));
+        h('button', { type: 'button', class: 'reto-btn-or', text: 'Volver al inicio', on: { click: function () { ctx.ir('#inicio'); } } })));
     }
 
-    /* ----- Reloj local (cuenta y tiempo) ----- */
-
-    function restante() {
-      return Math.max(0, quedanBase - (performance.now() - t0));
+    // Se llama en cada cuadro: decide qué se ve según la hora del servidor, igual en todos los aparatos.
+    function marca() {
+      if (!vivo || !ultimo || claveFase === 'aviso') return;
+      var ahora = R.ahora();
+      var f = ultimo.fase;
+      if (f === 'cuenta') marcaCuenta(ahora);
+      else if (f === 'pregunta') marcaPregunta(ahora);
+      else if (f === 'resultado' && momento !== 'revela' && ahora >= ultimo.abre) { momento = 'revela'; revela(); }
     }
 
-    function reloj() {
-      if (!vivo || !ultimo) return;
-      if (ultimo.fase === 'cuenta' && cuentaEl) {
-        var n = Math.max(1, Math.ceil(restante() / 1000));
-        if (n !== cuentaNum) {
-          cuentaNum = n;
-          cuentaEl.replaceChildren(h('span', { class: ui.reducir() ? '' : 'entra-num', text: String(n) }));
-        }
-      } else if (ultimo.fase === 'pregunta' && tiempoEl) {
-        var rest = restante();
-        var frac = Math.max(0, Math.min(1, rest / durActual));
-        if (arcoEl) arcoEl.style.strokeDashoffset = (CIRC * (1 - frac)).toFixed(1) + 'px';
-        var sec = Math.ceil(rest / 1000);
-        cuerpo.classList.toggle('urgente', sec <= 5);
-        if (sec !== tiempoTxt) {
-          tiempoTxt = sec;
-          tiempoEl.textContent = String(sec);
-          if ((sec === 10 || sec === 5) && anunciado !== sec) {
-            anunciado = sec;
-            ui.anuncia('Quedan ' + sec + ' segundos');
-          }
-        }
-      }
+    function lazo() {
+      if (!vivo) return;
+      marca();
+      cuadroId = requestAnimationFrame(lazo);
+    }
+
+    /* ----- Reacciones ----- */
+
+    function reacciona(n) {
+      var ahora = performance.now();
+      if (ahora - ultimaReac < 750) return;
+      ultimaReac = ahora;
+      vuela(n, null, barraReac.children[n]);
+      FX.suena('pop');
+      FX.vibra(10);
+      D.llama('c_reto_reaccion', { reto: id, n: n }, 3000).then(null, function () { /* una reacción perdida no importa */ });
+    }
+
+    function vuela(n, apodo, desde) {
+      if (!REACCIONES[n]) return;
+      var x = desde ? desde.getBoundingClientRect().left + desde.offsetWidth / 2 : 40 + Math.random() * (window.innerWidth - 80);
+      var el = h('div', { class: 'reac', style: 'left:' + Math.round(x) + 'px;--dx:' + Math.round(Math.random() * 60 - 30) + 'px' },
+        h('span', { text: REACCIONES[n][0] }), apodo ? h('b', { text: apodo }) : null);
+      zonaReac.appendChild(el);
+      setTimeout(function () { el.remove(); }, 2300);
+    }
+
+    function vuelanReacciones(r) {
+      (r.jugadores || []).forEach(function (j) {
+        if (!j.reac || j.yo || reacVistas[j.id] === j.reac[1]) return;
+        reacVistas[j.id] = j.reac[1];
+        vuela(j.reac[0], j.apodo);
+      });
     }
 
     /* ----- Sala ----- */
 
     function pintaSala(r) {
-      limpiaTimers();
-      cuerpo.classList.remove('urgente');
-      cuentaEl = null;
+      ambiente('sala');
       var url = ui.linkGrupo(id);
-      var tema = typeof r.tema === 'number' ? ui.temaNombre(r.tema) : (r.tema || 'Mezcla de temas');
-      var js = r.jugadores || [];
-      var conteo = h('p', { class: 'reto-contador', role: 'status', 'aria-live': 'polite', text: js.length + (js.length === 1 ? ' listo' : ' listos') });
-      var rejilla = h('div', { class: 'reto-caen', role: 'list', 'aria-label': 'Jugadores en la sala' },
-        js.map(function (j, idx) {
-          var nuevo = !mostrados[j.id];
-          mostrados[j.id] = true;
-          var cae = nuevo && !ui.reducir();
-          return h('div', { class: 'reto-jug' + (cae ? ' caer' : ''), role: 'listitem' },
-            h('div', { class: 'mece', style: 'animation-delay:-' + ((idx * 0.7) % 3).toFixed(1) + 's' }, ui.avatar(j.avatar, 72)),
-            h('span', { class: 'reto-apodo', text: j.apodo + (j.yo ? ' (tú)' : '') }));
-        }));
+      var tema = typeof r.tema === 'number' ? ui.temaNombre(r.tema) : 'Mezcla de temas';
+      vista.conteo = h('p', { class: 'reto-contador', role: 'status', 'aria-live': 'polite' });
+      vista.rejilla = h('div', { class: 'reto-caen', role: 'list', 'aria-label': 'Jugadores en la sala' });
+      vista.tarjetas = {};
       var compartir = h('button', { type: 'button', class: 'reto-btn-l', text: 'Compartir link', on: { click: function () {
         ui.compartirLink(url, 'Reto en vivo').then(function (res) {
           if (res === 'copiado') ui.aviso('Link copiado', '');
           else if (res === 'nada') ui.aviso('No pude copiarlo; cópialo de la barra', 'error');
         });
       } } });
-      var empezar = h('button', { type: 'button', class: 'reto-btn-or latido-suave', text: 'Empezar', on: { click: function () {
-        if (empezar.__ocupado) return;
-        empezar.__ocupado = true;
+      var empezar = h('button', { type: 'button', class: 'reto-btn-or brillo', text: 'Empezar', on: { click: function () {
         empezar.disabled = true;
-        D.llama('c_reto_empezar', { reto: id }).then(function () {
-          empezar.__ocupado = false;
-          sondea();
-        }, function (e) {
-          empezar.__ocupado = false;
-          empezar.disabled = false;
-          ui.avisaErr(e);
-        });
+        FX.despierta();
+        FX.vibra(20);
+        (function empieza(intento) {
+          D.llama('c_reto_empezar', { reto: id }, 3000).then(sondea, function (e) {
+            if (!vivo || claveFase !== 'sala') return;
+            // Si se cortó justo después de empezar, el siguiente sondeo lo muestra.
+            if (e && e.clave === 'red' && intento < 5) { sondea(); setTimeout(function () { if (vivo && claveFase === 'sala') empieza(intento + 1); }, 400); return; }
+            if (sinCodigo(e)) return;
+            empezar.disabled = false;
+            if (e && e.clave === 'no_existe') sondea();
+            else ui.avisaErr(e);
+          });
+        })(0);
       } } });
       cuerpo.replaceChildren(
         h('div', { class: 'reto-sala-in' },
           h('header', { class: 'reto-cab' },
             h('p', { class: 'reto-etiqueta', text: 'Reto en vivo · ' + (r.total || '') + ' preguntas' }),
-            h('h1', { class: 'reto-titulo', text: 'Sala del reto' }),
-            h('p', { class: 'reto-tema', text: tema }),
+            h('h1', { class: 'reto-titulo', text: tema }),
             compartir),
-          conteo,
-          rejilla,
+          vista.conteo,
+          vista.rejilla,
+          vista.sitio = h('div', { class: 'reac-sitio' }),
+          r.creador ? empezar : h('p', { class: 'reto-espera', role: 'status' }, 'Esperando a que empiece', h('span', { class: 'puntos', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'))),
           h('p', { class: 'reto-aviso-datos', text: 'Aquí todos ven los puntos de todos. Entrar es voluntario.' }),
-          r.creador ? empezar : h('p', { class: 'reto-espera', role: 'status', text: 'Esperando a que empiece el reto…' }),
           h('button', { type: 'button', class: 'reto-link', text: 'Salir de la sala', on: { click: salirSala } })));
+      actualizaSala(r);
+    }
+
+    function actualizaSala(r) {
+      var js = r.jugadores || [];
+      var estan = {};
+      vista.conteo.textContent = js.length + (js.length === 1 ? ' listo' : ' listos');
+      js.forEach(function (j, idx) {
+        estan[j.id] = true;
+        if (vista.tarjetas[j.id]) return;
+        var nuevo = !enSala[j.id] && !quieto();
+        enSala[j.id] = true;
+        var el = h('div', { class: 'reto-jug' + (nuevo ? ' caer' : ''), role: 'listitem', style: nuevo ? 'animation-delay:' + Math.min(idx, 8) * 90 + 'ms' : null },
+          h('div', { class: 'mece', style: 'animation-delay:-' + ((idx * 0.7) % 3).toFixed(1) + 's' }, ui.avatar(j.avatar, 72)),
+          h('span', { class: 'reto-apodo', text: j.apodo + (j.yo ? ' (tú)' : '') }));
+        vista.tarjetas[j.id] = el;
+        vista.rejilla.appendChild(el);
+        if (nuevo) pon(function () { FX.onda(el, '#7fd1a8', 90); FX.suena('entra'); }, Math.min(idx, 8) * 90 + 520);
+      });
+      Object.keys(vista.tarjetas).forEach(function (k) {
+        if (estan[k]) return;
+        vista.tarjetas[k].remove();
+        delete vista.tarjetas[k];
+      });
     }
 
     function salirSala() {
-      D.llama('c_reto_salir', { reto: id }).then(function () {
+      D.llama('c_reto_salir', { reto: id }, 6000).then(function () {
         vivo = false;
         clearTimeout(tm);
         ctx.ir('#inicio');
@@ -304,335 +399,378 @@
     /* ----- Cuenta regresiva ----- */
 
     function pintaCuenta(r) {
-      limpiaTimers();
-      cuerpo.classList.remove('urgente');
-      cuentaNum = null;
-      cuentaEl = h('div', { class: 'reto-cuenta-num', 'aria-hidden': 'true' });
+      ambiente('cuenta');
       var an = anillo(R_CUENTA, CIRC_CUENTA, 10, 'reto-anillo-grande');
-      var cuentaBox = h('div', { class: 'reto-cuenta' }, an.svg, cuentaEl);
+      vista.arco = an.arco;
+      vista.num = h('div', { class: 'reto-cuenta-num', 'aria-hidden': 'true' });
       cuerpo.replaceChildren(
         h('div', { class: 'reto-sala-in reto-centro' },
           h('p', { class: 'reto-etiqueta', text: 'Prepárate' }),
-          cuentaBox,
-          h('p', { class: 'reto-etiqueta', text: 'Pregunta ' + ((r.i || 0) + 1) + ' de ' + (r.total || '') })));
-      var dura = Math.max(1, restante());
-      if (ui.reducir()) {
-        an.arco.style.strokeDashoffset = '0px';
-      } else {
-        an.arco.style.strokeDashoffset = CIRC_CUENTA.toFixed(1) + 'px';
-        requestAnimationFrame(function () {
-          void an.arco.getBoundingClientRect();
-          an.arco.style.transition = 'stroke-dashoffset ' + Math.round(dura) + 'ms linear';
-          an.arco.style.strokeDashoffset = '0px';
-        });
-      }
-      reloj();
+          h('div', { class: 'reto-cuenta' }, an.svg, vista.num),
+          h('div', { class: 'reto-fila-av' }, (r.jugadores || []).slice(0, 12).map(function (j) { return h('div', { class: 'reto-mini' }, ui.avatar(j.avatar, 40)); }))));
+      ui.anuncia('El reto empieza en 3 segundos');
     }
 
-    /* ----- Pregunta ----- */
+    function marcaCuenta(ahora) {
+      var falta = ultimo.cierra - ahora;
+      if (vista.arco) vista.arco.style.strokeDashoffset = (CIRC_CUENTA * Math.max(0, Math.min(1, falta / 4000))).toFixed(1) + 'px';
+      var n = falta <= 0 ? '¡Ya!' : falta > 3000 ? '¡Listos!' : String(Math.ceil(falta / 1000));
+      if (n === momento) return;
+      momento = n;
+      vista.num.replaceChildren(h('span', { class: (n.length > 1 ? 'palabra ' : '') + (quieto() ? '' : 'golpe'), text: n }));
+      if (n === '¡Ya!') { FX.suena('ya'); FX.estalla(vista.num, 30); FX.vibra(40); }
+      else if (n.length === 1) { FX.suena('tic'); FX.onda(vista.num, ['#7fd1a8', '#f2c94c', '#f26b21'][3 - Number(n)] || '#fff', 190); FX.vibra(12); }
+    }
+
+    /* ----- Pregunta: primero se lee; las opciones salen a la misma hora para todos ----- */
 
     function pintaPregunta(r) {
-      limpiaTimers();
-      var q = r.pregunta || { texto: '', opciones: [] };
-      var yaRespondi = r.mia !== null && r.mia !== undefined;
-      respondido = yaRespondi;
-      tiempoTxt = null;
-      cuentaEl = null;
-      anunciado = null;
-      durActual = Number(r.dura_ms) || 20000;
-      var frac = Math.max(0, Math.min(1, restante() / durActual));
-      barraEl = h('i');
-      barraEl.style.transform = 'scaleX(' + frac + ')';
+      ambiente('pregunta');
+      var q = r.pregunta;
+      if (r.mia !== null && r.mia !== undefined) eleccion = { i: r.i, opcion: r.mia, estado: 'llego' };
       var an = anillo(R_ANILLO, CIRC, 6, 'reto-anillo');
-      arcoEl = an.arco;
-      arcoEl.style.strokeDashoffset = (CIRC * (1 - frac)).toFixed(1) + 'px';
-      tiempoEl = h('span', { class: 'reto-seg', 'aria-hidden': 'true' });
-      anilloWrap = h('div', { class: 'reto-anillo-wrap' }, an.svg, tiempoEl);
-      contesEl = h('p', { class: 'reto-contestaron', role: 'status' });
-      filaEl = h('div', { class: 'reto-fila-av' });
-      esperaEl = h('p', { class: 'reto-espera', role: 'status', hidden: !yaRespondi, text: 'Listo, esperando a los demás' });
-      contestaron = {};
-      botonesRes = [];
-      var opciones = (q.opciones || []).map(function (texto, j) {
-        var b = h('button', { type: 'button', class: 'ans reto-op' + (ui.reducir() ? '' : ' entra-op'), 'data-c': LETRAS[j], 'aria-label': 'Opción ' + LETRAS[j] + ': ' + texto,
-          style: ui.reducir() ? null : 'animation-delay:' + (j * 70) + 'ms' },
+      vista.arco = an.arco;
+      vista.barra = h('i');
+      vista.seg = h('span', { class: 'reto-seg', 'aria-hidden': 'true' });
+      vista.contes = h('p', { class: 'reto-contestaron', role: 'status' });
+      vista.fila = h('div', { class: 'reto-fila-av' });
+      vista.envio = h('p', { class: 'reto-envio', role: 'status' });
+      vista.contestaron = {};
+      vista.opciones = h('div', { class: 'reto-opciones guardadas' });
+      vista.botones = (q.opciones || []).map(function (texto, j) {
+        var b = h('button', { type: 'button', class: 'ans reto-op', 'data-c': LETRAS[j], disabled: true, 'aria-label': 'Opción ' + LETRAS[j] + ': ' + texto, style: '--j:' + j },
           h('span', { class: 'L', 'aria-hidden': 'true', text: LETRAS[j] }),
           h('span', { class: 'txt', text: texto }));
-        b.addEventListener('click', function () { responde(j); });
-        botonesRes.push(b);
+        b.addEventListener('click', function () { responde(j, b); });
+        vista.opciones.appendChild(b);
         return b;
       });
+      var yo = (r.jugadores || []).filter(function (j) { return j.yo; })[0];
       cuerpo.replaceChildren(
         h('div', { class: 'reto-top' },
-          h('span', { class: 'reto-chip', text: 'Pregunta ' + ((r.i || 0) + 1) + ' de ' + (r.total || '') }),
-          anilloWrap),
-        h('div', { class: 'reto-barra' }, barraEl),
-        h('div', { class: 'reto-tarjeta' }, q.pista ? h('p', { class: 'pista', text: q.pista }) : null, h('h1', { class: 'reto-enunciado', tabindex: '-1', text: q.texto })),
-        h('div', { class: 'reto-opciones' }, opciones),
-        esperaEl,
-        contesEl,
-        filaEl);
-      window.scrollTo(0, 0);
-      if (yaRespondi) marcaElegida(r.mia);
-      actualizaConteo(r);
-      if (!ui.reducir()) {
-        requestAnimationFrame(function () {
-          void barraEl.offsetWidth;
-          barraEl.style.transition = 'transform ' + Math.max(0, Math.round(restante())) + 'ms linear';
-          barraEl.style.transform = 'scaleX(0)';
-        });
+          h('div', { class: 'reto-marcador' },
+            h('span', { class: 'reto-chip', text: 'Pregunta ' + (r.i + 1) + ' de ' + (r.total || '') }),
+            r.i > 0 && yo ? h('span', { class: 'reto-chip puntos-mios', text: yo.puntos + ' pts · ' + yo.lugar + '.º' }) : null),
+          h('div', { class: 'reto-anillo-wrap' }, an.svg, vista.seg)),
+        h('div', { class: 'reto-barra' }, vista.barra),
+        h('div', { class: 'reto-tarjeta' + (quieto() ? '' : ' voltea') }, q.pista ? h('p', { class: 'pista', text: q.pista }) : null, h('h1', { class: 'reto-enunciado', tabindex: '-1', text: q.texto })),
+        vista.opciones,
+        vista.envio,
+        vista.contes,
+        vista.fila);
+      ui.anuncia('Pregunta ' + (r.i + 1) + '. ' + q.texto);
+      if (eleccion && eleccion.i === r.i) pintaEleccion();
+      actualizaPregunta(r);
+    }
+
+    function marcaPregunta(ahora) {
+      var r = ultimo;
+      if (ahora < r.abre) {
+        // La barra se llena mientras se lee.
+        vista.barra.style.transform = 'scaleX(' + Math.max(0, Math.min(1, 1 - (r.abre - ahora) / (r.abre - r.desde))).toFixed(4) + ')';
+        if (momento !== 'lee') { momento = 'lee'; vista.seg.textContent = ''; cuerpo.classList.add('leyendo'); }
+        return;
       }
-      reloj();
+      if (momento === null || momento === 'lee') {
+        momento = 'abierta';
+        cuerpo.classList.remove('leyendo');
+        vista.opciones.classList.remove('guardadas');
+        if (!quieto() && ahora - r.abre < 1200) { vista.opciones.classList.add('salen'); FX.suena('abre'); }
+        if (!(eleccion && eleccion.i === r.i)) vista.botones.forEach(function (b) { b.disabled = false; });
+      }
+      var falta = Math.max(0, r.cierra - ahora);
+      var frac = falta / r.dura_ms;
+      vista.arco.style.strokeDashoffset = (CIRC * (1 - Math.min(1, frac))).toFixed(1) + 'px';
+      vista.barra.style.transform = 'scaleX(' + Math.min(1, frac).toFixed(4) + ')';
+      var sec = Math.ceil(falta / 1000);
+      if (sec !== vista.sec) {
+        vista.sec = sec;
+        vista.seg.textContent = String(sec);
+        var libre = !(eleccion && eleccion.i === r.i);
+        cuerpo.classList.toggle('urgente', sec <= 5 && sec > 0 && libre);
+        if (libre && sec <= 5 && sec > 0) { FX.suena('tic'); }
+        if (sec === 10 || sec === 5) ui.anuncia('Quedan ' + sec + ' segundos');
+      }
+      if (falta <= 0 && momento !== 'cerrada') {
+        momento = 'cerrada';
+        cuerpo.classList.remove('urgente');
+        vista.botones.forEach(function (b) { b.disabled = true; });
+        if (!(eleccion && eleccion.i === r.i)) vista.envio.textContent = 'Se acabó el tiempo';
+        FX.vibra(30);
+      }
     }
 
     function actualizaPregunta(r) {
-      if (r.mia !== null && r.mia !== undefined && !respondido) {
-        respondido = true;
-        marcaElegida(r.mia);
+      if (r.mia !== null && r.mia !== undefined && !(eleccion && eleccion.i === r.i && eleccion.estado === 'llego')) {
+        eleccion = { i: r.i, opcion: r.mia, estado: 'llego' };
+        pintaEleccion();
       }
-      actualizaConteo(r);
-      reloj();
-    }
-
-    function actualizaConteo(r) {
-      if (!contesEl) return;
-      var js = r.jugadores || [];
+      var js = (r.jugadores || []).filter(function (j) { return j.activo; });
       var n = js.filter(function (j) { return j.contesto; }).length;
-      contesEl.textContent = n + ' de ' + js.length + ' ' + (n === 1 ? 'ya contestó' : 'ya contestaron');
+      vista.contes.textContent = n ? n + ' de ' + js.length + (n === 1 ? ' ya contestó' : ' ya contestaron') : '';
       js.forEach(function (j) {
-        if (!j.contesto || contestaron[j.id]) return;
-        contestaron[j.id] = true;
-        filaEl.appendChild(h('div', { class: 'reto-mini' + (ui.reducir() ? '' : ' salta'), role: 'img', 'aria-label': j.apodo + ' ya contestó' },
-          ui.avatar(j.avatar, 40)));
+        if (!j.contesto || vista.contestaron[j.id]) return;
+        vista.contestaron[j.id] = true;
+        vista.fila.appendChild(h('div', { class: 'reto-mini' + (quieto() ? '' : ' salta'), role: 'img', 'aria-label': j.apodo + ' ya contestó' }, ui.avatar(j.avatar, 40)));
+        if (!j.yo) FX.suena('pop');
       });
     }
 
-    function marcaElegida(j) {
-      botonesRes.forEach(function (b, idx) {
-        b.setAttribute('aria-disabled', 'true');
+    function pintaEleccion() {
+      if (!vista.botones) return;
+      vista.botones.forEach(function (b, idx) {
         b.disabled = true;
-        if (idx === j) b.classList.add('bien');
-        else b.classList.add('apagada');
+        b.classList.toggle('elegida', idx === eleccion.opcion);
+        b.classList.toggle('apagada', idx !== eleccion.opcion);
       });
-      if (esperaEl) esperaEl.hidden = false;
+      vista.envio.textContent = eleccion.estado === 'llego' ? 'Respuesta enviada' : eleccion.estado === 'tarde' ? 'Tu respuesta no alcanzó a llegar' : 'Enviando…';
+      vista.envio.className = 'reto-envio ' + eleccion.estado;
+      cuerpo.classList.remove('urgente');
     }
 
-    function responde(j) {
-      if (!ultimo || ultimo.fase !== 'pregunta' || respondido) return;
-      respondido = true;
-      marcaElegida(j);
-      D.llama('c_reto_responder', { reto: id, i: ultimo.i, opcion: j }).then(function () {
-        sondea();
+    function responde(j, boton) {
+      if (!ultimo || ultimo.fase !== 'pregunta' || (eleccion && eleccion.i === ultimo.i)) return;
+      var t = R.ahora();
+      if (t < ultimo.abre || t > ultimo.cierra) return;
+      eleccion = { i: ultimo.i, opcion: j, t: Math.round(t), estado: 'va' };
+      pintaEleccion();
+      barraReac.hidden = false;
+      FX.suena('toca');
+      FX.vibra(18);
+      FX.onda(boton.querySelector('.L'), '#ffffff', 110);
+      envia(eleccion, ultimo.sigue, 0);
+    }
+
+    // Insiste hasta que llegue o cierre la pregunta. El servidor no la cuenta dos veces.
+    function envia(el, limite, intento) {
+      D.llama('c_reto_responder', { reto: id, i: el.i, opcion: el.opcion, t: el.t }, 2500).then(function () {
+        el.estado = 'llego';
       }, function (e) {
-        respondido = false;
-        botonesRes.forEach(function (b) { b.removeAttribute('aria-disabled'); b.disabled = false; b.classList.remove('bien', 'apagada'); });
-        if (esperaEl) esperaEl.hidden = true;
-        if (e && e.clave === 'datos') ui.aviso('Llegaste tarde a esta pregunta.', 'error');
-        else ui.avisaErr(e);
+        if (!vivo) return;
+        if (e && e.clave === 'red' && R.ahora() < limite) {
+          if (intento > 0) red.hidden = false;
+          setTimeout(function () { if (vivo) envia(el, limite, intento + 1); }, Math.min(1000, 200 * (intento + 1)));
+          return;
+        }
+        el.estado = 'tarde';
+      }).then(function () {
+        if (!vivo || el.estado === 'va') return;
+        if (eleccion === el && ultimo && ultimo.fase === 'pregunta' && ultimo.i === el.i) pintaEleccion();
         sondea();
       });
     }
 
-    /* ----- Resultado ----- */
+    /* ----- Resultado: suspenso y revelación a la misma hora ----- */
 
-    function cuentaArriba(el, hasta) {
-      if (ui.reducir() || !hasta) { el.textContent = hasta ? '+' + hasta : ''; return; }
+    function sube(el, desde, hasta, ms, signo, fin) {
+      if (quieto() || desde === hasta) { el.textContent = (signo || '') + hasta + (fin || ''); return; }
       var ini = performance.now();
-      var dur = 900;
-      function paso(t) {
-        if (!el.isConnected) return;
-        var p = Math.min(1, (t - ini) / dur);
-        el.textContent = '+' + Math.round(hasta * p);
+      (function paso() {
+        if (!el.isConnected && performance.now() - ini > 60) return;
+        var p = Math.min(1, (performance.now() - ini) / ms);
+        el.textContent = (signo || '') + Math.round(desde + (hasta - desde) * (1 - Math.pow(1 - p, 3))) + (fin || '');
         if (p < 1) requestAnimationFrame(paso);
-      }
-      requestAnimationFrame(paso);
+      })();
     }
 
     function pintaResultado(r) {
-      limpiaTimers();
-      window.scrollTo(0, 0);
-      cuerpo.classList.remove('urgente');
-      var pre = r.pregunta || (preguntaVista && preguntaVista.i === r.i ? preguntaVista.pregunta : { texto: '', opciones: [] });
-      var reparto = r.reparto || [];
-      var total = reparto.reduce(function (a, b) { return a + b; }, 0);
+      ambiente('suspenso');
+      var q = r.pregunta;
+      vista.titulo = h('h2', { class: 'reto-res-tit', role: 'status', text: '¿Quién acertó?' });
+      vista.mas = h('span', { class: 'reto-mas' });
+      vista.racha = h('p', { class: 'reto-racha', hidden: true });
+      vista.detalle = h('div', { class: 'reto-detalle', hidden: true });
+      vista.opciones = h('div', { class: 'reto-opciones res' });
+      var total = (r.reparto || []).reduce(function (a, b) { return a + b; }, 0);
+      vista.botones = (q.opciones || []).map(function (texto, j) {
+        var c = r.reparto ? r.reparto[j] || 0 : null;
+        var b = h('div', { class: 'ans reto-op' + (j === r.mia ? ' elegida' : ''), 'data-c': LETRAS[j] },
+          c === null ? null : h('i', { class: 'lleno', style: '--f:' + (total ? (c / total).toFixed(3) : 0) }),
+          h('span', { class: 'L', 'aria-hidden': 'true', text: LETRAS[j] }),
+          h('span', { class: 'txt', text: texto }),
+          c === null ? null : h('span', { class: 'votos', text: String(c), 'aria-label': c + (c === 1 ? ' voto' : ' votos') }));
+        vista.opciones.appendChild(b);
+        return b;
+      });
+      cuerpo.replaceChildren(
+        h('div', { class: 'reto-res' },
+          h('p', { class: 'reto-etiqueta', text: 'Pregunta ' + (r.i + 1) + ' de ' + (r.total || '') }),
+          vista.titulo,
+          h('p', { class: 'reto-mas-wrap' }, vista.mas, vista.racha)),
+        h('p', { class: 'reto-pregunta-res', text: q.texto }),
+        vista.opciones,
+        vista.detalle);
+      if (R.ahora() < r.abre) FX.suena('redoble');
+    }
+
+    function revela() {
+      var r = ultimo;
       var contesto = r.mia !== null && r.mia !== undefined;
       var ok = contesto && r.mia === r.correcta;
-      var gane = Number(r.gane) || 0;
-      if (ok) { miRacha++; aciertos++; } else { miRacha = 0; }
-      if (miRacha > mejorRacha) mejorRacha = miRacha;
-      var titulo = ok ? '¡Acertaste!' : (contesto ? 'Fallaste' : 'Se acabó el tiempo');
-      ui.anuncia(ok ? titulo + ' +' + gane : titulo + '. La correcta es la ' + LETRAS[r.correcta] + '.');
-      ui.sonido(ok ? 'ok' : 'mal');
-
-      var masEl = h('span', { class: 'reto-mas', text: '' });
-      var racha = miRacha >= 2 ? h('p', { class: 'reto-racha', text: miRacha + ' seguidas' }) : null;
-      var columnas = (pre.opciones || []).map(function (texto, j) {
-        var c = reparto[j] || 0;
-        var frac = total ? c / total : 0;
-        var bf = h('i');
-        bf.style.transform = 'scaleY(0)';
-        return h('div', { class: 'reto-col' + (j === r.correcta ? ' correcta' : ''), role: 'img',
-          'aria-label': LETRAS[j] + ': ' + c + (c === 1 ? ' voto' : ' votos') + (j === r.correcta ? ', correcta' : '') },
-          h('span', { class: 'reto-votos', 'aria-hidden': 'true', text: String(c) }),
-          h('div', { class: 'reto-barra-v' }, bf),
-          h('span', { class: 'reto-letra', 'aria-hidden': 'true', text: LETRAS[j] + (j === r.correcta ? ' ✓' : '') }),
-          h('span', { class: 'reto-sr' }, texto + ': ' + c + (c === 1 ? ' voto' : ' votos')));
+      var racha = (r.mis && r.mis.racha) || 0;
+      var titulo = ok ? ['¡Acertaste!', '¡Exacto!', '¡Bien ahí!', '¡Imparable!'][Math.min(3, Math.max(0, racha - 1))] : contesto ? 'Esta no fue' : 'Se acabó el tiempo';
+      ambiente(ok ? 'bien' : 'mal');
+      vista.titulo.textContent = titulo;
+      vista.opciones.classList.add('revela');
+      vista.botones.forEach(function (b, j) {
+        if (j === r.correcta) b.appendChild(h('span', { class: 'marca', role: 'img', 'aria-label': 'Correcta', text: '✓' }));
+        b.classList.add(j === r.correcta ? 'correcta' : 'apagada');
       });
-      // Con menos de 5 respuestas la base no manda el reparto (se sabría quién eligió qué): se ve solo la correcta.
-      var reparteEl = r.reparto ? h('div', { class: 'reto-reparto' }, columnas)
-        : h('div', { class: 'reto-correcta' },
-          h('span', { class: 'reto-letra', text: LETRAS[r.correcta] }),
-          h('span', { text: (pre.opciones || [])[r.correcta] || '' }));
-      var porqueEl = h('div', { class: 'reto-porque' + (ui.reducir() ? ' mostrar' : '') },
-        h('b', { text: 'Por qué' }), h('span', { text: r.porque || '' }));
-
-      cuerpo.replaceChildren(
-        h('div', { class: 'reto-res ' + (ok ? 'ok' : 'mal') },
-          h('p', { class: 'reto-etiqueta', text: 'Pregunta ' + ((r.i || 0) + 1) + ' de ' + (r.total || '') }),
-          h('div', { class: 'reto-tarjeta-mini' }, h('p', { text: pre.texto || '' })),
-          h('h2', { class: 'reto-res-tit', role: 'status', text: titulo }),
-          h('p', { class: 'reto-mas-wrap' }, masEl),
-          racha),
-        reparteEl,
-        porqueEl,
-        h('h2', { class: 'reto-h2', text: 'Puntos de la sala' }),
-        tablaEl);
-
-      var prevPos = capturaPos();
-      actualizaTabla(r.jugadores || [], prevPos);
-
-      if (ok) cuentaArriba(masEl, gane);
-      else { masEl.textContent = contesto ? 'Sin puntos esta vez' : ''; masEl.classList.add('nada'); }
-
-      var barras = reparteEl.querySelectorAll('.reto-barra-v i');
-      var fracs = [];
-      (pre.opciones || []).forEach(function (t, j) {
-        var c = reparto[j] || 0;
-        fracs.push(total ? c / total : 0);
-      });
-      function revela() {
-        reparteEl.classList.add('mostrar');
-        barras.forEach(function (bf, j) { bf.style.transform = 'scaleY(' + fracs[j] + ')'; });
-        porqueEl.classList.add('mostrar');
+      if (!quieto()) vista.titulo.classList.add(ok ? 'estampa' : 'tiembla');
+      ui.anuncia(titulo + (ok ? ' Ganaste ' + r.gane + ' puntos.' : ' La correcta es la ' + LETRAS[r.correcta] + '.'));
+      if (ok) {
+        sube(vista.mas, 0, Number(r.gane) || 0, 800, '+');
+        if (racha >= 2) {
+          vista.racha.hidden = false;
+          var fuego = ui.ico('flama', Math.min(34, 18 + racha * 3));
+          fuego.classList.add('llama-viva');
+          vista.racha.replaceChildren(fuego, document.createTextNode(racha + ' seguidas'));
+        }
+        FX.estalla(vista.botones[r.correcta], 34, '#f2c94c');
+        FX.vibra([20, 40, 30]);
+        FX.suena('ok', racha);
+      } else {
+        vista.mas.textContent = 'Sin puntos esta vez';
+        vista.mas.classList.add('nada');
+        FX.onda(vista.botones[r.correcta], '#7fd1a8', 150);
+        FX.suena('mal');
       }
-      if (ui.reducir()) revela();
-      else pon(revela, 1100);
+      pon(function () {
+        vista.detalle.hidden = false;
+        vista.detalle.replaceChildren(
+          r.porque ? h('div', { class: 'reto-porque' }, h('b', { text: 'Por qué' }), h('span', { text: r.porque })) : '',
+          h('h2', { class: 'reto-h2', text: 'Así van' }),
+          tablaEl);
+        // Primero como iban, para que se vea quién rebasa a quién.
+        ordenaTabla(r.jugadores, puntosVistos, false);
+        // Acerca la explicación y la tabla, salvo que la persona ya esté leyendo en otra parte.
+        if (!quieto() && window.scrollY < 8) {
+          var y = vista.detalle.getBoundingClientRect().bottom - window.innerHeight + 90;
+          var tope = vista.titulo.getBoundingClientRect().height + 150;
+          if (y > 0) window.scrollTo({ top: Math.min(y, tope + 60), behavior: 'smooth' });
+        }
+        pon(function () { ordenaTabla(r.jugadores, null, true); }, 800);
+      }, quieto() ? 0 : 900);
     }
 
-    /* ----- Tabla con reordenado (FLIP) ----- */
+    /* ----- Tabla con rebases ----- */
 
-    function capturaPos() {
-      var pos = new Map();
-      if (!tablaEl.isConnected) return pos;
-      filas.forEach(function (li, idJ) { pos.set(idJ, li.getBoundingClientRect().top); });
-      return pos;
-    }
-
-    function actualizaTabla(jugadores, prevPos) {
-      var lista = jugadores.slice().sort(function (a, b) { return (a.lugar - b.lugar) || (b.puntos - a.puntos); });
-      var vistos = {};
-      lista.forEach(function (j) {
-        vistos[j.id] = true;
+    function ordenaTabla(jugadores, conPuntos, anima) {
+      var max = 1;
+      var lista = jugadores.map(function (j) {
+        var p = conPuntos ? conPuntos[j.id] || 0 : j.puntos;
+        max = Math.max(max, p, j.puntos);
+        return { j: j, p: p };
+      }).sort(function (a, b) { return b.p - a.p || a.j.apodo.localeCompare(b.j.apodo); });
+      var antes = new Map();
+      if (anima && !quieto()) filas.forEach(function (li, k) { antes.set(k, li.getBoundingClientRect().top); });
+      var estan = {};
+      lista.forEach(function (x, idx) {
+        var j = x.j;
+        estan[j.id] = true;
         var li = filas.get(j.id);
         if (!li) {
-          li = h('li', { 'data-id': j.id },
-            h('span', { class: 'pos' }),
-            ui.avatar(j.avatar, 36),
-            h('span', { class: 'nom' }),
-            h('span', { class: 'pts' }));
+          li = h('li', null, h('i', { class: 'fondo' }), h('span', { class: 'pos' }), ui.avatar(j.avatar, 36), h('span', { class: 'nom' }), h('span', { class: 'cambio' }), h('span', { class: 'pts' }));
           filas.set(j.id, li);
         }
-        li.className = j.yo ? 'yo' : '';
-        li.querySelector('.pos').textContent = String(j.lugar || '');
+        var lugar = idx && lista[idx - 1].p === x.p ? lista[idx - 1].lugar : idx + 1;
+        x.lugar = lugar;
+        li.className = (j.yo ? 'yo ' : '') + (j.activo && j.enlinea !== false ? '' : 'fuera');
+        li.querySelector('.pos').textContent = String(lugar);
         li.querySelector('.nom').textContent = j.apodo + (j.yo ? ' (tú)' : '');
-        li.querySelector('.pts').textContent = String(j.puntos || 0);
+        li.querySelector('.fondo').style.transform = 'scaleX(' + (x.p / max).toFixed(3) + ')';
+        var cambio = li.querySelector('.cambio');
+        cambio.textContent = '';
+        if (conPuntos) { li.querySelector('.pts').textContent = String(x.p); lugares[j.id] = lugar; }
+        else {
+          sube(li.querySelector('.pts'), puntosVistos[j.id] || 0, x.p, 700);
+          var salto = (lugares[j.id] || lugar) - lugar;
+          if (salto > 0 && ultimo && ultimo.i > 0) {
+            cambio.textContent = '▲ ' + salto;
+            if (j.yo) ui.anuncia('Subiste al lugar ' + lugar);
+            if (j.yo) FX.suena('sube');
+          }
+          puntosVistos[j.id] = x.p;
+        }
         tablaEl.appendChild(li);
       });
-      filas.forEach(function (li, idJ) {
-        if (!vistos[idJ]) { li.remove(); filas.delete(idJ); }
-      });
-      if (ui.reducir()) return;
-      lista.forEach(function (j) {
-        var li = filas.get(j.id);
-        var antes = prevPos.get(j.id);
-        if (antes === undefined) return;
-        var ahora = li.getBoundingClientRect().top;
-        var dy = antes - ahora;
+      filas.forEach(function (li, k) { if (!estan[k]) { li.remove(); filas.delete(k); } });
+      antes.forEach(function (y, k) {
+        var li = filas.get(k);
+        if (!li) return;
+        var dy = y - li.getBoundingClientRect().top;
         if (Math.abs(dy) < 1) return;
+        li.style.zIndex = dy > 0 ? '2' : '1';
         li.style.transition = 'none';
-        li.style.transform = 'translateY(' + dy + 'px)';
+        li.style.transform = 'translateY(' + dy + 'px)' + (dy > 0 ? ' scale(1.03)' : '');
         void li.offsetWidth;
-        li.style.transition = 'transform .5s ease';
+        li.style.transition = 'transform .75s cubic-bezier(.3, 1.2, .4, 1)';
         li.style.transform = '';
       });
     }
 
-    /* ----- Final: podio, confeti y compartir ----- */
+    /* ----- Final ----- */
 
     function pintaFin(r) {
-      limpiaTimers();
-      window.scrollTo(0, 0);
-      cuerpo.classList.remove('urgente');
-      var lista = (r.jugadores || []).slice().sort(function (a, b) { return (a.lugar - b.lugar) || (b.puntos - a.puntos); });
+      ambiente('fin');
+      var lista = (r.jugadores || []).slice().sort(function (a, b) { return a.lugar - b.lugar || b.puntos - a.puntos; });
       var tres = lista.slice(0, 3);
       var yo = lista.filter(function (j) { return j.yo; })[0];
-      var reducido = ui.reducir();
+      var ya = quieto() || R.ahora() - r.desde > 12000; // quien recarga al final no vuelve a esperar
+      var mis = r.mis || { aciertos: 0, mejor: 0 };
       var porPos = {};
-      var retardos = { 3: 0, 2: 700, 1: 1400 };
-      var alturas = { 1: 120, 2: 88, 3: 64 };
-
+      var alturas = { 1: 132, 2: 96, 3: 68 };
       [1, 2, 3].forEach(function (pos) {
         var j = tres[pos - 1];
         if (!j) { porPos[pos] = h('div', { class: 'pod-vacio' }); return; }
-        porPos[pos] = h('div', { class: 'pod p' + pos + (reducido ? ' sube' : ' oculto'), role: 'listitem',
-            'aria-label': pos + '.º ' + j.apodo + ', ' + j.puntos + ' puntos' },
-          h('div', { class: 'pod-av' + (pos === 1 ? ' brinca' : '') }, pos === 1 ? corona() : null, ui.avatar(j.avatar, 72)),
+        porPos[pos] = h('div', { class: 'pod p' + pos + (ya ? ' sube' : ' oculto'), role: 'listitem', 'aria-label': pos + '.º ' + j.apodo + ', ' + j.puntos + ' puntos' },
+          h('div', { class: 'pod-av' }, pos === 1 ? corona() : null, ui.avatar(j.avatar, 72)),
           h('b', { text: j.apodo + (j.yo ? ' (tú)' : '') }),
-          h('span', { text: j.puntos + ' pts' }),
+          h('span', { class: 'pod-pts', text: ya ? j.puntos + ' pts' : '' }),
           h('div', { class: 'pod-base', 'aria-hidden': 'true', style: 'height:' + alturas[pos] + 'px', text: pos + '.º' }));
       });
-      var podio = h('div', { class: 'podio-esc', role: 'list', 'aria-label': 'Podio' }, porPos[2], porPos[1], porPos[3]);
-
-      var mis = h('div', { class: 'reto-mis' },
-        h('div', null, h('b', { text: String(aciertos) }), h('span', { text: 'aciertos de ' + (r.total || aciertos) })),
-        h('div', null, h('b', { text: String(mejorRacha) }), h('span', { text: 'mejor racha' })));
-
+      var resto = h('div', { class: 'reto-despues' + (ya ? '' : ' oculto') },
+        vista.sitio = h('div', { class: 'reac-sitio' }, barraReac),
+        h('p', { class: 'reto-nota', text: yo && !yo.puntos ? 'Esta vez no sumaste. ¿Revancha?' : yo ? (yo.lugar === 1 ? '¡Ganaste' : 'Quedaste en el lugar ' + yo.lugar) + ' con ' + yo.puntos + ' puntos' + (yo.lugar === 1 ? '!' : '') : '' }),
+        h('div', { class: 'reto-mis' },
+          h('div', null, h('b', { text: mis.aciertos + '/' + r.total }), h('span', { text: 'aciertos' })),
+          h('div', null, h('b', { text: String(mis.mejor) }), h('span', { text: 'mejor racha' }))),
+        h('div', { class: 'reto-acc-fin' },
+          h('button', { type: 'button', class: 'reto-btn-or', text: 'Otro reto', on: { click: function () {
+            try { sessionStorage.setItem(CLAVE_ABRIR_RETO, '1'); } catch (e) { /* sin sessionStorage */ }
+            ctx.ir('#inicio');
+          } } }),
+          h('button', { type: 'button', class: 'reto-btn-l', text: 'Compartir resultado', on: { click: function () { compartirImagen(dibujaPodio(tres)); } } })),
+        lista.length > 3 ? h('h2', { class: 'reto-h2', text: 'Tabla final' }) : null,
+        lista.length > 3 ? tablaEl : null);
       cuerpo.replaceChildren(
         h('div', { class: 'reto-fin' },
-          h('p', { class: 'reto-etiqueta', text: 'Reto terminado' }),
           h('h1', { class: 'reto-titulo', text: '¡Fin del reto!' }),
-          h('p', { class: 'reto-nota', text: yo ? 'Sumaste ' + (yo.puntos || 0) + ' puntos' + (yo.lugar && yo.lugar <= 3 ? ' y quedaste en el lugar ' + yo.lugar : '') : '' }),
-          podio,
-          mis,
-          h('div', { class: 'reto-acc-fin' },
-            h('button', { type: 'button', class: 'reto-btn-or', text: 'Otro reto', on: { click: function () {
-              try { sessionStorage.setItem(CLAVE_ABRIR_RETO, '1'); } catch (e) { /* sin sessionStorage */ }
-              ctx.ir('#inicio');
-            } } }),
-            h('button', { type: 'button', class: 'reto-btn-l', text: 'Compartir resultado', on: { click: function () {
-              compartirImagen(dibujaPodio(tres));
-            } } })),
-          h('h2', { class: 'reto-h2', text: 'Tabla final' }),
-          tablaEl));
+          h('div', { class: 'podio-esc' + (ya ? ' luz' : ''), role: 'list', 'aria-label': 'Podio' }, porPos[2], porPos[1], porPos[3]),
+          resto));
+      ordenaTabla(r.jugadores, null, false);
+      if (ya) return;
 
-      actualizaTabla(r.jugadores || [], capturaPos());
-
-      if (reducido) {
-        ui.sonido('fin');
-        return;
-      }
-      [3, 2, 1].forEach(function (pos) {
+      // Mismo guion y misma hora para todos: 3.º, 2.º, redoble y 1.º.
+      var t = function (ms) { return r.desde + ms - R.ahora(); };
+      [[3, 700], [2, 1900], [1, 4000]].forEach(function (x) {
         pon(function () {
-          var col = porPos[pos];
-          if (!col || !col.isConnected) return;
+          var col = porPos[x[0]];
+          var j = tres[x[0] - 1];
+          if (!j) return;
           col.classList.remove('oculto');
           col.classList.add('sube');
-          if (pos === 1) {
-            ui.sonido('fin');
-            ui.confeti(140);
-          }
-        }, retardos[pos] + 200);
+          sube(col.querySelector('.pod-pts'), 0, j.puntos, 700, '', ' pts');
+          FX.vibra(25);
+          if (x[0] !== 1) { FX.suena('sube'); pon(function () { FX.onda(col.querySelector('.pod-av'), '#7fd1a8', 110); }, 350); return; }
+          cuerpo.querySelector('.podio-esc').classList.add('luz');
+          FX.suena('fin');
+          pon(function () { FX.estalla(col.querySelector('.pod-av'), 40, '#f2c94c'); FX.canones(120); }, 350);
+          pon(function () { FX.canones(70); FX.lluvia(70); }, 1300);
+          pon(function () { resto.classList.remove('oculto'); }, 1200);
+        }, t(x[1]));
       });
+      pon(function () { FX.suena('redoble'); }, t(3100));
     }
 
     // Imagen del podio: apodos y puntos, sin preguntas ni datos ajenos.
@@ -703,25 +841,54 @@
       ui.aviso('Imagen lista para guardar', '');
     }
 
-    /* ----- Visibilidad y arranque ----- */
+    /* ----- Visibilidad, red y arranque ----- */
 
-    function onVis() {
+    function despierta() {
       if (!vivo) return;
-      if (document.hidden) { clearTimeout(tm); tm = null; }
-      else sondea();
+      if (document.hidden) { clearTimeout(tm); tm = null; return; }
+      R.reinicia();
+      pideBloqueo();
+      sondea();
     }
 
-    document.addEventListener('visibilitychange', onVis);
-    tmReloj = setInterval(reloj, 250);
+    // Que la pantalla no se apague a media partida (si el aparato lo permite).
+    function pideBloqueo() {
+      try {
+        if (!navigator.wakeLock || document.hidden || pidiendo || (bloqueo && !bloqueo.released)) return;
+        pidiendo = true;
+        navigator.wakeLock.request('screen').then(function (b) {
+          pidiendo = false;
+          if (!vivo) { b.release(); return; }
+          bloqueo = b;
+        }, function () { pidiendo = false; });
+      } catch (e) { /* sin soporte */ }
+    }
+
+    document.addEventListener('visibilitychange', despierta);
+    window.addEventListener('online', despierta);
+    window.addEventListener('pageshow', despierta);
+    pideBloqueo();
+    lazo();
     // La base solo deja ver un reto a quien ya está dentro: primero se une y, si ya estaba o ya empezó, c_reto lo dice.
-    D.llama('c_reto_unir', { reto: id }).then(null, function () { /* c_reto da el motivo */ }).then(function () { if (vivo) sondea(); });
+    (function entra(intento) {
+      D.llama('c_reto_unir', { reto: id }, 6000).then(null, function (e) {
+        if (vivo && e && e.clave === 'red' && intento < 5) {
+          red.hidden = false;
+          return new Promise(function (ok) { setTimeout(ok, 600); }).then(function () { return entra(intento + 1); });
+        }
+      }).then(function () { if (vivo && !ultimo) sondea(); });
+    })(0);
 
     function destruye() {
       vivo = false;
       clearTimeout(tm);
-      clearInterval(tmReloj);
+      cancelAnimationFrame(cuadroId);
       limpiaTimers();
-      document.removeEventListener('visibilitychange', onVis);
+      FX.limpia();
+      if (bloqueo) bloqueo.release().then(null, function () { /* ya estaba libre */ });
+      document.removeEventListener('visibilitychange', despierta);
+      window.removeEventListener('online', despierta);
+      window.removeEventListener('pageshow', despierta);
       document.body.classList.remove('escena-reto');
     }
 

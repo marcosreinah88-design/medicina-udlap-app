@@ -38,7 +38,7 @@ jobs:
           export PATH="$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1):$PATH"
           node --test tools-comunidad/test-base.mjs
       - name: Comunidad (lectura de Gizmo, Anki, Quizlet, Kahoot y demás)
-        run: node --test tools-comunidad/test-gizmo.mjs tools-comunidad/test-importar.mjs
+        run: node --test tools-comunidad/test-gizmo.mjs tools-comunidad/test-importar.mjs tools-comunidad/test-reloj.mjs
       - name: Sincronización
         run: node tools-dev/test-sync.js
       - name: Práctica por subtema

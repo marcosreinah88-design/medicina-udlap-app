@@ -4,6 +4,7 @@
   'use strict';
 
   var COM = window.COMUNIDAD || {};
+  var FX = window.ComunidadEfectos;
   var D = window.ComunidadDatos.crea({ url: COM.url || '', clave: COM.clave || '' });
   var AV = window.ComunidadAvatares;
   var MINIMO = 5;
@@ -12,7 +13,6 @@
   var CLAVE_INV = 'comunidad.g';
   var CLAVE_SONIDO = 'comunidad.sonido';
   var CLAVE_ABRIR_RETO = 'comunidad.abrirReto';
-  var COLORES_CONFETI = ['#00573c', '#f26b21', '#ffffff', '#7fd1a8', '#ffc59f'];
   var HITOS = { 3: '¡Tres seguidas!', 5: '¡Cinco seguidas, imparable!', 10: '¡Diez seguidas, leyenda!' };
   var anilloDesde = null;  // fracción previa de la meta diaria; el anillo de Inicio se llena desde ahí
 
@@ -30,6 +30,8 @@
 
   var ICO = {
     flama: '<path fill="currentColor" stroke="none" d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 4 4 0-3-1-6 0-9z"/>',
+    sonido: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+    mudo: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/>',
     atras: '<path d="M15 5l-7 7 7 7"/>',
     apunte: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
     pregunta: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M9.8 9.2a2.2 2.2 0 1 1 3 2c-.6.3-.8.6-.8 1.2"/>',
@@ -49,10 +51,7 @@
   var cab = document.getElementById('cab');
   var avisos = document.getElementById('avisos');
   var anuncio = document.getElementById('anuncio');
-  var canvas = document.getElementById('confeti');
   var zonaFlota = null;
-  var actx = null;
-  var confetiToken = 0;
 
   /* ---------- DOM ---------- */
 
@@ -164,7 +163,7 @@
     return (e && MSG[e.clave]) || 'Algo salió mal. Intenta de nuevo.';
   }
 
-  /* ---------- Avisos, sonido, confeti ---------- */
+  /* ---------- Avisos y sonido ---------- */
 
   function aviso(texto, tipo, clave) {
     var el = h('div', { class: 'aviso ' + (tipo || '') + (clave ? ' fijo' : ''), role: tipo === 'error' ? 'alert' : 'status' }, texto);
@@ -200,75 +199,11 @@
     try { return window.localStorage.getItem(CLAVE_SONIDO) === '1'; } catch (e) { return false; }
   }
 
-  function sonido(nombre) {
-    if (!sonidoOn()) return;
-    var notas = {
-      ok: [660, 990], mal: [220, 165], sube: [520, 780, 1040], fin: [523, 659, 784, 1046], tic: [880]
-    }[nombre] || [660];
-    try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      var t0 = actx.currentTime;
-      notas.forEach(function (f, i) {
-        var o = actx.createOscillator();
-        var g = actx.createGain();
-        var t = t0 + i * 0.09;
-        o.type = 'triangle';
-        o.frequency.value = f;
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(0.16, t + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
-        o.connect(g);
-        g.connect(actx.destination);
-        o.start(t);
-        o.stop(t + 0.18);
-      });
-    } catch (e) { /* sin audio: no pasa nada */ }
+  function ponSonido(si) {
+    try { window.localStorage.setItem(CLAVE_SONIDO, si ? '1' : '0'); } catch (e) { /* sin almacenamiento */ }
   }
 
-  function confeti(n) {
-    if (reducir() || !canvas || !canvas.getContext) return;
-    var ctx = canvas.getContext('2d');
-    var W = canvas.width = window.innerWidth;
-    var H = canvas.height = window.innerHeight;
-    var token = ++confetiToken;
-    var partes = [];
-    var i;
-    for (i = 0; i < (n || 80); i++) {
-      partes.push({
-        x: W / 2 + (Math.random() - 0.5) * 160,
-        y: H * 0.42,
-        vx: (Math.random() - 0.5) * 11,
-        vy: -Math.random() * 13 - 4,
-        r: 3 + Math.random() * 4,
-        col: COLORES_CONFETI[i % COLORES_CONFETI.length],
-        rot: Math.random() * 6,
-        vr: (Math.random() - 0.5) * 0.3
-      });
-    }
-    var t0 = performance.now();
-    function frame(t) {
-      if (token !== confetiToken) return;
-      var el = t - t0;
-      ctx.clearRect(0, 0, W, H);
-      partes.forEach(function (p) {
-        p.vy += 0.34;
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vx *= 0.99;
-        p.rot += p.vr;
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, 1 - el / 1800);
-        ctx.fillStyle = p.col;
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
-        ctx.restore();
-      });
-      if (el < 1800) requestAnimationFrame(frame);
-      else ctx.clearRect(0, 0, W, H);
-    }
-    requestAnimationFrame(frame);
-  }
+  function sonido(nombre) { FX.suena(nombre); }
 
   function flota(texto, neg) {
     if (!zonaFlota) {
@@ -361,7 +296,7 @@
   }
 
   function cargaEstado() {
-    return D.llama('c_estado', {}).then(function (e) { estado = e; quitaAviso('red'); return e; });
+    return D.llama('c_estado', {}, 8000).then(function (e) { estado = e; quitaAviso('red'); return e; });
   }
 
   var destino = '#inicio';   // a dónde ir después de entrar (el link de un reto trae el suyo)
@@ -401,8 +336,12 @@
     if (!estado) main.replaceChildren(h('p', { class: 'cargando', role: 'status', text: 'Cargando…' }));
     cargaEstado().then(function () {
       if (mio !== seq) return;
+      route.fallas = 0;
       main.removeAttribute('aria-busy');
       despacha(nombre, arg);
+      // Entrada con movimiento solo al cambiar de pantalla, no al repintarla.
+      var pant = main.querySelector('.pant:not(.reto)');
+      if (pant) pant.classList.add('llega');
       if (mio === seq) main.focus({ preventScroll: true });
     }, function (e) {
       if (mio !== seq) return;
@@ -412,6 +351,13 @@
         pantallaEntrar();
         return;
       }
+      // La red del cel se corta seguido: se insiste solo antes de pedirle algo a la persona.
+      if (e && e.clave === 'red' && (route.fallas = (route.fallas || 0) + 1) < 5) {
+        if (!estado) main.replaceChildren(h('p', { class: 'cargando', role: 'status', text: 'Conectando…' }));
+        setTimeout(function () { if (mio === seq) route(); }, 400 * route.fallas);
+        return;
+      }
+      route.fallas = 0;
       pantallaError(e, route);
     });
   }
@@ -596,15 +542,52 @@
       anilloMeta(desde, frac, hoy, meta));
   }
 
-  function bandaRetos(retos) {
-    return h('div', { class: 'seccion' }, retos.map(function (r) {
-      var quien = r.apodo || 'Alguien';
-      var txt = r.fase === 'sala' ? ' abrió un reto' : ' tiene un reto en curso';
-      return h('div', { class: 'banda', role: 'region', 'aria-label': 'Reto abierto' },
-        avatar(r.avatar, 40),
-        h('div', { class: 'txt' }, quien + txt, h('span', { text: (r.tema ? r.tema + ' · ' : '') + personas(r.jugadores || 1) })),
-        h('a', { class: 'btn btn-p', href: '#reto~' + r.id, text: 'Entrar' }));
-    }));
+  // Escenario del reto: el mismo mundo del juego, con la gente del grupo. Si hay una sala abierta, invita a entrar.
+  function escenarioReto(e) {
+    var retos = e.retos || [];
+    var sala = retos.filter(function (r) { return r.fase === 'sala'; })[0];
+    var curso = retos.filter(function (r) { return r.fase !== 'sala'; })[0];
+    var gente = (e.liga || []).slice(0, 5);
+    if (!gente.length) gente = [e.yo];
+    var quien = sala && (sala.apodo || 'Alguien');
+    return h('section', { class: 'escenario' + (sala ? ' abierto' : ''), id: 'escenario', 'data-sala': sala ? sala.id + ':' + sala.jugadores : curso ? curso.id : '', 'aria-label': 'Reto en vivo' },
+      h('div', { class: 'esc-gente', 'aria-hidden': 'true' }, sala
+        ? h('div', { class: 'esc-av solo' }, avatar(sala.avatar, 76))
+        : gente.map(function (p, i) { return h('div', { class: 'esc-av', style: '--i:' + i }, avatar(p.avatar, 52)); })),
+      h('h2', { text: sala ? quien + ' te está retando' : 'Reto en vivo' }),
+      h('p', { text: sala ? (sala.tema ? sala.tema + '. ' : '') + personas(sala.jugadores || 1) + ' en la sala' : 'Todos contestan a la vez. Gana quien acierta más rápido.' }),
+      sala
+        ? h('a', { class: 'btn btn-p btn-xl bloque brillo', href: '#reto~' + sala.id }, ico('rayo', 22), 'Entrar al reto')
+        : h('button', { type: 'button', class: 'btn btn-p btn-xl bloque brillo', on: { click: abreHojaReto } }, ico('rayo', 22), 'Retar al grupo'),
+      sala ? h('button', { type: 'button', class: 'esc-otro', text: 'Abrir otro reto', on: { click: abreHojaReto } }) : null,
+      !sala && curso ? h('p', { class: 'esc-curso', text: 'Hay un reto en curso. Puedes entrar al siguiente.' }) : null);
+  }
+
+  // Mientras el inicio está a la vista, busca retos nuevos para que aparezcan solos.
+  function vigilaRetos() {
+    var vivo = true;
+    var vueltas = 0;
+    var reloj = setInterval(function () {
+      if (document.hidden || hojaActual) return;
+      if (++vueltas > 60) { clearInterval(reloj); return; }
+      D.llama('c_estado', {}, 8000).then(function (e) {
+        var viejo = document.getElementById('escenario');
+        if (!vivo || !viejo) return;
+        estado = e;
+        var nuevo = escenarioReto(e);
+        if (nuevo.getAttribute('data-sala') === viejo.getAttribute('data-sala')) return;
+        var conFoco = viejo.contains(document.activeElement);
+        var esNuevo = nuevo.classList.contains('abierto') && !viejo.classList.contains('abierto');
+        viejo.replaceWith(nuevo);
+        if (conFoco) nuevo.querySelector('.btn').focus({ preventScroll: true });
+        if (esNuevo) {
+          nuevo.classList.add('late-esc');
+          sonido('entra');
+          anuncia(nuevo.querySelector('h2').textContent);
+        }
+      }, function () { /* sin red: se vuelve a intentar en la siguiente vuelta */ });
+    }, 8000);
+    salir = function () { vivo = false; clearInterval(reloj); };
   }
 
   function destacado(e, t, idx) {
@@ -740,8 +723,7 @@
     if (tSel) temaSel = tSel.id;
     var idx = tSel ? temas.indexOf(tSel) : -1;
     var bloques = [franja(e)];
-    bloques.push(h('button', { type: 'button', class: 'btn btn-p btn-xl bloque', on: { click: abreHojaReto } }, ico('rayo', 22), 'Reto en vivo'));
-    if (e.retos && e.retos.length) bloques.push(bandaRetos(e.retos));
+    bloques.push(escenarioReto(e));
     bloques.push(seccionLiga(e));
     bloques.push(destacado(e, tSel, idx));
     bloques.push(seccionTemas(temas, tSel));
@@ -759,6 +741,7 @@
   function pantallaInicio() {
     cabecera(estado.grupo.nombre, { sub: 'Tu grupo, ' + personas(estado.grupo.personas) });
     pintaInicio();
+    vigilaRetos();
   }
 
   function abreHojaReto() {
@@ -889,7 +872,7 @@
         h('h1', { class: 'enunciado', tabindex: '-1', text: q.texto }),
         combo,
         h('div', { class: 'opciones' }, q.opciones.map(function (t, j) {
-          return h('button', { type: 'button', class: 'ans', 'data-c': LETRAS[j], 'data-j': String(j), on: { click: function () { responde(j); } } },
+          return h('button', { type: 'button', class: 'ans', style: '--j:' + j, 'data-c': LETRAS[j], 'data-j': String(j), on: { click: function () { responde(j); } } },
             h('span', { class: 'L', 'aria-hidden': 'true', text: LETRAS[j] }),
             h('span', { class: 'txt', text: t }));
         })),
@@ -963,8 +946,11 @@
         h('b', { class: ok ? 'resultado-ok' : 'resultado-mal', text: ok ? '¡Bien!' : 'No es esta. La correcta es la ' + (c >= 0 ? LETRAS[c] : '') + '.' }),
         h('span', { text: r.porque || '' }));
       if (ok) {
-        sonido('ok');
-        confeti(60);
+        FX.suena('ok', st.combo);
+        FX.vibra([20, 40, 30]);
+        FX.estalla(botones[c], 34, '#f2c94c');
+        FX.onda(botones[c], '#f2c94c', 150);
+        if (HITOS[st.combo]) FX.canones(90);
       } else {
         sonido('mal');
       }
@@ -1006,7 +992,7 @@
         st.metaDesde = Math.max(0, Math.min(1, antes / META));
         anilloDesde = st.metaDesde;
         aviso('¡Meta del día cumplida!', '');
-        confeti(80);
+        FX.canones(80);
       }
     }
 
@@ -1030,7 +1016,7 @@
       document.querySelectorAll('.hito, .celebra').forEach(function (n) { n.remove(); });
       var total = st.preguntas.length;
       var acertó = total ? st.aciertos / total : 0;
-      if (acertó >= 0.7) { sonido('fin'); confeti(120); }
+      if (acertó >= 0.7) { FX.suena('fin'); FX.canones(120); FX.lluvia(60); }
       var nodos = [
         h('h1', { text: st.repaso ? 'Repaso listo' : '¡Listo!' }),
         h('div', { class: 'gran', text: st.aciertos + '/' + total }),
@@ -1362,7 +1348,7 @@
             btn('Volver a mis tarjetas', 'btn-p bloque', function () { pantallaTarjetas(); }),
             h('a', { class: 'btn btn-l', href: '#inicio', text: 'Volver al inicio' }))));
         sonido('fin');
-        confeti(100);
+        FX.canones(100);
       }
       pintaTarjeta();
       cabecera('Repaso', { atras: '#tarjetas' });
@@ -1779,7 +1765,7 @@
         tr.progreso = 1;
         trPinta();
         sonido('fin');
-        confeti(140);
+        FX.canones(120); FX.lluvia(60);
         return Promise.resolve();
       }
       var parte = lista.slice(i, i + 100).map(function (t) { return { f: t.f.trim(), r: t.r.trim() }; });
@@ -2217,8 +2203,8 @@
     avisaErr: avisaErr,
     sonido: sonido,
     sonidoOn: sonidoOn,
+    ponSonido: ponSonido,
     reducir: reducir,
-    confeti: confeti,
     flota: flota,
     anuncia: anuncia,
     copia: copia,

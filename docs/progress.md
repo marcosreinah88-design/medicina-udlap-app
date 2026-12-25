@@ -168,3 +168,9 @@
 - [x] Diseño nuevo del reto, inicio y práctica: efectos, reacciones, tabla con rebases y podio por pasos.
 - [ ] Probar un reporte real de Kahoot (el de prueba se armó imitando el formato) y el reto en teléfonos reales.
 - [ ] Que un médico revise las 690 preguntas, sobre todo las 55 con dosis, antes de invitar a alguien.
+
+## 24 dic 2026 · Comunidad en línea (prueba solo para Marcos)
+- [x] Base en el Supabase de Marcos: 11 tablas cerradas y 53 funciones, comparadas por huella con `base.sql`; 28 temas y 690 preguntas.
+- [x] Página en Vercel (`comunidad-medicina`), configurada al publicar por `web/armar.mjs`. Sin conexión a Git: hay que publicarla a mano.
+- [x] Partida completa contra la base real con cinco celulares simulados (25 de 25 respuestas; opciones con 19 a 121 ms de diferencia, 177 ms por consulta) y sonda de seguridad sin fallas.
+- [ ] Probar en teléfonos reales. Revisión médica de las preguntas antes de invitar a alguien.

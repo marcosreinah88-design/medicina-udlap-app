@@ -15,7 +15,7 @@ const migraciones = readdirSync(DIR).filter((f) => f.endsWith('.sql')).sort().ma
 
 // Funciones (código, permisos), columnas, llaves, índices y permisos de tablas.
 export const FOTO = `select jsonb_build_object(
- 'funciones', (select jsonb_object_agg(p.oid::regprocedure::text, md5(p.prosrc) || ' ' || p.prosecdef || ' ' || p.provolatile::text || ' ' || coalesce(array_to_string(p.proconfig, ','), '') || ' anon=' || has_function_privilege('anon', p.oid, 'execute') || ' auth=' || has_function_privilege('authenticated', p.oid, 'execute')) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'c\\_%'),
+ 'funciones', (select jsonb_object_agg(p.oid::regprocedure::text, md5(replace(p.prosrc, chr(13), '')) || ' ' || p.prosecdef || ' ' || p.provolatile::text || ' ' || coalesce(array_to_string(p.proconfig, ','), '') || ' anon=' || has_function_privilege('anon', p.oid, 'execute') || ' auth=' || has_function_privilege('authenticated', p.oid, 'execute')) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'c\\_%'),
  'columnas', (select jsonb_object_agg(c.table_name || '.' || c.column_name, c.data_type || ' ' || c.is_nullable || ' ' || coalesce(c.column_default, '')) from information_schema.columns c where c.table_schema = 'public' and c.table_name like 'c\\_%'),
  'reglas', (select jsonb_object_agg(k.conrelid::regclass::text || '.' || k.conname, pg_get_constraintdef(k.oid)) from pg_constraint k where k.connamespace = 'public'::regnamespace and k.contype <> 'n'),
  'indices', (select jsonb_object_agg(i.indexname, i.indexdef) from pg_indexes i where i.schemaname = 'public'),

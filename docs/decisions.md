@@ -141,3 +141,6 @@
 - Los archivos de otras apps se leen en el aparato y no se suben.
 - Reto: todo cambia por la hora del servidor, no por la llegada de la red. Se manda la pregunta 2.4 s antes de abrir las opciones para que un celular lento alcance a los demás. Sin canal en tiempo real: con consultas cortas basta y no gasta conexiones del plan gratis.
 - Aceptado: si dos grupos usan la misma pregunta de la guía, alguien del otro grupo puede ver su respuesta en práctica durante el reto. Bloquearla para todos dejaría que un grupo estorbe a otro.
+- En línea: la dirección y la clave pública de Supabase viven en las variables de Vercel. `web/armar.mjs` rechaza cualquier clave que no empiece con `sb_publishable_`.
+- `base.sql` sigue siendo la fuente; `supabase/migrations/` es lo aplicado. Una prueba exige que las dos dejen la misma base.
+- Las preguntas se cargaron con una función de un solo uso que pide un código y se borra al terminar, en lugar de pasar 344 KB por el editor.

@@ -65,9 +65,9 @@ Preparar el grupo (solo desde el editor de SQL, sin permiso para nadie más): `s
 `ComunidadGizmo.deTexto(texto)` → `{tarjetas:[{f,r}], dudosas:[{f,r,motivo}]}`; `ComunidadGizmo.deRenglones(paginas)` igual, con `paginas=[[{x,y,ancho,alto,t}]]`; `ComunidadGizmo.dePDF(File|ArrayBuffer)` → promesa de lo mismo; todo se lee en el aparato, el PDF nunca se sube.
 
 ## En línea (solo prueba de Marcos)
-- **Base:** proyecto de Supabase de Marcos. Lo aplicado está en `supabase/migrations/`, en orden y con la versión que le puso Supabase. `base.sql` sigue siendo la fuente que se lee y se prueba.
+- **Base:** proyecto de Supabase de Marcos. Lo aplicado está en `supabase/migrations/`, en orden. Las dos primeras las aplicó el conector; las tres de `20261225020…` las pegó Marcos en el editor de SQL, así que no salen en la lista de migraciones de Supabase. La de `carga_unica` ya se usó y la función se borró sola. `base.sql` sigue siendo la fuente que se lee y se prueba.
 - **Cambiar la base:** se edita `base.sql`, se escribe una migración nueva solo con lo que cambia (nunca se edita una ya aplicada) y se corre `test-migraciones.mjs`, que exige que las migraciones y `base.sql` dejen la misma base. Luego se aplica en Supabase y se compara `HUELLAS=1 node --test tools-comunidad/test-migraciones.mjs` con la consulta `HUELLA` corrida allá.
-- **Página:** proyecto `comunidad-medicina` de Vercel, raíz `tools-comunidad/web`. Al publicar corre `web/armar.mjs`, que copia la página a `salida/` y escribe `config.js` con las variables `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`. Rechaza cualquier clave que no sea la pública.
+- **Página:** proyecto `comunidad-medicina` de Vercel, raíz `tools-comunidad/web`. Al publicar corre `web/armar.mjs`, que copia la página a `salida/` y escribe `config.js` con las variables `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`. Rechaza cualquier clave que no sea la pública. No está conectado a Git: un cambio en `web/` se publica creando un despliegue de producción desde la rama.
 - El código personal y la invitación del grupo nunca van al repo ni al PR.
 - El plan gratis de Supabase pausa el proyecto tras cerca de una semana sin uso; los datos se conservan y se reactiva desde su panel.
 

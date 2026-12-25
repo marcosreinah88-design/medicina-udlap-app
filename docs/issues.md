@@ -39,3 +39,5 @@
 - 24 dic 2026 · Comunidad: el servidor local no mandaba la política de contenido de producción. Ahora usa los encabezados de `web/vercel.json`.
 - 24 dic 2026 · Comunidad: el reto dependía de cuándo llegaba cada respuesta de la red, y un «Empezar» cortado dejaba a todos en la sala. Lección: medir varios aparatos a la vez con red mala (retrasos, cortes y relojes distintos) antes de dar por bueno un juego en vivo.
 - 24 dic 2026 · Comunidad: quien era sacado del grupo a media partida veía el mismo error cada 3 s. Lección: cada pantalla que consulta sola debe saber qué hacer con cada clave de error.
+- 24 dic 2026 · Comunidad: el conector de Supabase pide confirmar los cambios que contienen `delete` o `drop`, y ese aviso no le llegó a Marcos en el celular (vence en 1 minuto). Se resolvió con una página que copia el SQL para pegarlo en su editor. Lección: no repetir el envío; dar ese camino desde el principio.
+- 24 dic 2026 · Comunidad: al pegar en el editor de SQL, el código queda con otro fin de línea (CRLF) y su huella cambia aunque sea idéntico. La comparación ya lo ignora.

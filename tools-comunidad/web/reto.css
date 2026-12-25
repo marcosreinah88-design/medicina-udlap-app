@@ -356,6 +356,7 @@ html.reduce-motion .reac { animation: aparece 2.2s steps(1) both !important; bot
 .mal-hielo[data-g='3'] .mal-grietas { opacity: .8; }
 .mal-hielo[data-g='4'] .mal-grietas { opacity: 1; }
 .gira .reto-op { pointer-events: none; }
+.reto-opciones.espera .reto-op { opacity: .45; }
 .reto-chip.mal-ficha { background: #f26b21; color: #1d0d02; }
 .reto-chip.mal-mia { display: inline-flex; align-items: center; gap: 5px; padding: 3px 12px 3px 5px; }
 .mal-doble { display: inline-flex; align-items: center; gap: 4px; font-size: 17px; font-weight: 800; color: #ffe08a; }

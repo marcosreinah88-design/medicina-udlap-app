@@ -202,14 +202,58 @@
       if (resta < 500) return;
       (r.golpes || []).forEach(function (x) {
         if (x.a !== yo(r).id) return;
-        if (x.tipo === 'niebla') tapa(opciones, 'mal-nube', NUBES, resta);
-        else if (x.tipo === 'tinta') tapa(tarjeta, 'mal-mancha', MANCHAS, resta);
+        if (x.tipo === 'niebla') tapa(opciones, 'mal-nube', NUBES, resta, opciones);
+        else if (x.tipo === 'tinta') tapa(tarjeta, 'mal-mancha', MANCHAS, resta, opciones);
         else if (x.tipo === 'hielo') congela(opciones, resta);
         else revuelve(opciones, botones);
       });
     }
 
-    function tapa(sobre, clase, lugares, resta) {
+    // Que un toque para quitar la maldad no cuente como respuesta. Las opciones se ven apagadas y no hacen caso
+    // hasta que la persona deja de tocar un momento (cada toque de más vuelve a empezar la espera, con un tope).
+    function protege(opciones, ms) {
+      var tope = performance.now() + 1800;
+      var t = null;
+      function para(e) { e.preventDefault(); e.stopPropagation(); }
+      function otra(e) { if (e) e.stopPropagation(); clearTimeout(t); t = setTimeout(listo, Math.max(0, Math.min(ms, tope - performance.now()))); }
+      function listo() {
+        clearTimeout(t);
+        opciones.classList.remove('espera');
+        opciones.removeEventListener('click', para, true);
+        opciones.removeEventListener('pointerdown', otra, true);
+        opciones.removeEventListener('pointerup', otra, true);
+      }
+      opciones.classList.add('espera');
+      opciones.addEventListener('click', para, true);
+      opciones.addEventListener('pointerdown', otra, true);
+      opciones.addEventListener('pointerup', otra, true);
+      otra();
+      quitar.push(listo);
+    }
+
+    // El navegador no convierte en clic ni en desliz un toque que cayó sobre la maldad.
+    function noToque(e) { if (e.cancelable) e.preventDefault(); }
+
+    // Un dedo que empezó limpiando no contesta al levantarse, aunque ya no quede nada encima de la opción.
+    function sinResbalar(capa, opciones) {
+      var hasta = 0;
+      var limpiando = false;
+      function baja(e) { limpiando = e.target.parentNode === capa; }
+      function sube() { if (limpiando) hasta = performance.now() + 350; limpiando = false; }
+      function toca(e) { if (limpiando || performance.now() < hasta) { e.preventDefault(); e.stopPropagation(); } }
+      document.addEventListener('pointerdown', baja, true);
+      document.addEventListener('pointerup', sube, true);
+      document.addEventListener('pointercancel', sube, true);
+      opciones.addEventListener('click', toca, true);
+      quitar.push(function () {
+        document.removeEventListener('pointerdown', baja, true);
+        document.removeEventListener('pointerup', sube, true);
+        document.removeEventListener('pointercancel', sube, true);
+        opciones.removeEventListener('click', toca, true);
+      });
+    }
+
+    function tapa(sobre, clase, lugares, resta, opciones) {
       var capa = h('div', { class: 'mal-capa', 'aria-hidden': 'true' });
       function fuera(el) {
         if (el.__va) return;
@@ -229,7 +273,9 @@
       }
       capa.addEventListener('pointerdown', function (e) { if (e.target.releasePointerCapture && e.pointerId !== undefined) { try { e.target.releasePointerCapture(e.pointerId); } catch (x) { /* no la tenía */ } } limpia(e); });
       capa.addEventListener('pointermove', limpia);
+      capa.addEventListener('touchstart', noToque, { passive: false });
       sobre.appendChild(capa);
+      sinResbalar(capa, opciones);
       var t = setTimeout(function () { todas.forEach(function (el, n) { setTimeout(function () { fuera(el); }, n * 50); }); }, Math.max(0, resta - 700));
       quitar.push(function () { clearTimeout(t); capa.remove(); });
     }
@@ -243,15 +289,19 @@
         FX.suena('pop');
         hielo.remove();
         opciones.classList.remove('helada');
+        protege(opciones, 420);
       }
-      hielo.addEventListener('click', function () {
+      hielo.addEventListener('touchstart', noToque, { passive: false });
+      hielo.addEventListener('pointerdown', golpe);
+      hielo.addEventListener('click', function (e) { if (!e.detail) golpe(); });   // con teclado o lector de pantalla
+      function golpe() {
         golpes++;
         hielo.setAttribute('data-g', String(golpes));
         FX.suena('tic');
         FX.vibra(15);
         if (!o.quieto()) hielo.animate([{ transform: 'none' }, { transform: 'translateX(-7px) rotate(-1deg)' }, { transform: 'translateX(6px) rotate(1deg)' }, { transform: 'none' }], { duration: 170 });
         if (golpes >= 5) rompe();
-      });
+      }
       opciones.classList.add('helada');
       opciones.appendChild(hielo);
       var t = setTimeout(rompe, resta);

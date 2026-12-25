@@ -155,6 +155,7 @@
 - Marcos quiere el juego dentro de su app personal, que es la completa y no se vende. Se copia a `site/comunidad/` con su propia política de seguridad; el resto de la app sigue sin poder hablar con la base.
 - Una sola base para la app personal y la página suelta: así juegan todos juntos aunque entren por lados distintos.
 - Las maldades solo estorban unos segundos y se quitan con el dedo. No cambian la respuesta ni quitan puntos, para que gane quien sabe. La apuesta es la única que baja puntos, y la decide cada quien.
+- La app de venta se conecta a esta misma base; `tools-comunidad/CONECTAR.md` lo explica a quien copie el código. La base solo se cambia desde este repo.
 - La carta y el azar salen del servidor. Lo que le van a echar a alguien no viaja hasta que empieza la pregunta.
 - Personajes en capas de imagen en lugar de dibujo SVG: se ven mejor y cuestan menos al celular que una figura con cientos de trazos.
 - Música escrita y sintetizada por nosotros: sin archivos de audio, sin licencias y sin parecerse a la de otra app.

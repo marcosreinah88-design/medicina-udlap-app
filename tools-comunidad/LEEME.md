@@ -1,5 +1,7 @@
 # Comunidad por materia (versión de prueba)
 
+> **¿Vas a llevar este juego a otra app?** Lee primero [CONECTAR.md](CONECTAR.md): a qué base se conecta, los pasos y lo que no hay que copiar.
+
 Página aparte de la app personal: práctica, fallas del grupo por tema, apuntes y preguntas de los compañeros, y tarjetas traídas de Gizmo. No lleva AnKing, Dr. Leal, CTO, exámenes ni el modo guardia. Plan aprobado por Marcos el 24 dic 2026; nadie está invitado todavía.
 
 | Archivo | Qué es |
@@ -105,7 +107,7 @@ Pedido de Marcos: poder jugar cuando no hay nadie. `c_reto_rivales {k, reto, n, 
 Pedido de Marcos (24 dic 2026): apostar y hacerles maldades a los contrincantes. Código: `web/maldades.js` y las funciones de abajo. Quien crea el reto las puede quitar en la sala.
 
 - **Cartas**: acertar da una carta (a lo más 2 en la mano); quien va en último siempre recibe una. La carta sale de una huella del servidor. Una por pregunta, y se juega durante el `resultado`.
-- **Maldades** (contra otra persona o un automático, en la pregunta que sigue): `niebla` tapa las opciones, `hielo` las congela, `tinta` mancha la pregunta, `revoltijo` las cambia de lugar. Duran a lo más 6 s y se quitan con el dedo. Nunca quitan puntos, no cambian la respuesta y con «Reducir movimiento» no se mueven. A nadie le caen más de 2.
+- **Maldades** (contra otra persona o un automático, en la pregunta que sigue): `niebla` tapa las opciones, `hielo` las congela, `tinta` mancha la pregunta, `revoltijo` las cambia de lugar. Duran a lo más 6 s y se quitan con el dedo. Nunca quitan puntos, no cambian la respuesta y con «Reducir movimiento» no se mueven. Un toque para quitarlas nunca cuenta como respuesta: al romperse el hielo las opciones esperan a que la persona deje de tocar. A nadie le caen más de 2.
 - **Para uno**: `escudo` le regresa la maldad a quien la echó; `doble` duplica los puntos de la que sigue.
 - **Apuesta**: antes de la última pregunta (y de la de en medio si son 8 o 12) se apuesta nada, un cuarto, la mitad o todo; se gana o se pierde ese tanto, con un mínimo de 400 para que quien va en cero también juegue. Los puntos nunca bajan de cero. El resultado anterior dura 5 s más para decidir.
 - Los automáticos también echan maldades, tardan más si les cae una y apuestan 25 o 50 %.

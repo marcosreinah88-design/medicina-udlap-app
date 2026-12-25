@@ -33,3 +33,13 @@
 - 24 dic 2026 · Un aviso que aparece y se va dentro de la página mueve la lista y el toque cae en otra tarea. Los avisos de lo que hacen otros van flotantes.
 - 24 dic 2026 · En Pendientes del equipo cada toque se veía 250 ms tarde: la pausa que evita repintar con el dedo encima también frenaba el propio toque. Ahora el toque la levanta.
 - 24 dic 2026 · Si la pantalla se repinta mientras está abierto el selector de fotos, el campo de archivo nuevo ya no recibe la elección. El campo se crea una vez y se reutiliza.
+
+- 24 dic 2026 · Comunidad: el PDF tipo Gizmo perdía sin avisar la primera tarjeta de cada página, porque «Front» se tomaba como encabezado repetido. Lección: al quitar encabezados, comparar el texto exacto y nunca las etiquetas; contar tarjetas de entrada y de salida.
+- 24 dic 2026 · Comunidad: una sola tarjeta de Anki muy larga tumbaba toda la importación, y las pruebas por separado no lo veían. Lección: probar del archivo a la base, y que lo que no cabe se quede fuera con aviso.
+- 24 dic 2026 · Comunidad: el servidor local no mandaba la política de contenido de producción. Ahora usa los encabezados de `web/vercel.json`.
+- 24 dic 2026 · Comunidad: el reto dependía de cuándo llegaba cada respuesta de la red, y un «Empezar» cortado dejaba a todos en la sala. Lección: medir varios aparatos a la vez con red mala (retrasos, cortes y relojes distintos) antes de dar por bueno un juego en vivo.
+- 24 dic 2026 · Comunidad: quien era sacado del grupo a media partida veía el mismo error cada 3 s. Lección: cada pantalla que consulta sola debe saber qué hacer con cada clave de error.
+- 24 dic 2026 · Comunidad: el conector de Supabase pide confirmar los cambios que contienen `delete` o `drop`, y ese aviso no le llegó a Marcos en el celular (vence en 1 minuto). Se resolvió con una página que copia el SQL para pegarlo en su editor. Lección: no repetir el envío; dar ese camino desde el principio.
+- 24 dic 2026 · Comunidad: al pegar en el editor de SQL, el código queda con otro fin de línea (CRLF) y su huella cambia aunque sea idéntico. La comparación ya lo ignora.
+- 25 dic 2026 · Comunidad: el reto se trababa en el celular por capas más grandes que la pantalla animándose siempre, un reloj redibujado en cada cuadro y dos vueltas a la base por respuesta. Lección: medir con el procesador frenado antes de publicar algo animado.
+- 25 dic 2026 · App personal: el iPhone ignora `user-scalable=no` en una página abierta en Safari. Hay que cancelar los gestos de dos dedos en el código (`tools-movil/movil.js`, `web/app.js`).

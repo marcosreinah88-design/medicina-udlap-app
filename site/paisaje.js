@@ -160,7 +160,7 @@
       b=document.createElement("button");b.type="button";b.id="pjSig";b.className="pj-sig";hd.insertBefore(b,k);
       b.addEventListener("click",()=>abrir(b.__o));
       const n=document.createElement("nav");n.className="pj-ata";n.setAttribute("aria-label","Atajos");
-      n.innerHTML=`${$("#repaso")||window.Repaso?'<a href="#repaso">Repaso de hoy</a>':""}<a href="#guardia">Guardia</a><button type="button" data-ex>Exámenes</button><a href="#algoritmos">Algoritmos</a><a href="#calculadoras">Calculadoras</a><button type="button" data-q>Buscar un tema</button>`;
+      n.innerHTML=`<a class="pj-jugar" href="#jugar"><img src="comunidad/personajes/1f.webp" alt="" width="56" height="56"><span><strong>Jugar en vivo</strong><small>Retos, bancos y tu personaje</small></span></a>${$("#repaso")||window.Repaso?'<a href="#repaso">Repaso de hoy</a>':""}<a href="#guardia">Guardia</a><button type="button" data-ex>Exámenes</button><a href="#algoritmos">Algoritmos</a><a href="#calculadoras">Calculadoras</a><button type="button" data-q>Buscar un tema</button>`;
       n.addEventListener("click",e=>{if(e.target.closest("[data-q]")){const q=$("#q");if(q){q.scrollIntoView({block:"center",behavior:RM.matches?"auto":"smooth"});q.focus({preventScroll:true})}}
         if(e.target.closest("[data-ex]")){if(window.Estudio)go("estudio");else go("otros")}});
       hd.appendChild(n);

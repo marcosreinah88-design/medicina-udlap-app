@@ -1,0 +1,1 @@
+window.COMUNIDAD = {"url": "https://anxlfgusyvubstldzyvr.supabase.co", "clave": "sb_publishable_fF6qxjPp8MI8svMrI2bUNw_nnTNO-Gl", "volver": "../app.html", "publica": "https://comunidad-medicina.vercel.app/"};

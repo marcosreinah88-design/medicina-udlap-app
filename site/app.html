@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="manifest" href="app.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3765,6 +3765,15 @@ if(location.hash.startsWith("#mat-")&&location.hash!=="#mat-anking")OtrosLib.ope
   addEventListener("hashchange",abre);abre();
   if(document.readyState==="complete")boton();else addEventListener("load",boton);
 })()</script><!--/guardia-->
+<!--comunidad--><style>@media (max-width:760px){#jugBtn{display:none}}</style><script>(function(){
+  var U=/^https?:$/.test(location.protocol)?"comunidad/index.html":null,F="https://marcosreinah88-design.github.io/medicina-udlap-app/comunidad/index.html";
+  function va(){if(U)location.href=U;else window.open(F,"_blank")}
+  addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="#jugar"]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();e.stopPropagation();va()},true);
+  addEventListener("hashchange",function(e){if(location.hash!=="#jugar")return;e.stopImmediatePropagation();history.replaceState(null,"",location.pathname);va()},true);
+  function boton(){var c=document.getElementById("guardBtn")||document.getElementById("algoBtn")||document.getElementById("calcBtn");if(!c||document.getElementById("jugBtn"))return;
+    c.insertAdjacentHTML("afterend",'<a class="theme" id="jugBtn" href="#jugar" aria-label="Jugar en vivo" title="Jugar en vivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Jugar</span></a>')}
+  if(document.readyState==="complete")boton();else addEventListener("load",boton);
+})()</script><!--/comunidad-->
 <script src="anim.js"></script>
 <script src="subrayar.js"></script>
 <script src="respaldo.js"></script><script src="guardado.js"></script><script src="sync.js"></script>
@@ -3851,6 +3860,11 @@ html.pj-alto body::before{background:transparent}
 .pj-ata{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .pj-ata a,.pj-ata button{flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--green-3) 7%,var(--paper));color:var(--ink);font:700 .92rem var(--f-display);text-decoration:none;cursor:pointer}
 .pj-ata a:hover,.pj-ata button:hover{border-color:var(--orange)}
+.pj-ata a.pj-jugar{flex:1 1 100%;justify-content:flex-start;gap:12px;min-height:66px;padding:4px 16px 4px 10px;border:0;background:linear-gradient(120deg,#f26b21,#c9470f);color:#fff;text-align:left;overflow:hidden}
+.pj-jugar img{flex:none;align-self:flex-end;margin:-4px 0}
+.pj-jugar span{display:flex;flex-direction:column;line-height:1.2}
+.pj-jugar strong{font-size:19px;font-weight:800}
+.pj-jugar small{font-size:14px;font-weight:600;color:#fff}
 .pj-muertos .pj-pico{bottom:38px}
 /* ===== plan para hoy ===== */
 .pj-plan{margin:0 0 10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
@@ -4301,9 +4315,45 @@ body{margin:0}
 /* cel: dentro de las guías, deja espacio al final para que los botones flotantes (Anki, Casos clínicos) no tapen lo último (tools-movil) */
 (function(){
   var CSS="#movil-sp{display:none;height:88px}@media (max-width:560px){#movil-sp{display:block}}";
+  /* Que se sienta como app: la página no se amplía ni se va de lado. Con dos dedos sobre una imagen se acerca solo esa imagen
+     (un electro, una radiografía, un esquema) y al soltar regresa a su lugar. */
+  function comoApp(d,raiz){
+    if(d.__comoApp)return;d.__comoApp=1;
+    var st=d.createElement("style");
+    st.textContent="html{touch-action:"+(raiz?"pan-y":"pan-x pan-y")+";overscroll-behavior:none}button,a,summary{touch-action:manipulation}"+
+      ".zoom-img{position:fixed!important;margin:0!important;max-width:none!important;max-height:none!important;z-index:2147483647!important;transform-origin:0 0;pointer-events:none;background:#fff;box-shadow:0 0 0 100vmax rgba(0,0,0,.55)}";
+    (d.head||d.documentElement).appendChild(st);
+    var no=function(e){if(e.cancelable)e.preventDefault()},z=null;
+    ["gesturestart","gesturechange","gestureend"].forEach(function(n){d.addEventListener(n,no,{passive:false})});
+    var medio=function(t){return[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2,Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)||1]};
+    d.addEventListener("touchstart",function(e){
+      if(e.touches.length!==2||z)return;
+      var t=e.touches[0].target,el=t&&t.closest?t.closest("img,svg,canvas"):null;
+      while(el&&el.parentElement&&el.parentElement.closest("svg"))el=el.parentElement.closest("svg");
+      if(!el)return;
+      var r=el.getBoundingClientRect();if(r.width<110||r.height<70)return;
+      no(e);
+      var c=el.cloneNode(el.tagName!=="CANVAS");
+      if(el.tagName==="CANVAS"){c=d.createElement("img");try{c.src=el.toDataURL()}catch(x){return}}
+      c.removeAttribute("id");c.classList.add("zoom-img");c.setAttribute("aria-hidden","true");
+      c.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px";
+      (el.closest("dialog")||d.body).appendChild(c);
+      z={c:c,r:r,m:medio(e.touches)};
+    },{passive:false});
+    d.addEventListener("touchmove",function(e){
+      if(e.touches.length<2)return;no(e);if(!z)return;
+      var m=medio(e.touches),k=Math.max(1,Math.min(6,m[2]/z.m[2]));
+      z.c.style.transform="translate("+(m[0]-z.r.left-(z.m[0]-z.r.left)*k)+"px,"+(m[1]-z.r.top-(z.m[1]-z.r.top)*k)+"px) scale("+k+")";
+    },{passive:false});
+    var suelta=function(e){
+      if(!z||e.touches.length>1)return;var c=z.c;z=null;
+      c.style.transition="transform .2s ease";c.style.transform="none";setTimeout(function(){c.remove()},220)};
+    d.addEventListener("touchend",suelta);d.addEventListener("touchcancel",suelta);
+  }
   function fix(f){
     var d;try{d=f.contentDocument}catch(e){return}
     if(!d||!d.body||d.__movil)return;d.__movil=1;
+    try{if(matchMedia("(pointer:coarse)").matches)comoApp(d,false)}catch(e){}
     try{
       var st=d.createElement("style");st.textContent=CSS;(d.head||d.body).appendChild(st);
       var add=function(){
@@ -4324,6 +4374,7 @@ body{margin:0}
         .observe(root.documentElement||root,{childList:true,subtree:true});
     }catch(e){}
   }
+  try{if(matchMedia("(pointer:coarse)").matches)comoApp(document,true)}catch(e){}
   var fr=document.getElementById("frames");if(fr)watch(document);
 })();
 </script>

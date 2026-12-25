@@ -134,3 +134,27 @@
 ## 24 dic 2026 · Carpeta de resultados
 - Drive con permiso `drive.file` y no carpeta compartida del equipo: cada quien es dueño de lo suyo y la app no ve el resto de su Drive. El secreto de Google vive en Vercel; se descartó el flujo sin servidor porque Google ya no lo recomienda y pediría entrar cada hora.
 - Alternativa para quien no quiera Drive: el menú de compartir del celular. En iPhone una página no puede crear carpetas en Archivos.
+
+## 24 dic 2026 · Comunidad por materia
+- Va aparte de la app personal: sin AnKing, Dr. Leal, CTO, exámenes ni modo guardia. Marcos eligió «Solo material propio»: con el grupo se comparte solo lo propio y con fuente; las tarjetas traídas de otras apps quedan privadas.
+- La página solo llama funciones de la base; ninguna tabla se puede leer directo. El porcentaje del grupo sale con 5 personas o más y nadie, ni el administrador, ve las respuestas de otra persona.
+- Los archivos de otras apps se leen en el aparato y no se suben.
+- Reto: todo cambia por la hora del servidor, no por la llegada de la red. Se manda la pregunta 2.4 s antes de abrir las opciones para que un celular lento alcance a los demás. Sin canal en tiempo real: con consultas cortas basta y no gasta conexiones del plan gratis.
+- Aceptado: si dos grupos usan la misma pregunta de la guía, alguien del otro grupo puede ver su respuesta en práctica durante el reto. Bloquearla para todos dejaría que un grupo estorbe a otro.
+- En línea: la dirección y la clave pública de Supabase viven en las variables de Vercel. `web/armar.mjs` rechaza cualquier clave que no empiece con `sb_publishable_`.
+- `base.sql` sigue siendo la fuente; `supabase/migrations/` es lo aplicado. Una prueba exige que las dos dejen la misma base.
+- Las preguntas se cargaron con una función de un solo uso que pide un código y se borra al terminar, en lugar de pasar 344 KB por el editor.
+
+## 25 dic 2026 · Comunidad: rivales y bancos
+- Los rivales automáticos no son personas en la base: viven dentro del reto. Así no ensucian liga ni fallas del grupo, y siempre se dice que son automáticos.
+- El nivel se calcula con la experiencia y no se guarda; la base valida las piezas del personaje.
+- Bancos: nacen privados. Compartir pide declarar que es material propio y poner la fuente. Con 3 reportes se retiran solos. Dan pocos puntos para que nadie suba en la liga con preguntas a la medida.
+- La base se actualiza antes que la página: la página nueva necesita las funciones nuevas.
+
+## 25 dic 2026 · Comunidad: dentro de la app, maldades y personajes
+- Marcos quiere el juego dentro de su app personal, que es la completa y no se vende. Se copia a `site/comunidad/` con su propia política de seguridad; el resto de la app sigue sin poder hablar con la base.
+- Una sola base para la app personal y la página suelta: así juegan todos juntos aunque entren por lados distintos.
+- Las maldades solo estorban unos segundos y se quitan con el dedo. No cambian la respuesta ni quitan puntos, para que gane quien sabe. La apuesta es la única que baja puntos, y la decide cada quien.
+- La carta y el azar salen del servidor. Lo que le van a echar a alguien no viaja hasta que empieza la pregunta.
+- Personajes en capas de imagen en lugar de dibujo SVG: se ven mejor y cuestan menos al celular que una figura con cientos de trazos.
+- Música escrita y sintetizada por nosotros: sin archivos de audio, sin licencias y sin parecerse a la de otra app.

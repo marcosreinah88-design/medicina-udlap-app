@@ -158,3 +158,38 @@
 - [x] Subir foto o PDF desde un pendiente a la carpeta propia (Google Drive u otro lugar), sin guardar nada en la app. Acomodo por paciente predeterminado y editable. Pruebas con un Google simulado.
 - [ ] Activar Google Drive: falta crear el cliente de Google y poner sus dos claves en Vercel (pasos en `tools-guardia/equipo/LEEME.md`).
 - [x] «Terminar guardia» a la vista al final de las tres pestañas, con confirmación que avisa cuántos pendientes quedan (antes estaba en Marcador → Más).
+
+## 24 dic 2026 · Comunidad por materia (versión de prueba)
+- [x] `tools-comunidad/`: página aparte con práctica, reto en vivo, liga semanal, fallas del grupo, apuntes y tarjetas propias. Gastroenterología, gente inventada.
+- [x] Traer tarjetas de Gizmo, Anki, Quizlet, Knowt, RemNote, Brainscape, Kahoot y Excel o Sheets, revisarlas y descargarlas.
+- [x] Reto completo con cinco celulares simulados contra la base real; seis importaciones de principio a fin.
+- [ ] Ponerla en línea solo para Marcos (falta su cuenta gratis de Supabase). Nadie invitado.
+- [x] Lectura de Gizmo probada con dos mazos públicos reales: 57 tarjetas y 180 frases, todas completas.
+- [x] Reto sincronizado por hora del servidor: cinco celulares simulados muestran las opciones con menos de 50 ms de diferencia, también con red mala (retrasos de hasta 1.1 s y 14 % de llamadas cortadas), sin perder respuestas.
+- [x] Diseño nuevo del reto, inicio y práctica: efectos, reacciones, tabla con rebases y podio por pasos.
+- [ ] Probar un reporte real de Kahoot (el de prueba se armó imitando el formato) y el reto en teléfonos reales.
+- [ ] Que un médico revise las 690 preguntas, sobre todo las 55 con dosis, antes de invitar a alguien.
+
+## 24 dic 2026 · Comunidad en línea (prueba solo para Marcos)
+- [x] Base en el Supabase de Marcos: 11 tablas cerradas y 53 funciones, comparadas por huella con `base.sql`; 28 temas y 690 preguntas.
+- [x] Página en Vercel (`comunidad-medicina`), configurada al publicar por `web/armar.mjs`. Sin conexión a Git: hay que publicarla a mano.
+- [x] Partida completa contra la base real con cinco celulares simulados (25 de 25 respuestas; opciones con 19 a 121 ms de diferencia, 177 ms por consulta) y sonda de seguridad sin fallas.
+- [ ] Probar en teléfonos reales. Revisión médica de las preguntas antes de invitar a alguien.
+
+## 25 dic 2026 · Comunidad: rivales, personaje, niveles y bancos propios
+- [x] Rivales automáticos («Jugar ahora», 1 a 4, tres dificultades), siempre marcados como «Automático».
+- [x] Personaje con gorro, cara, cuello y fondo; 10 niveles que abren piezas.
+- [x] Bancos propios: privados, para quien elija, por link o públicos con buscador; reportes y retiro.
+- [x] 110 pruebas y ensayo de la actualización en una copia con datos: mismas cuentas antes y después.
+- [ ] Marcos pega la actualización en su Supabase; luego se publica la página y se juega una partida real.
+
+## 25 dic 2026 · Comunidad: dentro de la app, 3D, música, maldades y fluidez
+- [x] El juego es sección de la app personal (`tools-comunidad/integra.py` → `site/comunidad/`, botones «Jugar» y «Jugar en vivo»). Comparte base con la página suelta.
+- [x] 12 personajes y 26 piezas en 3D con tres gestos, dibujos de colecciones y de cartas (`tools-comunidad/personajes/`).
+- [x] Música original en tres piezas; botón de música, solo efectos o nada.
+- [x] Reto más fluido: sin capas gigantes animadas, reloj animado por el navegador y una vuelta menos a la base por respuesta.
+- [x] Biblioteca con buscador y colecciones en lugar de la lista larga de temas; barra de abajo.
+- [x] Sin zoom ni arrastre a los lados en el juego y en la app personal (solo las imágenes se amplían).
+- [x] Maldades, cartas y apuestas: base, pantallas y pruebas. Migración `20261225050000_comunidad_maldades.sql`.
+- [ ] Aplicar esa migración en la base de Marcos (la pega él). Mientras tanto la página funciona sin maldades.
+- [ ] Probar en teléfonos reales; reporte real de Kahoot; revisión médica de las 690 preguntas antes de invitar.

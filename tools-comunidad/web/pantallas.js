@@ -7,12 +7,16 @@
   var FX = window.ComunidadEfectos;
   var D = window.ComunidadDatos.crea({ url: COM.url || '', clave: COM.clave || '' });
   var AV = window.ComunidadAvatares;
+  var P = window.ComunidadPersonaje;
+  var ED = null;           // editor.js y bancos.js: se arman al final, cuando ya existe ui
+  var BA = null;
   var MINIMO = 5;
   var META = 50;
   var LETRAS = ['A', 'B', 'C', 'D', 'E'];
   var CLAVE_INV = 'comunidad.g';
   var CLAVE_SONIDO = 'comunidad.sonido';
   var CLAVE_ABRIR_RETO = 'comunidad.abrirReto';
+  var CLAVE_NIVEL = 'comunidad.nivel';
   var HITOS = { 3: '¡Tres seguidas!', 5: '¡Cinco seguidas, imparable!', 10: '¡Diez seguidas, leyenda!' };
   var anilloDesde = null;  // fracción previa de la meta diaria; el anillo de Inicio se llena desde ahí
 
@@ -265,7 +269,7 @@
     requestAnimationFrame(function () { velo.classList.add('on'); hoja.classList.add('on'); });
     setTimeout(function () {
       var f = hoja.querySelector('select, input, button');
-      if (f) f.focus();
+      if (f) f.focus({ preventScroll: true });
     }, 30);
     var sesion = {
       el: hoja,
@@ -324,6 +328,7 @@
     }
 
     if (!D.codigo()) {
+      if (/^banco~/.test(raw)) destino = '#' + raw;
       pantallaEntrar();
       return;
     }
@@ -364,7 +369,9 @@
 
   function despacha(nombre, arg) {
     switch (nombre) {
-      case 'practica': return pantallaPractica(arg ? Number(arg) : null);
+      case 'practica': return pantallaPractica(arg && !/-/.test(arg) ? Number(arg) : null, /-/.test(arg) ? arg : null);
+      case 'bancos': return BA.lista(arg);
+      case 'banco': return BA.uno(arg);
       case 'reto': return pantallaReto(arg);
       case 'tarjetas': return pantallaTarjetas();
       case 'gizmo': return pantallaTraer('gizmo');
@@ -394,36 +401,12 @@
     cab.replaceChildren(h('div', { class: 'cab-in' }, h('div', { class: 't' }, h('b', { text: 'Comunidad de estudio' }))));
     var inv = leeInvitacion();
     var sinLink = !inv && !D.codigo();
-    var elegido = Math.floor(Math.random() * AV.total);
+    var editor = ED.pieza({ avatar: P.arma(P.alAzar(1, AV.total)), nivel: 1 });
     var msg = h('p', { class: 'msg-error', role: 'alert' });
     var apodoIn = h('input', { class: 'in', id: 'apodo', type: 'text', maxlength: '20', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-describedby': 'ayuda-apodo' });
     var enviar = h('button', { type: 'submit', class: 'btn btn-p bloque', text: 'Entrar' });
     var codigoIn = h('input', { class: 'in', id: 'codigo-in', type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
-    var grid = h('div', { class: 'rejilla-av', role: 'group', 'aria-label': 'Elige tu animal' });
     var panelCodigo = h('div', { class: 'seccion', hidden: true, id: 'panel-codigo' });
-    var botonesAv = [];
-
-    function marcaAv(n) {
-      elegido = n;
-      botonesAv.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === n)); });
-    }
-
-    for (var n = 0; n < AV.total; n++) {
-      (function (n) {
-        var b = h('button', {
-          type: 'button', class: 'av-btn', 'aria-pressed': String(n === elegido), 'aria-label': AV.nombre(n),
-          on: { click: function () {
-            marcaAv(n);
-            b.classList.remove('rebota');
-            void b.offsetWidth;
-            b.classList.add('rebota');
-          } }
-        }, avatar(n, 48));
-        botonesAv.push(b);
-        grid.appendChild(b);
-      })(n);
-    }
-
     var formulario = h('form', { class: 'seccion', novalidate: true, on: { submit: function (ev) {
       ev.preventDefault();
       msg.textContent = '';
@@ -436,7 +419,7 @@
       }
       apodoIn.removeAttribute('aria-invalid');
       accion(enviar, function () {
-        return D.llama('c_entrar', { g: inv || undefined, apodo: apodo, avatar: elegido }).then(function (r) {
+        return D.llama('c_entrar', { g: inv || undefined, apodo: apodo, avatar: editor.valor() }).then(function (r) {
           D.ponCodigo(r.k);
           pantallaCodigo(r.k);
         }, function (e) {
@@ -450,8 +433,8 @@
         apodoIn,
         h('small', { id: 'ayuda-apodo', text: 'De 2 a 20 letras o números. Así te ven tus compañeros.' })),
       h('div', { class: 'seccion' },
-        h('span', { class: 'campo' }, h('span', { text: 'Elige tu animal' })),
-        grid),
+        h('span', { class: 'campo' }, h('span', { text: 'Arma tu personaje' })),
+        editor.el),
       sinLink ? h('p', { class: 'nota', role: 'note', text: 'Para entrar necesitas el link del grupo. Pídeselo a tu admin.' }) : null,
       msg,
       enviar);
@@ -483,7 +466,7 @@
     pinta(h('section', { class: 'pant entrada' },
       h('div', { class: 'hero-entrada' },
         h('h1', { text: 'Estudia con tu grupo' }),
-        h('p', { text: 'Práctica, retos en vivo y tarjetas. Sin nombre real: solo un apodo y un animal.' })),
+        h('p', { text: 'Práctica, retos en vivo y tarjetas. Sin nombre real: solo un apodo y tu personaje.' })),
       formulario,
       h('div', { class: 'seccion' }, btnCodigo, panelCodigo)));
     setTimeout(function () { apodoIn.focus({ preventScroll: true }); }, 50);
@@ -535,8 +518,8 @@
     var fuego = ico('flama', 20);
     if (racha > 0) fuego.classList.add('llama-viva');
     return h('section', { class: 'franja', 'aria-label': 'Tu avance' },
-      h('a', { class: 'av-btn', href: '#yo', 'aria-label': 'Tu perfil: ' + e.yo.apodo }, avatar(e.yo.avatar, 40)),
-      h('div', { class: 'apodo' }, h('b', { text: e.yo.apodo }), h('span', { text: 'Hoy: ' + hoy + ' de ' + meta + ' puntos' })),
+      h('a', { class: 'av-btn', href: '#yo', 'aria-label': 'Tu perfil: ' + e.yo.apodo }, avatar(e.yo.avatar, 48)),
+      h('a', { class: 'apodo', href: '#yo', tabindex: '-1' }, h('b', { text: e.yo.apodo }), ED.barra(e.yo.xp || 0)),
       h('div', { class: 'racha', role: 'img', 'aria-label': racha + (racha === 1 ? ' día' : ' días') + ' de racha' },
         fuego, h('span', { text: String(racha), 'aria-hidden': 'true' })),
       anilloMeta(desde, frac, hoy, meta));
@@ -555,11 +538,12 @@
         ? h('div', { class: 'esc-av solo' }, avatar(sala.avatar, 76))
         : gente.map(function (p, i) { return h('div', { class: 'esc-av', style: '--i:' + i }, avatar(p.avatar, 52)); })),
       h('h2', { text: sala ? quien + ' te está retando' : 'Reto en vivo' }),
-      h('p', { text: sala ? (sala.tema ? sala.tema + '. ' : '') + personas(sala.jugadores || 1) + ' en la sala' : 'Todos contestan a la vez. Gana quien acierta más rápido.' }),
+      h('p', { text: sala ? (sala.banco || temaNombre(sala.tema) ? (sala.banco || temaNombre(sala.tema)) + '. ' : '') + personas(sala.jugadores || 1) + ' en la sala' : 'Todos contestan a la vez. Gana quien acierta más rápido.' }),
       sala
         ? h('a', { class: 'btn btn-p btn-xl bloque brillo', href: '#reto~' + sala.id }, ico('rayo', 22), 'Entrar al reto')
-        : h('button', { type: 'button', class: 'btn btn-p btn-xl bloque brillo', on: { click: abreHojaReto } }, ico('rayo', 22), 'Retar al grupo'),
-      sala ? h('button', { type: 'button', class: 'esc-otro', text: 'Abrir otro reto', on: { click: abreHojaReto } }) : null,
+        : h('button', { type: 'button', class: 'btn btn-p btn-xl bloque brillo', on: { click: function () { abreHojaReto(); } } }, ico('rayo', 22), 'Retar al grupo'),
+      sala ? null : h('button', { type: 'button', class: 'btn esc-ya bloque', on: { click: function () { var b = this; accion(b, function () { return juegaYa({ n: 5 }); }); } } }, 'Jugar ahora contra automáticos'),
+      sala ? h('button', { type: 'button', class: 'esc-otro', text: 'Abrir otro reto', on: { click: function () { abreHojaReto(); } } }) : null,
       !sala && curso ? h('p', { class: 'esc-curso', text: 'Hay un reto en curso. Puedes entrar al siguiente.' }) : null);
   }
 
@@ -666,7 +650,7 @@
       var pos = i === 1 ? 1 : (i === 0 ? 2 : 3);
       if (!p) return h('div', { class: 'p', role: 'listitem' });
       return h('div', { class: 'p ' + (pos === 1 ? 'uno' : pos === 2 ? 'dos' : 'tres') + (p.yo ? ' yo' : ''), role: 'listitem', 'aria-label': pos + '.º ' + p.apodo + ', ' + p.puntos + ' puntos' },
-        h('div', { class: 'av-marco' }, avatar(p.avatar, 48)),
+        h('div', { class: 'av-marco' }, avatar(p.avatar, 52), p.nivel ? ED.insignia(p.nivel) : null),
         h('b', { text: p.apodo + (p.yo ? ' (tú)' : '') }),
         h('span', { text: p.puntos + ' pts' }),
         h('div', { class: 'base', 'aria-hidden': 'true', text: String(pos) }));
@@ -674,7 +658,7 @@
     var resto = liga.slice(3).map(function (p, i) {
       return h('div', { class: 'fila' + (p.yo ? ' yo' : ''), style: p.yo ? 'background:var(--chip)' : null },
         h('span', { class: 'num', text: String(i + 4), style: 'width:22px;text-align:center' }),
-        avatar(p.avatar, 36),
+        h('div', { class: 'av-marco sin' }, avatar(p.avatar, 40), p.nivel ? ED.insignia(p.nivel) : null),
         h('div', { class: 'txt' }, h('b', { text: p.apodo + (p.yo ? ' (tú)' : '') })),
         h('span', { class: 'num', text: p.puntos + ' pts' }));
     });
@@ -727,6 +711,7 @@
     bloques.push(seccionLiga(e));
     bloques.push(destacado(e, tSel, idx));
     bloques.push(seccionTemas(temas, tSel));
+    bloques.push(seccionBancos(e));
     bloques.push(seccionNuevos(e));
     bloques.push(acciones(e));
     pinta(h('div', { class: 'pant' }, bloques));
@@ -736,6 +721,23 @@
         abreHojaReto();
       }
     } catch (err) { /* sin sessionStorage */ }
+    festejaNivel(e.yo);
+  }
+
+  // Si subió de nivel desde la última vez que vio el inicio, lo festeja una vez y enseña lo que se abrió.
+  function festejaNivel(yo) {
+    var clave = CLAVE_NIVEL + '.' + yo.id;
+    var visto = null;
+    try { visto = Number(window.localStorage.getItem(clave)) || null; window.localStorage.setItem(clave, String(yo.nivel)); } catch (err) { return; }
+    if (visto && yo.nivel > visto && !hojaActual) ED.sube(yo, visto, function () { pintaInicio(); });
+  }
+
+  function seccionBancos(e) {
+    return h('section', { class: 'seccion' },
+      h('header', null, h('h2', { text: 'Bancos de preguntas' }), h('p', { text: 'Haz los tuyos, compártelos o encuentra los que ya existen.' })),
+      h('div', { class: 'fila-btns' },
+        btn('Mis bancos' + (e.bancos ? ' (' + e.bancos + ')' : ''), 'btn-g', function () { ir('#bancos'); }),
+        btn('Buscar bancos', 'btn-g', function () { ir('#bancos~publicos'); })));
   }
 
   function pantallaInicio() {
@@ -744,7 +746,19 @@
     vigilaRetos();
   }
 
-  function abreHojaReto() {
+  // Crea un reto con rivales automáticos y va a la sala; quien quiera del grupo puede entrar antes de empezar.
+  function juegaYa(p, rivales) {
+    var niv = estado.yo.nivel || 1;
+    var riv = rivales || { n: 3, nivel: niv <= 3 ? 1 : niv <= 6 ? 2 : 3 };
+    return D.llama('c_reto_crear', p).then(function (r) {
+      var listo = function () { ir('#reto~' + r.reto); };
+      if (!riv.n) return listo();
+      return D.llama('c_reto_rivales', { reto: r.reto, n: riv.n, nivel: riv.nivel }).then(listo);
+    });
+  }
+
+  // banco = {id, titulo}: el reto sale de ese banco en vez de los temas del grupo.
+  function abreHojaReto(banco) {
     var temas = (estado && estado.temas) || [];
     var n = 5;
     var sel = h('select', { class: 'sel', id: 'reto-tema' },
@@ -761,7 +775,8 @@
     crear.addEventListener('click', function () {
       msg.textContent = '';
       var p = { n: n };
-      if (sel.value) p.tema = Number(sel.value);
+      if (banco) p.banco = banco.id;
+      else if (sel.value) p.tema = Number(sel.value);
       accion(crear, function () {
         return D.llama('c_reto_crear', p).then(function (r) {
           if (hojaActual) hojaActual.cierra(true);
@@ -771,7 +786,8 @@
     });
     var contenido = h('div', { class: 'seccion' },
       h('p', { class: 'nota', text: 'Contestan a la vez, con reloj. Entre todos verán los puntos de todos.' }),
-      h('div', { class: 'campo' }, h('label', { for: 'reto-tema' }, h('span', { text: 'Tema' })), sel),
+      banco ? h('div', { class: 'campo' }, h('span', { text: 'Banco' }), h('b', { style: 'color:var(--ink)', text: banco.titulo }))
+        : h('div', { class: 'campo' }, h('label', { for: 'reto-tema' }, h('span', { text: 'Tema' })), sel),
       h('div', { class: 'campo' }, h('span', { text: 'Preguntas' }), h('div', { class: 'seg', role: 'group', 'aria-label': 'Preguntas' }, segBotones)),
       msg,
       crear,
@@ -803,8 +819,10 @@
 
   /* ---------- Práctica ---------- */
 
-  function pantallaPractica(tema) {
-    cabecera('Práctica', { atras: '#inicio', sub: tema ? temaNombre(tema) : 'Mezcla de temas' });
+  // De un tema, de un banco (su id) o mezclada.
+  function pantallaPractica(tema, banco) {
+    var otra = '#practica' + (tema || banco ? '~' + (tema || banco) : '');
+    cabecera('Práctica', { atras: banco ? '#banco~' + banco : '#inicio', sub: banco ? 'Banco de preguntas' : tema ? temaNombre(tema) : 'Mezcla de temas' });
     var cont = h('section', { class: 'pant', 'aria-live': 'off' });
     var pie = null;
     var sigBtn = null;
@@ -840,7 +858,7 @@
       temps = [];
     };
 
-    D.llama('c_practica', tema ? { tema: tema, n: 10 } : { n: 10 }).then(function (r) {
+    D.llama('c_practica', banco ? { banco: banco, n: 10 } : tema ? { tema: tema, n: 10 } : { n: 10 }).then(function (r) {
       st.preguntas = r.preguntas || [];
       if (!st.preguntas.length) {
         cont.replaceChildren(h('div', { class: 'vacio' },
@@ -1039,7 +1057,8 @@
           pintaPregunta();
         }));
       }
-      acciones.push(btn('Otra ronda de 10', acciones.length ? 'btn-g bloque' : 'btn-p bloque', function () { ir(tema ? '#practica~' + tema : '#practica'); }));
+      acciones.push(btn('Otra ronda de 10', acciones.length ? 'btn-g bloque' : 'btn-p bloque', function () { ir(otra); }));
+      if (banco) acciones.push(h('a', { class: 'btn btn-l', href: '#banco~' + banco, text: 'Volver al banco' }));
       acciones.push(h('a', { class: 'btn btn-l', href: '#inicio', text: 'Volver al inicio' }));
       if (pie) { pie.remove(); pie = null; }
       cont.replaceChildren(h('section', { class: 'pant resumen' }, nodos, h('div', { class: 'seccion' }, acciones)));
@@ -2039,19 +2058,20 @@
     var cont = h('section', { class: 'pant' });
 
     // Perfil
-    var nombreAv = AV.nombre(e.yo.avatar);
-    var cambiar = h('details', null, h('summary', { class: 'btn btn-l', text: 'Cambiar animal' }),
-      h('div', { class: 'rejilla-av', role: 'group', 'aria-label': 'Elige tu animal', style: 'margin-top:12px' },
-        Array.apply(null, { length: AV.total }).map(function (_, n) {
-          return h('button', { type: 'button', class: 'av-btn sm', 'aria-pressed': String(n === e.yo.avatar), 'aria-label': AV.nombre(n), on: { click: function () {
-            accion(this, function () { return cambiaAv(n); });
-          } } }, avatar(n, 40));
-        })));
+    var xp = e.yo.xp || 0;
+    var siguiente = P.avance(xp).nivel < P.NIVELES.length ? h('div', { class: 'seccion' },
+      h('p', { class: 'nota', text: 'En el nivel ' + (P.avance(xp).nivel + 1) + ' se abre:' }),
+      ED.piezas(e.yo, P.avance(xp).nivel, P.avance(xp).nivel + 1)) : null;
     var perfil = h('div', { class: 'perfil' },
-      h('div', { class: 'av-grande' }, avatar(e.yo.avatar, 96)),
+      h('button', { type: 'button', class: 'av-grande', 'aria-label': 'Cambiar mi personaje', on: { click: cambiaPersonaje } }, avatar(e.yo.avatar, 128)),
       h('div', { class: 'apodo-grande', text: e.yo.apodo }),
-      h('p', { class: 'nota', text: rolTxt + ' · ' + nombreAv }),
-      cambiar);
+      h('p', { class: 'nota', text: rolTxt }),
+      btn('Cambiar mi personaje', 'btn-g', cambiaPersonaje),
+      ED.barra(xp),
+      h('p', { class: 'nota', text: 'Cada punto y cada reto te suben. Los niveles no se pierden.' }),
+      siguiente);
+
+    function cambiaPersonaje() { ED.abre(e.yo, function () { pantallaYo(); }); }
 
     // Código
     var codBox = h('div', { class: 'codigo-caja', hidden: true, id: 'yo-codigo' });
@@ -2145,7 +2165,7 @@
       var fila = h('div', { class: 'fila-persona' }, avatar(p.avatar || 0, 36), h('span', { class: 'txt', text: p.apodo }), sel);
       if (p.rol === 'admin') return fila;
       var confirma = h('div', { class: 'confirma', hidden: true, role: 'group', 'aria-label': 'Confirmar quitar a ' + p.apodo },
-        h('p', { text: '¿Quitar a ' + p.apodo + ' del grupo? Se borran sus respuestas, tarjetas y aportes. No se puede deshacer.' }),
+        h('p', { text: '¿Quitar a ' + p.apodo + ' del grupo? Se borran sus respuestas, tarjetas, bancos y aportes. No se puede deshacer.' }),
         h('div', { class: 'fila-btns' },
           btn('Sí, quitar', 'btn-peligro', function (ev) {
             accion(ev.currentTarget, function () {
@@ -2166,7 +2186,7 @@
     var panelBorrar = h('div', { class: 'seccion', hidden: true });
     var quitar = h('button', { type: 'button', class: 'btn btn-peligro bloque', text: 'Borrar mi cuenta' });
     quitar.addEventListener('click', function () { panelBorrar.hidden = false; quitar.hidden = true; });
-    panelBorrar.appendChild(h('p', { class: 'recuerdo', text: 'Se borran tu apodo, respuestas, tarjetas y aportes propios. No se puede deshacer.' }));
+    panelBorrar.appendChild(h('p', { class: 'recuerdo', text: 'Se borran tu apodo, respuestas, tarjetas, bancos y aportes propios. No se puede deshacer.' }));
     panelBorrar.appendChild(h('div', { class: 'fila-btns' },
       btn('Sí, borrar todo', 'btn-peligro', function (ev) {
         accion(ev.currentTarget, function () {
@@ -2184,13 +2204,6 @@
 
     reemplaza(cont, bloques);
     pinta(cont);
-
-    function cambiaAv(n) {
-      return D.llama('c_avatar', { avatar: n }).then(function () {
-        estado.yo.avatar = n;
-        pantallaYo();
-      }, function (er) { avisaErr(er); });
-    }
   }
 
   /* ---------- Interfaz compartida (para reto.js) ---------- */
@@ -2213,9 +2226,22 @@
     msgError: msgError,
     ir: ir,
     temaNombre: temaNombre,
-    ico: ico
+    ico: ico,
+    btn: btn,
+    accion: accion,
+    abreHoja: abreHoja,
+    cabecera: cabecera,
+    pinta: pinta,
+    datos: D,
+    estado: function () { return estado; },
+    juegaYa: juegaYa,
+    abreHojaReto: abreHojaReto,
+    lectorListo: lectorListo,
+    origenes: function () { return { lista: ORIGENES, msg: TR_MSG }; }
   };
   window.ComunidadUI = ui;
+  ED = ui.editor = window.ComunidadEditor.crea(ui);
+  BA = window.ComunidadBancos.crea(ui);
 
   /* ---------- Arranque ---------- */
 

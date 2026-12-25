@@ -174,3 +174,10 @@
 - [x] Página en Vercel (`comunidad-medicina`), configurada al publicar por `web/armar.mjs`. Sin conexión a Git: hay que publicarla a mano.
 - [x] Partida completa contra la base real con cinco celulares simulados (25 de 25 respuestas; opciones con 19 a 121 ms de diferencia, 177 ms por consulta) y sonda de seguridad sin fallas.
 - [ ] Probar en teléfonos reales. Revisión médica de las preguntas antes de invitar a alguien.
+
+## 25 dic 2026 · Comunidad: rivales, personaje, niveles y bancos propios
+- [x] Rivales automáticos («Jugar ahora», 1 a 4, tres dificultades), siempre marcados como «Automático».
+- [x] Personaje con gorro, cara, cuello y fondo; 10 niveles que abren piezas.
+- [x] Bancos propios: privados, para quien elija, por link o públicos con buscador; reportes y retiro.
+- [x] 110 pruebas y ensayo de la actualización en una copia con datos: mismas cuentas antes y después.
+- [ ] Marcos pega la actualización en su Supabase; luego se publica la página y se juega una partida real.

@@ -144,3 +144,9 @@
 - En línea: la dirección y la clave pública de Supabase viven en las variables de Vercel. `web/armar.mjs` rechaza cualquier clave que no empiece con `sb_publishable_`.
 - `base.sql` sigue siendo la fuente; `supabase/migrations/` es lo aplicado. Una prueba exige que las dos dejen la misma base.
 - Las preguntas se cargaron con una función de un solo uso que pide un código y se borra al terminar, en lugar de pasar 344 KB por el editor.
+
+## 25 dic 2026 · Comunidad: rivales y bancos
+- Los rivales automáticos no son personas en la base: viven dentro del reto. Así no ensucian liga ni fallas del grupo, y siempre se dice que son automáticos.
+- El nivel se calcula con la experiencia y no se guarda; la base valida las piezas del personaje.
+- Bancos: nacen privados. Compartir pide declarar que es material propio y poner la fuente. Con 3 reportes se retiran solos. Dan pocos puntos para que nadie suba en la liga con preguntas a la medida.
+- La base se actualiza antes que la página: la página nueva necesita las funciones nuevas.

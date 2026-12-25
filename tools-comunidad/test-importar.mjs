@@ -144,16 +144,25 @@ test('no se conservan nombres de jugadores del reporte de Kahoot ni de su hoja d
 
 // ---------- Excel ----------
 
+const sinOpciones = (mazos) => mazos.map((m) => ({ ...m, tarjetas: m.tarjetas.map(({ f, r }) => ({ f, r })) }));
+// Las de una sola correcta conservan sus opciones (las usan los bancos de preguntas).
+function revisaOpciones(tarjetas) {
+  assert.ok(tarjetas.some((t) => t.opciones));
+  for (const t of tarjetas) if (t.opciones) assert.equal(t.opciones[t.correcta], t.r);
+}
+
 test('xlsx Kahoot plantilla (encabezado, respuesta por número y por texto): exacto', async () => {
   const r = plano(await I.deArchivo(archivo('kahoot_plantilla.xlsx')));
   assert.equal(r.origen, 'kahoot');
-  assert.deepEqual(r.mazos, CUATRO_TARJETAS_UNO_MAZO('kahoot_plantilla', KAHOOT_PLANTILLA));
+  revisaOpciones(r.mazos[0].tarjetas);
+  assert.deepEqual(sinOpciones(r.mazos), CUATRO_TARJETAS_UNO_MAZO('kahoot_plantilla', KAHOOT_PLANTILLA));
 });
 
 test('xlsx Kahoot reporte (un renglón por jugador, celda con fórmula y en línea): 3 preguntas', async () => {
   const r = plano(await I.deArchivo(archivo('kahoot_reporte.xlsx')));
   assert.equal(r.origen, 'kahoot');
-  assert.deepEqual(r.mazos, CUATRO_TARJETAS_UNO_MAZO('kahoot_reporte', KAHOOT_REPORTE));
+  revisaOpciones(r.mazos[0].tarjetas);
+  assert.deepEqual(sinOpciones(r.mazos), CUATRO_TARJETAS_UNO_MAZO('kahoot_reporte', KAHOOT_REPORTE));
 });
 
 test('xlsx de dos columnas con encabezado Pregunta/Respuesta: el encabezado no es tarjeta', async () => {
@@ -542,3 +551,13 @@ test(
     }
   }
 );
+
+test('CSV con opciones en español (letra, número o texto en Correcta) conserva opciones y explicación', async () => {
+  const csv = 'Pregunta,Opción A,Opción B,Opción C,Correcta,Explicación\nUno,a1,b1,c1,B,porque b\nDos,a2,b2,,1,\nTres,a3,b3,c3,c3,\n';
+  const r = plano(await I.deArchivo(new Blob([csv])));
+  assert.deepEqual(r.mazos[0].tarjetas, [
+    { f: 'Uno', r: 'b1', opciones: ['a1', 'b1', 'c1'], correcta: 1, porque: 'porque b' },
+    { f: 'Dos', r: 'a2', opciones: ['a2', 'b2'], correcta: 0, porque: '' },
+    { f: 'Tres', r: 'c3', opciones: ['a3', 'b3', 'c3'], correcta: 2, porque: '' },
+  ]);
+});

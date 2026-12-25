@@ -256,3 +256,20 @@ html.reduce-motion .reac { animation: aparece 2.2s steps(1) both !important; bot
   .reto-cuenta, .reto-anillo-grande { width: 150px; height: 150px; }
   .reto-cuenta-num { font-size: 90px; }
 }
+
+/* Rivales automáticos, niveles y experiencia */
+.auto { flex: none; font-size: 12px; font-weight: 800; line-height: 1; color: #0e2219; background: #9fdcf2; border-radius: 6px; padding: 4px 7px; }
+.reto-nivel { font-size: 12px; font-weight: 700; color: #c5dbd1; }
+.reto-jug { height: 126px; }
+.riv { display: flex; flex-direction: column; gap: 8px; background: rgba(0, 31, 22, .55); border-radius: 18px; padding: 14px; }
+.riv h2 { font-size: 16px; font-weight: 800; color: #fff; text-align: center; }
+.riv-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.riv-seg[hidden] { display: none; }
+.riv-seg button { min-height: 46px; border-radius: 12px; border: 2px solid transparent; background: rgba(255, 255, 255, .12); color: #f4fbf7; font-weight: 800; font-size: 15px; padding: 0 4px; }
+.riv-seg button[aria-pressed='true'] { background: #9fdcf2; color: #0e2219; }
+.reto-xp { background: rgba(255, 255, 255, .1); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.reto-sala-in > .reto-btn-or { position: sticky; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 3; }
+.reto-xp p { font-weight: 800; font-size: 17px; text-align: center; color: #fff; }
+.reto-xp .nivel-tx span { color: #d5e8df; }
+.reto-xp .nivel-riel { background: rgba(255, 255, 255, .2); }
+.reto-xp .nivel-riel i { background: #f2c94c; }

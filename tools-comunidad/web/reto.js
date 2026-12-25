@@ -204,7 +204,7 @@
       if (ultimo && orden(r) < orden(ultimo)) { programa(200); return; }
       if (r.pregunta) preguntaVista = { i: r.i, pregunta: r.pregunta };
       else if (preguntaVista && preguntaVista.i === r.i) r.pregunta = preguntaVista.pregunta;
-      if ((r.fase === 'pregunta' || r.fase === 'resultado') && !r.pregunta) { preguntaVista = null; programa(0); return; }
+      if ((r.fase === 'pregunta' || r.fase === 'resultado') && !r.pregunta) { preguntaVista = null; programa(400); return; }
 
       var yo = (r.jugadores || []).filter(function (j) { return j.yo; })[0];
       if (!yo) {
@@ -324,7 +324,7 @@
     function pintaSala(r) {
       ambiente('sala');
       var url = ui.linkGrupo(id);
-      var tema = typeof r.tema === 'number' ? ui.temaNombre(r.tema) : 'Mezcla de temas';
+      var tema = r.tema_nombre || 'Mezcla de temas';
       vista.conteo = h('p', { class: 'reto-contador', role: 'status', 'aria-live': 'polite' });
       vista.rejilla = h('div', { class: 'reto-caen', role: 'list', 'aria-label': 'Jugadores en la sala' });
       vista.tarjetas = {};
@@ -355,28 +355,73 @@
           h('header', { class: 'reto-cab' },
             h('p', { class: 'reto-etiqueta', text: 'Reto en vivo · ' + (r.total || '') + ' preguntas' }),
             h('h1', { class: 'reto-titulo', text: tema }),
-            compartir),
+            r.solo ? h('p', { class: 'reto-aviso-datos', text: 'Este banco es solo tuyo: aquí juegas contra los automáticos.' }) : compartir),
           vista.conteo,
           vista.rejilla,
           vista.sitio = h('div', { class: 'reac-sitio' }),
+          r.creador && 'rivales' in r ? panelRivales(r) : null,
           r.creador ? empezar : h('p', { class: 'reto-espera', role: 'status' }, 'Esperando a que empiece', h('span', { class: 'puntos', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'))),
           h('p', { class: 'reto-aviso-datos', text: 'Aquí todos ven los puntos de todos. Entrar es voluntario.' }),
+          h('button', { type: 'button', class: 'reto-link', text: 'Cambiar mi personaje', on: { click: function () {
+            ui.editor.abre(ctx.yo(), function () { sondea(); });
+          } } }),
           h('button', { type: 'button', class: 'reto-link', text: 'Salir de la sala', on: { click: salirSala } })));
       actualizaSala(r);
     }
 
+    // Quien creó el reto elige cuántos rivales automáticos y qué tan buenos son.
+    function panelRivales(r) {
+      var n = r.rivales || 0;
+      var nivel = r.rivales_nivel || Math.min(3, 1 + Math.floor((((ctx.yo() || {}).nivel || 1) - 1) / 3));
+      var cuantos = [0, 1, 2, 3, 4].map(function (v) {
+        return h('button', { type: 'button', text: v ? String(v) : 'Nadie', on: { click: function () { n = v; manda(); } } });
+      });
+      var niveles = ['Tranquilos', 'Parejos', 'Difíciles'].map(function (t, i) {
+        return h('button', { type: 'button', text: t, on: { click: function () { nivel = i + 1; manda(); } } });
+      });
+      var filaNivel = h('div', { class: 'riv-seg', role: 'group', 'aria-label': 'Qué tan buenos son' }, niveles);
+      function pintaP() {
+        cuantos.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === n)); });
+        niveles.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i + 1 === nivel)); });
+        filaNivel.hidden = !n;
+      }
+      function manda() {
+        pintaP();
+        D.llama('c_reto_rivales', { reto: id, n: n, nivel: nivel }, 5000).then(function () { sondea(); }, function (e) { if (vivo) ui.avisaErr(e); });
+      }
+      pintaP();
+      return h('section', { class: 'riv', 'aria-label': 'Rivales automáticos' },
+        h('h2', { text: 'Rivales automáticos' }),
+        h('div', { class: 'riv-seg', role: 'group', 'aria-label': 'Cuántos' }, cuantos),
+        filaNivel);
+    }
+
+    function gente(js) {
+      var riv = js.filter(function (j) { return j.rival; }).length;
+      var per = js.length - riv;
+      return per + (per === 1 ? ' listo' : ' listos') + (riv ? ' y ' + riv + (riv === 1 ? ' automático' : ' automáticos') : '');
+    }
+
+    function auto(j) { return j.rival ? h('span', { class: 'auto', text: 'Automático' }) : null; }
+
     function actualizaSala(r) {
       var js = r.jugadores || [];
       var estan = {};
-      vista.conteo.textContent = js.length + (js.length === 1 ? ' listo' : ' listos');
+      vista.conteo.textContent = gente(js);
       js.forEach(function (j, idx) {
         estan[j.id] = true;
-        if (vista.tarjetas[j.id]) return;
+        var ya = vista.tarjetas[j.id];
+        if (ya) {
+          if (ya.__av !== j.avatar) { ya.__av = j.avatar; ya.querySelector('.mece').replaceChildren(ui.avatar(j.avatar, 72)); }
+          return;
+        }
         var nuevo = !enSala[j.id] && !quieto();
         enSala[j.id] = true;
         var el = h('div', { class: 'reto-jug' + (nuevo ? ' caer' : ''), role: 'listitem', style: nuevo ? 'animation-delay:' + Math.min(idx, 8) * 90 + 'ms' : null },
           h('div', { class: 'mece', style: 'animation-delay:-' + ((idx * 0.7) % 3).toFixed(1) + 's' }, ui.avatar(j.avatar, 72)),
-          h('span', { class: 'reto-apodo', text: j.apodo + (j.yo ? ' (tú)' : '') }));
+          h('span', { class: 'reto-apodo', text: j.apodo + (j.yo ? ' (tú)' : '') }),
+          auto(j) || (j.nivel ? h('span', { class: 'reto-nivel', text: 'Nivel ' + j.nivel }) : null));
+        el.__av = j.avatar;
         vista.tarjetas[j.id] = el;
         vista.rejilla.appendChild(el);
         if (nuevo) pon(function () { FX.onda(el, '#7fd1a8', 90); FX.suena('entra'); }, Math.min(idx, 8) * 90 + 520);
@@ -670,7 +715,7 @@
         estan[j.id] = true;
         var li = filas.get(j.id);
         if (!li) {
-          li = h('li', null, h('i', { class: 'fondo' }), h('span', { class: 'pos' }), ui.avatar(j.avatar, 36), h('span', { class: 'nom' }), h('span', { class: 'cambio' }), h('span', { class: 'pts' }));
+          li = h('li', null, h('i', { class: 'fondo' }), h('span', { class: 'pos' }), ui.avatar(j.avatar, 40), h('span', { class: 'nom' }), auto(j), h('span', { class: 'cambio' }), h('span', { class: 'pts' }));
           filas.set(j.id, li);
         }
         var lugar = idx && lista[idx - 1].p === x.p ? lista[idx - 1].lugar : idx + 1;
@@ -726,17 +771,22 @@
         porPos[pos] = h('div', { class: 'pod p' + pos + (ya ? ' sube' : ' oculto'), role: 'listitem', 'aria-label': pos + '.º ' + j.apodo + ', ' + j.puntos + ' puntos' },
           h('div', { class: 'pod-av' }, pos === 1 ? corona() : null, ui.avatar(j.avatar, 72)),
           h('b', { text: j.apodo + (j.yo ? ' (tú)' : '') }),
+          auto(j),
           h('span', { class: 'pod-pts', text: ya ? j.puntos + ' pts' : '' }),
           h('div', { class: 'pod-base', 'aria-hidden': 'true', style: 'height:' + alturas[pos] + 'px', text: pos + '.º' }));
       });
+      var nivelA = mis.xp_total === undefined ? null : ui.editor.barra(mis.xp_total, mis.xp);
+      var subio = nivelA && window.ComunidadPersonaje.nivel(mis.xp_total) > window.ComunidadPersonaje.nivel(mis.xp_total - mis.xp);
       var resto = h('div', { class: 'reto-despues' + (ya ? '' : ' oculto') },
         vista.sitio = h('div', { class: 'reac-sitio' }, barraReac),
         h('p', { class: 'reto-nota', text: yo && !yo.puntos ? 'Esta vez no sumaste. ¿Revancha?' : yo ? (yo.lugar === 1 ? '¡Ganaste' : 'Quedaste en el lugar ' + yo.lugar) + ' con ' + yo.puntos + ' puntos' + (yo.lugar === 1 ? '!' : '') : '' }),
         h('div', { class: 'reto-mis' },
           h('div', null, h('b', { text: mis.aciertos + '/' + r.total }), h('span', { text: 'aciertos' })),
           h('div', null, h('b', { text: String(mis.mejor) }), h('span', { text: 'mejor racha' }))),
+        nivelA ? h('div', { class: 'reto-xp' }, h('p', { text: (subio ? '¡Subiste de nivel! ' : '') + '+' + mis.xp + ' de experiencia' }), nivelA) : null,
         h('div', { class: 'reto-acc-fin' },
-          h('button', { type: 'button', class: 'reto-btn-or', text: 'Otro reto', on: { click: function () {
+          r.creador ? h('button', { type: 'button', class: 'reto-btn-or', text: 'Revancha', on: { click: revancha } }) : null,
+          h('button', { type: 'button', class: r.creador ? 'reto-btn-l' : 'reto-btn-or', text: 'Otro reto', on: { click: function () {
             try { sessionStorage.setItem(CLAVE_ABRIR_RETO, '1'); } catch (e) { /* sin sessionStorage */ }
             ctx.ir('#inicio');
           } } }),
@@ -771,6 +821,15 @@
         }, t(x[1]));
       });
       pon(function () { FX.suena('redoble'); }, t(3100));
+    }
+
+    // Mismo tema o banco, mismas preguntas en número y los mismos rivales.
+    function revancha() {
+      var b = this;
+      var p = { n: [5, 8, 12].filter(function (x) { return x >= ultimo.total; })[0] || 12 };
+      if (ultimo.banco) p.banco = ultimo.banco;
+      else if (ultimo.tema) p.tema = ultimo.tema;
+      ui.accion(b, function () { return ui.juegaYa(p, { n: ultimo.rivales || 0, nivel: ultimo.rivales_nivel || 1 }); });
     }
 
     // Imagen del podio: apodos y puntos, sin preguntas ni datos ajenos.
@@ -809,7 +868,7 @@
         x.fillText(String(j.apodo || ''), s.cx, base - s.alto - 88, 260);
         x.fillStyle = '#d5e8df';
         x.font = '600 36px ' + fuente;
-        x.fillText((j.puntos || 0) + ' puntos', s.cx, base - s.alto - 36, 260);
+        x.fillText((j.puntos || 0) + ' puntos' + (j.rival ? ' (auto)' : ''), s.cx, base - s.alto - 36, 260);
       });
       x.fillStyle = '#cfe6db';
       x.font = '600 32px ' + fuente;

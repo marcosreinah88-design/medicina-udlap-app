@@ -805,6 +805,8 @@
 
   function tablaATarjetas(filas, out) {
     if (!filas.length) return out;
+    const conOpciones = buscaKahoot(filas);
+    if (conOpciones) return kahootATarjetas(filas, conOpciones, out);
     const cab = filas[0].map((c) => String(c == null ? '' : c).trim());
     if (esBrainscape(cab)) {
       const iq = [];
@@ -906,20 +908,21 @@
   }
 
   // Encabezado de Kahoot (plantilla o reporte): Question / Answer N / Correct answer(s), en los primeros 15 renglones.
+  // También en español y con letras: Pregunta / Opción A / Correcta / Explicación.
   function buscaKahoot(filas) {
     const tope = Math.min(15, filas.length);
     for (let i = 0; i < tope; i++) {
       const cab = filas[i].map((c) => String(c == null ? '' : c).trim());
-      const pregunta = cab.findIndex((c) => /^question\b/i.test(c));
-      const correcta = cab.findIndex((c) => /^correct answer/i.test(c));
+      const pregunta = cab.findIndex((c) => /^(question|pregunta)\b/i.test(c));
+      const correcta = cab.findIndex((c) => /^(correct answer|(respuesta |opci[oó]n )?correcta)/i.test(c));
       const resp = [];
       cab.forEach((c, j) => {
-        const m = /^answer\s*(\d+)\b/i.exec(c);
-        if (m) resp.push({ n: Number(m[1]), j });
+        const m = /^(?:answer|opci[oó]n|respuesta|inciso)\s*(\d+|[a-e])$/i.exec(c.replace(/\s*[-(:].*$/, ''));
+        if (m) resp.push({ n: /\d/.test(m[1]) ? Number(m[1]) : m[1].toLowerCase().charCodeAt(0) - 96, j });
       });
       if (pregunta >= 0 && correcta >= 0 && resp.length >= 2) {
         resp.sort((a, b) => a.n - b.n);
-        return { fila: i, pregunta, correcta, resp };
+        return { fila: i, pregunta, correcta, resp, porque: cab.findIndex((c) => /^(explicaci[oó]n|explanation|por ?qu[eé]|justificaci[oó]n)/i.test(c)) };
       }
     }
     return null;
@@ -932,7 +935,8 @@
       const q = String(fila[k.pregunta] || '').trim();
       if (!q || vistas.has(q)) continue;
       vistas.add(q);
-      const c = String(fila[k.correcta] || '').trim();
+      let c = String(fila[k.correcta] || '').trim();
+      if (/^[a-e][).]?$/i.test(c)) c = String(c.toLowerCase().charCodeAt(0) - 96);
       let r;
       if (/^\d+(\s*[,;]\s*\d+)*$/.test(c)) {
         r = c
@@ -946,7 +950,14 @@
       } else {
         r = c;
       }
+      const antes = out.tarjetas.length;
       pon(out, q, r);
+      // Con una sola correcta, la tarjeta conserva sus opciones: los bancos de preguntas las usan.
+      const ops = k.resp.map((y) => String(fila[y.j] == null ? '' : fila[y.j]).trim()).filter(Boolean);
+      const i1 = ops.indexOf(r);
+      if (out.tarjetas.length > antes && ops.length >= 2 && ops.length <= 5 && i1 >= 0) {
+        Object.assign(out.tarjetas[antes], { opciones: ops, correcta: i1, porque: k.porque >= 0 ? String(fila[k.porque] || '').trim() : '' });
+      }
     }
     return out;
   }

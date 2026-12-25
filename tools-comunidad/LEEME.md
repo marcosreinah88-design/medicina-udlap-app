@@ -14,8 +14,11 @@ Página aparte de la app personal: práctica, fallas del grupo por tema, apuntes
 | `web/reto.js`, `web/reto.css` | Reto en vivo: sala, cuenta, pregunta, resultado y podio. |
 | `web/reloj.js` | Hora compartida con el servidor. Expone `ComunidadReloj`. |
 | `web/efectos.js` | Partículas, sonidos (hechos en el aparato, sin archivos) y vibración. Expone `ComunidadEfectos`; con «Reducir movimiento» no dibuja nada. |
+| `web/personaje.js` | Piezas del personaje (gorros, caras, cuellos, fondos) y los 10 niveles que las abren. Expone `ComunidadPersonaje`. |
+| `web/editor.js` | Pantalla para armar el personaje, barra de nivel y aviso de nivel nuevo. Expone `ComunidadEditor`. |
+| `web/bancos.js` | Bancos de preguntas propios: crear, traer, compartir, buscar y jugar. Expone `ComunidadBancos`. |
 | `web/vendor/` | pdf.js (Apache 2.0), solo se baja al elegir un PDF. |
-| `test-base.mjs`, `test-gizmo.mjs`, `test-importar.mjs`, `test-reloj.mjs` | Pruebas. |
+| `test-base.mjs`, `test-juego.mjs`, `test-migraciones.mjs`, `test-gizmo.mjs`, `test-importar.mjs`, `test-reloj.mjs` | Pruebas. |
 
 ## Privacidad
 - Se guarda apodo, respuestas, aportes y tarjetas. Nunca nombre, correo ni teléfono.
@@ -74,12 +77,17 @@ Preparar el grupo (solo desde el editor de SQL, sin permiso para nadie más): `s
 ## Juego
 Pedido de Marcos (24 dic 2026): «bonito, dinámico y entretenido», como las apps para estudiar con amigos. Diseño propio: no se copian marcas, figuras, colores ni sonidos de otras apps.
 
-- **Avatar**: `avatar` entero de 0 a 11 (animales de México dibujados en SVG). `c_entrar` recibe `avatar` opcional (si falta, 0); `c_avatar {k, avatar}` lo cambia. Todo objeto con `apodo` lleva también `avatar`.
+- **Personaje**: `avatar` es un solo entero: animal (0 a 11) + 100 × fondo + 10 000 × cabeza + 1 000 000 × cara + 100 000 000 × cuello. La base rechaza piezas que el nivel no ha abierto (`c_avatar_ok`; las mismas cuentas están en `web/personaje.js`). `c_entrar` recibe `avatar` opcional (si falta, 0); `c_avatar {k, avatar}` lo cambia. Todo objeto con `apodo` lleva también `avatar`.
 - **Puntos** (los calcula la base, nunca el cliente): acierto la primera vez que se contesta 10; acierto en otro caso 4, o 0 si ya hubo un acierto a esa pregunta hoy; falla 1 solo la primera vez que se contesta esa pregunta ese día (si no, 0); tarjeta repasada 2 solo una vez por tarjeta por día; aporte aprobado 25. Tabla `c_puntos(persona, dia date, puntos, pk(persona,dia))`. El día es el de `America/Mexico_City`.
 - **Racha**: días seguidos con puntos, terminando hoy o ayer.
 - `c_responder` devuelve además `puntos` (ganados) y `racha`. `c_tarjeta_repaso` también.
 - `c_estado` agrega `juego:{hoy, semana, racha, meta:50}`, `liga:[{id,apodo,avatar,puntos,yo}]` (puntos desde el lunes, de mayor a menor, solo quien tenga puntos; quien elija no salir en la liga no aparece) y `retos:[{id,tema,apodo,avatar,fase,jugadores}]` del grupo en `sala` de los últimos 15 minutos. `yo` lleva `avatar` y `en_liga`.
 - `c_liga {k, si}` activa o quita a la persona de la liga. Predeterminado: sale.
+
+- **Niveles**: 10, de «Curioso» a «Leyenda». La experiencia (`c_xp`) son los puntos de siempre más lo ganado en retos: 3 por acierto y 15, 9 o 5 por quedar entre los tres primeros, contando a los rivales. No se guarda el nivel, se calcula. `c_estado.yo` lleva `xp` y `nivel`.
+
+### Rivales automáticos
+Pedido de Marcos: poder jugar cuando no hay nadie. `c_reto_rivales {k, reto, n, nivel}` pone hasta 4 rivales en la sala; solo quien creó el reto. Aciertan 45, 65 u 85 % según el nivel (1 a 3). Viven dentro de `c_reto.rivales`, no son personas: no cuentan en las fallas del grupo, la liga ni los puntos por lugar. En pantalla siempre dicen «Automático». Jugar solo contra ellos da los 5 puntos por jugar. Lo que contestan sale de una semilla guardada en la base, que nunca viaja; la gente del grupo se puede unir igual.
 
 ### Reto en vivo
 El inicio busca retos abiertos cada 8 s mientras está a la vista (unos 8 minutos; luego espera a que se vuelva a abrir la pantalla) y muestra la invitación sola.
@@ -106,6 +114,26 @@ Fases: `sala` → `cuenta` (4 s) → `pregunta` (2.4 s para leer sin opciones, 2
 - Las respuestas del reto cuentan como las de práctica para las fallas del grupo (primer intento), pero no dan puntos de práctica.
 - Un reto se borra 24 h después de creado (se limpia al crear otro). Tablas `c_reto(id, grupo, creador, tema, preguntas text[], i, fase, desde timestamptz, cerrado, creado)`, `c_reto_jugador(reto, persona, puntos, seguidas, activo, visto)`, `c_reto_resp(reto, i, persona, opcion, ok, puntos, ts)`.
 - En el reto, los jugadores sí ven los puntos de cada quien: por eso unirse es voluntario y la sala lo dice.
+
+## Bancos de preguntas propios
+Pedido de Marcos (24 dic 2026): cada quien sube sus preguntas, las deja privadas, las comparte con quien elija o las hace públicas para que otros las encuentren. Decisión que sigue en pie: solo se comparte **material propio y con fuente**; lo traído de otras apps empieza privado.
+
+| Función | Recibe | Devuelve |
+|---|---|---|
+| `c_bancos` | `{k, que, busca?, desde?}` | Lista de 20 por página. `que` = `mios`, `conmigo`, `publicos` (con buscador sin acentos) o `reportados` (solo admin). |
+| `c_banco` | `{k, id, llave?}` | Un banco. Con su `llave` (link) queda compartido con quien lo abre. Solo su autor ve las respuestas, la llave y con quién lo compartió. |
+| `c_banco_guardar` | `{k, id?, titulo, materia, descripcion, fuente}` | `{id}`. Hasta 30 bancos por persona. |
+| `c_banco_preguntas` | `{k, id, preguntas}` | Agrega o corrige. Hasta 100 por llamada y 500 por banco. |
+| `c_banco_quitar_pregunta`, `c_banco_borrar` | | Solo su autor. |
+| `c_banco_compartir` | `{k, id, publico?, personas?, llave?, propio?}` | La primera vez pide `propio: true` y que el banco tenga fuente. Público pide 5 preguntas o más. `llave: 'nueva'` cambia el link; `'no'` lo apaga. |
+| `c_banco_seguir` | `{k, id, si}` | Guarda o quita un banco público de «Conmigo». |
+| `c_banco_reportar` | | Con 3 personas distintas se retira solo. |
+| `c_banco_retirar` | | El admin del grupo de su autor lo retira o lo regresa. |
+
+- `c_practica` y `c_reto_crear` aceptan `banco`. Sus respuestas no entran en las fallas del grupo.
+- Para que nadie gane puntos con preguntas hechas a la medida: un banco da a lo más 4 puntos por acierto y solo en las primeras 10 respuestas del día, y en un reto con banco propio su autor recibe solo los 5 por jugar.
+- Un banco público muestra el apodo de su autor y el aviso de que ningún médico lo ha revisado.
+- Tablas: `c_banco`, `c_banco_acceso`, `c_banco_reporte`; `c_pregunta.banco` y `c_pregunta.num`; `c_reto.banco`.
 
 ## Traer de otras apps
 Pedido de Marcos (24 dic 2026). Todo se lee en el aparato; el archivo nunca se sube. Las tarjetas quedan privadas. Nombres de otras apps solo en texto, sin logos.

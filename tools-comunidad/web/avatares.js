@@ -1,4 +1,4 @@
-/* 12 animales de México en SVG plano. window.ComunidadAvatares.avatar(n, tamaño) → <svg>. */
+/* 12 animales de México en SVG plano. window.ComunidadAvatares.avatar(n, tamaño) → <svg>. Lo que traen puesto está en personaje.js. */
 (function () {
   'use strict';
 
@@ -119,26 +119,40 @@
     '<circle cx="24" cy="15" r="2.6" fill="#1e1e1e"/>'
   ];
 
-  function normaliza(n) {
-    n = Math.floor(Number(n));
-    if (!(n >= 0 && n < DIBUJOS.length)) n = 0;
-    return n;
+  var serie = 0;
+
+  function animalDe(n) {
+    var a = window.ComunidadPersonaje.lee(n).animal;
+    return a < DIBUJOS.length ? a : 0;
   }
 
+  // n = número del personaje (personaje.js): animal y lo que trae puesto.
   function avatar(n, tamano) {
-    var i = normaliza(n);
+    var P = window.ComunidadPersonaje;
+    var p = P.lee(n);
+    p.animal = animalDe(n);
     var t = tamano || 40;
+    var f = P.FONDOS[p.fondo];
+    var fondo = FONDOS[p.animal];
+    var defs = '';
+    if (p.fondo && f) {
+      var id = 'avf' + (++serie);
+      defs = '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="' + f[1] + '"/><stop offset="1" stop-color="' + f[2] + '"/></linearGradient></defs>';
+      fondo = 'url(#' + id + ')';
+    }
+    // Con algo en la cabeza, el animal baja un poco para que quepa.
+    var baja = p.cabeza ? ' transform="translate(4.300 9) scale(.82)"' : '';
     var plantilla = document.createElement('template');
     plantilla.innerHTML =
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="' + t + '" height="' + t +
-      '" aria-hidden="true" focusable="false" class="av"><circle cx="24" cy="24" r="24" fill="' + FONDOS[i] + '"/>' +
-      '<g>' + DIBUJOS[i] + '</g></svg>';
+      '" aria-hidden="true" focusable="false" class="av">' + defs + '<circle cx="24" cy="24" r="24" fill="' + fondo + '"/>' +
+      '<g' + baja + '>' + DIBUJOS[p.animal] + P.encima(p) + '</g></svg>';
     return plantilla.content.firstChild;
   }
 
   window.ComunidadAvatares = {
     avatar: avatar,
-    nombre: function (n) { return NOMBRES[normaliza(n)]; },
+    nombre: function (n) { return NOMBRES[animalDe(n)]; },
     total: DIBUJOS.length
   };
 })();

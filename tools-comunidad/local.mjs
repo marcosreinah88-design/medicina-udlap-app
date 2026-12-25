@@ -36,7 +36,9 @@ export const PUBLICAS = new Set([
   'c_revisar', 'c_borrar_aporte', 'c_personas', 'c_rol', 'c_tarjetas_guardar', 'c_tarjetas',
   'c_tarjeta_repaso', 'c_tarjeta_borrar', 'c_salir', 'c_avatar', 'c_liga', 'c_reto_crear',
   'c_reto_unir', 'c_reto_empezar', 'c_reto', 'c_reto_responder', 'c_reto_salir', 'c_reto_reaccion',
-  'c_nueva_invitacion', 'c_quitar_persona',
+  'c_reto_rivales', 'c_nueva_invitacion', 'c_quitar_persona',
+  'c_bancos', 'c_banco', 'c_banco_guardar', 'c_banco_preguntas', 'c_banco_quitar_pregunta',
+  'c_banco_compartir', 'c_banco_seguir', 'c_banco_reportar', 'c_banco_retirar', 'c_banco_borrar',
 ]);
 
 const MIME = {

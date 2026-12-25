@@ -4386,3 +4386,9 @@ Paciente	Patient
 + Fecha	+ Date
 + Hora	+ Time
 + Cama	+ Bed
+¿Terminar la guardia?	End the shift?
+Queda 1 pendiente sin terminar.	1 task is still unfinished.
+Quedan {0} pendientes sin terminar.	{0} tasks are still unfinished.
+La lista se borra en todos los celulares del equipo y no se puede recuperar. Solo queda el marcador final.	The list is deleted on every phone in the team and cannot be recovered. Only the final scoreboard remains.
+Seguir en guardia	Stay on shift
+Sí, terminar	Yes, end it

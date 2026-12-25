@@ -220,8 +220,8 @@ function sirveEstatico(res, pathname) {
 //   auth(sql)   ejecuta SQL como el rol authenticated (igual que anon, para pruebas de permisos)
 //   para()      mata procesos y borra la carpeta
 //   invitacion, kAdmin  solo con demo
-// base: archivos .sql que arman la base, en orden (por defecto, base.sql).
-export async function arranca({ puerto = 8095, demo = false, base = [BASE_SQL] } = {}) {
+// base: archivos .sql que arman la base, en orden (por defecto, base.sql). semilla: false la deja sin preguntas.
+export async function arranca({ puerto = 8095, demo = false, base = [BASE_SQL], semilla = true } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'comunidad-pg-'));
   fs.chmodSync(dir, 0o755);
   if (ES_ROOT) execFileSync('chown', ['postgres', dir]);
@@ -301,7 +301,7 @@ export async function arranca({ puerto = 8095, demo = false, base = [BASE_SQL] }
     psqlArchivo(path.join(dir, 'grants.sql'), BD);
     for (const archivo of base) psqlArchivo(archivo, BD);
     execFileSync('python3', ['-I', SEMILLA_PY], { encoding: 'utf8', stdio: 'pipe' });
-    psqlArchivo(SEMILLA_SQL, BD);
+    if (semilla) psqlArchivo(SEMILLA_SQL, BD);
 
     pool = Array.from({ length: POOL }, () => new Sesion({ sock: dir, puerto: pgPuerto, db: BD, rol: 'anon' }));
     sqlAnon = new Sesion({ sock: dir, puerto: pgPuerto, db: BD, rol: 'anon' });

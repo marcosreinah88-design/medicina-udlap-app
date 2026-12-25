@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { arranca } from './local.mjs';
+import { datos } from './carga.mjs';
 import { configura } from './web/armar.mjs';
 
 const DIR = fileURLToPath(new URL('./supabase/migrations/', import.meta.url));
@@ -43,6 +44,28 @@ test('las migraciones dejan la misma base que base.sql', async () => {
   assert.deepEqual(b, a);
   for (const [t, v] of Object.entries(a.tablas)) assert.equal(v, 'true anon=false auth=false', t);
   if (process.env.HUELLAS) console.log(JSON.stringify(h));
+});
+
+test('la carga única pide su código, deja las mismas preguntas que la semilla y se borra', async () => {
+  const PREGUNTAS = "select md5(string_agg(concat_ws('|', q.id, t.nombre, t.orden, q.texto, q.opciones, q.correcta, q.porque), '~' order by q.id collate \"C\")) from public.c_pregunta q join public.c_tema t on t.id = q.tema;";
+  const [a, b] = await Promise.all([
+    arranca({ puerto: 0 }),
+    arranca({ puerto: 0, base: migraciones, semilla: false }),
+  ]);
+  try {
+    const carga = (codigo) => b.anon(`select public.carga_unica($j$${JSON.stringify({ codigo, ...datos() })}$j$::jsonb);`);
+    await assert.rejects(carga('otro'), /codigo/);
+    // El código real no está en el repo: aquí se cambia su huella por la de uno de prueba.
+    const def = await b.admin("select pg_get_functiondef('public.carga_unica(jsonb)'::regprocedure);");
+    await b.admin(def.trim().replace(/<> '[0-9a-f]{64}'/, "<> encode(sha256('prueba'), 'hex')") + ';');
+    assert.deepEqual(JSON.parse(await carga('prueba')), { temas: 28, preguntas: 690 });
+    const [x, y] = [await a.admin(PREGUNTAS), await b.admin(PREGUNTAS)];
+    assert.equal(y, x);
+    if (process.env.HUELLAS) console.log(x.trim());
+    assert.equal((await b.admin("select count(*) from pg_proc where proname = 'carga_unica';")).trim(), '0');
+  } finally {
+    await Promise.all([a.para(), b.para()]);
+  }
 });
 
 test('la página publicada solo acepta la clave pública', () => {

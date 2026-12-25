@@ -78,6 +78,11 @@ html.pj-alto body::before{background:transparent}
 .pj-ata{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .pj-ata a,.pj-ata button{flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--green-3) 7%,var(--paper));color:var(--ink);font:700 .92rem var(--f-display);text-decoration:none;cursor:pointer}
 .pj-ata a:hover,.pj-ata button:hover{border-color:var(--orange)}
+.pj-ata a.pj-jugar{flex:1 1 100%;justify-content:flex-start;gap:12px;min-height:66px;padding:4px 16px 4px 10px;border:0;background:linear-gradient(120deg,#f26b21,#c9470f);color:#fff;text-align:left;overflow:hidden}
+.pj-jugar img{flex:none;align-self:flex-end;margin:-4px 0}
+.pj-jugar span{display:flex;flex-direction:column;line-height:1.2}
+.pj-jugar strong{font-size:19px;font-weight:800}
+.pj-jugar small{font-size:14px;font-weight:600;color:#fff}
 .pj-muertos .pj-pico{bottom:38px}
 /* ===== plan para hoy ===== */
 .pj-plan{margin:0 0 10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}

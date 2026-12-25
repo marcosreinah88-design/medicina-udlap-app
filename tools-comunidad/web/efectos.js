@@ -12,16 +12,18 @@
   var corre = false;
   var antes = 0;
   var actx = null;
+  var escala = 1;
+  var ligero = 1;          // baja si el aparato no alcanza a dibujar
 
   function reducir() { return window.ComunidadUI ? window.ComunidadUI.reducir() : true; }
 
   function mide() {
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    // Los papelitos no necesitan toda la resolución: así cuesta menos de la mitad.
+    escala = Math.min(1.25, window.devicePixelRatio || 1);
     W = window.innerWidth;
     H = window.innerHeight;
-    lienzo.width = Math.round(W * dpr);
-    lienzo.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    lienzo.width = Math.round(W * escala);
+    lienzo.height = Math.round(H * escala);
   }
 
   function prepara() {
@@ -53,9 +55,13 @@
   }
 
   function cuadro(t) {
-    var dt = Math.min(34, t - antes) / 16.7;
+    var paso = t - antes;
+    var dt = Math.min(34, paso) / 16.7;
     antes = t;
-    ctx.clearRect(0, 0, W, H);
+    // Si va lento, se dibujan menos la próxima vez y ahora mismo.
+    if (paso > 30 && paso < 200 && ligero > 0.35) { ligero *= 0.93; if (partes.length > 60) partes.length = Math.floor(partes.length * 0.93); }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, lienzo.width, lienzo.height);
     partes = partes.filter(function (p) {
       if (p.espera > 0) { p.espera -= dt * 16.7; return true; }
       p.vida -= dt * 16.7;
@@ -66,9 +72,8 @@
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       p.rot += p.vr * dt;
-      ctx.save();
+      ctx.setTransform(escala, 0, 0, escala, p.x * escala, p.y * escala);
       ctx.globalAlpha = Math.min(1, p.vida / 400);
-      ctx.translate(p.x, p.y);
       if (p.forma === 'onda') {
         var av = 1 - p.vida / p.total;
         ctx.globalAlpha = (1 - av) * 0.7;
@@ -88,17 +93,17 @@
           ctx.fillRect(-p.r, -p.r * 0.6, p.r * 2, p.r * 1.2);
         }
       }
-      ctx.restore();
       return true;
     });
     if (partes.length) requestAnimationFrame(cuadro);
-    else { corre = false; ctx.clearRect(0, 0, W, H); }
+    else { corre = false; lienzo.hidden = true; }
   }
 
   function echa(lista) {
-    partes = partes.concat(lista).slice(-420);
+    partes = partes.concat(ligero < 1 ? lista.filter(function (p, i) { return p.forma === 'onda' || i % 20 < ligero * 20; }) : lista).slice(-260);
     if (!corre && partes.length) {
       corre = true;
+      lienzo.hidden = false;
       antes = performance.now();
       requestAnimationFrame(cuadro);
     }
@@ -157,7 +162,7 @@
     echa(l);
   }
 
-  /* ----- Sonidos (se piden con el interruptor; nunca suenan solos) ----- */
+  /* ----- Sonidos: cortos y hechos en el aparato; se quitan con el botón del juego o en Tu perfil ----- */
 
   var SONIDOS = {
     tic: [[880, 0, 0.07, 'square', 0.06]],
@@ -168,14 +173,19 @@
     redoble: [[90, 0, 0.09, 'square', 0.07], [90, 0.16, 0.09, 'square', 0.07], [96, 0.32, 0.09, 'square', 0.08], [96, 0.45, 0.09, 'square', 0.09], [104, 0.57, 0.09, 'square', 0.1], [112, 0.67, 0.09, 'square', 0.11]],
     mal: [[240, 0, 0.16, 'sawtooth', 0.08], [180, 0.14, 0.26, 'sawtooth', 0.08]],
     sube: [[520, 0, 0.09, 'triangle', 0.16], [780, 0.08, 0.09, 'triangle', 0.16], [1040, 0.16, 0.18, 'triangle', 0.16]],
+    volar: [[300, 0, 0.1, 'sine', 0.12], [460, 0.07, 0.1, 'sine', 0.12], [700, 0.14, 0.14, 'sine', 0.1]],
     pop: [[700, 0, 0.05, 'sine', 0.14], [980, 0.03, 0.06, 'sine', 0.12]],
     fin: [[523, 0, 0.16, 'triangle', 0.2], [659, 0.14, 0.16, 'triangle', 0.2], [784, 0.28, 0.16, 'triangle', 0.2], [1046, 0.42, 0.5, 'triangle', 0.22], [784, 0.42, 0.5, 'triangle', 0.12]]
   };
 
   function audio() {
     try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      if (actx.state === 'suspended') actx.resume();
+      if (!actx) {
+        // En iPhone: respeta el botón de silencio y no corta la música que ya esté sonando.
+        if (navigator.audioSession) navigator.audioSession.type = 'ambient';
+        actx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (actx.state !== 'running' && !document.hidden) actx.resume();
     } catch (e) { actx = null; }
     return actx;
   }
@@ -215,6 +225,13 @@
   function limpia() {
     partes = [];
   }
+
+  // El navegador solo deja sonar después de un toque; y en segundo plano se calla.
+  document.addEventListener('pointerup', function () { if (window.ComunidadUI && window.ComunidadUI.sonidoOn()) audio(); }, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (!actx) return;
+    if (document.hidden) actx.suspend(); else if (window.ComunidadUI && window.ComunidadUI.sonidoOn()) actx.resume();
+  });
 
   window.ComunidadEfectos = { estalla: estalla, onda: onda, canones: canones, lluvia: lluvia, suena: suena, vibra: vibra, despierta: audio, limpia: limpia };
 })();

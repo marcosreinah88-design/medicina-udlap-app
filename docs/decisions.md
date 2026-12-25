@@ -150,3 +150,11 @@
 - El nivel se calcula con la experiencia y no se guarda; la base valida las piezas del personaje.
 - Bancos: nacen privados. Compartir pide declarar que es material propio y poner la fuente. Con 3 reportes se retiran solos. Dan pocos puntos para que nadie suba en la liga con preguntas a la medida.
 - La base se actualiza antes que la página: la página nueva necesita las funciones nuevas.
+
+## 25 dic 2026 · Comunidad: dentro de la app, maldades y personajes
+- Marcos quiere el juego dentro de su app personal, que es la completa y no se vende. Se copia a `site/comunidad/` con su propia política de seguridad; el resto de la app sigue sin poder hablar con la base.
+- Una sola base para la app personal y la página suelta: así juegan todos juntos aunque entren por lados distintos.
+- Las maldades solo estorban unos segundos y se quitan con el dedo. No cambian la respuesta ni quitan puntos, para que gane quien sabe. La apuesta es la única que baja puntos, y la decide cada quien.
+- La carta y el azar salen del servidor. Lo que le van a echar a alguien no viaja hasta que empieza la pregunta.
+- Personajes en capas de imagen en lugar de dibujo SVG: se ven mejor y cuestan menos al celular que una figura con cientos de trazos.
+- Música escrita y sintetizada por nosotros: sin archivos de audio, sin licencias y sin parecerse a la de otra app.

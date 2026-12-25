@@ -132,7 +132,7 @@
     function lista(que) {
       var mio = ++turno;
       if (!VACIO[que]) que = 'mios';
-      ui.cabecera('Bancos de preguntas', { atras: '#inicio' });
+      ui.cabecera('Bancos de preguntas', { atras: '#biblioteca' });
       var caja = h('div', { class: 'bancos' });
       var mas = h('div');
       var busca = h('input', { class: 'in', id: 'ba-busca', type: 'search', maxlength: '60', autocomplete: 'off', placeholder: 'Tema, materia o apodo' });
@@ -216,7 +216,7 @@
     function uno(arg) {
       var mio = ++turno;
       var partes = String(arg || '').split('~');
-      ui.cabecera('Banco de preguntas', { atras: '#bancos' });
+      ui.cabecera('Banco de preguntas', { atras: '#biblioteca' });
       cargando();
       var p = { id: partes[0] };
       if (/^[0-9a-f]{32}$/.test(partes[1] || '')) p.llave = partes[1];
@@ -240,7 +240,7 @@
     }
 
     function pintaUno(b) {
-      ui.cabecera(b.mio ? 'Tu banco' : 'Banco de preguntas', { atras: b.mio ? '#bancos' : '#bancos~' + (b.guardado ? 'conmigo' : 'publicos') });
+      ui.cabecera(b.mio ? 'Tu banco' : 'Banco de preguntas', { atras: b.mio ? '#biblioteca' : '#bancos~' + (b.guardado ? 'conmigo' : 'publicos') });
       var estado = b.bloqueado ? 'Retirado por reportes. Solo lo ves tú y el admin de tu grupo.'
         : b.publico ? 'Público: cualquiera que use la página lo encuentra.'
           : b.personas || b.llave ? 'Compartido: solo lo ve quien tú elegiste' + (b.llave ? ' o quien tenga el link.' : '.')
@@ -308,7 +308,7 @@
         h('p', { text: '¿Borrar «' + b.titulo + '» con sus ' + preguntas(b.preguntas) + '? También se les quita a quienes lo compartiste. No se puede deshacer.' }),
         h('div', { class: 'fila-btns' },
           btn('Sí, borrar', 'btn-peligro', function () {
-            ui.accion(this, function () { return D.llama('c_banco_borrar', { id: b.id }).then(function () { ui.aviso('Banco borrado', ''); ui.ir('#bancos'); }); });
+            ui.accion(this, function () { return D.llama('c_banco_borrar', { id: b.id }).then(function () { ui.aviso('Banco borrado', ''); ui.ir('#biblioteca'); }); });
           }),
           btn('No, déjalo', 'btn-g', function () { confirma.hidden = true; borrar.hidden = false; })));
       var borrar = btn('Borrar banco', 'btn-l', function () { confirma.hidden = false; borrar.hidden = true; }, { style: 'color:var(--error)' });
@@ -528,7 +528,7 @@
       });
       var link = h('div', { class: 'seccion' });
       function pintaLink() {
-        var url = b.llave ? location.origin + location.pathname + '#banco~' + b.id + '~' + b.llave : '';
+        var url = b.llave ? ui.raizPublica() + '#banco~' + b.id + '~' + b.llave : '';
         link.replaceChildren(h('h3', { text: 'Con un link' }),
           h('p', { class: 'nota', text: b.llave ? 'Quien lo abra y ya use la página se queda con el banco.' : 'Para gente que no está en tu grupo pero ya usa la página.' }),
           b.llave ? h('div', { class: 'fila-btns' },
@@ -579,7 +579,7 @@
         h('div', { class: 'fila-btns' }, b.bloqueado ? null : btn('Retirarlo', 'btn-peligro', pon(true)), btn(b.bloqueado ? 'Devolverlo' : 'Está bien, quitar reportes', 'btn-g', pon(false))));
     }
 
-    return { lista: lista, uno: uno };
+    return { ficha: ficha, nuevo: function () { datos(null); }, lista: lista, uno: uno };
   }
 
   window.ComunidadBancos = { crea: crea, leeTexto: leeTexto, deTarjetas: deTarjetas, falta: falta };

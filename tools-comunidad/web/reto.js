@@ -8,10 +8,7 @@
   var LETRAS = ['A', 'B', 'C', 'D', 'E'];
   var REACCIONES = [['👏', 'Aplauso'], ['🔥', 'Fuego'], ['😂', 'Risa'], ['😱', 'Susto'], ['🧠', 'Cerebro'], ['❤️', 'Corazón']];
   var CLAVE_ABRIR_RETO = 'comunidad.abrirReto';
-  var R_ANILLO = 28;
-  var CIRC = 2 * Math.PI * R_ANILLO;
-  var R_CUENTA = 92;
-  var CIRC_CUENTA = 2 * Math.PI * R_CUENTA;
+  var MODOS = { todo: ['nota', 'Música y efectos'], efectos: ['sonido', 'Solo efectos'], nada: ['mudo', 'Sin sonido'] };
 
   // Trazos de órganos (copiados de tools-estudio/arte-materias.js, solo contorno).
   var FONDO = [
@@ -51,22 +48,13 @@
     return s;
   }
 
-  // Anillo con número (pregunta) o anillo grande (cuenta). Devuelve {svg, arco}.
-  function anillo(radio, circ, grosor, clase) {
-    var tam = radio * 2 + grosor + 4;
-    var c = tam / 2;
-    var svg = svgEl('svg', { viewBox: '0 0 ' + tam + ' ' + tam, class: clase, 'aria-hidden': 'true', focusable: 'false' });
-    svg.appendChild(svgEl('circle', { cx: c, cy: c, r: radio, class: 'pista', fill: 'none', 'stroke-width': grosor }));
-    var arco = svgEl('circle', { cx: c, cy: c, r: radio, class: 'arco', fill: 'none', 'stroke-width': grosor, 'stroke-linecap': 'round', 'stroke-dasharray': circ.toFixed(2), 'stroke-dashoffset': '0' });
-    svg.appendChild(arco);
-    return { svg: svg, arco: arco };
-  }
-
   function monta(ctx) {
     var D = ctx.datos;
     var ui = ctx.ui;
     var h = ui.h;
     var FX = window.ComunidadEfectos;
+    var MU = window.ComunidadMusica;
+    var AV = window.ComunidadAvatares;
     var R = window.ComunidadReloj.crea();
     var id = ctx.id;
     var vivo = true;
@@ -101,10 +89,20 @@
         return h('button', { type: 'button', class: 'reac-btn', 'aria-label': r[1], text: r[0], on: { click: function () { reacciona(n); } } });
       }));
     var sonidoBtn = h('button', { type: 'button', class: 'reto-sonido', on: { click: function () {
-      ui.ponSonido(!ui.sonidoOn());
+      var modo = { todo: 'efectos', efectos: 'nada', nada: 'todo' }[ui.audio()];
+      ui.ponAudio(modo);
       pintaSonido();
-      if (ui.sonidoOn()) { FX.despierta(); FX.suena('entra'); }
+      ui.aviso(MODOS[modo][1], '');
+      if (modo === 'nada' || modo === 'efectos') MU.para();
+      if (modo !== 'nada') { FX.despierta(); FX.suena('entra'); }
+      if (modo === 'todo') ambienta();
     } } });
+
+    var MAL = window.ComunidadMaldades.crea({
+      ui: ui, fx: FX, raiz: raiz, quieto: quieto, aplica: function (x) { if (vivo) aplica(x); }, sondea: function () { if (vivo) sondea(); },
+      ahora: function () { return R.ahora(); }, estado: function () { return ultimo; },
+      llama: function (fn, p) { return D.llama(fn, Object.assign({ reto: id }, p), 5000); }
+    });
 
     document.body.classList.add('escena-reto');
     raiz.appendChild(fondo());
@@ -118,10 +116,35 @@
     pintaSonido();
 
     function pintaSonido() {
-      var on = ui.sonidoOn();
-      sonidoBtn.replaceChildren(ui.ico(on ? 'sonido' : 'mudo', 22));
-      sonidoBtn.setAttribute('aria-pressed', String(on));
-      sonidoBtn.setAttribute('aria-label', on ? 'Quitar el sonido' : 'Poner sonido');
+      var modo = ui.audio();
+      sonidoBtn.replaceChildren(ui.ico(MODOS[modo][0], 22));
+      sonidoBtn.setAttribute('data-modo', modo);
+      sonidoBtn.setAttribute('aria-label', 'Sonido: ' + MODOS[modo][1] + '. Toca para cambiar');
+    }
+
+    // Qué música va con lo que se está viendo.
+    function ambienta() {
+      var f = ultimo && ultimo.fase;
+      if (!f) return;
+      if (f === 'sala') { MU.pon('sala'); MU.prepara('pregunta').then(null, function () { /* sin audio */ }); }
+      else if (f === 'cuenta') { MU.pon('sala'); MU.baja(true); }
+      else if (f === 'pregunta') MU.pon('pregunta');
+      else if (f === 'resultado') { MU.pon('pregunta'); MU.baja(true); }
+      else if (f === 'fin') { if (R.ahora() - ultimo.desde > 4000) MU.pon('fiesta'); else { MU.para(); MU.prepara('fiesta').then(null, function () { /* sin audio */ }); } }
+    }
+
+    // La barra del reloj se mueve sola (la anima el navegador, no este código) y sigue la hora del servidor.
+    function corre(el, de, a, ini, fin) {
+      var x = { ini: ini, an: el.animate([{ transform: 'scaleX(' + de + ')' }, { transform: 'scaleX(' + a + ')' }], { duration: Math.max(1, fin - ini), fill: 'both', easing: 'linear' }) };
+      x.an.currentTime = Math.max(0, R.ahora() - ini);
+      vista.corre = x;
+    }
+
+    function ajustaBarra() {
+      var x = vista.corre;
+      if (!x) return;
+      var t = Math.max(0, R.ahora() - x.ini);
+      if (Math.abs((x.an.currentTime || 0) - t) > 70 && x.an.playState === 'running') x.an.currentTime = t;
     }
 
     function quieto() { return ui.reducir(); }
@@ -219,6 +242,8 @@
         claveFase = clave;
         momento = null;
         limpiaTimers();
+        MAL.termina();
+        MAL.cierra();
         cuerpo.classList.remove('urgente');
         vista = {};
         if (r.fase === 'sala') pintaSala(r);
@@ -227,16 +252,20 @@
         else if (r.fase === 'resultado') pintaResultado(r);
         else if (r.fase === 'fin') pintaFin(r);
         window.scrollTo(0, 0);
+        (r.jugadores || []).forEach(function (j) { AV.prepara(j.avatar); });
+        ambienta();
         marca();
       } else if (r.fase === 'sala') {
         actualizaSala(r);
       } else if (r.fase === 'pregunta') {
         actualizaPregunta(r);
       }
+      ajustaBarra();
       if (r.fase === 'sala' && barraReac.parentNode !== vista.sitio) vista.sitio.appendChild(barraReac);
       else if (r.fase !== 'sala' && r.fase !== 'fin' && barraReac.parentNode !== raiz) raiz.appendChild(barraReac);
       barraReac.classList.toggle('muelle', barraReac.parentNode === raiz);
-      barraReac.hidden = !(r.fase === 'sala' || r.fase === 'fin' || r.fase === 'resultado' || (r.fase === 'pregunta' && eleccion && eleccion.i === r.i));
+      var muelle = MAL.entre(r, !!vista.lista);
+      barraReac.hidden = muelle || !(r.fase === 'sala' || r.fase === 'fin' || r.fase === 'resultado' || (r.fase === 'pregunta' && eleccion && eleccion.i === r.i));
       vuelanReacciones(r);
       programa(siguiente(r));
     }
@@ -360,6 +389,7 @@
           vista.rejilla,
           vista.sitio = h('div', { class: 'reac-sitio' }),
           r.creador && 'rivales' in r ? panelRivales(r) : null,
+          vista.maldades = MAL.sala(r),
           r.creador ? empezar : h('p', { class: 'reto-espera', role: 'status' }, 'Esperando a que empiece', h('span', { class: 'puntos', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'))),
           h('p', { class: 'reto-aviso-datos', text: 'Aquí todos ven los puntos de todos. Entrar es voluntario.' }),
           h('button', { type: 'button', class: 'reto-link', text: 'Cambiar mi personaje', on: { click: function () {
@@ -408,6 +438,7 @@
       var js = r.jugadores || [];
       var estan = {};
       vista.conteo.textContent = gente(js);
+      if (vista.maldades) vista.maldades.__pon(r);
       js.forEach(function (j, idx) {
         estan[j.id] = true;
         var ya = vista.tarjetas[j.id];
@@ -445,20 +476,17 @@
 
     function pintaCuenta(r) {
       ambiente('cuenta');
-      var an = anillo(R_CUENTA, CIRC_CUENTA, 10, 'reto-anillo-grande');
-      vista.arco = an.arco;
       vista.num = h('div', { class: 'reto-cuenta-num', 'aria-hidden': 'true' });
       cuerpo.replaceChildren(
         h('div', { class: 'reto-sala-in reto-centro' },
           h('p', { class: 'reto-etiqueta', text: 'Prepárate' }),
-          h('div', { class: 'reto-cuenta' }, an.svg, vista.num),
+          h('div', { class: 'reto-cuenta' }, vista.num),
           h('div', { class: 'reto-fila-av' }, (r.jugadores || []).slice(0, 12).map(function (j) { return h('div', { class: 'reto-mini' }, ui.avatar(j.avatar, 40)); }))));
       ui.anuncia('El reto empieza en 3 segundos');
     }
 
     function marcaCuenta(ahora) {
       var falta = ultimo.cierra - ahora;
-      if (vista.arco) vista.arco.style.strokeDashoffset = (CIRC_CUENTA * Math.max(0, Math.min(1, falta / 4000))).toFixed(1) + 'px';
       var n = falta <= 0 ? '¡Ya!' : falta > 3000 ? '¡Listos!' : String(Math.ceil(falta / 1000));
       if (n === momento) return;
       momento = n;
@@ -473,8 +501,6 @@
       ambiente('pregunta');
       var q = r.pregunta;
       if (r.mia !== null && r.mia !== undefined) eleccion = { i: r.i, opcion: r.mia, estado: 'llego' };
-      var an = anillo(R_ANILLO, CIRC, 6, 'reto-anillo');
-      vista.arco = an.arco;
       vista.barra = h('i');
       vista.seg = h('span', { class: 'reto-seg', 'aria-hidden': 'true' });
       vista.contes = h('p', { class: 'reto-contestaron', role: 'status' });
@@ -495,14 +521,19 @@
         h('div', { class: 'reto-top' },
           h('div', { class: 'reto-marcador' },
             h('span', { class: 'reto-chip', text: 'Pregunta ' + (r.i + 1) + ' de ' + (r.total || '') }),
-            r.i > 0 && yo ? h('span', { class: 'reto-chip puntos-mios', text: yo.puntos + ' pts · ' + yo.lugar + '.º' }) : null),
-          h('div', { class: 'reto-anillo-wrap' }, an.svg, vista.seg)),
+            r.i > 0 && yo ? h('span', { class: 'reto-chip puntos-mios', text: yo.puntos + ' pts · ' + yo.lugar + '.º' }) : null,
+            MAL.fichas(r)),
+          vista.seg),
         h('div', { class: 'reto-barra' }, vista.barra),
-        h('div', { class: 'reto-tarjeta' + (quieto() ? '' : ' voltea') }, q.pista ? h('p', { class: 'pista', text: q.pista }) : null, h('h1', { class: 'reto-enunciado', tabindex: '-1', text: q.texto })),
+        vista.tarjeta = h('div', { class: 'reto-tarjeta' + (quieto() ? '' : ' voltea') }, q.pista ? h('p', { class: 'pista', text: q.pista }) : null, h('h1', { class: 'reto-enunciado', tabindex: '-1', text: q.texto })),
         vista.opciones,
         vista.envio,
         vista.contes,
         vista.fila);
+      vista.hueco = h('div', { class: 'reto-hueco' });
+      vista.opciones.parentNode.insertBefore(vista.hueco, vista.opciones);
+      vista.hueco.appendChild(vista.opciones);
+      if (R.ahora() < r.abre) MAL.avisa(r, vista.hueco);
       ui.anuncia('Pregunta ' + (r.i + 1) + '. ' + q.texto);
       if (eleccion && eleccion.i === r.i) pintaEleccion();
       actualizaPregunta(r);
@@ -512,32 +543,32 @@
       var r = ultimo;
       if (ahora < r.abre) {
         // La barra se llena mientras se lee.
-        vista.barra.style.transform = 'scaleX(' + Math.max(0, Math.min(1, 1 - (r.abre - ahora) / (r.abre - r.desde))).toFixed(4) + ')';
-        if (momento !== 'lee') { momento = 'lee'; vista.seg.textContent = ''; cuerpo.classList.add('leyendo'); }
+        if (momento !== 'lee') { momento = 'lee'; vista.seg.textContent = ''; cuerpo.classList.add('leyendo'); corre(vista.barra, 0, 1, r.desde, r.abre); }
         return;
       }
       if (momento === null || momento === 'lee') {
         momento = 'abierta';
+        corre(vista.barra, 1, 0, r.cierra - r.dura_ms, r.cierra);
         cuerpo.classList.remove('leyendo');
         vista.opciones.classList.remove('guardadas');
+        MAL.termina();
         if (!quieto() && ahora - r.abre < 1200) { vista.opciones.classList.add('salen'); FX.suena('abre'); }
-        if (!(eleccion && eleccion.i === r.i)) vista.botones.forEach(function (b) { b.disabled = false; });
+        if (!(eleccion && eleccion.i === r.i)) { vista.botones.forEach(function (b) { b.disabled = false; }); MAL.golpea(r, vista.tarjeta, vista.opciones, vista.botones); }
       }
       var falta = Math.max(0, r.cierra - ahora);
-      var frac = falta / r.dura_ms;
-      vista.arco.style.strokeDashoffset = (CIRC * (1 - Math.min(1, frac))).toFixed(1) + 'px';
-      vista.barra.style.transform = 'scaleX(' + Math.min(1, frac).toFixed(4) + ')';
       var sec = Math.ceil(falta / 1000);
       if (sec !== vista.sec) {
         vista.sec = sec;
         vista.seg.textContent = String(sec);
         var libre = !(eleccion && eleccion.i === r.i);
         cuerpo.classList.toggle('urgente', sec <= 5 && sec > 0 && libre);
+        if (sec === 5) MU.prisa(true);
         if (libre && sec <= 5 && sec > 0) { FX.suena('tic'); }
         if (sec === 10 || sec === 5) ui.anuncia('Quedan ' + sec + ' segundos');
       }
       if (falta <= 0 && momento !== 'cerrada') {
         momento = 'cerrada';
+        MAL.termina();
         cuerpo.classList.remove('urgente');
         vista.botones.forEach(function (b) { b.disabled = true; });
         if (!(eleccion && eleccion.i === r.i)) vista.envio.textContent = 'Se acabó el tiempo';
@@ -563,6 +594,7 @@
 
     function pintaEleccion() {
       if (!vista.botones) return;
+      MAL.termina();
       vista.botones.forEach(function (b, idx) {
         b.disabled = true;
         b.classList.toggle('elegida', idx === eleccion.opcion);
@@ -588,8 +620,11 @@
 
     // Insiste hasta que llegue o cierre la pregunta. El servidor no la cuenta dos veces.
     function envia(el, limite, intento) {
-      D.llama('c_reto_responder', { reto: id, i: el.i, opcion: el.opcion, t: el.t }, 2500).then(function () {
+      var envio = performance.now();
+      var llego = null;
+      D.llama('c_reto_responder', { reto: id, i: el.i, opcion: el.opcion, t: el.t }, 2500).then(function (r) {
         el.estado = 'llego';
+        if (r && r.fase) { llego = r; R.muestra(envio, performance.now(), Number(r.ahora)); }
       }, function (e) {
         if (!vivo) return;
         if (e && e.clave === 'red' && R.ahora() < limite) {
@@ -601,7 +636,8 @@
       }).then(function () {
         if (!vivo || el.estado === 'va') return;
         if (eleccion === el && ultimo && ultimo.fase === 'pregunta' && ultimo.i === el.i) pintaEleccion();
-        sondea();
+        // La respuesta ya trae cómo va el reto: se ahorra otra vuelta a la base.
+        if (llego) aplica(llego); else sondea();
       });
     }
 
@@ -621,6 +657,7 @@
     function pintaResultado(r) {
       ambiente('suspenso');
       var q = r.pregunta;
+      vista.yo = ui.avatar((r.jugadores.filter(function (j) { return j.yo; })[0] || {}).avatar, 96);
       vista.titulo = h('h2', { class: 'reto-res-tit', role: 'status', text: '¿Quién acertó?' });
       vista.mas = h('span', { class: 'reto-mas' });
       vista.racha = h('p', { class: 'reto-racha', hidden: true });
@@ -640,8 +677,9 @@
       cuerpo.replaceChildren(
         h('div', { class: 'reto-res' },
           h('p', { class: 'reto-etiqueta', text: 'Pregunta ' + (r.i + 1) + ' de ' + (r.total || '') }),
+          h('div', { class: 'reto-yo', 'aria-hidden': 'true' }, vista.yo),
           vista.titulo,
-          h('p', { class: 'reto-mas-wrap' }, vista.mas, vista.racha)),
+          vista.masWrap = h('p', { class: 'reto-mas-wrap' }, vista.mas, vista.racha)),
         h('p', { class: 'reto-pregunta-res', text: q.texto }),
         vista.opciones,
         vista.detalle);
@@ -661,8 +699,10 @@
         if (j === r.correcta) b.appendChild(h('span', { class: 'marca', role: 'img', 'aria-label': 'Correcta', text: '✓' }));
         b.classList.add(j === r.correcta ? 'correcta' : 'apagada');
       });
-      if (!quieto()) vista.titulo.classList.add(ok ? 'estampa' : 'tiembla');
+      AV.gesto(vista.yo, ok ? 'feliz' : 'triste');
+      if (!quieto()) { vista.titulo.classList.add(ok ? 'estampa' : 'tiembla'); vista.yo.classList.add(ok ? 'brinca' : 'encoge'); }
       ui.anuncia(titulo + (ok ? ' Ganaste ' + r.gane + ' puntos.' : ' La correcta es la ' + LETRAS[r.correcta] + '.'));
+      MAL.cuentas(r, ok).forEach(function (el) { vista.masWrap.appendChild(el); });
       if (ok) {
         sube(vista.mas, 0, Number(r.gane) || 0, 800, '+');
         if (racha >= 2) {
@@ -694,7 +734,11 @@
           var tope = vista.titulo.getBoundingClientRect().height + 150;
           if (y > 0) window.scrollTo({ top: Math.min(y, tope + 60), behavior: 'smooth' });
         }
-        pon(function () { ordenaTabla(r.jugadores, null, true); }, 800);
+        pon(function () {
+          ordenaTabla(r.jugadores, null, true);
+          vista.lista = true;
+          if (ultimo && ultimo.fase === 'resultado' && MAL.entre(ultimo, true)) barraReac.hidden = true;
+        }, 800);
       }, quieto() ? 0 : 900);
     }
 
@@ -726,6 +770,8 @@
         li.querySelector('.fondo').style.transform = 'scaleX(' + (x.p / max).toFixed(3) + ')';
         var cambio = li.querySelector('.cambio');
         cambio.textContent = '';
+        // Contento quien sumó en esta pregunta.
+        if (conPuntos) AV.gesto(li.querySelector('.av'), j.puntos > x.p ? 'feliz' : 'triste');
         if (conPuntos) { li.querySelector('.pts').textContent = String(x.p); lugares[j.id] = lugar; }
         else {
           sube(li.querySelector('.pts'), puntosVistos[j.id] || 0, x.p, 700);
@@ -769,7 +815,7 @@
         var j = tres[pos - 1];
         if (!j) { porPos[pos] = h('div', { class: 'pod-vacio' }); return; }
         porPos[pos] = h('div', { class: 'pod p' + pos + (ya ? ' sube' : ' oculto'), role: 'listitem', 'aria-label': pos + '.º ' + j.apodo + ', ' + j.puntos + ' puntos' },
-          h('div', { class: 'pod-av' }, pos === 1 ? corona() : null, ui.avatar(j.avatar, 72)),
+          h('div', { class: 'pod-av' }, pos === 1 ? corona() : null, ui.avatar(j.avatar, 76, 'feliz')),
           h('b', { text: j.apodo + (j.yo ? ' (tú)' : '') }),
           auto(j),
           h('span', { class: 'pod-pts', text: ya ? j.puntos + ' pts' : '' }),
@@ -815,6 +861,7 @@
           if (x[0] !== 1) { FX.suena('sube'); pon(function () { FX.onda(col.querySelector('.pod-av'), '#7fd1a8', 110); }, 350); return; }
           cuerpo.querySelector('.podio-esc').classList.add('luz');
           FX.suena('fin');
+          MU.pon('fiesta');
           pon(function () { FX.estalla(col.querySelector('.pod-av'), 40, '#f2c94c'); FX.canones(120); }, 350);
           pon(function () { FX.canones(70); FX.lluvia(70); }, 1300);
           pon(function () { resto.classList.remove('oculto'); }, 1200);
@@ -944,6 +991,7 @@
       cancelAnimationFrame(cuadroId);
       limpiaTimers();
       FX.limpia();
+      MU.para();
       if (bloqueo) bloqueo.release().then(null, function () { /* ya estaba libre */ });
       document.removeEventListener('visibilitychange', despierta);
       window.removeEventListener('online', despierta);

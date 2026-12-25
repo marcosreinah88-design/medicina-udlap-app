@@ -10,11 +10,12 @@
   var P = window.ComunidadPersonaje;
   var ED = null;           // editor.js y bancos.js: se arman al final, cuando ya existe ui
   var BA = null;
+  var BI = null;           // biblioteca.js
   var MINIMO = 5;
   var META = 50;
   var LETRAS = ['A', 'B', 'C', 'D', 'E'];
   var CLAVE_INV = 'comunidad.g';
-  var CLAVE_SONIDO = 'comunidad.sonido';
+  var CLAVE_AUDIO = 'comunidad.audio';
   var CLAVE_ABRIR_RETO = 'comunidad.abrirReto';
   var CLAVE_NIVEL = 'comunidad.nivel';
   var HITOS = { 3: '¡Tres seguidas!', 5: '¡Cinco seguidas, imparable!', 10: '¡Diez seguidas, leyenda!' };
@@ -35,7 +36,13 @@
   var ICO = {
     flama: '<path fill="currentColor" stroke="none" d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 4 4 0-3-1-6 0-9z"/>',
     sonido: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+    nota: '<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/>',
     mudo: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/>',
+    cerrar: '<path d="M6 6l12 12M18 6L6 18"/>',
+    lupa: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500L21 21"/>',
+    casa: '<path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/>',
+    libros: '<path d="M4 4h4v16H4zM10 4h4v16h-4zM16.500 5l3.800-.9 3.200 15.300-3.800.8z" transform="translate(-1.500 0)"/>',
+    cara: '<circle cx="12" cy="8" r="4"/><path d="M4 20.500c0-4.500 3.500-7 8-7s8 2.500 8 7z"/>',
     atras: '<path d="M15 5l-7 7 7 7"/>',
     apunte: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
     pregunta: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M9.8 9.2a2.2 2.2 0 1 1 3 2c-.6.3-.8.6-.8 1.2"/>',
@@ -46,7 +53,6 @@
 
   // Estado de la sesión en memoria
   var estado = null;
-  var temaSel = null;
   var salir = null;
   var seq = 0;
   var hojaActual = null;
@@ -99,7 +105,7 @@
     return t.content.firstChild;
   }
 
-  function avatar(n, tam) { return AV.avatar(n || 0, tam || 40); }
+  function avatar(n, tam, gesto) { return AV.avatar(n || 0, tam || 40, gesto); }
 
   function btn(texto, clase, fn, extra) {
     var attrs = { type: 'button', class: 'btn ' + (clase || ''), on: { click: fn } };
@@ -130,11 +136,12 @@
   function cabecera(titulo, opts) {
     opts = opts || {};
     var hijos = [];
+    if (!opts.atras && COM.volver) hijos.push(h('a', { class: 'ico-btn', href: COM.volver, 'aria-label': 'Volver a mi app' }, ico('atras', 20)));
     if (opts.atras) {
       hijos.push(h('a', { class: 'ico-btn', href: opts.atras, 'aria-label': 'Volver' }, ico('atras', 20)));
     }
     hijos.push(h('div', { class: 't' }, h('b', { text: titulo }), opts.sub ? h('span', { text: opts.sub }) : null));
-    if (estado && estado.yo && D.codigo()) {
+    if (estado && estado.yo && D.codigo() && opts.atras) {
       hijos.push(h('a', { class: 'av-btn-cab', href: '#yo', 'aria-label': 'Tu perfil: ' + estado.yo.apodo }, avatar(estado.yo.avatar, 40)));
     }
     cab.replaceChildren(h('div', { class: 'cab-in' }, hijos));
@@ -199,13 +206,16 @@
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
-  function sonidoOn() {
-    try { return window.localStorage.getItem(CLAVE_SONIDO) === '1'; } catch (e) { return false; }
+  // 'todo' (música y efectos), 'efectos' o 'nada'.
+  function audio() {
+    try { var v = window.localStorage.getItem(CLAVE_AUDIO); return v === 'efectos' || v === 'nada' ? v : 'todo'; } catch (e) { return 'todo'; }
   }
 
-  function ponSonido(si) {
-    try { window.localStorage.setItem(CLAVE_SONIDO, si ? '1' : '0'); } catch (e) { /* sin almacenamiento */ }
+  function ponAudio(v) {
+    try { window.localStorage.setItem(CLAVE_AUDIO, v); } catch (e) { /* sin almacenamiento */ }
   }
+
+  function sonidoOn() { return audio() !== 'nada'; }
 
   function sonido(nombre) { FX.suena(nombre); }
 
@@ -307,9 +317,12 @@
 
   function alDestino() { var d = destino; destino = '#inicio'; if (location.hash === d) route(); else ir(d); }
 
+  // Los links para invitar llevan siempre a la página pública, aunque se juegue desde otra app.
+  function raizPublica() { return COM.publica || location.origin + location.pathname; }
+
   function linkGrupo(reto) {
     var g = (estado && estado.grupo && estado.grupo.invitacion) || leeInvitacion();
-    var base = location.origin + location.pathname;
+    var base = raizPublica();
     if (!g) return base + (reto ? '#reto~' + reto : '');
     return base + '#g=' + encodeURIComponent(g) + (reto ? '&reto=' + reto : '');
   }
@@ -367,8 +380,29 @@
     });
   }
 
+  // Barra de abajo: las cuatro partes de la app, siempre a un toque. No sale mientras se juega o se practica.
+  var PARTES_APP = [['inicio', 'Jugar', 'rayo'], ['biblioteca', 'Biblioteca', 'libros'], ['tarjetas', 'Tarjetas', 'tarjeta'], ['yo', 'Tú', 'cara']];
+  var DENTRO = { coleccion: 'biblioteca', fallas: 'biblioteca', bancos: 'biblioteca', banco: 'biblioteca', gizmo: 'tarjetas', traer: 'tarjetas', subir: 'inicio', aporte: 'inicio', revisar: 'inicio', reto: null, practica: null };
+  var barra = h('nav', { class: 'abajo', hidden: true, 'aria-label': 'Partes de la app' }, PARTES_APP.map(function (x) {
+    return h('a', { href: '#' + x[0], 'data-parte': x[0] }, ico(x[2], 24), h('span', { text: x[1] }));
+  }));
+  document.body.appendChild(barra);
+
+  function pintaBarra(nombre) {
+    var parte = nombre in DENTRO ? DENTRO[nombre] : nombre;
+    barra.hidden = !parte;
+    document.body.classList.toggle('con-barra', !!parte);
+    barra.childNodes.forEach(function (a) {
+      if (a.getAttribute('data-parte') === parte) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+
   function despacha(nombre, arg) {
+    pintaBarra(nombre);
     switch (nombre) {
+      case 'biblioteca': return BI.pantalla();
+      case 'coleccion': return BI.coleccion(arg);
+      case 'fallas': return pantallaFallas();
       case 'practica': return pantallaPractica(arg && !/-/.test(arg) ? Number(arg) : null, /-/.test(arg) ? arg : null);
       case 'bancos': return BA.lista(arg);
       case 'banco': return BA.uno(arg);
@@ -398,7 +432,8 @@
 
   function pantallaEntrar() {
     limpia();
-    cab.replaceChildren(h('div', { class: 'cab-in' }, h('div', { class: 't' }, h('b', { text: 'Comunidad de estudio' }))));
+    pintaBarra('reto');
+    cabecera('Comunidad de estudio', {});
     var inv = leeInvitacion();
     var sinLink = !inv && !D.codigo();
     var editor = ED.pieza({ avatar: P.arma(P.alAzar(1, AV.total)), nivel: 1 });
@@ -435,7 +470,6 @@
       h('div', { class: 'seccion' },
         h('span', { class: 'campo' }, h('span', { text: 'Arma tu personaje' })),
         editor.el),
-      sinLink ? h('p', { class: 'nota', role: 'note', text: 'Para entrar necesitas el link del grupo. Pídeselo a tu admin.' }) : null,
       msg,
       enviar);
 
@@ -463,13 +497,19 @@
       });
     }));
 
-    pinta(h('section', { class: 'pant entrada' },
-      h('div', { class: 'hero-entrada' },
-        h('h1', { text: 'Estudia con tu grupo' }),
-        h('p', { text: 'Práctica, retos en vivo y tarjetas. Sin nombre real: solo un apodo y tu personaje.' })),
-      formulario,
+    var hero = h('div', { class: 'hero-entrada' },
+      h('div', { class: 'esc-gente', 'aria-hidden': 'true' }, [1, 0, 3, 11].map(function (n, i) { return h('div', { class: 'esc-av', style: '--i:' + i }, avatar(n, 60, 'feliz')); })),
+      h('h1', { text: 'Estudia con tu grupo' }),
+      h('p', { text: sinLink ? 'Entra con tu código personal. Solo se pide una vez en este aparato.' : 'Práctica, retos en vivo y tarjetas. Sin nombre real: solo un apodo y tu personaje.' }));
+    // Sin el link del grupo no se puede crear cuenta: se pide el código de una vez.
+    if (sinLink) {
+      panelCodigo.hidden = false;
+      pinta(h('section', { class: 'pant entrada' }, hero, panelCodigo,
+        h('p', { class: 'nota', text: '¿Todavía no tienes cuenta? Abre el link de invitación de tu grupo.' })));
+      return;
+    }
+    pinta(h('section', { class: 'pant entrada' }, hero, formulario,
       h('div', { class: 'seccion' }, btnCodigo, panelCodigo)));
-    setTimeout(function () { apodoIn.focus({ preventScroll: true }); }, 50);
   }
 
   function pantallaCodigo(k) {
@@ -538,7 +578,7 @@
         ? h('div', { class: 'esc-av solo' }, avatar(sala.avatar, 76))
         : gente.map(function (p, i) { return h('div', { class: 'esc-av', style: '--i:' + i }, avatar(p.avatar, 52)); })),
       h('h2', { text: sala ? quien + ' te está retando' : 'Reto en vivo' }),
-      h('p', { text: sala ? (sala.banco || temaNombre(sala.tema) ? (sala.banco || temaNombre(sala.tema)) + '. ' : '') + personas(sala.jugadores || 1) + ' en la sala' : 'Todos contestan a la vez. Gana quien acierta más rápido.' }),
+      h('p', { text: sala ? (sala.banco || temaNombre(sala.tema) ? (sala.banco || BI.corto(temaNombre(sala.tema))) + '. ' : '') + personas(sala.jugadores || 1) + ' en la sala' : 'Todos contestan a la vez. Gana quien acierta más rápido.' }),
       sala
         ? h('a', { class: 'btn btn-p btn-xl bloque brillo', href: '#reto~' + sala.id }, ico('rayo', 22), 'Entrar al reto')
         : h('button', { type: 'button', class: 'btn btn-p btn-xl bloque brillo', on: { click: function () { abreHojaReto(); } } }, ico('rayo', 22), 'Retar al grupo'),
@@ -601,25 +641,26 @@
     return h('section', { class: 'destacado', 'aria-labelledby': 'dest-titulo' },
       deco,
       h('div', { class: 'intro', text: intro }),
-      h('h2', { id: 'dest-titulo', text: t ? t.nombre : 'Práctica mixta' }),
+      h('h2', { id: 'dest-titulo', text: t ? BI.corto(t.nombre) : 'Práctica mixta' }),
       cifras,
-      t ? btn('Practicar 10 preguntas', 'btn-p', function () { ir('#practica~' + t.id); }) : btn('Practicar 10 preguntas', 'btn-p', function () { ir('#practica'); }));
+      t ? btn('Practicar 10 preguntas', 'btn-p', function () { ir('#practica~' + t.id); }) : btn('Practicar 10 preguntas', 'btn-p', function () { ir('#practica'); }),
+      sinGrupo ? null : h('a', { class: 'dest-mas', href: '#fallas', text: 'Ver todos los temas' }));
   }
 
-  function seccionTemas(temas, tSel) {
-    if (!temas.length) return h('div', { class: 'vacio' }, h('p', { text: 'Todavía no hay temas en este grupo.' }));
-    return h('section', { class: 'seccion' },
-      h('header', null, h('h2', { text: 'En qué falla más el grupo' }), h('p', { text: 'La raya eres tú. Nadie ve quién falló.' })),
+  // Todos los temas, del que más se falla al que menos.
+  function pantallaFallas() {
+    cabecera('En qué falla tu grupo', { atras: '#inicio' });
+    var temas = estado.temas || [];
+    pinta(h('section', { class: 'pant' },
+      h('p', { class: 'nota', text: 'La barra es tu grupo y la raya eres tú. Nadie ve quién falló.' }),
       h('div', { class: 'lista' }, temas.map(function (t) {
-        var activo = tSel && t.id === tSel.id;
-        var fila = h('button', { type: 'button', class: 'fila-btn', 'aria-pressed': String(!!activo), on: { click: function () { temaSel = t.id; pintaInicio(); } } },
+        return h('button', { type: 'button', class: 'fila-btn', on: { click: function () { BI.hojaTema(t); } } },
           h('div', { class: 'fila', style: 'flex-direction:column;align-items:stretch;gap:6px' },
             h('span', { style: 'display:flex;justify-content:space-between;gap:12px' },
-              h('b', { text: t.nombre, style: 'font-weight:700;font-size:15px' }),
+              h('b', { text: BI.corto(t.nombre), style: 'font-weight:700;font-size:15px' }),
               h('b', { text: t.grupo === null ? 'Faltan ' + Math.max(1, MINIMO - (t.personas || 0)) : pct(t.grupo), style: 'font-weight:800;font-size:15px;white-space:nowrap' })),
             raya(t)));
-        return fila;
-      })));
+      }))));
   }
 
   function raya(t) {
@@ -643,7 +684,7 @@
       return h('section', { class: 'seccion' },
         h('header', null, h('h2', { text: 'Liga de la semana' })),
         h('div', { class: 'vacio' }, h('p', { text: 'Nadie ha sumado puntos esta semana. Practica para abrir la liga.' }),
-          btn('Practicar', 'btn-p', function () { ir(temaSel ? '#practica~' + temaSel : '#practica'); })));
+          btn('Practicar', 'btn-p', function () { ir('#practica'); })));
     }
     var orden = [liga[1] || null, liga[0] || null, liga[2] || null];
     var podio = h('div', { class: 'podio', role: 'list' }, orden.map(function (p, i) {
@@ -689,13 +730,11 @@
 
   function acciones(e) {
     var puedeRevisar = e.yo.rol === 'admin' || e.yo.rol === 'medico';
-    var tot = e.tarjetas ? e.tarjetas.total : 0;
     var hoy = e.tarjetas ? e.tarjetas.hoy : 0;
     return h('section', { class: 'seccion' },
       btn('Subir apunte o pregunta', 'btn-g bloque', function () { ir('#subir'); }),
       puedeRevisar ? btn('Revisar aportes' + (e.por_revisar ? ' (' + e.por_revisar + ')' : ''), 'bloque', function () { ir('#revisar'); }) : null,
-      btn('Mis tarjetas' + (tot ? ' (' + tot + (hoy ? ', ' + hoy + ' para hoy' : '') + ')' : ''), 'bloque', function () { ir('#tarjetas'); }),
-      h('a', { class: 'btn btn-l', href: '#traer', text: 'Traer mis tarjetas' }));
+      hoy ? btn('Repasar ' + hoy + (hoy === 1 ? ' tarjeta' : ' tarjetas') + ' de hoy', 'bloque', function () { ir('#tarjetas'); }) : null);
   }
 
   function pintaInicio() {
@@ -703,15 +742,12 @@
     var e = estado;
     cabecera(e.grupo.nombre, { sub: 'Tu grupo, ' + personas(e.grupo.personas) });
     var temas = e.temas || [];
-    var tSel = temas.filter(function (t) { return t.id === temaSel; })[0] || temas[0] || null;
-    if (tSel) temaSel = tSel.id;
-    var idx = tSel ? temas.indexOf(tSel) : -1;
+    var tSel = temas[0] || null;
+    var idx = tSel ? 0 : -1;
     var bloques = [franja(e)];
     bloques.push(escenarioReto(e));
-    bloques.push(seccionLiga(e));
     bloques.push(destacado(e, tSel, idx));
-    bloques.push(seccionTemas(temas, tSel));
-    bloques.push(seccionBancos(e));
+    bloques.push(seccionLiga(e));
     bloques.push(seccionNuevos(e));
     bloques.push(acciones(e));
     pinta(h('div', { class: 'pant' }, bloques));
@@ -732,14 +768,6 @@
     if (visto && yo.nivel > visto && !hojaActual) ED.sube(yo, visto, function () { pintaInicio(); });
   }
 
-  function seccionBancos(e) {
-    return h('section', { class: 'seccion' },
-      h('header', null, h('h2', { text: 'Bancos de preguntas' }), h('p', { text: 'Haz los tuyos, compártelos o encuentra los que ya existen.' })),
-      h('div', { class: 'fila-btns' },
-        btn('Mis bancos' + (e.bancos ? ' (' + e.bancos + ')' : ''), 'btn-g', function () { ir('#bancos'); }),
-        btn('Buscar bancos', 'btn-g', function () { ir('#bancos~publicos'); })));
-  }
-
   function pantallaInicio() {
     cabecera(estado.grupo.nombre, { sub: 'Tu grupo, ' + personas(estado.grupo.personas) });
     pintaInicio();
@@ -757,13 +785,10 @@
     });
   }
 
-  // banco = {id, titulo}: el reto sale de ese banco en vez de los temas del grupo.
-  function abreHojaReto(banco) {
-    var temas = (estado && estado.temas) || [];
+  // Hoja para armar un reto. banco = {id, titulo} o tema = {id, nombre}; sin nada, mezcla de todo.
+  function abreHojaReto(banco, tema) {
     var n = 5;
-    var sel = h('select', { class: 'sel', id: 'reto-tema' },
-      h('option', { value: '', text: 'Mezcla de temas' }),
-      temas.map(function (t) { return h('option', { value: String(t.id), text: t.nombre }); }));
+    var de = banco ? { tipo: 'banco', id: banco.id, titulo: banco.titulo, col: 'banco' } : tema ? { tipo: 'tema', id: tema.id, titulo: BI.corto(tema.nombre), col: null } : null;
     var segBotones = [5, 8, 12].map(function (v) {
       return h('button', { type: 'button', 'aria-pressed': String(v === n), 'data-n': String(v), text: String(v), on: { click: function () {
         n = v;
@@ -771,28 +796,37 @@
       } } });
     });
     var msg = h('p', { class: 'msg-error', role: 'alert' });
-    var crear = btn('Crear reto', 'btn-p bloque', null);
-    crear.addEventListener('click', function () {
-      msg.textContent = '';
+    var elegido = h('button', { type: 'button', class: 'elegido', on: { click: cambia } });
+    function parametros() {
       var p = { n: n };
-      if (banco) p.banco = banco.id;
-      else if (sel.value) p.tema = Number(sel.value);
-      accion(crear, function () {
-        return D.llama('c_reto_crear', p).then(function (r) {
-          if (hojaActual) hojaActual.cierra(true);
-          ir('#reto~' + r.reto);
-        }, function (e) { msg.textContent = msgError(e); });
+      if (de) p[de.tipo] = de.id;
+      return p;
+    }
+    var crear = btn('Retar al grupo', 'btn-p bloque', null);
+    var solo = btn('Jugar ya contra automáticos', 'btn-g bloque', null);
+    function manda(boton, fn) {
+      msg.textContent = '';
+      accion(boton, function () {
+        return fn().then(function () { if (hojaActual) hojaActual.cierra(true); }, function (e) { msg.textContent = msgError(e); });
       });
-    });
-    var contenido = h('div', { class: 'seccion' },
-      h('p', { class: 'nota', text: 'Contestan a la vez, con reloj. Entre todos verán los puntos de todos.' }),
-      banco ? h('div', { class: 'campo' }, h('span', { text: 'Banco' }), h('b', { style: 'color:var(--ink)', text: banco.titulo }))
-        : h('div', { class: 'campo' }, h('label', { for: 'reto-tema' }, h('span', { text: 'Tema' })), sel),
-      h('div', { class: 'campo' }, h('span', { text: 'Preguntas' }), h('div', { class: 'seg', role: 'group', 'aria-label': 'Preguntas' }, segBotones)),
-      msg,
-      crear,
-      btn('Cancelar', 'btn-l', function () { if (hojaActual) hojaActual.cierra(); }));
-    abreHoja('Reto en vivo', contenido);
+    }
+    crear.addEventListener('click', function () { manda(crear, function () { return D.llama('c_reto_crear', parametros()).then(function (r) { ir('#reto~' + r.reto); }); }); });
+    solo.addEventListener('click', function () { manda(solo, function () { return juegaYa(parametros()); }); });
+    function pintaElegido() {
+      var id = !de ? 'mezcla' : de.col || (window.ComunidadBiblioteca.agrupa([tema])[0] || {}).id;
+      elegido.replaceChildren(id === 'banco' ? ico('pregunta', 34) : BI.dibujo(id, 52),
+        h('span', { class: 'txt' }, h('small', { text: 'Preguntas de' }), h('b', { text: de ? de.titulo : 'Mezcla de todo' })),
+        h('span', { class: 'cambia', text: 'Cambiar' }));
+    }
+    var armado = h('div', { class: 'seccion' }, elegido,
+      h('div', { class: 'campo' }, h('span', { text: 'Cuántas' }), h('div', { class: 'seg', role: 'group', 'aria-label': 'Cuántas preguntas' }, segBotones)),
+      msg, crear, solo);
+    var caja = h('div', null, armado);
+    function cambia() {
+      caja.replaceChildren(BI.selector(function (x) { de = x; tema = null; pintaElegido(); caja.replaceChildren(armado); elegido.focus({ preventScroll: true }); }));
+    }
+    pintaElegido();
+    abreHoja('Reto en vivo', caja);
   }
 
   /* ---------- Reto (lo monta reto.js) ---------- */
@@ -988,7 +1022,7 @@
 
     function celebraAvatar() {
       if (reducir()) return;
-      var el = h('div', { class: 'celebra', 'aria-hidden': 'true' }, avatar(estado.yo.avatar, 72), h('span', { text: '¡Bien!' }));
+      var el = h('div', { class: 'celebra', 'aria-hidden': 'true' }, avatar(estado.yo.avatar, 88, 'feliz'), h('span', { text: '¡Bien!' }));
       main.appendChild(el);
       temps.push(setTimeout(function () { el.remove(); }, 1250));
     }
@@ -1083,7 +1117,7 @@
   }
 
   function pantallaTarjetas() {
-    cabecera('Mis tarjetas', { atras: '#inicio' });
+    cabecera('Mis tarjetas', {});
     var cont = h('section', { class: 'pant' });
     pinta(cont);
     cont.appendChild(h('p', { class: 'cargando', role: 'status', text: 'Cargando tarjetas…' }));
@@ -2053,7 +2087,7 @@
 
   function pantallaYo() {
     var e = estado;
-    cabecera('Tu perfil', { atras: '#inicio' });
+    cabecera('Tu perfil', {});
     var rolTxt = { alumno: 'Alumno', medico: 'Médico', admin: 'Admin' }[e.yo.rol] || e.yo.rol;
     var cont = h('section', { class: 'pant' });
 
@@ -2102,17 +2136,18 @@
         }, function (er) { avisaErr(er); });
       });
     } } });
-    var swSon = h('button', { type: 'button', role: 'switch', 'aria-checked': String(sonidoOn()), 'aria-label': 'Sonido', on: { click: function () {
-      var nuevo = swSon.getAttribute('aria-checked') !== 'true';
-      swSon.setAttribute('aria-checked', String(nuevo));
-      try { window.localStorage.setItem(CLAVE_SONIDO, nuevo ? '1' : '0'); } catch (er) { /* sin almacenamiento */ }
-      if (nuevo) sonido('tic');
-    } } });
+    var opsAudio = [['todo', 'Música y efectos'], ['efectos', 'Solo efectos'], ['nada', 'Nada']].map(function (o) {
+      return h('button', { type: 'button', 'aria-pressed': String(audio() === o[0]), text: o[1], on: { click: function () {
+        ponAudio(o[0]);
+        opsAudio.forEach(function (b) { b.setAttribute('aria-pressed', String(b === this)); }, this);
+        if (o[0] !== 'nada') { FX.despierta(); sonido('entra'); }
+      } } });
+    });
     var ajustes = h('section', { class: 'seccion' },
       h('header', null, h('h2', { text: 'Ajustes' })),
       h('div', { class: 'lista' },
         h('div', { class: 'interruptor' }, h('span', { text: 'Salir en la liga de la semana' }), swLiga),
-        h('div', { class: 'interruptor' }, h('span', { text: 'Sonidos cortos' }), swSon)));
+        h('div', { class: 'interruptor vertical' }, h('span', { text: 'Sonido del juego' }), h('div', { class: 'seg', role: 'group', 'aria-label': 'Sonido del juego' }, opsAudio))));
 
     var bloques = [perfil, sec, ajustes];
 
@@ -2121,7 +2156,7 @@
       var copiarGrupo = btn('Copiar link del grupo', 'btn-g bloque', function () {
         var g = (e.grupo && e.grupo.invitacion) || leeInvitacion();
         if (!g) { aviso('Este aparato no tiene el link del grupo guardado.', 'error'); return; }
-        var url = location.origin + location.pathname + '#g=' + encodeURIComponent(g);
+        var url = raizPublica() + '#g=' + encodeURIComponent(g);
         copia(url).then(function (ok) { aviso(ok ? 'Link copiado' : 'No pude copiarlo', ok ? '' : 'error'); });
       });
       var siInv = btn('Sí, hacer un link nuevo', 'btn-peligro', function (ev) {
@@ -2216,13 +2251,16 @@
     avisaErr: avisaErr,
     sonido: sonido,
     sonidoOn: sonidoOn,
-    ponSonido: ponSonido,
+    musicaOn: function () { return audio() === 'todo'; },
+    audio: audio,
+    ponAudio: ponAudio,
     reducir: reducir,
     flota: flota,
     anuncia: anuncia,
     copia: copia,
     compartirLink: compartirLink,
     linkGrupo: linkGrupo,
+    raizPublica: raizPublica,
     msgError: msgError,
     ir: ir,
     temaNombre: temaNombre,
@@ -2242,6 +2280,7 @@
   window.ComunidadUI = ui;
   ED = ui.editor = window.ComunidadEditor.crea(ui);
   BA = window.ComunidadBancos.crea(ui);
+  BI = window.ComunidadBiblioteca.crea(ui, BA);
 
   /* ---------- Arranque ---------- */
 

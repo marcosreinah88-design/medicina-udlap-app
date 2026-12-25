@@ -180,6 +180,7 @@ test('bancos: compartir pide declarar que es propio y la fuente; solo entran las
   const id = S.banco;
   const c = (p) => llama('c_banco_compartir', { k: S.Ana.k, id, ...p });
   assert.equal(await claveDe(c({ personas: [S.Bea.id] })), 'datos', 'sin declarar');
+  assert.equal(await claveDe(c({ personas: [S.Bea.id], fuente: 'Mis apuntes' })), 'datos', 'sin decir si es propio');
   assert.equal(await claveDe(c({ personas: [S.Bea.id], propio: true })), 'datos', 'sin fuente');
   await llama('c_banco_guardar', { k: S.Ana.k, id, titulo: 'Válvulas del corazón', materia: 'Cardiología', fuente: 'Mis notas' });
   await c({ personas: [S.Bea.id, S.lejos.id], propio: true });
@@ -354,4 +355,161 @@ Texto suelto al final`), [
   }
   assert.equal(B.deTarjetas(t.slice(0, 3)).preguntas.length, 0, 'con menos de 4 respuestas no se arma');
   assert.equal(B.falta({ texto: 'x', opciones: ['a', 'b'], correcta: -1, porque: '' }), 'Toca la opción correcta.');
+});
+
+// ===================== Maldades y apuestas =====================
+
+// Adelanta el reloj del reto justo hasta la fase que sigue.
+async function pasa(reto, k) {
+  const r = await llama('c_reto', { k, reto });
+  await sql(`update public.c_reto set desde = desde - interval '${Math.max(0, r.sigue - r.ahora)} milliseconds' where id = '${reto}' and fase = '${r.fase}';`);
+}
+// Lleva el reto hasta el resultado de la pregunta i; solo quienes están en aciertan contestan (bien).
+async function hasta(reto, k, i, aciertan) {
+  for (let v = 0; v < 40; v++) {
+    const r = await llama('c_reto', { k, reto });
+    if (r.fase === 'resultado' && r.i === i) return r;
+    if (r.fase === 'pregunta' && r.mia === null) {
+      const c = await correcta(reto, r.i);
+      for (const x of aciertan) await claveDe(llama('c_reto_responder', { k: x, reto, i: r.i, opcion: c }));
+      if ((await llama('c_reto', { k, reto })).fase === 'resultado') continue;
+    }
+    await pasa(reto, k);
+  }
+  throw new Error('no llegó');
+}
+const mano = (reto, quien, cartas) => sql(`update public.c_reto_jugador set mano = '{${cartas}}' where reto = '${reto}' and persona = '${quien.id}';`);
+
+// Un grupo aparte: en las pruebas de arriba hay gente que ya salió.
+const T = {};
+test('maldades: grupo', async () => {
+  const g = await grupo('Tres');
+  for (const a of ['Ana', 'Bea', 'Cata', 'Dani']) T[a] = await entra(g, a);
+  T.lejos = await entra(S.otro, 'Lejos dos');
+});
+
+test('maldades: se ganan, se juegan una por pregunta, el escudo las regresa y el doble duplica', async () => {
+  const { reto } = await llama('c_reto_crear', { k: T.Ana.k, n: 5 });
+  await llama('c_reto_unir', { k: T.Bea.k, reto });
+  await llama('c_reto_unir', { k: T.Cata.k, reto });
+  await llama('c_reto_empezar', { k: T.Ana.k, reto });
+  let r = await hasta(reto, T.Ana.k, 0, [T.Ana.k]);
+  assert.equal(r.mano.length, 1, 'acertar da una carta');
+  assert.equal(r.jugada, null);
+  assert.equal(r.sigue_apuesta, false);
+  assert.equal((await llama('c_reto', { k: T.Bea.k, reto })).mano.length, 1, 'quien va en último también recibe');
+  const carta = (k, c, a) => llama('c_reto_carta', { k, reto, carta: c, a });
+  await mano(reto, T.Ana, 'niebla,doble');
+  await mano(reto, T.Bea, 'escudo,hielo');
+  await mano(reto, T.Cata, 'tinta');
+  assert.equal(await claveDe(carta(T.Ana.k, 'hielo', T.Bea.id)), 'datos', 'no la tiene');
+  assert.equal(await claveDe(carta(T.Ana.k, 'niebla', T.Ana.id)), 'datos', 'no contra una misma');
+  assert.equal(await claveDe(carta(T.Ana.k, 'niebla', T.lejos.id)), 'datos', 'no contra alguien de fuera');
+  assert.equal(await claveDe(carta(T.Ana.k, 'niebla', 'rival1')), 'datos', 'no hay rivales');
+  assert.equal(await claveDe(carta(T.Ana.k, 'niebla')), 'datos');
+  assert.equal(await claveDe(carta(T.lejos.k, 'niebla', T.Ana.id)), 'no_existe');
+  r = await carta(T.Ana.k, 'niebla', T.Bea.id);
+  assert.deepEqual(r.mano, ['doble']);
+  assert.deepEqual(r.jugada, { tipo: 'niebla', a: T.Bea.id });
+  assert.equal(await claveDe(carta(T.Ana.k, 'doble')), 'datos', 'una por pregunta');
+  assert.ok(!('golpes' in (await llama('c_reto', { k: T.Bea.k, reto }))), 'nadie sabe lo que viene');
+  await carta(T.Bea.k, 'escudo');
+  await carta(T.Cata.k, 'tinta', T.Ana.id);
+  await pasa(reto, T.Ana.k);
+  r = await llama('c_reto', { k: T.Ana.k, reto });
+  assert.equal(r.fase, 'pregunta');
+  const g = r.golpes.slice().sort((a, b) => (a.tipo < b.tipo ? -1 : 1));
+  assert.deepEqual(g, [{ de: T.Ana.id, a: T.Ana.id, tipo: 'niebla', rebote: true }, { de: T.Cata.id, a: T.Ana.id, tipo: 'tinta', rebote: false }]);
+  assert.equal(r.mia_carta, null);
+  assert.equal((await llama('c_reto', { k: T.Bea.k, reto })).mia_carta, 'escudo');
+  assert.equal(await claveDe(carta(T.Ana.k, 'doble')), 'datos', 'durante la pregunta no se juega');
+
+  // Doble: mismos puntos por tiempo, multiplicados.
+  await hasta(reto, T.Ana.k, 1, []);
+  await mano(reto, T.Ana, 'doble');
+  await carta(T.Ana.k, 'doble');
+  r = await hasta(reto, T.Ana.k, 2, [T.Ana.k, T.Bea.k]);
+  const otra = await llama('c_reto', { k: T.Bea.k, reto });
+  assert.ok(r.gane > 1.8 * otra.gane && r.gane < 2.2 * otra.gane, `${r.gane} ${otra.gane}`);
+  assert.equal(Number(await uno(`select count(*) from public.c_reto_jugador where reto = '${reto}' and cardinality(mano) > 2;`)), 0);
+});
+
+test('maldades: a nadie le caen más de dos y quien creó el reto las puede quitar', async () => {
+  const { reto } = await llama('c_reto_crear', { k: T.Ana.k, n: 5 });
+  for (const a of ['Bea', 'Cata', 'Dani']) await llama('c_reto_unir', { k: T[a].k, reto });
+  assert.equal(await claveDe(llama('c_reto_trampas', { k: T.Bea.k, reto, si: false })), 'permiso');
+  assert.equal(await claveDe(llama('c_reto_trampas', { k: T.lejos.k, reto, si: false })), 'no_existe');
+  assert.equal(await claveDe(llama('c_reto_trampas', { k: T.Ana.k, reto })), 'datos');
+  await llama('c_reto_empezar', { k: T.Ana.k, reto });
+  await hasta(reto, T.Ana.k, 0, []);
+  for (const a of ['Bea', 'Cata', 'Dani']) await mano(reto, T[a], 'hielo');
+  await llama('c_reto_carta', { k: T.Bea.k, reto, carta: 'hielo', a: T.Ana.id });
+  await llama('c_reto_carta', { k: T.Cata.k, reto, carta: 'hielo', a: T.Ana.id });
+  assert.equal(await claveDe(llama('c_reto_carta', { k: T.Dani.k, reto, carta: 'hielo', a: T.Ana.id })), 'tope');
+
+  const { reto: dos } = await llama('c_reto_crear', { k: T.Cata.k, n: 5 });
+  await llama('c_reto_rivales', { k: T.Cata.k, reto: dos, n: 4, nivel: 3 });
+  await llama('c_reto_trampas', { k: T.Cata.k, reto: dos, si: false });
+  await llama('c_reto_empezar', { k: T.Cata.k, reto: dos });
+  const r = await hasta(dos, T.Cata.k, 3, [T.Cata.k]);
+  assert.equal(r.trampas, false);
+  assert.ok(!('mano' in r) && !('sigue_apuesta' in r));
+  assert.equal(await claveDe(llama('c_reto_apostar', { k: T.Cata.k, reto: dos, pct: 25 })), 'datos');
+  assert.equal(Number(await uno(`select count(*) from public.c_reto_jugada where reto = '${dos}';`)), 0);
+});
+
+test('maldades: los rivales automáticos también las echan y tardan más si les cae una', async () => {
+  const { reto } = await llama('c_reto_crear', { k: T.Dani.k, n: 12 });
+  await llama('c_reto_rivales', { k: T.Dani.k, reto, n: 4, nivel: 3 });
+  await llama('c_reto_empezar', { k: T.Dani.k, reto });
+  for (let i = 0; i < 11; i++) {
+    let r = await hasta(reto, T.Dani.k, i, [T.Dani.k]);
+    if (i === 0) {
+      await mano(reto, T.Dani, 'hielo');
+      await llama('c_reto_carta', { k: T.Dani.k, reto, carta: 'hielo', a: 'rival2' });
+      await pasa(reto, T.Dani.k);
+      r = await llama('c_reto', { k: T.Dani.k, reto });
+      assert.ok(r.golpes.some((g) => g.a === 'rival2' && g.tipo === 'hielo' && !g.rebote));
+      assert.ok(!/semilla|golpe"/.test(JSON.stringify(r)), 'la semilla no viaja');
+      assert.equal(await uno(`select rivales->1->>'golpe' from public.c_reto where id = '${reto}';`), '1');
+    }
+  }
+  const n = Number(await uno(`select count(*) from public.c_reto_jugada where reto = '${reto}' and de like 'rival%';`));
+  assert.ok(n > 3 && n < 40, `${n} maldades de rivales`);
+  const [a, b] = await json(`select jsonb_build_array(avg((select frac from public.c_rival_juega('{"nivel":2,"semilla":"z"}', i, q.id))), avg((select frac from public.c_rival_juega(jsonb_build_object('nivel', 2, 'semilla', 'z', 'golpe', i), i, q.id))))
+    from (select id from public.c_pregunta limit 20) q, generate_series(0, 4) i;`);
+  assert.ok(b - a > 0.15, `${a} ${b}`);
+});
+
+test('apuesta: antes de la última se arriesgan puntos; se ganan o se pierden y nunca quedan negativos', async () => {
+  const { reto } = await llama('c_reto_crear', { k: T.Ana.k, n: 5 });
+  for (const a of ['Bea', 'Cata', 'Dani']) await llama('c_reto_unir', { k: T[a].k, reto });
+  await llama('c_reto_empezar', { k: T.Ana.k, reto });
+  const ap = (k, pct) => llama('c_reto_apostar', { k, reto, pct });
+  await hasta(reto, T.Ana.k, 0, [T.Ana.k, T.Bea.k]);
+  assert.equal(await claveDe(ap(T.Ana.k, 50)), 'datos', 'la que sigue no es de apuesta');
+  let r = await hasta(reto, T.Ana.k, 3, [T.Ana.k, T.Bea.k]);
+  assert.equal(r.sigue_apuesta, true);
+  assert.equal(r.trampas, true);
+  for (const mal of [30, -25, 101, '50', null]) assert.equal(await claveDe(ap(T.Ana.k, mal)), 'datos');
+  await ap(T.Ana.k, 25);
+  r = await ap(T.Ana.k, 50);
+  assert.equal(r.apostado, 50, 'se puede cambiar');
+  await ap(T.Bea.k, 100);
+  await ap(T.Cata.k, 100);
+  const puntos = async (x) => Number(await uno(`select puntos from public.c_reto_jugador where reto = '${reto}' and persona = '${x.id}';`));
+  const [ana, bea] = [await puntos(T.Ana), await puntos(T.Bea)];
+  await pasa(reto, T.Ana.k);
+  r = await llama('c_reto', { k: T.Ana.k, reto });
+  assert.equal(r.apuesta, true);
+  assert.equal(await claveDe(ap(T.Ana.k, 0)), 'datos', 'ya empezó');
+  r = await hasta(reto, T.Ana.k, 4, [T.Ana.k, T.Cata.k]);
+  assert.equal(r.mis.aposto, Math.round(ana / 2));
+  assert.equal(await puntos(T.Ana), ana + r.gane + Math.round(ana / 2));
+  assert.equal((await llama('c_reto', { k: T.Bea.k, reto })).mis.aposto, -bea);
+  assert.equal(await puntos(T.Bea), 0);
+  const c = await llama('c_reto', { k: T.Cata.k, reto });
+  assert.equal(c.mis.aposto, 400, 'quien va en cero también puede ganar algo');
+  assert.equal((await llama('c_reto', { k: T.Dani.k, reto })).mis.aposto, null);
+  assert.ok(!('mano' in r), 'en la última ya no hay cartas');
 });

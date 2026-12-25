@@ -433,8 +433,8 @@ test('reto: 3 jugadores, respuesta doble, respuesta tarde, avance por reloj, pre
   assert.equal(s.gane, 0);
 
   // Helper: pasar de resultado a la siguiente pregunta.
-  const siguiente = async () => {
-    await sql(`update public.c_reto set desde = clock_timestamp() - interval '16 seconds' where id = '${r1}';`);
+  const siguiente = async (seg = 16) => {
+    await sql(`update public.c_reto set desde = clock_timestamp() - interval '${seg} seconds' where id = '${r1}';`);
     return estadoReto(S.ana.k, r1);
   };
   const preguntaDe = async (i) => (await json(`select json_agg(x) from (select id, correcta, jsonb_array_length(opciones) n from public.c_pregunta where id = (select (preguntas)[${i + 1}] from public.c_reto where id = '${r1}')) x;`))[0];
@@ -473,7 +473,7 @@ test('reto: 3 jugadores, respuesta doble, respuesta tarde, avance por reloj, pre
   assert.equal(s.jugadores.find((j) => j.apodo === 'Cata').contesto, false);
 
   // i4: los tres; al terminar, premios.
-  s = await siguiente();
+  s = await siguiente(21); // antes de la última hay 5 s más, para apostar
   assert.equal(s.i, 4);
   const p4 = await preguntaDe(4);
   await llama('c_reto_responder', { k: S.ana.k, reto: r1, i: 4, opcion: bien(p4) });
@@ -528,7 +528,7 @@ test('reto: misma hora para todos, reintento sin castigo, toque con red lenta y 
   const max = 500 + (500 * (T - 8.4)) / T;
   assert.ok(Math.abs(ga.gane - da) < 12, `Ana ${ga.gane} vs ${da}`);
   assert.ok(gb.gane <= max + 2, `Bea ${gb.gane} no pasa de ${max}`);
-  assert.deepEqual(ga.mis, { aciertos: 1, racha: 1, mejor: 1 });
+  assert.deepEqual(ga.mis, { aciertos: 1, racha: 1, mejor: 1, aposto: null });
 
   await llama('c_reto_reaccion', { k: S.bea.k, reto, n: 3 });
   await llama('c_reto_reaccion', { k: S.bea.k, reto, n: 4 });

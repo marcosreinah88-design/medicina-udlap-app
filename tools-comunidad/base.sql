@@ -147,6 +147,22 @@ alter table public.c_persona add constraint c_persona_avatar_check check (avatar
 alter table public.c_persona add column if not exists xp_reto int not null default 0;        -- experiencia de los retos (no cuenta para la liga)
 alter table public.c_reto_jugador add column if not exists xp int not null default 0;        -- experiencia ganada en este reto
 
+-- Maldades y apuestas: cartas que se ganan acertando y se juegan entre pregunta y pregunta.
+alter table public.c_reto add column if not exists trampas boolean not null default true;         -- quien crea el reto las puede quitar en la sala
+alter table public.c_reto_jugador add column if not exists mano text[] not null default '{}';    -- cartas sin jugar (a lo más 2)
+alter table public.c_reto_jugador add column if not exists apuesta int not null default 0;       -- % de sus puntos que apostó en la siguiente
+alter table public.c_reto_jugador add column if not exists aposto int;                           -- cuánto ganó o perdió apostando en la pregunta que acaba de cerrar
+-- de y a son el id de la persona, o rival1 a rival4. i = la pregunta en la que hace efecto. Una carta por pregunta.
+create table if not exists public.c_reto_jugada (
+  reto uuid not null references public.c_reto(id) on delete cascade,
+  i int not null,
+  de text not null,
+  a text not null,
+  tipo text not null check (tipo in ('niebla', 'hielo', 'tinta', 'revoltijo', 'escudo', 'doble')),
+  primary key (reto, i, de)
+);
+alter table public.c_reto_jugada enable row level security;
+
 -- Bancos de preguntas propios: privados, compartidos con quien elija su autor, o públicos para quien use la página.
 create table if not exists public.c_banco (
   id uuid primary key default gen_random_uuid(),
@@ -446,20 +462,104 @@ end $$;
 -- Cierra una pregunta del reto: quien no contestó pierde la racha de aciertos seguidos.
 create or replace function public.c_cierra(rid uuid, q_i int) returns void
 language plpgsql security definer set search_path = '' as $$
+declare r public.c_reto; total int; juega_a boolean; rivales_n int; gente int; peor int;
 begin
   update public.c_reto_jugador j set seguidas = 0
   where j.reto = rid and not exists (
     select 1 from public.c_reto_resp x where x.reto = rid and x.i = q_i and x.persona = j.persona
   );
-  -- Los rivales automáticos suman aquí, con la misma regla de puntos que las personas.
-  update public.c_reto r set rivales = (
+  select * into r from public.c_reto where id = rid;
+  total := cardinality(r.preguntas);
+  juega_a := r.trampas and public.c_reto_es_apuesta(q_i, total);
+  -- Apuesta: se gana o se pierde ese tanto de lo que traía antes de la pregunta (con un mínimo de 400, para que quien va en cero también pueda).
+  update public.c_reto_jugador j
+  set aposto = z.v, puntos = greatest(0, j.puntos + coalesce(z.v, 0)), apuesta = 0
+  from (
+    select k.persona, case when juega_a and k.apuesta > 0 then
+      round(greatest(k.puntos - coalesce(x.puntos, 0), 400) * k.apuesta / 100.0)::int * case when coalesce(x.ok, false) then 1 else -1 end end v
+    from public.c_reto_jugador k
+    left join public.c_reto_resp x on x.reto = k.reto and x.i = q_i and x.persona = k.persona
+    where k.reto = rid
+  ) z
+  where j.reto = rid and j.persona = z.persona;
+  -- Los rivales automáticos suman aquí, con la misma regla de puntos que las personas. En la apuesta arriesgan 25 %, o 50 % los difíciles.
+  update public.c_reto q set rivales = (
     select jsonb_agg(v.e || jsonb_build_object(
-      'puntos', (v.e->>'puntos')::int + case when j.ok then 500 + round(500 * (1 - j.frac))::int + least((v.e->>'seguidas')::int * 100, 300) else 0 end,
+      'puntos', greatest(0, (v.e->>'puntos')::int
+        + case when j.ok then 500 + round(500 * (1 - j.frac))::int + least((v.e->>'seguidas')::int * 100, 300) else 0 end
+        + case when juega_a then round(greatest((v.e->>'puntos')::int, 400) * case (v.e->>'nivel')::int when 3 then 0.5 else 0.25 end)::int * case when j.ok then 1 else -1 end else 0 end),
       'seguidas', case when j.ok then (v.e->>'seguidas')::int + 1 else 0 end,
       'mejor', greatest((v.e->>'mejor')::int, case when j.ok then (v.e->>'seguidas')::int + 1 else 0 end)) order by v.n)
-    from jsonb_array_elements(r.rivales) with ordinality v(e, n),
-      lateral public.c_rival_juega(v.e, q_i, r.preguntas[q_i + 1]) j)
-  where r.id = rid and jsonb_array_length(r.rivales) > 0;
+    from jsonb_array_elements(q.rivales) with ordinality v(e, n),
+      lateral public.c_rival_juega(v.e, q_i, q.preguntas[q_i + 1]) j)
+  where q.id = rid and jsonb_array_length(q.rivales) > 0;
+  -- Reparte cartas a quien acertó, y a quien va en último aunque falle. En la última pregunta ya no: no habría dónde usarlas.
+  if r.trampas and q_i + 1 < total then
+    select jsonb_array_length(q.rivales) into rivales_n from public.c_reto q where q.id = rid;
+    select count(*) into gente from public.c_reto_jugador j where j.reto = rid and j.activo;
+    select min(t.p) into peor from (
+      select j.puntos p from public.c_reto_jugador j where j.reto = rid and j.activo
+      union all select (v.e->>'puntos')::int from public.c_reto q, lateral jsonb_array_elements(q.rivales) v(e) where q.id = rid) t;
+    update public.c_reto_jugador j set mano = j.mano || c.tipo
+    from (
+      select k.persona, case when gente + rivales_n < 2 then 'doble'
+        else (array['niebla', 'hielo', 'tinta', 'revoltijo', 'niebla', 'hielo', 'tinta', 'revoltijo', 'escudo', 'doble'])[1 + get_byte(sha256(convert_to(rid::text || k.persona::text || q_i, 'UTF8')), 0) % 10] end tipo
+      from public.c_reto_jugador k where k.reto = rid
+    ) c
+    where j.reto = rid and j.persona = c.persona and j.activo and cardinality(j.mano) < 2
+      and (exists (select 1 from public.c_reto_resp x where x.reto = rid and x.i = q_i and x.persona = j.persona and x.ok)
+        or (gente + rivales_n >= 2 and j.puntos = peor));
+  end if;
+end $$;
+
+-- ¿La pregunta i es de apuesta? Siempre la última; en los retos de 8 o 12, también la de en medio.
+create or replace function public.c_reto_es_apuesta(i int, total int) returns boolean
+language sql immutable set search_path = '' as $$
+  select i = total - 1 or (total >= 8 and i = total / 2)
+$$;
+
+-- Tiempo extra del resultado cuando la que sigue es de apuesta, para decidir sin dejar de leer la explicación.
+create or replace function public.c_reto_extra(r public.c_reto) returns int
+language sql immutable set search_path = '' as $$
+  select case when r.trampas and r.fase = 'resultado' and public.c_reto_es_apuesta(r.i + 1, cardinality(r.preguntas)) then 5000 else 0 end
+$$;
+
+-- A quién le cae cada maldad en la pregunta q_i. Quien se puso escudo la devuelve a quien se la echó.
+create or replace function public.c_reto_golpes(rid uuid, q_i int) returns table (de text, a text, tipo text, rebote boolean)
+language sql security definer set search_path = '' stable as $$
+  select m.de, case when e.de is null then m.a else m.de end, m.tipo, e.de is not null
+  from public.c_reto_jugada m
+  left join public.c_reto_jugada e on e.reto = m.reto and e.i = m.i and e.de = m.a and e.tipo = 'escudo'
+  where m.reto = rid and m.i = q_i and m.tipo not in ('escudo', 'doble')
+$$;
+
+-- Antes de la pregunta q_i: los rivales automáticos que acertaron la anterior a veces echan una maldad (casi siempre a quien va ganando),
+-- y a los rivales que les cayó una se les marca, para que tarden más en contestar.
+create or replace function public.c_rivales_traman(rid uuid, q_i int) returns void
+language plpgsql security definer set search_path = '' as $$
+declare r public.c_reto; v record; b bytea; victima text;
+begin
+  select * into r from public.c_reto where id = rid;
+  if not r.trampas then return; end if;
+  for v in select x.e, x.n from jsonb_array_elements(r.rivales) with ordinality x(e, n) loop
+    b := sha256(convert_to((v.e->>'semilla') || ':maldad:' || q_i, 'UTF8'));
+    continue when get_byte(b, 0) >= 110 or not (select j.ok from public.c_rival_juega(v.e, q_i - 1, r.preguntas[q_i]) j);
+    select t.id into victima from (
+      select j.persona::text id, j.puntos from public.c_reto_jugador j where j.reto = rid and j.activo
+      union all
+      select 'rival' || x.n, (x.e->>'puntos')::int from jsonb_array_elements(r.rivales) with ordinality x(e, n) where x.n <> v.n) t
+    where (select count(*) from public.c_reto_jugada m where m.reto = rid and m.i = q_i and m.a = t.id and m.tipo not in ('escudo', 'doble')) < 2
+    order by case when get_byte(b, 1) < 150 then -t.puntos else 0 end, sha256(convert_to(t.id || (v.e->>'semilla') || q_i, 'UTF8')) limit 1;
+    if victima is not null then
+      insert into public.c_reto_jugada (reto, i, de, a, tipo)
+      values (rid, q_i, 'rival' || v.n, victima, (array['niebla', 'hielo', 'tinta', 'revoltijo'])[1 + get_byte(b, 2) % 4]) on conflict do nothing;
+    end if;
+  end loop;
+  update public.c_reto q set rivales = (
+    select jsonb_agg(case when exists (select 1 from public.c_reto_golpes(rid, q_i) g where g.a = 'rival' || x.n)
+      then x.e || jsonb_build_object('golpe', q_i) else x.e end order by x.n)
+    from jsonb_array_elements(q.rivales) with ordinality x(e, n))
+  where q.id = rid and jsonb_array_length(q.rivales) > 0;
 end $$;
 
 -- Experiencia = puntos de siempre + lo ganado en retos. Los niveles salen de ahí; no se guardan.
@@ -556,7 +656,8 @@ create or replace function public.c_rival_juega(rival jsonb, q_i int, preg text)
 language sql security definer set search_path = '' stable as $$
   select case when z.ok then q.correcta else (q.correcta + 1 + get_byte(z.b, 4) % (z.n - 1)) % z.n end,
     z.ok,
-    case z.nivel when 1 then 0.35 + 0.5 * z.t when 2 then 0.22 + 0.43 * z.t else 0.12 + 0.33 * z.t end
+    least(0.95, case z.nivel when 1 then 0.35 + 0.5 * z.t when 2 then 0.22 + 0.43 * z.t else 0.12 + 0.33 * z.t end
+      + case when (rival->>'golpe')::int = q_i then 0.2 else 0 end)
   from public.c_pregunta q, lateral (
     select y.*, y.a < case y.nivel when 1 then 0.45 when 2 then 0.65 else 0.85 end ok
     from (
@@ -624,7 +725,7 @@ begin
         continue;
       end if;
     end if;
-    dur := public.c_reto_dura(r.fase, r.preguntas, r.i);
+    dur := public.c_reto_dura(r.fase, r.preguntas, r.i) + public.c_reto_extra(r);
     if dur is null then dur := 20000; end if;
     nxt := r.desde + make_interval(secs => dur / 1000.0);
     exit when ahora < nxt;
@@ -635,6 +736,7 @@ begin
       update public.c_reto set fase = 'resultado', desde = nxt where id = rid;
     else
       if r.i + 1 < cardinality(r.preguntas) then
+        perform public.c_rivales_traman(rid, r.i + 1);
         update public.c_reto set fase = 'pregunta', desde = nxt, i = r.i + 1 where id = rid;
       else
         update public.c_reto set fase = 'fin', desde = nxt where id = rid;
@@ -668,7 +770,7 @@ begin
   select * into yoj from public.c_reto_jugador where reto = rid and persona = yo_id;
   ms_desde := floor(extract(epoch from r.desde) * 1000)::bigint;
   abre := case when r.fase = 'pregunta' then public.c_reto_ms('abre') when r.fase = 'resultado' then public.c_reto_ms('revela') else 0 end;
-  dur := public.c_reto_dura(r.fase, r.preguntas, r.i);
+  dur := public.c_reto_dura(r.fase, r.preguntas, r.i) + public.c_reto_extra(r);
   if dur is null and r.fase in ('pregunta', 'resultado') then dur := 20000; end if;
   if dur is not null then
     quedan := greatest(0, floor(extract(epoch from (r.desde + make_interval(secs => dur / 1000.0) - ahora)) * 1000))::bigint;
@@ -746,7 +848,7 @@ begin
     'sigue', case when r.fase = 'pregunta' then ms_desde + abre + dur + public.c_reto_ms('gracia') when dur is not null then ms_desde + dur end,
     'mis', case when r.fase in ('resultado', 'fin') then jsonb_build_object(
       'aciertos', (select count(*) from public.c_reto_resp x where x.reto = rid and x.persona = yo_id and x.ok),
-      'racha', yoj.seguidas, 'mejor', yoj.mejor)
+      'racha', yoj.seguidas, 'mejor', yoj.mejor, 'aposto', yoj.aposto)
       || case when r.fase = 'fin' then jsonb_build_object('xp', yoj.xp, 'xp_total', public.c_xp(yo_id)) else '{}'::jsonb end end,
     'jugadores', jugs,
     'pregunta', case when qq.id is not null then jsonb_build_object('texto', qq.texto, 'opciones', qq.opciones, 'pista', public.c_pista(qq.texto, qq.tema)) end,
@@ -754,8 +856,21 @@ begin
     'correcta', case when r.fase = 'resultado' then qq.correcta end,
     'porque', case when r.fase = 'resultado' then qq.porque end,
     'reparto', case when r.fase = 'resultado' then reparto end,
-    'gane', case when r.fase = 'resultado' then gane end
-  );
+    'gane', case when r.fase = 'resultado' then gane end,
+    'trampas', r.trampas,
+    'apuesta', r.trampas and r.fase in ('pregunta', 'resultado') and public.c_reto_es_apuesta(r.i, cardinality(r.preguntas)),
+    'apostado', yoj.apuesta
+  ) || case
+    when not r.trampas then '{}'::jsonb
+    -- Entre preguntas: mis cartas, lo que ya jugué y si la que sigue es de apuesta. Lo que traman los demás no se dice.
+    when r.fase = 'resultado' and r.i + 1 < cardinality(r.preguntas) then jsonb_build_object('mano', to_jsonb(yoj.mano),
+      'jugada', (select jsonb_build_object('tipo', m.tipo, 'a', m.a) from public.c_reto_jugada m where m.reto = rid and m.i = r.i + 1 and m.de = yo_id::text),
+      'sigue_apuesta', public.c_reto_es_apuesta(r.i + 1, cardinality(r.preguntas)))
+    -- En la pregunta: a quién le cayó qué (lo ven todos) y, solo para mí, mi escudo o mi doble.
+    when r.fase = 'pregunta' then jsonb_build_object('mano', to_jsonb(yoj.mano),
+      'golpes', (select coalesce(jsonb_agg(jsonb_build_object('de', g.de, 'a', g.a, 'tipo', g.tipo, 'rebote', g.rebote) order by g.de), '[]'::jsonb) from public.c_reto_golpes(rid, r.i) g),
+      'mia_carta', (select m.tipo from public.c_reto_jugada m where m.reto = rid and m.i = r.i and m.de = yo_id::text and m.tipo in ('escudo', 'doble')))
+    else '{}'::jsonb end;
 end $$;
 
 -- ===================== Funciones públicas (contrato) =====================
@@ -1601,7 +1716,7 @@ begin
     if b.bloqueado then
       perform public.c_falla('permiso');
     end if;
-    if not b.propio and not (jsonb_typeof(p->'propio') = 'boolean' and (p->'propio')::boolean) then
+    if not b.propio and p->'propio' is distinct from 'true'::jsonb then
       perform public.c_falla('datos');
     end if;
     if b.fuente = '' or (pub and (select count(*) from public.c_pregunta where banco = b.id) < 5) then
@@ -1913,6 +2028,7 @@ begin
     base := 500 + round(500 * restante / dur)::int;
     bonus := least(jug.seguidas * 100, 300);
     pts := base + bonus;
+    if exists (select 1 from public.c_reto_jugada m where m.reto = rid and m.i = ii and m.de = yo.id::text and m.tipo = 'doble') then pts := pts * 2; end if;
   end if;
   insert into public.c_reto_resp (reto, i, persona, opcion, ok, puntos, ts)
   values (rid, ii, yo.id, op, ok, pts, clock_timestamp());
@@ -1922,7 +2038,87 @@ begin
   where reto = rid and persona = yo.id;
   -- Cuenta para las fallas del grupo (primer intento), sin puntos de práctica.
   perform public.c_anota(yo.id, qq.id, ok, false);
+  -- Devuelve cómo va el reto: el aparato no tiene que preguntar otra vez.
+  update public.c_reto_jugador set visto = clock_timestamp() where reto = rid and persona = yo.id;
+  perform public.c_avanza(rid);
+  return public.c_reto_estado(rid, yo.id) - 'pregunta';
+end $$;
+
+-- Quien creó el reto quita o pone las maldades y apuestas mientras está en la sala.
+create or replace function public.c_reto_trampas(p jsonb) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare yo public.c_persona; r public.c_reto; rid uuid;
+begin
+  perform public.c_obj(p);
+  yo := public.c_k(p);
+  rid := public.c_uuid(p->'reto');
+  if jsonb_typeof(p->'si') is distinct from 'boolean' then perform public.c_falla('datos'); end if;
+  select * into r from public.c_reto where id = rid for update;
+  if not found or r.grupo <> yo.grupo or r.fase <> 'sala' then perform public.c_falla('no_existe'); end if;
+  if r.creador <> yo.id then perform public.c_falla('permiso'); end if;
+  update public.c_reto set trampas = (p->'si')::boolean where id = rid;
   return '{}'::jsonb;
+end $$;
+
+-- Lo común de jugar una carta o apostar: solo entre preguntas, alguien que sigue en la partida, y con otra pregunta por venir.
+create or replace function public.c_reto_turno(p jsonb, yo public.c_persona) returns public.c_reto
+language plpgsql security definer set search_path = '' as $$
+declare r public.c_reto; rid uuid := public.c_uuid(p->'reto');
+begin
+  select * into r from public.c_reto where id = rid for update;
+  if not found or r.grupo <> yo.grupo then perform public.c_falla('no_existe'); end if;
+  if not exists (select 1 from public.c_reto_jugador j where j.reto = rid and j.persona = yo.id and j.activo) then perform public.c_falla('no_existe'); end if;
+  perform public.c_avanza(rid);
+  select * into r from public.c_reto where id = rid;
+  if not r.trampas or r.fase <> 'resultado' or r.i + 1 >= cardinality(r.preguntas) then perform public.c_falla('datos'); end if;
+  return r;
+end $$;
+
+-- Juega una carta de la mano: escudo y doble son para quien la juega; las demás van contra otra persona o un rival automático.
+create or replace function public.c_reto_carta(p jsonb) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare yo public.c_persona; r public.c_reto; carta text; contra text; m text[];
+begin
+  perform public.c_obj(p);
+  yo := public.c_k(p);
+  r := public.c_reto_turno(p, yo);
+  carta := case when jsonb_typeof(p->'carta') = 'string' then p->>'carta' end;
+  select j.mano into m from public.c_reto_jugador j where j.reto = r.id and j.persona = yo.id;
+  if carta is null or not (carta = any (m)) then perform public.c_falla('datos'); end if;
+  if exists (select 1 from public.c_reto_jugada x where x.reto = r.id and x.i = r.i + 1 and x.de = yo.id::text) then perform public.c_falla('datos'); end if;
+  if carta in ('escudo', 'doble') then
+    contra := yo.id::text;
+  else
+    contra := case when jsonb_typeof(p->'a') = 'string' then p->>'a' end;
+    if contra is null or contra = yo.id::text or not (
+        exists (select 1 from public.c_reto_jugador j where j.reto = r.id and j.activo and j.persona::text = contra)
+        or exists (select 1 from generate_series(1, jsonb_array_length(r.rivales)) g(n) where 'rival' || g.n = contra)) then
+      perform public.c_falla('datos');
+    end if;
+    -- A nadie le caen más de dos a la vez.
+    if (select count(*) from public.c_reto_jugada x where x.reto = r.id and x.i = r.i + 1 and x.a = contra and x.tipo not in ('escudo', 'doble')) >= 2 then
+      perform public.c_falla('tope');
+    end if;
+  end if;
+  insert into public.c_reto_jugada (reto, i, de, a, tipo) values (r.id, r.i + 1, yo.id::text, contra, carta);
+  update public.c_reto_jugador j set mano = m[1:array_position(m, carta) - 1] || m[array_position(m, carta) + 1:]
+  where j.reto = r.id and j.persona = yo.id;
+  return public.c_reto_estado(r.id, yo.id) - 'pregunta';
+end $$;
+
+-- Apuesta para la pregunta que sigue: 0, 25, 50 o 100 % de los puntos. Se puede cambiar hasta que empiece.
+create or replace function public.c_reto_apostar(p jsonb) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare yo public.c_persona; r public.c_reto; pct int;
+begin
+  perform public.c_obj(p);
+  yo := public.c_k(p);
+  pct := public.c_ent(p->'pct', 0, 100);
+  if pct not in (0, 25, 50, 100) then perform public.c_falla('datos'); end if;
+  r := public.c_reto_turno(p, yo);
+  if not public.c_reto_es_apuesta(r.i + 1, cardinality(r.preguntas)) then perform public.c_falla('datos'); end if;
+  update public.c_reto_jugador set apuesta = pct where reto = r.id and persona = yo.id;
+  return public.c_reto_estado(r.id, yo.id) - 'pregunta';
 end $$;
 
 create or replace function public.c_reto_salir(p jsonb) returns jsonb
@@ -2026,7 +2222,7 @@ declare
     'c_revisar', 'c_borrar_aporte', 'c_personas', 'c_rol', 'c_tarjetas_guardar', 'c_tarjetas',
     'c_tarjeta_repaso', 'c_tarjeta_borrar', 'c_salir', 'c_avatar', 'c_liga', 'c_reto_crear',
     'c_reto_unir', 'c_reto_empezar', 'c_reto', 'c_reto_responder', 'c_reto_salir', 'c_reto_reaccion',
-    'c_reto_rivales', 'c_nueva_invitacion', 'c_quitar_persona',
+    'c_reto_rivales', 'c_reto_trampas', 'c_reto_carta', 'c_reto_apostar', 'c_nueva_invitacion', 'c_quitar_persona',
     'c_bancos', 'c_banco', 'c_banco_guardar', 'c_banco_preguntas', 'c_banco_quitar_pregunta',
     'c_banco_compartir', 'c_banco_seguir', 'c_banco_reportar', 'c_banco_retirar', 'c_banco_borrar'];
 begin
@@ -2044,7 +2240,7 @@ begin
 
   foreach rol in array array['anon', 'authenticated'] loop
     if exists (select 1 from pg_roles where rolname = rol) then
-      execute format('revoke all on public.c_grupo, public.c_persona, public.c_tema, public.c_aporte, public.c_pregunta, public.c_respuesta, public.c_tarjeta, public.c_puntos, public.c_reto, public.c_reto_jugador, public.c_reto_resp, public.c_banco, public.c_banco_acceso, public.c_banco_reporte from %I', rol);
+      execute format('revoke all on public.c_grupo, public.c_persona, public.c_tema, public.c_aporte, public.c_pregunta, public.c_respuesta, public.c_tarjeta, public.c_puntos, public.c_reto, public.c_reto_jugador, public.c_reto_resp, public.c_reto_jugada, public.c_banco, public.c_banco_acceso, public.c_banco_reporte from %I', rol);
     end if;
   end loop;
 

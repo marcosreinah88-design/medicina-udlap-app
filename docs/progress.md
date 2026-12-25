@@ -182,3 +182,14 @@
 - [x] Bancos propios: privados, para quien elija, por link o públicos con buscador; reportes y retiro.
 - [x] 110 pruebas y ensayo de la actualización en una copia con datos: mismas cuentas antes y después.
 - [ ] Marcos pega la actualización en su Supabase; luego se publica la página y se juega una partida real.
+
+## 25 dic 2026 · Comunidad: dentro de la app, 3D, música, maldades y fluidez
+- [x] El juego es sección de la app personal (`tools-comunidad/integra.py` → `site/comunidad/`, botones «Jugar» y «Jugar en vivo»). Comparte base con la página suelta.
+- [x] 12 personajes y 26 piezas en 3D con tres gestos, dibujos de colecciones y de cartas (`tools-comunidad/personajes/`).
+- [x] Música original en tres piezas; botón de música, solo efectos o nada.
+- [x] Reto más fluido: sin capas gigantes animadas, reloj animado por el navegador y una vuelta menos a la base por respuesta.
+- [x] Biblioteca con buscador y colecciones en lugar de la lista larga de temas; barra de abajo.
+- [x] Sin zoom ni arrastre a los lados en el juego y en la app personal (solo las imágenes se amplían).
+- [x] Maldades, cartas y apuestas: base, pantallas y pruebas. Migración `20261225050000_comunidad_maldades.sql`.
+- [ ] Aplicar esa migración en la base de Marcos (la pega él). Mientras tanto la página funciona sin maldades.
+- [ ] Probar en teléfonos reales; reporte real de Kahoot; revisión médica de las 690 preguntas antes de invitar.

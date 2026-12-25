@@ -74,6 +74,18 @@ Preparar el grupo (solo desde el editor de SQL, sin permiso para nadie más): `s
 - El código personal y la invitación del grupo nunca van al repo ni al PR.
 - El plan gratis de Supabase pausa el proyecto tras cerca de una semana sin uso; los datos se conservan y se reactiva desde su panel.
 
+## Dentro de la app personal
+Pedido de Marcos (24 dic 2026): «únelo a mi página». `python3 tools-comunidad/integra.py` copia `web/` a `site/comunidad/` con su propia política de seguridad y pone el botón «Jugar» (`#jugar`). El botón naranja de la portada está en `tools-paisaje/`. Es la misma base que la página suelta: quien entra por un lado juega con quien entra por el otro. Después de cambiar `web/` hay que correrlo otra vez y firmar `site/`. En la app de Mac se abre en el navegador, porque su política no deja salir a la base.
+- El código personal se guarda en ese aparato (`comunidad.k`). La sincronización cifrada de la app personal también lo lleva a sus otros aparatos.
+- Los links para invitar siempre llevan a la página suelta, nunca a la app personal.
+
+## Aspecto, música y fluidez
+- **Personajes** (`web/personajes/`, fuente en `personajes/`): modelados con código y dibujados en 3D. Cada uno es una pila de imágenes del mismo tamaño: animal con gesto (`3f` feliz, `3t` triste, `3n` normal; `s` = sin cresta) y piezas ajustadas a ese animal (`3h2` cabeza, `3f1` cara, `3n4` cuello). `i-*` son las colecciones y `c-*` las cartas. Rehacer: `pip install bpy scikit-image pillow` y `python genera.py <salida> 0,1,2` (unos 2 min por animal y procesador), `iconos.py <salida> esofago,higado`, `cartas.py <salida> niebla,hielo`.
+- **Música** (`web/musica.js`): tres piezas originales escritas como notas y sintetizadas en el aparato: sala, pregunta (se apura en los últimos 5 s) y podio. El botón del reto cambia entre música y efectos, solo efectos y nada.
+- **Fluidez**: solo se animan `transform` y `opacity`; nada más grande que la pantalla se mueve; el reloj lo anima el navegador; el lienzo de efectos se apaga cuando no hay nada. Antes de agregar algo animado, medirlo con el procesador frenado 4 veces.
+- **Como app** (`web/app.js`): sin zoom ni arrastre a los lados, con barra de abajo. En la app personal, solo las imágenes se amplían con dos dedos (`tools-movil/`).
+- **Biblioteca** (`web/biblioteca.js`): buscador, colecciones de temas y bancos en un solo lugar. Un tema nuevo entra solo a su colección por su nombre; si no coincide, cae en «Más temas».
+
 ## Juego
 Pedido de Marcos (24 dic 2026): «bonito, dinámico y entretenido», como las apps para estudiar con amigos. Diseño propio: no se copian marcas, figuras, colores ni sonidos de otras apps.
 
@@ -89,6 +101,24 @@ Pedido de Marcos (24 dic 2026): «bonito, dinámico y entretenido», como las ap
 ### Rivales automáticos
 Pedido de Marcos: poder jugar cuando no hay nadie. `c_reto_rivales {k, reto, n, nivel}` pone hasta 4 rivales en la sala; solo quien creó el reto. Aciertan 45, 65 u 85 % según el nivel (1 a 3). Viven dentro de `c_reto.rivales`, no son personas: no cuentan en las fallas del grupo, la liga ni los puntos por lugar. En pantalla siempre dicen «Automático». Jugar solo contra ellos da los 5 puntos por jugar. Lo que contestan sale de una semilla guardada en la base, que nunca viaja; la gente del grupo se puede unir igual.
 
+### Maldades y apuestas
+Pedido de Marcos (24 dic 2026): apostar y hacerles maldades a los contrincantes. Código: `web/maldades.js` y las funciones de abajo. Quien crea el reto las puede quitar en la sala.
+
+- **Cartas**: acertar da una carta (a lo más 2 en la mano); quien va en último siempre recibe una. La carta sale de una huella del servidor. Una por pregunta, y se juega durante el `resultado`.
+- **Maldades** (contra otra persona o un automático, en la pregunta que sigue): `niebla` tapa las opciones, `hielo` las congela, `tinta` mancha la pregunta, `revoltijo` las cambia de lugar. Duran a lo más 6 s y se quitan con el dedo. Nunca quitan puntos, no cambian la respuesta y con «Reducir movimiento» no se mueven. A nadie le caen más de 2.
+- **Para uno**: `escudo` le regresa la maldad a quien la echó; `doble` duplica los puntos de la que sigue.
+- **Apuesta**: antes de la última pregunta (y de la de en medio si son 8 o 12) se apuesta nada, un cuarto, la mitad o todo; se gana o se pierde ese tanto, con un mínimo de 400 para que quien va en cero también juegue. Los puntos nunca bajan de cero. El resultado anterior dura 5 s más para decidir.
+- Los automáticos también echan maldades, tardan más si les cae una y apuestan 25 o 50 %.
+- La experiencia y la liga no usan los puntos del reto, así que apostar no las infla.
+
+| Función | Recibe | Devuelve |
+|---|---|---|
+| `c_reto_trampas` | `{k, reto, si}` | `{}`; solo quien creó, en `sala` |
+| `c_reto_carta` | `{k, reto, carta, a?}` | El estado del reto. `a` = id del jugador o `rival1` a `rival4`. `tope` si a esa persona ya le van a caer 2 |
+| `c_reto_apostar` | `{k, reto, pct}` | El estado del reto. `pct` = 0, 25, 50 o 100; se puede cambiar hasta que empiece la pregunta |
+
+`c_reto` agrega `trampas`, `apuesta`, `apostado` y `mis.aposto`. En `resultado`, si hay otra pregunta: `mano`, `jugada` y `sigue_apuesta`. En `pregunta`: `mano`, `golpes:[{de,a,tipo,rebote}]` y `mia_carta`. Lo que traman los demás no se dice antes. Tabla `c_reto_jugada(reto, i, de, a, tipo)`.
+
 ### Reto en vivo
 El inicio busca retos abiertos cada 8 s mientras está a la vista (unos 8 minutos; luego espera a que se vuelva a abrir la pantalla) y muestra la invitación sola.
 
@@ -100,7 +130,7 @@ De 1 a 30 jugadores del mismo grupo contestan a la vez. **El reloj es el de la b
 | `c_reto_unir` | `{k, reto}` | `{}` solo en `sala` (`no_existe` si ya empezó o caducó) |
 | `c_reto_empezar` | `{k, reto}` | `{}` solo quien lo creó |
 | `c_reto` | `{k, reto, tengo?}` | el estado, abajo. `tengo` = índice de la pregunta que ya se bajó, para no repetirla |
-| `c_reto_responder` | `{k, reto, i, opcion, t?}` | `{}`; una sola respuesta por pregunta. `t` = hora del toque (ms del servidor): se respeta hasta 1.5 s atrás, para que la red lenta no quite puntos (alterarla daría a lo más 38 puntos por acierto; se acepta). Repetir la misma opción devuelve `{repetida:true}` sin contarla otra vez; otra opción o fuera de tiempo = `datos` |
+| `c_reto_responder` | `{k, reto, i, opcion, t?}` | El estado del reto, sin la pregunta (así no hay que preguntar otra vez); una sola respuesta por pregunta. `t` = hora del toque (ms del servidor): se respeta hasta 1.5 s atrás, para que la red lenta no quite puntos (alterarla daría a lo más 38 puntos por acierto; se acepta). Repetir la misma opción devuelve `{repetida:true}` sin contarla otra vez; otra opción o fuera de tiempo = `datos` |
 | `c_reto_reaccion` | `{k, reto, n}` | `{}`; `n` de 0 a 5; una cada 700 ms |
 | `c_reto_salir` | `{k, reto}` | `{}`. En `sala`: si sale quien creó, el reto se borra; si sale otra persona, sale de la lista. Después de empezar queda como jugador inactivo: conserva puntos y lugar, no se le espera y ya no puede contestar (`datos`). |
 
@@ -125,7 +155,7 @@ Pedido de Marcos (24 dic 2026): cada quien sube sus preguntas, las deja privadas
 | `c_banco_guardar` | `{k, id?, titulo, materia, descripcion, fuente}` | `{id}`. Hasta 30 bancos por persona. |
 | `c_banco_preguntas` | `{k, id, preguntas}` | Agrega o corrige. Hasta 100 por llamada y 500 por banco. |
 | `c_banco_quitar_pregunta`, `c_banco_borrar` | | Solo su autor. |
-| `c_banco_compartir` | `{k, id, publico?, personas?, llave?, propio?}` | La primera vez pide `propio: true` y que el banco tenga fuente. Público pide 5 preguntas o más. `llave: 'nueva'` cambia el link; `'no'` lo apaga. |
+| `c_banco_compartir` | `{k, id, publico?, personas?, llave?, propio?}` | La primera vez pide `propio: true` (si falta, no se comparte) y que el banco tenga fuente. Público pide 5 preguntas o más. `llave: 'nueva'` cambia el link; `'no'` lo apaga. |
 | `c_banco_seguir` | `{k, id, si}` | Guarda o quita un banco público de «Conmigo». |
 | `c_banco_reportar` | | Con 3 personas distintas se retira solo. |
 | `c_banco_retirar` | | El admin del grupo de su autor lo retira o lo regresa. |

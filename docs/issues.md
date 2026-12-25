@@ -41,3 +41,5 @@
 - 24 dic 2026 · Comunidad: quien era sacado del grupo a media partida veía el mismo error cada 3 s. Lección: cada pantalla que consulta sola debe saber qué hacer con cada clave de error.
 - 24 dic 2026 · Comunidad: el conector de Supabase pide confirmar los cambios que contienen `delete` o `drop`, y ese aviso no le llegó a Marcos en el celular (vence en 1 minuto). Se resolvió con una página que copia el SQL para pegarlo en su editor. Lección: no repetir el envío; dar ese camino desde el principio.
 - 24 dic 2026 · Comunidad: al pegar en el editor de SQL, el código queda con otro fin de línea (CRLF) y su huella cambia aunque sea idéntico. La comparación ya lo ignora.
+- 25 dic 2026 · Comunidad: el reto se trababa en el celular por capas más grandes que la pantalla animándose siempre, un reloj redibujado en cada cuadro y dos vueltas a la base por respuesta. Lección: medir con el procesador frenado antes de publicar algo animado.
+- 25 dic 2026 · App personal: el iPhone ignora `user-scalable=no` en una página abierta en Safari. Hay que cancelar los gestos de dos dedos en el código (`tools-movil/movil.js`, `web/app.js`).

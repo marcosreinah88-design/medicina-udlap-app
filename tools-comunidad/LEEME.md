@@ -1,5 +1,7 @@
 # Comunidad por materia (versión de prueba)
 
+> **¿Vas a llevar este juego a otra app?** Lee primero [CONECTAR.md](CONECTAR.md): a qué base se conecta, los pasos y lo que no hay que copiar.
+
 Página aparte de la app personal: práctica, fallas del grupo por tema, apuntes y preguntas de los compañeros, y tarjetas traídas de Gizmo. No lleva AnKing, Dr. Leal, CTO, exámenes ni el modo guardia. Plan aprobado por Marcos el 24 dic 2026; nadie está invitado todavía.
 
 | Archivo | Qué es |

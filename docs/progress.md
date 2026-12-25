@@ -191,5 +191,6 @@
 - [x] Biblioteca con buscador y colecciones en lugar de la lista larga de temas; barra de abajo.
 - [x] Sin zoom ni arrastre a los lados en el juego y en la app personal (solo las imágenes se amplían).
 - [x] Maldades, cartas y apuestas: base, pantallas y pruebas. Migración `20261225050000_comunidad_maldades.sql`.
-- [ ] Aplicar esa migración en la base de Marcos (la pega él). Mientras tanto la página funciona sin maldades.
+- [x] Marcos aplicó esa migración el 24 dic en la noche: 84 funciones. Probado un reto completo contra la base real, con cartas y apuesta.
+- [x] `tools-comunidad/CONECTAR.md`: leyenda para que la otra app sepa a qué base conectarse.
 - [ ] Probar en teléfonos reales; reporte real de Kahoot; revisión médica de las 690 preguntas antes de invitar.

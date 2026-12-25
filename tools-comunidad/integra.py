@@ -48,7 +48,8 @@ def copia(sitio):
             continue
         (shutil.copytree if f.is_dir() else shutil.copy)(f, destino / f.name)
     cfg = {'url': BASE, 'clave': CLAVE, 'volver': '../app.html', 'publica': SUELTA}
-    (destino / 'config.js').write_text('window.COMUNIDAD = ' + json.dumps(cfg) + ';\n', 'utf-8')
+    leyenda = re.match(r'/\*.*?\*/\n', (WEB / 'config.js').read_text('utf-8'), re.S).group(0)
+    (destino / 'config.js').write_text(leyenda + 'window.COMUNIDAD = ' + json.dumps(cfg) + ';\n', 'utf-8')
     s = (destino / 'index.html').read_text('utf-8')
     s = s.replace('<link rel="manifest" href="manifest.webmanifest">\n', '')
     s, n = re.subn(r'(<meta charset="utf-8">\n)', lambda m: m.group(1) + f'<meta http-equiv="Content-Security-Policy" content="{CSP}">\n', s, count=1)

@@ -195,3 +195,6 @@
 - [x] Marcos aplicó esa migración el 24 dic en la noche: 84 funciones. Probado un reto completo contra la base real, con cartas y apuesta.
 - [x] `tools-comunidad/CONECTAR.md`: leyenda para que la otra app sepa a qué base conectarse.
 - [ ] Probar en teléfonos reales; reporte real de Kahoot; revisión médica de las 690 preguntas antes de invitar.
+
+## 26 dic 2026 · Menú «Más»
+- [x] `tools-menu/`: de 10 botones arriba a 3; la barra fija también. En tableta los botones ya no se salen de la pantalla ni tapan el sello.

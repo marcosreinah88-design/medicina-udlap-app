@@ -104,6 +104,10 @@ async function pruebaNavegador() {
     const page = await ctx.newPage();
     const errores = [];
     page.on('pageerror', (e) => errores.push(String(e.message)));
+    // #langBtn vive dentro del menú «Más» (tools-menu): ábrelo si está cerrado
+    const abrirMenu = async () => {
+      if (!(await page.locator('#masMenu').isVisible())) await page.click('#masBtn');
+    };
     await page.goto(base + '/index.html', { waitUntil: 'load' });
     await page.waitForSelector('#langBtn', { state: 'attached', timeout: 15000 });
     assert.strictEqual(await page.locator('#langBtn').count(), 1, 'debe existir #langBtn');
@@ -114,6 +118,7 @@ async function pruebaNavegador() {
     });
     assert.strictEqual(await textoCal(), 'Calendario', 'texto inicial en español');
 
+    await abrirMenu();
     await page.click('#langBtn');
     await page.waitForFunction(() => {
       const s = document.querySelector('#calBtn span');
@@ -122,6 +127,7 @@ async function pruebaNavegador() {
     assert.strictEqual(await page.evaluate(() => document.documentElement.lang), 'en');
     console.log('ok  navegador: al cambiar a EN «Calendario» → «Calendar»');
 
+    await abrirMenu();
     await page.click('#langBtn');
     await page.waitForFunction(() => {
       const s = document.querySelector('#calBtn span');
@@ -129,6 +135,7 @@ async function pruebaNavegador() {
     }, null, { timeout: 10000 });
     console.log('ok  navegador: al volver a ES regresa «Calendario»');
 
+    await abrirMenu();
     await page.click('#langBtn');
     await page.waitForFunction(() => {
       const s = document.querySelector('#calBtn span');

@@ -129,3 +129,25 @@ Farmacología se corrige con `tools-verificacion/patch_farmaco.py`; las demás g
 **Enlaces:** AHA 2025, algoritmo de cardioversión (cpr.heart.org) · OMS, hemorragia posparto (nota del 5 oct 2025, who.int) · [PRONAM vacunación](https://dof.gob.mx/2026/CSG/PRONAM_Vacunacion_a_lo_largo_de_la_vida.pdf) · [CDC gonorrea neonatal](https://www.cdc.gov/stiapp/gonorrhea_neonates.html) · [CDC gusano barrenador](https://www.cdc.gov/new-world-screwworm/situation-summary/) · [OMS MEC 2025](https://www.who.int/publications/i/item/9789240115583) · [ADA 2026 embarazo](https://pmc.ncbi.nlm.nih.gov/articles/PMC12690181/) · [ACOG SGB](https://pubmed.ncbi.nlm.nih.gov/31977795/) · [ACOG Rh](https://pubmed.ncbi.nlm.nih.gov/39255498/) · [ACOG RPM](https://pubmed.ncbi.nlm.nih.gov/32080050/) · [NICE NG126](https://www.nice.org.uk/guidance/ng126) · KDIGO 2024 (kdigo.org, KDIGO-2024-CKD-Guideline.pdf) · [LI-RADS](https://pmc.ncbi.nlm.nih.gov/articles/PMC8415040/) · [OMS tumores SNC 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8328013/) · [epinefrina en dedos](https://pmc.ncbi.nlm.nih.gov/articles/PMC9096863/) · GLOBOCAN 2024 (gco.iarc.who.int, hojas de México y testículo) · ENCODAT 2025 (encuestas.insp.mx) · [NOM-006](https://dof.gob.mx/nota_detalle.php?codigo=5321934)
 
 **Límites:** en estas materias se leyeron las líneas con datos que cambian (dosis, cortes, fármacos, clasificaciones, cifras), no cada palabra; en las ciencias básicas, igual. Varias guías se consultaron en resúmenes y no en texto completo (ATLS 11, SSC 2026, urticaria 2026, ACOG). No se revisaron una por una las tarjetas de Anki: ni las de cada materia, ni AnKing, ni Dr. Leal. Las respuestas «por confirmar» de los exámenes siguen en espera.
+
+## Respuestas «por confirmar» de los exámenes de 6º (27 dic 2026)
+
+55 preguntas (Neurología 8, Dermatología 22, Obstetricia 25). **38 quedan resueltas y 17 siguen por confirmar.** Cada una explica por qué en la app.
+
+| Pregunta | Antes | Ahora | Fuente |
+|---|---|---|---|
+| Derma P1: qué no se usa en verrugas | Sin clave | Ácido tranexámico | Las otras tres son tratamientos estándar |
+| Derma P1: costras melicéricas en racimo | Sin clave | Impétigo | Referencia médica |
+| Obste P1: no contraindica relaciones sexuales | Embarazo ectópico | Antecedente de parto pretérmino | Clase de control prenatal |
+| Obste P1: sustancia y muerte neonatal | Tabaco | Alcohol (sigue por confirmar) | Tabla de la clase; el OR no es significativo |
+| Obste P1: embarazo no deseado y vacunas incompletas | Riesgo alto | Riesgo bajo | Tabla de riesgo de la clase |
+| Obste final: interespinoso | 11 cm | 10 cm (sigue por confirmar) | Clase; [CUN](https://www.cun.es/diccionario-medico/terminos/diametro-pelvis) |
+
+**Siguen por confirmar:**
+- Neurología (1): subtipo más común de EVC isquémico.
+- Dermatología (4): pitiriasis versicolor (c o d), pediculosis pubis, absceso moderado según IDSA, oración incorrecta sobre hongos.
+- Obstetricia (12): Kass con sonda, sustancia y muerte neonatal, inicio de acción del misoprostol, efecto de la amniotomía, oxitocina y dolor, episiotomía «adecuada», cerclaje o progesterona, factor que no es de riesgo para desprendimiento, interespinoso, vida media de la oxitocina, músculos de la episiotomía media, puerperio sin fecha de consulta.
+
+**Fuentes leídas:** [PREMIER, subtipos en México](https://neurologia.com/articulo/2010527/esp) · [hemorragia intracerebral en jóvenes](https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/49057205) · [IDSA piel 2014](https://academic.oup.com/cid/article/59/2/e10/2895845) · [IDSA bacteriuria 2005](https://www.aafp.org/pubs/afp/issues/2005/0915/p1128.html) · [pruebas de RPM](https://pmc.ncbi.nlm.nih.gov/articles/PMC3267524/table/tbl1) · [hidralazina](https://pmc.ncbi.nlm.nih.gov/articles/PMC259162) · [anatomía de la episiotomía](https://pmc.ncbi.nlm.nih.gov/articles/PMC7913006) · [Cochrane episiotomía](https://www.cochrane.org/CD000081/PREG_selective-versus-routine-use-episiotomy-vaginal-birth) · [Cochrane amniotomía](https://pubmed.ncbi.nlm.nih.gov/23780653/) · [ACOG trabajo de parto](https://www.aafp.org/pubs/afp/issues/2025/0400/practice-guidelines-labor-management.html) · [registro fetal](https://www.aafp.org/pubs/afp/issues/2020/0801/p158.html) · [prueba con estrés](https://www.aafp.org/pubs/afp/issues/2000/0901/p1184.html) · [muerte materna, SSA 2024](https://www.gob.mx/cms/uploads/attachment/file/905844/MM_2024_SE13.pdf)
+
+**Límites:** varias se leyeron en resumen. Los informes de muerte materna de 2025 no se pudieron abrir. Los casos de Dermatología se revisaron por la descripción y la foto, no por la clave del profesor.

@@ -1,0 +1,53 @@
+/* Menú «Más» de la portada (tools-menu): la fila de arriba queda con Calendario, Estudio (o Calculadoras) y Más.
+   El resto de los botones vive en un panel desplegable (menu.js). */
+
+/* 1) Antes de que corra menu.js no se ve la fila llena */
+.topbtns > .theme:not(#calBtn):not(#esBtn):not(#masBtn):not(#calcBtn){display:none!important}
+html:not(.mas-sin-est) .topbtns > #calcBtn{display:none!important}
+html.mas-sin-est .topbtns > #calcBtn{display:inline-flex!important}
+
+/* 2) Celular: Calendario, Estudio y Más con ícono y texto (otras reglas ocultan el texto) */
+@media (max-width:480px){
+  .topbtns .calbtn span,.topbtns #esBtn span,.topbtns #masBtn span{display:inline!important}
+  .topbtns .calbtn span{font-size:.72rem!important}
+}
+@media (max-width:350px){
+  .topbtns .calbtn span{display:none!important}
+}
+
+/* 3) Botón «Más» en la fila */
+#masBtn[aria-expanded="true"]{border-color:#f26b21}
+#masBtn svg{width:17px;height:17px}
+
+/* 4) Panel */
+#masMenu{position:fixed;z-index:28;top:0;right:auto;left:10px;box-sizing:border-box;width:min(270px,calc(100vw - 20px));
+  max-height:calc(100vh - 20px);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:8px;
+  border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(0,38,27,.97);color:#f3f8f5;
+  box-shadow:0 18px 40px -12px rgba(0,0,0,.55);-webkit-backdrop-filter:none;backdrop-filter:none;
+  font:600 .9rem/1.2 "Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+#masMenu[hidden]{display:none}
+html:not(.reduce-motion) #masMenu:not([hidden]){animation:masIn .16s ease-out}
+@keyframes masIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#masMenu{animation:none!important}}
+
+#masMenu .mas-g + .mas-g{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.12)}
+#masMenu .mas-h{margin:4px 10px;font:800 .66rem/1.2 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  letter-spacing:.14em;text-transform:uppercase;color:#a8cbb9}
+
+/* las filas ganan a las reglas de la barra (texto oculto, píldora, padding) */
+#masMenu .theme{display:flex!important;align-items:center;justify-content:flex-start;gap:10px;box-sizing:border-box;
+  width:100%;min-height:44px;margin:0;padding:10px 12px!important;border:0!important;border-radius:10px!important;
+  background:none!important;color:#f3f8f5!important;font:inherit;font-size:.9rem;letter-spacing:normal;
+  text-decoration:none;text-transform:none;white-space:nowrap;box-shadow:none;transform:none!important;cursor:pointer}
+#masMenu .theme[hidden]{display:none!important}
+#masMenu .theme span:not(.lng){display:inline!important;font-size:.9rem}
+#masMenu .theme svg{width:18px;height:18px;flex:none}
+#masMenu .theme:hover{background:rgba(242,107,33,.2)!important;color:#fff!important}
+#masMenu .theme:focus-visible{outline:none;background:rgba(242,107,33,.2)!important;box-shadow:inset 0 0 0 2px #f26b21}
+#masMenu #langBtn .lng{margin-left:auto}
+#masMenu #langBtn .mas-l{flex:1 1 auto;text-align:left}
+
+/* 5) Barra fija (inter.js clona la fila): «Más» visible también en celular */
+html #inNav .in-acts .theme.mas-btn{display:inline-flex!important}
+/* cel angosto: sin el punto de la marca, para que los apartados no queden pegados a los botones («Volver arriba» ya existe) */
+@media (max-width:420px){#inNav .in-brand{display:none}}

@@ -4287,6 +4287,219 @@ function init(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script>
+<style id="menuMas">
+/* Menú «Más» de la portada (tools-menu): la fila de arriba queda con Calendario, Estudio (o Calculadoras) y Más.
+   El resto de los botones vive en un panel desplegable (menu.js). */
+
+/* 1) Antes de que corra menu.js no se ve la fila llena */
+.topbtns > .theme:not(#calBtn):not(#esBtn):not(#masBtn):not(#calcBtn){display:none!important}
+html:not(.mas-sin-est) .topbtns > #calcBtn{display:none!important}
+html.mas-sin-est .topbtns > #calcBtn{display:inline-flex!important}
+
+/* 2) Celular: Calendario, Estudio y Más con ícono y texto (otras reglas ocultan el texto) */
+@media (max-width:480px){
+  .topbtns .calbtn span,.topbtns #esBtn span,.topbtns #masBtn span{display:inline!important}
+  .topbtns .calbtn span{font-size:.72rem!important}
+}
+@media (max-width:350px){
+  .topbtns .calbtn span{display:none!important}
+}
+
+/* 3) Botón «Más» en la fila */
+#masBtn[aria-expanded="true"]{border-color:#f26b21}
+#masBtn svg{width:17px;height:17px}
+
+/* 4) Panel */
+#masMenu{position:fixed;z-index:28;top:0;right:auto;left:10px;box-sizing:border-box;width:min(270px,calc(100vw - 20px));
+  max-height:calc(100vh - 20px);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:8px;
+  border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(0,38,27,.97);color:#f3f8f5;
+  box-shadow:0 18px 40px -12px rgba(0,0,0,.55);-webkit-backdrop-filter:none;backdrop-filter:none;
+  font:600 .9rem/1.2 "Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+#masMenu[hidden]{display:none}
+html:not(.reduce-motion) #masMenu:not([hidden]){animation:masIn .16s ease-out}
+@keyframes masIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#masMenu{animation:none!important}}
+
+#masMenu .mas-g + .mas-g{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.12)}
+#masMenu .mas-h{margin:4px 10px;font:800 .66rem/1.2 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  letter-spacing:.14em;text-transform:uppercase;color:#a8cbb9}
+
+/* las filas ganan a las reglas de la barra (texto oculto, píldora, padding) */
+#masMenu .theme{display:flex!important;align-items:center;justify-content:flex-start;gap:10px;box-sizing:border-box;
+  width:100%;min-height:44px;margin:0;padding:10px 12px!important;border:0!important;border-radius:10px!important;
+  background:none!important;color:#f3f8f5!important;font:inherit;font-size:.9rem;letter-spacing:normal;
+  text-decoration:none;text-transform:none;white-space:nowrap;box-shadow:none;transform:none!important;cursor:pointer}
+#masMenu .theme[hidden]{display:none!important}
+#masMenu .theme span:not(.lng){display:inline!important;font-size:.9rem}
+#masMenu .theme svg{width:18px;height:18px;flex:none}
+#masMenu .theme:hover{background:rgba(242,107,33,.2)!important;color:#fff!important}
+#masMenu .theme:focus-visible{outline:none;background:rgba(242,107,33,.2)!important;box-shadow:inset 0 0 0 2px #f26b21}
+#masMenu #langBtn .lng{margin-left:auto}
+#masMenu #langBtn .mas-l{flex:1 1 auto;text-align:left}
+
+/* 5) Barra fija (inter.js clona la fila): «Más» visible también en celular */
+html #inNav .in-acts .theme.mas-btn{display:inline-flex!important}
+/* cel angosto: sin el punto de la marca, para que los apartados no queden pegados a los botones («Volver arriba» ya existe) */
+@media (max-width:420px){#inNav .in-brand{display:none}}
+</style>
+<script id="menuMas-js">
+// Menú «Más» de la portada (tools-menu). Fuente de la pieza: tools-menu/menu.js (lo conecta patch_menu.py).
+// Mueve los botones originales (no clones) al panel; otros scripts los siguen usando por id.
+(function(){
+"use strict";
+if(window.__masMenu)return;window.__masMenu=true;
+var $=function(id){return document.getElementById(id)};
+var HERR=["grBtn","calcBtn","algoBtn","guardBtn","jugBtn","bbBtn","akBtn"];
+var AJ=["themeBtn","langBtn","cfgBtn"];
+var ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>';
+var row=null,btn=null,panel=null,gHerr=null,gAj=null;
+
+function esBoton(el){return el&&(el.tagName==="A"||el.tagName==="BUTTON")}
+function hijos(c){return Array.prototype.slice.call(c.children)}
+function igual(a,b){return a.length===b.length&&a.every(function(x,i){return x===b[i]})}
+function estudio(){return !!$("esBtn")||!!document.querySelector('script[src^="estudio.js"]')}
+function filaIds(){return estudio()?["calBtn","esBtn"]:["calBtn","calcBtn"]}
+function visible(e){return !!(e&&e.getClientRects().length&&getComputedStyle(e).display!=="none")}
+
+function grupo(titulo,cls){
+  var g=document.createElement("div");g.className="mas-g "+cls;g.setAttribute("role","group");g.setAttribute("aria-label",titulo);
+  var h=document.createElement("p");h.className="mas-h";h.textContent=titulo;g.appendChild(h);return g;
+}
+function crear(){
+  row=document.querySelector(".topbtns");if(!row)return false;
+  btn=document.createElement("button");btn.id="masBtn";btn.type="button";btn.className="theme mas-btn";
+  btn.setAttribute("aria-haspopup","true");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls","masMenu");
+  btn.innerHTML=ICO+"<span>Más</span>";
+  row.appendChild(btn);
+  panel=document.createElement("div");panel.id="masMenu";panel.hidden=true;panel.setAttribute("role","group");panel.setAttribute("aria-label","Más opciones");
+  gHerr=grupo("Herramientas","mas-herr");gAj=grupo("Ajustes","mas-aj");
+  panel.appendChild(gHerr);panel.appendChild(gAj);document.body.appendChild(panel);
+  return true;
+}
+
+/* Coloca cada botón donde va. Solo escribe el DOM si el orden está mal, así el observador no entra en bucle. */
+function dest(el,fila){
+  if(fila.indexOf(el.id)>=0)return row;
+  return AJ.indexOf(el.id)>=0?gAj:gHerr;
+}
+function reconciliar(){
+  if(!row||!btn||!panel)return;
+  var fila=filaIds();
+  document.documentElement.classList.toggle("mas-sin-est",!estudio());
+  [row,gHerr,gAj].forEach(function(c){
+    hijos(c).forEach(function(el){
+      if(!esBoton(el)||el===btn)return;
+      var d=dest(el,fila);
+      if(d!==c)d.appendChild(el);
+    });
+  });
+  var ordFila=fila.map($).filter(Boolean);
+  var esperado=ordFila.concat([btn]);
+  var actual=hijos(row).filter(esBoton);
+  if(!igual(actual,esperado))esperado.forEach(function(el){row.appendChild(el)});
+  ordenar(gHerr,HERR);ordenar(gAj,AJ);
+}
+function ordenar(c,lista){
+  var els=hijos(c).filter(esBoton);
+  var idx=function(el){var i=lista.indexOf(el.id);return i<0?999:i};
+  var orden=els.map(function(el,pos){return {el:el,k:idx(el),p:pos}}).sort(function(a,b){return a.k-b.k||a.p-b.p}).map(function(o){return o.el});
+  if(!igual(els,orden))orden.forEach(function(el){c.appendChild(el)});
+}
+
+/* Etiquetas que no traduce el motor de idioma (langBtn es data-no-i18n) */
+function arreglarCfg(){
+  var c=$("cfgBtn");
+  if(c&&!c.textContent.trim()){var s=document.createElement("span");s.textContent="Configuración";c.appendChild(s)}
+}
+function arreglarLang(){
+  var l=$("langBtn");if(!l||l.querySelector(".mas-l"))return;
+  var s=document.createElement("span");s.className="mas-l";s.textContent=document.documentElement.lang==="en"?"Language":"Idioma";
+  var sv=l.querySelector("svg");if(sv)sv.insertAdjacentElement("afterend",s);else l.insertBefore(s,l.firstChild);
+}
+function pintarIdioma(en){
+  var l=$("langBtn");if(!l)return;var s=l.querySelector(".mas-l");if(!s)return;
+  var es=typeof en==="boolean"?en:document.documentElement.lang==="en";
+  s.textContent=es?"Language":"Idioma";
+}
+
+/* Panel */
+function setExp(v){
+  var bs=document.querySelectorAll("#masBtn,.mas-btn");
+  for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-expanded",v?"true":"false");
+}
+function ancla(){var c=document.querySelector("#inNav.on .mas-btn");return c&&c.getClientRects().length?c:btn}
+function items(){return Array.prototype.slice.call(panel.querySelectorAll(".theme")).filter(function(e){return !e.hidden&&visible(e)})}
+function posicionar(a){
+  var r=a.getBoundingClientRect(),vw=document.documentElement.clientWidth||innerWidth,vh=innerHeight;
+  var w=Math.min(270,vw-20);
+  var izq=Math.max(10,Math.min(r.right-w,vw-10-w));
+  var top=r.bottom+8;
+  panel.style.width=w+"px";panel.style.left=izq+"px";panel.style.right="auto";
+  panel.style.top=top+"px";panel.style.maxHeight=Math.max(120,vh-top-10)+"px";
+}
+var anclaActual=null,rafSeguir=0;
+/* Mientras está abierto sigue a su botón (la barra fija entra con una transición) */
+function seguir(){
+  rafSeguir=0;
+  if(panel.hidden)return;
+  posicionar(ancla());
+  rafSeguir=requestAnimationFrame(seguir);
+}
+function abrir(a,teclado){
+  anclaActual=a;posicionar(a);panel.hidden=false;setExp(true);
+  if(!rafSeguir)rafSeguir=requestAnimationFrame(seguir);
+  if(teclado){var it=items();if(it[0])it[0].focus({preventScroll:true})}
+}
+function cerrar(volver){
+  if(!panel||panel.hidden)return;
+  panel.hidden=true;setExp(false);
+  if(rafSeguir){cancelAnimationFrame(rafSeguir);rafSeguir=0}
+  if(volver){
+    var a=anclaActual&&anclaActual.isConnected&&visible(anclaActual)?anclaActual:btn;
+    a.focus({preventScroll:true});
+  }
+}
+
+function enlazar(){
+  btn.addEventListener("click",function(e){
+    if(!panel.hidden){cerrar(true);return}
+    abrir(ancla(),e.detail===0);
+  });
+  panel.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest("a[href]"))cerrar(false);
+  });
+  document.addEventListener("click",function(e){
+    if(panel.hidden)return;
+    var t=e.target;if(!t||!t.closest)return;
+    if(panel.contains(t)||t.closest(".mas-btn,#masBtn"))return;
+    cerrar(false);
+  });
+  document.addEventListener("keydown",function(e){
+    if(panel.hidden)return;
+    if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();cerrar(true);return}
+    if((e.key==="ArrowDown"||e.key==="ArrowUp")&&panel.contains(document.activeElement)){
+      var it=items();if(!it.length)return;
+      var i=it.indexOf(document.activeElement);
+      var n=e.key==="ArrowDown"?(i+1)%it.length:(i<=0?it.length-1:i-1);
+      e.preventDefault();it[n].focus();
+    }
+  },true);
+  window.addEventListener("hashchange",function(){cerrar(false)});
+  window.addEventListener("scroll",function(){cerrar(false)},{passive:true});
+  window.addEventListener("resize",function(){cerrar(false)});
+  window.addEventListener("idioma",function(e){pintarIdioma(e&&e.detail?e.detail==="en":undefined)});
+  var vigilar=function(){arreglarCfg();arreglarLang();pintarIdioma();reconciliar()};
+  var mo=new MutationObserver(vigilar);
+  mo.observe(row,{childList:true});mo.observe(gHerr,{childList:true});mo.observe(gAj,{childList:true});
+}
+
+function iniciar(){
+  if(!crear())return;
+  arreglarCfg();arreglarLang();pintarIdioma();reconciliar();enlazar();
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);else iniciar();
+})();
+</script>
 <style id="movil">
 /* ===== cel (iPhone): márgenes seguros, nada tapado ni descuadrado (tools-movil) ===== */
 body{margin:0}

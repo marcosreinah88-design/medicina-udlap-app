@@ -163,3 +163,6 @@
 ## 26 dic 2026 · Sello sin nombre
 - Marcos sintió que «Marcos Reinah» y «Medicina» estaban de más en el sello. Eligió «Scientia et ars · MMXXVI» en letras chicas, con el aro más angosto y el escudo 12 % más grande. Los íconos no cambian: solo llevan el escudo.
 - `img/logo.jpg` sube a 600 px para que las letras chicas se vean nítidas; en la pantalla de carga va incrustado a 300 px.
+
+## 26 dic 2026 · Menos botones arriba
+- Marcos vio la portada saturada de botones. Arriba quedan Calendario, Estudio y «Más»; lo demás va en el menú. Un botón nuevo entra al menú, no a la fila.

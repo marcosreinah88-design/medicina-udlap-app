@@ -78,7 +78,7 @@ def node(js, *args):
     subprocess.run(['node', '-e', js, *args], check=True, cwd=RAIZ)
 
 def render_logo(out, colores_originales=False):
-    """logo.svg → img/logo.jpg (sello, 300 px); logo-chico.svg → img/logo-chico.jpg (96 px, encabezado y pie);
+    """logo.svg → img/logo.jpg (sello, 600 px) y logo-carga.jpg (300 px, se incrusta en la pantalla de carga); logo-chico.svg → img/logo-chico.jpg (96 px, encabezado y pie);
     logo-icono.svg → íconos 180/192/512 px. Los SVG van en verde y naranja; sin colores_originales se recolorean."""
     tmp = tempfile.mkdtemp()
     for n in ('logo', 'logo-chico', 'logo-icono'):
@@ -87,7 +87,7 @@ def render_logo(out, colores_originales=False):
     js = r"""
 const {chromium}=require('playwright');const fs=require('fs');const [dir,out]=process.argv.slice(1);
 (async()=>{const b=await chromium.launch();
- for(const [s,n,f,t] of [['logo',300,'img/logo.jpg','jpeg'],['logo-chico',96,'img/logo-chico.jpg','jpeg'],['logo-icono',180,'icon-180.png','png'],['logo-icono',192,'icon-192.png','png'],['logo-icono',512,'icon-512.png','png']]){
+ for(const [s,n,f,t] of [['logo',600,'img/logo.jpg','jpeg'],['logo',300,'logo-carga.jpg','jpeg'],['logo-chico',96,'img/logo-chico.jpg','jpeg'],['logo-icono',180,'icon-180.png','png'],['logo-icono',192,'icon-192.png','png'],['logo-icono',512,'icon-512.png','png']]){
   const src='data:image/svg+xml;base64,'+fs.readFileSync(dir+'/'+s+'.svg').toString('base64');
   const p=await b.newPage({viewport:{width:n,height:n}});
   await p.setContent(`<body style="margin:0"><img src="${src}" style="width:${n}px;height:${n}px;display:block">`);
@@ -152,11 +152,13 @@ def main():
     if os.path.exists(p):
         os.remove(p)
 
-    # el logo que ya traía site/ (también va incrustado en la pantalla de carga): se cambia por el nuevo
-    previo = os.path.join(sitio, 'img', 'logo.jpg')
-    previo_b64 = base64.b64encode(open(previo, 'rb').read()).decode() if os.path.exists(previo) else None
+    # el sello incrustado en la pantalla de carga (tools-carga/escudo.b64) se cambia por el nuevo
+    escudo = os.path.join(RAIZ, 'tools-carga', 'escudo.b64')
+    previo_b64 = open(escudo).read().strip()
     render_logo(out, a.colores_originales)
-    logo_b64 = base64.b64encode(open(os.path.join(out, 'img', 'logo.jpg'), 'rb').read()).decode()
+    carga = os.path.join(out, 'logo-carga.jpg')
+    logo_b64 = base64.b64encode(open(carga, 'rb').read()).decode()
+    os.remove(carga)
 
     reps = reemplazos(a.marca)
     def transformar(s):
@@ -166,8 +168,7 @@ def main():
                 if k in s:
                     guard['\x00INT%d\x00' % i] = k
                     s = s.replace(k, '\x00INT%d\x00' % i)
-        if previo_b64:
-            s = s.replace(previo_b64, logo_b64)
+        s = s.replace(previo_b64, logo_b64)
         # en chico (encabezado de las guías y pie) va solo el escudo: el sello no se lee
         s = s.replace('<img src="img/logo.jpg" alt="" width="300" height="300">', '<img src="img/logo-chico.jpg" alt="" width="96" height="96">')
         for viejo, nuevo in reps:
@@ -215,7 +216,7 @@ def main():
             except (UnicodeDecodeError, OSError):
                 continue
             if a.personal:
-                for k in INTERNAS:
+                for k in INTERNAS + ['medicina-udlap-app']:   # el nombre del repo se permite (como en revisar.py)
                     s = s.replace(k, '')
             for m in MALAS.finditer(s):
                 restos.append((os.path.relpath(p, out), s[max(0, m.start() - 60):m.end() + 40].replace('\n', ' ')))
@@ -229,6 +230,7 @@ def main():
     if destino:
         shutil.rmtree(destino)
         shutil.move(out, destino)
+        open(escudo, 'w').write(logo_b64)
         print(f'site/ reemplazado. Ahora firma: python3 tools-subrayar/firmar.py <clave-privada.pem>')
 
 if __name__ == '__main__':

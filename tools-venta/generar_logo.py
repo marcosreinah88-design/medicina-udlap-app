@@ -1,6 +1,6 @@
 """Logo de Marcos Reinah (22 dic 2026): escudo con la M y una serpiente que forma la R sobre la vara
 de Esculapio. Dibujo propio; no usa elementos de ningún escudo universitario.
-Genera junto a este archivo: logo.svg (sello con el nombre), logo-icono.svg (escudo para íconos)
+Genera junto a este archivo: logo.svg (sello con «Scientia et ars · MMXXVI»), logo-icono.svg (escudo para íconos)
 y logo-chico.svg (escudo con margen, para recortes redondos). Las letras van como trazos.
 Uso: pip install fonttools; python3 tools-venta/generar_logo.py Cinzel.ttf   (Cinzel, licencia OFL)"""
 import math,os,sys
@@ -78,9 +78,11 @@ def laurel(side):
             o+=f'<path d="M0,0C5,-7 5,-17 0,-24C-5,-17 -5,-7 0,0Z" fill="{G}" transform="translate({x:.1f},{y:.1f}) rotate({rot-90+d:.1f})"/>'
     return f'<g transform="scale({side},1)"><path d="M-61.6,124.6A139,139 0 0 1 -105,-91" fill="none" stroke="{G}" stroke-width="2.4" stroke-linecap="round"/>{o}</g>'
 def seal(mark):
-    o=f'<circle r="250" fill="{G}"/><circle r="242" fill="none" stroke="{I}" stroke-width="2.5"/><circle r="184" fill="{I}"/><circle r="176" fill="none" stroke="{O}" stroke-width="5"/>'
-    o+=P(arc('MARCOS REINAH',199,40,700,7),I)+P(arc('MEDICINA',227,33,600,9,True),I)
-    for s in(-1,1): o+=f'<g transform="rotate({s*101}) translate(0,-213)"><path d="M0,-11L4,-4L11,0L4,4L0,11L-4,4L-11,0L-4,-4Z" fill="{O}"/></g>'
+    # aro: 26 dic 2026, Marcos quitó su nombre y «Medicina»; letras chicas y centro más grande
+    o=f'<circle r="250" fill="{G}"/><circle r="243" fill="none" stroke="{I}" stroke-width="2"/>'
+    o+=P(arc('SCIENTIA ET ARS',214.5,27,700,9),I)+P(arc('MMXXVI',233.5,27,700,11,True),I)
+    for s in(-1,1): o+=f'<g transform="rotate({s*104}) translate(0,-224) scale(.8)"><path d="M0,-11L4,-4L11,0L4,4L0,11L-4,4L-11,0L-4,-4Z" fill="{O}"/></g>'
+    o+=f'<g transform="scale(1.12)"><circle r="184" fill="{I}"/><circle r="176" fill="none" stroke="{O}" stroke-width="5"/>'
     # escudo: jefe con M | R, vara al centro
     o+='<g transform="translate(0,-14)">'+laurel(1)+laurel(-1)+'<g transform="scale(1.0)">'+shield(1.05,O)+shield(1.0,I)+shield(.955)
     o+=mark
@@ -92,7 +94,7 @@ def seal(mark):
         A,B,C,E=p(a0,r2),p(a1,r2),p(a1,r1),p(a0,r1)
         return f'M{A[0]:.1f},{A[1]:.1f}A{r2},{r2} 0 0 0 {B[0]:.1f},{B[1]:.1f}L{C[0]:.1f},{C[1]:.1f}A{r1},{r1} 0 0 1 {E[0]:.1f},{E[1]:.1f}Z'
     o+=P(band(-29,29,205,234),O,f'stroke="{I}" stroke-width="5" paint-order="stroke"')
-    o+=P(arc('DISCO UT CUREM',226,19,700,2.2,True,0,cy),I)
+    o+=P(arc('DISCO UT CUREM',226,19,700,2.2,True,0,cy),I)+'</g>'
     return o
 def svg(vb,body): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}">{body}</svg>'
 def icon(k):

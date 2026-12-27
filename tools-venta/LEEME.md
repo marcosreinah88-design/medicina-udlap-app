@@ -25,6 +25,7 @@ Marcos pidió (13 dic 2026) **conservar la paleta verde y naranja** en su app: p
 - Logo propio: `logo.svg` (sello) → `img/logo.jpg`, pantalla de carga y arranque del iPhone; `logo-icono.svg` →
   íconos 180/192/512; `logo-chico.svg` → `img/logo-chico.jpg` (encabezado de guías y pie).
 - Logo desde el 22 dic 2026: escudo con la M y la serpiente que forma la R. Se redibuja con `generar_logo.py`;
+  desde el 26 dic 2026 el aro dice «Scientia et ars · MMXXVI» en chico (antes, su nombre y «Medicina»);
   ícono de la app de Mac (`icon.png`, `icon.icns`) con `icono_mac.py`.
 - Colores: verde → azul marino, naranja → frambuesa (solo tonos intensos; el cielo y el
   volcán no cambian).

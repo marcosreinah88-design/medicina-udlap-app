@@ -159,3 +159,7 @@
 - La carta y el azar salen del servidor. Lo que le van a echar a alguien no viaja hasta que empieza la pregunta.
 - Personajes en capas de imagen en lugar de dibujo SVG: se ven mejor y cuestan menos al celular que una figura con cientos de trazos.
 - Música escrita y sintetizada por nosotros: sin archivos de audio, sin licencias y sin parecerse a la de otra app.
+
+## 26 dic 2026 · Sello sin nombre
+- Marcos sintió que «Marcos Reinah» y «Medicina» estaban de más en el sello. Eligió «Scientia et ars · MMXXVI» en letras chicas, con el aro más angosto y el escudo 12 % más grande. Los íconos no cambian: solo llevan el escudo.
+- `img/logo.jpg` sube a 600 px para que las letras chicas se vean nítidas; en la pantalla de carga va incrustado a 300 px.

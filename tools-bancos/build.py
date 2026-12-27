@@ -9,6 +9,8 @@
 #   Q|id|enunciado nuevo        D|id   (dudosa)          K|id   (sin clave)
 #   X|id   (no incluir)         I|id|archivo1.jpg|...    (imágenes de img/)
 #   N|id|nota (reemplaza nota y revisar)                C|id|de dónde sale la respuesta (reemplaza la leyenda)
+#   R|id   (ya revisada contra guías: deja de salir «por confirmar»)
+#   A|id|opción correcta   (corrige la clave por otra de las opciones que ya trae la pregunta)
 # Si un parcial trae total_examen, sale el número real de cada pregunta y qué números faltan.
 # Si una pregunta trae id_anterior, examen.js pasa el avance guardado al id nuevo.
 import sys, os, re, json, base64, hashlib, shutil, html
@@ -46,7 +48,7 @@ CONF_PUBLICA = {CONF_CALIF: CONF_CALIF_NUEVA,
 PARCIAL = {'1': ('p1', 'Parcial 1'), '2': ('p2', 'Parcial 2'), '3': ('p3', 'Parcial 3'), '1 (probable)': ('p1', 'Parcial 1 (probable)'),
            'final': ('final', 'Final'), 'Final': ('final', 'Final'),
            'sin identificar': ('sin', 'Parcial sin identificar')}
-TIPOS_EXTRA = ('E', 'O', 'Q', 'D', 'K', 'X', 'I', 'N', 'C')
+TIPOS_EXTRA = ('E', 'O', 'Q', 'D', 'K', 'X', 'I', 'N', 'C', 'R', 'A')
 
 
 def leer_json(path):
@@ -73,7 +75,7 @@ def leer_extras(path):
             if len(p) < 2 or not p[1].strip():
                 fail('extras.txt línea %d: falta el id' % n)
             qid = p[1].strip()
-            if tipo in ('E', 'Q', 'N', 'C'):
+            if tipo in ('E', 'Q', 'N', 'C', 'A'):
                 if len(p) < 3 or not '|'.join(p[2:]).strip():
                     fail('extras.txt línea %d: %s necesita texto' % (n, tipo))
                 val = '|'.join(p[2:]).strip()
@@ -148,6 +150,12 @@ def construir(q, e, leyenda, con_numero):
         fail('%s: sin enunciado (agrega Q)' % qid)
     opc = q.get('opciones')
     resp = casar(q.get('respuesta'), opc)
+    if 'A' in e:
+        if kind == 'multi' or 'O' in e or 'K' in e or e['A'] not in (opc or []):
+            fail('%s: A debe ser una de las opciones de la pregunta, sin O ni K' % qid)
+        resp = e['A']
+    if 'R' in e and ('D' in e or 'K' in e):
+        fail('%s: R no va junto con D ni K' % qid)
     gen = False
     if 'O' in e:
         if kind == 'multi':
@@ -194,7 +202,7 @@ def construir(q, e, leyenda, con_numero):
         if confianza not in leyenda:
             fail('%s: confianza sin leyenda «%s»' % (qid, confianza))
         conf = leyenda[confianza] or ''
-    dud = bool(e.get('D')) or confianza in DUDOSA
+    dud = not e.get('R') and (bool(e.get('D')) or confianza in DUDOSA)
     nota = e.get('N') or ' '.join(x.strip() for x in (q.get('nota') or '', q.get('revisar') or '') if x and x.strip())
     out = {'id': qid, 'k': kind, 'q': enun, 'o': list(opc), 'r': r}
     if con_numero:

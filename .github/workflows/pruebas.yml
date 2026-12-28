@@ -45,6 +45,8 @@ jobs:
         run: node tools-ligas/test.js
       - name: Revisión por defecto (Depuración y Tarjetas repetidas)
         run: node tools-dev/test-revision-anki.js
+      - name: Política de contenido en todas las páginas
+        run: python3 tools-seguridad/patch_politica.py --revisar
       - name: Portadas (cada script se carga una sola vez)
         run: node tools-portadas/test.js
       - name: Sin menciones de la universidad

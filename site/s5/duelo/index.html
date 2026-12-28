@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Duelo Gastro</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="../../fonts/gc724084e37.css">
@@ -600,7 +600,7 @@ const TEAM_NAMES = ["Íleon","Colon","Ciego","Yeyuno","Recto","Duodeno"];
 const LS = "duelo-gastro-v1";
 let S = load() || fresh();
 function fresh(){return {view:"home",teams:[{n:"Equipo Íleon",p:0},{n:"Equipo Colon",p:0}],turn:0,time:45,board:null,used:[],flashBest:{}}}
-function load(){try{const r=localStorage.getItem(LS);return r?JSON.parse(r):null}catch(e){return null}}
+function load(){try{const r=localStorage.getItem(LS);const s=r?JSON.parse(r):null;if(!s||!Array.isArray(s.teams))return null;s.teams=s.teams.map(t=>({n:String(t&&t.n||"Equipo").slice(0,24),p:+(t&&t.p)||0}));if(!s.teams.length)return null;s.turn=(+s.turn||0)%s.teams.length;s.time=+s.time||0;return s}catch(e){return null}}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

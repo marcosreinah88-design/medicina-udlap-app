@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Repaso de Infectología</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="../../fonts/g17c6ff9686.css">
@@ -1316,7 +1316,7 @@ function renderQ(){
     var pct=st.qs.length?Math.round(st.score/st.qs.length*100):0;
     var best=store.get("ri-best",{});var key=quizTopic.value;
     if(!best[key]||pct>best[key]){best[key]=pct;store.set("ri-best",best);}
-    quizBox.innerHTML='<div class="qblock"><p class="caption">Resultado</p><p class="score">'+st.score+' / '+st.qs.length+'</p><p>'+(pct>=80?'Muy bien. Repasa las flashcards de lo que fallaste.':pct>=60?'Vas bien. Vuelve a las perlas de cada clase.':'Repasa primero el modo Estudiar y vuelve a intentarlo.')+'</p><p class="caption">Mejor puntaje en esta selección: '+best[key]+'%</p><div class="card-actions"><button type="button" class="btn primary" id="quiz-again">Otro examen</button></div></div>';
+    quizBox.innerHTML='<div class="qblock"><p class="caption">Resultado</p><p class="score">'+st.score+' / '+st.qs.length+'</p><p>'+(pct>=80?'Muy bien. Repasa las flashcards de lo que fallaste.':pct>=60?'Vas bien. Vuelve a las perlas de cada clase.':'Repasa primero el modo Estudiar y vuelve a intentarlo.')+'</p><p class="caption">Mejor puntaje en esta selección: '+(+best[key]||0)+'%</p><div class="card-actions"><button type="button" class="btn primary" id="quiz-again">Otro examen</button></div></div>';
     document.getElementById("quiz-again").addEventListener("click",startQuiz);
     document.getElementById("quiz-count").textContent="";
     return;

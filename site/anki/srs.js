@@ -292,13 +292,16 @@
 
   /* ===== dónde se guarda cada tarjeta ===== */
   const stores=new Map();
+  /* los campos del programador siempre son números */
+  const nums=p=>{if(p&&typeof p==="object")for(const k of ["q","s","e","i","n","l","d","u","m"])if(k in p&&typeof p[k]!=="number")p[k]=+p[k]||0;return p};
   function deckStore(M){
     if(stores.has("a:"+M))return stores.get("a:"+M);
     const KEY="carrera-anki-"+M;let P;
     const load=()=>{P=J(KEY,null);
       if(Array.isArray(P)){/* versión 1: lista de "ya me la sé" → repaso a 4 días */
         const now=Date.now(),c={};P.forEach(h=>c[h]={q:1,s:0,e:250,i:4,n:1,l:0,d:dayStart(now)+4*DAY});P={v:2,c};S(KEY,P)}
-      if(!P||typeof P!=="object"||!P.c)P={v:2,c:{}};return P};
+      if(!P||typeof P!=="object"||!P.c||typeof P.c!=="object")P={v:2,c:{}};
+      for(const k in P.c)P.c[k]=nums(P.c[k]);if(P.N!=null)P.N=+P.N||0;return P};
     load();
     const st={id:M,KEY,get:k=>P.c[k],meta:()=>P,reload:load,all:()=>P.c,
       put(k,s){load();if(s)P.c[k]=s;else delete P.c[k];S(KEY,P)},
@@ -350,7 +353,7 @@
     const KEY="carrera-repaso";let M;
     const conv=x=>{if(typeof x.d!=="string")return x;/* formato viejo de Estudio (fechas aaaa-mm-dd) */
       const y=Object.assign({},x),q=x.st!==undefined?x.st:(x.n>0?1:0);y.q=q;y.d=keyMs(x.d);y.s=x.s||0;y.e=x.e||250;delete y.st;return y};
-    const load=()=>{const v=J(KEY,null);M=new Map();(v&&Array.isArray(v.items)?v.items:[]).forEach(x=>x&&x.id!=null&&M.set(x.id,conv(x)));return M};
+    const load=()=>{const v=J(KEY,null);M=new Map();(v&&Array.isArray(v.items)?v.items:[]).forEach(x=>x&&x.id!=null&&M.set(x.id,nums(conv(x))));return M};
     load();
     const st={id:"repaso",KEY,get:k=>M.get(k),reload:load,
       put(k,s){load();if(s)M.set(k,Object.assign({},s,{id:k}));else M.delete(k);const v=J(KEY,{})||{};v.items=[...M.values()];S(KEY,v)}};
@@ -360,8 +363,9 @@
 
   /* ===== historial ===== */
   const LOGK="carrera-srs-log",DIASK="carrera-srs-dias";
-  const dias=()=>{const v=J(DIASK,null);return v&&v.d?v:{v:1,d:{},n:{}}};
-  const logItems=()=>{const v=J(LOGK,null);return v&&Array.isArray(v.items)?v.items.filter(x=>x&&Array.isArray(x.r)):[]};
+  const dias=()=>{const v=J(DIASK,null);if(!v||!v.d||typeof v.d!=="object")return {v:1,d:{},n:{}};if(!v.n||typeof v.n!=="object")v.n={};
+    /* siempre números: el archivo puede venir de otro lado */for(const k in v.d)for(const m in v.d[k])v.d[k][m]=Array.isArray(v.d[k][m])?Array.from({length:10},(_,i)=>+v.d[k][m][i]||0):Array(10).fill(0);return v};
+  const logItems=()=>{const v=J(LOGK,null);return v&&Array.isArray(v.items)?v.items.filter(x=>x&&Array.isArray(x.r)).map(x=>Object.assign({},x,{r:x.r.map((y,i)=>i===1?String(y):+y||0)})):[]};
   function record(deck,name,g,prev,next,ms,now){
     const wasNew=isNew(prev),y=wasNew||prev.q===0?0:prev.q===2?2:1,li=wasNew?0:prev.q===1?prev.i:-(prev.q===2?RS[0]:LS[prev.s||0]);
     const it={id:now.toString(36)+Math.random().toString(36).slice(2,5),r:[now,deck,g+1,y,next.m?-next.m:next.i,li,wasNew?250:prev.e,Math.round(ms),wasNew?1:0]};

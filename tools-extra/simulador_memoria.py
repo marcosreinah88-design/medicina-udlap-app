@@ -104,7 +104,7 @@ REPL = [
      "      registrar(c.id, sc, cur.scores.map((s, i) => s < 100 ? i : -1).filter(i => i >= 0)); topStat();\n"
      "      if (S.shift && S.shift.smart && sc < 85 && !S.shift.re[c.id]) { S.shift.re[c.id] = 1; S.shift.ids.splice(Math.min(S.shift.ids.length, S.shift.i + 4), 0, c.id); }\n"),
     ("${mem.best[c.id] != null ? `<div style=\"color:var(--mute);font-size:14px\">Tu mejor puntaje: ${mem.best[c.id]}</div>` : ''}",
-     "${mem.p[c.id] ? `<div style=\"color:var(--mute);font-size:14px\">Intentos: ${mem.p[c.id].n} · sin errores: ${mem.p[c.id].a} · mejor: ${mem.best[c.id]}${S.shift && S.shift.ids.indexOf(c.id, S.shift.i + 1) > -1 ? ' · volverá a salir en este turno' : ''}</div>` : ''}"),
+     "${mem.p[c.id] ? `<div style=\"color:var(--mute);font-size:14px\">Intentos: ${+mem.p[c.id].n||0} · sin errores: ${+mem.p[c.id].a||0} · mejor: ${+mem.best[c.id]||0}${S.shift && S.shift.ids.indexOf(c.id, S.shift.i + 1) > -1 ? ' · volverá a salir en este turno' : ''}</div>` : ''}"),
 ]
 
 

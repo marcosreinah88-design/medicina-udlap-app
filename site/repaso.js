@@ -177,7 +177,7 @@
   /* lo que ya hiciste hoy (cuenta para la meta) */
   function doneToday(){
     const D=(J("carrera-srs-dias",{})||{}).d||{},dk=window.SRS?SRS.dayKey(Date.now()):ymd(new Date());let t=0;
-    for(const m in D[dk]||{}){const r=D[dk][m]||[];t+=(r[0]||0)+(r[1]||0)+(r[2]||0)+(r[3]||0)}
+    for(const m in D[dk]||{}){const r=D[dk][m]||[];t+=(+r[0]||0)+(+r[1]||0)+(+r[2]||0)+(+r[3]||0)}
     const td=ymd(new Date()),z=new Date();z.setHours(0,0,0,0);const ms0=+z;let p=0,c=0;
     const qp=J("carrera-preguntas-prog",{})||{};(Array.isArray(qp.items)?qp.items:[]).forEach(x=>{if(x&&x.u===td)p++});
     const ex=J("examen-gastro-dxtx-mem-v1",{})||{};for(const id in ex.p||{})if((ex.p[id]&&ex.p[id].u||0)>=ms0)p++;

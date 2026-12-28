@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Farmacología Básica</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="../../fonts/g457e47a285.css">
@@ -741,11 +741,11 @@ function renderHome(){
    <p>Cada unidad tiene un <b>resumen</b> con lo clave de las diapositivas, <b>tarjetas</b> para memorizar y un <b>quiz</b> con retroalimentación. Las calculadoras de pKa, dosis y Naranjo están dentro de sus unidades. Marca cada unidad como estudiada para llevar tu avance (se guarda en este navegador).</p></div>
    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-go="${UNITS.find(u=>!studied[u.id])?.id||"repaso"}">${c? "Continuar":"Empezar"}</button><button class="btn" data-go="repaso">Repaso general</button></div></div>
    ${groups.map(g=>`<h3 style="font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px">${g}</h3>
-   <div class="home-grid">${UNITS.filter(u=>u.group===g).map(u=>`<button class="ucard" data-go="${u.id}"><span class="n"><span>Clase ${u.n}</span><span>${studied[u.id]?'<span class="pill g">estudiada</span>':(best[u.id]!=null?`quiz ${best[u.id]}%`:"")}</span></span><h3>${short(u.title)}</h3><p>${u.lead}</p></button>`).join("")}</div>`).join("")}`;
+   <div class="home-grid">${UNITS.filter(u=>u.group===g).map(u=>`<button class="ucard" data-go="${u.id}"><span class="n"><span>Clase ${u.n}</span><span>${studied[u.id]?'<span class="pill g">estudiada</span>':(best[u.id]!=null?`quiz ${+best[u.id]||0}%`:"")}</span></span><h3>${short(u.title)}</h3><p>${u.lead}</p></button>`).join("")}</div>`).join("")}`;
 }
 
 function renderUnit(u){
-  const bestTxt=best[u.id]!=null?`mejor quiz: ${best[u.id]}%`:"quiz sin intentar";
+  const bestTxt=best[u.id]!=null?`mejor quiz: ${+best[u.id]||0}%`:"quiz sin intentar";
   main.innerHTML=`<article class="label">
     <div class="label-top"><span>Clase ${u.n}</span><span>${u.group}</span><span class="sp"></span><span>${u.slidesLabel||u.slides+" diapositivas"}</span></div>
     <div class="label-body"><h2>${u.title}</h2><p class="lead">${u.lead}</p></div>

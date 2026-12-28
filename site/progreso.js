@@ -35,7 +35,7 @@
   function activity(){
     const A={},a=(d,k,n)=>{if(!d||!n)return;const x=A[d]||(A[d]={t:0,p:0,c:0,v:0,m:0});x[k]+=n};
     const D=(J("carrera-srs-dias",{})||{}).d||{};
-    for(const d in D)for(const m in D[d]){const r=D[d][m]||[];a(d,"t",(r[0]||0)+(r[1]||0)+(r[2]||0)+(r[3]||0))}
+    for(const d in D)for(const m in D[d]){const r=D[d][m]||[];a(d,"t",(+r[0]||0)+(+r[1]||0)+(+r[2]||0)+(+r[3]||0))}
     const sims=J("carrera-simulacros",{})||{};(Array.isArray(sims.items)?sims.items:[]).forEach(s=>s&&a(s.d,"p",+s.n||0));
     const dy=ms=>ms?ymd(new Date(ms)):"";
     const ex=J("examen-gastro-dxtx-mem-v1",{})||{};for(const id in ex.p||{})a(dy(ex.p[id]&&ex.p[id].u),"p",1);
@@ -58,9 +58,9 @@
   }
   function cards(){
     const S=J("carrera-srs-dias",{})||{},D=S.d||{},N=S.n||{},t=today();let hoy=0,w=0,m=0,all=0,ms=0;const by={},last=[];
-    for(const d in D){const age=diffD(d,t);for(const k in D[d]){const r=D[d][k]||[],n=(r[0]||0)+(r[1]||0)+(r[2]||0)+(r[3]||0);all+=n;ms+=r[4]||0;
+    for(const d in D){const age=diffD(d,t);for(const k in D[d]){const r=D[d][k]||[],n=(+r[0]||0)+(+r[1]||0)+(+r[2]||0)+(+r[3]||0);all+=n;ms+=+r[4]||0;
       if(age===0)hoy+=n;if(age>=0&&age<7)w+=n;if(age>=0&&age<30){m+=n;const nm=N[k]||k.replace(/^anking-/,"AnKing · ");by[nm]=(by[nm]||0)+n}}}
-    for(let i=13;i>=0;i--){const d=addD(t,-i);let n=0;for(const k in D[d]||{}){const r=D[d][k]||[];n+=(r[0]||0)+(r[1]||0)+(r[2]||0)+(r[3]||0)}last.push([d,n])}
+    for(let i=13;i>=0;i--){const d=addD(t,-i);let n=0;for(const k in D[d]||{}){const r=D[d][k]||[];n+=(+r[0]||0)+(+r[1]||0)+(+r[2]||0)+(+r[3]||0)}last.push([d,n])}
     return {hoy,w,m,all,mins:Math.round(ms/6e4),by:Object.entries(by).sort((a,b)=>b[1]-a[1]),last};
   }
   /* subtemas vistos por guía (páginas de G) */
@@ -81,7 +81,7 @@
     const out={};
     const sims=J("carrera-simulacros",{})||{};let n=0,ok=0;(Array.isArray(sims.items)?sims.items:[]).forEach(s=>{if(s){n+=+s.n||0;ok+=+s.ok||0}});out.es={n,ok};
     const ex=J("examen-gastro-dxtx-mem-v1",{})||{};let en=0,eo=0,ef=0;for(const id in ex.p||{}){const r=ex.p[id];if(!r||(r.u||0)<(ex.z||0))continue;en++;if(r.l===1)eo++;else if(r.l===0)ef++}out.egx={n:en,ok:eo,f:ef};
-    const cc=J("carrera-casos",{})||{};let ci=0,ca=0,cr=0,cf=0;for(const g in cc)for(const id in cc[g]||{}){const x=cc[g][id];if(!Array.isArray(x))continue;cr++;ca+=x[0]||0;ci+=x[1]||0;if(x[1]&&!x[2])cf++}out.cc={n:ci,ok:ca,res:cr,f:cf};
+    const cc=J("carrera-casos",{})||{};let ci=0,ca=0,cr=0,cf=0;for(const g in cc)for(const id in cc[g]||{}){const x=cc[g][id];if(!Array.isArray(x))continue;cr++;ca+=+x[0]||0;ci+=+x[1]||0;if(x[1]&&!x[2])cf++}out.cc={n:ci,ok:ca,res:cr,f:cf};
     const sm=J("sim-gastro-final-v1",{})||{};let sd=0,sf=0,sn=0;for(const id in sm.p||{}){const r=sm.p[id];if(!r||(r.u||0)<(sm.z||0)||r.l==null)continue;sn++;if(r.l>=85)sd++;else sf++}out.sim={n:sn,dom:sd,f:sf};
     return out;
   }
@@ -91,11 +91,11 @@
   async function weak(){
     const W=[],add=(o)=>{if(o.n>=3&&pct(o.ok,o.n)<75)W.push(o)};
     if(window.Estudio&&Estudio.preguntas){try{const l=await Estudio.preguntas(),by=new Map();
-      for(const q of l){const k=q.mat+"|"+q.t,x=by.get(k)||{src:"Preguntas de Estudio",mat:q.mat,t:q.t,gid:q.gid,ok:0,n:0,f:0};x.ok+=q.ok;x.n+=q.ok+q.ko;if(q.last===0)x.f++;by.set(k,x)}
+      for(const q of l){const k=q.mat+"|"+q.t,x=by.get(k)||{src:"Preguntas de Estudio",mat:q.mat,t:q.t,gid:q.gid,ok:0,n:0,f:0};x.ok+=+q.ok||0;x.n+=(+q.ok||0)+(+q.ko||0);if(q.last===0)x.f++;by.set(k,x)}
       by.forEach(x=>add(Object.assign(x,{k:"es"})))}catch(e){}}
     const cc=J("carrera-casos",{})||{};
     for(const g of Object.keys(cc)){const d=await ccJ(g);if(!d||!Array.isArray(d.c))continue;const t=new Map(d.c.map(c=>[c.id,c.t])),by=new Map();
-      for(const id in cc[g]){const x=cc[g][id];if(!Array.isArray(x)||!t.has(id))continue;const k=t.get(id),o=by.get(k)||{k:"cc",src:"Casos clínicos",g,mat:d.n||g,t:k,ok:0,n:0,f:0};o.ok+=x[0]||0;o.n+=x[1]||0;if(x[1]&&!x[2])o.f++;by.set(k,o)}
+      for(const id in cc[g]){const x=cc[g][id];if(!Array.isArray(x)||!t.has(id))continue;const k=t.get(id),o=by.get(k)||{k:"cc",src:"Casos clínicos",g,mat:d.n||g,t:k,ok:0,n:0,f:0};o.ok+=+x[0]||0;o.n+=+x[1]||0;if(x[1]&&!x[2])o.f++;by.set(k,o)}
       by.forEach(add)}
     const sm=J("sim-gastro-final-v1",{})||{};
     if(Object.keys(sm.p||{}).length){const d=await simJ();if(Array.isArray(d)){const t=new Map(d.map(c=>[c.id,c.tema])),by=new Map();

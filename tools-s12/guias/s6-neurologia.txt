@@ -1,0 +1,830 @@
+@id neurologia
+@sem 6
+@orden 7
+@plegado si
+@title Neurología
+@materia Neurología
+@codigo NEU
+@color #3b4a9e
+@icon fisio
+@sub Localizar la lesión: vía visual, lenguaje, tallo y médula · Cefalea · Evento vascular cerebral · Epilepsia · Conciencia y coma · Demencias · Parkinson · Esclerosis múltiple, NMO y MOGAD · Meningitis, encefalitis y neurocisticercosis · Guillain-Barré y neuropatía diabética
+@desc Guía de Neurología armada con los temas de tus exámenes: semiología y localización, migraña y cefalea en racimos, EVC isquémico y hemorrágico, epilepsia y estado epiléptico, coma y herniación, Alzheimer y otras demencias, Parkinson, enfermedades desmielinizantes, neuroinfecciones y neuropatías. Con calculadora de Glasgow, dosis de trombólisis, tarjetas y preguntas tipo examen.
+@nota No sale de tus apuntes de clase: se armó con los **temas de tus exámenes de Neurología** y con guías públicas, así que **todo cuenta como complemento (†)**. «En tu examen» marca lo que ya te preguntaron. Si la respuesta de tu banco no coincide con las guías actuales, dice las dos. Fuentes: AHA/ASA 2026 (EVC isquémico), 2022 (hemorragia intracerebral) y 2023 (subaracnoidea); ICHD-3; AAN/AHS 2026 (migraña); ILAE 2017 y 2025; Alzheimer's Association 2024; MDS 2015; McDonald 2017 y 2024; IPND 2015 (NMO); MOGAD 2023; IDSA 2004 y 2017; EAN/PNS 2023.
+@kw neurologia semiologia glasgow piramidal parietal gerstmann weber wallenberg tercer par hemianopsia quiasma afasia broca wernicke medula brown-sequard romberg migraña aura preventivo triptan racimos cefalea tensional evc ictus nihss alteplasa tenecteplasa trombolisis trombectomia penumbra hemorragia intracerebral subaracnoidea aneurisma nimodipino epilepsia crisis focal ausencias valproato fenitoina levetiracetam estado epileptico estupor coma locked-in cautiverio descerebracion herniacion monoxido de carbono muerte encefalica demencia alzheimer amiloide tau atn donepezilo memantina vascular lewy fazekas parkinson levodopa sustancia nigra esclerosis multiple neuromielitis acuaporina mogad meningitis lcr encefalitis herpes aciclovir neurocisticercosis albendazol guillain-barre campylobacter neuropatia diabetica pregabalina
+
+# Parcial: Explorar y localizar :: Antes de pensar en la enfermedad hay que decir dónde está la lesión, y saber qué tan despierto está el paciente.
+# Semiología neurológica y localización
+> En neurología primero se pregunta **¿dónde?** y después **¿qué?**. El lado, el nivel (corteza, tallo, médula, nervio) y la velocidad de inicio casi siempre dan el diagnóstico.
+## Motoneurona superior e inferior
+> La vía piramidal sale de la corteza motora, baja por la cápsula interna, se cruza en las pirámides del bulbo y termina en el asta anterior de la médula.
+- Lesión **por arriba de la decusación** (corteza, cápsula, tallo): déficit **contralateral**. Lesión en la **médula**: déficit del **mismo lado**.
+- En la fase aguda, la lesión de motoneurona superior puede dar **flacidez y arreflexia**; la espasticidad aparece en días o semanas.
+| Dato ¦ Motoneurona superior (piramidal) ¦ Motoneurona inferior
+| Fuerza ¦ Paresia o plejia de un hemicuerpo o de un grupo de músculos ¦ Paresia segmentaria o distal
+| Tono ¦ **Espasticidad** (navaja de muelle) ¦ Flacidez
+| Reflejos ¦ **Hiperreflexia**, clonus ¦ Hiporreflexia o arreflexia
+| Plantar ¦ **Babinski** (extensora) ¦ Flexora o ausente
+| Músculo ¦ Atrofia leve y tardía, por desuso ¦ **Atrofia temprana y fasciculaciones**
+! **En tu examen:** el síndrome piramidal es paresia o plejia contralateral, espasticidad, hiperreflexia y respuesta plantar extensora.
++ Si la paresia afecta igual cara, brazo y pierna, sin datos corticales, piensa en la **cápsula interna** (infarto lacunar motor puro).
+## Lóbulos cerebrales y síndrome parietal
+> Cada lóbulo tiene una firma. El parietal integra la sensibilidad y el espacio.
+| Lóbulo ¦ Qué se pierde
+| Frontal ¦ Fuerza contralateral, conducta y planeación, iniciativa; Broca (dominante); la mirada se desvía **hacia la lesión**
+| Parietal dominante ¦ **Síndrome de Gerstmann**: agrafia, acalculia, agnosia digital y confusión derecha-izquierda
+| Parietal no dominante ¦ **Negligencia** del lado contrario, anosognosia, apraxia del vestir
+| Temporal ¦ Memoria, comprensión del lenguaje (Wernicke, dominante), cuadrantanopsia superior
+| Occipital ¦ Hemianopsia homónima con respeto macular, agnosia visual
+~ Agnosia táctil (astereognosia) :: No reconocer un objeto con el tacto aunque la sensibilidad básica esté conservada.
+~ Negligencia :: El paciente ignora la mitad del espacio contraria a la lesión, casi siempre la izquierda.
+! **En tu examen:** el síndrome parietal junta hemianestesia contralateral, agnosia táctil, agrafia, acalculia y agnosia digital.
+& ADAI :: Gerstmann: Agrafia, agnosia Digital, Acalculia e Izquierda confundida con derecha
+## Lenguaje: las afasias
+> Tres preguntas bastan: ¿habla fluido?, ¿comprende?, ¿repite?
+| Afasia ¦ Fluida ¦ Comprende ¦ Repite ¦ Lesión
+| **Broca** (motora) ¦ No ¦ **Sí** ¦ No ¦ Giro frontal inferior dominante
+| **Wernicke** (sensitiva) ¦ **Sí** ¦ No ¦ No ¦ Giro temporal superior posterior dominante
+| Conducción ¦ Sí ¦ Sí ¦ **No** ¦ Fascículo arqueado
+| Global ¦ No ¦ No ¦ No ¦ Territorio completo de la cerebral media
+| Transcortical motora ¦ No ¦ Sí ¦ **Sí** ¦ Zona limítrofe anterior
+| Transcortical sensitiva ¦ Sí ¦ No ¦ **Sí** ¦ Zona limítrofe posterior
+- La **nominación** falla en casi todas, así que no sirve para distinguirlas.
+- **Disartria no es afasia:** en la disartria se articula mal, pero el lenguaje (escribir, comprender) está intacto.
+! **En tu examen:** no comprende, no repite y no nomina = **Wernicke**. No emite, no nomina y no repite, pero comprende = **Broca**.
+## Vía visual
+> El defecto del campo dice en qué punto de la vía está la lesión.
+^ via-visual.svg :: Vía visual vista desde arriba. Cada número es un sitio de lesión: toca para ver qué campo se pierde. :: Esquema propio
+^^ 63,25 :: Nervio óptico: ceguera de un solo ojo
+^^ 50,38.5 :: Quiasma: hemianopsia heterónima bitemporal
+^^ 59,47 :: Cintilla óptica: hemianopsia homónima contralateral
+^^ 78,68 :: Asa de Meyer (temporal): cuadrantanopsia homónima superior contralateral
+^^ 56,88 :: Corteza occipital: hemianopsia homónima contralateral con respeto macular
+| Lesión ¦ Campo que se pierde ¦ Causa típica
+| Nervio óptico ¦ Amaurosis de un ojo ¦ Neuritis óptica, arteritis, glaucoma
+| **Quiasma** ¦ **Hemianopsia bitemporal** ¦ **Adenoma hipofisario**, craneofaringioma
+| Cintilla óptica ¦ Hemianopsia homónima contralateral ¦ Infarto, tumor
+| Asa de Meyer (temporal) ¦ Cuadrantanopsia **superior** contralateral ¦ Tumor o cirugía temporal
+| Radiación parietal ¦ Cuadrantanopsia **inferior** contralateral ¦ Infarto parietal
+| Occipital ¦ Homónima con respeto macular ¦ Infarto de la cerebral posterior
+! **En tu examen:** la pregunta dice «hemianopsia homónima bitemporal» y la respuesta es el **quiasma**. El nombre correcto es hemianopsia **heterónima** bitemporal: homónima significa que se pierde el mismo lado en los dos ojos.
+## Pares craneales: el III par
+> Dos componentes: las fibras motoras van por dentro y las parasimpáticas de la pupila por fuera.
+- **Lesión completa del III par:** **ptosis**, **midriasis**, ojo «abajo y afuera», sin aducción, supraversión ni infraversión, del **mismo lado**.
+- Conservan función el **recto lateral (VI)** y el **oblicuo superior (IV)**.
+= ¿Pupila afectada o no? :: Parálisis del III par → **Pupila dilatada**: algo comprime (aneurisma de la comunicante posterior, herniación del uncus) → Angio-TC urgente
+- **Con la pupila respetada** la causa suele ser microvascular (diabetes, hipertensión), aunque no descarta del todo un aneurisma.
+| Par ¦ Si se lesiona
+| IV ¦ Diplopía vertical al bajar escaleras o leer; inclina la cabeza al lado sano
+| VI ¦ No abduce; puede ser un **falso localizador** por hipertensión intracraneal
+| VII periférico ¦ Media cara completa, incluida la **frente**
+| VII central ¦ Solo la mitad **inferior** de la cara contralateral
+| XII ¦ La lengua se desvía **hacia el lado de la lesión**
+## Síndromes alternos del tallo
+> La regla: **par craneal del mismo lado + vía larga del lado contrario**.
+| Síndrome ¦ Sitio ¦ Del mismo lado ¦ Del lado contrario
+| **Weber** ¦ Mesencéfalo ventral ¦ **III par** ¦ **Hemiparesia**
+| Benedikt ¦ Mesencéfalo, núcleo rojo ¦ III par ¦ Temblor, movimientos involuntarios
+| Millard-Gubler ¦ Puente ventral ¦ VI y VII ¦ Hemiparesia
+| **Wallenberg** ¦ Bulbo lateral (vertebral o PICA) ¦ Dolor y temperatura de la cara, Horner, ataxia, disfagia ¦ Dolor y temperatura del cuerpo
+| Bulbar medial ¦ Arteria espinal anterior ¦ XII ¦ Hemiparesia y propiocepción
+! **En tu examen (dos veces):** III par ipsilateral + síndrome piramidal contralateral = **Weber**.
+& Mesencéfalo 3-4 · Puente 5-8 · Bulbo 9-12 :: Los pares que salen de cada nivel te dicen la altura de la lesión
+## Síndromes medulares
+> Tres vías explican casi todo: cordones posteriores (vibración y posición, no se cruzan en la médula), espinotalámico (dolor y temperatura, se cruza al entrar) y corticoespinal lateral (fuerza).
+^ sindromes-medulares.svg :: Corte de la médula: en color, la zona dañada en cada síndrome. :: Esquema propio
+| Síndrome ¦ Qué se pierde ¦ Causa típica
+| **Posterior** ¦ **Vibración y propiocepción**, ataxia sensitiva, **Romberg positivo** ¦ Tabes dorsal, déficit de B12 (combinada con la vía piramidal)
+| Anterior ¦ Fuerza, dolor y temperatura; **respeta** los cordones posteriores ¦ Infarto de la espinal anterior
+| Central ¦ Dolor y temperatura «en capa»; brazos peor que piernas ¦ Siringomielia, hiperextensión cervical
+| Hemisección (Brown-Séquard) ¦ Fuerza y propiocepción del **mismo** lado; dolor y temperatura del **contrario** ¦ Trauma penetrante
+| Cono medular ¦ Esfínteres temprano, anestesia en silla de montar, simétrico ¦ Compresión, MOGAD
+| Cauda equina ¦ Dolor radicular, asimétrico, arreflexia; esfínteres más tarde ¦ Hernia discal grande
+! **En tu examen (dos veces):** síndrome medular posterior = alteración de la vibración y la propiocepción con **Romberg presente**.
++ Romberg positivo = el paciente se cae **al cerrar los ojos**: falla la propiocepción. Si ya se tambalea con los ojos abiertos, piensa en el **cerebelo**.
++ Nivel sensitivo + paraparesia + retención urinaria = **urgencia medular**: resonancia hoy, no mañana.
+? Datos del síndrome piramidal :: Paresia o plejia, espasticidad, hiperreflexia y Babinski.
+? Datos de motoneurona inferior :: Flacidez, arreflexia, atrofia temprana y fasciculaciones.
+? Síndrome de Gerstmann :: Agrafia, acalculia, agnosia digital y confusión derecha-izquierda. Parietal dominante.
+? Afasia fluida que no comprende ni repite :: Wernicke.
+? Afasia no fluida que comprende y no repite :: Broca.
+? Afasia fluida que comprende pero no repite :: De conducción (fascículo arqueado).
+? Lesión del quiasma óptico :: Hemianopsia heterónima bitemporal; causa típica: adenoma hipofisario.
+? Asa de Meyer lesionada :: Cuadrantanopsia homónima superior contralateral.
+? III par completo :: Ptosis, midriasis y ojo abajo y afuera del mismo lado.
+? III par con pupila dilatada y dolor :: Aneurisma de la comunicante posterior hasta demostrar lo contrario.
+? Síndrome de Weber :: III par ipsilateral + hemiparesia contralateral (mesencéfalo ventral).
+? Síndrome de Wallenberg :: Bulbo lateral: hipoestesia facial ipsilateral y corporal contralateral, Horner, ataxia y disfagia.
+? Síndrome medular posterior :: Pérdida de vibración y propiocepción con Romberg positivo.
+? Brown-Séquard :: Fuerza y propiocepción ipsilaterales; dolor y temperatura contralaterales.
+? Parálisis facial que respeta la frente :: Central, contralateral a la lesión.
+Q Hombre de 48 años con pérdida de la visión lateral en ambos ojos, cefalea y disminución de la libido. ¿Dónde está la lesión? :: *Quiasma óptico :: Nervio óptico derecho :: Cintilla óptica izquierda :: Corteza occipital || La hemianopsia bitemporal localiza en el quiasma; con hipogonadismo, la causa probable es un adenoma hipofisario.
+Q Mujer con ptosis y midriasis derechas y hemiparesia izquierda de inicio súbito. ¿Qué arteria o zona está afectada? :: *Mesencéfalo ventral derecho :: Cápsula interna derecha :: Bulbo lateral derecho :: Puente izquierdo || Par craneal de un lado y vía larga del otro = tallo. El III par sale del mesencéfalo: síndrome de Weber.
+Q Paciente que habla con fluidez pero con palabras sin sentido, no obedece órdenes y no repite. ¿Qué afasia tiene? :: *Wernicke :: Broca :: De conducción :: Transcortical motora || Fluida, sin comprensión ni repetición: temporal superior posterior dominante.
+Q Hombre con marcha inestable que empeora en la oscuridad y Romberg positivo; fuerza, dolor y temperatura conservados. ¿Qué cordón está dañado? :: *Posterior :: Anterolateral :: Lateral (corticoespinal) :: Asta anterior || Sin la vista ya no compensa la falta de propiocepción. Hay que pedir B12 y serología para sífilis.
+Q Tras una herida por arma blanca en T6, un paciente no mueve la pierna derecha y no siente dolor en la izquierda. ¿Qué síndrome es? :: *Hemisección medular derecha :: Hemisección medular izquierda :: Síndrome medular central :: Cauda equina || La vía motora ya se cruzó en el bulbo (déficit del mismo lado); la del dolor se cruza al entrar a la médula (déficit contrario).
+Q ¿Cuál de estos datos apunta a motoneurona inferior? :: *Fasciculaciones :: Clonus :: Signo de Babinski :: Espasticidad || Las fasciculaciones y la atrofia temprana son de la motoneurona inferior; lo demás es piramidal.
+
+# Conciencia y coma
+> La conciencia necesita dos cosas: **estar despierto** (sistema reticular activador del tallo y tálamo) y **darse cuenta** (corteza de ambos hemisferios). Para que haya coma tiene que fallar el tallo o fallar los dos hemisferios.
+## Niveles de alerta
+> Se describe qué estímulo hizo falta y qué respondió, no solo la palabra.
+| Nivel ¦ Cómo se ve
+| Alerta ¦ Despierto, responde bien
+| Somnolencia ¦ Despierta con la voz y se vuelve a dormir
+| Obnubilación ¦ Lento, confuso, responde poco
+| **Estupor** ¦ Despierta **solo con estímulos intensos** y vuelve a su estado al cesar; respuestas mínimas
+| **Coma** ¦ No despierta con ningún estímulo; ojos cerrados
+~ Delirium :: Trastorno agudo y fluctuante de la **atención** con causa médica. No es demencia ni psicosis.
+! **En tu examen (dos veces):** despierta solo ante estímulos intensos y vuelve a su estado previo = **estupor**.
+## Escala de coma de Glasgow
+> Mide tres cosas: ocular, verbal y motora. Va de **3 a 15**.
+| Puntos ¦ Ocular (O) ¦ Verbal (V) ¦ Motora (M)
+| 6 ¦ ¦ ¦ Obedece órdenes
+| 5 ¦ ¦ Orientado ¦ Localiza
+| 4 ¦ Espontánea ¦ Confuso ¦ Retira (flexión normal)
+| 3 ¦ A la voz ¦ Palabras inapropiadas ¦ **Decorticación** (flexión anormal)
+| 2 ¦ A la presión ¦ Sonidos ¦ **Descerebración** (extensión)
+| 1 ¦ Ninguna ¦ Ninguna ¦ Ninguna
+% 13-15 :: Traumatismo craneal leve
+% 9-12 :: Moderado
+% ≤8 :: Grave: valorar proteger la vía aérea
+! **En tu examen (dos veces):** Glasgow evalúa respuesta **verbal, motora y ocular**. Las pupilas y los reflejos del tallo no entran en la escala clásica.
+- Si algo no se puede medir (intubado, párpados hinchados) se anota **NE** (no evaluable), no 1.
+- Siempre se reporta desglosado (O3 V4 M5), porque el mismo total puede venir de pacientes muy distintos.
+## Exploración del paciente en coma
+> Cuatro datos localizan el nivel: **pupilas, movimientos oculares, postura y respiración**.
+^ niveles-tallo.svg :: El deterioro baja por el tallo: en cada nivel cambian las pupilas, la postura y la respiración. :: Esquema propio
+| Nivel ¦ Pupilas ¦ Postura ¦ Respiración
+| Hemisferios y diencéfalo ¦ Pequeñas y reactivas ¦ **Decorticación** ¦ **Cheyne-Stokes**
+| Mesencéfalo ¦ Medias o midriáticas, fijas ¦ **Descerebración** ¦ Hiperventilación neurógena central
+| Puente ¦ **Puntiformes**, reactivas con lupa ¦ Descerebración o flacidez ¦ Apnéustica
+| Bulbo ¦ Sin respuesta si el daño ya subió ¦ Flacidez ¦ **Atáxica (Biot)**, apnea
+~ Reflejo oculocefálico (ojos de muñeca) :: Al girar la cabeza, los ojos se van al lado contrario. Si está presente, el tallo funciona. Nunca hacerlo con sospecha de lesión cervical.
+~ Reflejo oculovestibular :: Agua fría en el oído: con tallo íntegro, los ojos se desvían hacia el oído irrigado.
+! **En tu examen:** la **descerebración** corresponde a mesencéfalo o protuberancia superior; la respiración **atáxica** localiza en el **bulbo**.
+! Coma con **pupilas reactivas y simétricas** y sin focalidad = causa **metabólica o tóxica** hasta demostrar lo contrario. En tu caso del garaje cerrado (monóxido de carbono) las pupilas y el oculocefálico estaban conservados.
+## Causas y primeros pasos
+> Mientras se busca la causa, se protege el cerebro.
+= Abordaje del coma :: **ABC** y columna cervical → **Glucosa capilar** → Tiamina antes o junto con la glucosa si hay desnutrición o alcoholismo → Naloxona si hay miosis y bradipnea → Laboratorios, gasometría, tóxicos → **TC de cráneo** → Punción lumbar o EEG según sospecha
+| Grupo ¦ Ejemplos ¦ Pista
+| Estructural supratentorial ¦ Hematoma, infarto maligno, tumor ¦ Focalidad, anisocoria
+| Estructural infratentorial ¦ Hemorragia de puente, trombosis basilar ¦ Pares craneales alterados desde el inicio
+| Metabólica o tóxica ¦ Hipoglucemia, hiponatremia, uremia, hepática, opioides, CO ¦ Pupilas reactivas, simétrico, mioclonías, asterixis
+| Difusa ¦ Meningitis, HSA, estado epiléptico no convulsivo ¦ Rigidez de nuca, fiebre, fluctuación
++ **Intoxicación por CO:** cefalea y náusea en varias personas de la misma casa, calentador o motor encendido. El **oxímetro de pulso sale normal** porque confunde la carboxihemoglobina con oxihemoglobina: pide **cooximetría**. Tratamiento: **oxígeno al 100 %** de inmediato; cámara hiperbárica si hubo pérdida de conciencia, COHb muy alta (>25 %), isquemia o embarazo.
+## Hipertensión intracraneal y herniación
+> El cráneo no se expande: si crece un volumen, otro tiene que salir (Monro-Kellie).
+- **Tríada de Cushing:** hipertensión, bradicardia y respiración irregular. Es tardía y anuncia herniación.
+| Herniación ¦ Qué comprime ¦ Signo
+| Subfalcina ¦ Arteria cerebral anterior ¦ Debilidad de la pierna contralateral
+| **Uncal** ¦ **III par**, cerebral posterior, pedúnculo ¦ **Midriasis ipsilateral**, luego hemiparesia
+| Central ¦ Diencéfalo y luego tallo ¦ Miosis, Cheyne-Stokes y descenso por niveles
+| Amigdalina ¦ Bulbo ¦ Apnea, paro
+= Manejo inicial :: Cabecera a 30° y cuello recto → Sedación, analgesia y normocapnia → **Manitol 0.25-1 g/kg** o **solución salina hipertónica** → Hiperventilación breve solo como puente → Tratar la causa (drenaje, cirugía)
+! El manitol puede causar hipovolemia y daño renal: con hipotensión se prefiere la salina hipertónica.
+## Estados parecidos al coma
+> Se distinguen por dos preguntas: ¿abre los ojos? y ¿hay señal de que se da cuenta?
+| Estado ¦ Despierto ¦ Se da cuenta ¦ Dato clave
+| Coma ¦ No ¦ No ¦ Ojos siempre cerrados
+| Vigilia sin respuesta (estado vegetativo) ¦ Sí ¦ No ¦ Ciclos de sueño y vigilia, solo reflejos
+| **Mínima conciencia** ¦ Sí ¦ **A ratos** ¦ Sigue con la mirada, obedece o reacciona de forma inconstante
+| **Cautiverio (locked-in)** ¦ Sí ¦ **Sí, completa** ¦ Tetraplejia y anartria; mueve los ojos en **vertical** y parpadea
+| Muerte encefálica ¦ No ¦ No ¦ Sin reflejos del tallo y con prueba de apnea positiva
+! **En tu examen (falso):** el cautiverio **no** es por lesión bulbomedular; es de la **parte ventral del puente**, casi siempre por trombosis de la arteria **basilar**.
+! **En tu examen (verdadero):** en la mínima conciencia hay momentos de reacción a estímulos externos o emotivos.
+- **Muerte encefálica:** antes de declararla hay que descartar hipotermia, sedantes, choque y trastornos metabólicos graves. La apnea se confirma cuando la PaCO₂ sube a **≥60 mmHg** sin esfuerzo respiratorio.
+? Estupor :: Despierta solo con estímulos intensos y vuelve a su estado al cesar.
+? Qué evalúa la escala de Glasgow :: Respuesta ocular (1-4), verbal (1-5) y motora (1-6). Total de 3 a 15.
+? M3 y M2 en Glasgow :: M3 = decorticación (flexión anormal); M2 = descerebración (extensión).
+? Descerebración: nivel de la lesión :: Mesencéfalo o protuberancia superior.
+? Respiración atáxica (Biot) :: Bulbo raquídeo.
+? Pupilas puntiformes: dos causas :: Lesión del puente u opioides.
+? Coma con pupilas reactivas y sin focalidad :: Causa metabólica o tóxica.
+? Síndrome de cautiverio :: Lesión ventral del puente (basilar): consciente, tetrapléjico, mueve los ojos en vertical.
+? Mínima conciencia vs vigilia sin respuesta :: En la mínima conciencia hay señales inconstantes de que se da cuenta; en la otra solo hay reflejos.
+? Tríada de Cushing :: Hipertensión, bradicardia y respiración irregular.
+? Primer signo de la herniación uncal :: Midriasis del mismo lado.
+? Por qué el oxímetro engaña en la intoxicación por CO :: Lee la carboxihemoglobina como oxihemoglobina; se necesita cooximetría.
+Q Paciente que abre los ojos a la voz, dice palabras inapropiadas y localiza el dolor. ¿Cuál es su Glasgow? :: *11 :: 9 :: 10 :: 12 || O3 + V3 + M5 = 11.
+Q Mujer de 70 años con trombosis basilar: no mueve extremidades ni habla, pero parpadea para contestar sí o no. ¿Qué tiene? :: *Síndrome de cautiverio :: Mínima conciencia :: Vigilia sin respuesta :: Coma || La lesión del puente ventral corta la vía motora, pero la conciencia queda intacta.
+Q Tras un traumatismo, un paciente pasa de Glasgow 14 a 8 y su pupila izquierda se dilata. ¿Qué está ocurriendo? :: *Herniación uncal izquierda :: Herniación amigdalina :: Intoxicación por opioides :: Lesión del puente || El uncus comprime el III par del mismo lado. Es urgencia quirúrgica.
+Q Una familia llega con cefalea y náusea; el calentador está dentro de la casa. La saturación por oxímetro es de 98 %. ¿Qué sigue? :: *Oxígeno al 100 % y cooximetría :: Dar de alta por saturación normal :: Punción lumbar :: Tomografía y observación || El oxímetro no distingue la carboxihemoglobina. No se espera el resultado para dar oxígeno.
+Q En un paciente en coma, ¿qué dato orienta más a una causa metabólica? :: *Pupilas reactivas y simétricas con asterixis :: Anisocoria :: Desviación de la mirada y hemiparesia :: Oculocefálico asimétrico || Las pupilas resisten a casi todas las causas metabólicas; la asimetría habla de lesión estructural.
+
+# Parcial: Dolor, vasos y crisis :: Lo que más se ve en urgencias: cefaleas, evento vascular cerebral y crisis epilépticas.
+# Cefalea
+> La mayoría son primarias (migraña, tensional, racimos). El trabajo es encontrar a la minoría que esconde algo grave.
+## Qué duele y cuándo preocuparse
+> El **parénquima cerebral no duele**. Duele lo que lo rodea.
+- **Sí duelen:** meninges (duramadre), arterias de la base y meníngeas, senos venosos, pares craneales sensitivos, y fuera del cráneo piel, músculos y periostio.
+! **En tu examen:** de las estructuras intracraneales, la que **no** es sensible al dolor es el **parénquima cerebral**.
+| Bandera roja ¦ En qué pensar
+| **La peor de su vida, máxima en segundos** (en trueno) ¦ Hemorragia subaracnoidea
+| Fiebre, rigidez de nuca ¦ Meningitis
+| **>50 años**, claudicación mandibular, pérdida visual ¦ **Arteritis de células gigantes**: esteroide sin esperar la biopsia
+| Papiledema, empeora acostado o con Valsalva ¦ Hipertensión intracraneal
+| Focalidad, crisis, cambio de conducta ¦ Tumor, absceso, hematoma
+| Embarazo o puerperio ¦ Trombosis venosa cerebral, preeclampsia
+| Cáncer o inmunosupresión ¦ Metástasis, toxoplasmosis, criptococo
++ Mujer joven con obesidad, papiledema y TC normal: **hipertensión intracraneal idiopática**. Se confirma con presión de apertura alta y se trata con baja de peso y **acetazolamida**; el riesgo es perder la vista.
+## Migraña: diagnóstico y fases
+> Trastorno neurovascular: la aura es una **depresión cortical propagada** y el dolor viene del sistema trigeminovascular, con liberación de **CGRP**.
+- **Sin aura (ICHD-3):** al menos **5 ataques** de **4 a 72 horas**, con 2 de 4 (unilateral, pulsátil, moderada a severa, empeora con la actividad) y 1 de 2 (náusea o vómito; fotofobia y fonofobia).
+- **Aura:** síntomas visuales, sensitivos o del lenguaje, **reversibles**, que avanzan poco a poco y duran de **5 a 60 minutos** cada uno.
+= Las cuatro fases :: **Pródromo** (bostezos, antojos, irritabilidad; horas a días antes) → **Aura** (<60 min) → **Dolor** pulsátil hemicráneo, moderado a severo → **Resolución o pósdromo** (cansancio)
+% ≥15 días al mes :: Migraña crónica: más de 3 meses y con rasgos de migraña en al menos 8 días
+! **En tu examen (dos veces):** pródromo, aura de menos de 60 minutos, dolor pulsátil hemicráneo moderado a severo y resolución.
++ La aura es **gradual y positiva** (luces, hormigueo que camina). El ataque isquémico transitorio es **súbito y negativo** (deja de ver, deja de mover).
+## Complicaciones de la migraña
+> Son cuatro en la ICHD-3.
+- **Estado migrañoso:** ataque que dura **más de 72 horas** y es incapacitante.
+- **Aura persistente sin infarto:** una semana o más, con imagen normal.
+- **Infarto migrañoso:** aura que no se quita y un infarto visible en la zona correspondiente.
+- **Crisis epiléptica desencadenada por aura migrañosa.**
+! **En tu examen (dos veces):** la **migraña hemipléjica no es una complicación**; es un **subtipo** de migraña con aura, a veces familiar.
+## Tratamiento agudo y preventivo
+> El agudo corta el ataque; el preventivo baja la frecuencia.
+| Ataque ¦ Fármaco ¦ Cuidado
+| Leve a moderado ¦ AINE o paracetamol + antiemético ¦ Úlcera, riñón
+| Moderado a severo ¦ **Triptán**, temprano, en la fase de dolor ¦ **Contraindicado** en cardiopatía isquémica, EVC, hipertensión no controlada
+| No tolera o no responde al triptán ¦ Gepante (rimegepant, ubrogepant), lasmiditán ¦ Lasmiditán: no manejar en 8 h
+- **Prevención:** ofrecerla con ataques frecuentes o incapacitantes, o con abuso de analgésicos. Se juzga a las **8-12 semanas**.
+| Grupo ¦ Ejemplos ¦ Piensa en él si… ¦ Evítalo si…
+| Betabloqueador ¦ **Propranolol**, metoprolol ¦ Hipertensión, ansiedad ¦ Asma, bradicardia
+| Antiepiléptico ¦ **Topiramato**, valproato ¦ Obesidad (topiramato) ¦ **Embarazo posible**; litiasis (topiramato)
+| Antidepresivo ¦ Amitriptilina, venlafaxina ¦ Insomnio, fibromialgia, tensional ¦ Adulto mayor (anticolinérgico)
+| Contra CGRP ¦ Erenumab, fremanezumab, galcanezumab, eptinezumab, atogepant ¦ Falla de otros o abuso de analgésicos ¦ Embarazo; costo
+| Otros ¦ Candesartán, flunarizina, toxina botulínica (solo **crónica**) ¦ Según comorbilidad ¦ Flunarizina: Parkinson, depresión
+! **En tu examen:** en el parcial 1 la clave es **atenolol** como preventivo de primera línea. Los betabloqueadores con mejor evidencia son **propranolol y metoprolol**; el atenolol se considera opción con menos evidencia. Si en las opciones aparece propranolol, es ese.
+! **En tu examen:** el que **no** previene la migraña es la **fenitoína**.
+- La Sociedad Americana de Cefalea (2024) ya acepta los anti-CGRP como primera línea; el Colegio Americano de Médicos (2025) prefiere empezar por los orales baratos.
+% ≥10 días al mes :: Con triptanes, opioides o combinados: cefalea por abuso de medicamentos (>3 meses)
+% ≥15 días al mes :: Con AINE o paracetamol simples: lo mismo
+## Racimos, tensional y neuralgia del trigémino
+> La duración y la conducta durante el dolor las separan.
+| Dato ¦ Migraña ¦ Tensional ¦ **Racimos (Horton)** ¦ Neuralgia del trigémino
+| Duración ¦ 4-72 h ¦ 30 min a 7 días ¦ **15-180 min**, hasta 8 al día ¦ Segundos a 2 min
+| Lado ¦ Unilateral, puede cambiar ¦ Bilateral ¦ **Siempre el mismo**, orbitario ¦ V2-V3
+| Carácter ¦ Pulsátil ¦ Opresivo, leve a moderado ¦ Severísimo, taladrante ¦ Descarga eléctrica
+| Acompañantes ¦ Náusea, fotofobia ¦ Casi nada ¦ **Autonómicos**: lagrimeo, rinorrea, miosis, ptosis ¦ Zonas gatillo
+| Conducta ¦ Quieto y a oscuras ¦ Sigue su día ¦ **Inquieto, camina** ¦ Evita masticar o tocarse
+| Agudo ¦ AINE, triptán ¦ AINE, paracetamol ¦ **Oxígeno al 100 % (≥12 L/min) y sumatriptán SC** ¦ No aplica
+| Preventivo ¦ Ver arriba ¦ Amitriptilina ¦ **Verapamilo** (con ECG) ¦ **Carbamazepina**
+! **En tu examen (dos veces):** unilateral, con síntomas autonómicos, 15 a 180 minutos, varias en un día = **racimos**.
++ Neuralgia del trigémino en una persona **joven** o **bilateral**: busca **esclerosis múltiple** con resonancia.
+? Estructura intracraneal que no duele :: El parénquima cerebral.
+? Duración de un ataque de migraña :: 4 a 72 horas sin tratamiento.
+? Fases de la migraña :: Pródromo, aura (<60 min), dolor y pósdromo.
+? Complicaciones de la migraña :: Estado migrañoso, aura persistente sin infarto, infarto migrañoso y crisis desencadenada por aura. La hemipléjica no: es un subtipo.
+? Estado migrañoso :: Ataque incapacitante de más de 72 horas.
+? Contraindicaciones de los triptanes :: Cardiopatía isquémica, EVC previo e hipertensión no controlada.
+? Preventivos clásicos de la migraña :: Propranolol o metoprolol, topiramato, valproato, amitriptilina, candesartán.
+? Preventivos a evitar si puede embarazarse :: Valproato y topiramato.
+? Cefalea en racimos :: 15-180 min, orbitaria, siempre del mismo lado, con lagrimeo o rinorrea e inquietud.
+? Tratamiento agudo y preventivo de los racimos :: Oxígeno al 100 % y sumatriptán SC; prevención con verapamilo.
+? Cefalea nueva en mayor de 50 con claudicación mandibular :: Arteritis de células gigantes: VSG y PCR, y esteroide de inmediato.
+? Neuralgia del trigémino: primera línea :: Carbamazepina (u oxcarbazepina).
+Q Hombre de 35 años con dolor periorbitario izquierdo de 40 minutos, dos veces cada noche, con lagrimeo; durante el dolor camina de un lado a otro. ¿Qué das para cortar el ataque? :: *Oxígeno al 100 % con mascarilla de alto flujo :: Verapamilo oral :: Carbamazepina :: Paracetamol || Es cefalea en racimos. El verapamilo previene, pero no corta el ataque.
+Q Mujer de 26 años con 8 migrañas al mes, obesidad y sin planes de anticoncepción. ¿Qué preventivo conviene evitar? :: *Topiramato :: Propranolol :: Amitriptilina :: Metoprolol || Baja de peso, pero es teratogénico: no se usa si puede embarazarse sin anticoncepción eficaz.
+Q Mujer de 30 años toma ibuprofeno 20 días al mes desde hace 6 meses y ahora le duele la cabeza a diario. ¿Qué diagnóstico se agrega? :: *Cefalea por abuso de medicamentos :: Cefalea en racimos :: Estado migrañoso :: Hipertensión intracraneal idiopática || AINE simples en 15 días o más al mes por más de 3 meses. Se retira el analgésico y se inicia preventivo.
+Q Hombre de 60 años con migraña de siempre e infarto de miocardio hace un año. ¿Qué fármaco está contraindicado? :: *Sumatriptán :: Paracetamol :: Metoclopramida :: Rimegepant || Los triptanes son vasoconstrictores.
+Q ¿Cuál de estos datos distingue mejor la aura migrañosa de un ataque isquémico transitorio? :: *Se instala poco a poco, con síntomas positivos :: Dura menos de 24 horas :: Afecta la visión :: Se resuelve por completo || Los dos son transitorios; el inicio gradual y lo positivo (luces, hormigueo) son de la migraña.
+
+# Evento vascular cerebral
+> **Déficit neurológico focal y súbito = EVC hasta demostrar lo contrario.** 8 de cada 10 son isquémicos. La tomografía sin contraste decide el camino, porque la clínica no distingue isquemia de hemorragia.
+## Fisiopatología: núcleo, penumbra y edema
+> Se trata la penumbra. El núcleo ya se perdió.
+~ Núcleo isquémico :: Tejido con flujo tan bajo que muere en minutos.
+~ Penumbra :: Tejido con daño **funcional**, en riesgo de daño irreversible, pero **todavía viable**: es el blanco de la reperfusión.
+~ Edema citotóxico :: Falla la bomba Na/K-ATPasa y el agua entra a la célula. Es el **primero** en el infarto y se ve en la **difusión (DWI)**.
+~ Edema vasogénico :: Se rompe la barrera hematoencefálica y el líquido sale al intersticio. Aparece más tarde; domina en los tumores.
+! **En tu examen:** el tejido en riesgo pero viable es la **penumbra**; el edema principal del EVC isquémico es el **citotóxico**.
+% 1.9 millones :: Neuronas que se pierden por cada minuto de oclusión de un vaso grande
+## Causas: clasificación TOAST
+> La causa decide la prevención.
+| Subtipo ¦ Pista ¦ Prevención secundaria
+| **Aterosclerosis de grandes vasos** ¦ Soplo, AIT previos del mismo lado, estenosis ≥50 % ¦ Antiagregante, estatina intensa, **revascularizar la carótida sintomática de 70-99 %**
+| **Cardioembólico** ¦ **Fibrilación auricular**, infartos en varios territorios, déficit máximo desde el inicio ¦ **Anticoagulante**
+| Vaso pequeño (lacunar) ¦ HTA y diabetes, infarto <1.5 cm, sin datos corticales ¦ Antiagregante, controlar la PA
+| Otra causa determinada ¦ Disección, vasculitis, trombofilia ¦ La de la causa
+| Indeterminada ¦ Estudio completo negativo o dos causas ¦ Buscar FA oculta, foramen oval permeable
+! **En tu examen:** el subtipo más común es la **aterosclerosis de grandes vasos**. Depende de la población: en varias series el cardioembólico o el indeterminado van primero, así que lee bien las opciones.
++ En un paciente **joven** piensa en disección arterial (cuello doloroso, Horner), foramen oval permeable, trombofilia y drogas.
+## Localizar el territorio
+> El patrón del déficit dice qué arteria se tapó.
+| Arteria ¦ Cuadro
+| **Cerebral media** ¦ Hemiparesia de **cara y brazo** más que de pierna, afasia (dominante) o negligencia (no dominante), mirada hacia la lesión
+| Cerebral anterior ¦ **Pierna** más que brazo, abulia
+| Cerebral posterior ¦ Hemianopsia homónima con respeto macular
+| Lacunar ¦ Motor puro, sensitivo puro, ataxia-hemiparesia, disartria-mano torpe
+| Vertebrobasilar ¦ Vértigo, diplopía, disartria, ataxia, síndromes alternos, coma
+- Vértigo agudo continuo: **HINTS**. Impulso cefálico **normal**, nistagmo que cambia de dirección o desviación ocular vertical (skew) = **central**.
+## NIHSS y ruta en urgencias
+> La hora que cuenta es la **última vez que se le vio bien**, no la hora en que lo encontraron.
+- **NIHSS:** 11 rubros, de **0 a 42**. Mide la **gravedad** del EVC isquémico; no diagnostica ni distingue hemorragia. Subestima el territorio posterior.
+| NIHSS ¦ Gravedad orientativa
+| 1-4 ¦ Leve
+| 5-15 ¦ Moderado
+| 16-20 ¦ Moderado a grave
+| 21-42 ¦ Grave
+= Código cerebro :: **Glucosa capilar** → NIHSS y hora de inicio → **TC sin contraste** (¿sangre?) → Trombólisis si está en ventana → Angio-TC (¿vaso grande?) → Trombectomía
+! **En tu examen:** la escala que mide numéricamente la gravedad es la **NIHSS**.
+! La **glucosa** es el único laboratorio obligatorio antes de trombolizar en la mayoría de los pacientes. No se esperan los demás salvo sospecha de coagulopatía o anticoagulantes.
+## Trombólisis intravenosa
+> Ventana estándar: **4.5 horas** con déficit **incapacitante**, sin importar el puntaje del NIHSS.
+| Fármaco ¦ Dosis ¦ Cómo
+| **Alteplasa (rtPA)** ¦ **0.9 mg/kg**, máximo 90 mg ¦ **10 % en bolo** de 1 minuto y el **90 % en 60 minutos**
+| **Tenecteplasa** ¦ **0.25 mg/kg**, máximo 25 mg ¦ Un solo bolo
+- La guía AHA/ASA **2026** acepta las dos por igual dentro de 4.5 h.
+- **Ventana extendida:** al despertar o de 4.5 a 9 h, solo si la imagen avanzada demuestra tejido salvable.
+- **Déficit no incapacitante** (por ejemplo, solo sensitivo): no se tromboliza; se da **aspirina + clopidogrel**.
+| Presión arterial ¦ Meta
+| Antes de trombolizar ¦ **<185/110**
+| Durante y 24 h después ¦ **<180/105**
+| Sin reperfusión ¦ Se permite hasta **220/120**
+- **No trombolizar si:** hay hemorragia en la TC, anticoagulación activa (INR >1.7 o anticoagulante directo reciente), plaquetas <100 000, cirugía intracraneal o traumatismo craneal grave en 3 meses, o sospecha de disección aórtica o endocarditis.
+! **En tu examen (dos veces):** alteplasa **0.9 mg/kg: 10 % en bolo y el resto en una hora**.
++ Si durante la infusión hay cefalea, vómito, hipertensión o baja el estado de alerta: **detén la infusión y repite la TC**.
+## Trombectomía y cuidados
+> Para oclusión de vaso grande. No se retrasa por ver si «funcionó» la trombólisis.
+- **Circulación anterior** (carótida interna o M1), NIHSS ≥6: **hasta 6 h**, y de **6 a 24 h** en pacientes seleccionados por imagen. Ya se incluyen infartos con núcleo grande.
+- **Basilar:** hasta **24 h** con NIHSS **≥10**.
+- **Aspirina** en las primeras 24-48 h; si se trombolizó, esperar **24 h** y una TC sin sangre.
+- **AIT de alto riesgo (ABCD2 ≥4) o EVC menor:** aspirina + clopidogrel por **21 días** y luego uno solo.
+- Prueba de deglución antes de dar algo por boca, glucosa sin hipoglucemia (evitar metas de 80-130 con insulina), fiebre tratada y movilización.
+- No bajar la sistólica a <140 después de reperfundir: no ayuda y tras trombectomía puede dañar.
++ **Infarto maligno de la cerebral media:** menor de 60 años que se deteriora en 48 h por edema. La **craniectomía descompresiva** baja la mortalidad.
+## Hemorragia intracerebral
+> Ruptura de una arteria pequeña dentro del parénquima. La cefalea, el vómito y la baja rápida del alerta la sugieren, pero la confirma la **TC**.
+| Dato ¦ Hipertensiva ¦ Angiopatía amiloide
+| Sitio ¦ **Profunda**: putamen, tálamo, puente, cerebelo ¦ **Lobar**
+| Quién ¦ HTA crónica mal controlada ¦ Mayor de 65 años, con recurrencias y microsangrados
+- **Bajar la PA:** con sistólica de 150-220, meta de **140** (mantener entre 130 y 150), con descenso suave.
+- **Revertir la anticoagulación:** warfarina con **complejo protrombínico + vitamina K**; dabigatrán con idarucizumab.
+- **Cirugía:** hematoma **cerebeloso** con deterioro, compresión del tallo, hidrocefalia o ≥15 mL.
+! **En tu examen:** la causa principal en el adulto es la **hipertensión**. En el parcial 1 la clave para menores de 45 años también es hipertensión; ojo, porque en jóvenes las **malformaciones arteriovenosas** y las drogas (cocaína) pesan mucho más y siempre hay que buscarlas con angiografía.
+## Hemorragia subaracnoidea
+> «La peor cefalea de mi vida», máxima en segundos, con náusea, rigidez de nuca o síncope.
+- Causa no traumática más frecuente: **ruptura de un aneurisma sacular** (cerca del 85 %). Factores: tabaquismo, hipertensión, antecedente familiar, riñón poliquístico.
+= Diagnóstico :: **TC sin contraste** (casi 100 % sensible en las primeras 6 h) → Si es negativa y la sospecha sigue: **punción lumbar** (xantocromía) o angio-TC → Angiografía para ver el aneurisma
+| Complicación ¦ Cuándo ¦ Qué hacer
+| **Resangrado** ¦ Primeras 24 h ¦ Asegurar el aneurisma cuanto antes, idealmente **<24 h** (clip o coils)
+| Hidrocefalia ¦ Primeros días ¦ Drenaje ventricular
+| **Vasoespasmo e isquemia tardía** ¦ Días 4 a 14 ¦ **Nimodipino 60 mg cada 4 h por 21 días**, euvolemia
+| Hiponatremia ¦ Primera semana ¦ Distinguir SIADH de cerebro perdedor de sal; no restringir líquidos
+! **En tu examen:** causa más frecuente de hemorragia subaracnoidea no traumática = **aneurisma**.
+? Penumbra isquémica :: Tejido con daño funcional, en riesgo pero todavía viable. Es lo que se busca rescatar.
+? Primer edema del EVC isquémico :: Citotóxico (falla la Na/K-ATPasa).
+? Dosis de alteplasa :: 0.9 mg/kg (máximo 90 mg): 10 % en bolo y 90 % en 60 minutos.
+? Dosis de tenecteplasa en EVC :: 0.25 mg/kg en un solo bolo, máximo 25 mg.
+? Ventana de la trombólisis :: 4.5 h desde la última vez que se le vio bien.
+? PA antes y después de trombolizar :: <185/110 antes y <180/105 durante 24 h.
+? Rango del NIHSS :: 0 a 42; mide gravedad.
+? Único laboratorio obligatorio antes de trombolizar :: Glucosa.
+? Hemiparesia de pierna más que de brazo :: Arteria cerebral anterior.
+? EVC en fibrilación auricular: prevención :: Anticoagulación, no antiagregantes.
+? AIT de alto riesgo o EVC menor :: Aspirina + clopidogrel por 21 días y luego uno solo.
+? Causa de hemorragia intracerebral profunda :: Hipertensión arterial.
+? Hemorragia lobar en adulto mayor :: Angiopatía amiloide.
+? Meta de PA en hemorragia intracerebral :: Sistólica de 140 (130-150).
+? Causa de hemorragia subaracnoidea no traumática :: Aneurisma sacular roto.
+? Prevención de la isquemia tardía en HSA :: Nimodipino 60 mg cada 4 h por 21 días.
+Q Hombre de 70 kg con afasia y hemiparesia derecha de 2 horas, TC sin sangre y PA de 170/95. Se decide alteplasa. ¿Cómo se administra? :: *63 mg: 6.3 en bolo y 56.7 en una hora :: 63 mg en bolo único :: 70 mg: 7 en bolo y 63 en una hora :: 17.5 mg en bolo único || 0.9 × 70 = 63 mg; 10 % en bolo. Los 17.5 mg en bolo serían la dosis de tenecteplasa.
+Q Mujer que se acostó bien a las 22:00 y despertó a las 7:00 con hemiplejia. ¿Qué hora de inicio se toma? :: *22:00 :: 7:00 :: 2:30 :: No se puede definir y no se trata || Cuenta la última vez que se le vio bien. La imagen avanzada puede mostrar que aún hay tejido salvable.
+Q Paciente con EVC isquémico, fuera de ventana y sin trombectomía, con PA de 200/105. ¿Qué haces? :: *Vigilar sin bajar la presión :: Bajarla a 120/80 :: Nifedipino sublingual :: Bajarla a 140/90 en una hora || Sin reperfusión se permite hasta 220/120 para mantener la penumbra.
+Q Hombre de 78 años sin hipertensión con una segunda hemorragia lobar y microsangrados corticales. ¿Cuál es la causa probable? :: *Angiopatía amiloide :: Aneurisma sacular :: Hipertensión :: Malformación arteriovenosa || Adulto mayor, lobar y recurrente.
+Q Mujer de 45 años con cefalea en trueno hace 12 horas; TC normal. ¿Qué sigue? :: *Punción lumbar o angio-TC :: Alta con triptán :: EEG :: Repetir la TC en una semana || Después de 6 horas la TC pierde sensibilidad. Se busca xantocromía o el aneurisma.
+Q Día 7 de una hemorragia subaracnoidea ya clipada: nueva hemiparesia y confusión, TC sin sangrado nuevo. ¿Qué pasó? :: *Isquemia tardía por vasoespasmo :: Resangrado :: Herniación uncal :: Crisis de ausencia || Aparece entre los días 4 y 14.
+
+# Epilepsia
+> Una **crisis** es un evento; la **epilepsia** es la enfermedad que predispone a repetirlas.
+## Definición y clasificación
+> Diagnóstico con cualquiera de tres: **dos crisis no provocadas** separadas por más de 24 h; **una** crisis con riesgo de repetir ≥60 % en 10 años; o un síndrome epiléptico.
+~ Crisis provocada (sintomática aguda) :: Ocurre durante un problema agudo: hipoglucemia, hiponatremia, abstinencia, EVC, trauma. No es epilepsia.
+| ILAE 2017 (la de tu examen) ¦ Se divide en
+| **Inicio focal** ¦ Con o sin alteración de la conciencia; motor o no motor; puede pasar a **tónico-clónica bilateral**
+| **Inicio generalizado** ¦ Motor (tónico-clónica, mioclónica, atónica) o **ausencias**
+| **Inicio desconocido** ¦ Motor, no motor o no clasificada
+! **En tu examen (dos veces):** clasificación ILAE 2017 = inicio **focal, generalizado y desconocido**.
+- **Actualización ILAE 2025:** quita la palabra «inicio» y quedan focal, generalizada, desconocida y **no clasificada**. Regresa **conciencia** (darse cuenta + responder) en lugar de «percepción».
+- **Etiologías (ILAE 2017):** son **seis**: estructural, genética, infecciosa, metabólica, inmune y desconocida. Un paciente puede tener más de una.
+! **En tu examen:** la clave dice «genética, estructural/metabólica y desconocida». Esa era la propuesta de **2010**; la actual tiene las seis.
+## Reconocer la crisis
+> La descripción de un testigo vale más que cualquier estudio.
+| Origen ¦ Cómo se ve
+| **Temporal mesial** (amígdala e hipocampo) ¦ Aura **epigástrica**, olores o sabores raros, déjà vu, miedo; luego mirada fija y **automatismos** de boca y manos
+| Frontal ¦ Breves, nocturnas, motoras aparatosas; versión de la cabeza; marcha jacksoniana
+| Parietal ¦ Hormigueo que avanza
+| Occipital ¦ Luces de colores
+| **Ausencias** ¦ Niño de 4 a 10 años, desconexión de segundos, sin confusión después; EEG con **punta-onda a 3 Hz**; la hiperventilación la provoca
+| Mioclónica juvenil ¦ Adolescente con sacudidas al despertar; se dispara con desvelo y alcohol
+! **En tu examen (dos veces):** complejo amígdalo-hipocámpico = alucinaciones **olfatorias, gustativas o digestivas** y **automatismos** bucolinguofaríngeos.
+| Dato ¦ Crisis tónico-clónica ¦ Síncope ¦ No epiléptica funcional
+| Antes ¦ Aura o nada ¦ Mareo, visión borrosa, sudor ¦ Contexto emocional
+| Durante ¦ 1-2 min, ojos **abiertos**, mordida **lateral** ¦ <20 s, pálido, sacudidas breves ¦ Larga, fluctuante, ojos **cerrados**
+| Después ¦ **Confusión** 10-30 min ¦ Recuperación rápida ¦ Variable
++ La causa más común de epilepsia focal resistente en adultos es la **esclerosis del hipocampo**. Con cirugía temporal, más de la mitad queda libre de crisis. En México también hay que buscar **neurocisticercosis**.
+## Estudio de la primera crisis
+> Contestar tres cosas: ¿fue crisis?, ¿fue provocada?, ¿qué riesgo hay de otra?
+= Primera crisis :: Glucosa, sodio, calcio, tóxicos, prueba de embarazo → **TC** en urgencias si hay focalidad, trauma, fiebre, inmunosupresión o no se recupera → **RM** programada con protocolo de epilepsia → **EEG** (mejor en 24 h y con desvelo)
+- Un **EEG normal no descarta** epilepsia.
+- Se inicia tratamiento después de **una** sola crisis si el EEG es epileptiforme, hay una lesión, hubo un daño cerebral previo o fue nocturna.
+## Antiepilépticos: cuál y cómo actúan
+> Primero se elige por **tipo de crisis**, después por **la persona** (embarazo, hígado, otros fármacos).
+| Fármaco ¦ Mecanismo ¦ Sirve para ¦ Efecto que se pregunta
+| **Fenitoína** ¦ **Bloquea canales de sodio** ¦ Focales; estado epiléptico ¦ Hiperplasia gingival, hirsutismo, ataxia, nistagmo; **cinética no lineal**
+| Carbamazepina ¦ Canales de sodio ¦ Focales ¦ Hiponatremia, agranulocitosis, Stevens-Johnson (HLA-B*15:02)
+| Lamotrigina ¦ Canales de sodio ¦ Focales y generalizadas; embarazo ¦ Exantema: subir lento
+| **Valproato** ¦ Varios (sodio, GABA, calcio T) ¦ Amplio espectro ¦ **Teratogénico**, hepatotóxico, aumento de peso, trombocitopenia
+| **Etosuximida** ¦ Canales de **calcio tipo T** (tálamo) ¦ **Solo ausencias** ¦ Gastrointestinales
+| **Levetiracetam** ¦ Proteína SV2A ¦ Amplio espectro; pocas interacciones ¦ Irritabilidad, depresión
+| Topiramato ¦ Varios ¦ Amplio espectro ¦ Litiasis, lentitud mental, baja de peso
+| Benzodiacepinas ¦ Potencian GABA-A ¦ Estado epiléptico ¦ Depresión respiratoria
+! **En tu examen:** la fenitoína **bloquea canales de sodio**.
+! **En tu examen:** la clave de las ausencias es **ácido valproico**. En las **ausencias puras** la primera línea es **etosuximida** (misma eficacia y menos efectos en la atención); el valproato gana si además hay tónico-clónicas. Si no aparece etosuximida, marca valproato.
+! **Carbamazepina y fenitoína empeoran** las ausencias y las mioclonías.
++ **Mujer que puede embarazarse:** evita el valproato; usa **lamotrigina o levetiracetam** con ácido fólico. Los inductores (carbamazepina, fenitoína) bajan el efecto de los anticonceptivos.
+## Estado epiléptico
+> **Más de 5 minutos** de crisis tónico-clónica, o dos sin recuperar el alerta. A los **30 minutos** ya hay daño neuronal.
+| Tiempo ¦ Qué se hace
+| 0-5 min ¦ ABC, oxígeno, **glucosa**, vía venosa, monitor
+| **5-20 min** ¦ **Benzodiacepina:** lorazepam **0.1 mg/kg IV** (máx. 4 mg, se repite una vez), diazepam 0.15-0.2 mg/kg IV (máx. 10 mg) o **midazolam 10 mg IM** si no hay vena (>40 kg)
+| **20-40 min** ¦ **Una** de: levetiracetam **60 mg/kg** (máx. 4500), fosfenitoína 20 mg EP/kg (máx. 1500) o valproato **40 mg/kg** (máx. 3000)
+| >40 min (refractario) ¦ Intubar; infusión de midazolam, propofol o tiopental con **EEG continuo**
+- En el ensayo **ESETT** las tres opciones de segunda línea funcionaron igual (cerca de la mitad de los pacientes).
+- El error más común es dar la benzodiacepina **en dosis baja o tarde**.
+! **En tu examen (dos veces):** el fármaco inicial es una **benzodiacepina IV** (diazepam o lorazepam).
++ Si dejó de convulsionar pero no despierta, pide **EEG**: puede seguir en estado epiléptico **no convulsivo**.
+? Definición de epilepsia :: Dos crisis no provocadas con más de 24 h entre ellas, una con riesgo ≥60 % a 10 años, o un síndrome epiléptico.
+? Clasificación ILAE 2017 de las crisis :: Inicio focal, generalizado y desconocido.
+? Etiologías de la ILAE 2017 :: Estructural, genética, infecciosa, metabólica, inmune y desconocida.
+? Crisis del temporal mesial :: Aura epigástrica, olfatoria o gustativa, déjà vu y automatismos orales y manuales.
+? EEG de las ausencias :: Punta-onda generalizada a 3 Hz.
+? Mecanismo de la fenitoína :: Bloqueo de canales de sodio dependientes de voltaje.
+? Tratamiento de las ausencias puras :: Etosuximida; valproato si hay otros tipos de crisis.
+? Antiepilépticos que empeoran las ausencias :: Carbamazepina y fenitoína.
+? Antiepiléptico a evitar en el embarazo :: Valproato.
+? Tiempo que define el estado epiléptico :: 5 minutos en la tónico-clónica.
+? Primera línea del estado epiléptico :: Benzodiacepina: lorazepam o diazepam IV, midazolam IM.
+? Segunda línea del estado epiléptico :: Levetiracetam, fosfenitoína o valproato.
+? Crisis o síncope: mejor dato :: La confusión posterior y la mordida lateral de la lengua son de la crisis.
+Q Niña de 7 años que se queda «ida» 10 segundos varias veces al día y sigue como si nada. ¿Qué maniobra puede provocar la crisis en el consultorio? :: *Hiperventilar :: Maniobra de Valsalva :: Compresión del seno carotídeo :: Ponerse de pie rápido || Son ausencias. La hiperventilación las provoca y el EEG muestra punta-onda a 3 Hz.
+Q Hombre que lleva 8 minutos convulsionando, sin acceso venoso. ¿Qué das? :: *Midazolam IM :: Fenitoína IM :: Levetiracetam oral :: Esperar a tener vena || El midazolam IM es tan eficaz como el lorazepam IV cuando no hay acceso.
+Q Mujer de 22 años con epilepsia mioclónica juvenil que quiere embarazarse. ¿Qué opción conviene? :: *Levetiracetam :: Valproato :: Carbamazepina :: Fenitoína || El valproato es eficaz pero teratogénico; carbamazepina y fenitoína empeoran las mioclonías.
+Q Paciente con sensación que sube del estómago, olor a quemado, mirada fija y chupeteo por un minuto. ¿Dónde inicia? :: *Temporal mesial :: Occipital :: Frontal dorsolateral :: Tálamo || Aura epigástrica u olfatoria más automatismos orales.
+Q Hombre alcohólico con una sola crisis 24 horas después de dejar de beber, TC y glucosa normales. ¿Qué tiene? :: *Crisis provocada por abstinencia :: Epilepsia genética :: Epilepsia de etiología desconocida :: Estado epiléptico || No es epilepsia. Se trata la abstinencia con benzodiacepinas y tiamina.
+
+# Parcial: Mente y movimiento :: Enfermedades que avanzan en años: cuando se pierde la memoria y cuando se pierde el movimiento.
+# Demencias y deterioro cognitivo
+> Demencia = deterioro cognitivo adquirido que **ya interfiere con la vida diaria**. Antes de llamarla degenerativa se buscan causas que se pueden revertir.
+## ¿Envejecimiento, DCL, demencia, delirium o depresión?
+> La diferencia entre deterioro cognitivo leve y demencia es la **independencia**.
+| Cuadro ¦ Inicio ¦ Atención ¦ Vida diaria
+| Envejecimiento ¦ Años ¦ Normal ¦ Independiente; recuerda después
+| **Deterioro cognitivo leve (DCL)** ¦ Meses a años ¦ Normal ¦ **Independiente**, aunque uno o más dominios salen bajos
+| **Demencia** ¦ Meses a años ¦ Normal al principio ¦ **Dependiente**
+| Delirium ¦ **Horas a días**, fluctúa ¦ **Alterada** ¦ Cambio agudo: buscar infección, fármacos
+| Depresión ¦ Semanas ¦ Variable, «no sé» ¦ Se queja mucho de su memoria
+! **En tu examen:** uno o más dominios alterados **sin** interferir en la vida diaria = **deterioro cognitivo leve**.
+- Tamizaje: **MMSE** (<24 sugiere demencia, según escolaridad) y **MoCA** (<26, mejor para DCL).
+- Del DCL, cerca del 10-15 % por año pasa a demencia en clínicas de memoria.
+= Causas tratables que siempre se buscan :: **B12** → **TSH** → Química, calcio y función hepática y renal → Fármacos (anticolinérgicos, benzodiacepinas) → Depresión → VIH y sífilis si hay riesgo → **TC o RM** (hematoma subdural, tumor, hidrocefalia)
++ **Hidrocefalia de presión normal:** marcha magnética + incontinencia + deterioro cognitivo, con ventrículos grandes. Si mejora al sacar LCR, responde a la derivación.
+## Alzheimer: patología y riesgo
+> Es la demencia más frecuente. Primero se acumula amiloide, luego tau, luego mueren neuronas y al final aparecen los síntomas: 15 a 20 años de ventaja.
+- **Placas extracelulares de beta amiloide** y **ovillos intracelulares de tau hiperfosforilada**. Empieza en la **corteza entorrinal y el hipocampo**; baja la acetilcolina (núcleo basal de Meynert).
+- Presentación típica: **memoria episódica reciente**, repite preguntas; luego lenguaje, orientación y praxias.
+- Riesgo: la **edad** es el principal; también **APOE ε4**, síndrome de Down, baja escolaridad, hipoacusia, hipertensión, diabetes, trauma craneal.
+- Formas familiares tempranas: genes **PSEN1, PSEN2 y APP**.
+! **En tu examen:** principal factor de riesgo = **edad**; principal proteína de la fisiopatología = **beta amiloide**.
+## Biomarcadores: ATN y criterios 2024
+> El diagnóstico dejó de ser solo clínico: se puede ver la biología en LCR, sangre o PET.
+| Letra ¦ Qué representa ¦ LCR o sangre ¦ Imagen
+| **A** ¦ Amiloide ¦ **Aβ42 baja** (queda atrapada en las placas) ¦ PET de amiloide
+| **T** ¦ **Tau fosforilada** ¦ **p-tau alta** (181, 217) ¦ PET de tau
+| **N** ¦ Neurodegeneración ¦ Tau total, neurofilamentos altos ¦ Atrofia del hipocampo en RM; hipometabolismo temporoparietal en FDG-PET
+! **En tu examen:** el patrón de Alzheimer es **beta amiloide disminuida y tau fosforilada aumentada**; la «T» es **tau fosforilada**.
+- **Alzheimer's Association 2024:** la enfermedad se define por su biología. Basta un biomarcador **Core 1** (PET de amiloide, LCR aprobado o **p-tau217 en plasma** de alta precisión). La PET de tau (Core 2) sirve para etapas.
+- No se piden biomarcadores a personas **sin síntomas** fuera de investigación.
+## Tratamiento del Alzheimer
+> Los sintomáticos no frenan la enfermedad; los anticuerpos la hacen más lenta en etapas tempranas.
+| Fármaco ¦ Mecanismo ¦ Etapa ¦ Cuidado
+| **Donepezilo**, rivastigmina, galantamina ¦ Inhiben la acetilcolinesterasa ¦ **Leve a moderado** (donepezilo también grave) ¦ Náusea, diarrea, **bradicardia y síncope**
+| **Memantina** ¦ **Antagonista NMDA** (glutamato) ¦ **Moderado a severo** ¦ Mareo, ajustar en daño renal
+| Lecanemab, donanemab ¦ Anticuerpos contra amiloide ¦ DCL o demencia leve con amiloide confirmado ¦ **ARIA** (edema o microsangrado en RM), más en APOE ε4 homocigoto
+- **Agitación:** primero buscar dolor, infección, retención o cambio de rutina. Los antipsicóticos aumentan la mortalidad en demencia: dosis baja y poco tiempo.
+! **En tu examen:** leve a moderado = **donepezilo**; la memantina es **antagonista del receptor NMDA**.
+## Demencia vascular y Fazekas
+> Se relaciona en tiempo con un EVC o con enfermedad de vaso pequeño. Predomina la **lentitud y la disfunción ejecutiva**, más que la memoria.
+| Tipo ¦ Cómo evoluciona
+| **Infarto estratégico** ¦ **Súbito**, por una sola lesión en sitio clave: tálamo, giro angular, hipocampo, caudado
+| Multiinfarto ¦ **Escalonada**, cada EVC baja un peldaño
+| Subcortical de vaso pequeño (Binswanger) ¦ Lenta: marcha, urgencia urinaria, apatía
+- La carga de sustancia blanca en la RM se gradúa con la escala de **Fazekas**:
+| Fazekas ¦ Sustancia blanca profunda ¦ Periventricular
+| 0 ¦ Nada ¦ Nada
+| 1 ¦ Focos puntiformes ¦ Capuchones o línea fina
+| **2** ¦ Focos que **empiezan a confluir** ¦ **Halo liso**
+| 3 ¦ Áreas **confluentes** grandes ¦ Irregular, se extiende a la sustancia blanca profunda
+! **En tu examen:** lesión focal con efecto agudo = **infarto estratégico**; Fazekas 2 = lesiones que inician a confluir con halo leve.
+- Tratamiento: controlar la presión y los demás factores de riesgo, antiagregante si hubo EVC isquémico.
+## Otras demencias que se confunden
+> El primer síntoma suele decir cuál es.
+| Demencia ¦ Lo primero ¦ Clave
+| Alzheimer ¦ Memoria reciente ¦ Atrofia del hipocampo
+| **Cuerpos de Lewy** ¦ **Fluctuaciones, alucinaciones visuales**, parkinsonismo, trastorno de conducta del sueño REM ¦ **Sensibilidad grave a antipsicóticos**: evitar haloperidol
+| **Frontotemporal** ¦ **Conducta desinhibida** o lenguaje, a los 45-65 años ¦ Atrofia frontal y temporal anterior
+| Creutzfeldt-Jakob ¦ **Meses**, mioclonías, ataxia ¦ RT-QuIC en LCR, «listón cortical» en difusión
++ **Regla del año:** si la demencia empieza antes o dentro del primer año del parkinsonismo, es demencia con cuerpos de Lewy. Si llega años después, es demencia de la enfermedad de Parkinson.
+? Diferencia entre DCL y demencia :: En el DCL la persona sigue siendo independiente.
+? Diferencia entre delirium y demencia :: El delirium es agudo, fluctúa y altera la atención.
+? Principal factor de riesgo de Alzheimer :: La edad.
+? Lesiones del Alzheimer :: Placas extracelulares de beta amiloide y ovillos intracelulares de tau.
+? ATN: qué es cada letra :: Amiloide, tau fosforilada y neurodegeneración.
+? LCR en Alzheimer :: Aβ42 baja, p-tau y tau total altas.
+? Donepezilo: mecanismo y etapa :: Inhibe la acetilcolinesterasa; leve a moderado (también grave).
+? Memantina: mecanismo y etapa :: Antagonista NMDA; moderado a severo.
+? ARIA :: Edema o microhemorragias por anticuerpos contra amiloide; se vigila con RM.
+? Demencia de inicio súbito por una sola lesión :: Infarto estratégico (tálamo, giro angular, hipocampo).
+? Fazekas 2 :: Lesiones que empiezan a confluir y halo periventricular liso.
+? Demencia con alucinaciones visuales y fluctuaciones :: Cuerpos de Lewy: evitar haloperidol.
+? Tríada de la hidrocefalia de presión normal :: Marcha magnética, incontinencia y deterioro cognitivo.
+Q Mujer de 72 años con fallas de memoria confirmadas en pruebas, que aún maneja sus cuentas, cocina y viaja sola. ¿Qué diagnóstico tiene? :: *Deterioro cognitivo leve :: Demencia por Alzheimer :: Delirium :: Envejecimiento normal || Hay déficit objetivo, pero conserva la independencia.
+Q Hombre de 68 años con alucinaciones de niños y animales, días buenos y malos, y rigidez. En urgencias se agita. ¿Qué fármaco hay que evitar? :: *Haloperidol :: Rivastigmina :: Melatonina :: Paracetamol || En la demencia con cuerpos de Lewy los antipsicóticos típicos causan rigidez grave y aumentan la mortalidad.
+Q ¿Qué patrón de LCR apoya enfermedad de Alzheimer? :: *Aβ42 baja y p-tau alta :: Aβ42 alta y p-tau baja :: Las dos altas :: Proteína 14-3-3 alta con Aβ42 normal || El amiloide se queda en las placas y por eso baja en el LCR.
+Q Hombre hipertenso que de un día a otro queda apático y sin memoria; la RM muestra un infarto talámico. ¿Qué tipo de deterioro es? :: *Demencia vascular por infarto estratégico :: Demencia multiinfarto :: Alzheimer :: Frontotemporal || Una sola lesión en un sitio clave con inicio súbito.
+Q Paciente con Alzheimer que inicia donepezilo y tiene síncope. ¿Qué buscas primero? :: *Bradicardia o bloqueo en el ECG :: Hiponatremia :: Crisis de ausencia :: Hipoglucemia || El efecto colinérgico aumenta el tono vagal.
+
+# Enfermedad de Parkinson
+> Neurodegeneración de la **sustancia nigra pars compacta** que deja al estriado sin **dopamina**. Los síntomas motores aparecen cuando ya se perdió más de la mitad de esas neuronas.
+## Patología
+- Se pierden neuronas dopaminérgicas de la **sustancia nigra pars compacta** → menos dopamina en el **estriado** → se frena el movimiento.
+- **Cuerpos de Lewy:** inclusiones citoplasmáticas de **alfa-sinucleína**. Empiezan en el bulbo y el bulbo olfatorio; por eso los síntomas **no motores** llegan años antes.
+! **En tu examen:** estructura = **sustancia nigra pars compacta**; neurotransmisor = **dopamina**; hallazgo histológico = **cuerpos de Lewy**.
+## Cuadro clínico y diagnóstico
+> Es clínico: **bradicinesia** obligatoria más **temblor de reposo** o **rigidez** (MDS 2015).
+- **Bradicinesia:** lentitud que además **se va haciendo más pequeña** al repetir (golpeteo de dedos, letra cada vez menor).
+- **Temblor de reposo:** 4-6 Hz, «cuenta monedas», **asimétrico**, disminuye al mover.
+- **Rigidez** en rueda dentada. **Inestabilidad postural:** tardía.
+- **No motores:** hiposmia, estreñimiento, trastorno de conducta del **sueño REM**, depresión, dolor, hipotensión ortostática.
+! **En tu examen:** los cardinales son bradicinesia, temblor de reposo, rigidez e **inestabilidad postural**. En los criterios MDS 2015 la inestabilidad ya no cuenta para el diagnóstico porque es tardía; si aparece **temprano**, sospecha otra enfermedad.
+& TRAP :: Temblor de reposo, Rigidez, Acinesia (bradicinesia), Postura inestable
+| Etapa Hoehn y Yahr ¦ Cómo está
+| 1 ¦ Un solo lado
+| 2 ¦ Los dos lados, sin alterar el equilibrio
+| 3 ¦ Inestabilidad postural, independiente
+| 4 ¦ Necesita ayuda, aún se para solo
+| 5 ¦ Silla de ruedas o cama
+## Parkinsonismo que no es Parkinson
+> Banderas rojas: caídas en el primer año, simetría, sin respuesta a levodopa, disautonomía grave temprana, progresión muy rápida.
+- **Por fármacos:** **metoclopramida**, haloperidol y otros antipsicóticos, **cinarizina y flunarizina**, valproato. Suele ser simétrico y mejora en semanas a meses al suspenderlo.
+| Enfermedad ¦ Pista
+| Parálisis supranuclear progresiva ¦ Caídas hacia atrás, no puede **mirar hacia abajo**
+| Atrofia multisistémica ¦ Hipotensión ortostática grave, ataxia, retención urinaria
+| Degeneración corticobasal ¦ Mano «ajena», apraxia, muy asimétrica
+| Vascular ¦ «De la cintura para abajo»: marcha a pasos cortos
+| **Temblor esencial** ¦ De **acción** y postura, bilateral, familiar, mejora con alcohol; propranolol o primidona
+! **En tu examen:** provocan parkinsonismo la **metoclopramida y la cinarizina**.
++ Parkinsonismo en **menor de 40 años**: pide ceruloplasmina y busca anillos de Kayser-Fleischer (**enfermedad de Wilson**).
+## Tratamiento
+> Ningún fármaco frena la enfermedad. Se trata cuando los síntomas estorban.
+| Grupo ¦ Ejemplos ¦ Para qué ¦ Cuidado
+| **Levodopa/carbidopa** ¦ La **más eficaz** ¦ Cualquier edad; primera en >65 años o con mucha discapacidad ¦ A los años: **fluctuaciones** (desgaste de fin de dosis) y **discinesias**
+| Agonistas ¦ Pramipexol, ropinirol, rotigotina ¦ Jóvenes, junto o antes de levodopa ¦ **Juego patológico, compras**, sueño súbito, alucinaciones
+| Inhibidores MAO-B ¦ Rasagilina, selegilina, safinamida ¦ Leve o para alargar el efecto ¦ Interacción con antidepresivos
+| Inhibidores COMT ¦ Entacapona, opicapona ¦ Desgaste de fin de dosis ¦ Diarrea, orina naranja
+| Amantadina ¦ ¦ **Discinesias** ¦ Edema, livedo, alucinaciones
+| Anticolinérgicos ¦ Trihexifenidilo ¦ Temblor en jóvenes ¦ Evitar en adultos mayores
+- La **carbidopa** evita que la levodopa se convierta en dopamina fuera del cerebro: menos náusea y más efecto.
+- Las proteínas compiten con la levodopa: tomarla 30-60 minutos antes de comer.
+- **Estimulación cerebral profunda** (núcleo subtalámico o globo pálido): buena respuesta a levodopa, pero con fluctuaciones o discinesias difíciles, y sin demencia.
+! **En tu examen:** el tratamiento más eficaz para los síntomas motores es **levodopa/carbidopa**.
++ Para la náusea usa **domperidona** u ondansetrón, **nunca metoclopramida**. Para la psicosis: quetiapina, clozapina o pimavanserina, nunca haloperidol. **No suspendas la levodopa de golpe**: puede causar un cuadro como el síndrome neuroléptico maligno.
+? Estructura que degenera en el Parkinson :: Sustancia nigra pars compacta.
+? Cuerpos de Lewy :: Inclusiones de alfa-sinucleína.
+? Criterio obligatorio del parkinsonismo :: Bradicinesia, más temblor de reposo o rigidez.
+? Síntomas no motores que se adelantan :: Hiposmia, estreñimiento, trastorno de conducta del sueño REM y depresión.
+? Fármacos que causan parkinsonismo :: Metoclopramida, antipsicóticos, cinarizina, flunarizina y valproato.
+? Tratamiento motor más eficaz :: Levodopa/carbidopa.
+? Para qué sirve la carbidopa :: Inhibe la descarboxilasa periférica: más levodopa al cerebro y menos náusea.
+? Efecto propio de los agonistas dopaminérgicos :: Trastornos del control de impulsos.
+? Fármaco para las discinesias :: Amantadina.
+? Antiemético en Parkinson :: Domperidona; evitar metoclopramida.
+? Caídas tempranas y no mira hacia abajo :: Parálisis supranuclear progresiva.
+? Temblor de acción familiar que mejora con alcohol :: Temblor esencial: propranolol o primidona.
+Q Mujer de 66 años con lentitud y rigidez simétricas desde hace 2 meses; toma metoclopramida diario por gastroparesia. ¿Qué haces primero? :: *Suspender la metoclopramida :: Iniciar levodopa :: Pedir PET de dopamina :: Iniciar pramipexol || Es parkinsonismo por fármacos: bloquea receptores D2.
+Q Hombre de 58 años con Parkinson que empezó a apostar y a comprar sin control. ¿Qué fármaco es el responsable probable? :: *Pramipexol :: Carbidopa :: Entacapona :: Amantadina || Los agonistas dopaminérgicos causan trastornos del control de impulsos: se bajan o se cambian.
+Q ¿Cuál dato apoya más el Parkinson que el temblor esencial? :: *Temblor de reposo de un solo lado con bradicinesia :: Temblor bilateral al sostener una taza :: Mejoría con alcohol :: Antecedente familiar de temblor || El esencial es de acción, bilateral y sin bradicinesia.
+Q Paciente que tras 7 años con levodopa se pone rígido antes de cada toma. ¿Cómo se llama? :: *Desgaste de fin de dosis :: Discinesia de pico :: Síndrome neuroléptico maligno :: Congelamiento permanente || Se fraccionan las tomas o se agrega un inhibidor de COMT o MAO-B.
+Q Hombre de 63 años con parkinsonismo simétrico, tres caídas en el primer año y sin respuesta a levodopa. ¿Qué piensas? :: *Parkinsonismo atípico :: Parkinson idiopático :: Temblor esencial :: Parkinsonismo por ansiedad || Caídas tempranas, simetría y falta de respuesta son banderas rojas.
+
+# Parcial: Inflamación, infección y nervio :: Desmielinizantes, neuroinfecciones y neuropatías: cuadros donde el LCR y la resonancia mandan.
+# Enfermedades desmielinizantes
+> Mujer joven con un déficit que aparece en días, dura semanas y mejora: piensa en desmielinización. La pregunta es cuál: **esclerosis múltiple, NMO o MOGAD**.
+## Esclerosis múltiple: cuadro clínico
+> Enfermedad inflamatoria y neurodegenerativa del SNC. Lo que la define es la **diseminación en espacio y en tiempo**.
+- Mujer de 20 a 40 años. Riesgo: virus de **Epstein-Barr**, vitamina D baja, tabaquismo, HLA-DRB1*15:01.
+~ Brote :: Síntomas neurológicos nuevos o que empeoran, de **más de 24 horas**, sin fiebre ni infección.
+- **Neuritis óptica:** pérdida visual de un ojo con **dolor al moverlo** y colores apagados; defecto pupilar aferente relativo.
+- **Mielitis parcial:** hormigueo o debilidad asimétrica; **signo de Lhermitte** (descarga al flexionar el cuello).
+- **Oftalmoplejía internuclear:** no aduce un ojo y el otro tiene nistagmo; si es bilateral en alguien joven, casi seguro es EM.
+- **Fenómeno de Uhthoff:** los síntomas viejos regresan con el calor. No es un brote.
+| Forma ¦ Cómo evoluciona
+| Síndrome clínicamente aislado ¦ Primer evento
+| **Remitente-recurrente** (85 %) ¦ Brotes con recuperación
+| Secundaria progresiva ¦ Tras años de brotes, empeora sin parar
+| Primaria progresiva (10-15 %) ¦ Empeora desde el inicio, con paraparesia lenta
+! **En tu examen:** en los primeros episodios se afectan el **nervio óptico** y la **sustancia blanca periventricular**.
+## Criterios de McDonald: 2017 y 2024
+> La resonancia es el estudio **más sensible**. Muestra lesiones ovaladas, perpendiculares al ventrículo (**dedos de Dawson**).
+| Criterio ¦ McDonald 2017 (el de tu examen) ¦ McDonald 2024
+| **Espacio** ¦ ≥1 lesión T2 en **≥2 de 4** zonas: periventricular, cortical o yuxtacortical, infratentorial, médula ¦ **≥2 de 5**: se agrega el **nervio óptico**
+| **Tiempo** ¦ Lesiones con y sin gadolinio a la vez, lesión nueva en otra RM, o **bandas oligoclonales** ¦ Ya **no es obligatorio** si hay ≥4 zonas afectadas o marcadores muy específicos
+| Marcadores nuevos ¦ No ¦ **Signo de la vena central**, lesiones con anillo paramagnético, **cadenas ligeras kappa** en LCR
+- Las bandas oligoclonales están en LCR y no en suero en cerca del 90 %.
+! **En tu examen:** diseminación en espacio = 1 o más lesiones T2 en **2 o más de 4 áreas** del SNC. Estudio más sensible = **RM con gadolinio**.
++ El gadolinio marca lesión **activa** (barrera rota). Una lesión que capta junto a otra que no capta demuestra dos momentos distintos.
+## Tratamiento de la esclerosis múltiple
+> Dos tratamientos distintos: el del brote acorta el ataque; el de fondo evita el siguiente.
+- **Brote que incapacita:** **metilprednisolona 1 g/día IV por 3 a 5 días**. Acelera la recuperación, no cambia la secuela final. Antes, descartar infección urinaria.
+- Si no responde: **recambio plasmático**.
+| Tratamiento de fondo ¦ Eficacia ¦ Riesgo que se pregunta
+| Interferón beta, acetato de glatiramer ¦ Moderada ¦ Reacción local, cuadro gripal; glatiramer es de los más seguros en el embarazo
+| Dimetilfumarato, teriflunomida ¦ Moderada ¦ Linfopenia; teriflunomida es **teratogénica**
+| Fingolimod y similares ¦ Alta ¦ **Bradicardia** con la primera dosis, edema macular
+| **Natalizumab** ¦ Muy alta ¦ **Leucoencefalopatía multifocal progresiva** (virus JC)
+| **Ocrelizumab**, ofatumumab (anti-CD20) ¦ Muy alta ¦ Infecciones, hepatitis B; ocrelizumab también en la **primaria progresiva**
+! **En tu examen (dos veces):** el brote se trata con **metilprednisolona IV**.
+## Neuromielitis óptica (NMOSD)
+> Ataque por anticuerpos contra la **acuaporina 4** de los astrocitos. No es una variante de la esclerosis múltiple.
+- Seis síndromes: **neuritis óptica**, **mielitis aguda**, **área postrema** (hipo, náusea o vómito que no ceden), tallo, diencéfalo (narcolepsia) y cerebral.
+- **Mielitis longitudinalmente extensa:** abarca **3 o más segmentos vertebrales**.
+- Neuritis óptica **bilateral o grave**, con daño extenso o del quiasma.
+- **Ataque:** metilprednisolona y **recambio plasmático temprano**. **Prevención:** rituximab, inebilizumab, satralizumab, eculizumab o ravulizumab.
+! Interferón, natalizumab y fingolimod **pueden empeorar** la NMO: por eso importa distinguirla.
+! **En tu examen:** marcador = **anticuerpos antiacuaporina 4**; característica = **lesión medular longitudinal extensa**; el síndrome **epiléptico no** es de los característicos.
+## MOGAD y cómo distinguirlas
+> Anticuerpos contra la glucoproteína del oligodendrocito. Frecuente en **niños** (encefalomielitis diseminada aguda) y con buena recuperación.
+| Dato ¦ Esclerosis múltiple ¦ NMO ¦ MOGAD
+| Anticuerpo ¦ Ninguno ¦ **AQP4** ¦ **MOG**
+| Quién ¦ Mujer 20-40 ¦ Mujer ~40, más grave ¦ Niños y adultos, ambos sexos
+| Neuritis óptica ¦ Un ojo, segmento corto ¦ Bilateral, larga, **quiasma**; mala recuperación ¦ Bilateral, **edema del disco**; buena recuperación
+| Médula ¦ Corta, periférica ¦ **≥3 segmentos**, central ¦ Larga, **cono medular**, signo de la H
+| Bandas oligoclonales ¦ ~90 % ¦ Raras ¦ Raras
+| Curso ¦ Brotes y luego progresión ¦ Brotes; la discapacidad viene de cada ataque ¦ Un solo evento o recaídas
+! **En tu examen:** la lesión del **cono medular** es más común en **MOGAD**.
+? Definición de brote de EM :: Síntoma neurológico nuevo o peor por más de 24 h, sin fiebre ni infección.
+? Neuritis óptica típica de EM :: Un ojo, dolor al moverlo y desaturación del rojo.
+? Oftalmoplejía internuclear :: Lesión del fascículo longitudinal medial: no aduce y nistagmo del otro ojo.
+? Diseminación en espacio (2017) :: Lesión T2 en ≥2 de 4 zonas: periventricular, cortical/yuxtacortical, infratentorial y médula.
+? Qué agregó McDonald 2024 :: El nervio óptico como quinta zona, vena central, anillo paramagnético y cadenas kappa.
+? Tratamiento del brote de EM :: Metilprednisolona 1 g/día IV por 3-5 días.
+? Riesgo del natalizumab :: Leucoencefalopatía multifocal progresiva (virus JC).
+? Fármaco para EM primaria progresiva :: Ocrelizumab.
+? Marcador de la NMO :: Anticuerpos anti-AQP4.
+? Mielitis de la NMO :: Longitudinalmente extensa: 3 o más segmentos vertebrales.
+? Hipo y vómito que no ceden + mielitis :: Síndrome del área postrema: NMO.
+? Lesión del cono medular :: Orienta a MOGAD.
+Q Mujer de 28 años con visión borrosa y dolor al mover el ojo derecho. Hace un año tuvo hormigueo en las piernas por dos semanas. ¿Qué estudio pides? :: *RM de encéfalo y médula con gadolinio :: TC de cráneo :: Electroencefalograma :: Potenciales auditivos || Neuritis óptica más un evento previo: hay que demostrar diseminación en espacio y tiempo.
+Q Mujer de 41 años con vómito e hipo de dos semanas y ahora paraparesia; RM con lesión de C3 a T2. ¿Qué anticuerpo buscas? :: *Antiacuaporina 4 :: Anti-GQ1b :: Antirreceptor de acetilcolina :: Anti-NMDA || Área postrema más mielitis extensa: neuromielitis óptica.
+Q Paciente con EM que después de un baño caliente ve borroso por 20 minutos. ¿Qué haces? :: *Explicar que no es brote y vigilar :: Metilprednisolona IV :: Recambio plasmático :: Cambiar el tratamiento de fondo || Es el fenómeno de Uhthoff: menos de 24 horas y por calor.
+Q Niño de 8 años con encefalopatía, neuritis óptica bilateral con edema del disco y lesión del cono. Se recupera casi por completo. ¿Qué es lo más probable? :: *MOGAD :: Esclerosis múltiple :: NMO con AQP4 :: Guillain-Barré || Edad, edema del disco, cono y buena recuperación.
+Q Mujer con brote de EM que le impide caminar y una infección urinaria con fiebre. ¿Qué va primero? :: *Tratar la infección :: Metilprednisolona de inmediato :: Natalizumab :: Alta con reposo || La infección puede causar un pseudobrote y el esteroide la empeora.
+
+# Infecciones del sistema nervioso
+> Fiebre, cefalea, rigidez de nuca o alteración del alerta: en el adulto con meningitis bacteriana casi siempre hay al menos **dos** de las cuatro. **El antibiótico no espera a la tomografía.**
+## Leer el líquido cefalorraquídeo
+> Tres datos: qué células, cuánta glucosa y cuánta proteína.
+| LCR ¦ Células ¦ Predominio ¦ Glucosa ¦ Proteína
+| Normal ¦ <5 ¦ Mononuclear ¦ >50-60 % de la sérica ¦ 15-45 mg/dL
+| **Bacteriana** ¦ Cientos a miles ¦ **Polimorfonucleares** ¦ **Baja** (<40 %) ¦ **Alta** (>100)
+| **Viral** ¦ 10-500 ¦ **Linfocitos** ¦ **Normal** ¦ Normal o poco alta
+| Tuberculosa o micótica ¦ 50-500 ¦ Linfocitos ¦ **Baja** ¦ **Muy alta**
+| Herpes simple ¦ Linfocitos y **eritrocitos** ¦ Linfocitos ¦ Normal ¦ Alta
+! **En tu examen:** en la meningitis bacteriana **no** hay predominio de mononucleares; son **polimorfonucleares**.
++ Glucosa baja con linfocitos: piensa en **tuberculosis, hongos, listeria** o carcinomatosis.
+## Meningitis bacteriana
+> Mortalidad alta y secuela típica: **sordera**.
+| Edad o contexto ¦ Agentes ¦ Empírico
+| <1 mes ¦ Estreptococo B, E. coli, listeria ¦ Ampicilina + cefotaxima (o aminoglucósido)
+| Niños y adultos **<50** ¦ **S. pneumoniae, N. meningitidis** ¦ **Ceftriaxona + vancomicina**
+| **>50**, alcoholismo, inmunosupresión ¦ Los anteriores + **Listeria** ¦ Agregar **ampicilina**
+| Neurocirugía, válvula, trauma penetrante ¦ Estafilococos, bacilos gramnegativos ¦ Vancomicina + cefepima o meropenem
+- Dosis en adultos: **ceftriaxona 2 g IV cada 12 h**, vancomicina 15-20 mg/kg cada 8-12 h, ampicilina 2 g cada 4 h.
+- **Dexametasona 10 mg IV cada 6 h por 4 días**, antes o junto con la **primera dosis** de antibiótico. Beneficio claro en neumococo.
+= Orden correcto :: Hemocultivos → **Dexametasona + antibiótico** → TC solo si está indicada → Punción lumbar
+- **TC antes de puncionar** si hay: inmunosupresión, enfermedad previa del SNC, crisis reciente, **papiledema**, alerta disminuido o focalidad.
+! **En tu examen:** agente más común en general = **S. pneumoniae**; en jóvenes y adultos, N. meningitidis y S. pneumoniae.
++ Petequias o púrpura + meningitis = **meningococo**. Aislamiento por gotas 24 h y **profilaxis a contactos**: rifampicina, ciprofloxacino o ceftriaxona.
+## Meningitis viral y encefalitis herpética
+> Meningitis: duele y molesta, pero piensa bien. **Encefalitis: cambia la conducta, el lenguaje o el alerta.**
+- **Meningitis viral:** la causa más común son los **enterovirus** (verano, niños y adultos jóvenes). Tratamiento de soporte.
+! **En tu examen:** la clave marca **herpes simple** como agente más común de meningitis viral. Las guías señalan **enterovirus**. El **VHS-1** es la causa más común de **encefalitis** esporádica, y el VHS-2 da meningitis recurrente (Mollaret).
+- **Encefalitis por VHS-1:** fiebre, cambios de conducta, afasia, crisis y alucinaciones olfatorias: afecta el **lóbulo temporal**.
+- RM: hiperintensidad **temporal medial e insular**, asimétrica. **PCR en LCR** confirma; si sale negativa muy temprano, se repite a los 3-7 días.
+% 10 mg/kg IV cada 8 h :: Aciclovir en adultos, por 14 a 21 días
+! **En tu examen:** aciclovir **10-15 mg/kg tres veces al día**. En adultos se usa 10; las dosis más altas son para niños pequeños. Hidratar y vigilar la creatinina, porque cristaliza en el túbulo.
+! Con sospecha de encefalitis, el aciclovir se inicia **sin esperar la PCR**: sin tratamiento muere cerca del 70 %.
++ Mujer joven con psicosis, crisis y movimientos de la boca, con RM normal: **encefalitis anti-NMDA**. Busca **teratoma ovárico**.
+## Neurocisticercosis
+> Larvas de **Taenia solium**. Se adquiere al ingerir **huevos** (heces de un portador), no por comer carne de cerdo; la carne da la teniasis intestinal.
+- **Parenquimatosa:** la manifestación más frecuente son las **crisis epilépticas**. **Extraparenquimatosa** (ventricular o subaracnoidea): hidrocefalia e hipertensión intracraneal.
+| Etapa ¦ Imagen
+| Vesicular (viva) ¦ Quiste con líquido claro y **escólex** («hoyo con punto»), sin edema
+| Coloidal (muriendo) ¦ **Anillo que capta contraste y edema**: aquí dan más síntomas
+| Granular nodular ¦ Nódulo que capta, menos edema
+| **Calcificada (inactiva)** ¦ **Nódulo hiperdenso pequeño, sin edema ni contraste**
+| Situación ¦ Tratamiento (IDSA 2017)
+| 1-2 quistes viables ¦ **Albendazol 15 mg/kg/día** (máx. 1200 mg) por 10-14 días
+| >2 quistes viables ¦ Albendazol + **praziquantel 50 mg/kg/día** por 10-14 días
+| **Calcificada** ¦ **Sin antiparasitario**: solo antiepiléptico
+| Intraventricular ¦ Extraer por endoscopia o cirugía
+| Subaracnoidea ¦ Antiparasitario prolongado + esteroide
+- **Siempre esteroide antes** del antiparasitario y **fondo de ojo** antes de empezar: un quiste ocular se puede romper.
+- Con hipertensión intracraneal o encefalitis cisticercosa **no** se da antiparasitario de entrada: primero bajar la presión.
+! **En tu examen:** manifestación más frecuente = **crisis epilépticas**; fase calcificada = nódulo hiperdenso sin edema ni captación.
+? LCR bacteriano :: Polimorfonucleares, glucosa baja y proteína alta.
+? LCR viral :: Linfocitos, glucosa normal y proteína normal o poco elevada.
+? LCR tuberculoso :: Linfocitos, glucosa baja y proteína muy alta.
+? Agente más común de meningitis bacteriana en adultos :: Streptococcus pneumoniae.
+? Empírico en adulto menor de 50 :: Ceftriaxona + vancomicina, con dexametasona.
+? Por qué se agrega ampicilina en mayores de 50 :: Para cubrir Listeria.
+? Cuándo va la dexametasona :: Antes o junto con la primera dosis de antibiótico.
+? Indicaciones de TC antes de la punción :: Inmunosupresión, lesión previa del SNC, crisis reciente, papiledema, alerta baja o focalidad.
+? Causa más común de meningitis viral :: Enterovirus (tu banco dice herpes simple).
+? Encefalitis herpética: sitio y tratamiento :: Lóbulo temporal; aciclovir 10 mg/kg IV cada 8 h por 14-21 días.
+? Manifestación más frecuente de la neurocisticercosis :: Crisis epilépticas.
+? Cómo se adquiere la cisticercosis :: Por ingerir huevos de Taenia solium.
+? Antes de dar albendazol :: Esteroide y fondo de ojo.
+? Neurocisticercosis calcificada: tratamiento :: Antiepiléptico, sin antiparasitario.
+Q Hombre de 62 años con fiebre, cefalea y rigidez de nuca, alerta y sin focalidad. ¿Qué esquema inicias? :: *Ceftriaxona, vancomicina, ampicilina y dexametasona :: Ceftriaxona sola :: Vancomicina y aciclovir :: Ampicilina y gentamicina || Después de los 50 años hay que cubrir Listeria.
+Q Mujer de 45 años con fiebre, conducta extraña de 2 días y crisis focal. El LCR tiene linfocitos, eritrocitos y glucosa normal. ¿Qué haces? :: *Aciclovir IV de inmediato :: Esperar la PCR :: Tratamiento antituberculoso :: Solo antiepiléptico || Encefalitis herpética: el retraso aumenta mortalidad y secuelas.
+Q Hombre de 30 años con primera crisis; la TC muestra un solo nódulo calcificado de 5 mm, sin edema. ¿Qué das? :: *Antiepiléptico sin antiparasitario :: Albendazol :: Albendazol y praziquantel :: Cirugía || El parásito ya está muerto; el antiparasitario no aporta.
+Q Paciente con papiledema, fiebre y rigidez de nuca. ¿Cuál es el orden correcto? :: *Hemocultivos, dexametasona y antibiótico, TC y luego punción :: TC, punción y luego antibiótico :: Punción, TC y antibiótico :: Esperar cultivos para dar antibiótico || El antibiótico nunca espera a la imagen.
+Q LCR con 200 linfocitos, glucosa de 20 mg/dL y proteína de 300 mg/dL, con tres semanas de cefalea y parálisis del VI par. ¿Qué piensas? :: *Meningitis tuberculosa :: Meningitis por enterovirus :: Meningococo :: Migraña con aura || Curso subagudo, pares craneales, glucosa baja y proteína muy alta.
+
+# Neuropatías: Guillain-Barré y diabética
+> Déficit distal, arreflexia y signos de motoneurona inferior: el problema está en el **nervio periférico**. La velocidad separa: días = Guillain-Barré; años = diabetes.
+## Guillain-Barré: cuadro y fisiopatología
+> Parálisis flácida **ascendente** que llega a su punto máximo en **menos de 4 semanas**, por mimetismo molecular tras una infección.
+- **Detonante:** 2 de cada 3 tuvieron diarrea o infección respiratoria en las 6 semanas previas. El más identificado es **Campylobacter jejuni**; también citomegalovirus, Epstein-Barr, Mycoplasma, Zika.
+- **Debilidad simétrica ascendente + arreflexia**; dolor lumbar o de piernas, parálisis facial **bilateral**, disautonomía (arritmias, cambios bruscos de presión).
+| Variante ¦ Pista
+| Desmielinizante (AIDP) ¦ La más común en Europa y Norteamérica
+| Axonal motora (AMAN) ¦ Más ligada a Campylobacter; frecuente en México, sobre todo en jóvenes
+| **Miller Fisher** ¦ **Oftalmoplejía, ataxia y arreflexia**; anticuerpo **anti-GQ1b**
+! **En tu examen:** el agente principal es **Campylobacter jejuni**.
+## Diagnóstico: criterios de Asbury
+> Es clínico. El LCR y la neuroconducción apoyan, pero en la primera semana pueden salir normales.
+| Necesarios ¦ Apoyan ¦ **Hacen dudar**
+| Debilidad progresiva de más de una extremidad ¦ Simetría, avance en días a 4 semanas ¦ **Nivel sensitivo definido**
+| Arreflexia o hiporreflexia ¦ Síntomas sensitivos leves ¦ Asimetría marcada y persistente
+| ¦ Nervios craneales, disautonomía ¦ Vejiga o recto afectados desde el inicio
+| ¦ **Disociación albuminocitológica**: proteína alta con <10 células ¦ >50 células en el LCR; fiebre al inicio
+! **En tu examen (verdadero):** un **nivel sensitivo** hace dudar del diagnóstico: obliga a buscar una **mielitis o compresión medular** con RM.
+## Tratamiento de Guillain-Barré
+> Dos opciones igual de eficaces, y vigilar la respiración.
+- **Inmunoglobulina IV 0.4 g/kg/día por 5 días**, ideal en las primeras 2 semanas, en quien no puede caminar solo.
+- **Recambio plasmático:** 4-5 sesiones, útil hasta las 4 semanas.
+- **No combinar** recambio seguido de inmunoglobulina. **Los esteroides no sirven.**
+- **Vigilar:** capacidad vital, conteo en una respiración, deglución, ritmo cardiaco y presión; profilaxis de trombosis.
+% <20 mL/kg :: Capacidad vital que obliga a pensar en intubar
+% <30 / <40 cmH₂O :: Presión inspiratoria máxima menor de 30 y espiratoria menor de 40: falla respiratoria cercana
+& 20-30-40 :: Regla para la UCI: capacidad vital <20 mL/kg, PIM <30 y PEM <40 cmH₂O
+! **En tu examen (falso):** la metilprednisolona **no** es primera línea en Guillain-Barré.
++ La saturación baja **al final**. Si el paciente no puede contar hasta 20 en una sola respiración, llama a terapia intensiva.
++ Si sigue empeorando después de **8 semanas** o recae varias veces, piensa en **CIDP** (la forma crónica): esa **sí** responde a esteroides.
+## Neuropatía diabética
+> La más común es la **polineuropatía simétrica distal**: empieza por los dedos de los pies y sube, porque el nervio más largo sufre primero.
+- **Clínica:** pérdida sensitiva en **guante y calcetín**, parestesias, ardor nocturno; se pierde temprano la **vibración** y el reflejo aquíleo.
+- **Factor principal:** **mal control glucémico crónico**; suman años de evolución, tabaco, hipertensión, triglicéridos.
+- **Tamizaje cada año:** desde el diagnóstico en la tipo 2 y a los 5 años en la tipo 1. **Monofilamento de 10 g** + vibración (128 Hz), pinchazo o aquíleo.
+| Otra forma ¦ Pista
+| Autonómica ¦ Taquicardia en reposo, hipotensión ortostática, gastroparesia, disfunción eréctil
+| Mononeuropatía ¦ III par **con pupila respetada**, túnel del carpo
+| Amiotrofia (radiculoplexopatía) ¦ Dolor de muslo, debilidad proximal y baja de peso
+- **Tratamiento del dolor**, además de controlar la glucosa:
+| Dolor: primera línea ¦ Cuidado
+| **Pregabalina, gabapentina** ¦ Sedación, edema; ajustar en daño renal
+| **Duloxetina** ¦ Náusea; evitar en hepatopatía
+| Amitriptilina ¦ Anticolinérgico; evitar en cardiópatas y adultos mayores
+- Los **opioides no** se recomiendan para el dolor crónico de la neuropatía.
+! **En tu examen:** factor más asociado = **control glucémico deficiente crónico**; clínica más frecuente = pérdida sensitiva en **guante y calcetín** con parestesias.
++ Con **metformina** por años, pide **vitamina B12**: su déficit imita y empeora la neuropatía, y es reversible.
+? Guillain-Barré en una frase :: Debilidad ascendente simétrica con arreflexia que llega al máximo en menos de 4 semanas.
+? Agente más relacionado con Guillain-Barré :: Campylobacter jejuni.
+? LCR en Guillain-Barré :: Disociación albuminocitológica: proteína alta con pocas células.
+? Dato que hace dudar de Guillain-Barré :: Nivel sensitivo definido.
+? Miller Fisher :: Oftalmoplejía, ataxia y arreflexia; anti-GQ1b.
+? Tratamiento de Guillain-Barré :: Inmunoglobulina 0.4 g/kg/día por 5 días o recambio plasmático. Sin esteroides.
+? Regla 20-30-40 :: Capacidad vital <20 mL/kg, PIM <30 y PEM <40 cmH₂O: UCI.
+? CIDP frente a Guillain-Barré :: La CIDP avanza más de 8 semanas y responde a esteroides.
+? Neuropatía diabética más frecuente :: Polineuropatía simétrica distal, en guante y calcetín.
+? Tamizaje de neuropatía diabética :: Monofilamento de 10 g más otra prueba, cada año.
+? Primera línea del dolor neuropático diabético :: Pregabalina, gabapentina, duloxetina o amitriptilina.
+? Vitamina a revisar con metformina :: B12.
+Q Hombre de 25 años con debilidad que subió de los pies a los muslos en 5 días, arreflexia y diarrea hace 2 semanas. Ya no camina solo. ¿Qué tratamiento das? :: *Inmunoglobulina IV :: Metilprednisolona IV :: Prednisona oral :: Inmunoglobulina después de recambio plasmático || Guillain-Barré: inmunoglobulina o recambio, no los dos seguidos, y sin esteroides.
+Q Mujer con paraparesia aguda, arreflexia, retención urinaria y anestesia por debajo de T8. ¿Qué haces primero? :: *RM de columna urgente :: Neuroconducción :: Inmunoglobulina IV :: Punción lumbar y observar || El nivel sensitivo y la vejiga hacen dudar de Guillain-Barré: puede ser choque medular.
+Q En un paciente con Guillain-Barré, ¿qué dato avisa antes de la falla respiratoria? :: *Caída de la capacidad vital :: Saturación de 95 % :: Lactato de 1.5 :: Temperatura de 37.5 || La saturación y la gasometría se alteran tarde.
+Q Hombre de 58 años con diabetes de 15 años y ardor nocturno en pies, con insuficiencia hepática. ¿Qué fármaco evitas? :: *Duloxetina :: Pregabalina :: Gabapentina :: Capsaicina tópica || La duloxetina se evita en hepatopatía.
+Q Paciente con visión doble, marcha inestable y arreflexia tras una gripe, con fuerza normal. ¿Qué anticuerpo esperas? :: *Anti-GQ1b :: Antiacuaporina 4 :: Anti-MOG :: Antirreceptor de acetilcolina || Es el síndrome de Miller Fisher.

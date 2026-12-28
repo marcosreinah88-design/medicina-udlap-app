@@ -1,0 +1,337 @@
+@e endocrinologia | Endocrinología
+
+@a end-cad | Crisis hiperglucémica
+@f ada-crisis-2024, ccjm-crisis
+@g s4/apps/farmacologia-ii.html | insulinas › insulina regular
+@x ENARM | Antes de la insulina se mira el potasio: con menos de 3.5 se repone primero.
+@x MIR | Consenso 2024: glucosa desde 200 mg/dL o diabetes conocida; ya no se pide 250.
+@x USMLE | La brecha aniónica cerrada, no la glucosa normal, dice que la cetoacidosis se resolvió.
+D tipo | ¿Qué crisis es? | ¿Qué muestran cetonas, pH y osmolalidad?
+W La falta casi total de insulina produce cetonas; si queda algo de insulina, domina la deshidratación.
+K Cetoacidosis: glucosa de 200 o más o diabetes conocida, β-hidroxibutirato de 3 mmol/L o más y pH menor de 7.3 o HCO3 menor de 18.
+> cad | Cetonas altas y acidosis | liq
+> ehh | Osmolalidad alta, pocas cetonas | ehh
+A ehh | Líquidos primero e insulina en dosis baja | ¿Cómo empiezas?
+- Insulina 0.1 U/kg/h antes que los líquidos | Mete agua a la célula y puede causar colapso circulatorio.
+- Corregir la glucosa a 100 mg/dL en 4 h | La corrección brusca causa edema cerebral.
+W Faltan muchos litros: con solo hidratar la glucosa ya baja.
+K Glucosa de 600 mg/dL o más y osmolalidad efectiva mayor de 300. Insulina 0.05 U/kg/h; bajar 90-120 mg/dL por hora como máximo.
+A liq | Cristaloide IV | ¿Qué va primero?
+- Insulina en bolo de inmediato | Sin conocer el potasio puede causar una arritmia mortal.
+- Bicarbonato | Solo se considera con pH menor de 7.0.
+W Recupera la circulación y baja las hormonas que producen cetonas.
+K 500-1000 mL/h las primeras 2-4 h; bolos de 250 mL si hay falla cardiaca o renal.
+> k
+D k | Potasio antes de la insulina | ¿Cuánto potasio tiene?
+W La insulina mete potasio a la célula: si ya está bajo, lo vuelve mortal.
+K Cortes: 3.5 y 5.0 mmol/L.
+> bajo | Menor de 3.5 | reponer
+> medio | De 3.5 a 5.0 | ins
+> alto | Mayor de 5.0 | sink
+A reponer | Reponer potasio y posponer la insulina | ¿Qué haces?
+- Insulina y potasio al mismo tiempo | El potasio cae más rápido de lo que se repone.
+- Solo insulina | Riesgo de arritmia y parálisis respiratoria.
+W Primero la seguridad del corazón.
+K 10 mmol/h IV hasta que pase de 3.5 mmol/L; entonces se inicia la insulina.
+A sink | Insulina sin potasio y medirlo cada 2 h | ¿Qué haces?
+- Agregar potasio desde el inicio | Ya está alto.
+- Quelante de potasio y esperar | La insulina y los líquidos lo bajan solos.
+W El potasio total está bajo, aunque el sérico salga alto: caerá con la insulina.
+K Insulina 0.1 U/kg/h. Se agrega potasio en cuanto baje de 5.0.
+A ins | Insulina 0.1 U/kg/h y potasio en los líquidos | ¿Qué haces?
+- Insulina sin potasio | En pocas horas habrá hipopotasemia.
+- Insulina subcutánea cada 8 h | No sirve en una cetoacidosis moderada o grave.
+W Se apaga la cetogénesis y se repone el potasio que va a entrar a la célula.
+K Meta de potasio: 4-5 mmol/L.
+> control
+D control | Controles cada 2-4 h | ¿Qué muestran los controles?
+W La glucosa se corrige antes que la acidosis: no son lo mismo.
+K Resuelta: cetonas menores de 0.6 mmol/L y pH de 7.3 o más o HCO3 de 18 o más.
+> dex | Glucosa menor de 250, aún con acidosis | dextrosa
+> fin | Acidosis resuelta | basal
+A dextrosa | Agregar dextrosa y bajar la insulina | ¿Qué haces?
+- Suspender la insulina | Las cetonas vuelven a subir.
+- Seguir igual | Causará hipoglucemia.
+W La insulina sigue siendo necesaria para limpiar las cetonas; la dextrosa evita la hipoglucemia.
+K Dextrosa al 5-10 % e insulina a 0.05 U/kg/h; glucosa cerca de 200 mg/dL.
+A basal | Insulina basal 1-2 h antes de quitar la infusión | ¿Cómo haces el cambio?
+- Quitar la infusión y dar basal al día siguiente | La insulina IV dura minutos: reaparece la cetoacidosis.
+- Cambiar a metformina | No sustituye a la insulina tras una cetoacidosis.
+W La basal necesita tiempo para actuar antes de retirar la IV.
+K Traslape de 1-2 h.
+R 1 | Cetoacidosis con hipopotasemia | Mujer de 22 años con diabetes tipo 1. Vómito desde hace 2 días.
+. tipo cad | Glucosa 412 mg/dL, pH 7.12, HCO3 9, β-hidroxibutirato 6.8 mmol/L.
+. k bajo | Potasio de 2.9 mmol/L.
+R 2 | Cetoacidosis con potasio alto | Hombre de 30 años que dejó la insulina. Respiración rápida y profunda.
+. tipo cad | Glucosa 520 mg/dL, pH 7.05, β-hidroxibutirato 8.1 mmol/L.
+. k alto | Potasio de 5.9 mmol/L; ECG sin cambios.
+R 3 | Glucosa corregida, acidosis no | Hombre de 19 años con neumonía y diabetes tipo 1.
+. tipo cad | Glucosa 388 mg/dL, pH 7.18, β-hidroxibutirato 5.4 mmol/L.
+. k medio | Potasio de 4.3 mmol/L.
+. control dex | A las 6 h: glucosa 230 mg/dL, pH 7.24, HCO3 14.
+R 4 | Cetoacidosis resuelta | Mujer de 35 años con diabetes tipo 1 e infección urinaria.
+. tipo cad | Glucosa 450 mg/dL, pH 7.21, β-hidroxibutirato 4.9 mmol/L.
+. k medio | Potasio de 4.0 mmol/L.
+. control fin | A las 14 h: pH 7.36, HCO3 20, cetonas 0.4 mmol/L. Ya tiene hambre.
+R 5 | Estado hiperosmolar | Hombre de 76 años con diabetes tipo 2. Somnoliento y muy deshidratado tras una semana de gripa.
+. tipo ehh | Glucosa 890 mg/dL, osmolalidad efectiva 338, pH 7.36, β-hidroxibutirato 0.8 mmol/L.
+
+@a end-dm2 | Diabetes tipo 2: diagnóstico e inicio
+@f ada-dx-2026, ada-tx-2026, ada-2026
+@g s4/apps/farmacologia-ii.html | insulina e hipoglucemiantes orales › hipoglucemiantes: 6 familias
+@g s4/apps/farmacologia-ii.html | sensibilizadores › metformina
+@g s4/apps/farmacologia-ii.html | otros hipoglucemiantes › inhibidores de sglt2
+@g s1/guias/bioquimica.html | integracion metabolica y quimica sanguinea › diagnostico de diabetes (ada)
+@x ENARM | Sin síntomas se necesitan dos resultados alterados, de la misma muestra o de dos.
+@x MIR | El fármaco se elige por la comorbilidad, sin importar la HbA1c.
+@x USMLE | iSGLT2: insuficiencia cardiaca y riñón. GLP-1: aterosclerosis y peso.
+D dx | ¿Se confirma? | ¿Qué dicen los resultados?
+W Una sola prueba puede fallar; solo los síntomas claros con glucosa muy alta evitan repetirla.
+K HbA1c de 6.5 % o más, ayuno de 126 mg/dL o más, 200 o más a las 2 h de 75 g, o 200 o más al azar con síntomas.
+> si | Dos pruebas alteradas, o 200 o más con síntomas | cata
+> una | Una sola prueba alterada, sin síntomas | repetir
+> pre | Entre lo normal y la diabetes | predm
+A repetir | Repetir la prueba | ¿Qué haces?
+- Iniciar metformina | Aún no hay diagnóstico.
+- Control en 3 años | Una prueba en rango de diabetes no puede esperar.
+W El diagnóstico necesita un segundo resultado alterado.
+K Se repite la que salió alterada; si vuelve a salir, queda confirmado.
+A predm | Programa intensivo de estilo de vida | ¿Qué haces?
+- Insulina basal | No hay diabetes.
+- Sulfonilurea | Causa hipoglucemia y no previene la diabetes.
+W Bajar de peso y moverse reduce más de la mitad la progresión.
+K HbA1c 5.7-6.4 %, ayuno 100-125 o 140-199 a las 2 h. Meta: bajar 5-7 % del peso o más y 150 min por semana de ejercicio.
+D cata | ¿Hiperglucemia grave o pérdida de peso? | Diabetes confirmada. ¿Hay catabolismo o cifras muy altas?
+W El catabolismo indica falta de insulina.
+K HbA1c mayor de 10 %, glucosa de 300 mg/dL o más, o pérdida de peso con síntomas.
+> si | Sí | insu
+> no | No | comor
+A insu | Iniciar insulina basal | ¿Con qué empiezas?
+- Solo dieta por 3 meses | Con catabolismo se retrasa el tratamiento.
+- Acarbosa | Baja muy poco la HbA1c.
+W Corrige la glucotoxicidad; después muchas veces se puede retirar.
+K 10 U al día o 0.1-0.2 U/kg al día. Descartar cetoacidosis.
+D comor | Comorbilidad que decide el fármaco | ¿Qué otra enfermedad tiene?
+W Hay fármacos que evitan muertes y diálisis además de bajar la glucosa.
+K Se elige por la comorbilidad, sin importar la HbA1c.
+> ic | Insuficiencia cardiaca | sglt
+> asc | Infarto o ictus previo | glp
+> erc | Enfermedad renal con albuminuria | sglt2
+> nada | Ninguna | metf
+A sglt | Inhibidor de SGLT2 | ¿Qué fármaco no puede faltar?
+- Pioglitazona | Retiene líquidos: está contraindicada en insuficiencia cardiaca sintomática.
+- Saxagliptina | Se asoció con más hospitalizaciones por insuficiencia cardiaca.
+W Reduce hospitalizaciones por insuficiencia cardiaca con cualquier fracción de expulsión.
+K Se puede iniciar con TFGe de 20 o más.
+A glp | Agonista de GLP-1 o inhibidor de SGLT2 | ¿Qué fármaco no puede faltar?
+- Glibenclamida | Causa hipoglucemia y no reduce eventos.
+- Sitagliptina | Es neutra: no reduce eventos cardiovasculares.
+W Con beneficio demostrado reducen infarto, ictus y muerte cardiovascular.
+K El agonista de GLP-1 además baja más de peso.
+A sglt2 | Inhibidor de SGLT2 con IECA o ARA II | ¿Qué combinación protege el riñón?
+- IECA más ARA II | Juntos aumentan la hiperpotasemia y la lesión renal.
+- Metformina en dosis máxima | No frena el daño renal; con TFGe menor de 45 se reduce y con menos de 30 se suspende.
+W Bajan la presión dentro del glomérulo por dos vías distintas.
+K TFGe de 20-60 o albuminuria. Con menos de 30 se prefiere un agonista de GLP-1 para la glucosa.
+A metf | Metformina y cambios de estilo de vida | ¿Con qué empiezas?
+- Glibenclamida | Hipoglucemia y aumento de peso.
+- Esperar a que la HbA1c llegue a 8 % | Tratar temprano evita complicaciones.
+W Es eficaz, barata y no causa hipoglucemia.
+K No iniciar con TFGe menor de 45; suspender con menos de 30. Si hay obesidad, pensar en un agonista de GLP-1.
+R 1 | Una sola prueba alterada | Mujer de 44 años en revisión de rutina, sin síntomas.
+. dx una | Glucosa en ayuno 131 mg/dL; HbA1c 6.1 %.
+R 2 | Prediabetes | Hombre de 39 años con IMC de 31. Sin síntomas.
+. dx pre | HbA1c 6.0 % y glucosa en ayuno 112 mg/dL.
+R 3 | Hiperglucemia con catabolismo | Hombre de 50 años con sed y poliuria. Bajó 9 kg en 2 meses.
+. dx si | Glucosa al azar 386 mg/dL.
+. cata si | HbA1c 11.8 %; sin cetonas.
+R 4 | Diabetes con insuficiencia cardiaca | Mujer de 66 años con FEVI de 32 %.
+. dx si | HbA1c 7.4 % y glucosa en ayuno 141 mg/dL.
+. cata no | Peso estable, sin poliuria.
+. comor ic | Disnea de medianos esfuerzos; TFGe 62.
+R 5 | Diabetes con infarto previo | Hombre de 59 años con obesidad. Infarto hace un año.
+. dx si | Dos HbA1c: 7.9 % y 8.0 %.
+. cata no | Sin síntomas.
+. comor asc | FEVI de 58 % y TFGe de 88.
+R 6 | Diabetes con daño renal | Mujer de 55 años que ya toma losartán.
+. dx si | HbA1c 7.6 % y glucosa en ayuno 149 mg/dL.
+. cata no | Peso estable.
+. comor erc | TFGe de 42 y albúmina/creatinina de 460 mg/g.
+R 7 | Diabetes sin complicaciones | Hombre de 47 años con IMC de 27.
+. dx si | HbA1c 7.1 % y glucosa en ayuno 138 mg/dL.
+. cata no | Sin síntomas ni pérdida de peso.
+. comor nada | Corazón y riñón normales; TFGe de 95.
+
+@e nefrologia | Nefrología
+
+@a nef-hiperk | Potasio alto
+@f msd-hiperk, ukka-hiperk
+@g s6/nefrologia/index.html | trastornos del potasio › hiperpotasemia: tratamiento
+@g s6/nefrologia/index.html | trastornos del potasio › hiperpotasemia: causas
+@x ENARM | Con cambios en el ECG, lo primero es el calcio, aunque no baje el potasio.
+@x MIR | Orden: estabilizar (calcio), meter a la célula (insulina, salbutamol) y eliminar.
+@x USMLE | Potasio alto con ECG normal y muestra hemolizada: repetir antes de tratar.
+D real | ¿Qué tan grave es? | ¿Qué dicen el valor y el ECG?
+W El riesgo es eléctrico: el ECG pesa tanto como el número.
+K Leve 5.5-5.9, moderada 6.0-6.4, grave 6.5 mEq/L o más.
+> grave | 6.5 o más, o cambios en el ECG | ca
+> mod | De 6.0 a 6.4 con ECG normal | mover
+> leve | De 5.5 a 5.9 con ECG normal | quitar
+> falsa | Muestra hemolizada, sin causa ni cambios | rep
+A rep | Repetir la muestra sin torniquete prolongado | ¿Qué haces?
+- Gluconato de calcio e insulina | Tratar una cifra falsa puede causar hipoglucemia e hipopotasemia.
+- Hemodiálisis | No hay hiperpotasemia real.
+W Las células rotas en el tubo liberan potasio.
+K Repetir de inmediato, con ECG a la mano.
+A quitar | Suspender fármacos y ajustar la dieta | ¿Qué haces?
+- Calcio IV | Sin cambios en el ECG ni potasio grave no aporta.
+- Hemodiálisis urgente | Es desproporcionada.
+W Casi siempre hay un fármaco: IECA, ARA II, espironolactona, trimetoprim o AINE.
+K Repetir en días. Un quelante permite conservar el IECA si es necesario.
+A mover | Buscar la causa, dar quelante y repetir pronto | ¿Qué haces?
+- Alta y control en un mes | Puede subir en horas.
+- Solo bicarbonato IV | Solo ayuda si hay acidosis.
+W Hay tiempo de eliminarlo, pero no de ignorarlo. Si sube rápido, insulina con glucosa.
+K Repetir en las siguientes horas; ECG en todo paciente con 6.0 o más.
+A ca | Gluconato de calcio IV | ¿Qué va primero?
+- Insulina con glucosa | Tarda 15-30 min: el corazón no puede esperar.
+- Poliestireno oral | Tarda horas.
+W Protege la membrana del miocardio en minutos; no baja el potasio.
+K 10-30 mL al 10 % en 5-10 min. Dura 20-30 min: se repite si el ECG no mejora.
+> shift
+A shift | Insulina con glucosa y salbutamol | ¿Qué sigue?
+- Furosemida sola | Es lenta y no sirve si no orina.
+- Salbutamol solo | No funciona en todos: siempre acompaña a la insulina.
+W Meten el potasio a la célula mientras se elimina.
+K Insulina regular 10 U IV (5 U si hay riesgo de hipoglucemia) con 25 g de glucosa; salbutamol nebulizado 10-20 mg.
+> elim
+D elim | ¿Cómo se elimina? | El ECG mejoró. ¿Cómo está el riñón?
+W Lo que entró a la célula vuelve a salir en 4-6 h: hay que sacarlo del cuerpo.
+K Vigilar glucosa cada hora por 6 h y el potasio a las 1, 2, 4 y 6 h.
+> no | Anuria o no responde | hd
+> si | Orina bien | diur
+A hd | Hemodiálisis urgente | ¿Qué sigue?
+- Repetir insulina cada hora | No elimina potasio y causa hipoglucemia.
+- Quelante y esperar 24 h | Es demasiado lento.
+W Es la forma más rápida de sacar potasio cuando el riñón no puede.
+K 6.5 mEq/L o más que no cede, o falla renal con anuria.
+A diur | Diurético de asa o quelante y tratar la causa | ¿Qué sigue?
+- Hemodiálisis de rutina | El riñón puede eliminarlo.
+- Alta con ECG normal | Hay riesgo de rebote.
+W Con riñón funcional, se elimina por la orina y el intestino.
+K Suspender lo que lo elevó y repetir antes del alta.
+R 1 | Hiperpotasemia falsa | Mujer de 30 años sana, en un estudio preoperatorio.
+. real falsa | Potasio 6.3 mEq/L, muestra hemolizada, creatinina 0.7 y ECG normal.
+R 2 | Hiperpotasemia leve por fármacos | Hombre de 64 años que toma enalapril y espironolactona.
+. real leve | Potasio 5.7 mEq/L y ECG normal.
+R 3 | Hiperpotasemia moderada | Mujer de 70 años con TFGe de 28. Tomó trimetoprim-sulfametoxazol.
+. real mod | Potasio 6.2 mEq/L y ECG normal.
+R 4 | Hiperpotasemia grave con anuria | Hombre de 52 años en hemodiálisis que faltó a una sesión. Debilidad en las piernas.
+. real grave | Potasio 7.6 mEq/L, sin onda P y QRS de 0.14 s.
+. elim no | No orina desde hace dos años.
+R 5 | Hiperpotasemia grave con riñón funcional | Hombre de 58 años deshidratado que toma losartán e ibuprofeno.
+. real grave | Potasio 6.8 mEq/L con ondas T picudas.
+. elim si | Tras hidratarlo orina 80 mL/h.
+
+@a nef-hipona | Sodio bajo
+@f ese-hipona, pmc-hipona-2016, msd-hiponatremia
+@g s6/nefrologia/index.html | trastornos del sodio y del agua › hiponatremia: como se estudia
+@g s6/nefrologia/index.html | trastornos del sodio y del agua › corregir la hiponatremia sin danar
+@x ENARM | Síntomas graves: solución hipertónica sin esperar la osmolalidad.
+@x MIR | Guía europea: 150 mL de NaCl al 3 % en 20 min; meta inicial, subir 5 mmol/L.
+@x USMLE | Corregir de más causa desmielinización osmótica; en EUA el límite usual es 8 mEq/L en 24 h.
+D sint | ¿Síntomas graves? | ¿Qué síntomas tiene?
+W Los síntomas reflejan edema cerebral: mandan sobre el número y sobre la causa.
+K Graves: convulsión, coma, vómito o somnolencia profunda.
+> si | Graves | hiper
+> no | Leves o ninguno | osm
+A hiper | NaCl al 3 %, 150 mL en 20 min | ¿Qué haces primero?
+- Solución salina al 0.9 % | Es lenta y en el SIADH puede bajar más el sodio.
+- Restricción de líquidos | No salva a un paciente que convulsiona.
+W Subir poco el sodio ya reduce el edema cerebral.
+K Se repite si no mejora. Meta inicial: subir 5 mmol/L.
+> control
+D control | Control del sodio | ¿Cuánto subió?
+W El cerebro adaptado al sodio bajo se daña si se corrige de golpe.
+K Límite: 10 mmol/L en 24 h; 8 si hay alcoholismo, desnutrición, hepatopatía o hipopotasemia.
+> bien | Subió 5 y mejoró | parar
+> mucho | Subió más del límite | bajar
+A parar | Suspender la hipertónica y buscar la causa | ¿Qué sigue?
+- Seguir hasta 135 mmol/L hoy | Rebasa el límite y puede causar desmielinización.
+- Alta | Puede volver a bajar si no se trata la causa.
+W Ya pasó el peligro del edema: ahora el riesgo es corregir de más.
+K No pasar de 10 mmol/L en 24 h ni de 18 en 48 h.
+A bajar | Dextrosa al 5 % con o sin desmopresina | ¿Qué haces?
+- Continuar igual | Aumenta el riesgo de desmielinización.
+- Furosemida | Hace perder agua libre y sube más el sodio.
+W Volver a bajar el sodio a tiempo puede evitar el daño.
+K Subida de más de 10 mmol/L en 24 h (más de 8 si hay riesgo).
+D osm | Osmolalidad sérica | ¿Cómo está la osmolalidad?
+W Si la sangre no está diluida, el sodio bajo es un espejismo o hay otro soluto.
+K Hipotónica: menor de 275 mOsm/kg.
+> alta | 275 o más | otro
+> baja | Menor de 275 | osmu
+A otro | Buscar glucosa, lípidos o proteínas altas | ¿Qué haces?
+- Restringir líquidos | No hay exceso de agua.
+- Solución hipertónica | Aumentaría una osmolalidad que ya está alta.
+W La glucosa saca agua de la célula y diluye el sodio.
+K Sumar cerca de 2 mmol/L de sodio por cada 100 mg/dL de glucosa arriba de 100.
+D osmu | Osmolalidad urinaria | ¿Qué hace el riñón con el agua?
+W Una orina muy diluida dice que la ADH está apagada, como debe ser.
+K Corte: 100 mOsm/kg.
+> dil | 100 o menos | agua
+> conc | Mayor de 100 | nau
+A agua | Restringir agua y dar solutos | ¿Qué haces?
+- Desmopresina | Retiene más agua.
+- Tolvaptán | No hay ADH que bloquear.
+W El riñón funciona: entra más agua, o muy pocos solutos, de lo que puede manejar.
+K Polidipsia, cerveza en exceso o dieta de té y pan.
+D nau | Sodio urinario y volumen | ¿Qué dicen el sodio urinario y la exploración?
+W El sodio urinario dice si el riñón siente que falta volumen.
+K Corte: 30 mmol/L.
+> hipo | 30 o menos, deshidratado | salina
+> edema | 30 o menos, con edema | cong
+> eu | Mayor de 30, volumen normal | siadh
+A salina | Solución salina al 0.9 % | ¿Qué das?
+- Restricción de líquidos | Empeora la hipovolemia.
+- Tolvaptán | Contraindicado en hipovolemia.
+W Al reponer el volumen se apaga la ADH; el sodio puede subir muy rápido.
+K Medir sodio cada 4-6 h: al empezar a orinar mucho, corrige de golpe.
+A cong | Tratar la enfermedad, restringir agua y diurético | ¿Qué das?
+- Solución salina al 0.9 % | Aumenta el edema.
+- Dieta rica en sal | Retiene más líquido.
+W Insuficiencia cardiaca y cirrosis: sobra agua, pero el riñón percibe poco flujo.
+K Furosemida y tratamiento de la causa.
+A siadh | Descartar tiroides y suprarrenal; restringir líquidos | ¿Qué haces?
+- Solución salina al 0.9 % | El riñón retiene el agua y el sodio baja más.
+- Desmopresina | Es la hormona que ya sobra.
+W Es SIADH solo si TSH, cortisol y riñón son normales y no toma tiazida.
+K Restricción a 1 L al día o menos; si falla, sal con diurético de asa, urea o tolvaptán.
+R 1 | Hiponatremia grave, buena respuesta | Mujer de 45 años que tomó 7 L de agua en un maratón. Convulsiona.
+. sint si | Sodio de 116 mmol/L, en estado posictal.
+. control bien | Tras dos bolos: sodio de 121 y ya habla.
+R 2 | Corrección excesiva | Hombre de 58 años con alcoholismo. Estuporoso, sodio de 108 mmol/L.
+. sint si | No obedece órdenes y vomita.
+. control mucho | A las 12 h orina 400 mL/h y el sodio es de 121.
+R 3 | Hiponatremia por hiperglucemia | Hombre de 61 años con diabetes. Sodio de 126 mmol/L.
+. sint no | Alerta, solo con sed.
+. osm alta | Osmolalidad de 302 mOsm/kg; glucosa de 640 mg/dL.
+R 4 | Polidipsia primaria | Mujer de 38 años con esquizofrenia. Sodio de 127 mmol/L.
+. sint no | Sin síntomas.
+. osm baja | Osmolalidad de 262 mOsm/kg.
+. osmu dil | Osmolalidad urinaria de 62 mOsm/kg.
+R 5 | Hipovolemia | Hombre de 29 años con diarrea desde hace 4 días. Sodio de 128 mmol/L.
+. sint no | Mareo al levantarse.
+. osm baja | Osmolalidad de 266 mOsm/kg.
+. osmu conc | Osmolalidad urinaria de 520 mOsm/kg.
+. nau hipo | Sodio urinario de 9 mmol/L; mucosas secas.
+R 6 | Hiponatremia en insuficiencia cardiaca | Mujer de 73 años con FEVI de 25 %. Sodio de 129 mmol/L.
+. sint no | Orientada, con disnea.
+. osm baja | Osmolalidad de 268 mOsm/kg.
+. osmu conc | Osmolalidad urinaria de 430 mOsm/kg.
+. nau edema | Sodio urinario de 14 mmol/L; edema hasta las rodillas.
+R 7 | SIADH | Hombre de 66 años, fumador, con una masa pulmonar central. Sodio de 124 mmol/L.
+. sint no | Náusea leve.
+. osm baja | Osmolalidad de 258 mOsm/kg.
+. osmu conc | Osmolalidad urinaria de 480 mOsm/kg.
+. nau eu | Sodio urinario de 62 mmol/L; sin edema ni deshidratación.

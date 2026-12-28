@@ -93,7 +93,7 @@ font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
       const B=root.querySelector(".ak-body");if(view){view.destroy();view=null}B.innerHTML="";
       if(ui.tab==="repasar"){
         const P=()=>st.meta();
-        view=S.reviewer(B,{title:()=>name+(ui.tema?" · "+ui.tema:""),cards:srsCards,ids:[M],newLim:()=>P().lim!=null?P().lim:20,revLim:()=>P().rlim||200,
+        view=S.reviewer(B,{title:()=>name+(ui.tema?" · "+ui.tema:""),cards:srsCards,ids:[M],newLim:()=>S.lim(M,"n"),revLim:()=>S.lim(M,"r"),
           setLim:o=>st.set(o),onStats:()=>{ui.tab="stats";draw()},shuffleNew:true});
         return;
       }

@@ -1,0 +1,282 @@
+@e neumologia | Neumología
+
+@a neu-nac | Neumonía adquirida en la comunidad
+@f ats-nac-2025, idsa-nac-2019, msd-nac
+@g s5/imagenologia/index.html | torax › neumonia
+@x ENARM | CURB-65 decide dónde se trata: 0-1 en casa, 2 hospital, 3 o más grave.
+@x MIR | La gravedad se define por criterios mayores y menores, no solo por la escala.
+@x USMLE | ATS 2025: 3-4 días bastan si no es grave y ya está estable.
+D curb | CURB-65 | Radiografía con infiltrado. ¿Cuántos puntos tiene?
+W Estima la mortalidad a 30 días con datos que se obtienen en minutos.
+K Un punto por: confusión, BUN mayor de 19 mg/dL, FR de 30 o más, PAS menor de 90 o PAD de 60 o menos, y 65 años o más. Con hipoxemia o criterios de gravedad se hospitaliza aunque sume 0.
+> bajo | 0 o 1 | comor
+> alto | 2 o más | grave
+D comor | ¿Enfermedades crónicas? | ¿Tiene comorbilidades?
+W Aumentan el riesgo de bacterias resistentes y de fracaso.
+K Corazón, pulmón, hígado o riñón crónicos, diabetes, alcoholismo, cáncer o asplenia.
+> no | No | amoxi
+> si | Sí | doble
+A amoxi | Amoxicilina | ¿Qué das en casa?
+- Ciprofloxacino | Cubre mal al neumococo.
+- Ceftriaxona y hospitalizar | El riesgo de muerte es bajo.
+W El neumococo es la causa bacteriana que no se puede dejar sin cubrir.
+K 1 g cada 8 h; alternativa, doxiciclina 100 mg cada 12 h. Macrólido solo si la resistencia local es menor de 25 %.
+A doble | Amoxicilina con clavulanato más macrólido | ¿Qué das en casa?
+- Amoxicilina sola | No cubre *H. influenzae* productor de betalactamasa ni atípicos.
+- Azitromicina sola | Falla por resistencia del neumococo.
+W Cubre neumococo, *H. influenzae* y atípicos.
+K Alternativa: levofloxacino 750 mg al día.
+D grave | ¿Neumonía grave? | ¿Cumple criterios de gravedad?
+W Reconocerla temprano evita la llegada tardía a terapia intensiva.
+K Un criterio mayor (vasopresor o ventilador) o 3 menores: FR de 30 o más, PaO2/FiO2 de 250 o menos, multilobar, confusión, BUN de 20 o más, leucopenia, plaquetas bajas, hipotermia o hipotensión.
+> no | No | piso
+> si | Sí | uci
+A piso | Hospitalizar: ceftriaxona y azitromicina | ¿Qué das?
+- Vancomicina y meropenem | Solo con factores de riesgo de SARM o *Pseudomonas*.
+- Amoxicilina en casa | Con 2 puntos el riesgo ya es intermedio.
+W El macrólido cubre atípicos y se asocia con menor mortalidad.
+K Ceftriaxona 1-2 g al día y azitromicina 500 mg al día. De 3 a 4 días si se estabiliza pronto (ATS 2025).
+A uci | Terapia intensiva, doble antibiótico e hidrocortisona | ¿Qué das?
+- Levofloxacino solo | En la grave no se usa un solo fármaco.
+- Esperar los cultivos | Cada hora de retraso cuenta.
+W La inflamación excesiva daña el pulmón: el esteroide reduce muertes en la grave.
+K Betalactámico más macrólido o levofloxacino. Hidrocortisona 200 mg al día; no si la causa es influenza. Al menos 5 días.
+R 1 | Neumonía leve sin comorbilidades | Hombre de 30 años con fiebre, tos y esputo de 3 días. Consolidación basal derecha.
+. curb bajo | Alerta, FR 20/min, TA 122/76 mmHg y BUN 12: 0 puntos.
+. comor no | Sano, no toma medicamentos.
+R 2 | Neumonía leve con comorbilidades | Mujer de 57 años con EPOC y diabetes. Tos y fiebre desde ayer.
+. curb bajo | FR 24/min, TA 128/78 mmHg y BUN 17: 0 puntos. SpO2 94 %.
+. comor si | EPOC y diabetes tipo 2.
+R 3 | Neumonía moderada | Mujer de 74 años con fiebre y disnea.
+. curb alto | 74 años y BUN de 26: 2 puntos. FR 24/min.
+. grave no | Un solo lóbulo, PaO2/FiO2 de 310 y TA 118/68; solo un criterio menor.
+R 4 | Neumonía grave | Hombre de 69 años con fiebre y confusión.
+. curb alto | Confuso, FR 36/min, BUN 34 y 69 años: 4 puntos.
+. grave si | Tres lóbulos afectados y PaO2/FiO2 de 180. Prueba de influenza negativa.
+
+@a neu-asma | Crisis asmática en el adulto
+@f gina-2026, msd-crisis-asma
+@g s3/fisiologia-clinica/index.html | sistema respiratorio › asma
+@x ENARM | PaCO2 normal o alta en una crisis: se está agotando.
+@x MIR | Al alta siempre con corticoide inhalado, nunca salbutamol solo.
+@x USMLE | Sulfato de magnesio 2 g IV si no responde al tratamiento inicial.
+D sev | Gravedad inicial | ¿Qué tan grave es?
+W Se valora hablando con el paciente, sin esperar la radiografía.
+K Grave: palabras sueltas, FR mayor de 30, FC mayor de 120, SpO2 menor de 92 % o PEF menor de 50 %. Riesgo de muerte: somnolencia, confusión o tórax silente.
+> leve | Habla en frases, sin agitación | saba
+> grave | Dice palabras, usa músculos accesorios | triple
+> vital | Somnoliento o tórax silente | uci
+A uci | Terapia intensiva y preparar intubación | Ya recibe salbutamol, ipratropio y oxígeno. ¿Qué sigue?
+- Sedar para calmarlo | Le quita el esfuerzo que lo mantiene vivo.
+- Esperar la radiografía | El tórax silente ya indica paro inminente.
+W Sin ruidos no entra aire: el paciente está por detenerse.
+K PaCO2 de 45 mmHg o más, o que va subiendo: falla respiratoria.
+A saba | Salbutamol con espaciador y prednisolona | ¿Qué das?
+- Antibiótico | Casi todas las crisis son virales.
+- Teofilina IV | Más tóxica y menos eficaz.
+W El broncodilatador abre; el esteroide temprano evita la recaída.
+K Salbutamol 4-10 disparos cada 20 min por 1 h; prednisolona 40-50 mg.
+> hora
+D hora | A la hora | ¿Cómo responde?
+W La respuesta en la primera hora predice mejor la evolución que la gravedad inicial.
+K Listo para el alta: PEF mayor de 70 % y SpO2 de 92 % o más con aire ambiente, sostenido 1-2 h.
+> bien | Mejoró | alta
+> mal | Sigue con síntomas | escalar
+A alta | Alta con corticoide inhalado y formoterol | ¿Con qué se va?
+- Solo salbutamol a demanda | Aumenta el riesgo de crisis grave y muerte.
+- Prednisolona diaria por 3 meses | Bastan pocos días.
+W El tratamiento antiinflamatorio previene la siguiente crisis.
+K Prednisolona 5-7 días, revisar la técnica y cita en 2-7 días.
+A escalar | Agregar ipratropio y tratar como grave | ¿Qué haces?
+- Alta con nebulizador | No ha respondido.
+- Solo repetir salbutamol en casa | Necesita vigilancia.
+W Dos broncodilatadores de distinto mecanismo evitan ingresos.
+K Oxígeno para SpO2 de 92-95 % y revalorar cada hora.
+A triple | Salbutamol, ipratropio, esteroide y oxígeno | ¿Qué das?
+- Oxígeno al 100 % sin medir | El exceso puede elevar el CO2.
+- Salbutamol solo | Con crisis grave no basta.
+W Se atacan a la vez el broncoespasmo y la inflamación.
+K Ipratropio 0.5 mg nebulizado cada 20 min, 3 dosis; esteroide en la primera hora; SpO2 de 92-95 %.
+> hora2
+D hora2 | Revaloración a la hora | ¿Cómo responde?
+W Si no mejora, se agrega otro mecanismo antes de que se agote.
+K La gasometría se pide si el PEF es menor de 50 % o hay deterioro.
+> bien | PEF mayor de 60 % y habla en frases | obs
+> mal | PEF menor de 50 % | mg
+A obs | Observar y espaciar el broncodilatador | ¿Qué sigue?
+- Alta inmediata | Puede recaer al pasar el efecto.
+- Intubar | Está mejorando.
+W Se confirma que la mejoría se sostiene.
+K Alta si se mantiene 1-2 h con PEF mayor de 70 % y SpO2 de 92 % o más con aire ambiente.
+A mg | Sulfato de magnesio 2 g IV y hospitalizar | ¿Qué agregas?
+- Antihistamínico | No abre los bronquios.
+- Aminofilina | Más arritmias sin más beneficio.
+W Relaja el músculo liso bronquial por otra vía.
+K 2 g IV en 20 min, dosis única. Si la PaCO2 se normaliza o sube, terapia intensiva.
+R 1 | Crisis leve con buena respuesta | Mujer de 21 años con sibilancias tras un resfriado.
+. sev leve | Habla en frases, FR 22/min, SpO2 95 % y PEF 68 %.
+. hora bien | PEF 84 % y SpO2 97 %.
+R 2 | Crisis moderada sin respuesta | Hombre de 36 años que se quedó sin su inhalador.
+. sev leve | Frases completas, SpO2 93 % y PEF 58 %.
+. hora mal | PEF 55 %, sibilancias difusas y FC 118/min.
+R 3 | Crisis grave que mejora | Mujer de 29 años con disnea intensa desde la madrugada.
+. sev grave | Dice palabras sueltas, FR 34/min, SpO2 89 % y PEF 40 %.
+. hora2 bien | Habla en frases, SpO2 95 % y PEF 66 %.
+R 4 | Crisis grave refractaria | Hombre de 24 años con dos hospitalizaciones previas por asma.
+. sev grave | FC 132/min, tiraje y PEF 34 %.
+. hora2 mal | PEF 38 %; PaCO2 de 33 mmHg.
+R 5 | Crisis que pone en riesgo la vida | Hombre de 41 años que llega en ambulancia.
+. sev vital | Somnoliento, SpO2 82 % y casi no se oye entrada de aire.
+
+@e infectologia | Infectología
+
+@a inf-sepsis | Sepsis y choque séptico
+@f ssc-2026, sepsis3
+@g s3/simulacion-iii/index.html | choque y paro: las h y las t › definicion y tipos
+@g s3/simulacion-iii/index.html | choque y paro: las h y las t › pam y metabolismo
+@x ENARM | Con choque: antibiótico en la primera hora.
+@x MIR | Choque séptico: vasopresor para una PAM de 65 y lactato mayor de 2, ya con volumen.
+@x USMLE | qSOFA no se usa solo como tamiz.
+D choque | ¿Probable y con choque? | Sospecha de infección. ¿Qué tan probable es y hay choque?
+W El antibiótico temprano salva en el choque; sin choque hay tiempo para confirmar.
+K PAM menor de 65 mmHg o lactato alto hablan de hipoperfusión.
+> si | Hipotensión o lactato alto | ab1
+> prob | Sin choque, sepsis posible | ab3
+> no | Infección localizada sin disfunción | foco
+A foco | Tratar la infección y dar datos de alarma | ¿Qué haces?
+- 30 mL/kg de cristaloide | No hay hipoperfusión.
+- Meropenem | Espectro excesivo: favorece resistencia.
+W Sepsis es infección con daño de órganos, no solo fiebre.
+K Sepsis: aumento de 2 puntos o más en SOFA.
+A ab3 | Estudiar rápido y antibiótico en 3 h | ¿Qué haces?
+- Esperar 24 h los cultivos | Si la sospecha sigue, el límite es de 3 h.
+- Norepinefrina | No hay hipotensión.
+W Ese margen evita antibióticos inútiles sin perder oportunidad.
+K Hasta 3 h si no hay choque y la sepsis es posible pero no segura. Revalorar seguido.
+A ab1 | Cultivos, antibiótico en 1 h y cristaloide | ¿Qué haces?
+- Antibiótico cuando haya cultivo positivo | Cada hora de retraso aumenta la mortalidad.
+- Albúmina o almidón de inicio | El almidón daña el riñón.
+W Se trata la causa y se recupera la perfusión al mismo tiempo.
+K 30 mL/kg de cristaloide balanceado en las primeras 3 h. Medir lactato y repetirlo.
+> pam
+D pam | Tras el volumen | ¿Cómo queda la presión?
+W Más volumen del necesario inunda el pulmón: se vigila la respuesta.
+K Meta: PAM de 65 mmHg; de 60 a 65 en mayores de 65 años.
+> bien | En la meta, lactato bajando | control
+> mal | Sigue baja | nore
+A control | Controlar el foco y ajustar el antibiótico | ¿Qué sigue?
+- Suspender el antibiótico | Apenas empieza el tratamiento.
+- Norepinefrina preventiva | No la necesita.
+W Un absceso o una vía obstruida no se curan solo con antibiótico.
+K Drenar en cuanto sea posible; reducir el espectro con los cultivos.
+A nore | Norepinefrina | ¿Qué agregas?
+- Dopamina | Causa más arritmias.
+- 3 L más de cristaloide | Sobrecarga sin mejorar la presión.
+W Recupera el tono de los vasos con poco efecto en la frecuencia.
+K Se puede iniciar por vena periférica, sin esperar el catéter central.
+> refr
+D refr | ¿Llega a la meta? | ¿Qué pasa con la norepinefrina?
+W Subir un solo vasopresor sin límite daña: mejor sumar mecanismos.
+K Se decide con dosis moderada y PAM aún baja.
+> si | Sí, con dosis baja | control2
+> no | No, con dosis en aumento | vaso
+A control2 | Mantener, controlar el foco y retirar poco a poco | ¿Qué sigue?
+- Esteroide a todos | Solo si sigue necesitando vasopresor en dosis altas.
+- Quitar el vasopresor de golpe | Recae la presión.
+W Con la meta alcanzada, lo que cura es quitar el foco.
+K Lactato y llenado capilar como guía.
+A vaso | Vasopresina e hidrocortisona | ¿Qué agregas?
+- Fenilefrina sola | Reduce el gasto cardiaco.
+- Bicarbonato | No mejora la presión con pH de 7.2 o más.
+W La vasopresina usa otro receptor; el esteroide acorta el choque.
+K Hidrocortisona 200 mg al día IV. Si el corazón se contrae mal, dobutamina.
+R 1 | Infección sin sepsis | Mujer de 28 años con disuria y fiebre de 38.2 °C.
+. choque no | TA 118/74 mmHg, alerta, creatinina y lactato normales.
+R 2 | Sepsis posible sin choque | Hombre de 62 años con fiebre y tos, somnoliento desde la mañana.
+. choque prob | TA 112/68 mmHg, lactato 1.6; radiografía dudosa.
+R 3 | Choque que responde a volumen | Mujer de 55 años con dolor lumbar, fiebre y vómito.
+. choque si | TA 82/46 mmHg (PAM 58) y lactato de 4.1.
+. pam bien | PAM de 70 y lactato de 2.2. Tomografía: cálculo ureteral obstructivo.
+R 4 | Choque séptico que responde a norepinefrina | Hombre de 58 años con peritonitis.
+. choque si | PAM de 52 y lactato de 5.
+. pam mal | PAM de 56 después de 2.4 L.
+. refr si | PAM de 67 con 0.08 µg/kg/min.
+R 5 | Choque séptico refractario | Mujer de 47 años con neutropenia por quimioterapia. Fiebre de 39.6 °C.
+. choque si | PAM de 48, piel moteada y lactato de 7.2.
+. pam mal | PAM de 54 tras el volumen.
+. refr no | PAM de 57 con 0.4 µg/kg/min y subiendo.
+
+@a inf-meningitis | Sospecha de meningitis bacteriana
+@f idsa-meningitis, msd-meningitis
+@g s6/neurologia/index.html | infecciones del sistema nervioso › meningitis bacteriana
+@x ENARM | Si la punción se retrasa: hemocultivos, dexametasona y antibiótico sin esperar.
+@x MIR | Mayores de 50 años o inmunosupresión: agregar ampicilina por *Listeria*.
+@x USMLE | La dexametasona va antes o junto con la primera dosis del antibiótico.
+D tac | ¿Tomografía antes de la punción? | Fiebre, cefalea y rigidez de nuca. ¿Hay algo que obligue a tomografía antes?
+W Una lesión con efecto de masa puede herniarse al puncionar.
+K Déficit focal, papiledema, crisis convulsiva reciente, conciencia alterada, inmunosupresión o lesión cerebral previa.
+> no | No | pl
+> si | Sí | empirico
+A empirico | Hemocultivos, dexametasona y antibiótico; luego tomografía | ¿Qué haces primero?
+- Tomografía, punción y al final antibiótico | Ese orden retrasa horas el tratamiento.
+- Punción inmediata | Riesgo de herniación.
+W El retraso del antibiótico cuesta vidas; los hemocultivos salvan el diagnóstico.
+K Iniciar en la primera hora de llegada.
+> riesgo
+D riesgo | ¿Riesgo de Listeria? | ¿Qué esquema necesita?
+W Las cefalosporinas no cubren *Listeria*.
+K Mayores de 50 años, embarazo, alcoholismo o inmunosupresión.
+> no | No | cef
+> si | Sí | ampi
+A cef | Ceftriaxona y vancomicina | ¿Qué antibiótico das?
+- Ceftriaxona 1 g al día | Dosis insuficiente para el sistema nervioso.
+- Vancomicina sola | No cubre meningococo.
+W Cubre neumococo resistente y meningococo.
+K Ceftriaxona 2 g cada 12 h y vancomicina 15-20 mg/kg cada 8-12 h.
+A ampi | Ceftriaxona, vancomicina y ampicilina | ¿Qué antibiótico das?
+- Ceftriaxona y vancomicina | Deja sin cubrir a *Listeria*.
+- Ampicilina sola | No cubre neumococo resistente.
+W La ampicilina es el tratamiento de elección contra *Listeria*.
+K Ampicilina 2 g cada 4 h.
+A pl | Punción lumbar y tratamiento de inmediato | ¿Qué haces?
+- Tomografía de rutina | Retrasa sin beneficio si no hay datos de alarma.
+- Esperar el cultivo | Tarda 24-48 h.
+W La punción confirma; el tratamiento inicia en cuanto se obtiene la muestra.
+K Dexametasona 10 mg IV cada 6 h, antes o junto con ceftriaxona y vancomicina; más ampicilina si tiene más de 50 años o inmunosupresión.
+> lcr
+D lcr | Líquido cefalorraquídeo | ¿Qué muestra?
+W El tipo de célula y la glucosa separan las causas en una hora.
+K Bacteriana: neutrófilos, glucosa menor de 40 mg/dL o cociente de 0.4 o menos, y proteínas de 100-500 mg/dL.
+> neumo | Neutrófilos, glucosa baja, cocos grampositivos | dexa
+> menin | Neutrófilos, glucosa baja, cocos gramnegativos | profi
+> viral | Linfocitos, glucosa normal | aci
+A dexa | Seguir dexametasona 4 días y ambos antibióticos | ¿Qué sigue?
+- Suspender la dexametasona | En neumococo es donde más ayuda.
+- Aciclovir | El líquido no es viral.
+W Reduce la mortalidad y la sordera por neumococo.
+K 4 días. Antibiótico de 10 a 14 días según sensibilidad.
+A profi | Aislar por gotas y profilaxis a contactos | ¿Qué sigue?
+- Profilaxis a todo el hospital | Solo contactos cercanos.
+- Esperar a que un contacto se enferme | El riesgo es máximo en los primeros días.
+W Los contactos cercanos tienen un riesgo muy alto en los primeros días.
+K Aislar 24 h. Ciprofloxacino 500 mg dosis única, ceftriaxona 250 mg IM o rifampicina 600 mg cada 12 h, 4 dosis. Antibiótico 7 días.
+A aci | Suspender antibiótico; aciclovir si hay encefalitis | ¿Qué sigue?
+- Completar 14 días de antibiótico | Sin bacterias no aporta.
+- Aciclovir a toda meningitis viral | La mayoría es por enterovirus y cede sola.
+W Los enterovirus causan la mayoría y se resuelven solos.
+K Aciclovir 10 mg/kg IV cada 8 h si hay confusión, crisis o focalidad.
+R 1 | Paciente que necesita tomografía, sin riesgo de Listeria | Hombre de 34 años con fiebre y cefalea intensa.
+. tac si | Convulsionó hace 2 h y tiene hemiparesia izquierda.
+. riesgo no | Sano, 34 años.
+R 2 | Paciente que necesita tomografía, con riesgo de Listeria | Mujer de 67 años con trasplante renal. Fiebre y confusión.
+. tac si | Glasgow de 11 y toma tacrolimus.
+. riesgo si | 67 años con inmunosupresión.
+R 3 | Meningitis por neumococo | Hombre de 45 años con otitis previa. Fiebre de 39.8 °C.
+. tac no | Alerta, sin déficit; fondo de ojo normal.
+. lcr neumo | 2 800 células (92 % neutrófilos), glucosa de 18 mg/dL y diplococos grampositivos.
+R 4 | Meningitis por meningococo | Mujer de 19 años que vive en una residencia de estudiantes. Petequias.
+. tac no | Glasgow de 15, sin focalidad.
+. lcr menin | 1 900 células con neutrófilos, glucosa de 24 y diplococos gramnegativos.
+R 5 | Meningitis viral | Hombre de 23 años con cefalea y fotofobia. Su hermano tuvo diarrea.
+. tac no | Alerta y orientado.
+. lcr viral | 140 células (88 % linfocitos), glucosa de 62 y proteínas de 58; Gram negativo.

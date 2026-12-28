@@ -68,7 +68,7 @@ Q = [
 ("virales","tx",True,
  "Paciente con hepatitis C y cirrosis Child-Pugh B. ¿Qué esquema de AAD es apropiado?",
  ["Sofosbuvir/velpatasvir, porque los inhibidores de proteasa están contraindicados en Child B y C", "Glecaprevir/pibrentasvir", "Grazoprevir/elbasvir", "Ribavirina sola"],
- "Los inhibidores de proteasa (-previr) son de excreción hepática y se contraindican en Child-Pugh B y C; se usa sofosbuvir/velpatasvir (el sofosbuvir se evita con TFGe <30). La meta es RVS: ARN indetectable 12 semanas tras terminar.",
+ "Los inhibidores de proteasa (-previr) son de excreción hepática y se contraindican en Child-Pugh B y C; se usa sofosbuvir/velpatasvir (ya sin ajuste por función renal, ni en diálisis; actualizado, AASLD-IDSA†). La meta es RVS: ARN indetectable 12 semanas tras terminar.",
  "Hepatitis C: tratamiento"),
 ("virales","dx",True,
  "Portador crónico de VHB que estaba estable y ahora tiene una hepatitis que empeora, sin cambios en sus fármacos. ¿Qué debes pedir?",

@@ -1,0 +1,419 @@
+<!-- Tema visual de neurologia: lo arma tools-s12/temas/armar_neuro_nefro.py (no editar aquí; fuente: temas/fuentes/neurologia.js). -->
+<link rel="stylesheet" href="../../fonts/gd3a0505237.css">
+<style>
+:root{--c:#3b4a9e;--cd-lila:#6c5aa8;--cd-info:#2f6db0;--cd-warn:#9a6200;
+  --bg:#f4f4f9;--paper:#fff;--sunk:#e9eaf4;--ink:#1b1e33;--muted:#5b6079;--line:#dadcea;
+  --hy:#e0621c;--hy-soft:#fdeee4;--cl:#1e6a4e;--cl-soft:#e3f1ea;--ok:#1f7a45;--bad:#b3261e;
+  --c-soft:color-mix(in srgb,var(--c) 9%,var(--paper));--c-ink:color-mix(in srgb,var(--c) 80%,#000);
+  --f-d:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;--f-b:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;--f-m:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --cd-p0:#3b4a9e;--cd-p1:#c2541a;--cd-p2:#6a4c9c;--cd-p3:#1f7a5c;
+  --cd-sh:0 1px 2px rgba(20,30,50,.06),0 6px 18px -10px rgba(20,30,50,.2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c:#a3b0f2;--bg:#101220;--paper:#191c2e;--sunk:#22263c;--ink:#eceef6;--muted:#a9b0c0;--line:#31364f;--cd-lila:#c3b5ee;--cd-info:#8ab8ef;--cd-warn:#ebc066;--hy:#ff9a66;--hy-soft:#3a2117;--cl:#62c79d;--cl-soft:#16302a;--ok:#6bd39a;--bad:#f2988f;--cd-p0:#a3b0f2;--cd-p1:#f5a571;--cd-p2:#c0abec;--cd-p3:#6bcba4;--cd-sh:0 1px 0 rgba(255,255,255,.03);--c-soft:color-mix(in srgb,var(--c) 16%,var(--paper));--c-ink:#cbd3fa}}
+:root[data-theme="dark"]{--c:#a3b0f2;--bg:#101220;--paper:#191c2e;--sunk:#22263c;--ink:#eceef6;--muted:#a9b0c0;--line:#31364f;--cd-lila:#c3b5ee;--cd-info:#8ab8ef;--cd-warn:#ebc066;--hy:#ff9a66;--hy-soft:#3a2117;--cl:#62c79d;--cl-soft:#16302a;--ok:#6bd39a;--bad:#f2988f;--cd-p0:#a3b0f2;--cd-p1:#f5a571;--cd-p2:#c0abec;--cd-p3:#6bcba4;--cd-sh:0 1px 0 rgba(255,255,255,.03);--c-soft:color-mix(in srgb,var(--c) 16%,var(--paper));--c-ink:#cbd3fa}
+body{background:var(--bg);font-size:17px;line-height:1.55}
+h1,h2,h3,h4{font-family:var(--f-d)}
+/* ---- portada clara ---- */
+header.hero{background:var(--bg);color:var(--ink);padding-top:calc(30px + env(safe-area-inset-top,0px));padding-bottom:10px;overflow:visible}
+header.hero::before,header.hero::after{display:none!important}
+header.hero .hgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 40px;align-items:center}
+header.hero .kick{font:600 12px/1.2 var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);opacity:1;margin:0 0 12px}
+header.hero h1{font:800 clamp(32px,5.2vw,52px)/1.02 var(--f-d);letter-spacing:-.025em;color:var(--ink)}
+header.hero h1 em{font-style:normal;color:var(--c)}
+header.hero .lede{color:var(--muted);opacity:1;font-size:18px;max-width:52ch;margin-top:14px}
+.sbox4{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:18px}
+.sbox4 div{border-left:1px solid var(--line)}
+.sbox4 small{font:600 11px var(--f-m);letter-spacing:.08em;color:var(--muted);opacity:1}
+.sbox4 b{font:800 clamp(22px,3.2vw,30px)/1.1 var(--f-d);font-variant-numeric:tabular-nums;color:var(--ink)}
+.hact{margin-top:16px}
+.hact button{border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:15px;padding:9px 16px}
+.hact button:hover{background:var(--paper);border-color:var(--c)}
+.hact button.pri,.hact button.pri:hover{background:var(--c);border-color:var(--c);color:#fff}
+:root[data-theme="dark"] .hact button.pri{color:#12152c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hact button.pri{color:#12152c}}
+header.hero .nota{background:var(--paper);border:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.45;border-radius:10px}
+header.hero .nota b{color:var(--ink)}
+.avance{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;max-width:none}
+.avance svg{width:62px;height:62px}
+.avance .trk{stroke:var(--sunk)}
+.avance .val{stroke:var(--c)}
+.avance .rt b{font:800 26px/1 var(--f-d);color:var(--ink)}
+.avance .rt small{color:var(--muted);opacity:1;font-size:13.5px}
+.avance .nx{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink)}
+.avance .nx small{color:var(--c-ink);opacity:1;font:600 11px var(--f-m);letter-spacing:.08em}
+.avance .nx b{font:700 17px/1.25 var(--f-d);color:var(--ink)}
+.avance .ex{margin-top:6px;color:var(--muted);opacity:1;font-size:13px}
+/* ---- barra de pestañas como la de Gastro ---- */
+nav.tabs{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
+nav.tabs .in{align-items:center;padding:8px 0;gap:2px}
+nav.tabs .brand{font-family:var(--f-d);font-size:18px;margin-right:auto}
+nav.tabs .brand i{width:22px;height:22px;border-radius:50% 50% 50% 14%;background:conic-gradient(from 200deg,var(--cd-p0),var(--cd-p2),var(--cd-p0));transform:rotate(-20deg)}
+nav.tabs button{padding:7px 14px;border-radius:999px;border-bottom:0;font-size:15px}
+nav.tabs button:hover{background:var(--sunk);color:var(--ink)}
+nav.tabs button[aria-selected="true"]{background:var(--c);color:#fff}
+:root[data-theme="dark"] nav.tabs button[aria-selected="true"]{color:#12152c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.tabs button[aria-selected="true"]{color:#12152c}}
+/* ---- temario lateral, mapa y herramientas ---- */
+.toc p,.toc .tparc{font-family:var(--f-m)}
+.toc .tparc{color:var(--muted)!important;border-top:1px solid var(--line);padding-top:10px;display:flex;align-items:center;gap:8px}
+.toc .tparc::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--cd-pc,var(--c));flex:none}
+.toc .tparc:first-child{border-top:0;padding-top:0}
+.toc a:hover,.toc a.on{background:var(--c-soft)}
+.mapa .mh h2{font:800 clamp(21px,3vw,26px) var(--f-d);letter-spacing:-.01em}
+.mapa h2::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.4em;border-radius:50% 50% 50% 14%;background:conic-gradient(from 200deg,var(--cd-p0),var(--cd-p2),var(--cd-p0));vertical-align:-.02em}
+.mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mparc{margin:20px 0 2px!important;font:700 12.5px var(--f-m)!important;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)!important;gap:10px}
+.mparc:first-child{margin-top:0!important}
+.mparc::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--cd-pc,var(--c));align-self:center;flex:none}
+.mparc small{text-transform:none;letter-spacing:0}
+.mc{grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;padding:10px 12px;border-radius:12px;background:var(--paper)}
+.mc:hover{transform:none;box-shadow:var(--cd-sh)}
+.mc .n{border-radius:10px;font:700 14px var(--f-m)}
+.mc b{font:700 16.5px/1.25 var(--f-d)}
+.mc small{font:500 12px var(--f-m)}
+.mc .ck{width:22px;height:22px}
+.mc.ok .ck{background:var(--ok);border-color:var(--ok)}
+.tools{border-radius:12px;box-shadow:none}
+.tg-btn{background:var(--paper);font-size:14px}
+.tools .pg i b{background:var(--c)}
+.readbar{background:var(--c)}
+/* ---- bloques (parciales) con ícono, como los de Gastro ---- */
+.parc{--pt:var(--cd-p0);overflow:visible;border:1px solid color-mix(in srgb,var(--pt) 30%,var(--line));border-radius:14px;padding:14px 16px;
+  background:color-mix(in srgb,var(--pt) 10%,var(--paper));box-shadow:none;margin:34px 0 16px;gap:2px 14px}
+.parc[data-p="1"]{--pt:var(--cd-p1)}.parc[data-p="2"]{--pt:var(--cd-p2)}.parc[data-p="3"]{--pt:var(--cd-p3)}.parc[data-p="4"]{--pt:var(--cd-p4)}
+.parc::before,.parc::after{display:none}
+.parc .pn{width:46px;height:46px;border-radius:12px;background:var(--pt);box-shadow:none;font:800 18px/1 var(--f-d);grid-row:span 3}
+.parc .pn svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.parc .pn svg .f{fill:#fff;stroke:none}
+:root[data-theme="dark"] .parc .pn svg{stroke:#12152c}:root[data-theme="dark"] .parc .pn svg .f{fill:#12152c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .parc .pn svg{stroke:#12152c}:root:not([data-theme="light"]) .parc .pn svg .f{fill:#12152c}}
+.parc .pk{font:600 11.5px var(--f-m);letter-spacing:.08em;color:color-mix(in srgb,var(--pt) 75%,var(--ink))}
+.parc h2{font:800 clamp(21px,3vw,27px)/1.1 var(--f-d);letter-spacing:-.01em;color:var(--ink)}
+.parc .pd{font-size:15px}
+.parc .pc{font:500 12.5px var(--f-m)}
+.parc .pl-t{background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:999px;font-weight:600}
+.parc .pl-t:hover{border-color:var(--pt)}
+.pver button[aria-pressed="true"]{background:var(--c);color:#fff}
+/* ---- temas ---- */
+.tema{border-radius:16px;background:var(--paper);box-shadow:none;--tint:color-mix(in srgb,var(--tc,var(--c)) 9%,var(--paper))}
+.tema::before{display:none}
+.tema .thead{background:var(--tint);border-bottom:1px solid color-mix(in srgb,var(--tc,var(--c)) 24%,var(--line));padding:18px 22px 16px}
+.thead .bn{width:auto;height:auto;min-width:1.1em;background:none!important;box-shadow:none;border-radius:0;color:var(--tc,var(--c));font:800 clamp(44px,6vw,64px)/.85 var(--f-d);letter-spacing:-.04em;font-variant-numeric:tabular-nums;padding-top:4px;place-items:start}
+.tema.ok .thead .bn{color:var(--ok)}
+.tema .num{font:600 11.5px var(--f-m);letter-spacing:.08em;color:color-mix(in srgb,var(--tc,var(--c)) 75%,var(--ink))}
+.tema h2{font:800 clamp(23px,3.4vw,30px)/1.12 var(--f-d);letter-spacing:-.015em}
+.tema .intro{font-size:16.5px}
+.schips a{border-radius:999px;font-weight:600;color:var(--ink);border-color:var(--line);background:var(--paper)}
+.schips a:hover{background:var(--tc,var(--c));border-color:var(--tc,var(--c));color:#fff}
+details.sub>summary .sn{background:var(--tc,var(--c));border-radius:7px;font:700 12.5px var(--f-m)}
+details.sub>summary h3{font:700 18.5px/1.25 var(--f-d)}
+details.sub>summary:hover h3{color:color-mix(in srgb,var(--tc,var(--c)) 75%,var(--ink))}
+.flow{background:var(--bg)}
+.fig{background:var(--paper)}
+@media (max-width:900px){header.hero .hgrid{grid-template-columns:minmax(0,1fr)}.cd-side{max-width:560px}}
+@media (max-width:640px){.mgrid{grid-template-columns:minmax(0,1fr)}.parc{padding:14px}.parc .pn{width:40px;height:40px}.parc .pn svg{width:24px;height:24px}
+  header.hero{padding-top:calc(20px + env(safe-area-inset-top,0px))}header.hero .lede{font-size:16.5px}header.hero .nota{font-size:13px}body{font-size:16px}}
+@media (max-width:560px){.sbox4{grid-template-columns:repeat(2,minmax(0,1fr))}.sbox4 div:nth-child(3){border-left:0;padding-left:0}.sbox4 div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* ============ tarjeta «Pruébalo» ============ */
+.cdw{--cd-a:var(--c);margin:20px 0 8px;border:1.5px solid color-mix(in srgb,var(--cd-lila) 38%,var(--line));border-radius:18px;background:linear-gradient(165deg,color-mix(in srgb,var(--cd-lila) 9%,var(--paper)),var(--paper) 60%);overflow:hidden;position:relative;font-size:.94rem;line-height:1.5;color:var(--ink);box-shadow:0 14px 30px -26px var(--cd-a)}
+.cdw *{box-sizing:border-box}
+.cdw .cd-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:10px 16px;background:linear-gradient(90deg,color-mix(in srgb,var(--cd-a) 15%,var(--paper)),color-mix(in srgb,var(--cd-lila) 10%,var(--paper)));border-bottom:1px dashed color-mix(in srgb,var(--cd-lila) 35%,var(--line))}
+.cdw .cd-bd{font:700 .72rem var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,var(--cd-a),color-mix(in srgb,var(--cd-lila) 70%,var(--cd-a)));border-radius:999px;padding:3px 11px}
+.cdw .cd-t{font:700 1rem var(--f-d);color:color-mix(in srgb,var(--cd-a) 70%,var(--ink))}
+.cdw .cd-b{padding:14px 16px 6px}
+.cdw .cd-in{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.cdw .cd-ft{margin:8px 16px 12px;font-size:.76rem;color:var(--muted)}
+.cd-dg{color:var(--hy);font-weight:800;cursor:help;margin-left:1px;font-size:.8em}
+.cdw b{color:inherit}
+.cd-two{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px 20px;align-items:start}
+.cd-two>*{min-width:0}
+@media (max-width:640px){.cd-two{grid-template-columns:minmax(0,1fr)}}
+.cd-fld{display:block;margin:0 0 12px}
+.cd-fld>label,.cd-lb{display:block;font:600 .8rem var(--f-b);color:var(--muted);margin:0 0 4px}
+.cd-rngw{position:relative}
+.cd-rngw>label{display:inline}
+.cd-rngw output.cd-out{float:right;font:700 1.05rem var(--f-d);color:color-mix(in srgb,var(--cd-a) 75%,var(--ink))}
+.cd-rngw::after{content:"";display:block;clear:both}
+input.cd-rng{display:block;width:100%;height:30px;margin:2px 0 0;background:transparent;accent-color:var(--cd-a);cursor:pointer;-webkit-appearance:none;appearance:none}
+input.cd-rng::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--cd-a) var(--p,0%),color-mix(in srgb,var(--cd-lila) 22%,var(--sunk)) var(--p,0%))}
+input.cd-rng::-moz-range-track{height:8px;border-radius:9px;background:color-mix(in srgb,var(--cd-lila) 22%,var(--sunk))}
+input.cd-rng::-moz-range-progress{height:8px;border-radius:9px;background:var(--cd-a)}
+input.cd-rng::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50% 50% 50% 18%;border:3px solid #fff;background:var(--cd-a);box-shadow:0 3px 10px -2px rgba(0,0,0,.45);transform:rotate(-45deg)}
+input.cd-rng::-moz-range-thumb{width:20px;height:20px;border-radius:50% 50% 50% 18%;border:3px solid #fff;background:var(--cd-a);box-shadow:0 3px 10px -2px rgba(0,0,0,.45);transform:rotate(-45deg)}
+.cdw input[type=number],.cdw input[type=date],.cdw select{width:100%;min-height:42px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;padding:6px 10px}
+.cdw input[type=number]:focus,.cdw input[type=date]:focus,.cdw select:focus{border-color:var(--cd-a)}
+.cdw input:invalid{border-color:var(--bad)}
+.cd-row{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0 0 10px}
+.cd-row>.cd-fld{flex:1 1 130px;margin:0}
+.cd-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.cd-chip{border:1.5px solid color-mix(in srgb,var(--cd-a) 32%,var(--line));background:var(--paper);color:color-mix(in srgb,var(--cd-a) 75%,var(--ink));border-radius:999px;padding:5px 12px;min-height:34px;font:600 .8rem var(--f-b);cursor:pointer;transition:background .18s,color .18s,transform .18s,border-color .18s}
+.cd-chip:hover{border-color:var(--cd-a);transform:translateY(-1px)}
+.cd-chip[aria-pressed="true"]{background:var(--cd-a);border-color:var(--cd-a);color:#fff}
+.cd-chip.ghost{border-style:dashed}
+.cd-btn{border:0;border-radius:12px;background:linear-gradient(135deg,var(--cd-a),color-mix(in srgb,var(--cd-lila) 60%,var(--cd-a)));color:#fff;font:700 .9rem var(--f-b);padding:10px 16px;min-height:42px;cursor:pointer;transition:transform .15s,filter .15s}
+.cd-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.cd-btn.alt{background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
+/* interruptores con casilla nativa */
+.cd-sw{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;font-size:.9rem;transition:border-color .2s,background .2s}
+.cd-sw:hover{border-color:color-mix(in srgb,var(--cd-a) 50%,var(--line))}
+.cd-sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.cd-tr{flex:none;width:40px;height:23px;border-radius:99px;background:color-mix(in srgb,var(--muted) 38%,var(--sunk));position:relative;transition:background .2s}
+.cd-tr::after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+.cd-sw input:checked~.cd-tr{background:var(--cd-a)}
+.cd-sw input:checked~.cd-tr::after{transform:translateX(17px)}
+.cd-sw input:focus-visible~.cd-tr{outline:2px solid var(--hy);outline-offset:2px}
+.cd-sw:has(input:checked){border-color:color-mix(in srgb,var(--cd-a) 60%,var(--line));background:color-mix(in srgb,var(--cd-a) 8%,var(--paper))}
+.cd-sw .cd-lt{flex:1;min-width:0;line-height:1.3}
+.cd-sw .cd-st{flex:none;font:700 .78rem var(--f-m);color:var(--muted)}
+.cd-sw.bad:has(input:checked){border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--paper))}
+.cd-sw.bad input:checked~.cd-tr{background:var(--bad)}
+.cd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:0 0 12px}
+.cd-grid.one{grid-template-columns:minmax(0,1fr)}
+.cd-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cd-grid.wide{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+@media (max-width:560px){.cd-grid.two{grid-template-columns:minmax(0,1fr)}}
+.cd-seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:var(--sunk);margin:0 0 12px}
+.cd-seg button{border:0;background:transparent;border-radius:10px;padding:7px 14px;min-height:38px;font:700 .84rem var(--f-b);color:var(--muted);cursor:pointer}
+.cd-seg button[aria-pressed="true"]{background:var(--paper);color:color-mix(in srgb,var(--cd-a) 80%,var(--ink));box-shadow:0 2px 8px -3px rgba(0,0,0,.35)}
+/* resultado */
+.cd-res{--st:var(--cd-info);border:1.5px solid var(--st);border-radius:14px;padding:12px 14px;margin:2px 0 12px;background:color-mix(in srgb,var(--st) 9%,var(--paper));transition:border-color .3s,background .3s}
+.cd-res[data-s="ok"]{--st:var(--ok)}.cd-res[data-s="warn"]{--st:var(--cd-warn)}.cd-res[data-s="bad"]{--st:var(--bad)}
+.cd-res .rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:700 1.12rem/1.25 var(--f-d);color:color-mix(in srgb,var(--st) 78%,var(--ink));margin:0 0 4px}
+.cd-res .rh .big{font:800 1.9rem/1 var(--f-d)}
+.cd-res p{margin:4px 0}
+.cd-res ul{margin:4px 0 2px;padding-left:1.15em}
+.cd-res li{margin:3px 0}
+.cd-res li::marker{color:var(--st)}
+.cd-res .sm{font-size:.84rem;color:var(--muted)}
+.cd-res.pop{animation:cdPop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes cdPop{0%{transform:scale(.97)}60%{transform:scale(1.015)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.cd-res.pop,.cdw *{animation:none!important;transition:none!important}}
+.cd-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font:700 .76rem var(--f-b);background:color-mix(in srgb,var(--st,var(--cd-info)) 15%,var(--paper));color:color-mix(in srgb,var(--st,var(--cd-info)) 80%,var(--ink));border:1px solid color-mix(in srgb,var(--st,var(--cd-info)) 40%,var(--line))}
+.cd-pill.ok{--st:var(--ok)}.cd-pill.warn{--st:var(--cd-warn)}.cd-pill.bad{--st:var(--bad)}
+.cd-box{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 10px;background:var(--paper)}
+.cd-box h5{margin:0 0 3px;font:700 .72rem var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--cd-a) 70%,var(--ink))}
+.cd-box ul{margin:2px 0;padding-left:1.1em}.cd-box li{margin:2px 0}
+.cd-box p{margin:2px 0}
+/* meter / barra */
+.cd-meter{position:relative;height:12px;border-radius:9px;background:color-mix(in srgb,var(--cd-lila) 18%,var(--sunk));overflow:hidden}
+.cd-meter>i{display:block;height:100%;width:0;border-radius:9px;background:var(--ok);transition:width .45s cubic-bezier(.2,.8,.2,1),background .3s}
+.cd-meter>i.warn{background:var(--cd-warn)}.cd-meter>i.bad{background:var(--bad)}
+.cd-meter>u{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink);opacity:.75;text-decoration:none}
+.cd-scale{display:flex;justify-content:space-between;font:600 .68rem var(--f-m);color:var(--muted);margin:3px 0 0}
+/* ---- portada: monitor de cabecera con el trazo de ECG y una «derivación» por parcial ---- */
+.cd-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cd-mon{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 12px 8px;box-shadow:var(--cd-sh);color:var(--ink)}
+.cd-mon .mtop{display:flex;justify-content:space-between;align-items:baseline;font:600 10.5px var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cd-mon svg{display:block;width:100%;height:auto;margin:4px 0 2px}
+.cd-mon .grid{stroke:color-mix(in srgb,var(--c) 11%,var(--paper));stroke-width:1}
+.cd-mon .tr{fill:none;stroke:#f26b21;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.cd-mon .cur{fill:var(--paper)}
+.cd-leads{display:grid;gap:2px;margin:6px 0 0;padding:0;list-style:none}
+.cd-leads li{margin:0;padding:0}
+.cd-leads .nm{display:block}
+.cd-leads button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:6px 8px;border-radius:9px;cursor:pointer;font:500 13px var(--f-b);color:var(--ink)}
+.cd-leads button:hover,.cd-leads button:focus-visible{background:var(--sunk)}
+.cd-leads button:focus-visible{outline:2px solid var(--c)}
+.cd-leads .ld{font:700 11px var(--f-m);letter-spacing:.06em;color:var(--lc);text-transform:uppercase}
+.cd-leads .bar{display:block;height:6px;border-radius:9px;background:var(--sunk);overflow:hidden;margin:4px 0 0}
+.cd-leads .bar i{display:block;height:100%;width:0;background:var(--lc);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.cd-leads .ct{font:600 11px var(--f-m);color:var(--muted);white-space:nowrap}
+.cd-mon figcaption{font:600 10px var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding:6px 0 0}
+@media (prefers-reduced-motion:reduce){.cd-leads .bar i{transition:none}}
+/* figura de ECG de los bloqueos */
+.cd-ecg{border-radius:14px;background:#fffaf6;border:1px solid var(--line);padding:6px 4px;margin:0 0 12px;overflow:hidden}
+.cd-ecg svg{display:block;width:100%;height:auto}
+.cd-ecg .g1{stroke:#f6d7c6;stroke-width:.6}.cd-ecg .g5{stroke:#efbda4;stroke-width:1}
+.cd-ecg .tr{fill:none;stroke:#3b2a22;stroke-width:1.8;stroke-linejoin:round}
+.cd-ecg .pm{font:700 9px var(--f-m);fill:var(--cd-a)}
+.cd-ecg .pw{fill:var(--cd-a);opacity:.85}
+:root[data-theme="dark"] .cd-ecg{background:#241c19}:root[data-theme="dark"] .cd-ecg .tr{stroke:#f3e6dc}
+:root[data-theme="dark"] .cd-ecg .g1{stroke:#3a2c26}:root[data-theme="dark"] .cd-ecg .g5{stroke:#4a3830}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cd-ecg{background:#241c19}:root:not([data-theme="light"]) .cd-ecg .tr{stroke:#f3e6dc}
+ :root:not([data-theme="light"]) .cd-ecg .g1{stroke:#3a2c26}:root:not([data-theme="light"]) .cd-ecg .g5{stroke:#4a3830}}
+@media print{.cdw,.cd-mon{display:none}}
+.cd-mon.eeg .tr{stroke-width:1.5}.cd-mon.eeg .grid.m{stroke:color-mix(in srgb,var(--c) 26%,var(--paper))}.cd-mon.eeg .ln{stroke:var(--c);stroke-width:1.4;fill:none}
+.cvt{fill:#22264a;font-family:var(--f-b)}:root[data-theme="dark"] .cvt{fill:#e8eaf8}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cvt{fill:#e8eaf8}}
+</style>
+<script>
+(function(){
+"use strict";
+if(window.__cdw)return;window.__cdw=1;
+var RM=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
+var N=0;function uid(p){return(p||"ob")+"-"+(++N)}
+function el(t,a,k){var e=document.createElement(t);
+ if(a)for(var n in a){var v=a[n];if(v==null||v===false)continue;
+  if(n==="class")e.className=v;else if(n==="html")e.innerHTML=v;else if(n==="text")e.textContent=v;
+  else if(n==="value")e.value=v;else if(n==="checked")e.checked=!!v;
+  else if(n.slice(0,2)==="on")e.addEventListener(n.slice(2),v);else e.setAttribute(n,v===true?"":v)}
+ if(k)(Array.isArray(k)?k:[k]).forEach(function(c){if(c==null)return;e.appendChild(typeof c==="string"?document.createTextNode(c):c)});
+ return e}
+function $$(r,s){return[].slice.call(r.querySelectorAll(s))}
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+function md(s){return s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}
+function fmt(n,d){return(+n).toLocaleString("es-MX",{maximumFractionDigits:d==null?1:d})}
+var DG='<sup class="cd-dg" title="&#8224; Dato agregado para completar la guía (no venía en tus apuntes)">&#8224;</sup>';
+function dg(s){return s.replace(/†/g,DG)}
+function H(s){return dg(md(s))}
+function list(a){return"<ul>"+a.map(function(x){return"<li>"+H(x)+"</li>"}).join("")+"</ul>"}
+function tween(o,to,ms,fn){if(o.raf)cancelAnimationFrame(o.raf);var from=o.v;
+ if(RM.matches||from===to||!ms){o.v=to;fn(to);return}
+ var t0=performance.now();(function st(t){var k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);o.v=from+(to-from)*e;fn(o.v);o.raf=k<1?requestAnimationFrame(st):0})(t0)}
+function pop(e){if(RM.matches)return;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")}
+function mkRes(){return el("div",{class:"cd-res",role:"status","aria-live":"polite","aria-atomic":"true"})}
+function setRes(r,s,html){var ch=r.dataset.s!==s;r.dataset.s=s;r.innerHTML=html;if(ch)pop(r)}
+function rng(o){var id=uid("rg"),out=el("output",{class:"cd-out","for":id}),inp=el("input",{type:"range",id:id,min:o.min,max:o.max,step:o.step||1,value:o.value,class:"cd-rng"});
+ function upd(){var v=+inp.value,t=o.fmt?o.fmt(v):String(v);out.textContent=t;inp.setAttribute("aria-valuetext",t);inp.style.setProperty("--p",((v-o.min)/(o.max-o.min)*100)+"%");if(o.on)o.on(v)}
+ inp.addEventListener("input",upd);
+ var w=el("div",{class:"cd-fld cd-rngw"},[el("label",{for:id,html:o.label}),out,inp]);
+ return{w:w,inp:inp,get:function(){return+inp.value},set:function(v){inp.value=v;upd()},upd:upd}}
+function num(o){var id=uid("nm"),inp=el("input",{type:"number",id:id,min:o.min,max:o.max,step:o.step||"any",value:o.value==null?"":o.value,inputmode:"decimal",placeholder:o.ph||""});
+ if(o.on)inp.addEventListener("input",o.on);
+ return{w:el("div",{class:"cd-fld"},[el("label",{for:id,html:o.label}),inp]),inp:inp,get:function(){var v=parseFloat(inp.value);return isNaN(v)?null:v}}}
+function sel(o){var id=uid("sl"),s=el("select",{id:id});o.opts.forEach(function(x,i){s.appendChild(el("option",{value:i,text:x.t}))});s.value=o.value||0;if(o.on)s.addEventListener("change",o.on);
+ return{w:el("div",{class:"cd-fld"},[el("label",{for:id,html:o.label}),s]),s:s,get:function(){return+s.value}}}
+function sw(text,o){o=o||{};var id=uid("sw"),i=el("input",{type:"checkbox",id:id,checked:o.on}),st=el("span",{class:"cd-st","aria-hidden":"true"});
+ var l=el("label",{class:"cd-sw"+(o.cls?" "+o.cls:""),for:id},[i,el("span",{class:"cd-tr","aria-hidden":"true"}),el("span",{class:"cd-lt",html:H(text)}),o.st?st:null]);
+ if(o.on_)i.addEventListener("change",o.on_);return{l:l,i:i,st:st}}
+function chips(items,cur,on){var box=el("div",{class:"cd-chips",role:"group"});var bs=items.map(function(it){var b=el("button",{type:"button",class:"cd-chip","aria-pressed":"false",text:it.t,onclick:function(){on(it.v)}});box.appendChild(b);return{b:b,v:it.v}});
+ box.mark=function(v){bs.forEach(function(x){x.b.setAttribute("aria-pressed",x.v===v?"true":"false")})};return box}
+function card(key,title,intro,acc){var root=el("div",{class:"cdw","data-cdw":key,role:"group","aria-label":"Pruébalo: "+title});
+ if(acc)root.style.setProperty("--cd-a",acc);
+ root.addEventListener("click",function(e){e.stopPropagation()});
+ var b=el("div",{class:"cd-b"});if(intro)b.appendChild(el("p",{class:"cd-in",html:H(intro)}));
+ root.append(el("div",{class:"cd-h"},[el("span",{class:"cd-bd",text:"🧪 Pruébalo"}),el("span",{class:"cd-t",text:title})]),b,
+  el("p",{class:"cd-ft",html:DG+" = dato agregado. Es una ayuda para estudiar, no sustituye el juicio clínico."}));
+ return{root:root,b:b}}
+
+var ID="neurologia";
+/* ============ 1. Glasgow ============ */
+function wGlasgow(){
+ var C=card("glasgow","Calcula el Glasgow","Elige la mejor respuesta de cada renglón.","#3b4a9e"),res=mkRes();
+ var o=sel({label:"Ocular",value:0,opts:["4 · Espontánea","3 · A la voz","2 · A la presión","1 · Ninguna"].map(function(t){return{t:t}}),on:calc});
+ var v=sel({label:"Verbal",value:0,opts:["5 · Orientado","4 · Confuso","3 · Palabras inapropiadas","2 · Sonidos","1 · Ninguna"].map(function(t){return{t:t}}),on:calc});
+ var m=sel({label:"Motora",value:0,opts:["6 · Obedece","5 · Localiza","4 · Retira","3 · Decorticación (flexión anormal)","2 · Descerebración (extensión)","1 · Ninguna"].map(function(t){return{t:t}}),on:calc});
+ function calc(){var a=4-o.get(),b=5-v.get(),c=6-m.get(),t=a+b+c,s=t<=8?"bad":t<=12?"warn":"ok";
+  setRes(res,s,'<p class="rh"><span class="big">'+t+'</span> O'+a+' V'+b+' M'+c+'</p><p>'+(t<=8?"<b>Grave.</b> Valora proteger la vía aérea.":t<=12?"<b>Moderado.</b> TC y vigilancia estrecha.":"<b>Leve.</b> Vigila que no baje.")+'</p>'+
+   (c===2?"<p class=\"sm\">M2: mesencéfalo o protuberancia superior.</p>":c===3?"<p class=\"sm\">M3: lesión por arriba del mesencéfalo.</p>":"")+'<p class="sm">Los cortes de leve, moderado y grave son para traumatismo craneal.</p>')}
+ C.b.append(el("div",{class:"cd-row"},[o.w,v.w,m.w]),res);calc();return C.root}
+
+/* ============ 2. Campo visual ============ */
+/* cuadrantes como los ve el paciente: arriba izq., arriba der., abajo izq., abajo der. */
+var CV={no:["Nervio óptico derecho","Ceguera del ojo derecho",[0,0,0,0],[1,1,1,1]],qu:["Quiasma","Hemianopsia heterónima bitemporal",[1,0,1,0],[0,1,0,1]],
+ ci:["Cintilla óptica derecha","Hemianopsia homónima izquierda",[1,0,1,0],[1,0,1,0]],me:["Asa de Meyer derecha (temporal)","Cuadrantanopsia homónima superior izquierda",[1,0,0,0],[1,0,0,0]],
+ pa:["Radiación parietal derecha","Cuadrantanopsia homónima inferior izquierda",[0,0,1,0],[0,0,1,0]],oc:["Corteza occipital derecha","Hemianopsia homónima izquierda con respeto macular",[1,0,1,0],[1,0,1,0]]};
+function wCampo(){
+ var C=card("campo","Mueve la lesión y mira el campo","Lo oscuro es lo que el paciente deja de ver. Los campos se dibujan como los ve el paciente.","#3b4a9e"),res=mkRes(),fig=el("div",{class:"cd-ecg"}),cur="qu";
+ function ojo(cx,q,n,mac){var s='<circle cx="'+cx+'" cy="78" r="58" fill="#fff"/>',A=["M"+cx+" 78V20A58 58 0 0 0 "+(cx-58)+" 78Z","M"+cx+" 78V20A58 58 0 0 1 "+(cx+58)+" 78Z","M"+cx+" 78V136A58 58 0 0 1 "+(cx-58)+" 78Z","M"+cx+" 78V136A58 58 0 0 0 "+(cx+58)+" 78Z"];
+  q.forEach(function(x,i){if(x)s+='<path d="'+A[i]+'" fill="#22264a"/>'});if(mac)s+='<circle cx="'+cx+'" cy="78" r="13" fill="#fff"/>';
+  return s+'<circle cx="'+cx+'" cy="78" r="58" fill="none" stroke="#7d86c4" stroke-width="2.5"/><path d="M'+cx+' 20V136M'+(cx-58)+' 78H'+(cx+58)+'" stroke="#7d86c4" stroke-width="1"/><text x="'+cx+'" y="156" text-anchor="middle" font-size="12.5" class="cvt">'+n+'</text>'}
+ var ch=chips(Object.keys(CV).map(function(k){return{t:CV[k][0],v:k}}),cur,go);
+ function go(k){cur=k;ch.mark(k);var x=CV[k];fig.innerHTML='<svg viewBox="0 0 340 164" style="max-width:380px;margin:auto" role="img" aria-label="'+x[1]+'">'+ojo(95,x[2],"Ojo izquierdo",k==="oc")+ojo(245,x[3],"Ojo derecho",k==="oc")+'</svg>';
+  setRes(res,"info",'<p class="rh">'+x[1]+'</p><p class="sm">Lesión: '+x[0]+'.'+(k==="qu"?" Se pierden las dos mitades temporales; en el examen puede venir como «bitemporal».":k==="oc"?" El centro se conserva por la doble irrigación.":"")+'</p>')}
+ C.b.append(ch,fig,res);go(cur);return C.root}
+
+/* ============ 3. Trombólisis ============ */
+function wTrombo(){
+ var C=card("trombo","Dosis de trombólisis","Pon el peso, las horas y la presión.","#e0621c"),res=mkRes();
+ var p=rng({label:"Peso",min:40,max:140,value:70,fmt:function(v){return v+" kg"},on:function(){calc()}});
+ var h=rng({label:"Horas desde que se le vio bien",min:.5,max:12,step:.5,value:2,fmt:function(v){return fmt(v)+" h"},on:function(){calc()}});
+ var s=rng({label:"Sistólica",min:90,max:240,value:165,fmt:function(v){return v+" mmHg"},on:function(){calc()}});
+ var d=rng({label:"Diastólica",min:50,max:140,value:90,fmt:function(v){return v+" mmHg"},on:function(){calc()}});
+ var inc=sw("El déficit es **incapacitante**",{on:true,on_:calc}),sg=sw("La TC muestra **sangre**",{on_:calc,cls:"bad"});
+ function calc(){var w=p.get(),a=Math.min(90,w*.9),t=Math.min(25,w*.25),H=h.get();
+  if(sg.i.checked){setRes(res,"bad",'<p class="rh">No trombolizar</p><p>Es hemorragia: sistólica a <b>140 mmHg</b>, revertir anticoagulantes y valorar cirugía.</p>');return}
+  if(!inc.i.checked){setRes(res,"warn",'<p class="rh">Mejor doble antiagregante</p><p>Con déficit no incapacitante la trombólisis no demostró beneficio: aspirina + clopidogrel.</p>');return}
+  var alta=s.get()>=185||d.get()>=110;
+  var dosis='<ul><li><b>Alteplasa: '+fmt(a)+' mg</b> = '+fmt(a*.1)+' mg en bolo y '+fmt(a*.9)+' mg en 60 min</li><li><b>Tenecteplasa: '+fmt(t)+' mg</b> en un solo bolo</li></ul>';
+  if(H>4.5){setRes(res,"warn",'<p class="rh">Fuera de la ventana de 4.5 h</p><p>'+(H<=9?"De 4.5 a 9 h solo si la imagen avanzada muestra tejido salvable.":"Ya no hay trombólisis de rutina.")+' Busca oclusión de vaso grande: la <b>trombectomía</b> puede hacerse hasta las 24 h.</p>');return}
+  setRes(res,alta?"warn":"ok",'<p class="rh">'+(alta?"Primero baja la presión":"En ventana")+'</p>'+(alta?"<p>Debe quedar <b>&lt;185/110</b> antes de empezar.</p>":"")+dosis+'<p class="sm">Antes: glucosa capilar y revisar contraindicaciones. Después: &lt;180/105 por 24 h.</p>')}
+ C.b.append(el("div",{class:"cd-two"},[el("div",{},[p.w,h.w]),el("div",{},[s.w,d.w])]),el("div",{class:"cd-grid wide"},[inc.l,sg.l]),res);[p,h,s,d].forEach(function(x){x.upd()});return C.root}
+
+/* ============ 4. Estado epiléptico ============ */
+function wEpi(){
+ var C=card("epi","Dosis y reloj del estado epiléptico","Mueve el peso y los minutos que lleva la crisis.","#c2541a"),res=mkRes();
+ var p=rng({label:"Peso",min:40,max:120,value:70,fmt:function(v){return v+" kg"},on:function(){calc()}});
+ var m=rng({label:"Minutos de crisis",min:0,max:70,value:8,fmt:function(v){return v+" min"},on:function(){calc()}});
+ function calc(){var w=p.get(),t=m.get(),f=function(k,x){return fmt(Math.min(x,w*k),0)};
+  if(t<5)setRes(res,"info",'<p class="rh">Estabiliza</p><p>ABC, oxígeno, <b>glucosa capilar</b>, vena y monitor. La mayoría de las crisis termina antes de 5 minutos.</p>');
+  else if(t<20)setRes(res,"warn",'<p class="rh">Benzodiacepina ya</p><ul><li>Lorazepam <b>'+fmt(Math.min(4,w*.1))+' mg IV</b>, se repite una vez</li><li>Diazepam <b>'+fmt(Math.min(10,w*.15))+' mg IV</b></li><li>Sin vena: midazolam <b>'+(w>40?10:5)+' mg IM</b></li></ul>');
+  else if(t<40)setRes(res,"bad",'<p class="rh">Segunda línea: elige una</p><ul><li>Levetiracetam <b>'+f(60,4500)+' mg IV</b></li><li>Valproato <b>'+f(40,3000)+' mg IV</b> (no en embarazo ni hepatopatía)</li><li>Fosfenitoína <b>'+f(20,1500)+' mg EP IV</b> con monitor</li></ul>');
+  else setRes(res,"bad",'<p class="rh">Estado refractario</p><p>Intubar, infusión de <b>midazolam o propofol</b> y <b>EEG continuo</b> en terapia intensiva.</p>')}
+ C.b.append(p.w,m.w,res);p.upd();m.upd();return C.root}
+
+/* ============ 5. LCR ============ */
+function wLCR(){
+ var C=card("lcr","Lee el líquido cefalorraquídeo","Mueve los valores y mira hacia dónde apunta.","#1f7a5c"),res=mkRes();
+ var c=rng({label:"Células por mm³",min:0,max:2000,step:5,value:900,fmt:function(v){return fmt(v,0)},on:function(){calc()}});
+ var n=rng({label:"Polimorfonucleares",min:0,max:100,value:88,fmt:function(v){return v+" %"},on:function(){calc()}});
+ var g=rng({label:"Glucosa del LCR entre la de la sangre",min:5,max:90,value:25,fmt:function(v){return v+" %"},on:function(){calc()}});
+ var p=rng({label:"Proteína",min:10,max:500,step:5,value:220,fmt:function(v){return v+" mg/dL"},on:function(){calc()}});
+ function calc(){var C_=c.get(),N=n.get(),G=g.get(),P=p.get(),t,x,s;
+  if(C_<=5&&P<=45){t="Normal";x="Hasta 5 células, casi todas mononucleares.";s=G<40?"warn":"ok"}
+  else if(C_<10&&P>45){t="Disociación albuminocitológica";x="Proteína alta sin células: piensa en <b>Guillain-Barré</b>.";s="info"}
+  else if(N>=50&&G<40){t="Patrón bacteriano";x="<b>Antibiótico y dexametasona de inmediato.</b> No esperes el cultivo.";s="bad"}
+  else if(N>=50){t="Polimorfonucleares con glucosa conservada";x="Bacteriana temprana o ya tratada, o viral en las primeras 24 h. Trata como bacteriana hasta tener cultivo.";s="warn"}
+  else if(G<40){t="Linfocitos con glucosa baja";x="<b>Tuberculosis, hongos, Listeria</b> o carcinomatosis.";s="bad"}
+  else{t="Patrón viral";x="Enterovirus lo más común. Si hay confusión, crisis o eritrocitos: <b>aciclovir</b> por herpes.";s="warn"}
+  setRes(res,s,'<p class="rh">'+t+'</p><p>'+x+'</p>')}
+ C.b.append(el("div",{class:"cd-two"},[el("div",{},[c.w,n.w]),el("div",{},[g.w,p.w])]),res);[c,n,g,p].forEach(function(x){x.upd()});return C.root}
+
+var W={"Escala de coma de Glasgow":["glasgow",wGlasgow],"Vía visual":["campo",wCampo],"Trombólisis intravenosa":["trombo",wTrombo],"Estado epiléptico":["epi",wEpi],"Leer el líquido cefalorraquídeo":["lcr",wLCR]};
+
+/* ---- portada: electroencefalograma, un canal por parcial ---- */
+var PARC=[{k:"loc",n:"Explorar y localizar",c:"--cd-p0",ld:"Fp1"},{k:"urg",n:"Dolor, vasos y crisis",c:"--cd-p1",ld:"C3"},{k:"men",n:"Mente y movimiento",c:"--cd-p2",ld:"T7"},{k:"inf",n:"Inflamación, infección y nervio",c:"--cd-p3",ld:"O1"}];
+var ICO={loc:'<circle cx="12" cy="12" r="7"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/><circle class="f" cx="12" cy="12" r="1.8"/>',
+ urg:'<path d="M13.2 2.6L5 13.6h5.8L9.6 21.4 19 9.8h-6.2z"/>',
+ men:'<path d="M11.8 5.2A3 3 0 0 0 6.4 6.6 3.4 3.4 0 0 0 4.6 12a3.4 3.4 0 0 0 2 5.4 3 3 0 0 0 5.2 1zM12.2 5.2a3 3 0 0 1 5.4 1.4 3.4 3.4 0 0 1 1.8 5.4 3.4 3.4 0 0 1-2 5.4 3 3 0 0 1-5.2 1z"/><path d="M8 11.6h2M14 13.4h2"/>',
+ inf:'<circle cx="7" cy="8" r="3.4"/><path d="M7 2.8v1.8M7 11.4v1.8M1.8 8h1.8M10.4 8c4 0 3 6 6 6s2 5 5 5"/><circle class="f" cx="16.4" cy="14" r="1.3"/>'};
+var MW=320,RH=34;
+function onda(i,x){var t=x/MW*4,s=Math.sin;
+ if(i===0)return 3.4*s(t*31)+2*s(t*47+1);
+ if(i===1){var f=(t%4);if(f<1.5||f>3.1)return 2.6*s(t*38)+1.6*s(t*23);var u=(t*3)%1;return u<.16?-15*Math.exp(-Math.pow((u-.08)/.03,2)):8*s((u-.16)/.84*Math.PI)}
+ if(i===2)return 5.2*s(t*17)+2.4*s(t*11+2);
+ return 6.4*s(t*58)*(.45+.55*Math.abs(s(t*1.6)))}
+function monitor(){var f=el("figure",{class:"cd-mon eeg"}),H=RH*4+8,g="";
+ for(var gx=0;gx<=MW;gx+=20)g+='<path class="grid'+(gx%80?"":" m")+'" d="M'+gx+' 0V'+H+'"/>';
+ PARC.forEach(function(P,i){var y=RH*i+RH/2+4,d="";for(var x=0;x<=MW;x+=1)d+=(x?"L":"M")+x+" "+(y+onda(i,x)).toFixed(1);g+='<path class="tr" style="stroke:var('+P.c+')" d="'+d+'"/>'});
+ f.innerHTML='<div class="mtop"><span>Electroencefalograma</span><span>10-20 · 4 canales</span></div><svg viewBox="0 0 '+MW+' '+H+'" aria-hidden="true">'+g+'<rect class="cur" x="-30" y="0" width="16" height="'+H+'"/><path class="ln" d="M-20 0V'+H+'"/></svg>';
+ f.append(canales(),el("figcaption",{text:"Un canal por parcial · toca para ir"}));
+ var cur=f.querySelector(".cur"),ln=f.querySelector(".ln");
+ anima(f,function(t){var x=t/1000*52%MW;cur.setAttribute("x",x.toFixed(1));ln.setAttribute("transform","translate("+(x+20).toFixed(1)+" 0)")},function(){cur.setAttribute("x",-30);ln.removeAttribute("transform")});
+ return f}
+var TXT={k:"Neurología · 6.º semestre",h:"Primero <em>dónde</em>, luego qué",l:"Los temas de tus exámenes de Neurología en una guía: localización, coma, cefalea, EVC, epilepsia, demencias, Parkinson, desmielinizantes, infecciones y neuropatías, con calculadoras, tarjetas y preguntas tipo examen."};
+var PAL=[["#3b4a9e","#a3b0f2"],["#5b54a8","#b3adf0"],["#c2541a","#f5a571"],["#b3392f","#f29a90"],["#9a6200","#ebc066"],["#6a4c9c","#c0abec"],["#2f6db0","#8ab8ef"],["#1f7a5c","#6bcba4"],["#17808a","#6fd0d8"],["#3f7d3a","#93d18c"]];
+
+/* ============ lo común: canales de la portada, animación y pegado en el DOM ============ */
+function canales(){var ul=el("ul",{class:"cd-leads"});
+ PARC.forEach(function(P,i){var b=el("button",{type:"button",style:"--lc:var("+P.c+")",html:'<span class="ld">'+P.ld+'</span><span><span class="nm">'+P.n+'</span><span class="bar"><i></i></span></span><span class="ct"></span>'});
+  b.addEventListener("click",function(){var d=document.getElementById("parcial-"+(i+1));if(d)d.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"})});
+  ul.appendChild(el("li",{},[b]))});return ul}
+function anima(f,paso,quieto){var vis=true,raf=0,t0=0;
+ function step(t){if(!t0)t0=t;paso(t-t0);raf=requestAnimationFrame(step)}
+ function go(){cancelAnimationFrame(raf);raf=0;if(!RM.matches&&vis&&!document.hidden)raf=requestAnimationFrame(step);else if(RM.matches)quieto()}
+ if("IntersectionObserver"in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;go()}).observe(f);
+ document.addEventListener("visibilitychange",go);if(RM.addEventListener)RM.addEventListener("change",go);go()}
+var fallo=typeof WeakSet==="function"?new WeakSet():null;
+function scan(){$$(document,"details.sub").forEach(function(d){var h=d.querySelector("summary h3"),def=h&&W[h.textContent.replace(/\s+/g," ").trim()];if(!def)return;
+  if(d.querySelector('[data-cdw="'+def[0]+'"]')||(fallo&&fallo.has(d)))return;
+  try{d.appendChild(def[1]())}catch(e){if(fallo)fallo.add(d);console.error("["+ID+"] "+def[0],e)}})}
+function parcInfo(){var g=document.getElementById("mgrid"),R=PARC.map(function(){return{n:0,d:0}}),p=-1;if(!g)return R;
+ [].forEach.call(g.children,function(c){if(c.classList.contains("mparc"))p=+c.dataset.p;else if(c.classList.contains("mc")&&R[p]){R[p].n++;if(c.classList.contains("ok"))R[p].d++}});return R}
+function upMon(){var I=parcInfo();$$(document,".cd-leads button").forEach(function(b,i){var x=I[i];if(!x)return;var t=x.n+(x.n===1?" tema · ":" temas · ")+x.d+" ✓",ct=b.querySelector(".ct");if(ct.textContent!==t)ct.textContent=t;
+  b.querySelector(".bar i").style.width=(x.n?x.d/x.n*100:0)+"%";b.setAttribute("aria-label",PARC[i].n+": "+x.n+" temas, "+x.d+" dominados")})}
+function hero(){var av=document.querySelector(".hgrid>.avance");if(!av||document.querySelector(".cd-side"))return;
+ var k=document.getElementById("kick"),h=document.getElementById("ttl"),l=document.getElementById("lede");
+ if(k)k.textContent=TXT.k;if(h)h.innerHTML=TXT.h;if(l)l.textContent=TXT.l;
+ var w=el("div",{class:"cd-side"});av.before(w);w.append(monitor(),av);upMon()}
+function iconos(){$$(document,".parc").forEach(function(p){var pn=p.querySelector(".pn"),P=PARC[+p.dataset.p];if(!pn||!P||pn.querySelector("svg"))return;
+  pn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[P.k]+'</svg>'});
+ $$(document,".mparc,.toc .tparc").forEach(function(m){var P=PARC[+m.dataset.p];if(P&&!m.style.getPropertyValue("--cd-pc"))m.style.setProperty("--cd-pc","var("+P.c+")")})}
+function paleta(){$$(document,".tema,.mc").forEach(function(a){var i=+a.dataset.i;if(isNaN(i)||a.__cd)return;a.__cd=1;var c=PAL[i%PAL.length];a.style.setProperty("--tc",c[0]);a.style.setProperty("--tcd",c[1])})}
+var q=0;function sched(){if(q)return;q=requestAnimationFrame(function(){q=0;scan();iconos();upMon()})}
+function init(){hero();paleta();iconos();scan();
+ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target,e=t.nodeType===1?t:t.parentElement;if(e&&e.closest&&(e.closest(".cdw")||e.closest(".cd-mon")))continue;sched();break}}).observe(document.body,{childList:true,subtree:true});
+ var g=document.getElementById("mgrid");if(g)new MutationObserver(sched).observe(g,{attributes:true,subtree:true,attributeFilter:["class"]})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+addEventListener("load",function(){hero();paleta();iconos();scan();upMon()});
+})();
+</script>

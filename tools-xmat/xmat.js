@@ -22,6 +22,7 @@ const ID={
   "esofago":"repaso","hepatobiliar":"repaso","duelo":"juego","quiz-hepatico":"quiz",
   "examen-gastro-dx-tx":"examen","examen-bloque-iii":"examen","examenes-por-articulo":"articulos","simulacros-bloque-iii":"simulacro",
   "simulador-casos-gastro":"simulador",
+  "banco-neurologia":"examen","banco-nefrologia":"examen","banco-dermatologia":"examen","banco-obstetricia":"examen",
   "bioetica":"tarjetas","campos-clinicos-i":"tarjetas","casos-clinicos-i":"tarjetas",
   "anki-ecosofia":"tarjetas","anki-examen-basicos":"tarjetas","anki-bioetica":"tarjetas","anki-campos-clinicos-i":"tarjetas",
   "anki-casos-clinicos-i":"tarjetas","anki-casos-clinicos-ii":"tarjetas","enarm":"tarjetas","anking":"tarjetas",

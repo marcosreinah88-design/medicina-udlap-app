@@ -1,0 +1,232 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Repositorio de estudio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Layout: un archivero. Cabecera con el inventario real (materias, temas, tarjetas, preguntas),
+   filtros, y una cuadrícula de fichas; cada ficha lleva la portada con la identidad de su artefacto.
+   Al abrir una ficha, el artefacto ocupa toda la pantalla con una barra mínima para volver. */
+:root{
+  --bg:#EEF0F3; --panel:#FFFFFF; --sunk:#E2E6EB; --ink:#151A22; --muted:#5A6371; --line:#D2D8E0;
+  --acc:#3D4FB8; --acc-soft:#E3E6F7;
+  --display:"Gloock","Iowan Old Style",Georgia,serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --shadow:0 1px 2px rgba(21,26,34,.05),0 8px 24px rgba(21,26,34,.06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1216; --panel:#171B21; --sunk:#1E232B; --ink:#E6E9EE; --muted:#97A0AD; --line:#2A313B;
+  --acc:#9AA8FF; --acc-soft:#1F2547; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1216; --panel:#171B21; --sunk:#1E232B; --ink:#E6E9EE; --muted:#97A0AD; --line:#2A313B;
+  --acc:#9AA8FF; --acc-soft:#1F2547; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 64px}
+
+/* cabecera */
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:end;padding-bottom:22px;border-bottom:1px solid var(--line)}
+@media (max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin:0 0 8px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,6.4vw,64px);line-height:.98;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.lede{margin:12px 0 0;color:var(--muted);max-width:56ch}
+.inv{display:grid;grid-template-columns:repeat(4,auto);gap:4px 22px;margin:0}
+@media (max-width:760px){.inv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.inv div{display:grid;gap:0}
+.inv dt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);order:2}
+.inv dd{margin:0;font-family:var(--display);font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
+
+/* filtros */
+.tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:20px 0 22px}
+.search{position:relative;flex:1 1 260px;max-width:380px}
+.search input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 13px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.count{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+
+/* fichas */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{display:grid;grid-template-rows:auto 1fr;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);text-align:left;padding:0;cursor:pointer;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-2px);border-color:var(--acc)}
+.cover{position:relative;aspect-ratio:16/8;max-width:100%;overflow:hidden;display:grid;padding:18px 20px}
+.cover .tag{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;align-self:start}
+.cover .big{align-self:end;line-height:.95;position:relative;z-index:1}
+.info{display:grid;gap:10px;padding:18px 20px 18px;align-content:start}
+.info .sub{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.info h2{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.08;margin:0;text-wrap:balance}
+.info p{margin:0;color:var(--muted);font-size:15px}
+.feats{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0;list-style:none}
+.feats li{font-size:12.5px;padding:2px 9px;border-radius:999px;background:var(--sunk)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--mono);font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;font-variant-numeric:tabular-nums}
+.stats b{color:var(--ink);font-weight:500}
+.open{justify-self:start;margin-top:2px;font-weight:600;color:var(--acc);font-size:15px}
+.empty{grid-column:1/-1;padding:40px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+
+/* portadas: cada una toma colores y tipografía de su artefacto */
+.cv-farma{--c1:#1C6B66;--c2:#FBEADB;--c3:#B1530C;background:var(--c1);color:#F3F6F5}
+.cv-farma .big{font-family:"Bricolage Grotesque",var(--body);font-weight:800;font-size:40px;letter-spacing:-.02em}
+.cv-farma .rx{position:absolute;right:-6px;bottom:-30px;font-family:"Bricolage Grotesque",var(--body);font-weight:800;font-size:170px;color:#EE9A55;opacity:.45;line-height:1}
+.cv-farma .pills{position:absolute;right:120px;top:20px;display:flex;gap:6px}
+.cv-farma .pills i{display:block;width:30px;height:12px;border-radius:99px;background:#FBEADB}
+.cv-farma .pills i:nth-child(2){background:#EE9A55}
+.cv-anat{background:#1C1214;color:#F1E9E9}
+.cv-anat .big{font-family:"Instrument Serif",var(--display);font-size:42px}
+.cv-anat .big i{color:#FF8A8F}
+.cv-anat .spine{position:absolute;left:20px;right:20px;top:54px;height:2px;background:rgba(255,255,255,.28)}
+.cv-anat .spine span{position:absolute;top:-8px;width:12px;height:16px;border-radius:3px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.06);transform:translateX(-50%)}
+.cv-anat .spine span.k{border-color:#FF8A8F;background:rgba(255,138,143,.2)}
+.cv-gen{background:var(--acc);color:#fff}
+.cv-gen .big{font-family:var(--display);font-size:44px}
+
+
+/*s3guias:css*/
+.cv-g{background:var(--gc);color:#fff}
+.cv-g .big{font-family:var(--display);font-size:40px;line-height:1.02}
+.cv-g .big i{font-style:italic;opacity:.85}
+.cv-g .dw{position:absolute;right:14px;top:16px;width:58%;max-width:230px;height:auto;color:rgba(255,255,255,.55)}
+/*/s3guias:css*/
+
+/* visor */
+.viewer{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.vbar{display:flex;align-items:center;gap:12px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--panel);min-width:0}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
+.back:hover{border-color:var(--acc)}
+.vt{min-width:0;display:grid}
+.vt b{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.vnav{margin-left:auto;display:flex;gap:6px}
+.vnav button{border:1px solid var(--line);background:var(--bg);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:16px}
+.vnav button:disabled{opacity:.35;cursor:default}
+.viewer iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+.foot{margin-top:36px;font-size:13px;color:var(--muted);max-width:80ch}
+</style>
+
+<div class="wrap" id="home">
+  <header class="head">
+    <div>
+      <p class="eyebrow">Repositorio · 3er semestre</p>
+      <h1>Repositorio de estudio</h1>
+      <p class="lede">Todos tus artefactos de repaso en un solo lugar. Cada uno abre completo, con sus resúmenes, tarjetas, quizzes y herramientas funcionando igual que antes.</p>
+    </div>
+    <dl class="inv" id="inv"></dl>
+  </header>
+
+  <div class="tools">
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar: arritmias, Gram, gasometría, marchas…" aria-label="Buscar artefactos"></label>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por materia"></div>
+    <span class="count" id="count"></span>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <p class="foot">Tu avance (temas dominados, mejores puntajes de quiz) se guarda en este navegador para cada artefacto. Al abrirlos desde aquí empiezan un registro nuevo, separado del de sus links originales.</p>
+  <p class="foot" data-s3guias>Italiano I (Lengua Extranjera III), Escritura Académica y Ética, Sociedad y Medio Ambiente son materias de formación general: no tienen guía, igual que en 1º y 2º. Ecosofía conserva solo sus tarjetas de Anki.</p>
+</div>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vtitle">
+  <div class="vbar">
+    <button class="back" id="back" aria-label="Volver al repositorio">← Repositorio</button>
+    <div class="vt"><span id="vsub"></span><b id="vtitle"></b></div>
+    <div class="vnav"><button id="prev" aria-label="Artefacto anterior">‹</button><button id="next" aria-label="Artefacto siguiente">›</button></div>
+  </div>
+  <iframe id="frame" title="Artefacto"></iframe>
+</div>
+
+<script src="../favoritos.js"></script>
+<script>
+/* Para agregar un artefacto: súbelo en su carpeta (p. ej. nombre/index.html) y añade una entrada aquí. */
+const ITEMS=[
+ {id:"farmacologia",src:"farmacologia/index.html",materia:"Farmacología",title:"Farmacología Básica",
+  desc:"Resumen interactivo de las 13 presentaciones del curso, de generalidades a adrenérgicos.",
+  feats:["Resumen por unidad","Tarjetas","Quiz","Repaso general","Calculadora de pKa","Regla de tres","Algoritmo de Naranjo"],
+  stats:{"unidades":13,"tarjetas":126,"preguntas":73},cover:"farma",keys:"pka naranjo cyp opioides aine colinergicos adrenergicos posologia ram farmacovigilancia"},
+ {id:"anatomia",src:"anatomia/index.html",materia:"Anatomía",title:"Anatomía 2",
+  desc:"Todo el curso con tus notas de Notion: tórax, respiratorio, corazón, digestivo, urinario, reproductor y mama. Completado y corregido.",
+  feats:["Resumen por tema","Árbol arterial","Mapa de territorios","Flashcards","Tablas rápidas","Examen por bloques","Láminas del Gray","Tus dibujos"],
+  stats:{"temas":57,"tarjetas":231,"preguntas":136},cover:"anat",keys:"irrigacion tronco celiaco mesenterica estomago higado pancreas colon recto esofago columna vertebras esternon costillas angulo de louis torax inestable diafragma hiatos pectoral serrato perine nariz cornetes senos paranasales kiesselbach epistaxis faringe adenoides amigdalas laringe cartilagos tiroides cricoides aritenoides cuerdas vocales traquea carina bronquios alveolos surfactante neumocitos pulmones lobulos fisuras lingula hilio segmentos pleura neumotorax mediastino timo acigos conducto toracico corazon pericardio valvulas papilares focos auscultacion coronarias seno coronario nodo sinusal his purkinje riñon rinon gerota nefrona suprarrenal ureter vejiga trigono uretra hernia inguinal hesselbach cordon espermatico testiculo epididimo deferente vesiculas seminales prostata cowper pene ovario trompas utero vagina vulva bartholin mama cooper lactancia mastografia"} ,/*s3guias:items*/
+ {id:"fisiologia-clinica",src:"fisiologia-clinica/index.html",materia:"Fisiología Clínica",title:"Fisiología Clínica",desc:"Tus notas de Notion de Fisiología Clínica ordenadas por sistema: del electrocardiograma y las arritmias a la hipertensión, el choque, la EPOC y el asma, las enfermedades neurodegenerativas, el riñón y el tubo digestivo. Corregido y completado donde hacía falta.",feats:["Resumen por tema", "Diagramas", "Alto rendimiento", "Tarjetas", "Examen"],stats:{"temas": 13, "subtemas": 55, "preguntas": 39},cover:"g",gc:"#b3261e",tag:"FCL · Fisiopatología",big:"Fisiología <i>Clínica</i>",dw:"<svg class=\"dw\" viewBox=\"0 0 200 60\" aria-hidden=\"true\"><path d=\"M0 34h46l6-10 6 10h10l5 8 7-38 8 46 6-16h18l8-12 9 12h71\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>",keys:"excitación rítmica del corazón electrocardiograma: derivaciones y vectores electrocardiograma: cómo leerlo arritmias: cómo se producen hipertensión arterial cardiopatía isquémica e insuficiencia cardiaca choque sistema respiratorio sistema nervioso: bases y depresión enfermedades neurodegenerativas enfermedad cerebrovascular nefrología aparato digestivo fisiologia clinica fisiopatologia electrocardiograma ecg derivaciones bipolares unipolares aumentadas precordiales einthoven triaxial hexaxial vector vectores isobifasica v4r v7 v8 v9 avr coronaria descendente anterior circunfleja punto j onda tp papel calibracion bazett fridericia framingham qtc desviacion eje reporte onda p qrs segmento st intervalo qt frecuencia ritmo eje hipertrofia marcapasos corriente funny nodo sinusal arritmias reentrada automatismo pospotenciales flutter fibrilacion hipertension renina angiotensina aldosterona ara ii sartanes endotelio ateroesclerosis angina infarto insuficiencia cardiaca frank starling choque hipovolemico cardiogenico distributivo septico anafilactico neurogenico sdra epoc enfisema bronquitis cronica asma cancer pulmonar egfr fibrosis pulmonar sistema nervioso neuronas glia sinapsis depresion serotonina dopamina noradrenalina neurodegenerativas alzheimer amiloide tau parkinson levodopa huntington epilepsia evc ictus excitotoxicidad nmda sindrome nefritico nefrotico lesion renal aguda cronica acalasia erge barrett gastritis crohn cuci hirschsprung"},
+ {id:"microbiologia",src:"microbiologia/index.html",materia:"Microbiología y Parasitología",title:"Microbiología y Parasitología",desc:"Tus clases y laboratorios de Notion más tus tarjetas de Anki: de Koch y las vías de transmisión a la vigilancia epidemiológica, cultivos y tinción de Gram, bacterias grampositivas y gramnegativas (E. coli y sus patotipos), virus por familia, ébola y parásitos.",feats:["Resumen por tema", "Diagramas", "Alto rendimiento", "Tarjetas", "Examen"],stats:{"temas": 9, "subtemas": 34, "preguntas": 19},cover:"g",gc:"#6b3fa0",tag:"MIC · Bacterias, virus y parásitos",big:"Microbiología <i>y Parasitología</i>",dw:"<svg class=\"dw\" viewBox=\"0 0 200 60\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><circle cx=\"120\" cy=\"22\" r=\"9\"/><circle cx=\"138\" cy=\"30\" r=\"9\"/><circle cx=\"124\" cy=\"40\" r=\"9\"/><rect x=\"154\" y=\"14\" width=\"34\" height=\"14\" rx=\"7\"/><rect x=\"160\" y=\"36\" width=\"34\" height=\"14\" rx=\"7\" transform=\"rotate(-18 177 43)\"/><path d=\"M96 48c8-10 14 2 22-6\"/></g></svg>",keys:"generalidades de la microbiología interacción parásito-hospedero y transmisión salud pública y vigilancia epidemiológica laboratorio: bioseguridad, cultivos y siembra tinción de gram y pared bacteriana bacterias grampositivas bacterias gramnegativas virología parasitología microbiologia parasitologia bacteriologia virologia micologia koch postulados transmision fomites vectores gotitas flugge wells salud publica epidemiologia vigilancia epidemiologica sinave nom 017 incidencia prevalencia morbilidad mortalidad bioseguridad rpbi medios de cultivo agar sangre macconkey ss sabouraud emb xld chocolate tioglicolato siembra estria colonias tincion de gram cristal violeta lugol safranina peptidoglucano acidos teicoicos lipopolisacarido cocos bacilos espiroquetas staphylococcus streptococcus enterococcus neumococo hemolisis listeria corynebacterium mycobacterium nocardia neisseria gonorrhoeae meningitidis enterobacterias escherichia coli enteropatogena enterotoxigenica enteroinvasiva enteroagregativa enterohemorragica shiga uropatogena shigella salmonella tifoidea klebsiella serratia yersinia pseudomonas acinetobacter chlamydia mycoplasma treponema virus capside envoltura baltimore papiloma adenovirus herpes varicela epstein barr citomegalovirus viruela mpox polio rinovirus coronavirus sarampion parotiditis influenza rabia ebola rotavirus dengue zika chikungunya rubeola vih hepatitis amiba entamoeba giardia trichomonas balantidium plasmodium paludismo toxoplasma trypanosoma chagas ascaris trichuris trichinella fasciola taenia cisticercosis"},
+ {id:"simulacion-iii",src:"simulacion-iii/index.html",materia:"Simulación",title:"Laboratorio de Simulación III",desc:"Lo que se practica en Simulación III con tus notas de Notion y tus tarjetas de Anki: heridas y lesiones por presión, choque y las H y T, qué solución usar y cuándo no, cálculo de goteo, gasometría con Winter y anion gap, casos clínicos de urgencias y examen neurológico.",feats:["Resumen por tema", "Diagramas", "Alto rendimiento", "Tarjetas", "Examen"],stats:{"temas": 8, "subtemas": 30, "preguntas": 21},cover:"g",gc:"#c4142f",tag:"SIM · Laboratorio",big:"Simulación <i>III</i>",dw:"<svg class=\"dw\" viewBox=\"0 0 200 60\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><rect x=\"150\" y=\"2\" width=\"30\" height=\"26\" rx=\"6\"/><path d=\"M165 28v8\"/><path d=\"M161 36h8l-1 8h-6z\"/><path d=\"M165 44c0 10-30 6-40 14\"/></g><path d=\"M165 50c-3 4-3 6 0 8 3-2 3-4 0-8z\" fill=\"currentColor\"/></svg>",keys:"heridas y lesiones de la piel choque y paro: las h y las t líquidos y soluciones intravenosas cálculo de goteo y elección del catéter electrolitos séricos gasometría arterial casos clínicos de urgencias examen neurológico simulacion heridas lesion avulsion cortante contusa lacerante abrasiva amputacion mordedura quemadura herida limpia limpia contaminada contaminada sucia lesiones por presion ulcera grado color necrosis esfacelo granulacion epitelizacion cicatrizacion segunda intencion choque hipovolemico cardiogenico obstructivo distributivo septico anafilactico neurogenico h y t paro beck taponamiento pam adrenalina soluciones cristaloides coloides salina fisiologica hartmann ringer lactato glucosada dextrosa mixta albumina dextrano manitol osmolaridad agua corporal tercer espacio hemoglobina paquete globular goteo macrogotero microgotero gotas por minuto catéter calibre poiseuille electrolitos sodio potasio cloro calcio magnesio fosforo presion oncotica gasometria ph bicarbonato pco2 acidosis acidemia alcalosis winter anion gap mudpiles examen neurologico funciones mentales afasia gnosias praxias coma diencefalico mesencefalico reflejo pupilar corneal oculocefalico oculovestibular nauseoso nervios craneales framingham sindrome compartimental"},
+ {id:"propedeutica",src:"propedeutica/index.html",materia:"Propedéutica",title:"Propedéutica en Ciencias de la Salud",desc:"Tus notas de Notion de Propedéutica: salud y enfermedad, tipos de diagnóstico, historia clínica completa, métodos de exploración, facies, constitución, marchas y lenguaje, el glosario de signos y síntomas por aparato, la exploración de cráneo, cuello, ojo y abdomen, y cómo leer los 20 estudios de laboratorio más comunes (qué significa cada valor alto o bajo).",feats:["Resumen por tema", "Diagramas", "Alto rendimiento", "Tarjetas", "Examen"],stats:{"temas": 18, "subtemas": 52, "preguntas": 48},cover:"g",gc:"#2f5d8a",tag:"PRO · Semiología",big:"Propedéutica",dw:"<svg class=\"dw\" viewBox=\"0 0 200 60\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M120 4v18a16 16 0 0 0 32 0V4\"/><path d=\"M136 38v6a14 14 0 0 0 28 0v-8\"/><circle cx=\"164\" cy=\"30\" r=\"6\"/></g></svg>",keys:"conceptos básicos la enfermedad y su tratamiento historia clínica exploración física: métodos, posiciones e instrumentos inspección general glosario de signos y síntomas por aparato exploración de cabeza y cuello exploración oftálmica exploración del aparato digestivo auxiliares de diagnóstico y terminología médica cómo leer los estudios de laboratorio biometría hemática química sanguínea y función renal electrolitos séricos hígado, páncreas y tiroides inflamación, hierro y coagulación corazón, dímero d y gasometría examen general de orina propedeutica semiologia salud enfermedad oms etiologia patogenia signo sintoma sindrome nosologia diagnostico presuncion diferencial definitivo integral etapas incubacion convalecencia tratamiento historia clinica interrogatorio ficha de identificacion antecedentes heredofamiliares personales patologicos no patologicos gineco obstetricos padecimiento actual aparatos y sistemas exploracion fisica inspeccion palpacion percusion auscultacion puncion medicion posiciones decubito fowler trendelenburg instrumentos estetoscopio baumanometro otoscopio oftalmoscopio diapason inspeccion general facies constitucion ectomorfo mesomorfo endomorfo conformacion actitud movimientos anormales corea atetosis distonia tics marcha helicopoda tabetica espastica steppage festinante cerebelosa anadeo lenguaje disartria afasia dislalia rinolalia glosario nausea disfagia odinofagia polidipsia xerostomia sialorrea halitosis disnea ortopnea taquipnea hemoptisis parestesia vertigo lipotimia sincope paresia ataxia poliuria oliguria disuria hematuria cianosis ictericia palidez scalp craneo braquicefalia dolicocefalia cuello triangulos tiroides orbita parpados glandula lagrimal musculos extraoculares agudeza visual masticacion masetero temporal pterigoideos abdomen cuadrantes ruidos hidroaereos timpanismo matidez radiografia tomografia resonancia ultrasonido terminologia medica laboratorio valores de referencia biometria hematica hemoglobina hematocrito vcm hcm chcm ade rdw reticulocitos anemia leucocitos neutrofilos bandas linfocitos eosinofilos basofilos monocitos plaquetas trombocitopenia glucosa hba1c hemoglobina glucosilada creatinina bun urea tfg kdigo acido urico colesterol ldl hdl trigliceridos friedewald electrolitos sodio potasio cloro calcio magnesio fosforo hiponatremia hiperkalemia hipercalcemia ast alt tgo tgp fosfatasa alcalina ggt bilirrubina albumina amilasa lipasa tsh t4 libre vsg pcr ferritina hierro transferrina tibc saturacion tp inr ttpa fibrinogeno troponina ck-mb cpk dimero d gasometria ph pco2 bicarbonato lactato anion gap winter mudpiles examen general de orina ego densidad nitritos esterasa leucocitaria cetonas cilindros sedimento"}
+ /*/s3guias:items*/
+ ,/*anki:items*/
+ {id:"ecosofia",src:"ecosofia/index.html",materia:"Ecosofía",title:"Ecosofía",desc:"Ecología, sociedad y salud. Tus tarjetas de Anki, revisadas y corregidas.",feats:["Repaso con tarjetas","Ver todas","Buscador","Progreso"],stats:{"temas": 1, "tarjetas": 26},cover:"gen",keys:"parcial 1"},
+ /*/anki:items*/
+
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const fmt=n=>n.toLocaleString("es-MX");
+
+function cover(it){
+  /*s3guias:cover*/if(it.cover==="g") return `<div class="cover cv-g" style="--gc:${it.gc}"><span class="tag">${esc(it.tag)}</span>${it.dw}<span class="big">${it.big}</span></div>`;/*/s3guias:cover*/
+  if(it.cover==="farma") return `<div class="cover cv-farma"><span class="tag">Clase 1 – 12 · ℞</span><span class="pills" aria-hidden="true"><i></i><i></i></span><span class="rx" aria-hidden="true">℞</span><span class="big">Farmacología<br>Básica</span></div>`;
+  if(it.cover==="anat"){const v=[["T10"],["T11"],["T12",1],["L1",1],["L2"],["L3",1],["L4"],["L5"],["S3"]];
+    return `<div class="cover cv-anat"><span class="tag">MED · Anatomía II</span><span class="spine" aria-hidden="true">${v.map((x,i)=>`<span class="${x[1]?"k":""}" style="left:${4+i*11.5}%"></span>`).join("")}</span><span class="big">Anatomía <i>2</i></span></div>`;}
+  return `<div class="cover cv-gen"><span class="tag">${esc(it.materia)}</span><span class="big">${esc(it.title)}</span></div>`;
+}
+function cardHTML(it){
+  return `<button class="card" data-open="${it.id}" aria-label="Abrir ${esc(it.title)}">${cover(it)}
+   <div class="info"><span class="sub">${esc(it.materia)}</span><h2>${esc(it.title)}</h2><p>${esc(it.desc)}</p>
+   <ul class="feats">${it.feats.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
+   <div class="stats">${Object.entries(it.stats).map(([k,v])=>`<span><b>${fmt(v)}</b> ${k}</span>`).join("")}</div>
+   <span class="open">Abrir artefacto →</span></div></button>`;
+}
+
+/* inventario */
+const sum=k=>ITEMS.reduce((a,it)=>a+(it.stats[k]||0),0);
+const materias=[...new Set(ITEMS.map(i=>i.materia))];
+$("#inv").innerHTML=[["artefactos",ITEMS.length],["unidades y temas",sum("unidades")+sum("temas")],["tarjetas",sum("tarjetas")],["preguntas",sum("preguntas")]]
+  .map(([k,v])=>`<div><dt>${k}</dt><dd>${fmt(v)}</dd></div>`).join("");
+
+/* filtros */
+let mat="", query="";
+$("#chips").innerHTML=[["","Todas"],...materias.map(m=>[m,m])].map(([k,l])=>`<button class="chip" data-m="${esc(k)}" aria-pressed="${k===mat}">${esc(l)}</button>`).join("");
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;mat=b.dataset.m;document.querySelectorAll("#chips .chip").forEach(c=>c.setAttribute("aria-pressed",c===b));render()});
+$("#q").addEventListener("input",e=>{query=e.target.value.trim();render()});
+function visible(){const q=norm(query);return ITEMS.filter(it=>(!mat||it.materia===mat)&&(!q||norm([it.title,it.materia,it.desc,it.feats.join(" "),it.keys||""].join(" ")).includes(q)))}
+function render(){const v=visible();
+  $("#grid").innerHTML=v.map(cardHTML).join("")||`<div class="empty">Ningún artefacto coincide con «${esc(query)}».</div>`;
+  $("#count").textContent=`${v.length} de ${ITEMS.length}`}
+render();
+
+/* visor */
+const viewer=$("#viewer"),frame=$("#frame");let curId=null;
+function syncTheme(){try{const d=frame.contentDocument&&frame.contentDocument.documentElement;if(!d)return;const t=document.documentElement.getAttribute("data-theme");if(t)d.setAttribute("data-theme",t);else d.removeAttribute("data-theme")}catch(e){}}
+frame.addEventListener("load",syncTheme);
+new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+function openItem(id,push){const it=ITEMS.find(x=>x.id===id);if(!it){closeViewer(false);return}
+  curId=id;$("#vtitle").textContent=it.title;$("#vsub").textContent=it.materia;
+  if(frame.dataset.id!==id){frame.dataset.id=id;frame.title=it.title;frame.src=it.src}
+  const i=ITEMS.indexOf(it);$("#prev").disabled=i===0;$("#next").disabled=i===ITEMS.length-1;
+  viewer.hidden=false;document.body.style.overflow="hidden";
+  if(push){try{history.replaceState(null,"","#"+id)}catch(e){}}
+  $("#back").focus({preventScroll:true});
+}
+function closeViewer(push){viewer.hidden=true;document.body.style.overflow="";curId=null;
+  if(push){try{history.replaceState(null,"","#")}catch(e){}}
+  const c=document.querySelector(`[data-open="${frameIdSafe()}"]`);if(c)c.focus({preventScroll:true})}
+function frameIdSafe(){return (frame.dataset.id||"").replace(/[^a-z0-9-]/gi,"")}
+$("#grid").addEventListener("click",e=>{const c=e.target.closest("[data-open]");if(c)openItem(c.dataset.open,true)});
+$("#back").onclick=()=>closeViewer(true);
+$("#prev").onclick=()=>{const i=ITEMS.findIndex(x=>x.id===curId);if(i>0)openItem(ITEMS[i-1].id,true)};
+$("#next").onclick=()=>{const i=ITEMS.findIndex(x=>x.id===curId);if(i<ITEMS.length-1)openItem(ITEMS[i+1].id,true)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!viewer.hidden)closeViewer(true)});
+function route(){const h=(location.hash||"").slice(1);if(h&&ITEMS.some(x=>x.id===h))openItem(h,false);else if(!viewer.hidden)closeViewer(false)}
+window.addEventListener("hashchange",route);route();
+</script>
+<script data-fav>try{Fav.init({sem:"s3",list:ITEMS,grid:"#grid",card:".card",wrap:true,skin:"tab",id:el=>el.dataset.open,name:it=>it.title,render:()=>render()})}catch(e){}</script>
+
+</body></html>

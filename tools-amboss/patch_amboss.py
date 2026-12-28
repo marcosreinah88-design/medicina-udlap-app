@@ -17,15 +17,16 @@ PAGES={
  's5/cirugia/index.html':'s5-cirugia','s5/esofago/index.html':'s5-tp','s5/gastro/index.html':'s5-tp','s5/hepatobiliar/index.html':'s5-tp',
  's5/imagenologia/index.html':'s5-imagenologia','s5/oftalmo/index.html':'s5-oftalmo','s5/otorrino/index.html':'s5-otorrino',
  's5/psiquiatria/index.html':'s5-psiquiatria',
- 's6/artefactos/infectologia.html':'s6-infectologia','s6/artefactos/salud-publica.html':'s6-salud-publica',
+ 's6/dermatologia/index.html':'s6-dermatologia','s6/obstetricia/index.html':'s6-obstetricia','s6/neurologia/index.html':'s6-neurologia','s6/nefrologia/index.html':'s6-nefrologia','s6/artefactos/infectologia.html':'s6-infectologia','s6/artefactos/salud-publica.html':'s6-salud-publica',
+ 's7/cardiologia/index.html':'s7-cardiologia',
  'x/signos/index.html':'x-signos','x/triage/index.html':'x-triage','x/svb/index.html':'x-slides','x/triage-clase/index.html':'x-slides',
 }
 def tag(f,g):
     if f.startswith('s6/artefactos/'):
         # el anaquel de 6º abre sus artefactos como srcdoc (ruta base = s6/), igual que anki.js
         return ('<script data-amb>(function(){var s=document.createElement("script");s.src=(location.protocol==="about:"?"../":"../../")+"amboss.js";'
-                f's.setAttribute("data-amb-g","{g}");document.body.appendChild(s)}})()</script><!--amboss-->')
-    return f'<script src="{"../"*f.count("/")}amboss.js" data-amb-g="{g}" defer></script><!--amboss-->'
+                f's.setAttribute("data-amb-g","{g}");s.setAttribute("data-amb-p","{f}");document.body.appendChild(s)}})()</script><!--amboss-->')
+    return f'<script src="{"../"*f.count("/")}amboss.js" data-amb-g="{g}" data-amb-p="{f}" defer></script><!--amboss-->'
 n=0
 for f,g in PAGES.items():
     p=os.path.join(SITE,f)

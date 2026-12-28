@@ -1,0 +1,328 @@
+@m politrauma | Accidente o golpe fuerte | politrauma, trauma, choque de auto, atropellado, caída, arma blanca, arma de fuego, ABCDE, ATLS, fractura expuesta, hemorragia
+@g adulto | Emergencias
+@f msd-trauma, atls11-acs, crash3, pmc-txa-trauma, vumc-fractura, ucsf-intubacion, cdc-tetanos, ficha-morfina, nom-004
+@a urg-tce
+@c choque-atls, indice-choque, glasgow
+! Sangrado externo que no para | Presión directa y, en brazo o pierna, torniquete con la hora anotada. Va antes que la vía aérea.
+! No protege la vía aérea o Glasgow de 8 o menos | Intubar con control del cuello. Collarín hasta descartar lesión cervical.
+! Sin ruidos en un lado, presión baja y yugulares llenas | Neumotórax a tensión: descomprimir ya, sin esperar la radiografía.
+! PAS menor de 90, FC mayor de 120 o piel fría | Choque hemorrágico: sangre pronto, FAST y Cirugía. Poco cristaloide.
+! Pelvis inestable o dolorosa | Cinturón pélvico y no moverla otra vez. Sospechar sangrado retroperitoneal.
+! Hueso expuesto o miembro sin pulso | Alinear, cubrir, antibiótico en la primera hora y Ortopedia.
+! Embarazada con trauma | Inclinarla a la izquierda, monitoreo fetal y avisar a Obstetricia aunque se vea bien.
+? ¿Perdió el conocimiento? | pérdida de conocimiento
+? ¿Fue a alta velocidad, volcadura o caída de más de 3 m? | mecanismo de alta energía
+? ¿Salió expulsado o murió alguien más en el accidente? | expulsión del vehículo o muerte de otro ocupante
+? ¿Dolor en el cuello o la espalda? | dolor cervical o de espalda
+? ¿Dolor en el pecho o falta de aire? | dolor torácico o disnea
+? ¿Dolor en el abdomen o la pelvis? | dolor abdominal o pélvico
+? ¿Toma anticoagulante o antiagregante? | uso de anticoagulante o antiagregante
+? ¿Tiene alergias? | alergias
+? ¿Tomó alcohol o drogas? | consumo de alcohol o drogas
+? ¿Está embarazada o puede estarlo? | posibilidad de embarazo
+E Vía aérea con sangre, vómito o ronquido | obstrucción de la vía aérea
+E Ruidos respiratorios disminuidos de un lado | ruidos respiratorios disminuidos de un lado
+E Abdomen doloroso o con marca del cinturón | dolor abdominal o marca del cinturón de seguridad
+E Pelvis dolorosa a la compresión suave | dolor o inestabilidad pélvica
+E Deformidad o herida en brazos o piernas | deformidad o herida en extremidades
+E Déficit de fuerza o sensibilidad | déficit motor o sensitivo
+E Dolor en la línea media de la columna al girarlo | dolor en la línea media de la columna
+P Ultrasonido FAST | Líquido en abdomen o pericardio. Si es negativo y sigue inestable, repetir.
+P Radiografía de tórax y pelvis | Junto a la camilla, sin sacarlo de sala.
+P Tipo y cruce, biometría, gasometría y lactato | La primera hemoglobina puede salir normal.
+P Coagulación y fibrinógeno | Coagulopatía temprana.
+P Prueba de embarazo | A toda mujer en edad fértil.
+P Tomografía | Solo si está estable.
+S Hemorragia interna | FAST, tomografía si está estable; quirófano si no.
+S Lesión de tórax | Radiografía y ultrasonido; sonda pleural si hay hemotórax o neumotórax.
+S Lesión de cráneo | Glasgow, pupilas y tomografía. Ver el algoritmo.
+S Lesión de columna | Tomografía de columna e inmovilización.
+D Ácido tranexámico | Hemorragia importante, en las primeras 3 h | 1 g IV en 10 min y luego otro gramo en infusión de 8 h | Después de 3 h puede hacer daño. Entre más pronto, mejor.
+D Cristaloide | Mientras llega la sangre | Bolos de 250-500 mL IV tibios, hasta tener pulso radial | Mucho cristaloide enfría y diluye la coagulación. Con trauma de cráneo, cuidar PAS de 110 o más.
+D Cefazolina | Fractura expuesta con herida chica | 2 g IV cada 8 h, 3 dosis | Preguntar alergia. Darla en la primera hora.
+D Ceftriaxona | Fractura expuesta grande o contaminada | 2 g IV cada 24 h | Contaminación con tierra o heces: preguntar por cobertura para anaerobios.
+D Ketamina | Inducción para intubar | 1-2 mg/kg IV | Bajar la dosis si está en choque. Solo con quien sepa manejar la vía aérea.
+C 1 | 2 | 0 | mg
+D Rocuronio | Relajante para intubar | 1.2 mg/kg IV, por peso ideal | Dura mucho: tener plan si no se logra intubar.
+C 1.2 | 1.2 | 0 | mg | Escribe el peso ideal, no el real
+D Morfina | Dolor con presión estable | 2 a 4 mg IV lento; repetir cada 5-15 min | No dar con presión baja o Glasgow bajo.
+D Inmunoglobulina antitetánica | Herida sucia y esquema incompleto o desconocido | 250 UI IM, más vacuna en otro sitio | Con esquema completo solo se vacuna si pasaron 5 años o más.
+N1 Sufre ___ (mecanismo) a las ___ h, a velocidad o altura de ___, con pérdida de conocimiento de ___ min. Traído por ___ a las ___ h. A su llegada TA ___/___, FC ___, SatO2 ___ %, Glasgow ___.
+N2 Politrauma por ___ con lesiones de ___. Choque hemorrágico grado ___. FAST ___.
+N3 A: ___. B: ___. C: ___. D: ___. E: ___. Sangre: ___ unidades. Imagen: ___. Interconsulta a Cirugía, Ortopedia y ___: ___ h.
+
+@m tce | Golpe en la cabeza | trauma de cráneo, TCE, golpe en la cabeza, conmoción, hematoma epidural, subdural, Glasgow, pupila dilatada
+@g adulto | Trauma y piel
+@f btf-2016, msd-tce, mdcalc-cchr, crash3, pmc-hiperosmolar, pmc-ee-2020, ficha-paracetamol, nom-004
+@a urg-tce
+@c glasgow, pam
+! Glasgow de 8 o menos | Asegurar la vía aérea antes de la tomografía y avisar a Neurocirugía.
+! Pupila dilatada que no responde, postura anormal o pulso lento con presión alta | Herniación: cabecera a 30°, solución hipertónica o manitol y Neurocirugía ya.
+! PAS menor de 110 o SatO2 menor de 90 % | Corregir ya: empeoran mucho el pronóstico. Buscar sangrado en otro lado.
+! Toma anticoagulante | Tomografía aunque se vea bien, y revertir si hay sangrado.
+! Convulsión, vómito repetido o baja el Glasgow 2 puntos | Tomografía de inmediato, o repetirla.
+! Líquido claro por nariz u oído, ojos de mapache o moretón detrás de la oreja | Fractura de base de cráneo: tomografía y nada por la nariz.
+? ¿Perdió el conocimiento? | pérdida de conocimiento
+? ¿Olvidó lo que pasó? | amnesia del evento
+? ¿Vomitó 2 veces o más? | dos o más vómitos
+? ¿Convulsionó? | convulsión después del golpe
+? ¿El dolor de cabeza va en aumento? | cefalea progresiva
+? ¿Toma anticoagulante o antiagregante? | uso de anticoagulante o antiagregante
+? ¿Tomó alcohol o drogas? | consumo de alcohol o drogas
+? ¿Se golpeó también en días pasados? | otro golpe reciente en la cabeza
+? ¿Fue atropellado, expulsado o cayó de más de 1 m? | mecanismo peligroso
+? ¿Le duele el cuello? | dolor cervical
+E Glasgow menor de 15 a las 2 h | Glasgow menor de 15 a las 2 h
+E Pupilas de distinto tamaño | anisocoria
+E Déficit de fuerza | déficit motor
+E Hundimiento o herida con hueso visible | fractura de cráneo hundida o abierta
+E Datos de fractura de base de cráneo | datos de fractura de base de cráneo
+E Dolor en la línea media del cuello | dolor cervical en la línea media
+P Tomografía de cráneo simple | A todo Glasgow menor de 15 a las 2 h, 65 años o más, anticoagulado o con regla canadiense positiva.
+P Tomografía de columna cervical | Si hay dolor, déficit o Glasgow bajo.
+P Glucosa capilar | Antes de atribuir la confusión al golpe.
+P Biometría, coagulación y sodio | Sobre todo si toma anticoagulante o hay sangrado.
+P Tipo y cruce | Si puede ir a quirófano.
+S Hematoma epidural | Lúcido y luego se deteriora: tomografía y quirófano.
+S Hematoma subdural | Anciano, alcohol o anticoagulante: tomografía aunque el golpe sea leve.
+S Conmoción | Tomografía normal o no indicada; reposo y datos de alarma por escrito.
+S Lesión de otra parte que explica la presión baja | El trauma de cráneo aislado casi nunca baja la presión.
+D Solución salina al 3 % | Herniación o presión intracraneal alta | 2 mL/kg IV en 10-20 min | Vigilar que el sodio no pase de 155 mEq/L. Es la mejor opción si la presión está baja.
+C 2 | 2 | 0 | mL
+D Manitol al 20 % | Herniación con buena presión | 0.25-1 g/kg IV en 30-60 min; más rápido si hay herniación | No dar con presión baja o anuria. Requiere sonda vesical.
+C 0.25 | 1 | 0 | g
+D Ácido tranexámico | Glasgow de 9 a 15 con sangrado en la tomografía, en las primeras 3 h | 1 g IV en 10 min y luego otro gramo en infusión de 8 h | Decidir con Neurocirugía. No después de 3 h.
+D Levetiracetam | Convulsión que no cede con benzodiacepina | 60 mg/kg IV en 10-15 min. Máximo 4 500 mg | Primero lorazepam o midazolam. Ajustar el mantenimiento por función renal.
+C 60 | 60 | 4500 | mg
+D Paracetamol | Dolor o fiebre | 1 g IV en 15 min cada 6 h. Máximo 4 g al día | Evitar antiinflamatorios hasta descartar sangrado. No dar corticoides: aumentan la mortalidad.
+N1 Sufre golpe en la cabeza por ___ a las ___ h, con pérdida de conocimiento de ___ min, amnesia de ___ min, vómito ___ veces. Glasgow inicial ___ (O__ V__ M__), a las 2 h ___. Pupilas ___.
+N2 Trauma craneoencefálico ___ (leve, moderado o grave) con tomografía ___.
+N3 Vigilancia neurológica cada ___ h, cabecera a 30°, tomografía a las ___ h. Alta con acompañante y datos de alarma por escrito, o interconsulta a Neurocirugía: ___.
+
+@m quemadura | Quemadura | quemadura, quemado, Parkland, fuego, agua hirviendo, electricidad, inhalación de humo, monóxido
+@g adulto | Trauma y piel
+@f msd-quemaduras, aafp-quemaduras-2025, msd-co, ficha-morfina, ficha-paracetamol, cdc-tetanos, nom-004
+@c parkland
+! Hollín en la boca, voz ronca, estridor o quemadura en la cara | Intubar temprano: la vía aérea se cierra en horas.
+! Estuvo en un lugar cerrado con humo, confusión o cefalea | Oxígeno al 100 % y carboxihemoglobina. La oximetría sale falsamente normal.
+! 20 % o más de la superficie corporal | Líquidos con cálculo, sonda vesical y traslado a unidad de quemados.
+! Quemadura que rodea el tórax o un miembro | Puede cortar la respiración o la circulación: escarotomía con Cirugía.
+! Quemadura eléctrica | ECG, CPK y orina: el daño por dentro es mayor que el que se ve.
+! Quemadura en cara, manos, pies, genitales o articulaciones | Valoración en unidad de quemados aunque sea chica.
+? ¿Fue en un lugar cerrado o con humo? | exposición a humo en lugar cerrado
+? ¿Fue con electricidad? | quemadura eléctrica
+? ¿Fue con una sustancia química? | quemadura química
+? ¿Tiene la voz ronca o falta de aire? | disfonía o disnea
+? ¿Perdió el conocimiento? | pérdida de conocimiento
+? ¿Se cayó o se golpeó también? | trauma asociado
+? ¿Pasaron más de 5 años de su última vacuna de tétanos? | última vacuna antitetánica hace más de 5 años
+? ¿Tiene diabetes, falla cardiaca o renal? | diabetes, falla cardiaca o renal
+? ¿Está embarazada? | embarazo
+? ¿La historia no cuadra o alguien lo lastimó? | sospecha de agresión
+E Hollín o pelo nasal quemado | hollín o vibrisas quemadas
+E Estridor o voz ronca | estridor o disfonía
+E Ampollas dolorosas con fondo rosado | quemadura de segundo grado
+E Piel blanca, acartonada y sin dolor | quemadura de tercer grado
+E Quemadura que rodea tórax o un miembro | quemadura circunferencial
+E Pulsos distales débiles | pulsos distales disminuidos
+P Superficie corporal quemada | Regla de los 9 o la palma (1 %). No contar el primer grado.
+P Biometría, química, electrolitos y CPK | Base para la reanimación y para rabdomiólisis.
+P Gasometría con carboxihemoglobina y lactato | Si hubo humo. Lactato muy alto: pensar en cianuro.
+P ECG | En toda quemadura eléctrica.
+P Diuresis por hora | Es la guía de los líquidos.
+S Inhalación de humo | Carboxihemoglobina, broncoscopia y vía aérea temprana.
+S Intoxicación por monóxido | Carboxihemoglobina; oxígeno al 100 %.
+S Rabdomiólisis | CPK y orina oscura, sobre todo si fue eléctrica.
+S Síndrome compartimental | Dolor al estirar, tensión y pulso débil.
+D Ringer lactato | 20 % o más de superficie quemada | 2 mL/kg por cada 1 % quemado, en las primeras 24 h; la mitad en las primeras 8 h desde la quemadura | La guía de 2025 inicia con 2 mL y Parkland clásico con 4: confirmar cuál usa el hospital. La calculadora de abajo usa Parkland clásico (4 mL). Ajustar a la orina, no a la fórmula.
+D Meta de orina | Toda reanimación | 0.5 mL/kg por hora | Si orina más, bajar los líquidos: el exceso causa edema y síndrome compartimental.
+C 0.5 | 0.5 | 0 | mL/h
+D Morfina | Dolor | 2 a 4 mg IV lento; repetir cada 5-15 min | Siempre IV, no IM: se absorbe mal. Vigilar respiración.
+D Paracetamol | Dolor, junto con opioide | 1 g IV o VO cada 6 h. Máximo 4 g al día | Con menos de 50 kg: 15 mg/kg por dosis.
+D Enfriar y cubrir | Primeras 3 h | Agua corriente fresca 20 min y cubrir con apósito limpio | No usar hielo. En quemaduras grandes, cuidar que no se enfríe. El antibiótico preventivo no se da.
+D Vacuna e inmunoglobulina antitetánica | Según esquema | Vacuna si pasaron 5 años o más; inmunoglobulina 250 UI IM si el esquema es incompleto o desconocido | Aplicarlas en sitios distintos.
+N1 Quemadura por ___ a las ___ h, en ___ (lugar abierto o cerrado). Superficie quemada ___ %, de segundo grado ___ % y tercero ___ %, en ___. Peso ___ kg.
+N2 Quemadura de ___ grado de ___ % de superficie corporal, por ___, con ___ (inhalación de humo o sin ella).
+N3 Líquidos: ___ mL en 24 h, ___ mL/h las primeras 8 h desde las ___ h. Meta de orina ___ mL/h. Analgesia, curación y tétanos. Traslado a unidad de quemados: ___.
+
+@m herida | Herida o mordedura | herida, cortada, laceración, sutura, puntos, mordedura de perro, gato, rabia, tétanos, lidocaína
+@g adulto | Trauma y piel
+@f umem-lidocaina, aafp-mordeduras-2023, ops-rabia-2025, cdc-tetanos, ficha-paracetamol, nom-004
+! Sangrado que brota a chorro | Presión directa; torniquete si es brazo o pierna y no cede. Cirugía.
+! Dedo o mano sin sensibilidad, sin fuerza o sin pulso | Lesión de nervio, tendón o arteria: no cerrar, avisar a Ortopedia o Cirugía.
+! Mordedura de perro, gato, murciélago o animal silvestre | Lavar 15 min con agua y jabón, y valorar rabia hoy mismo.
+! Herida sobre una articulación o con hueso visible | Pensar en articulación o fractura abierta: radiografía y Ortopedia.
+! Herida por puñetazo en la boca de otro | Infecta la articulación de la mano: explorar, antibiótico y Ortopedia.
+! Dolor desproporcionado, gas o piel morada | Fascitis necrosante: Cirugía urgente.
+? ¿Fue hace más de 12 horas? | herida de más de 12 h de evolución
+? ¿Fue mordedura de animal? | mordedura de animal
+? ¿El animal es silvestre, desconocido o actuaba raro? | animal silvestre, desconocido o con conducta anormal
+? ¿El animal se escapó o murió? | animal no localizable o muerto
+? ¿Se le durmió o no puede mover algo? | pérdida de sensibilidad o movimiento
+? ¿Pudo quedar vidrio, metal o madera dentro? | posible cuerpo extraño
+? ¿Pasaron más de 5 años de su última vacuna de tétanos? | última vacuna antitetánica hace más de 5 años
+? ¿Es alérgico a la lidocaína o la penicilina? | alergia a lidocaína o penicilina
+? ¿Tiene diabetes o defensas bajas? | diabetes o inmunosupresión
+? ¿Alguien lo lastimó a propósito? | agresión
+E Sangrado activo | sangrado activo
+E Tendón, hueso o grasa a la vista | exposición de tendón, hueso o tejido profundo
+E Sensibilidad disminuida después de la herida | hipoestesia distal
+E Debilidad al mover contra resistencia | debilidad distal a la herida
+E Cuerpo extraño visible | cuerpo extraño visible
+E Enrojecimiento, pus o calor | datos de infección local
+P Exploración con luz y sin sangrado | Ver el fondo de la herida en todo el movimiento del dedo o la articulación.
+P Radiografía | Vidrio, metal, fractura o mordida de gato profunda en la mano.
+P Llenado capilar y pulsos distales | Antes y después de cerrar.
+P Datos del animal y su dueño | Observar perro o gato 10 días si se puede.
+S Lesión de tendón o nervio | Exploración formal por Ortopedia o Cirugía de mano.
+S Herida infectada | Abrir, lavar y cultivar; no suturar.
+S Riesgo de rabia | Clasificar la exposición y avisar a Epidemiología.
+D Lidocaína sin epinefrina | Anestesia local | Hasta 4 mg/kg infiltrada. Máximo 300 mg | Al 1 % son 10 mg por mL; al 2 %, 20 mg por mL. Aspirar antes de inyectar. Zumbido o sabor metálico: suspender.
+C 4 | 4 | 300 | mg | Máximo total
+D Lidocaína con epinefrina | Anestesia con menos sangrado | Hasta 7 mg/kg infiltrada. Máximo 500 mg | Lo clásico es evitarla en dedos, nariz, orejas y pene: decidir con el adscrito.
+C 7 | 7 | 500 | mg | Máximo total
+D Amoxicilina-clavulanato | Mordedura en mano, de gato, profunda o en paciente con defensas bajas | 875/125 mg VO cada 12 h | Preventivo, 3 a 5 días. Preguntar alergia a penicilina.
+D Inmunoglobulina antirrábica | Exposición grave a rabia, sin vacuna previa | 20 UI/kg infiltrada en la herida, una vez | Todo lo que quepa en la herida. Nunca en el mismo sitio que la vacuna.
+C 20 | 20 | 0 | UI
+D Vacuna antirrábica | Exposición a rabia | 1 dosis IM en el deltoides, con el esquema que marque Epidemiología | Nunca en el glúteo. El embarazo no la contraindica.
+D Vacuna e inmunoglobulina antitetánica | Según esquema | Vacuna si pasaron 5 años o más (10 si es limpia); inmunoglobulina 250 UI IM si es sucia y el esquema es incompleto | Aplicarlas en sitios distintos.
+N1 Herida en ___ de ___ cm, por ___, hace ___ h. Mecanismo ___. Sensibilidad ___, movilidad ___, llenado capilar ___ s. Última vacuna de tétanos: ___.
+N2 Herida ___ (limpia, contaminada o por mordedura) en ___, con lesión de ___.
+N3 Lavado con ___ mL, anestesia con ___, cierre con ___ puntos de ___ (o cierre diferido). Tétanos: ___. Rabia: ___. Retiro de puntos en ___ días.
+
+@m articulacion | Articulación hinchada o dolor al moverla | articulación hinchada, rodilla hinchada, gota, artritis séptica, dedo gordo, monoartritis, pseudogota, líquido sinovial
+@g adulto | Trauma y piel
+@f msd-artritis-septica, idsa-piel-2014, msd-gota, msd-cppd, acr-gota-2020, ficha-ketorolaco, nom-004
+! Fiebre con una articulación roja que no puede mover | Artritis séptica: puncionar antes del antibiótico y avisar a Ortopedia hoy.
+! Prótesis en esa articulación | Ortopedia antes de puncionar.
+! Golpe con deformidad o miembro frío | Luxación o fractura: revisar pulso, alinear y radiografía.
+! Usa drogas inyectadas, tiene diabetes o defensas bajas | Riesgo alto de infección, aunque no tenga fiebre.
+! Varias articulaciones con lesiones en la piel | Pensar en gonococo o endocarditis: hemocultivos.
+! Toma anticoagulante y se hinchó de golpe | Sangre en la articulación: INR y punción con el adscrito.
+? ¿Fiebre o escalofrío? | fiebre o escalofrío
+? ¿Empezó de golpe en la noche o la madrugada? | inicio súbito nocturno
+? ¿Ya le había pasado? | episodios previos de artritis
+? ¿Es el dedo gordo del pie? | afección de la primera metatarsofalángica
+? ¿Se golpeó? | trauma reciente
+? ¿Comió mucha carne, mariscos o tomó alcohol? | transgresión dietética o alcohol
+? ¿Toma diurético o ácido acetilsalicílico? | uso de diurético o ácido acetilsalicílico
+? ¿Secreción genital o pareja sexual nueva? | secreción genital o pareja sexual nueva
+? ¿Le han inyectado u operado esa articulación? | infiltración o cirugía articular previa
+? ¿Tiene daño renal o úlcera? | enfermedad renal o úlcera péptica
+E Derrame en la articulación | derrame articular
+E Calor y enrojecimiento | calor y enrojecimiento articular
+E Dolor con el mínimo movimiento | dolor con el mínimo movimiento
+E Tofos | tofos
+E Pústulas o lesiones en la piel | lesiones cutáneas
+E Dolor solo al mover contra resistencia | dolor periarticular
+P Punción articular | Células, Gram, cultivo y cristales. Es el estudio que decide.
+P Biometría, PCR y creatinina | La creatinina define qué fármaco puede tomar.
+P Radiografía | Fractura, calcificación o daño previo.
+P Hemocultivos | Con fiebre o sospecha de infección.
+P Ácido úrico | Puede salir normal durante el ataque de gota.
+S Artritis séptica | Líquido con más de 50 000 células sugiere infección, pero menos no la descarta. Tener cristales tampoco.
+S Gota | Cristales de urato en el líquido.
+S Pseudogota | Rodilla o muñeca en ancianos; cristales de pirofosfato.
+S Infección por gonococo | Cultivo o PCR de garganta, recto y genitales.
+D Vancomicina | Sospecha de artritis séptica con cocos grampositivos o sin Gram | 15 mg/kg IV cada 12 h (cerca de 1 g) | Después de puncionar. No más de 1 g por hora. Ajustar por función renal y niveles.
+C 15 | 15 | 0 | mg | Cada dosis
+D Ceftriaxona | Sospecha de gonococo o gramnegativos | 1 g IV cada 24 h | Preguntar alergia. Tratar también clamidia y a la pareja.
+D Colchicina | Gota en las primeras 36 h | 1.2 mg VO y 0.6 mg una hora después | No dar con falla renal o hepática grave, ni con claritromicina. Da diarrea.
+D Prednisona | Gota, si no puede usar antiinflamatorio ni colchicina | 0.5 mg/kg VO al día por 5-7 días | Descartar infección antes. Sube la glucosa.
+C 0.5 | 0.5 | 0 | mg | Dosis al día
+D Ketorolaco | Gota sin daño renal | 30 mg IV cada 6 h. Máximo 120 mg al día y 5 días | 15 mg (máximo 60 mg al día) con 65 años o más, menos de 50 kg o daño renal. No dar con úlcera, sangrado, anticoagulante o falla renal avanzada.
+N1 Inicia hace ___ con dolor e hinchazón en ___, de inicio ___, con fiebre de ___ °C. Arco de movimiento ___. Episodios previos: ___.
+N2 Monoartritis aguda de ___, a descartar artritis séptica. Líquido: ___ células, Gram ___, cristales ___.
+N3 Punción, cultivos y ___ (antibiótico o antiinflamatorio). Lavado quirúrgico con Ortopedia: ___. Revaloración en ___ h.
+
+@m piel | Piel roja, caliente o con pus | celulitis, absceso, erisipela, fascitis necrosante, infección de piel, pus, pie diabético
+@g adulto | Trauma y piel
+@f idsa-piel-2014, msd-sjs, nom-004
+@a inf-sepsis
+@c qsofa
+! Dolor mucho mayor de lo que se ve, gas, ampollas o piel morada | Fascitis necrosante: Cirugía ya. No esperar la imagen.
+! Presión baja, confusión o respiración rápida | Sepsis: cultivos, líquidos y antibiótico en 1 h.
+! Rojo alrededor del ojo con dolor al moverlo o visión doble | Celulitis orbitaria: tomografía, antibiótico IV y Oftalmología.
+! Enrojecimiento en genitales o periné | Pensar en gangrena de Fournier: Cirugía y Urología ya.
+! Piel que se desprende o llagas en la boca tras un medicamento | Stevens-Johnson: suspender el fármaco y hospitalizar.
+! Diabético con herida en el pie | Revisar pulsos y si se toca hueso; no tratar solo la piel.
+? ¿Fiebre o escalofrío? | fiebre o escalofrío
+? ¿Crece rápido, en horas? | progresión rápida en horas
+? ¿Le salió pus? | secreción purulenta
+? ¿Tuvo herida, piquete o cirugía ahí? | puerta de entrada en la piel
+? ¿Tiene diabetes o defensas bajas? | diabetes o inmunosupresión
+? ¿Ya ha tenido infecciones así? | infecciones de piel previas
+? ¿Ya tomó antibiótico y no mejoró? | falla a antibiótico previo
+? ¿Es alérgico a la penicilina? | alergia a penicilina
+? ¿Empezó un medicamento nuevo? | medicamento nuevo
+? ¿Usa drogas inyectadas? | uso de drogas inyectadas
+E Bulto blando con pus (fluctuación) | fluctuación
+E Crepitación al tocar | crepitación
+E Ampollas o piel morada | ampollas o necrosis
+E Raya roja hacia arriba o ganglios | linfangitis o adenopatía
+E Borde bien definido y elevado | borde bien definido y elevado
+E Pulsos disminuidos en el pie | pulsos pedios disminuidos
+P Marcar el borde con plumón y hora | Sirve para saber si avanza.
+P Ultrasonido de la zona | Encuentra pus que no se palpa.
+P Biometría, creatinina, sodio, glucosa y CPK | Con fiebre, diabetes o sospecha de fascitis.
+P Cultivo del pus | Al drenar. En celulitis sin pus no hace falta.
+P Hemocultivos | Con sepsis o defensas bajas.
+S Absceso | El drenaje es el tratamiento.
+S Celulitis o erisipela | Diagnóstico clínico; antibiótico contra estreptococo.
+S Fascitis necrosante | Exploración quirúrgica.
+S Trombosis o dermatitis por estasis | Si son las dos piernas, casi nunca es celulitis.
+D Drenaje del absceso | Todo absceso | Incisión y drenaje con anestesia local | Agregar antibiótico con fiebre, celulitis alrededor o defensas bajas.
+D Cefalexina | Celulitis sin pus, leve | 500 mg VO cada 6 h por 5 días | Alargar si no ha mejorado. Preguntar alergia.
+D Clindamicina | Alergia a penicilina | 300-450 mg VO cada 6 h, o 600-900 mg IV cada 8 h | Riesgo de diarrea por C. difficile.
+D Trimetoprima-sulfametoxazol | Absceso o pus, por estafilococo resistente | 1-2 tabletas de 160/800 mg VO cada 12 h | No cubre bien estreptococo. No dar con alergia a sulfas ni embarazo. Puede subir el potasio.
+D Vancomicina | Infección grave con pus | 15 mg/kg IV cada 12 h | Pasar lento, no más de 1 g por hora. Ajustar por función renal y niveles.
+C 15 | 15 | 0 | mg | Cada dosis
+D Vancomicina + piperacilina-tazobactam | Fascitis necrosante o sepsis | Vancomicina 15 mg/kg IV cada 12 h + piperacilina-tazobactam 3.375 g IV cada 6-8 h | Junto con cirugía urgente. Agregar clindamicina 600-900 mg IV cada 8 h para frenar la toxina.
+N1 Inicia hace ___ con enrojecimiento en ___ de ___ × ___ cm, con fiebre de ___ °C, secreción ___. Puerta de entrada: ___. Antibiótico previo: ___.
+N2 Infección de piel y tejidos blandos ___ (celulitis, absceso o necrosante) en ___, gravedad ___.
+N3 Borde marcado a las ___ h. Drenaje: ___. Antibiótico: ___ por ___ días. Revaloración en 24-48 h. Interconsulta a Cirugía: ___.
+
+@m ojo | Ojo rojo o pérdida de visión | ojo rojo, pérdida de visión, glaucoma, úlcera corneal, conjuntivitis, químico en el ojo, desprendimiento de retina, uveítis
+@g adulto | Ojos, oído y nariz
+@f msd-glaucoma, msd-quemadura-ocular, aafp-abrasion-2013, ficha-paracetamol, nom-004
+! Le cayó una sustancia química | Lavar ya con 1-2 L por al menos 30 min, antes de medir la visión o preguntar más.
+! Dolor intenso, visión borrosa, halos, vómito y pupila fija | Glaucoma agudo: bajar la presión del ojo y Oftalmología ya.
+! Perdió la visión de golpe sin dolor | Oclusión de arteria, desprendimiento de retina o evento vascular: Oftalmología de urgencia.
+! Golpe con pupila en gota o salida de líquido | Ojo abierto: no tocar ni presionar, cubrir con protector rígido y Oftalmología.
+! Usa lentes de contacto con ojo rojo y dolor | Úlcera corneal: no parchar, retirar el lente y Oftalmología hoy.
+! 50 años o más, dolor de cabeza nuevo o al masticar, y visión borrosa | Arteritis de células gigantes: corticoide sin esperar la biopsia.
+? ¿Ve menos? | disminución de la visión
+? ¿Duele, no solo arde? | dolor ocular
+? ¿Le molesta la luz? | fotofobia
+? ¿Usa lentes de contacto? | uso de lentes de contacto
+? ¿Le cayó o le pegó algo? | trauma o cuerpo extraño ocular
+? ¿Lagaña amarilla que pega los párpados? | secreción purulenta
+? ¿Comezón en los dos ojos? | prurito ocular bilateral
+? ¿Ve luces, moscas o una cortina? | fotopsias, miodesopsias o defecto de campo
+? ¿Náusea o vómito? | náusea o vómito
+? ¿Dolor al masticar o en la sien? | claudicación mandibular o dolor temporal
+E Agudeza visual disminuida | agudeza visual disminuida
+E Pupila irregular o que no responde | pupila irregular o arreactiva
+E Ojo duro al tacto, comparado con el otro | aumento de la tensión ocular
+E Mancha blanca en la córnea | opacidad corneal
+E Enrojecimiento alrededor del iris | inyección ciliar
+E Tinción con fluoresceína positiva | defecto epitelial con fluoresceína
+E Vesículas en la frente o la nariz | vesículas en territorio oftálmico
+P Agudeza visual de cada ojo | Es el signo vital del ojo. Solo se retrasa si hay químico.
+P Fluoresceína con luz azul | Abrasión, úlcera o herpes.
+P Presión intraocular | Si se sospecha glaucoma. No medir si puede haber ojo abierto.
+P pH de la lágrima | En quemadura química, hasta 7.0-7.2 y otra vez a los minutos.
+P Ultrasonido ocular | Desprendimiento de retina. No con ojo abierto.
+S Glaucoma agudo | Presión intraocular.
+S Úlcera o abrasión corneal | Fluoresceína y lámpara de hendidura.
+S Uveítis | Dolor, fotofobia y pupila chica: Oftalmología en 24 h.
+S Conjuntivitis | Visión normal, sin dolor ni fotofobia.
+D Irrigación con salina o Ringer | Químico en el ojo | 1-2 L por ojo, al menos 30 min y hasta pH 7.0-7.2 | Voltear el párpado y quitar restos. La cal y los álcalis son los peores.
+D Acetazolamida | Glaucoma agudo | 500 mg VO o IV; luego 250 mg cada 6 h | No dar con falla renal grave, alergia a sulfas ni potasio bajo.
+D Timolol al 0.5 % | Glaucoma agudo | 1 gota; repetir a los 30 min | No dar con asma, EPOC, bradicardia o bloqueo.
+D Pilocarpina al 2-4 % | Glaucoma agudo, con Oftalmología | 1 gota cada 15 min, 2 dosis | Puede no servir hasta que baje la presión del ojo.
+D Polimixina B-trimetoprima en gotas | Abrasión corneal sin lente de contacto | 1 gota 4 veces al día por 3-5 días | Con lente de contacto se necesita un antibiótico contra Pseudomonas (quinolona o aminoglucósido) y Oftalmología. No parchar.
+D Paracetamol | Dolor | 1 g VO o IV cada 6 h. Máximo 4 g al día | Nunca dejar anestésico en gotas para la casa: daña la córnea. No dar gotas con corticoide sin Oftalmología.
+N1 Inicia hace ___ con ___ en ojo ___, visión de ___ (OD) y ___ (OI). Lentes de contacto: ___. Trauma o químico: ___.
+N2 Ojo rojo ___ (doloroso o no) con visión ___, probable ___.
+N3 ___ (irrigación, gotas o antibiótico). Valoración por Oftalmología en ___ h. Datos de alarma por escrito.

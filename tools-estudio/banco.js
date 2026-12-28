@@ -3,7 +3,7 @@
 // Uso: node tools-estudio/banco.js   (correrlo otra vez cuando se agregue o cambie una guía)
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),extraer=require('./extraer.js');
 const site=path.join(__dirname,'..','site');
-// guía → archivo y materia (la materia es la del plan UDLAP con que se cruza el calendario)
+// guía → archivo y materia (la materia es la del plan de estudios con que se cruza el calendario)
 const GUIAS=[
   ['histologia','s1/guias/histologia.html','Histología',1],
   ['bioquimica','s1/guias/bioquimica.html','Bioquímica Clínica',1],
@@ -37,17 +37,24 @@ const GUIAS=[
   ['cirugia','s5/cirugia/index.html','Cirugía',5],
   ['oftalmo','s5/oftalmo/index.html','Oftalmología',5],
   ['otorrino','s5/otorrino/index.html','Otorrinolaringología',5],
+  ['dermatologia','s6/dermatologia/index.html','Dermatología',6],
+  ['obstetricia','s6/obstetricia/index.html','Obstetricia',6],
+  ['neurologia','s6/neurologia/index.html','Neurología',6],
+  ['nefrologia','s6/nefrologia/index.html','Nefrología',6],
   ['infectologia','s6/artefactos/infectologia.html','Infectología',6],
   ['salud-publica','s6/artefactos/salud-publica.html','Salud Pública',6],
+  ['cardiologia','s7/cardiologia/index.html','Cardiología',7],
 ];
 const id=(p,s)=>p+crypto.createHash('sha1').update(s).digest('base64url').slice(0,9);
+// datos de diseño de la guía que parecen tarjeta (colores, íconos y grupos del menú de Dermatología, ids de imagen)
+const basura=(gid,x)=>/^#[0-9a-f]{6}$/i.test(x.f)||/^(?=.*\d)[0-9a-f]{8}$/.test(x.f)||gid==='dermatologia'&&!x.t;
 const out={v:1,g:[],q:[],c:[]},seen=new Set();
 for(const [gid,file,mat,sem] of GUIAS){
   const f=path.join(site,file);if(!fs.existsSync(f)){console.log('falta',file);continue}
   const r=extraer(f),gi=out.g.length;let nq=0,nc=0;
   out.g.push([gid,mat,sem]);
   for(const x of r.q){const k='q'+x.q+'|'+x.o.join('|');if(seen.has(k)||x.o.length<2||x.a<0||x.a>=x.o.length)continue;seen.add(k);out.q.push([id('q',k),gi,x.t||'',x.q,x.o,x.a,x.e||'']);nq++}
-  for(const x of r.c){const k='c'+x.f+'|'+x.b;if(seen.has(k)||x.b.length>700)continue;seen.add(k);out.c.push([id('c',k),gi,x.t||'',x.f,x.b]);nc++}
+  for(const x of r.c){const k='c'+x.f+'|'+x.b;if(seen.has(k)||x.b.length>700||basura(gid,x))continue;seen.add(k);out.c.push([id('c',k),gi,x.t||'',x.f,x.b]);nc++}
   console.log(gid.padEnd(20),'preguntas',String(nq).padStart(4),'tarjetas',String(nc).padStart(4));
 }
 // casos clínicos tipo examen de las guías de 5º (site/casos/<guía>.json, los arma tools-casos/build.py): van como preguntas de su guía

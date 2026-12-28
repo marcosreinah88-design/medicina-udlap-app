@@ -20,3 +20,10 @@ html.pt-on body>header.hero,html.pt-on body>section.band,html.pt-on body>main,ht
 .pt-nm input{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%;max-width:460px}
 .pt-nm input:focus{outline:none;border-color:var(--orange)}
 @media (prefers-reduced-motion:reduce){.pt-ch{transition:none}.pt-ch:hover{transform:none}}
+
+/* franja de la hora en el iPhone, del color de cada portada */
+html.pt-on body::before{background:#08221a}
+html.pt-on[data-pt=monitor] body::before{background:#0a0f0d}
+html.pt-on[data-pt=metro] body::before{background:#00573c}
+html.pt-on.pt-alto body::before{background:transparent}
+@media(max-width:820px){html.pt-on[data-pt=juego] #syncBtn{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}}

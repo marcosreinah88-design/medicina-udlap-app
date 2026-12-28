@@ -1,0 +1,879 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Simulador de Casos Gastro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, with the urgency of a shift
+   IDEA the ER shift: a census board of beds, each patient a chart with a bedside monitor
+   PICTURE the bedside monitor (live ECG + vitals) on the home band and on every case
+   COLOUR scrub green field, white ground, monitor black with phosphor green; bloque colours coral, amber, violet
+   TYPE Barlow Condensed (hospital signage) + Inter; JetBrains Mono only for monitor digits
+   LAYOUT laptop: band with title/filters left and monitor right, census grid below; case = chart left, decision right. phone: stacked, monitor first */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1613);
+--ink:light-dark(#11211d,#e7efec);
+--mute:light-dark(#53655f,#9db1aa);
+--line:light-dark(#dfe7e4,#22332e);
+--card:light-dark(#ffffff,#121f1b);
+--soft:light-dark(#f1f6f4,#16251f);
+--scrub:light-dark(#0f4a3f,#0f3d34);
+--scrub2:light-dark(#16624f,#145444);
+--onscrub:#eef7f3;
+--acc:#ff5a3c;
+--ok:light-dark(#127a4a,#43d38a);
+--okbg:light-dark(#e4f6ec,#123425);
+--bad:light-dark(#c2361d,#ff7a62);
+--badbg:light-dark(#fdeae5,#3a1b15);
+--mid:light-dark(#9a6a00,#f2c14e);
+--midbg:light-dark(#fff4d6,#33290f);
+--ee:#d4452c;--int:#c08200;--hbp:#7a3db8;
+--mon:#06100d;--trace:#39e58c;--spo:#3fd4f0;--pa:#ff7b7b;--tmp:#ffcc4d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--scrub);color:var(--onscrub);padding-top:env(safe-area-inset-top,0px)}
+.top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px))}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;color:var(--onscrub)}
+.brand svg{width:30px;height:30px;color:#7ff0b5}
+.top-r{display:flex;align-items:center;gap:10px}
+.pill{font-size:13px;background:rgba(255,255,255,.12);padding:5px 10px;border-radius:99px;white-space:nowrap}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;display:grid;place-items:center;color:var(--onscrub)}
+.icon-btn svg{width:20px;height:20px}
+
+/* home band */
+.band{background:var(--scrub);color:var(--onscrub);padding-block:clamp(22px,3.5vw,44px)}
+.band-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:'t m' 'c m';grid-template-rows:auto 1fr;column-gap:clamp(20px,3vw,40px);align-items:start}
+.b-t{grid-area:t}.b-c{grid-area:c}.b-m{grid-area:m;align-self:stretch}
+.res-m{display:none}
+#stepbox{scroll-margin-top:76px}
+.band h1{font-size:clamp(38px,5vw,56px);font-weight:700}
+.band .lead{font-size:17px;max-width:46ch;margin:12px 0 18px;color:#cfe6dd}
+.flabel{font-size:13px;font-weight:600;color:#a8d4c4;margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid rgba(255,255,255,.28);background:transparent;color:var(--onscrub);padding:8px 14px;border-radius:99px;font-size:15px;font-weight:500;min-height:40px;display:inline-flex;align-items:center;gap:8px}
+.chip .dot{width:10px;height:10px;border-radius:50%}
+.chip[aria-pressed=true]{background:#fff;color:#0f3d34;border-color:#fff}
+.sel{font:inherit;font-size:15px;background:rgba(255,255,255,.1);color:var(--onscrub);border:1.5px solid rgba(255,255,255,.28);border-radius:10px;padding:8px 10px;min-height:42px;max-width:100%}
+.sel option{color:#111}
+.go-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:600;font-size:16px;min-height:46px;display:inline-flex;align-items:center;gap:8px}
+.btn-acc{background:var(--acc);color:#fff}
+.btn-acc:hover{filter:brightness(1.06)}
+.btn-ghost{background:transparent;border:1.5px solid currentColor}
+.btn-plain{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.chip:focus-visible,.opt:focus-within,.bed:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* monitor */
+.mon{background:var(--mon);color:#d7f7e6;border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;box-shadow:inset 0 0 0 1px #1a2c25, 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden}
+.mon-trace{grid-column:1/2;position:relative;min-height:120px;border-radius:10px;background:linear-gradient(#0b1915 1px,transparent 1px) 0 0/100% 20px,linear-gradient(90deg,#0b1915 1px,transparent 1px) 0 0/20px 100%}
+.mon-trace svg{position:absolute;inset:0;width:100%;height:100%}
+.mon-lab{position:absolute;left:8px;top:6px;font:700 12px "JetBrains Mono",monospace;color:var(--trace);opacity:.8}
+.vit{display:grid;gap:6px;align-content:start;min-width:112px}
+.v{display:flex;flex-direction:column;align-items:flex-end;line-height:1}
+.v small{font:600 11px Inter,sans-serif;opacity:.7;margin-bottom:2px}
+.v b{font:700 30px "JetBrains Mono",monospace}
+.v.fc b{color:var(--trace)}.v.sat b{color:var(--spo)}.v.ta b{color:var(--pa);font-size:22px}.v.t b{color:var(--tmp);font-size:22px}.v.fr b{color:#e6e6e6;font-size:20px}
+.v.alarm b{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.mon-row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;font:500 13px "JetBrains Mono",monospace;color:#9fd9bd}
+.band .mon{min-height:100%}
+.mon-big .mon-trace{min-height:180px}
+.mon-big .v b{font-size:38px}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:rgba(0,0,0,.28);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:700 26px "JetBrains Mono",monospace;color:#fff}
+.stat span{font-size:12px;color:#8fc7ad}
+
+/* census board */
+.sec{padding-block:clamp(22px,3vw,40px)}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:14px}
+.sec-h h2{font-size:32px}
+.sec-h p{margin:0;color:var(--mute);font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:10px}
+.bed{text-align:left;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--bc);border-radius:12px;padding:12px 12px 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:start;transition:transform .12s, box-shadow .12s}
+.bed:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.bed .no{grid-row:1/3;font:700 20px "Barlow Condensed",sans-serif;color:var(--bc);background:color-mix(in srgb,var(--bc) 12%,transparent);border-radius:8px;min-width:38px;text-align:center;padding:4px 6px}
+.bed h3{font-size:19px;font-weight:600}
+.bed .pt{font-size:13px;color:var(--mute);grid-column:2/4}
+.bed .tm{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mute);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.score-tag{font:700 13px "JetBrains Mono",monospace;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.s-hi{background:var(--okbg);color:var(--ok)}.s-md{background:var(--midbg);color:var(--mid)}.s-lo{background:var(--badbg);color:var(--bad)}.s-no{color:var(--mute)}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:14px;color:var(--mute);text-align:center}
+
+/* case screen */
+.case-top{background:var(--scrub2);color:var(--onscrub)}
+.case-top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:12px}
+.case-top h1{font-size:clamp(26px,3.4vw,38px);font-weight:700;flex:1 1 320px}
+.tagb{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap}
+.track{display:flex;gap:6px;flex-wrap:wrap}
+.track span{font-size:13px;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.1);color:#cfe6dd;white-space:nowrap}
+.track span.on{background:#fff;color:#0f3d34;font-weight:600}
+.track span.done{background:rgba(127,240,181,.22);color:#c9f7df}
+.case{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(16px,2.4vw,32px);padding-block:22px 48px;align-items:start}
+.chart{position:sticky;top:76px;display:grid;gap:14px}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.paper h3{font-size:20px;margin-bottom:6px}
+.who{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600}
+.mc{color:var(--mute);font-size:15px;margin:2px 0 8px}
+.hx{margin:0;font-size:15.5px}
+.res{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.ana{grid-column:1/-1;margin-top:6px;text-align:left;min-width:0}
+.ana>h3{font-size:22px;margin:0 0 4px}
+.ana .ana-dx{color:var(--mute);font-size:14.5px;margin:0 0 12px}
+.ana details{border:1.5px solid var(--line);border-radius:12px;margin-top:10px;background:var(--bg)}
+.ana details.miss{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.ana summary{cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;list-style:none}
+.ana summary::-webkit-details-marker{display:none}
+.ana summary .q{font-weight:600}
+.ana summary small{grid-column:2;color:var(--mute);font-size:13px}
+.ana .bd{padding:0 14px 14px}
+.ana .it{border-left:3px solid var(--line);padding:6px 0 6px 12px;margin-top:8px;font-size:15px}
+.ana .it b{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:2px}
+.ana .it .op{font-weight:600}
+.ana .it .ex{display:block;color:var(--mute);margin-top:2px}
+.ana .it.ok{border-left-color:var(--ok)}.ana .it.ok b{color:var(--ok)}
+.ana .it.bad{border-left-color:var(--bad)}.ana .it.bad b{color:var(--bad)}
+.ana .it.sig{border-left-color:var(--acc)}
+.ana .no{margin:4px 0 0;padding:0;list-style:none}
+.ana .no li{margin-top:6px}
+.res li{border-left:3px solid var(--ok);padding:4px 0 4px 10px;font-size:15px}
+.res li b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.res li.miss{border-left-color:var(--mid)}
+.res .none{color:var(--mute);font-size:14px;border:0;padding:0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.2vw,24px)}
+.step .kind{font-size:13px;font-weight:600;color:var(--acc)}
+.step h2{font-size:clamp(26px,2.8vw,32px);margin:4px 0 6px}
+.step .hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);cursor:pointer;min-height:52px}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--scrub2)}
+.opt .ot{font-weight:500}
+.opt:hover{border-color:var(--scrub2)}
+.opt.picked{border-color:var(--scrub2);background:color-mix(in srgb,var(--scrub2) 7%,var(--bg))}
+.opt .fb{grid-column:2;font-size:14.5px;color:var(--mute)}
+.opt .rs{grid-column:2;font-size:14.5px;background:var(--soft);border-radius:8px;padding:6px 10px}
+.opt .mk{grid-column:2;font:700 12.5px Inter,sans-serif}
+.opt.g{border-color:var(--ok);background:var(--okbg)}.opt.g .mk{color:var(--ok)}
+.opt.r{border-color:var(--bad);background:var(--badbg)}.opt.r .mk{color:var(--bad)}
+.opt.y{border-color:var(--mid);background:var(--midbg)}.opt.y .mk{color:var(--mid)}
+.opt.n{opacity:.72}
+.opt.lock{cursor:default}
+.rev{border:1.5px dashed var(--line);background:var(--soft);color:var(--mute);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600;min-height:32px}.rev:hover{border-color:var(--scrub2);color:var(--ink)}.dxv{color:var(--mute);font-weight:500}
+.act{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:16px}
+.act .pts{font:700 15px "JetBrains Mono",monospace}
+.luego{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);border-left:4px solid var(--scrub2);font-size:15.5px}
+.dag{color:var(--mute);font-size:.85em}
+
+/* result */
+.result{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 26px;align-items:center}
+.ring{width:150px;height:150px}
+.ring text{font:700 34px "JetBrains Mono",monospace;fill:var(--ink)}
+.stars{font-size:26px;letter-spacing:4px;color:var(--mid)}
+.perla{grid-column:1/-1;background:var(--okbg);border-radius:14px;padding:14px 16px;font-size:16px}
+.perla b.k{display:block;font-family:"Barlow Condensed",sans-serif;font-size:20px;margin-bottom:2px}
+.src{grid-column:1/-1;font-size:13.5px;color:var(--mute);margin:0}
+.brk{grid-column:1/-1;display:grid;gap:6px}
+.brk div{display:grid;grid-template-columns:10.5em minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14px}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--scrub2);border-radius:99px}
+.sumt{width:100%;border-collapse:collapse;font-size:15px}
+.sumt th,.sumt td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.sumt td.n{text-align:right;font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.scroll{overflow-x:auto}
+
+/* ---------- paciente (dibujo propio en SVG) ---------- */
+.pt{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid}
+.pt-fig{position:relative;background:var(--ptw)}
+.pt-fig svg{display:block;width:100%;height:auto;max-height:min(44vh,360px)}
+.pt-lab{position:absolute;left:10px;top:10px;font:700 12px Inter,sans-serif;background:color-mix(in srgb,var(--card) 82%,transparent);color:var(--ink);border-radius:999px;padding:3px 10px}
+.pt-vit{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 4px}
+.pt-vit span{font:600 12.5px "JetBrains Mono",monospace;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:3px 8px;white-space:nowrap}
+.pt-vit span small{font:600 10.5px Inter,sans-serif;color:var(--mute);margin-right:4px}
+.pt-vit span.al{background:var(--badbg);border-color:color-mix(in srgb,var(--bad) 45%,transparent);color:var(--bad)}
+.pt-ves{padding:4px 12px 12px;font-size:13px;color:var(--mute);line-height:1.5}
+.pt-ves b{color:var(--ink);font-weight:600}
+:root{--ptw:light-dark(#e6efec,#14231e);--ptc:light-dark(#bfd9cf,#1f3b32);--ptb:light-dark(#c3d0cc,#2b3c37);--ptp:light-dark(#ffffff,#dce6e2);--pts:light-dark(#f7fbfa,#c9d7d2);--ptl:light-dark(#9fb6ae,#3c5750)}
+.pa .br{animation:pbr var(--br) ease-in-out infinite}
+@keyframes pbr{50%{transform:translateY(-1.8px)}}
+.pa .brt{transform-box:fill-box;transform-origin:50% 100%;animation:pbrt var(--br) ease-in-out infinite}
+@keyframes pbrt{50%{transform:scale(1.014,1.028)}}
+.pa .eye{transform-box:fill-box;transform-origin:center;animation:pblink var(--bl) infinite;animation-delay:var(--bd)}
+@keyframes pblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.pa .iris{animation:psac 9s steps(1) infinite;animation-delay:var(--bd)}
+@keyframes psac{0%{transform:none}28%{transform:translate(1.6px,0)}52%{transform:translate(-1.5px,.4px)}74%{transform:translate(.4px,-.3px)}}
+.pa .hd{transform-box:fill-box;transform-origin:50% 100%;animation:psway 7s ease-in-out infinite;animation-delay:var(--bd)}
+@keyframes psway{0%,100%{transform:none}30%{transform:rotate(1.6deg)}70%{transform:rotate(-1.4deg)}}
+.pa .hd.nod{animation:pnod 6s ease-in-out infinite}
+@keyframes pnod{0%,100%{transform:none}45%{transform:rotate(5deg) translateY(2px)}60%{transform:rotate(-1deg)}}
+.pa .hd.pain{animation:pwince 5s ease-in-out infinite;animation-delay:var(--bd)}
+@keyframes pwince{0%,78%,100%{transform:none}84%{transform:rotate(-3deg) translateY(1.5px)}90%{transform:rotate(1.5deg)}}
+.pa .hd.retch{animation:pretch 4.5s ease-in-out infinite}
+@keyframes pretch{0%,68%,100%{transform:none}74%{transform:translateY(5px) rotate(2deg)}80%{transform:translateY(1px)}86%{transform:translateY(5px) rotate(1deg)}}
+.pa .rub{animation:prub 2.6s ease-in-out infinite}
+@keyframes prub{25%{transform:translate(3px,-2px)}50%{transform:translate(0,-3px)}75%{transform:translate(-3px,-1px)}}
+.pa .scr{animation:pscr .32s ease-in-out infinite alternate}
+@keyframes pscr{to{transform:translate(-5px,3px)}}
+.pa .trem{animation:ptrem .11s linear infinite alternate}
+@keyframes ptrem{to{transform:translate(1px,-.7px)}}
+.pa .pant{transform-box:fill-box;transform-origin:center;animation:ppant var(--br) ease-in-out infinite}
+@keyframes ppant{50%{transform:scaleY(.5)}}
+.pa .flush{animation:pflush 3s ease-in-out infinite alternate}
+@keyframes pflush{to{opacity:.55}}
+.pa .sweat{animation:psweat 3.4s ease-in infinite}
+@keyframes psweat{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+.pa .drop{animation:pdrop 1.5s ease-in infinite}
+@keyframes pdrop{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+.pa .zz{animation:pzz 3s ease-out infinite}
+@keyframes pzz{0%{opacity:0;transform:none}25%{opacity:.9}100%{opacity:0;transform:translate(8px,-14px)}}
+@media (prefers-reduced-motion:reduce){.pa *{animation:none!important}}
+.ward{align-self:start;background:rgba(0,0,0,.2);border-radius:18px;padding:12px;display:grid;gap:10px;align-content:start}
+.ward-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--onscrub);font:700 13px Inter,sans-serif}
+.ward-h small{font-weight:500;opacity:.75}
+.ward-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ward-g button{border:0;padding:0;border-radius:12px;overflow:hidden;background:var(--ptw);cursor:pointer;display:grid;text-align:left;color:var(--ink)}
+.ward-g button:hover,.ward-g button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.ward-g svg{display:block;width:100%;height:auto}
+.ward-g span{font:600 11.5px Inter,sans-serif;padding:5px 8px 7px;background:var(--card);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){
+ .band-in{grid-template-columns:minmax(0,1fr);grid-template-areas:'t' 'm' 'c';row-gap:18px}
+ .res-d{display:none}
+ .res-m{display:block}
+ .case{grid-template-columns:minmax(0,1fr)}
+ .chart{position:static}
+}
+@media(max-width:600px){
+ .mon{grid-template-columns:minmax(0,1fr)}
+ .vit{grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
+ .v{align-items:flex-start}
+ .v b{font-size:24px}.v.ta b,.v.t b{font-size:18px}
+ .mon-trace{min-height:96px}
+ .result{grid-template-columns:minmax(0,1fr);justify-items:start}
+ .brk div{grid-template-columns:9em minmax(0,1fr) 40px;font-size:13.5px}
+ .band .lead{margin-bottom:0}
+ .mon-big .mon-trace{min-height:110px}
+ .mon-big .v b{font-size:24px}
+ .pill{display:none}
+}
+@media (prefers-reduced-motion:reduce){.v.alarm b{animation:none}.bed{transition:none}}
+
+</style>
+
+<header class="top">
+  <div class="top-in">
+    <button class="brand" id="go-home" aria-label="Inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor" opacity=".16"/><path d="M4 17h6l2.5-6 4 12 3-9 2 3H28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Guardia de Gastro</span>
+    </button>
+    <div class="top-r">
+      <span class="pill" id="top-stat"></span>
+      <button class="icon-btn" id="snd" aria-label="Sonido"></button>
+    </div>
+  </div>
+</header>
+
+<main id="app" aria-live="polite"></main>
+
+<script>
+{
+const B = {
+  ee:  {n:'Esófago y estómago', c:'var(--ee)'},
+  int: {n:'Intestino', c:'var(--int)'},
+  hbp: {n:'Hígado, vía biliar, páncreas y oncología', s:'Hígado, páncreas y onco', c:'var(--hbp)'}
+};
+const FASE = {est:'Estudios', dx:'Diagnóstico', tx:'Tratamiento', evo:'Evolución'};
+const DIF = {1:'Básico', 2:'Intermedio', 3:'Avanzado'};
+const app = document.getElementById('app');
+let CASOS = [], BYID = {};
+
+/* ---------- almacenamiento (solo conveniencia) ---------- */
+const KEY = 'sim-gastro-final-v1';
+let mem = {best:{}, p:{}, snd:true};
+try { const m = JSON.parse(localStorage.getItem(KEY) || 'null'); if (m && m.best) mem = Object.assign(mem, m); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch(e) {} };
+if (!mem.p) mem.p = {};
+for (const k in mem.best) if (!mem.p[k]) mem.p[k] = {n:1, a:mem.best[k] >= 85 ? 1 : 0, l:mem.best[k], r:mem.best[k] >= 85 ? 1 : 0, u:0};
+const limpiar = () => { if (mem.z) for (const k in mem.p) if ((mem.p[k].u || 0) < mem.z) { delete mem.p[k]; delete mem.best[k]; } };
+limpiar();
+/* la app sincroniza desde la página principal: si cambia la llave, se vuelve a leer */
+addEventListener('storage', e => {
+  if (e.key !== KEY) return;
+  try { const m = JSON.parse(e.newValue || 'null'); if (m && m.best) { mem = Object.assign({best:{}, p:{}, snd:true}, m); limpiar(); if (S.view === 'home') render(); else topStat(); } } catch(err) {}
+});
+const est = id => { const p = mem.p[id]; return !p ? 'nuevo' : p.l >= 85 ? 'dom' : 'fal'; };
+const EST = {nuevo:'Sin contestar', fal:'Fallados', dom:'Dominados'};
+function registrar(id, sc, fallos) {
+  const p = mem.p[id] || (mem.p[id] = {n:0, a:0, l:null, r:0, u:0});
+  p.n++; if (sc >= 85) { p.a++; p.r++; } else p.r = 0;
+  p.l = sc; p.f = fallos; p.u = Date.now();
+  mem.best[id] = mem.best[id] == null ? sc : Math.max(mem.best[id], sc);
+  save();
+}
+/* peso para la práctica: fallados ≫ nuevos > dominados (menos entre más racha; un poco más si hace mucho) */
+function peso(id) {
+  const p = mem.p[id]; if (!p) return 3;
+  if (p.l < 85) return 6 + Math.min(4, p.n - p.a);
+  return Math.max(.25, 1.5 / (1 + p.r)) * (Date.now() - (p.u || 0) > 7 * 864e5 ? 2 : 1);
+}
+/* orden sin repetir */
+const VKEY = 'sim-gastro-vistos';
+let vistos = {};
+try { vistos = JSON.parse(sessionStorage.getItem(VKEY) || '{}') || {}; } catch(e) {}
+function visto(id) { vistos[id] = 1; try { sessionStorage.setItem(VKEY, JSON.stringify(vistos)); } catch(e) {} }
+/* fallados → sin contestar → (ya vistos hoy) → dominados del más viejo al más reciente */
+function rango(id) { const e = est(id); return e === 'dom' ? 4 + (vistos[id] ? 1 : 0) : (vistos[id] ? 2 : 0) + (e === 'fal' ? 0 : 1); }
+function cola(list, n) {
+  const ids = shuffle(list.map(c => c.id));
+  ids.sort((a, b) => rango(a) - rango(b) || (rango(a) >= 4 ? (mem.p[a].u || 0) - (mem.p[b].u || 0) : 0));
+  return n ? ids.slice(0, n) : ids;
+}
+function practica(list, n) { return cola(list, n); }
+function tagEst(id) {
+  const p = mem.p[id], e = est(id);
+  const tt = p ? ` title="${p.n} ${p.n === 1 ? 'intento' : 'intentos'}, ${p.a} sin errores"` : '';
+  return e === 'nuevo' ? '<span class="score-tag s-no">Nuevo</span>'
+    : e === 'dom' ? `<span class="score-tag s-hi"${tt}>Dominado${p.r > 1 ? ' ×' + p.r : ''}</span>`
+    : `<span class="score-tag s-lo"${tt}>Fallado · ${p.l}</span>`;
+}
+
+/* ---------- estado ---------- */
+let S = {view:'home', f:{b:'all', tema:'all', dif:'all', e:'all'}, n:10, shift:null, cur:null};
+
+/* ---------- utilidades ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/†/g, '<span class="dag" title="Conocimiento general, no viene del artículo">†</span>');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const cls = s => s == null ? 's-no' : s >= 85 ? 's-hi' : s >= 60 ? 's-md' : 's-lo';
+const stars = s => s >= 90 ? 3 : s >= 70 ? 2 : s >= 40 ? 1 : 0;
+const age = c => { const m = c.pac.match(/(\d+) años/); return m ? m[1] : ''; };
+
+/* ---------- sonido ---------- */
+let ac = null;
+function tone(freqs, dur = .12, type = 'sine', vol = .06) {
+  if (!mem.snd) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    let t = ac.currentTime;
+    freqs.forEach(f => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur); t += dur * .8; });
+  } catch(e) {}
+}
+const sOk = () => tone([660, 880], .12), sBad = () => tone([220, 170], .16, 'triangle', .07), sMid = () => tone([520, 560], .1);
+const sndBtn = document.getElementById('snd');
+function paintSnd() {
+  sndBtn.innerHTML = mem.snd
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+  sndBtn.setAttribute('aria-label', mem.snd ? 'Silenciar' : 'Activar sonido');
+}
+sndBtn.onclick = () => { mem.snd = !mem.snd; save(); paintSnd(); };
+paintSnd();
+document.getElementById('go-home').onclick = () => { S.view = 'home'; S.cur = null; S.shift = null; render(); };
+
+/* ---------- monitor (la imagen principal) ---------- */
+const observers = [];
+function monitor(el, fc, ritmo, seed) {
+  const tr = el.querySelector('.mon-trace');
+  let h = 7; for (const ch of String(seed || 'monitor')) h = (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0;
+  const rnd = () => { h = (Math.imul(h, 1103515245) + 12345) >>> 0; return h / 4294967296; };
+  const fa = ritmo === 'fa', n = fa ? 9 : 4, base = Math.max(46, 60 / fc * 130);
+  let rr = []; for (let i = 0; i < n; i++) rr.push(base * (fa ? 0.6 + rnd() * 0.8 : 0.97 + rnd() * 0.06));
+  const k = n * base / rr.reduce((a, b) => a + b, 0); rr = rr.map(x => x * k);
+  const L = n * base, amp = 0.85 + rnd() * 0.25, tH = 0.15 + rnd() * 0.09, pH = 0.07 + rnd() * 0.04;
+  const fw = []; for (let i = 0; i < 97; i++) fw.push(rnd() - .5);
+  const draw = () => {
+    const W = tr.clientWidth, H = tr.clientHeight; if (!W || !H) return;
+    const y0 = H * .62, A = H * .42 * amp;
+    let pts = [], x = 0, i = 0, j = 0;
+    const fib = (a, b) => { for (let s = a; s < b; s += 5) pts.push([x + s, fw[j++ % fw.length] * .08 * A]); };
+    while (x < W + L * 2) {
+      const P = rr[i % n];
+      if (fa) fib(0, .25 * P); else pts.push([x,0],[x+.10*P,0],[x+.14*P,-pH*A],[x+.18*P,0],[x+.25*P,0]);
+      pts.push([x+.27*P,.10*A],[x+.30*P,-A],[x+.33*P,.26*A],[x+.36*P,0],[x+.46*P,0],[x+.53*P,-tH*A],[x+.62*P,0]);
+      if (fa) fib(.66 * P, P); else pts.push([x+P,0]);
+      x += P; i++;
+      if (i % n === 0) j = 0;
+    }
+    const d = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + (y0 + p[1]).toFixed(1)).join(' L');
+    tr.querySelector('svg').innerHTML = `<g class="sweep" style="--p:${L.toFixed(1)}px;animation:sweep ${(L / 130).toFixed(3)}s linear infinite"><path d="${d}" fill="none" stroke="var(--trace)" stroke-width="2.2" stroke-linejoin="round"/></g>`;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(tr); observers.push(ro); draw();
+}
+const RITMO = {rs:'Ritmo sinusal', ts:'Taquicardia sinusal', bs:'Bradicardia sinusal', fa:'Fibrilación auricular'};
+const ritmoDe = c => c.sv.ritmo || (c.sv.fc > (c.sv.fcmax || 100) ? 'ts' : c.sv.fc < 60 ? 'bs' : 'rs');
+const quien = c => (c.pac.match(/^(Hombre|Mujer|Niña|Niño) de \d+ años/) || [c.pac.split(/,| con /)[0]])[0];
+
+const st = document.createElement('style');
+st.textContent = '@keyframes sweep{to{transform:translateX(calc(-1*var(--p)))}}@media (prefers-reduced-motion:reduce){.sweep{animation:none!important}}';
+document.head.appendChild(st);
+
+
+/* ---------- paciente: dibujo propio según edad, sexo y lo que se ve ---------- */
+const PT_TXT = {"ict": "Ictericia", "asc": "Abdomen globoso, a tensión", "dst": "Abdomen distendido", "dab": "Se toma el abdomen por dolor", "dto": "Se toca el pecho", "dis": "Se señala la garganta", "vom": "Con náusea y riñonera", "hem": "Sangre en la riñonera", "fie": "Febril, mejillas rojas", "pal": "Pálido", "con": "Somnoliento, poco reactivo", "caq": "Delgado, consumido", "obe": "Obesidad", "pru": "Se rasca, con excoriaciones", "emb": "Embarazada", "ara": "Arañas vasculares en el tórax", "kay": "Anillo pardo en el iris", "tem": "Temblor en las manos", "o2": "Puntas nasales", "iv": "Vía IV con solución", "cho": "Pálido, sudoroso y frío", "tqp": "Respira rápido"};
+function hashOf(s) { let h = 7; for (const ch of String(s)) h = (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0; return h; }
+function mixHex(a, b, t) {
+  const p = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16));
+  const A = p(a), B2 = p(b);
+  return '#' + A.map((v, i) => Math.round(v + (B2[i] - v) * t).toString(16).padStart(2, '0')).join('');
+}
+function ptHallazgos(c) {
+  const k = c.ap.k.filter(x => PT_TXT[x]);
+  return k.filter(x => !(x === 'vom' && k.includes('hem'))).map(x => PT_TXT[x]);
+}
+function pacienteSVG(c, mini) {
+  const ap = c.ap, k = new Set(ap.k), h = hashOf(c.id), e = ap.e, f = ap.s === 'f';
+  const kid = e < 12, old = e >= 60, vold = e >= 75;
+  const tones = ['#f2cba8', '#e3b08a', '#cf9670', '#b47c56', '#93603f'];
+  let skin = tones[h % 5];
+  if (k.has('pal') || k.has('cho')) skin = mixHex(skin, '#f1ece6', .45);
+  if (k.has('ict')) skin = mixHex(skin, '#e7c53c', .5);
+  const skinD = mixHex(skin, '#5a3a2a', .22);
+  const hairC = vold ? '#dcdcdc' : old ? '#9b9b9b' : ['#2a1c14', '#3b2618', '#1c1c1c', '#5a3a22'][(h >> 3) % 4];
+  const gown = ['#9cc3d5', '#a6c9bd', '#b3b8d9'][(h >> 5) % 3], gownD = mixHex(gown, '#2b3d48', .25);
+  const W = k.has('obe') ? 1.22 : k.has('caq') ? .84 : 1;
+  const cx = 160, hx = 160, hy = 94;
+  const fever = k.has('fie'), sweat = fever || k.has('cho'), drowsy = k.has('con');
+  const pain = k.has('dab') || k.has('dto') || k.has('dis') || /dolor|colico/i.test(c.mc);
+  let pose = 'rest';
+  if (k.has('vom')) pose = 'basin'; else if (k.has('dab')) pose = 'belly'; else if (k.has('dto')) pose = 'chest';
+  else if (k.has('dis')) pose = 'throat'; else if (k.has('pru')) pose = 'scratch';
+  const o = [];
+  // cuarto: pared, cortina, cabecera y almohada
+  o.push(`<rect width="320" height="250" fill="var(--ptw)"/>`);
+  o.push(`<rect x="0" y="0" width="320" height="6" fill="var(--ptl)"/>`);
+  o.push(`<path d="M0 6 H44 Q38 120 48 250 H0Z" fill="var(--ptc)"/><path d="M12 6 Q8 120 14 250 M26 6 Q22 120 30 250" stroke="var(--ptl)" stroke-width="1.5" fill="none" opacity=".6"/>`);
+  o.push(`<rect x="66" y="54" width="188" height="200" rx="18" fill="var(--ptb)"/>`);
+  o.push(`<ellipse cx="160" cy="104" rx="78" ry="38" fill="var(--ptp)"/>`);
+  // suero
+  if (k.has('iv')) {
+    o.push(`<path d="M290 14 V246 M278 14 H300" stroke="var(--ptl)" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+    o.push(`<rect x="281" y="20" width="18" height="30" rx="5" fill="#d9eef8" stroke="#8fb9cc"/><rect x="283" y="34" width="14" height="14" rx="3" fill="#bfe1f2"/>`);
+    o.push(`<circle class="drop" cx="290" cy="52" r="1.6" fill="#8fc6df"/>`);
+    o.push(`<path d="M290 50 V60 Q290 150 ${cx + 62 * W} 206" stroke="#8fb9cc" stroke-width="1.6" fill="none"/>`);
+  }
+  const P = [];  // paciente (se escala si es niño)
+  // pelo largo detrás de la cabeza
+  const t0 = P.length;
+  if (f && !kid && !vold) P.push(`<path d="M${hx - 33} ${hy - 6} Q${hx - 40} ${hy - 50} ${hx} ${hy - 48} Q${hx + 40} ${hy - 50} ${hx + 33} ${hy - 6} L${hx + 40} ${hy + 46} Q${hx} ${hy + 56} ${hx - 40} ${hy + 46}Z" fill="${hairC}"/>`);
+  // cuello y escote
+  const nw = k.has('caq') ? 9 : 11;
+  P.push(`<path d="M${hx - nw} ${hy + 26} V${hy + 46} L${hx} ${hy + 66} L${hx + nw} ${hy + 46} V${hy + 26}Z" fill="${skin}"/>`);
+  P.push(`<path d="M${hx - 30} ${hy + 46} L${hx} ${hy + 66} L${hx + 30} ${hy + 46}Z" fill="${skin}"/>`);
+  if (k.has('caq')) P.push(`<path d="M${hx - 26} ${hy + 50} Q${hx - 14} ${hy + 54} ${hx - 6} ${hy + 52} M${hx + 26} ${hy + 50} Q${hx + 14} ${hy + 54} ${hx + 6} ${hy + 52}" stroke="${skinD}" stroke-width="1.4" fill="none"/>`);
+  if (k.has('ara')) [[-10, 54], [8, 56], [-2, 60]].forEach(([dx, dy]) => P.push(`<g stroke="#c0392b" stroke-width="1"><circle cx="${hx + dx}" cy="${hy + dy}" r="1.3" fill="#c0392b"/><path d="M${hx + dx - 3} ${hy + dy} h6 M${hx + dx} ${hy + dy - 3} v6"/></g>`));
+  // bata
+  const sx = 58 * W;
+  P.push(`<path d="M${cx - sx} ${hy + 54} Q${cx - 42 * W} ${hy + 40} ${cx - 20} ${hy + 42} L${cx} ${hy + 68} L${cx + 20} ${hy + 42} Q${cx + 42 * W} ${hy + 40} ${cx + sx} ${hy + 54} Q${cx + sx + 8} ${hy + 110} ${cx + sx + 4} ${hy + 160} H${cx - sx - 4} Q${cx - sx - 8} ${hy + 110} ${cx - sx} ${hy + 54}Z" fill="${gown}"/>`);
+  P.push(`<g fill="${gownD}" opacity=".35">${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${cx - 36 + (i % 3) * 36}" cy="${hy + 84 + Math.floor(i / 3) * 30}" r="2"/>`).join('')}</g>`);
+  // vientre (ascitis o embarazo)
+  if (k.has('asc') || k.has('emb') || k.has('dst')) {
+    const rx = (k.has('emb') ? 46 : k.has('dst') ? 36 : 44) * W, ry = k.has('emb') ? 36 : k.has('dst') ? 24 : 32;
+    P.push(`<ellipse cx="${cx}" cy="${hy + 112}" rx="${rx}" ry="${ry}" fill="${gown}" stroke="${gownD}" stroke-width="1.5"/>`);
+    P.push(`<path d="M${cx - rx * .6} ${hy + 96} Q${cx} ${hy + 84} ${cx + rx * .6} ${hy + 96}" stroke="#fff" stroke-width="2" fill="none" opacity=".35"/>`);
+  }
+  P.splice(t0, P.length - t0, `<g class="br"><g class="brt">${P.slice(t0).join('')}</g></g>`);
+  // sábana
+  P.push(`<path d="M${cx - 96} ${hy + 132} Q${cx} ${hy + 122} ${cx + 96} ${hy + 132} V${hy + 170} H${cx - 96}Z" fill="var(--pts)"/><path d="M${cx - 96} ${hy + 132} Q${cx} ${hy + 122} ${cx + 96} ${hy + 132}" stroke="var(--ptl)" stroke-width="1.5" fill="none"/>`);
+  // brazos: hombro → codo → mano
+  const arm = (side, ex, ey, mx, my) => {
+    const s0 = cx + side * (sx - 4), s1 = hy + 64;
+    return `<path d="M${s0} ${s1} Q${ex} ${ey} ${mx} ${my}" stroke="${skin}" stroke-width="${k.has('caq') ? 13 : k.has('obe') ? 19 : 16}" stroke-linecap="round" fill="none"/>`
+      + `<path d="M${s0} ${s1} Q${s0 + side * 6} ${s1 + 18} ${s0 + side * 4} ${s1 + 30}" stroke="${gown}" stroke-width="22" stroke-linecap="round" fill="none"/>`
+      + `<circle cx="${mx}" cy="${my}" r="${kid ? 8 : 9}" fill="${skin}" stroke="${skinD}" stroke-width="1"/>`;
+  };
+  const rest = side => arm(side, cx + side * (sx + 10), hy + 118, cx + side * (sx - 6), hy + 140);
+  let L = rest(-1), Rt = rest(1);
+  if (pose === 'belly') { L = arm(-1, cx - sx - 6, hy + 112, cx - 18, hy + 106); Rt = arm(1, cx + sx + 6, hy + 112, cx + 16, hy + 112); }
+  if (pose === 'chest') Rt = arm(1, cx + sx + 4, hy + 110, cx + 12, hy + 72);
+  if (pose === 'throat') Rt = arm(1, cx + sx, hy + 104, cx + 8, hy + 40);
+  if (pose === 'basin') { L = arm(-1, cx - sx - 4, hy + 118, cx - 34, hy + 124); Rt = arm(1, cx + sx + 4, hy + 118, cx + 34, hy + 124); }
+  if (pose === 'scratch') Rt = arm(1, cx + sx + 2, hy + 116, cx - sx + 8, hy + 128);
+  let cL = '', cR = '';
+  if (pose === 'belly') cL = cR = 'rub'; if (pose === 'chest' || pose === 'throat') cR = 'rub'; if (pose === 'scratch') cR = 'scr';
+  if (k.has('tem')) cL = cR = 'trem';
+  P.push(`<g class="br"><g class="${cL}">${L}</g></g>`, `<g class="br"><g class="${cR}" style="animation-delay:-.7s">${Rt}</g></g>`);
+  if (pose === 'scratch' || k.has('pru')) P.push(`<path d="M${cx - sx - 2} ${hy + 112} l6 6 M${cx - sx + 3} ${hy + 108} l6 6 M${hx + 14} ${hy + 34} l5 5 M${hx + 18} ${hy + 30} l5 5" stroke="#c0392b" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>`);
+  if (k.has('tem')) P.push(`<path d="M${cx + sx + 4} ${hy + 132} q4 4 0 8 M${cx + sx + 9} ${hy + 130} q5 6 0 12" stroke="var(--ptl)" stroke-width="1.5" fill="none"/>`);
+  if (pose === 'basin') {
+    const by = hy + 126, inner = k.has('hem') ? '#a3201b' : '#c8c26a';
+    P.push(`<path d="M${cx - 44} ${by - 6} Q${cx - 50} ${by + 14} ${cx - 20} ${by + 14} Q${cx} ${by + 6} ${cx + 20} ${by + 14} Q${cx + 50} ${by + 14} ${cx + 44} ${by - 6} Q${cx} ${by - 16} ${cx - 44} ${by - 6}Z" fill="#dfe6ea" stroke="#9aa8b0" stroke-width="1.5"/>`);
+    P.push(`<path d="M${cx - 34} ${by - 4} Q${cx} ${by - 10} ${cx + 34} ${by - 4} Q${cx} ${by + 2} ${cx - 34} ${by - 4}Z" fill="${inner}" opacity=".85"/>`);
+  }
+  // cabeza
+  const tilt = drowsy ? -9 : 0;
+  const H = [];
+  H.push(`<ellipse cx="${hx - 31}" cy="${hy + 2}" rx="5" ry="8" fill="${skinD}"/><ellipse cx="${hx + 31}" cy="${hy + 2}" rx="5" ry="8" fill="${skinD}"/>`);
+  H.push(`<ellipse cx="${hx}" cy="${hy}" rx="${k.has('caq') ? 27 : kid ? 32 : 30}" ry="${kid ? 34 : 36}" fill="${skin}"/>`);
+  if (k.has('caq')) H.push(`<path d="M${hx - 20} ${hy + 6} q4 8 2 14 M${hx + 20} ${hy + 6} q-4 8 -2 14" stroke="${skinD}" stroke-width="1.6" fill="none" opacity=".7"/>`);
+  // pelo encima
+  if (f && vold) H.push(`<path d="M${hx - 31} ${hy - 4} Q${hx - 34} ${hy - 44} ${hx} ${hy - 42} Q${hx + 34} ${hy - 44} ${hx + 31} ${hy - 4} Q${hx + 22} ${hy - 26} ${hx} ${hy - 26} Q${hx - 22} ${hy - 26} ${hx - 31} ${hy - 4}Z" fill="${hairC}"/>` + [-22, -8, 8, 22].map(d => `<circle cx="${hx + d}" cy="${hy - 36}" r="8" fill="${hairC}"/>`).join(''));
+  else if (!f && e >= 62 && h % 2) H.push(`<path d="M${hx - 31} ${hy + 2} Q${hx - 33} ${hy - 20} ${hx - 22} ${hy - 26} L${hx - 18} ${hy - 12}Z M${hx + 31} ${hy + 2} Q${hx + 33} ${hy - 20} ${hx + 22} ${hy - 26} L${hx + 18} ${hy - 12}Z" fill="${hairC}"/>`);
+  else if (f) H.push(`<path d="M${hx - 32} ${hy - 2} Q${hx - 34} ${hy - 46} ${hx + 2} ${hy - 44} Q${hx + 36} ${hy - 44} ${hx + 32} ${hy - 2} Q${hx + 26} ${hy - 24} ${hx + 6} ${hy - 26} Q${hx - 18} ${hy - 20} ${hx - 32} ${hy - 2}Z" fill="${hairC}"/>`);
+  else H.push(`<path d="M${hx - 31} ${hy - 4} Q${hx - 33} ${hy - 44} ${hx} ${hy - 42} Q${hx + 33} ${hy - 44} ${hx + 31} ${hy - 4} Q${hx + 26} ${hy - 28} ${hx} ${hy - 30} Q${hx - 26} ${hy - 28} ${hx - 31} ${hy - 4}Z" fill="${hairC}"/>`);
+  if (kid && f) H.push(`<circle cx="${hx - 36}" cy="${hy - 18}" r="9" fill="${hairC}"/><circle cx="${hx + 36}" cy="${hy - 18}" r="9" fill="${hairC}"/>`);
+  // cara
+  const scl = k.has('ict') ? '#efd35a' : '#fbfbf8';
+  if (drowsy) H.push(`<path d="M${hx - 18} ${hy - 1} q6 4 12 0 M${hx + 6} ${hy - 1} q6 4 12 0" stroke="#3a2a1e" stroke-width="2" fill="none" stroke-linecap="round"/>`);
+  else [-12, 12].forEach(d => H.push(`<g class="eye"><ellipse cx="${hx + d}" cy="${hy - 1}" rx="6" ry="4.2" fill="${scl}"/><g class="iris"><circle cx="${hx + d}" cy="${hy - 1}" r="${k.has('kay') ? 3.2 : 2.6}" fill="#3a2a1e" ${k.has('kay') ? 'stroke="#9a6a1c" stroke-width="1.3"' : ''}/><circle cx="${hx + d + 1}" cy="${hy - 2}" r=".8" fill="#fff" opacity=".8"/></g></g>`));
+  const bw = pain || sweat ? `M${hx - 19} ${hy - 9} L${hx - 7} ${hy - 13} M${hx + 19} ${hy - 9} L${hx + 7} ${hy - 13}` : `M${hx - 19} ${hy - 11} Q${hx - 12} ${hy - 14} ${hx - 6} ${hy - 11} M${hx + 19} ${hy - 11} Q${hx + 12} ${hy - 14} ${hx + 6} ${hy - 11}`;
+  H.push(`<path d="${bw}" stroke="${old ? hairC === '#dcdcdc' ? '#a9a9a9' : hairC : '#2a1c14'}" stroke-width="2.4" stroke-linecap="round" fill="none"/>`);
+  if (pain) H.push(`<path d="M${hx - 3} ${hy - 13} v4 M${hx + 3} ${hy - 13} v4" stroke="${skinD}" stroke-width="1.2"/>`);
+  H.push(`<path d="M${hx - 1} ${hy + 2} Q${hx - 5} ${hy + 10} ${hx + 2} ${hy + 10}" stroke="${skinD}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`);
+  const lip = (k.has('pal') || k.has('cho')) ? '#c9a79b' : '#a24d43';
+  let mouth = `M${hx - 7} ${hy + 18} Q${hx} ${hy + 20} ${hx + 7} ${hy + 18}`;
+  if (k.has('tqp')) mouth = null, H.push(`<ellipse class="pant" cx="${hx}" cy="${hy + 19}" rx="4" ry="3.5" fill="#5a2a24"/>`);
+  else if (k.has('vom')) mouth = `M${hx - 8} ${hy + 19} q2.5 -3 5 0 t5 0 t5 0`;
+  else if (pain) H.push(`<rect x="${hx - 8}" y="${hy + 15.5}" width="16" height="5" rx="2" fill="#fff" stroke="${lip}" stroke-width="1.6"/>`), mouth = null;
+  else if (drowsy) mouth = `M${hx - 5} ${hy + 19} Q${hx} ${hy + 17.5} ${hx + 5} ${hy + 19}`;
+  if (mouth) H.push(`<path d="${mouth}" stroke="${lip}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`);
+  if (fever) H.push(`<g class="flush"><circle cx="${hx - 17}" cy="${hy + 9}" r="6" fill="#e2564a" opacity=".38"/><circle cx="${hx + 17}" cy="${hy + 9}" r="6" fill="#e2564a" opacity=".38"/></g>`);
+  if (sweat) H.push(`<path class="sweat" d="M${hx + 24} ${hy - 16} q3 5 0 7 q-3 -2 0 -7Z M${hx - 25} ${hy - 10} q3 5 0 7 q-3 -2 0 -7Z" fill="#9fd3ee" stroke="#6aaed0" stroke-width=".6"/>`);
+  if (old) H.push(`<path d="M${hx - 12} ${hy - 22} q12 -3 24 0 M${hx - 9} ${hy + 8} q-3 6 -1 11 M${hx + 9} ${hy + 8} q3 6 1 11" stroke="${skinD}" stroke-width="1" fill="none" opacity=".7"/>`);
+  if (old && (h >> 2) % 3 === 0) H.push(`<g stroke="#4b4b4b" stroke-width="1.6" fill="none"><circle cx="${hx - 12}" cy="${hy - 1}" r="8"/><circle cx="${hx + 12}" cy="${hy - 1}" r="8"/><path d="M${hx - 4} ${hy - 2} h8 M${hx - 20} ${hy - 2} l-10 -2 M${hx + 20} ${hy - 2} l10 -2"/></g>`);
+  if (k.has('o2')) H.push(`<path d="M${hx - 31} ${hy + 4} Q${hx - 18} ${hy + 14} ${hx - 3} ${hy + 11} M${hx + 31} ${hy + 4} Q${hx + 18} ${hy + 14} ${hx + 3} ${hy + 11} M${hx - 33} ${hy + 8} Q${hx - 40} ${hy + 40} ${hx - 22} ${hy + 60}" stroke="#7fc6e0" stroke-width="2.2" fill="none" stroke-linecap="round"/>`);
+  const hc = drowsy ? 'nod' : k.has('vom') ? 'retch' : pain ? 'pain' : '';
+  P.push(`<g class="br"><g class="hd ${hc}"><g transform="rotate(${tilt} ${hx} ${hy + 30})">${H.join('')}</g></g></g>`);
+  if (drowsy && !mini) P.push(`<text x="${hx + 36}" y="${hy - 30}" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="var(--ptl)" class="zz">z<tspan dx="2" dy="-6" font-size="10">z</tspan></text>`);
+  const sc = kid ? .8 : 1;
+  o.push(`<g transform="translate(160 250) scale(${sc}) translate(-160 -250)">${P.join('')}</g>`);
+  if (kid) o.push(`<g transform="translate(222 196)"><circle r="13" fill="#b98a5e"/><circle cx="-10" cy="-11" r="6" fill="#b98a5e"/><circle cx="10" cy="-11" r="6" fill="#b98a5e"/><circle cx="-4" cy="-2" r="1.6" fill="#3a2a1e"/><circle cx="4" cy="-2" r="1.6" fill="#3a2a1e"/><ellipse cy="4" rx="4" ry="3" fill="#e5c9a4"/></g>`);
+  const desc = `${quien(c)}${ptHallazgos(c).length ? ': ' + ptHallazgos(c).join(', ').toLowerCase() : ''}`;
+  const br = (60 / Math.max(8, c.sv.fr)).toFixed(2), bd = -((h % 97) / 10).toFixed(1), bl = (4 + (h >> 4) % 4).toFixed(1);
+  return `<svg class="pa" style="--br:${br}s;--bd:${bd}s;--bl:${bl}s" viewBox="0 0 320 250" role="img" aria-label="${esc(desc)}" xmlns="http://www.w3.org/2000/svg">${o.join('')}</svg>`;
+}
+function ptVitals(sv, ritmo) {
+  const sys = parseInt(String(sv.ta).split('/')[0]);
+  const v = (lab, val, al) => `<span class="${al ? 'al' : ''}"><small>${lab}</small>${esc(val)}</span>`;
+  return v('FC', sv.fc + ' lpm', sv.fc > (sv.fcmax || 100) || sv.fc < 50) + v('TA', sv.ta, sys < 90) + v('SpO₂', sv.sat + ' %', sv.sat < 92)
+    + v('T', sv.t.toFixed(1) + ' °C', sv.t >= 38) + v('FR', sv.fr + ' rpm', sv.fr > 22) + (sv.imc ? v('IMC', sv.imc, sv.imc >= 30 || sv.imc < 18.5) : '')
+    + (ritmo === 'fa' ? v('Pulso', 'irregular', true) : '');
+}
+
+function sala(list) {  // tres pacientes en espera: los siguientes de la cola (fallados, luego sin contestar)
+  return cola(list, 3).map(id => BYID[id]);
+}
+function vitals(sv) {
+  const sys = parseInt(String(sv.ta).split('/')[0]);
+  const v = (k, lab, val, al) => `<div class="v ${k}${al ? ' alarm' : ''}"><small>${lab}</small><b>${esc(val)}</b></div>`;
+  return v('fc', 'FC lpm', sv.fc, sv.fc > (sv.fcmax || 100) || sv.fc < 50) + v('sat', 'SpO₂ %', sv.sat, sv.sat < 92) + v('ta', 'TA mmHg', sv.ta, sys < 90) + v('t', 'T °C', sv.t.toFixed(1), sv.t >= 38) + v('fr', 'FR rpm', sv.fr, sv.fr > 22);
+}
+
+/* ---------- filtros ---------- */
+function filtered() {
+  return CASOS.filter(c => (S.f.b === 'all' || c.b === S.f.b) && (S.f.tema === 'all' || c.tema === S.f.tema) && (S.f.dif === 'all' || String(c.dif) === S.f.dif));
+}
+function temas() {
+  const set = []; CASOS.forEach(c => { if ((S.f.b === 'all' || c.b === S.f.b) && !set.includes(c.tema)) set.push(c.tema); }); return set;
+}
+function topStat() {
+  const done = Object.keys(mem.p).filter(k => BYID[k]).length, dom = CASOS.filter(c => est(c.id) === 'dom').length;
+  document.getElementById('top-stat').textContent = `${done} de ${CASOS.length} contestados · ${dom} dominados`;
+}
+
+/* ---------- vista: inicio (censo de guardia) ---------- */
+function home() {
+  observers.splice(0).forEach(o => o.disconnect());
+  const all = filtered();
+  const cnt = {nuevo:0, fal:0, dom:0}; all.forEach(c => cnt[est(c.id)]++);
+  const list = S.f.e === 'all' ? all : all.filter(c => est(c.id) === S.f.e);
+  const weak = all.filter(c => est(c.id) === 'fal');
+  const echip = (k, lab) => `<button class="chip" data-e="${k}" aria-pressed="${S.f.e === k}">${esc(lab)}${k === 'all' ? '' : ` <b style="font-family:JetBrains Mono,monospace">${cnt[k]}</b>`}</button>`;
+  const chip = (k, lab, col) => `<button class="chip" data-b="${k}" aria-pressed="${S.f.b === k}">${col ? `<span class="dot" style="background:${col}"></span>` : ''}${esc(lab)}</button>`;
+  const tms = temas();
+  if (S.f.tema !== 'all' && !tms.includes(S.f.tema)) S.f.tema = 'all';
+  app.innerHTML = `
+  <section class="band gut"><div class="band-in">
+    <div class="b-t">
+      <h1>Simulador de casos clínicos</h1>
+      <p class="lead">Gastroenterología, examen final. Como un diagrama de flujo: en cada paso eliges una sola opción, ves el resultado y sigues; lo que no va se descarta con su explicación del artículo del curso.</p>
+    </div>
+    <div class="b-c">
+      <div class="flabel">Bloque</div>
+      <div class="chips" id="fb">${chip('all', 'Todo mezclado')}${chip('ee', B.ee.n, B.ee.c)}${chip('int', B.int.n, B.int.c)}${chip('hbp', B.hbp.s, B.hbp.c)}</div>
+      <div class="chips" style="margin-top:12px">
+        <label class="sr" style="display:contents"><select class="sel" id="ft" aria-label="Tema"><option value="all">Todos los temas</option>${tms.map(t => `<option ${S.f.tema === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+        <select class="sel" id="fd" aria-label="Dificultad"><option value="all">Toda dificultad</option>${[1,2,3].map(d => `<option value="${d}" ${S.f.dif === String(d) ? 'selected' : ''}>${DIF[d]}</option>`).join('')}</select>
+      </div>
+      <div class="flabel" style="margin-top:16px">Mi progreso</div>
+      <div class="chips" id="fe">${echip('all', 'Todos')}${echip('nuevo', EST.nuevo)}${echip('fal', EST.fal)}${echip('dom', EST.dom)}</div>
+      <div class="go-row">
+        <button class="btn btn-acc" id="start" ${list.length ? '' : 'disabled'}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Iniciar turno</button>
+        <select class="sel" id="fn" aria-label="Pacientes en el turno">${[5,10,20,0].map(n => `<option value="${n}" ${S.n === n ? 'selected' : ''}>${n ? n + ' pacientes' : 'Todos (' + list.length + ')'}</option>`).join('')}</select>
+        <button class="btn btn-ghost" id="smart" ${all.length ? '' : 'disabled'} title="Primero los que fallas, luego los que no has contestado; no repite casos en la sesión y los dominados solo salen cuando ya no queda nada más">Práctica inteligente</button>
+        <button class="btn btn-ghost" id="weak" ${weak.length ? '' : 'disabled'}>Repasar fallados (${weak.length})</button>
+      </div>
+    </div>
+    <div class="ward b-m" id="hm" aria-label="Sala de espera">
+      <div class="ward-h">En espera<small>Toca uno para atenderlo</small></div>
+      <div class="ward-g">${sala(list).map(c => `<button data-id="${c.id}" aria-label="Atender: ${esc(c.pac)}">${pacienteSVG(c, true)}<span>${esc(quien(c))}</span></button>`).join('')}</div>
+      <div class="stats">
+        <div class="stat"><b>${cnt.nuevo}</b><span>sin contestar</span></div>
+        <div class="stat"><b>${cnt.fal}</b><span>fallados</span></div>
+        <div class="stat"><b>${cnt.dom}</b><span>dominados</span></div>
+      </div>
+    </div>
+  </div></section>
+  <section class="sec gut"><div class="wrap">
+    <div class="sec-h"><h2>Censo de guardia</h2>
+      <div class="legend"><span><i style="background:var(--ee)"></i>Esófago y estómago</span><span><i style="background:var(--int)"></i>Intestino</span><span><i style="background:var(--hbp)"></i>Hígado, páncreas y onco</span></div>
+    </div>
+    ${list.length ? `<div class="board">${list.map((c, i) => {
+      const s = mem.best[c.id];
+      return `<button class="bed" data-id="${c.id}" style="--bc:${B[c.b].c}">
+        <span class="no">${String(i + 1).padStart(2, '0')}</span>
+        <h3>${esc(c.t)}</h3>
+        ${tagEst(c.id)}
+        <span class="pt">${esc(c.pac)}</span>
+        <span class="tm"><span>${s != null || S.f.tema !== 'all' ? esc(c.tema) : 'Diagnóstico oculto'}</span><span>${DIF[c.dif]}</span></span>
+      </button>`; }).join('')}</div>` : `<div class="empty">${S.f.e === 'all' ? 'No hay casos con este filtro.' : 'No tienes casos ' + EST[S.f.e].toLowerCase() + ' con este filtro.'}</div>`}
+    <p style="color:var(--mute);font-size:13.5px;margin-top:18px">${CASOS.length} casos escritos a partir de los artículos troncales de los tres bloques y de guías reconocidas. Lo marcado con † es conocimiento general que no viene en el artículo. Tu progreso (contestados, fallados y dominados) se guarda en este aparato; en la app se sincroniza entre Mac y cel.</p>
+    ${Object.keys(mem.p).length ? '<button class="btn btn-plain" id="reset" style="margin-top:6px">Reiniciar progreso</button>' : ''}
+  </div></section>`;
+  app.querySelectorAll('#hm .ward-g button').forEach(b => b.onclick = () => startShift([b.dataset.id], true));
+  app.querySelectorAll('#fb .chip').forEach(b => b.onclick = () => { S.f.b = b.dataset.b; S.f.tema = 'all'; render(); });
+  document.getElementById('ft').onchange = e => { S.f.tema = e.target.value; render(); };
+  document.getElementById('fd').onchange = e => { S.f.dif = e.target.value; render(); };
+  document.getElementById('fn').onchange = e => { S.n = +e.target.value; };
+  document.getElementById('start').onclick = () => startShift(cola(list, S.n));
+  document.getElementById('weak').onclick = () => startShift(cola(weak));
+  document.getElementById('smart').onclick = () => startShift(practica(all, S.n), false, true);
+  app.querySelectorAll('#fe .chip').forEach(b => b.onclick = () => { S.f.e = b.dataset.e; render(); });
+  const rs = document.getElementById('reset');
+  if (rs) rs.onclick = () => {
+    if (rs.dataset.ok) { mem.p = {}; mem.best = {}; mem.z = Date.now(); save(); S.f.e = 'all'; render(); return; }
+    rs.dataset.ok = '1'; rs.textContent = '¿Seguro? Toca otra vez para borrar todo';
+    setTimeout(() => { if (rs.isConnected) { delete rs.dataset.ok; rs.textContent = 'Reiniciar progreso'; } }, 4000);
+  };
+  app.querySelectorAll('.bed').forEach(b => b.onclick = () => startShift([b.dataset.id], true));
+}
+
+/* ---------- turno y caso ---------- */
+function startShift(ids, single, smart) { S.shift = {ids, i:0, res:[], single:!!single, smart:!!smart, re:{}}; openCase(ids[0]); }
+function openCase(id) {
+  const c = BYID[id]; visto(id);
+  S.cur = {id, step:0, picks:[], done:false, scores:[], fases:[], order:c.pasos.map(p => shuffle(p.o.map((_, i) => i))), results:[]};
+  S.view = 'case'; render(); window.scrollTo(0, 0);
+}
+
+function evaluate(p, picks) {
+  if (p.tipo === 'est') {
+    const n2 = p.o.filter(o => o[1] === 2).length;
+    let pts = 0; picks.forEach(i => { pts += {2:2, 1:1, 0:-1, '-1':-2}[p.o[i][1]]; });
+    return Math.max(0, Math.min(100, Math.round(pts / (2 * n2) * 100)));
+  }
+  if (p.tipo === 'una') return p.o[picks[0]][1] ? 100 : 0;
+  const ok = p.o.filter(o => o[1]).length, hit = picks.filter(i => p.o[i][1]).length, bad = picks.length - hit;
+  return Math.max(0, Math.round((hit - bad) / ok * 100));
+}
+
+function caseView() {
+  observers.splice(0).forEach(o => o.disconnect());
+  const c = BYID[S.cur.id], cur = S.cur, sh = S.shift;
+  const fin = cur.step >= c.pasos.length;
+  const track = c.pasos.map((p, i) => `<span class="${i < cur.step || (i === cur.step && cur.done) ? 'done' : i === cur.step ? 'on' : ''}">${i + 1}. ${FASE[p.f]}</span>`).join('');
+  const resList = cur.results.length ? cur.results.map(r => `<li class="${r.miss ? 'miss' : ''}"><b>${esc(r.n)}${r.miss ? ' · aquí te equivocaste' : ''}</b>${md(r.r)}</li>`).join('') : '<li class="none">Aquí se va armando tu camino, paso a paso.</li>';
+  app.innerHTML = `
+  <section class="case-top gut"><div class="wrap">
+    <span class="tagb" style="background:${B[c.b].c};color:#fff">${esc(B[c.b].s || B[c.b].n)}</span>
+    <h1>${esc(c.t)}</h1>
+    ${sh && sh.ids.length > 1 ? `<span class="tagb">Paciente ${sh.i + 1} de ${sh.ids.length}</span>` : ''}
+    <div class="track" aria-label="Fases">${track}</div>
+  </div></section>
+  <div class="gut"><div class="wrap case">
+    <aside class="chart">
+      <div class="pt" id="cm">
+        <div class="pt-fig">${pacienteSVG(c)}<span class="pt-lab">${esc(quien(c))}</span></div>
+        <div class="pt-vit" aria-label="Signos vitales">${ptVitals(c.sv, ritmoDe(c))}</div>
+        ${ptHallazgos(c).length ? `<p class="pt-ves"><b>Al verlo:</b> ${esc(ptHallazgos(c).join(' · '))}</p>` : '<p class="pt-ves"><b>Al verlo:</b> tranquilo, sin datos llamativos</p>'}
+      </div>
+      <div class="paper">
+        <div class="who"><span>${esc(c.pac)}</span>${dxShown(c) ? `<span class="dxv">${esc(c.tema)}</span>` : `<button class="rev" id="rev" data-rev>Revelar diagnóstico</button>`}</div>
+        <p class="mc">Motivo: ${esc(c.mc)}</p>
+        <p class="hx">${md(c.hx)}</p>
+      </div>
+      <div class="paper res-d"><h3>Tu camino</h3><ul class="res">${resList}</ul></div>
+    </aside>
+    <section id="stepbox">${fin ? resultBox(c) : stepBox(c)}</section>
+    <div class="paper res-m"><h3>Tu camino</h3><ul class="res">${resList}</ul></div>
+  </div></div>`;
+  const rv = document.getElementById('rev');
+  if (rv) rv.onclick = () => { S.cur.rev = true; rv.outerHTML = `<span class="dxv">${esc(c.tema)}</span>`; };
+  bindStep(c);
+}
+
+function dxShown(c) {
+  const cur = S.cur, k = c.pasos.findIndex(p => p.f === 'dx');
+  return cur.rev || S.f.tema !== 'all' || cur.step >= c.pasos.length || (k >= 0 && (k < cur.step || (k === cur.step && cur.done)));
+}
+
+function stepBox(c) {
+  const cur = S.cur, p = c.pasos[cur.step];
+  const opts = cur.order[cur.step].map(i => {
+    const o = p.o[i], picked = cur.picks[0] === i;
+    let cl = '', mk = '', extra = '';
+    if (cur.done) {
+      cl = 'lock ';
+      if (o[1] && picked) { cl += 'g'; mk = 'Correcto'; }
+      else if (o[1]) { cl += 'y'; mk = 'Este era el camino'; }
+      else if (picked) { cl += 'r'; mk = 'Se descarta'; }
+      else { cl += 'n'; mk = 'Se descarta'; }
+      extra = `<span class="fb">${md(o[2])}</span>`;
+    }
+    return `<label class="opt ${cl}"><input type="radio" name="o" value="${i}" ${picked ? 'checked' : ''} ${cur.done ? 'disabled' : ''}>
+      <span class="ot">${md(o[0])}</span>${mk ? `<span class="mk">${mk}</span>` : ''}${extra}</label>`;
+  }).join('');
+  const ok = cur.done ? cur.scores[cur.step] === 100 : null;
+  const last = cur.step === c.pasos.length - 1;
+  const luego = cur.done && (p.r || p.add) ? `<div class="luego">${p.r ? `<b>Resultado:</b> ${md(p.r)}` : ''}${p.add ? `<div${p.r ? ' style="margin-top:8px"' : ''}><b>Además:</b> ${md(p.add)}</div>` : ''}</div>` : '';
+  return `<div class="step">
+    <div class="kind">Paso ${cur.step + 1} de ${c.pasos.length} · ${FASE[p.f]}</div>
+    <h2>${md(p.q)}</h2>
+    <p class="hint">${cur.done ? (ok ? 'Bien. Así sigue el caso:' : 'Esa opción se descarta. Sigue por el camino correcto:') : 'Elige una opción. Solo una es correcta.'}</p>
+    <div class="opts">${opts}</div>
+    ${luego}
+    ${cur.done ? `<div class="act"><span class="pts ${ok ? 's-hi' : 's-lo'}" style="padding:4px 10px;border-radius:8px">${ok ? '✓ Correcto' : '✗ Incorrecto'}</span>
+        <button class="btn btn-acc" id="next">${last ? 'Ver resultado del caso' : 'Siguiente paso'} →</button></div>` : ''}
+  </div>`;
+}
+
+function analisis(c) {
+  const cur = S.cur, sel = cur.sel || [];
+  const pasos = c.pasos.map((p, i) => {
+    const k = p.o.findIndex(o => o[1]), s = sel[i], ok = s === k;
+    const otras = p.o.map((o, j) => j).filter(j => j !== k && j !== s);
+    const tu = ok ? '' : s != null ? `<div class="it bad"><b>Elegiste · se descarta</b><span class="op">${md(p.o[s][0])}</span><span class="ex">${md(p.o[s][2])}</span></div>` : '';
+    const sig = p.r || p.add ? `<div class="it sig"><b>Qué siguió</b>${p.r ? md(p.r) : ''}${p.add ? `${p.r ? '<br>' : ''}<span class="ex">Además: ${md(p.add)}</span>` : ''}</div>` : '';
+    return `<details class="${ok ? '' : 'miss'}" ${ok ? '' : 'open'}>
+      <summary><span class="score-tag ${ok ? 's-hi' : 's-lo'}">${ok ? '✓' : '✗'}</span><span class="q">${i + 1}. ${FASE[p.f]}: ${md(p.q)}</span><small>${ok ? 'La tuviste bien · toca para ver por qué' : 'Aquí te equivocaste'}</small></summary>
+      <div class="bd">${tu}
+        <div class="it ok"><b>${ok ? 'Elegiste la correcta' : 'Respuesta correcta'}</b><span class="op">${md(p.o[k][0])}</span><span class="ex">${md(p.o[k][2])}</span></div>
+        ${otras.length ? `<div class="it"><b>Por qué no las otras</b><ul class="no">${otras.map(j => `<li><span class="op">${md(p.o[j][0])}</span><span class="ex">${md(p.o[j][2])}</span></li>`).join('')}</ul></div>` : ''}
+        ${sig}</div></details>`;
+  }).join('');
+  return `<div class="ana"><h3>Análisis del caso</h3><p class="ana-dx">Diagnóstico: <b style="color:var(--ink)">${esc(c.tema)}</b> · ${esc(c.pac)}</p>${pasos}</div>`;
+}
+
+function resultBox(c) {
+  const cur = S.cur, sc = Math.round(cur.scores.reduce((a, b) => a + b, 0) / cur.scores.length);
+  const R = 62, L = 2 * Math.PI * R, col = sc >= 85 ? 'var(--ok)' : sc >= 60 ? 'var(--mid)' : 'var(--bad)';
+  const sh = S.shift, more = sh && sh.i < sh.ids.length - 1;
+  const brk = c.pasos.map((p, i) => `<div><span>${i + 1}. ${FASE[p.f]}</span><span class="bar"><i style="width:${cur.scores[i]}%;background:${cur.scores[i] >= 85 ? 'var(--ok)' : cur.scores[i] >= 60 ? 'var(--mid)' : 'var(--bad)'}"></i></span><b class="${cls(cur.scores[i])}" style="text-align:right;font-family:JetBrains Mono,monospace">${cur.scores[i]}</b></div>`).join('');
+  return `<div class="step"><div class="result">
+    <svg class="ring" viewBox="0 0 150 150" role="img" aria-label="${sc} de 100"><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--soft)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${L * sc / 100} ${L}" transform="rotate(-90 75 75)"/><text x="75" y="87" text-anchor="middle">${sc}</text></svg>
+    <div><div class="kind" style="color:var(--acc);font-weight:600;font-size:13px">Caso cerrado</div>
+      <h2 style="font-size:32px;margin:2px 0 4px">${sc >= 85 ? 'Excelente manejo' : sc >= 60 ? 'Buen manejo, con detalles' : 'Repasa este caso'}</h2>
+      <div class="stars" aria-label="${stars(sc)} de 3 estrellas">${'★'.repeat(stars(sc))}${'☆'.repeat(3 - stars(sc))}</div>
+      ${mem.p[c.id] ? `<div style="color:var(--mute);font-size:14px">Intentos: ${mem.p[c.id].n} · sin errores: ${mem.p[c.id].a} · mejor: ${mem.best[c.id]}</div>` : ''}</div>
+    <div class="brk">${brk}</div>
+    ${analisis(c)}
+    <div class="perla"><b class="k">Perla para el examen</b>${md(c.perla)}</div>
+    <p class="src">Fuente: ${esc(c.src)}</p>
+  </div>
+  <div class="act">
+    <button class="btn btn-plain" id="again">Repetir caso</button>
+    ${more ? `<button class="btn btn-acc" id="nextc">Siguiente paciente →</button>`
+      : sh && sh.ids.length > 1 ? `<button class="btn btn-acc" id="sum">Ver resumen del turno →</button>`
+      : `<button class="btn btn-acc" id="home">Volver al censo</button>`}
+  </div></div>`;
+}
+
+function bindStep(c) {
+  const cur = S.cur;
+  if (cur.step >= c.pasos.length) {
+    const g = id => document.getElementById(id);
+    g('again').onclick = () => openCase(c.id);
+    if (g('nextc')) g('nextc').onclick = () => { S.shift.i++; openCase(S.shift.ids[S.shift.i]); };
+    if (g('sum')) g('sum').onclick = () => { S.view = 'sum'; render(); window.scrollTo(0, 0); };
+    if (g('home')) g('home').onclick = () => { S.view = 'home'; S.shift = null; render(); };
+    return;
+  }
+  const p = c.pasos[cur.step];
+  document.getElementById('stepbox').querySelectorAll('input[name=o]').forEach(inp => inp.onchange = () => {
+    if (cur.done) return;
+    const i = +inp.value, ok = !!p.o[i][1];
+    cur.picks = [i]; cur.scores[cur.step] = ok ? 100 : 0; cur.done = true; (cur.sel = cur.sel || [])[cur.step] = i;
+    const k = p.o.findIndex(o => o[1]);
+    cur.results.push({n: p.o[k][0], r: p.r || '', miss: !ok});
+    ok ? sOk() : sBad();
+    caseView();
+    const b = document.getElementById('stepbox'); if (b && window.innerWidth < 900) b.scrollIntoView({block:'start', behavior:'smooth'});
+  });
+  const nx = document.getElementById('next');
+  if (nx) nx.onclick = () => {
+    cur.step++; cur.done = false; cur.picks = [];
+    if (cur.step >= c.pasos.length) {
+      const sc = Math.round(cur.scores.reduce((a, b) => a + b, 0) / cur.scores.length);
+      if (S.shift) S.shift.res.push({id:c.id, sc, fases:c.pasos.map((p, i) => [p.f, cur.scores[i]])});
+      registrar(c.id, sc, cur.scores.map((s, i) => s < 100 ? i : -1).filter(i => i >= 0)); topStat();
+      if (sc >= 85) tone([523, 659, 784], .14);
+    }
+    caseView();
+    const b = document.getElementById('stepbox'); if (b) b.scrollIntoView({block:'start', behavior:'smooth'});
+  };
+}
+
+/* ---------- resumen del turno ---------- */
+function summary() {
+  const r = S.shift.res, avg = Math.round(r.reduce((a, x) => a + x.sc, 0) / r.length);
+  const agg = {}; r.forEach(x => x.fases.forEach(([f, s]) => { (agg[f] = agg[f] || []).push(s); }));
+  const byB = {}; r.forEach(x => { const b = BYID[x.id].b; (byB[b] = byB[b] || []).push(x.sc); });
+  const mean = a => Math.round(a.reduce((p, q) => p + q, 0) / a.length);
+  const row = (lab, v) => `<div><span>${esc(lab)}</span><span class="bar"><i style="width:${v}%;background:${v >= 85 ? 'var(--ok)' : v >= 60 ? 'var(--mid)' : 'var(--bad)'}"></i></span><b class="${cls(v)}" style="text-align:right;font-family:JetBrains Mono,monospace">${v}</b></div>`;
+  const weakest = Object.entries(agg).map(([f, a]) => [f, mean(a)]).sort((a, b) => a[1] - b[1])[0];
+  app.innerHTML = `
+  <section class="case-top gut"><div class="wrap"><h1>Fin del turno: ${avg} puntos de promedio</h1><span class="tagb">${r.length} pacientes</span></div></section>
+  <div class="gut"><div class="wrap case" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+    <div class="step">
+      <h2 style="font-size:28px;margin-bottom:10px">Por fase</h2>
+      <div class="brk">${['est','dx','tx','evo'].filter(f => agg[f]).map(f => row(FASE[f], mean(agg[f]))).join('')}</div>
+      <p style="color:var(--mute);margin:14px 0 18px;font-size:15px">Tu fase más débil fue <b style="color:var(--ink)">${FASE[weakest[0]].toLowerCase()}</b>.</p>
+      <h2 style="font-size:28px;margin-bottom:10px">Por bloque</h2>
+      <div class="brk">${Object.keys(byB).map(b => row(B[b].s || B[b].n, mean(byB[b]))).join('')}</div>
+    </div>
+    <div class="step">
+      <h2 style="font-size:28px;margin-bottom:10px">Pacientes</h2>
+      <div class="scroll"><table class="sumt"><thead><tr><th>Caso</th><th>Tema</th><th style="text-align:right">Pts</th></tr></thead><tbody>
+      ${r.map(x => `<tr><td><a href="#" data-id="${x.id}" style="color:inherit">${esc(BYID[x.id].t)}</a></td><td style="color:var(--mute)">${esc(BYID[x.id].tema)}</td><td class="n"><span class="score-tag ${cls(x.sc)}">${x.sc}</span></td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="act"><button class="btn btn-plain" id="h">Volver al censo</button><button class="btn btn-acc" id="again">Otro turno igual</button></div>
+    </div>
+  </div></div>`;
+  document.getElementById('h').onclick = () => { S.view = 'home'; S.shift = null; render(); };
+  document.getElementById('again').onclick = () => startShift(shuffle(r.map(x => x.id)));
+  app.querySelectorAll('a[data-id]').forEach(a => a.onclick = e => { e.preventDefault(); startShift([a.dataset.id], true); });
+}
+
+function render() {
+  observers.splice(0).forEach(o => o.disconnect());
+  topStat();
+  if (S.view === 'case' && S.cur) caseView();
+  else if (S.view === 'sum' && S.shift) summary();
+  else home();
+}
+
+window.claude?.hot?.snapshot?.(() => JSON.parse(JSON.stringify(S)));
+function start(data) {
+  if (data && data.view) S = Object.assign(S, data);
+  fetch('casos.json').then(r => r.json()).then(d => {
+    CASOS = d; d.forEach(c => BYID[c.id] = c);
+    if (S.cur && !BYID[S.cur.id]) { S.view = 'home'; S.cur = null; }
+    render();
+  }).catch(() => { app.innerHTML = '<div class="gut" style="padding-block:40px"><div class="empty">No se pudieron cargar los casos. Recarga la página.</div></div>'; });
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+
+</script>
+
+</body></html>

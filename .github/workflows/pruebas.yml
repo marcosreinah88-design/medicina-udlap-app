@@ -1,0 +1,56 @@
+# Pruebas en cada PR: calculadoras, sincronización (dos aparatos de mentira) y que todo el JS de la página se pueda leer.
+# Sin internet ni dependencias: solo Node.
+name: Pruebas
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20
+      - name: Calculadoras
+        run: node tools-calc/test.js
+      - name: Casos clínicos
+        run: node tools-casos-examen/test.js
+      - name: Banco de imágenes
+        run: node tools-imagenes/test.js
+      - name: Algoritmos
+        run: node tools-algoritmos/test.js
+      - name: Modo guardia
+        run: node tools-guardia/test.js
+      - name: Pendientes del equipo (pantallas y sincronía del cliente)
+        run: node tools-guardia/equipo/test.js
+      - name: Pendientes del equipo (servidor, sin npm install ni @vercel/blob)
+        run: node --test tools-guardia/equipo/test-servidor.mjs tools-guardia/equipo/test-carpeta.mjs
+      - name: Comunidad (base de datos en un Postgres temporal)
+        run: |
+          export PATH="$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1):$PATH"
+          node --test tools-comunidad/test-base.mjs tools-comunidad/test-migraciones.mjs tools-comunidad/test-juego.mjs
+      - name: Comunidad (lectura de Gizmo, Anki, Quizlet, Kahoot y demás)
+        run: node --test tools-comunidad/test-gizmo.mjs tools-comunidad/test-importar.mjs tools-comunidad/test-reloj.mjs tools-comunidad/test-pagina.mjs
+      - name: Sincronización
+        run: node tools-dev/test-sync.js
+      - name: Práctica por subtema
+        run: node tools-ligas/test.js
+      - name: Revisión por defecto (Depuración y Tarjetas repetidas)
+        run: node tools-dev/test-revision-anki.js
+      - name: Sin menciones de la universidad
+        run: python3 tools-venta/revisar.py
+      - name: Sintaxis del JS de la página y de la app
+        run: |
+          fallo=0
+          while IFS= read -r f; do
+            node --check "$f" || { echo "::error file=$f::No se puede leer este JS"; fallo=1; }
+          done < <(git ls-files 'site/*.js' 'pwa/*.js' 'tools-calc/*.js' 'tools-guardia/equipo/*.js' 'tools-guardia/equipo/web/*.js' 'tools-guardia/equipo/web/lib/*.js' 'tools-guardia/equipo/web/api/*.js' 'tools-comunidad/*.mjs' 'tools-comunidad/web/*.js' 'tools-comunidad/web/*.mjs' main.js preload.js tools-dev/test-sync.js tools-dev/test-revision-anki.js)
+          exit $fallo

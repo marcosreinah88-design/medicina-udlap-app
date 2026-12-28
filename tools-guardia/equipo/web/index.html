@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pendientes de guardia</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08130e" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Guardia">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+/* Mismo color que --gd-p (claro y oscuro) para que el fondo no parpadee antes de cargar equipo.js */
+html, body { margin: 0; background: #f3f5f2; }
+@media (prefers-color-scheme: dark) { html, body { background: #08130e; } }
+.barra { background: #00573c; color: #fff; padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px; font: 700 1.05rem/1.25 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.barra h1 { margin: 0; font: inherit; }
+.gd-caja { max-width: 680px; margin: 0 auto; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+.cargando { color: #4a5f55; }
+@media (prefers-color-scheme: dark) { .cargando { color: #b4c7bc; } }
+</style>
+</head>
+<body class="gd">
+<header class="barra"><h1>Pendientes de guardia</h1></header>
+<main id="caja" class="gd-caja"><p class="cargando">Cargando…</p></main>
+<noscript><p class="gd-caja">Esta página necesita JavaScript.</p></noscript>
+<script src="/equipo.js"></script>
+<script src="/pagina.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+@m parto | Trabajo de parto | parto, trabajo de parto, contracciones, dilatación, FCF, frecuencia cardiaca fetal, meconio, prolapso de cordón, distocia de hombros, bishop
+@g gineco | Embarazo y parto
+@f msd-parto, gpc-parto-pretermino, aafp-egb-2012, mg-toxicidad, nom-004
+@c bishop
+! FCF menor de 110 o mayor de 160 por más de 10 min | Monitoreo continuo, cambiar la posición materna y avisar a Obstetricia ya.
+! Desaceleraciones tardías repetidas o variabilidad ausente | Vigilancia fetal estrecha y valorar la vía del parto con Obstetricia de inmediato.
+! Cordón visible o palpable en la vagina | Prolapso de cordón: no romper membranas. Elevar la presentación con la mano y cesárea urgente.
+! Hombro atorado tras la salida de la cabeza | Distocia de hombros: maniobra de McRoberts y presión suprapúbica. Avisar a Pediatría.
+! Líquido amniótico con meconio y FCF alterada | Reanimación neonatal lista y pediatra presente al nacer.
+? ¿Tiene contracciones regulares? | contracciones regulares
+? ¿Las contracciones vienen cada 5 min o menos? | contracciones cada 5 min o menos
+? ¿Salió líquido por la vagina? | salida de líquido transvaginal
+? ¿Vio moco con sangre o rosado? | pérdida de moco con sangre
+? ¿Mueve menos el bebé? | disminución de movimientos fetales
+? ¿Es su primer embarazo? | primer embarazo
+? ¿Tuvo cesárea o cirugía en el útero antes? | cesárea o cirugía uterina previa
+? ¿Llevó control prenatal? | control prenatal
+? ¿Tiene diabetes o presión alta en este embarazo? | diabetes o hipertensión en este embarazo
+? ¿Tiene alergia a la penicilina? | alergia a la penicilina
+? ¿Le hicieron cultivo para estreptococo del grupo B? | cultivo positivo para estreptococo del grupo B
+E Cuello dilatado 6 cm o más | dilatación cervical de 6 cm o más
+E Presentación distinta de la cefálica | presentación no cefálica
+E Cordón umbilical al tacto o visible | cordón umbilical al tacto o visible
+E Líquido amniótico teñido de meconio | líquido amniótico con meconio
+E Hombro atrapado tras la salida de la cabeza | hombro atrapado tras la salida de la cabeza
+E Fiebre materna | fiebre materna
+P Monitoreo fetal electrónico | Cardiotocografía continua en trabajo de parto activo.
+P Tacto vaginal | Dilatación, borramiento, altura de la presentación y puntaje de Bishop.
+P Biometría hemática, grupo y Rh | Antes de cualquier procedimiento y si hay sangrado.
+P Cultivo para estreptococo B | Si no hay resultado de la semana 36 a 37, tomarlo y no retrasar la profilaxis si hay factores de riesgo.
+P Ultrasonido obstétrico | Si hay duda de presentación, placenta o líquido amniótico.
+S Distocia de la fase activa | Revalorar contracciones y membranas, y oxitocina según protocolo. Cesárea si no progresa.
+S Sufrimiento fetal | Reposición de líquidos, cambio de posición y cesárea si el registro no mejora.
+S Corioamnionitis | Fiebre materna, líquido fétido y taquicardia materna. Antibiótico de amplio espectro y resolver el parto.
+D Penicilina G | Estreptococo B positivo o con factores de riesgo | 5 millones UI IV; luego 2.5-3 millones cada 4 h hasta que nazca | Preguntar alergia. Protege más si se inicia 4 h antes del nacimiento.
+D Ampicilina | Alternativa a penicilina | 2 g IV; luego 1 g cada 4 h hasta que nazca | Preguntar alergia.
+D Oxitocina | Al nacer el bebé, para prevenir hemorragia | 10 UI IM | No en bolo IV rápido. Descartar que venga otro bebé.
+D Sulfato de magnesio | Preeclampsia grave o eclampsia en el parto | 4-6 g IV en 15-20 min y luego 1-2 g/h | Vigilar reflejos, respiración y orina. Antídoto: gluconato de calcio al 10 %, 1 g (10 mL) IV lento. No dar en miastenia.
+N1 Gesta ___, partos ___, cesáreas ___, abortos ___; embarazo de ___ semanas. Inicia trabajo de parto hace ___ horas con contracciones ___, membranas ___, líquido ___. Control prenatal: ___.
+N2 Trabajo de parto de ___ semanas en fase ___ (latente / activa), con ___ (sufrimiento fetal / distocia / prolapso de cordón / sin complicación).
+N3 Monitoreo fetal continuo, tacto vaginal seriado, grupo y Rh, profilaxis de estreptococo B según resultado. Valoración por Obstetricia a las ___ y Pediatría al nacer.
+
+@m posparto | Sangrado después del parto | sangrado posparto, hemorragia posparto, HPP, atonía uterina, sangrado puerperal, puerperio, retención de placenta, desgarro, 4 T
+@g gineco | Embarazo y parto
+@f aafp-hpp-2023, oms-hpp-2025, sutura-hpp, aafp-hpp-2017, nom-004
+@a gin-hpp
+@c indice-choque
+! Sangrado de 500 mL o más, o de 300 mL con signos vitales alterados | Código hemorragia: dos vías gruesas, sangre cruzada y masaje uterino.
+! Hipotensión, FC mayor de 110 o piel pálida y fría | Choque hemorrágico: cristaloide, sangre y Obstetricia ya.
+! Útero blando y sangrado continuo | Atonía uterina: masaje uterino, vaciar la vejiga y oxitocina.
+! Tejido o placenta incompleta en la vagina | Retención de restos: exploración y extracción por Obstetricia.
+! Sangrado con desgarro visible | Revisar el canal del parto con luz y suturar con Obstetricia.
+? ¿Sangra desde el parto? | sangrado desde el parto
+? ¿Empapa una toalla cada hora? | sangrado que empapa una toalla cada hora
+? ¿Salen coágulos grandes? | expulsión de coágulos grandes
+? ¿Hubo cesárea en este parto? | cesárea en este parto
+? ¿El parto fue largo o usaron fórceps o ventosa? | trabajo de parto prolongado o uso de fórceps o ventosa
+? ¿Tiene dolor en el bajo vientre o en la vulva? | dolor en el bajo vientre o perineal
+? ¿Tiene presión alta o preeclampsia en este embarazo? | hipertensión o preeclampsia en este embarazo
+? ¿Tenía anemia en el embarazo? | anemia en el embarazo
+? ¿La placenta salió incompleta o en pedazos? | placenta incompleta
+? ¿Tiene fiebre después del parto? | fiebre después del parto
+? ¿Le dieron oxitocina o misoprostol en el parto? | uso de oxitocina o misoprostol en el parto
+E Útero blando o aumentado de tamaño | útero blando
+E Sangrado activo por la vagina | sangrado activo por la vagina
+E Desgarro o hematoma en la vulva | desgarro o hematoma vulvar
+E Restos de placenta o coágulos en la vagina | restos de placenta o coágulos en la vagina
+E Piel pálida, fría o sudorosa | piel pálida, fría o sudorosa
+E Taquicardia | taquicardia
+P Biometría hemática, grupo y Rh | Anemia y tipo sanguíneo.
+P Tipo y cruce de sangre | Tenerlo listo antes de que la hemorragia sea grave.
+P Fibrinógeno y tiempos de coagulación | Coagulopatía, sobre todo si el sangrado sigue.
+P Ultrasonido pélvico | Retención de restos o placenta.
+P Química sanguínea, creatinina, electrolitos y lactato | Función renal, potasio y perfusión.
+S Atonía uterina | Masaje uterino, vaciar la vejiga y oxitocina según protocolo.
+S Desgarro del canal del parto | Revisar con luz y suturar con Obstetricia.
+S Retención de placenta | Ultrasonido y extracción por Obstetricia.
+S Coagulopatía | Fibrinógeno y tiempos de coagulación.
+D Oxitocina | Primer fármaco | 10-40 UI en 500-1 000 mL IV, o 10 UI IM | No en bolo IV rápido: baja la presión. Dar masaje uterino.
+D Ácido tranexámico | Desde el diagnóstico, junto con la oxitocina | 1 g IV en 10 min, en las primeras 3 h; repetir a los 30 min si sigue | No dar con trombosis activa.
+D Metilergonovina | Atonía que no cede | 0.2 mg IM; repetir cada 2-4 h | No dar con hipertensión o preeclampsia. Nunca en bolo IV.
+D Carboprost | Atonía que no cede | 250 µg IM; repetir cada 15-90 min. Máximo 2 mg | No dar con asma. Da diarrea y fiebre.
+D Misoprostol | Si no hay los anteriores | 800-1 000 µg rectal o 600-800 µg sublingual, una vez | Da fiebre y escalofrío.
+N1 Gesta ___, partos ___, cesáreas ___; parto vaginal / cesárea de ___ semanas hace ___ horas. Sangrado de ___ mL, con ___ (atonía / desgarro / retención / coagulopatía). Pérdida calculada ___ mL.
+N2 Hemorragia posparto ___ (atonía / trauma / tejido / coagulopatía), con ___ (sin choque / choque hemorrágico).
+N3 Dos vías, sangre cruzada, masaje uterino, tratamiento según causa y vigilancia de signos vitales cada ___ min. Valoración por Obstetricia a las ___.
+
+@m pretermino | Contracciones o salida de líquido antes de tiempo | parto pretérmino, amenaza de parto prematuro, contracciones prematuras, ruptura prematura de membranas, RPM, líquido antes de tiempo, bolsa rota
+@g gineco | Embarazo y parto
+@f gpc-parto-pretermino, acog-rpm, perinatology-pretermino, pmc-latencia, aafp-egb-2012, nom-004
+! Contracciones con dilatación de 4 cm o más | Parto pretérmino inminente: avisar a Neonatología y a Obstetricia ya.
+! Salida de líquido con fiebre o útero doloroso | Corioamnionitis: antibiótico y resolver el parto según Obstetricia.
+! Sangrado con contracciones | Desprendimiento o placenta previa. Sin tacto vaginal hasta descartar placenta previa por ultrasonido.
+! Salida de líquido antes de la semana 34 | Ruptura prematura de membranas pretérmino: prueba de ruptura, antibiótico de latencia y valorar esteroides.
+! Sin latido fetal o FCF fuera de rango | Monitoreo y valorar cesárea con Obstetricia.
+? ¿Tiene contracciones regulares? | contracciones regulares
+? ¿Tiene embarazo de menos de 37 semanas? | embarazo de menos de 37 semanas
+? ¿Salió líquido por la vagina? | salida de líquido transvaginal
+? ¿Siente dolor o presión en la pelvis? | dolor o presión pélvica
+? ¿Tiene sangrado o manchado? | sangrado vaginal
+? ¿Tuvo un parto prematuro antes? | parto pretérmino previo
+? ¿Tiene fiebre o ardor al orinar? | fiebre o disuria
+? ¿Tiene embarazo de gemelos o más? | embarazo múltiple
+? ¿Le hicieron cerclaje o cirugía en el cuello del útero? | cerclaje o cirugía cervical previa
+? ¿Disminuyeron los movimientos del bebé? | disminución de movimientos fetales
+? ¿Fuma, bebe alcohol o usa drogas? | tabaquismo, alcohol o drogas
+? ¿Tiene alergia a la penicilina? | alergia a betalactámicos
+E Útero contraído o tenso al tacto | útero hipertónico
+E Dilatación o borramiento cervical | dilatación o borramiento cervical
+E Líquido amniótico en la vagina a la especuloscopia | salida de líquido amniótico a la especuloscopia
+E Fiebre o taquicardia materna | fiebre o taquicardia materna
+E Sangrado al espejo | sangrado a la especuloscopia
+E Presentación no cefálica | presentación no cefálica
+P Ultrasonido obstétrico | Edad gestacional, presentación, placenta y longitud cervical.
+P Prueba de ruptura de membranas | pH vaginal y prueba de helecho.
+P Biometría, química sanguínea y examen general de orina | Infección y función renal.
+P Cardiotocografía | Vigilancia fetal.
+P Cultivo de secreción vaginal | Estreptococo B y otras infecciones si hay duda.
+S Ruptura prematura de membranas | Prueba de ruptura, antibiótico de latencia según protocolo y valorar esteroides.
+S Infección intraamniótica | Hemocultivos, antibiótico de amplio espectro y resolver el parto.
+S Trabajo de parto pretérmino | Cardiotocografía, longitud cervical y valorar tocólisis con Obstetricia.
+D Betametasona | Riesgo de parto en 7 días, semanas 24 a 34 | 12 mg IM cada 24 h, 2 dosis | Sube la glucosa. No retrasar el parto si hay corioamnionitis. De la semana 34 a la 36, decidir con Obstetricia.
+D Dexametasona | Alternativa a betametasona | 6 mg IM cada 12 h, 4 dosis | Mismas precauciones.
+D Nifedipino | Frenar contracciones hasta 48 h | 20 mg VO; se puede repetir a los 30 min. Máximo 160 mg al día | No dar con presión baja o cardiopatía. Cuidado si recibe magnesio. No frenar con infección, sangrado grave o sufrimiento fetal.
+D Indometacina | Alternativa, antes de la semana 32 | 50-100 mg VO o rectal; luego 25-50 mg cada 6 h, no más de 48 h | No dar desde la semana 32: puede cerrar el conducto arterioso. No con úlcera, sangrado o daño renal.
+D Sulfato de magnesio | Proteger el cerebro fetal si el parto es inminente antes de la semana 32 | 4 g IV en 30 min y luego 1 g/h hasta que nazca, no más de 24 h | Vigilar reflejos, respiración y orina. No dar en miastenia.
+D Penicilina G | Prevenir estreptococo B si está en trabajo de parto | 5 millones UI IV; luego 2.5-3 millones cada 4 h | Preguntar alergia.
+D Antibiótico de latencia | Ruptura de membranas antes de la semana 34, sin infección ni trabajo de parto | Ampicilina 2 g IV + eritromicina 250 mg IV cada 6 h por 48 h; luego amoxicilina 250 mg + eritromicina 500 mg VO cada 8 h por 5 días | Si no hay eritromicina IV: azitromicina 1 g VO una vez. No dar amoxicilina con clavulanato: riesgo de enterocolitis en el bebé.
+N1 Gesta ___, partos ___, abortos ___; embarazo de ___ semanas. Inicia hace ___ con ___ (contracciones / salida de líquido / dolor pélvico), dilatación de ___ cm. Control prenatal: ___.
+N2 Amenaza de parto pretérmino de ___ semanas por ___ (ruptura prematura de membranas / trabajo de parto pretérmino / infección).
+N3 Vigilancia materna y fetal, laboratorio, ultrasonido, cardiotocografía. Valoración por Obstetricia y Neonatología a las ___.
+
+@m hiperemesis | Vómito en el embarazo | náusea, vómito del embarazo, hiperemesis gravídica, deshidratación en el embarazo, Wernicke, tiamina
+@g gineco | Embarazo y parto
+@f msd-hiperemesis, ficha-doxilamina, msd-wernicke, nom-004
+! Vómito con sangre o aspecto de café molido | Hemorragia digestiva alta: valorar y pedir biometría, grupo y Rh.
+! Confusión, somnolencia o movimientos oculares raros | Pensar en Wernicke: tiamina antes de dar glucosa.
+! No retiene ningún líquido por más de 24 horas o pierde más del 5 % del peso | Deshidratación: hospitalizar y vía venosa.
+! Fiebre o dolor abdominal | Descartar pielonefritis, apendicitis o pancreatitis.
+! Mareo al ponerse de pie u orina escasa | Deshidratación grave: vía venosa y revisar electrolitos.
+? ¿Vomita varias veces al día? | vómito varias veces al día
+? ¿Vomita todo lo que toma, hasta el agua? | intolerancia a los líquidos
+? ¿Perdió peso desde el inicio del embarazo? | pérdida de peso
+? ¿Orina menos o muy oscura? | oliguria u orina oscura
+? ¿Se marea al ponerse de pie? | mareo ortostático
+? ¿Tiene dolor en el abdomen? | dolor abdominal
+? ¿Tiene fiebre? | fiebre
+? ¿Es su primer embarazo? | primer embarazo
+? ¿Tuvo vómitos así en otro embarazo? | hiperemesis en embarazo previo
+? ¿Empezó un medicamento nuevo? | medicamento nuevo
+? ¿Es un embarazo de gemelos? | embarazo múltiple
+? ¿Bebe alcohol o usa drogas? | consumo de alcohol o drogas
+E Mucosas secas | mucosas secas
+E Hipotensión ortostática | hipotensión ortostática
+E Nistagmo | nistagmo
+E Ataxia o incapacidad para caminar | ataxia
+E Confusión | confusión
+E Dolor abdominal a la palpación | dolor abdominal a la palpación
+P Biometría hemática, química sanguínea y electrolitos | Potasio y bicarbonato, alteraciones por el vómito.
+P Gasometría | Si hay alcalosis o acidosis metabólica.
+P Examen general de orina | Cetonas y densidad.
+P Ultrasonido obstétrico | Vitalidad fetal y descartar embarazo múltiple o enfermedad trofoblástica.
+P TSH y T4 libre | Descartar hipertiroidismo.
+S Encefalopatía de Wernicke | Tiamina antes de glucosa y valorar con Neurología.
+S Infección urinaria o pielonefritis | Examen general de orina y urocultivo.
+S Pancreatitis o colecistitis | Lipasa y ultrasonido de hígado y vías biliares.
+S Tirotoxicosis | TSH y T4 libre.
+D Tiamina | Vómito prolongado, antes de cualquier suero con glucosa | 100 mg IV | Previene Wernicke. Si ya hay confusión, ataxia o nistagmo: 500 mg IV en 30 min cada 8 h y avisar al adscrito.
+D Doxilamina + piridoxina | Vómito leve a moderado | 10/10 mg: 2 tabletas al acostarse. Máximo 4 al día | Da sueño.
+D Piridoxina | Náusea leve | 10-25 mg VO cada 6-8 h | Primer paso si no hay la combinación.
+D Metoclopramida | Vómito que no cede | 5-10 mg IV lento o VO cada 6-8 h | Puede dar inquietud o distonía. No combinar con prometazina.
+D Ondansetrón | Vómito que no cede | 8 mg VO o IV cada 12 h | Alarga el QT: corregir potasio antes. Antes de la semana 10, decidir con Obstetricia.
+D Prometazina | Alternativa | 12.5-25 mg VO, IM o rectal cada 4-8 h | Da sueño. Evitar IV: puede dañar el tejido.
+N1 Gesta ___, embarazo de ___ semanas. Inicia hace ___ con vómito de ___ veces al día, pérdida de peso de ___ kg. Último líquido retenido: ___.
+N2 Hiperemesis gravídica con ___ (deshidratación leve / deshidratación grave / alteraciones electrolíticas / sospecha de Wernicke).
+N3 Vía venosa, control de líquidos y electrolitos, antiemético según tolerancia y valoración por Obstetricia a las ___.
+
+@m sangrado-vaginal | Sangrado vaginal sin embarazo | sangrado uterino anormal, sangrado intermenstrual, sangrado posmenopáusico, PALM-COEIN, prueba de embarazo, menstruación abundante
+@g gineco | Ginecología
+@f cdc-usmec-2024, ihs-sua, nom-004
+@a gin-sangrado
+! Sangrado que empapa una toalla cada hora | Choque o anemia grave: dos vías, sangre cruzada y valorar Ginecología ya.
+! Prueba de embarazo positiva con sangrado y dolor | Embarazo ectópico hasta demostrar lo contrario.
+! Sangrado después de la menopausia | Descartar cáncer de endometrio: derivar a Ginecología para estudio.
+! Sangrado con fiebre o dolor pélvico intenso | Pensar en infección pélvica o absceso tuboovárico.
+! Mareo, palidez o taquicardia con sangrado | Anemia aguda: biometría y tipo y Rh de inmediato.
+? ¿Sangra fuera de la regla? | sangrado fuera de la regla
+? ¿Sangra más que una regla normal? | sangrado mayor que la menstruación
+? ¿Sangra después de la relación sexual? | sangrado poscoital
+? ¿Tuvo relaciones sexuales en las últimas semanas? | relaciones sexuales recientes
+? ¿Hay posibilidad de embarazo? | posibilidad de embarazo
+? ¿Usa anticonceptivos hormonales? | uso de anticonceptivos hormonales
+? ¿Tiene migraña con aura o antecedente de trombosis? | migraña con aura o trombosis previa
+? ¿Fuma? | tabaquismo
+? ¿Tiene problemas de coagulación o toma anticoagulantes? | trastorno de la coagulación o anticoagulante
+? ¿Tuvo sangrado abundante en otras ocasiones? | sangrado abundante previo
+? ¿Tiene flujo con mal olor o fiebre? | flujo fétido o fiebre
+E Sangrado activo a la especuloscopia | sangrado activo a la especuloscopia
+E Sangrado al contacto del cuello del útero | sangrado al contacto cervical
+E Dolor al mover el cuello del útero | dolor a la movilización cervical
+E Masa o dolor en los anexos | masa o dolor anexial
+E Lesión visible en el cuello del útero | lesión cervical visible
+E Palidez de tegumentos | palidez de tegumentos
+P Prueba de embarazo en orina o sangre | Siempre, antes de cualquier otro estudio.
+P Biometría hemática y ferritina | Anemia por sangrado.
+P Ultrasonido transvaginal | Endometrio, miomas y ovarios.
+P Tipo y Rh | Si el sangrado es abundante.
+P Tiempos de coagulación | Si hay sangrado abundante o antecedente de coagulopatía.
+S Embarazo ectópico o aborto | Beta-hCG cuantitativa y ultrasonido.
+S Causa hormonal o estructural (PALM-COEIN) | Ultrasonido, TSH y prolactina según hallazgos.
+S Cáncer de endometrio o de cuello uterino | Biopsia o estudio por Ginecología.
+S Coagulopatía o efecto de anticoagulante | Tiempos de coagulación y valorar hemostasia.
+D Ácido tranexámico | Sangrado abundante | 1 300 mg VO cada 8 h, hasta 5 días | No dar con trombosis previa ni junto con anticonceptivo combinado. Bajar la dosis con daño renal.
+D Anticonceptivo combinado (35 µg de etinilestradiol) | Sangrado agudo, estable y sin embarazo | 1 tableta VO cada 8 h por 7 días; luego 1 al día | No dar con migraña con aura, trombosis, tabaquismo desde los 35 años, hipertensión, cáncer de mama o daño hepático.
+D Medroxiprogesterona | Si no puede usar estrógenos | 20 mg VO cada 8 h por 7 días | No dar con cáncer de mama. Descartar embarazo antes.
+D Cristaloide y sangre | Presión baja o taquicardia | Dos vías gruesas, cristaloide en bolos y cruce de sangre | Avisar a Ginecología: puede necesitar legrado o taponamiento.
+N1 Sangrado vaginal fuera de ciclo de ___ días de duración, ___ (abundante / escaso), inicio hace ___. Prueba de embarazo: ___. Anticonceptivo: ___.
+N2 Sangrado uterino anormal de causa ___ (estructural / no estructural), con ___ (sin anemia / con anemia).
+N3 Prueba de embarazo, biometría, ultrasonido transvaginal y valoración por Ginecología a las ___. Control de sangrado según causa.
+
+@m pelvico | Dolor pélvico o flujo | dolor pélvico, flujo vaginal, EPI, enfermedad pélvica inflamatoria, torsión ovárica, ectópico, absceso tuboovárico, violencia sexual, NOM-046
+@g gineco | Ginecología
+@f msd-epi, msd-ectopico, aafp-ectopico-2014, cdc-its-aafp, cdc-its-tabla, cdc-violencia-sexual, ficha-ketorolaco, nom-004
+! Fiebre con dolor pélvico o flujo purulento | Enfermedad pélvica inflamatoria o absceso tuboovárico: tratamiento sin esperar el cultivo.
+! Dolor súbito e intenso con náusea o vómito | Torsión ovárica: ultrasonido con Doppler y Ginecología ya, sin retrasar.
+! Prueba de embarazo positiva con dolor y sangrado | Embarazo ectópico hasta demostrar lo contrario.
+! Dolor pélvico con signos de peritonitis | Abdomen agudo: cirugía y Ginecología urgente.
+! Sospecha de violencia sexual | Atención sin juzgar, profilaxis y registro según NOM-046. Solo como alarma: el protocolo completo se revisa con el hospital.
+? ¿Le duele de un solo lado de la pelvis? | dolor pélvico unilateral
+? ¿Tiene fiebre? | fiebre
+? ¿Tiene flujo con mal olor o purulento? | flujo fétido o purulento
+? ¿Le duele al tener relaciones? | dispareunia
+? ¿Sangra entre reglas? | sangrado intermenstrual
+? ¿Se le retrasó la menstruación? | retraso menstrual
+? ¿Tiene náusea o vómito? | náusea o vómito
+? ¿Tiene cambio reciente de pareja o varias parejas? | cambio reciente de pareja o varias parejas
+? ¿Usa DIU? | uso de DIU
+? ¿Le arde al orinar? | disuria
+? ¿Tuvo infección pélvica o cirugía pélvica antes? | infección o cirugía pélvica previa
+? ¿Tuvo una relación sexual sin consentimiento? | agresión sexual reciente
+E Dolor al mover el cuello del útero | dolor a la movilización cervical
+E Dolor a la palpación del útero o de los anexos | dolor a la palpación uterina o anexial
+E Masa anexial palpable | masa anexial palpable
+E Flujo purulento a la especuloscopia | flujo purulento a la especuloscopia
+E Fiebre o taquicardia | fiebre o taquicardia
+E Lesiones o sangrado genital | lesiones o sangrado genital
+P Prueba de embarazo | Siempre, para descartar ectópico.
+P Biometría hemática y proteína C reactiva | Infección.
+P Ultrasonido transvaginal con Doppler | Torsión ovárica, absceso y ectópico.
+P PCR de clamidia y gonococo | Infección de transmisión sexual.
+P Examen general de orina | Descartar infección urinaria.
+S Enfermedad pélvica inflamatoria | Tratamiento empírico con ceftriaxona, doxiciclina y metronidazol, sin esperar el cultivo.
+S Torsión ovárica | Ultrasonido con Doppler y cirugía sin retrasar.
+S Embarazo ectópico | Beta-hCG cuantitativa y ultrasonido.
+S Violencia sexual | Atención, profilaxis y registro según NOM-046.
+D Ceftriaxona + doxiciclina + metronidazol | Enfermedad pélvica inflamatoria que se va a casa | Ceftriaxona 500 mg IM una vez + doxiciclina 100 mg VO cada 12 h + metronidazol 500 mg VO cada 12 h, 14 días | Doxiciclina no se da en embarazo. Revalorar en 72 h. Hospitalizar con absceso, embarazo, vómito o cuadro grave.
+D Ketorolaco | Dolor, sin embarazo | 30 mg IV cada 6 h. Máximo 120 mg al día y 5 días | Prueba de embarazo antes. 15 mg (máximo 60 mg al día) con 65 años o más, menos de 50 kg o daño renal. No dar con úlcera o sangrado.
+D Profilaxis tras violencia sexual | Agresión sexual | Ceftriaxona 500 mg IM una vez + doxiciclina 100 mg cada 12 h y metronidazol 500 mg cada 12 h, 7 días | Profilaxis para VIH antes de 72 h. Revisar vacuna de hepatitis B. No exige denuncia previa.
+D Levonorgestrel | Anticoncepción de emergencia | 1.5 mg VO, una dosis, en los primeros 5 días | Sirve más mientras más pronto. NOM-046: ofrecerla hasta 120 h.
+N1 Mujer de ___ años con dolor pélvico de ___ horas o días, de lado ___, con ___ (fiebre / flujo / náusea / sangrado). Última menstruación: ___. Prueba de embarazo: ___.
+N2 Dolor pélvico por ___ (enfermedad pélvica inflamatoria / torsión ovárica / embarazo ectópico / absceso tuboovárico / otra).
+N3 Prueba de embarazo, laboratorio, ultrasonido con Doppler, tratamiento según sospecha y valoración por Ginecología a las ___.

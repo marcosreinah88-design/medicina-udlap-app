@@ -96,20 +96,22 @@ font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     const b=document.createElement("button");b.type="button";b.className="cc-fab";
     b.setAttribute("aria-label","Casos clínicos tipo examen: ponme a prueba");
     b.innerHTML=ICON+"<span>Casos clínicos</span>"+(me.dataset.n?"<small>"+esc(me.dataset.n)+"</small>":"");
-    b.onclick=open;document.body.appendChild(b);
+    b.onclick=()=>open();document.body.appendChild(b);
+    /* «Repaso de hoy» de la portada pide abrir directo los casos que fallaste de esta guía */
+    try{const w=sessionStorage.getItem("carrera-casos-abrir");if(w===G+":fallados"){sessionStorage.removeItem("carrera-casos-abrir");setTimeout(()=>open("fallados"),350)}}catch(e){}
     // si la guía tiene el botón de Anki, este va encima
     const place=()=>{const ak=document.querySelector(".ak-fab");const r=ak&&ak.getBoundingClientRect();b.style.bottom=r&&r.width?(innerHeight-r.top+10)+"px":"16px"};
     place();[300,1200,3000].forEach(t=>setTimeout(place,t));addEventListener("resize",place);
   }
 
   /* ===== ventana ===== */
-  function open(){
+  function open(mode){
     if(ov)return;last=document.activeElement;
     ov=document.createElement("div");ov.className="cc-ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Casos clínicos");
     ov.innerHTML='<div class="cc"'+(dark()?" data-dark":"")+'><div class="cc-pad"><p class="cc-note">Cargando casos…</p></div></div>';
     ov.addEventListener("click",e=>{if(e.target===ov)close()});
     document.body.appendChild(ov);document.documentElement.style.overflow="hidden";
-    load().then(home).catch(()=>{box().innerHTML=head("Casos clínicos","")+'<div class="cc-pad"><p class="cc-note">No se pudieron cargar los casos. Revisa tu conexión y vuelve a intentarlo.</p></div>';wire()});
+    load().then(()=>{home();if(mode==="fallados"){const f=box().querySelector('[data-ccgo="fallados"]');if(f&&!f.disabled)f.click()}}).catch(()=>{box().innerHTML=head("Casos clínicos","")+'<div class="cc-pad"><p class="cc-note">No se pudieron cargar los casos. Revisa tu conexión y vuelve a intentarlo.</p></div>';wire()});
   }
   function close(){if(!ov)return;clearInterval(timer);ov.remove();ov=null;document.documentElement.style.overflow="";if(last&&last.focus)last.focus()}
   document.addEventListener("keydown",e=>{if(!ov)return;if(e.key==="Escape"){e.preventDefault();close()}
@@ -200,7 +202,7 @@ font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     const porTema=new Map();cur.list.forEach(k=>{const x=porTema.get(k.c.t)||[0,0];x[1]++;if(k.pick===0)x[0]++;porTema.set(k.c.t,x)});
     box().innerHTML=head("Resultado",esc(cur.title)+(cur.mode==="simulacro"?" · "+clock():""))+
       '<div class="cc-pad"><div class="cc-res"><div class="cc-big" style="color:'+(cal>=7.5?"var(--cc-ok)":"var(--cc-bad)")+'">'+cal.toFixed(1)+'</div>'+
-      '<div><p><b>'+ok+' de '+n+'</b> correctos ('+pct+' %).</p><p class="cc-note">'+(cal>=7.5?"Aprobado con la mínima UDLAP (7.5).":"Por debajo de 7.5, la mínima aprobatoria UDLAP: repasa los temas que fallaste.")+'</p></div></div>'+
+      '<div><p><b>'+ok+' de '+n+'</b> correctos ('+pct+' %).</p><p class="cc-note">'+(cal>=7.5?"Aprobado con la mínima (7.5).":"Por debajo de 7.5, la mínima aprobatoria: repasa los temas que fallaste.")+'</p></div></div>'+
       (porTema.size>1?'<p class="cc-h3">Por tema</p><div class="cc-temas">'+[...porTema].map(([t,x])=>'<span class="cc-chip">'+esc(t)+'<i>'+x[0]+'/'+x[1]+'</i></span>').join("")+'</div>':'')+
       '<div class="cc-acts">'+(bad.length?'<button type="button" class="cc-btn p" data-again>Repetir los que fallé <small>'+bad.length+'</small></button>':'')+
       '<button type="button" class="cc-btn" data-home>Volver a los temas</button></div>'+

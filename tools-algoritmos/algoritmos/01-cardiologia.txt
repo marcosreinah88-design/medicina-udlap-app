@@ -1,0 +1,318 @@
+@e cardiologia | Cardiología
+
+@a car-dolor | Dolor torácico agudo
+@f aha-sca-2025, gpc-iam, esc-sca-2023
+@g s3/fisiologia-clinica/index.html | cardiopatia isquemica e insuficiencia cardiaca › infarto agudo de miocardio
+@g s3/fisiologia-clinica/index.html | cardiopatia isquemica e insuficiencia cardiaca › angina de pecho
+@x ENARM | GPC IMSS-672: puerta-aguja de hasta 30 min y angioplastia en 120 min o menos desde el diagnóstico.
+@x MIR | ESC 2023: si la angioplastia no cabe en 120 min, fibrinólisis en menos de 10 min desde el diagnóstico.
+@x USMLE | ACC/AHA 2025: primer contacto a dispositivo en 90 min o menos; hasta 120 min si hay traslado.
+D ecg | ECG de 12 derivaciones | ¿Qué muestra el ECG?
+W El ECG decide todo lo que sigue. Se toma e interpreta antes de esperar cualquier laboratorio.
+K ECG en 10 min o menos. ST: 1 mm o más en 2 derivaciones contiguas; en V2-V3, 2.5 mm (hombre menor de 40), 2 mm (hombre de 40 o más) o 1.5 mm (mujer).
+> st | ST elevado persistente | tiempo
+> sin | Sin elevación del ST | inest
+D tiempo | ¿Angioplastia a tiempo? | ¿Se logra la angioplastia primaria dentro del plazo?
+W La angioplastia primaria gana a la fibrinólisis solo si llega pronto.
+K 120 min o menos desde el diagnóstico hasta el paso de la guía.
+> si | Sí, en 120 min o menos | icp
+> no | No, tardaría más de 120 min | lisis
+A icp | Angioplastia primaria | ¿Qué tratamiento de reperfusión corresponde?
+- Fibrinólisis y luego angioplastia inmediata | Combinarlas de rutina aumenta el sangrado sin mejorar el resultado.
+- Heparina y esperar la segunda troponina | Con ST elevado no se espera la troponina: cada minuto se pierde músculo.
+W Abre la arteria y trata la placa con menos sangrado cerebral que la fibrinólisis.
+K Síntomas de 12 h o menos y paso de guía en 120 min o menos.
+A lisis | Fibrinólisis si no hay contraindicación | ¿Qué haces mientras se organiza el traslado?
+- Trasladar sin reperfundir | El retraso cuesta más miocardio que el riesgo de la fibrinólisis.
+- Dar solo aspirina, heparina y nitratos | Alivian, pero no abren una arteria ocluida.
+W Si la sala está lejos, el fármaco reperfunde antes que el cateterismo.
+K Síntomas de 12 h o menos. GPC: puerta-aguja de hasta 30 min; ESC: menos de 10 min desde el diagnóstico. Tenecteplasa en bolo según el peso; media dosis desde los 75 años.
+> reperf
+D reperf | ECG a los 60-90 min | ¿Funcionó la fibrinólisis?
+W Se compara la elevación del ST con la del inicio, junto con el dolor.
+K Éxito: el ST baja 50 % o más a los 60-90 min.
+> si | El ST bajó 50 % o más | angio
+> no | El ST bajó menos de 50 % | rescate
+A angio | Angiografía entre 2 y 24 h | ¿Cuál es el siguiente paso?
+- Alta con prueba de esfuerzo en un mes | La lesión sigue ahí y puede volver a ocluirse.
+- Repetir la dosis del fibrinolítico | Ya reperfundió: solo sumaría sangrado.
+W Se trata la lesión residual cuando ya pasó el momento de mayor sangrado.
+K De 2 a 24 h después de una fibrinólisis eficaz.
+A rescate | Angioplastia de rescate inmediata | ¿Cuál es el siguiente paso?
+- Esperar 24 h para la angiografía | La arteria sigue cerrada: no se puede esperar.
+- Segunda dosis de fibrinolítico | Reabre menos que la angioplastia y sangra más.
+W Si no hubo reperfusión, hay que abrir la arteria de forma mecánica.
+K ST que baja menos de 50 % a los 60-90 min, o choque o arritmia grave en cualquier momento.
+D inest | ¿Muy alto riesgo? | ¿Hay algún dato de muy alto riesgo?
+W Choque, dolor que no cede, insuficiencia cardiaca aguda o arritmia ventricular hablan de isquemia en curso.
+K Basta un dato para llevarlo a sala de inmediato.
+> si | Sí, al menos uno | inmediata
+> no | No, está estable | tropo
+A inmediata | Angiografía inmediata, menos de 2 h | ¿Cuándo va a la sala de hemodinamia?
+- En las primeras 24 h | Ese plazo es para el estable de alto riesgo.
+- Solo si la segunda troponina sube | Las troponinas no cambian la urgencia de un paciente inestable.
+W Se trata casi como un infarto con ST elevado, aunque el ECG no lo muestre.
+K Menos de 2 h.
+D tropo | Troponina seriada | ¿Qué hacen las troponinas?
+W Una sola troponina temprana puede ser normal: importa el cambio entre dos tomas.
+K Alta sensibilidad: repetir a la 1-2 h. Convencional: a las 3-6 h.
+> alta | Elevada y con cambio | temprana
+> normal | Normales, ECG sin cambios | alta
+A temprana | Hospitalizar y angiografía en menos de 24 h | ¿Qué conducta sigue?
+- Fibrinólisis | Sin elevación del ST la fibrinólisis hace daño.
+- Alta con aspirina y cita | Es un infarto sin elevación del ST: tiene riesgo de reinfarto y muerte.
+W La estrategia invasiva temprana reduce nuevos eventos en el paciente de alto riesgo.
+K Troponina positiva, cambios dinámicos del ST o GRACE mayor de 140: menos de 24 h.
+A alta | Estimar el riesgo y buscar otra causa | ¿Qué conducta sigue?
+- Angiografía urgente | Con ECG y troponinas normales el riesgo es bajo.
+- Doble antiagregación por 12 meses | No hay infarto demostrado que la justifique.
+W Con dos troponinas y ECG normales, el infarto es muy poco probable; HEART ayuda a decidir el alta.
+K HEART de 0 a 3 puntos: riesgo bajo.
+R 1 | Infarto con sala disponible | Hombre de 58 años, fumador. Dolor opresivo retroesternal desde hace 90 minutos, con sudoración fría.
+. ecg st | ST elevado 3 mm de V2 a V4.
+. tiempo si | El hospital tiene sala de hemodinamia activa; paso de guía estimado: 55 min.
+R 2 | Infarto lejos de la sala, buena respuesta | Mujer de 64 años con diabetes. Dolor en el pecho de 2 horas en un hospital rural.
+. ecg st | ST elevado 2 mm en DII, DIII y aVF.
+. tiempo no | El centro con angioplastia queda a 3 horas. No hay contraindicaciones para fibrinólisis.
+. reperf si | A los 70 min no tiene dolor y el ST bajó de 2 mm a 0.5 mm.
+R 3 | Infarto lejos de la sala, sin respuesta | Hombre de 51 años. Dolor intenso desde hace 3 horas en una clínica comunitaria.
+. ecg st | ST elevado 4 mm de V1 a V4.
+. tiempo no | El traslado tomaría 160 min.
+. reperf no | A los 80 min sigue con dolor y el ST bajó de 4 mm a 3 mm.
+R 4 | Isquemia con inestabilidad | Hombre de 70 años con hipertensión. Dolor en el pecho desde hace 4 horas que no cede.
+. ecg sin | Descenso del ST de 2 mm de V3 a V6.
+. inest si | TA 84/50 mmHg, piel fría y estertores en ambas bases.
+R 5 | Infarto sin ST elevado, estable | Mujer de 67 años con dislipidemia. Dolor opresivo de 30 minutos que ya cedió.
+. ecg sin | Onda T invertida en V4-V6.
+. inest no | TA 134/80 mmHg, FC 82/min, sin dolor ni congestión.
+. tropo alta | Troponina de alta sensibilidad: 48 ng/L al llegar y 190 ng/L a la hora.
+R 6 | Dolor de bajo riesgo | Hombre de 34 años sin antecedentes. Punzada en el pecho al mover el brazo desde ayer.
+. ecg sin | Ritmo sinusal, sin alteraciones.
+. inest no | Signos vitales normales; el dolor se reproduce al palpar.
+. tropo normal | Troponinas normales al llegar y a las 2 horas.
+
+@a car-taqui | Taquicardia con pulso
+@f aha-taqui-2025, aha-acls-2025, esc-fa-2024
+@g s4/apps/simulacion-iv.html | › taquicardia con pulso (>150)
+@g s4/apps/simulacion-iv.html | › energia de cardioversion sincronizada
+@x ENARM | AHA 2025: fibrilación auricular y aleteo desde 200 J; los bancos viejos dicen 120-200 J y 50-100 J.
+@x MIR | ESC 2024: la fibrilación auricular de más de 24 h no se cardiovierte sin anticoagular 3 semanas o descartar trombo por eco.
+@x USMLE | Primero se pregunta si es inestable, después si el QRS es ancho, después si es regular.
+D inest | ¿Inestable? | ¿La taquicardia lo tiene inestable?
+W La inestabilidad manda sobre el nombre de la arritmia: si la hay, electricidad.
+K FC de 150/min o más con hipotensión, alteración mental, choque, dolor isquémico o insuficiencia cardiaca aguda.
+> si | Sí, inestable | ritmo
+> no | No, estable | qrs
+D ritmo | ¿Qué ritmo es? | ¿Qué ves en el monitor?
+W El tipo de ritmo decide la energía y si el choque se puede sincronizar.
+K QRS ancho: 0.12 s o más.
+> reg | Regular y con QRS uniforme | j100
+> fa | Irregular con QRS estrecho | j200
+> poli | QRS ancho que cambia de forma | desf
+A j100 | Cardioversión sincronizada, 100 J | ¿Qué descarga das?
+- Desfibrilación sin sincronizar | Sin sincronía el choque puede caer en la onda T y causar fibrilación ventricular.
+- Amiodarona en 10 min y revalorar | En el inestable el fármaco retrasa el tratamiento.
+W Sincronizar evita descargar sobre la onda T. Se seda si da tiempo.
+K 100 J para taquicardia de QRS estrecho regular y taquicardia ventricular monomórfica con pulso.
+A j200 | Cardioversión sincronizada, 200 J | ¿Qué descarga das?
+- Cardioversión con 50 J | Energía baja: falla más y obliga a repetir.
+- Adenosina 6 mg | No termina la fibrilación auricular y no se usa en ritmos irregulares.
+W La fibrilación auricular necesita más energía porque compromete toda la aurícula.
+K 200 J de inicio en fibrilación y aleteo auriculares (AHA 2025).
+A desf | Desfibrilar sin sincronizar | ¿Qué descarga das?
+- Cardioversión sincronizada, 100 J | El equipo no logra sincronizar un QRS que cambia y no descarga.
+- Procainamida | Alarga el QT y puede empeorar las torsades.
+W Una taquicardia ventricular polimórfica se maneja como fibrilación ventricular.
+K Energía alta de desfibrilación. Si el QT es largo, además sulfato de magnesio.
+D qrs | Ancho del QRS | ¿Cómo es el QRS?
+W Un QRS estrecho nace arriba del haz de His; uno ancho se trata como ventricular hasta demostrar lo contrario.
+K Corte: 0.12 s (3 cuadros pequeños).
+> est | Menor de 0.12 s | reg
+> anc | 0.12 s o más | amio
+D reg | ¿Es regular? | ¿Cómo es la distancia entre los QRS?
+W La adenosina solo sirve si el nodo AV forma parte del circuito: ritmos regulares.
+K Se comparan varios intervalos R-R seguidos.
+> si | Regular | vagal
+> no | Irregular | freq
+A vagal | Maniobras vagales y adenosina | ¿Con qué empiezas?
+- Cardioversión eléctrica | Está estable: primero lo menos invasivo.
+- Digoxina oral | Tarda horas y no corta la reentrada.
+W Ambas frenan el nodo AV y cortan la reentrada.
+K Adenosina 6 mg IV rápido; si no cede, 12 mg.
+A freq | Controlar la frecuencia y valorar anticoagulación | ¿Con qué empiezas?
+- Adenosina 6 mg y luego 12 mg | Solo hace pausas: no revierte una fibrilación auricular.
+- Cardiovertir hoy, aunque lleve 4 días | Con más de 24 h sin anticoagular hay riesgo de embolia.
+W Betabloqueador o diltiazem frenan la respuesta ventricular; el riesgo de embolia se decide aparte.
+K Diltiazem o verapamilo no se dan si la FEVI es de 40 % o menos.
+A amio | Antiarrítmico IV y consulta a experto | ¿Con qué empiezas?
+- Verapamilo IV | En una taquicardia ventricular puede causar colapso.
+- Observar sin tratar | Puede degenerar en fibrilación ventricular.
+W El QRS ancho estable permite usar fármaco, con el desfibrilador al lado.
+K Amiodarona 150 mg en 10 min, o procainamida 20-50 mg/min (máximo 17 mg/kg; no si hay QT largo o insuficiencia cardiaca).
+R 1 | Taquicardia ventricular monomórfica inestable | Hombre de 66 años con infarto previo. Palpitaciones y mareo desde hace 20 minutos. FC 190/min.
+. inest si | TA 76/40 mmHg, confuso, con pulso débil.
+. ritmo reg | QRS de 0.16 s, todos iguales y a distancia constante.
+R 2 | Fibrilación auricular inestable | Mujer de 72 años con disnea súbita. FC 170/min.
+. inest si | Edema pulmonar agudo y TA 82/50 mmHg.
+. ritmo fa | Sin ondas P, R-R variable y QRS de 0.08 s.
+R 3 | Taquicardia ventricular polimórfica | Mujer de 45 años que toma haloperidol y claritromicina. Casi se desmaya. FC 220/min.
+. inest si | Responde poco; TA 70/30 mmHg, con pulso carotídeo.
+. ritmo poli | QRS ancho cuyo eje gira alrededor de la línea de base.
+R 4 | Taquicardia supraventricular estable | Mujer de 28 años con palpitaciones de inicio brusco. FC 185/min.
+. inest no | TA 118/74 mmHg, alerta, sin dolor.
+. qrs est | QRS de 0.08 s.
+. reg si | Los intervalos R-R son idénticos.
+R 5 | Fibrilación auricular estable | Hombre de 69 años con hipertensión. Palpitaciones desde hace 4 días. FC 152/min.
+. inest no | TA 132/80 mmHg, sin disnea ni dolor.
+. qrs est | QRS de 0.09 s.
+. reg no | Los intervalos R-R cambian de un latido a otro.
+R 6 | Taquicardia de QRS ancho estable | Hombre de 60 años con cicatriz de infarto. Palpitaciones desde hace 1 hora. FC 165/min.
+. inest no | TA 124/76 mmHg, consciente y sin dolor.
+. qrs anc | QRS de 0.15 s, regular y uniforme.
+
+@a car-tep | Sospecha de embolia pulmonar
+@f aha-tep-2026, evtoday-tep-2026, esc-tep-2019, pmc-tep-2020, mdcalc-wells, ficha-alteplasa
+@g s7/cardiologia/index.html | tromboembolia pulmonar (tep) › probabilidad clinica: wells, ginebra, perc y years
+@g s7/cardiologia/index.html | tromboembolia pulmonar (tep) › dimero d e imagen
+@g s7/cardiologia/index.html | tromboembolia pulmonar (tep) › categorias aha/acc y tratamiento
+@x ENARM | Se pregunta por Wells, dímero D y angiotomografía, en ese orden.
+@x MIR | ESC 2019: trombólisis sistémica de rutina solo en alto riesgo (hipotensión, choque o paro).
+@x USMLE | AHA/ACC 2026 cambia a categorías A-E. En la E, trombólisis, catéter y trombectomía tienen el mismo peso (2a).
+D hemo | ¿Estado hemodinámico? | ¿Cómo está la hemodinamia?
+W La hipotensión por embolia mata en horas: cambia el orden del estudio y del tratamiento.
+K Alto riesgo: PAS menor de 90 mmHg o caída de 40 mmHg o más por más de 15 min, choque o paro.
+> mal | Hipotensión o choque | reperf
+> bien | Estable | wells
+A reperf | Heparina y reperfusión | Un ecocardiograma muestra el ventrículo derecho dilatado. ¿Qué sigue?
+- Anticoagulante oral y vigilar | No resuelve la obstrucción que causa el choque.
+- Bolo de 2 L de cristaloide | Distiende más el ventrículo derecho y baja el gasto.
+W Hay que quitar la obstrucción: fármaco, catéter o cirugía según el centro.
+K Alteplasa 100 mg IV en 2 h si no hay contraindicación.
+D wells | Escala de Wells | ¿Qué probabilidad tiene?
+W La probabilidad clínica decide si un dímero D normal basta para descartar.
+K Dos niveles: más de 4 puntos, embolia probable; 4 o menos, improbable.
+> alta | Más de 4: probable | angio
+> baja | 4 o menos: improbable | dimero
+A angio | Anticoagular y pedir angiotomografía | ¿Qué sigue?
+- Dímero D | Con probabilidad alta, un resultado normal no descarta.
+- Angiotomografía y anticoagular solo si sale positiva | Con sospecha alta y bajo riesgo de sangrado no se espera la imagen.
+W Con probabilidad alta se va directo a la imagen y se trata mientras llega.
+K Si la imagen no se puede hacer (alergia grave al contraste): gammagrafía V/Q.
+> grav
+D grav | Gravedad con imagen positiva | La imagen confirma la embolia. ¿Qué gravedad tiene?
+W La gravedad decide el lugar de atención, no si se anticoagula: se anticoagula siempre.
+K Riesgo bajo: PESI simplificado de 0 con ventrículo derecho y troponina normales. Si algo de eso falla, ya no es bajo.
+> baja | Riesgo bajo, corazón sin daño | doac
+> alta | Riesgo elevado, sin choque | hosp
+A doac | Anticoagulante oral directo, ambulatorio | ¿Qué tratamiento das?
+- Trombólisis sistémica | En riesgo bajo solo aporta sangrado.
+- Filtro de vena cava | Se reserva para quien no puede anticoagularse.
+W Los anticoagulantes directos sangran menos que la warfarina y no necesitan INR.
+K Al menos 3 meses; si la causa fue transitoria (cirugía), ahí se suspende.
+A hosp | Hospitalizar con heparina de bajo peso | ¿Qué tratamiento das?
+- Trombólisis de rutina | Sin hipotensión el sangrado supera al beneficio; se guarda para el deterioro.
+- Alta con anticoagulante oral | Con ventrículo derecho dilatado y troponina alta puede descompensarse.
+W Se vigila de cerca y se reperfunde solo si se deteriora.
+K AHA/ACC 2026: heparina de bajo peso antes que la no fraccionada en las categorías C a E1.
+D dimero | Dímero D | ¿Qué resultado tiene?
+W Con probabilidad baja, un dímero normal descarta sin irradiar.
+K 500 ng/mL; en mayores de 50 años, edad × 10. YEARS sin criterios: 1000 ng/mL.
+> neg | Debajo del corte | fuera
+> pos | Encima del corte | angio2
+A fuera | Descartar embolia y buscar otra causa | ¿Qué sigue?
+- Angiotomografía de todos modos | Irradia sin cambiar la conducta.
+- Anticoagular por 3 meses | No hay embolia que tratar.
+W Probabilidad improbable con dímero normal deja un riesgo muy bajo a 3 meses.
+K El corte ajustado por edad evita estudios en personas mayores.
+A angio2 | Angiotomografía pulmonar | ¿Qué sigue?
+- Confirmar embolia y dar 3 meses de tratamiento | El dímero D es sensible pero poco específico.
+- Repetir el dímero D en 24 h | No aclara nada: ya está elevado.
+W Un dímero alto no confirma: obliga a ver las arterias.
+K En embarazo, función renal muy baja o alergia al contraste: gammagrafía V/Q.
+R 1 | Embolia con choque | Mujer de 55 años, 8 días después de una cirugía de cadera. Síncope y disnea súbita.
+. hemo mal | TA 74/42 mmHg desde hace 25 min, FC 128/min, yugulares ingurgitadas.
+R 2 | Embolia de riesgo bajo | Hombre de 42 años con dolor pleurítico 5 días después de un viaje largo. Tuvo trombosis venosa hace 2 años.
+. hemo bien | TA 126/78 mmHg, SpO2 95 %.
+. wells alta | Wells de 7.5: signos de trombosis, antecedente y diagnóstico más probable.
+. grav baja | PESI simplificado de 0; ventrículo derecho y troponina normales.
+R 3 | Embolia con ventrículo derecho dilatado | Mujer de 68 años con cáncer de mama en tratamiento. Disnea desde ayer.
+. hemo bien | TA 112/70 mmHg, FC 114/min.
+. wells alta | Wells de 5.5: cáncer, taquicardia y embolia como primera opción.
+. grav alta | PESI simplificado de 2, ventrículo derecho dilatado y troponina elevada.
+R 4 | Embolia descartada con dímero D | Hombre de 72 años con dolor en el costado derecho al toser desde hace 3 días.
+. hemo bien | TA 134/82 mmHg, FC 84/min.
+. wells baja | Wells de 0.
+. dimero neg | Dímero D de 640 ng/mL. A los 72 años el corte ajustado es 720.
+R 5 | Dímero D elevado | Mujer de 36 años que toma anticonceptivos orales. Disnea leve desde ayer.
+. hemo bien | TA 118/72 mmHg, FC 108/min.
+. wells baja | Wells de 1.5 por la taquicardia.
+. dimero pos | Dímero D de 1 850 ng/mL.
+
+@a car-crisis | Presión arterial muy alta
+@f pronam-has, aha-has-2025, aafp-ha-aguda-2026, msd-emergencia-ha, esc-aorta-2024, aafp-preeclampsia-2016
+@g s7/cardiologia/index.html | urgencia y emergencia hipertensiva › emergencia hipertensiva
+@g s7/cardiologia/index.html | urgencia y emergencia hipertensiva › hipertension severa (antes «urgencia hipertensiva»)
+@g s7/cardiologia/index.html | urgencia y emergencia hipertensiva › situaciones especiales
+@x ENARM | PRONAM 2025: 180/110 mmHg o más. Conserva los nombres «urgencia» (sin daño) y «emergencia» (con daño).
+@x MIR | La diferencia no es la cifra: es el daño agudo de un órgano.
+@x USMLE | AHA/ACC 2025 retira «crisis» y «urgencia»: sin daño agudo es «hipertensión grave» y se trata por vía oral.
+D dano | ¿Daño agudo de órgano? | La presión se confirmó en dos tomas. ¿Hay daño agudo de algún órgano?
+W El daño agudo es lo que define una emergencia, no el número.
+K Sistólica de 180 o más, o diastólica de 110 o más (PRONAM 2025); más de 180/120 en las guías de EUA.
+> no | No, está asintomático | oral
+> si | Sí | organo
+A oral | Tratamiento oral y cita pronto | ¿Qué haces?
+- Nifedipino de acción corta sublingual | Causa caídas bruscas con riesgo de infarto e ictus.
+- Labetalol IV y terapia intensiva | Bajar rápido a un asintomático hace más daño que esperar.
+W Casi siempre es falta de apego: se reinicia o ajusta el tratamiento.
+K Descenso gradual en 24-48 h; amlodipino 5-10 mg es una opción (PRONAM).
+D organo | ¿Qué órgano está dañado? | ¿Qué órgano sufre?
+W La meta y el fármaco cambian según el órgano.
+K Regla general: bajar 20-25 % en la primera hora. Las excepciones son las que se preguntan.
+> enc | Cerebro difuso: confusión y papiledema | nica
+> ao | Aorta: dolor desgarrante | bb
+> isq | Infarto cerebral | permi
+> eap | Pulmón: edema agudo | nitro
+> emb | Embarazo o puerperio | obs
+A nica | Nicardipino o labetalol IV, bajar 20-25 % | ¿Cuál es la conducta?
+- Llevar a 120/80 mmHg en 30 min | El cerebro autorregulado a presiones altas se queda sin flujo.
+- Captopril oral y observación | El daño agudo necesita un fármaco IV que se pueda ajustar.
+W Se baja lo suficiente para frenar el edema sin causar isquemia.
+K 20-25 % de la presión media en la primera hora.
+A bb | Betabloqueador IV y luego vasodilatador | ¿Cuál es la conducta?
+- Nitroprusiato solo | Sin betabloqueador da taquicardia refleja y extiende el desgarro.
+- Bajar 25 % en 24 h | En la aorta se busca una meta más baja y más rápida.
+W Primero se baja la frecuencia, porque cada latido empuja el desgarro.
+K FC de 60/min o menos y PAS menor de 120 mmHg.
+A permi | No bajarla, salvo límites | No es candidato a trombólisis ni trombectomía y la TA es de 196/108. ¿Cuál es la conducta?
+- Bajar a menos de 140/90 mmHg | Reduce el flujo de la zona de penumbra y agranda el infarto.
+- Bajar 25 % en la primera hora | Esa regla no se aplica al infarto cerebral.
+W La presión alta mantiene viva la penumbra por colaterales.
+K Tratar si pasa de 220/120 mmHg (bajar 15 % en 24 h) o si habrá trombólisis (menos de 185/110).
+A nitro | Nitroglicerina IV y diurético de asa | ¿Cuál es la conducta?
+- Labetalol IV | Deprime la contractilidad en plena falla aguda.
+- Solución salina IV | Agrega volumen a un pulmón ya inundado.
+W Baja la precarga y la poscarga, y con eso vacía el pulmón.
+K Meta inicial: PAS menor de 140 mmHg.
+A obs | Labetalol, hidralazina o nifedipino, más magnesio | ¿Cuál es la conducta?
+- Enalaprilato IV | Los inhibidores de la ECA dañan el riñón fetal.
+- Esperar a confirmar la proteinuria | Con cifras graves o convulsión se trata de inmediato.
+W Se previenen a la vez la hemorragia cerebral y la eclampsia.
+K 160/110 mmHg o más: tratar en 30-60 min. Sulfato de magnesio 4-6 g IV y luego 1-2 g/h.
+R 1 | Hipertensión grave sin daño | Hombre de 52 años que dejó su tratamiento hace un mes. TA 192/114 mmHg en dos tomas.
+. dano no | Sin síntomas; exploración, creatinina y ECG sin cambios.
+R 2 | Encefalopatía hipertensiva | Mujer de 47 años con cefalea y vómito. TA 224/130 mmHg.
+. dano si | Está somnolienta, sin déficit focal.
+. organo enc | Fondo de ojo con papiledema; tomografía sin hemorragia.
+R 3 | Disección aórtica | Hombre de 63 años con dolor súbito en el pecho que baja a la espalda. TA 206/112 mmHg.
+. dano si | Pulso radial izquierdo ausente.
+. organo ao | Mediastino ensanchado; la angiotomografía muestra un colgajo.
+R 4 | Infarto cerebral | Mujer de 74 años con debilidad derecha y afasia desde hace 20 horas. TA 196/108 mmHg.
+. dano si | Déficit neurológico establecido.
+. organo isq | Tomografía con infarto de la arteria cerebral media, sin hemorragia.
+R 5 | Edema agudo pulmonar | Hombre de 69 años con disnea súbita que lo despertó. TA 210/118 mmHg.
+. dano si | SpO2 84 %, estertores hasta los vértices.
+. organo eap | Radiografía con edema en alas de mariposa.
+R 6 | Preeclampsia grave | Mujer de 29 años con 33 semanas de gestación. TA 176/114 mmHg.
+. dano si | Cefalea intensa y fosfenos.
+. organo emb | Proteinuria y plaquetas de 92 000/µL.

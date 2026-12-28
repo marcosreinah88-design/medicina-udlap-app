@@ -7,7 +7,7 @@ R=[
  # avisos: "repasa hoy" 5, 3 y 2 días antes de cada examen (además de los de 7 días y 1 día que ya había)
  ('add1("ex1:"+e.id+":"+e.date,at(n1,20),"Mañana es tu examen de "+e.name,"Duerme bien. Repaso general hoy y a descansar.");}',
   'add1("ex1:"+e.id+":"+e.date,at(n1,20),"Mañana es tu examen de "+e.name,"Duerme bien. Repaso general hoy y a descansar.");\n'
-  '      for(const k of [5,3,2]){const mt=window.Estudio&&Estudio.examMat?Estudio.examMat(e):"";add1("rep"+k+":"+e.id+":"+e.date,at(ymd(add(parse(e.date),-k)),19),"Repasa hoy: "+e.name+" en "+k+" días","Haz tus tarjetas pendientes"+(mt?" de "+mt:"")+" y un examen de práctica de 10 preguntas en Estudio.","estudio")}}'),
+  '      for(const k of [5,3,2]){const mt=window.Estudio&&Estudio.examMat?Estudio.examMat(e):"";add1("rep"+k+":"+e.id+":"+e.date,at(ymd(add(parse(e.date),-k)),19),"Repasa hoy: "+e.name+" en "+k+" días","Abre tu Repaso de hoy: tarjetas"+(mt?" de "+mt:"")+", preguntas que fallaste y casos pendientes.","repaso")}}'),
 ]
 for f in sys.argv[1:]:
     s=open(f,encoding='utf-8').read()

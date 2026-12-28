@@ -1,0 +1,78 @@
+# id | artículo PMC | figura (parte del nombre del archivo) | recorte en px del original (izq,arriba,der,abajo) o - | cambios hechos
+fa | PMC6612210 | Fig1 | - | -
+flutter | PMC13560461 | i01 | - | -
+iam-inferior | PMC13008288 | f1 | - | -
+iam-anterior | PMC6443514 | i10 | - | -
+pericarditis | PMC9015075 | i01 | - | -
+wpw | PMC12921641 | i03 | - | -
+tsv | PMC7398740 | i01 | - | -
+bav3 | PMC11973396 | i03 | - | -
+hiperk | PMC12664752 | i01 | - | se borró el rótulo que nombraba el hallazgo
+torsades | PMC12529867 | i01 | 0,388,750,582 | recorte: solo el trazo de ECG
+qt-largo | PMC11639401 | i01 | - | -
+brugada | PMC9123839 | i01 | - | -
+wellens | PMC6555497 | i01 | - | -
+tv | PMC12402358 | gr1 | - | -
+tep-ecg | PMC13830035 | i01 | - | -
+bri | PMC13864154 | i01 | - | -
+hipok | PMC13035373 | i01 | 40,40,710,408 | recorte: se quitó el margen blanco
+neumotorax | PMC7943398 | i01 | - | -
+consolidacion | PMC6635142 | g003 | - | -
+neumoperitoneo | PMC11026102 | i01 | 0,0,750,800 | recorte: tórax y abdomen superior
+miliar | PMC13082566 | i01 | - | -
+volvulo | PMC9506677 | i02 | - | -
+epidural | PMC12646688 | i03 | - | -
+subdural | PMC11330638 | i01 | 0,0,350,372 | recorte: solo el panel A
+hsa | PMC13766403 | i01 | - | -
+diseccion | PMC12967702 | i01 | 0,0,390,424 | recorte: solo el panel A
+doble-burbuja | PMC12620353 | g001 | - | -
+nec | PMC11032729 | i01 | - | -
+sarcoidosis | PMC12515526 | i01 | - | -
+oclusion | PMC10848178 | i01 | - | -
+derrame | PMC11656034 | i01 | - | -
+edema-pulmonar | PMC12893235 | i01 | - | -
+apendicitis | PMC12228005 | i02 | - | -
+cadera | PMC11436256 | i01 | - | -
+acm | PMC12047675 | i01 | - | -
+acalasia | PMC8880886 | i01 | - | -
+epiglotitis | PMC12640370 | i01 | - | -
+cisticercosis | PMC11374755 | i01 | - | -
+tep-tc | PMC12976449 | i02 | - | -
+psoriasis | PMC12696756 | i02 | 0,0,402,332 | recorte: solo las rodillas
+melanoma | PMC12530668 | i01 | - | -
+melanoma-acral | PMC10257812 | i01 | - | -
+eritema-migrans | PMC11389969 | i02 | - | -
+eritema-multiforme | PMC8795857 | i01 | - | -
+zoster | PMC12005955 | i01 | - | -
+sifilis | PMC10627907 | g001 | 237,0,708,233 | recorte: solo palmas y plantas
+acantosis | PMC11128944 | i02 | - | -
+eritema-nodoso | PMC8723782 | i02 | - | -
+penfigoide | PMC6017127 | i01 | - | -
+vitiligo | PMC13499501 | i01 | - | -
+escabiosis | PMC5820012 | i03 | - | -
+dermatomiositis | PMC9001808 | i01 | - | -
+tina | PMC10302839 | g001 | 12,296,388,548 | recorte: solo el panel C
+net | PMC11787793 | i04 | - | -
+pitiriasis-rosada | PMC5893202 | g002 | 10,10,645,436 | recorte: se quitó el marco
+pioderma | PMC8649613 | i01 | - | -
+vasculitis-iga | PMC9968465 | i01 | - | -
+liquen | PMC9968211 | i01 | - | -
+kaposi | PMC7905740 | i03 | - | -
+carcinoma-basocelular | PMC5408973 | i02 | 230,20,640,520 | recorte: solo la nariz
+hodgkin | PMC12752721 | i10 | - | -
+celiaca | PMC10403150 | i01 | - | -
+tiroides-papilar | PMC12351659 | i02 | - | -
+semilunas | PMC7811886 | i01 | - | -
+promielocitica | PMC9175789 | g002 | - | -
+malaria | PMC11755201 | i01 | - | -
+drepanocitos | PMC12263166 | i02 | - | -
+esquistocitos | PMC9113771 | i01 | - | -
+amiloide | PMC13843207 | i03 | 0,800,1600,1606 | recorte: solo el panel C
+anillo-de-sello | PMC9668755 | i02 | - | -
+rouleaux | PMC6867356 | i01 | - | -
+granuloma-caseoso | PMC12341445 | i07 | - | -
+hipersegmentados | PMC13030109 | i01 | - | -
+sombras-de-gumprecht | PMC13088208 | i01 | - | -
+nodulos-diabeticos | PMC8800391 | i02 | 376,0,750,336 | recorte: solo el glomérulo de la derecha
+mola | PMC12133212 | i03 | - | -
+urato | PMC12276393 | fig1 | 388,4,764,242 | recorte: solo el panel B

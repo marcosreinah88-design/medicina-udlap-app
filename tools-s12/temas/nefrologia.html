@@ -1,0 +1,421 @@
+<!-- Tema visual de nefrologia: lo arma tools-s12/temas/armar_neuro_nefro.py (no editar aquí; fuente: temas/fuentes/nefrologia.js). -->
+<link rel="stylesheet" href="../../fonts/gd3a0505237.css">
+<style>
+:root{--c:#0f7c86;--cd-lila:#4f7f86;--cd-info:#2f6db0;--cd-warn:#9a6200;
+  --bg:#f1f6f6;--paper:#fff;--sunk:#e3eeee;--ink:#14262a;--muted:#516b70;--line:#d2e1e2;
+  --hy:#e0621c;--hy-soft:#fdeee4;--cl:#1e6a4e;--cl-soft:#e3f1ea;--ok:#1f7a45;--bad:#b3261e;
+  --c-soft:color-mix(in srgb,var(--c) 9%,var(--paper));--c-ink:color-mix(in srgb,var(--c) 80%,#000);
+  --f-d:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;--f-b:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;--f-m:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --cd-p0:#0f7c86;--cd-p1:#b3392f;--cd-p2:#2f6db0;--cd-p3:#9a6200;
+  --cd-sh:0 1px 2px rgba(20,30,50,.06),0 6px 18px -10px rgba(20,30,50,.2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c:#5fd0da;--bg:#0d1617;--paper:#142123;--sunk:#1c2d30;--ink:#eceef6;--muted:#a9b0c0;--line:#2a4043;--cd-lila:#a5d3d8;--cd-info:#8ab8ef;--cd-warn:#ebc066;--hy:#ff9a66;--hy-soft:#3a2117;--cl:#62c79d;--cl-soft:#16302a;--ok:#6bd39a;--bad:#f2988f;--cd-p0:#5fd0da;--cd-p1:#f29a90;--cd-p2:#8ab8ef;--cd-p3:#ebc066;--cd-sh:0 1px 0 rgba(255,255,255,.03);--c-soft:color-mix(in srgb,var(--c) 16%,var(--paper));--c-ink:#b4ecf0}}
+:root[data-theme="dark"]{--c:#5fd0da;--bg:#0d1617;--paper:#142123;--sunk:#1c2d30;--ink:#eceef6;--muted:#a9b0c0;--line:#2a4043;--cd-lila:#a5d3d8;--cd-info:#8ab8ef;--cd-warn:#ebc066;--hy:#ff9a66;--hy-soft:#3a2117;--cl:#62c79d;--cl-soft:#16302a;--ok:#6bd39a;--bad:#f2988f;--cd-p0:#5fd0da;--cd-p1:#f29a90;--cd-p2:#8ab8ef;--cd-p3:#ebc066;--cd-sh:0 1px 0 rgba(255,255,255,.03);--c-soft:color-mix(in srgb,var(--c) 16%,var(--paper));--c-ink:#b4ecf0}
+body{background:var(--bg);font-size:17px;line-height:1.55}
+h1,h2,h3,h4{font-family:var(--f-d)}
+/* ---- portada clara ---- */
+header.hero{background:var(--bg);color:var(--ink);padding-top:calc(30px + env(safe-area-inset-top,0px));padding-bottom:10px;overflow:visible}
+header.hero::before,header.hero::after{display:none!important}
+header.hero .hgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 40px;align-items:center}
+header.hero .kick{font:600 12px/1.2 var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);opacity:1;margin:0 0 12px}
+header.hero h1{font:800 clamp(32px,5.2vw,52px)/1.02 var(--f-d);letter-spacing:-.025em;color:var(--ink)}
+header.hero h1 em{font-style:normal;color:var(--c)}
+header.hero .lede{color:var(--muted);opacity:1;font-size:18px;max-width:52ch;margin-top:14px}
+.sbox4{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:18px}
+.sbox4 div{border-left:1px solid var(--line)}
+.sbox4 small{font:600 11px var(--f-m);letter-spacing:.08em;color:var(--muted);opacity:1}
+.sbox4 b{font:800 clamp(22px,3.2vw,30px)/1.1 var(--f-d);font-variant-numeric:tabular-nums;color:var(--ink)}
+.hact{margin-top:16px}
+.hact button{border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:15px;padding:9px 16px}
+.hact button:hover{background:var(--paper);border-color:var(--c)}
+.hact button.pri,.hact button.pri:hover{background:var(--c);border-color:var(--c);color:#fff}
+:root[data-theme="dark"] .hact button.pri{color:#06201f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hact button.pri{color:#06201f}}
+header.hero .nota{background:var(--paper);border:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.45;border-radius:10px}
+header.hero .nota b{color:var(--ink)}
+.avance{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;max-width:none}
+.avance svg{width:62px;height:62px}
+.avance .trk{stroke:var(--sunk)}
+.avance .val{stroke:var(--c)}
+.avance .rt b{font:800 26px/1 var(--f-d);color:var(--ink)}
+.avance .rt small{color:var(--muted);opacity:1;font-size:13.5px}
+.avance .nx{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink)}
+.avance .nx small{color:var(--c-ink);opacity:1;font:600 11px var(--f-m);letter-spacing:.08em}
+.avance .nx b{font:700 17px/1.25 var(--f-d);color:var(--ink)}
+.avance .ex{margin-top:6px;color:var(--muted);opacity:1;font-size:13px}
+/* ---- barra de pestañas como la de Gastro ---- */
+nav.tabs{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
+nav.tabs .in{align-items:center;padding:8px 0;gap:2px}
+nav.tabs .brand{font-family:var(--f-d);font-size:18px;margin-right:auto}
+nav.tabs .brand i{width:22px;height:22px;border-radius:50% 50% 50% 14%;background:conic-gradient(from 200deg,var(--cd-p0),var(--cd-p2),var(--cd-p0));transform:rotate(-20deg)}
+nav.tabs button{padding:7px 14px;border-radius:999px;border-bottom:0;font-size:15px}
+nav.tabs button:hover{background:var(--sunk);color:var(--ink)}
+nav.tabs button[aria-selected="true"]{background:var(--c);color:#fff}
+:root[data-theme="dark"] nav.tabs button[aria-selected="true"]{color:#06201f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.tabs button[aria-selected="true"]{color:#06201f}}
+/* ---- temario lateral, mapa y herramientas ---- */
+.toc p,.toc .tparc{font-family:var(--f-m)}
+.toc .tparc{color:var(--muted)!important;border-top:1px solid var(--line);padding-top:10px;display:flex;align-items:center;gap:8px}
+.toc .tparc::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--cd-pc,var(--c));flex:none}
+.toc .tparc:first-child{border-top:0;padding-top:0}
+.toc a:hover,.toc a.on{background:var(--c-soft)}
+.mapa .mh h2{font:800 clamp(21px,3vw,26px) var(--f-d);letter-spacing:-.01em}
+.mapa h2::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.4em;border-radius:50% 50% 50% 14%;background:conic-gradient(from 200deg,var(--cd-p0),var(--cd-p2),var(--cd-p0));vertical-align:-.02em}
+.mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mparc{margin:20px 0 2px!important;font:700 12.5px var(--f-m)!important;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)!important;gap:10px}
+.mparc:first-child{margin-top:0!important}
+.mparc::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--cd-pc,var(--c));align-self:center;flex:none}
+.mparc small{text-transform:none;letter-spacing:0}
+.mc{grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;padding:10px 12px;border-radius:12px;background:var(--paper)}
+.mc:hover{transform:none;box-shadow:var(--cd-sh)}
+.mc .n{border-radius:10px;font:700 14px var(--f-m)}
+.mc b{font:700 16.5px/1.25 var(--f-d)}
+.mc small{font:500 12px var(--f-m)}
+.mc .ck{width:22px;height:22px}
+.mc.ok .ck{background:var(--ok);border-color:var(--ok)}
+.tools{border-radius:12px;box-shadow:none}
+.tg-btn{background:var(--paper);font-size:14px}
+.tools .pg i b{background:var(--c)}
+.readbar{background:var(--c)}
+/* ---- bloques (parciales) con ícono, como los de Gastro ---- */
+.parc{--pt:var(--cd-p0);overflow:visible;border:1px solid color-mix(in srgb,var(--pt) 30%,var(--line));border-radius:14px;padding:14px 16px;
+  background:color-mix(in srgb,var(--pt) 10%,var(--paper));box-shadow:none;margin:34px 0 16px;gap:2px 14px}
+.parc[data-p="1"]{--pt:var(--cd-p1)}.parc[data-p="2"]{--pt:var(--cd-p2)}.parc[data-p="3"]{--pt:var(--cd-p3)}.parc[data-p="4"]{--pt:var(--cd-p4)}
+.parc::before,.parc::after{display:none}
+.parc .pn{width:46px;height:46px;border-radius:12px;background:var(--pt);box-shadow:none;font:800 18px/1 var(--f-d);grid-row:span 3}
+.parc .pn svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.parc .pn svg .f{fill:#fff;stroke:none}
+:root[data-theme="dark"] .parc .pn svg{stroke:#06201f}:root[data-theme="dark"] .parc .pn svg .f{fill:#06201f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .parc .pn svg{stroke:#06201f}:root:not([data-theme="light"]) .parc .pn svg .f{fill:#06201f}}
+.parc .pk{font:600 11.5px var(--f-m);letter-spacing:.08em;color:color-mix(in srgb,var(--pt) 75%,var(--ink))}
+.parc h2{font:800 clamp(21px,3vw,27px)/1.1 var(--f-d);letter-spacing:-.01em;color:var(--ink)}
+.parc .pd{font-size:15px}
+.parc .pc{font:500 12.5px var(--f-m)}
+.parc .pl-t{background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:999px;font-weight:600}
+.parc .pl-t:hover{border-color:var(--pt)}
+.pver button[aria-pressed="true"]{background:var(--c);color:#fff}
+/* ---- temas ---- */
+.tema{border-radius:16px;background:var(--paper);box-shadow:none;--tint:color-mix(in srgb,var(--tc,var(--c)) 9%,var(--paper))}
+.tema::before{display:none}
+.tema .thead{background:var(--tint);border-bottom:1px solid color-mix(in srgb,var(--tc,var(--c)) 24%,var(--line));padding:18px 22px 16px}
+.thead .bn{width:auto;height:auto;min-width:1.1em;background:none!important;box-shadow:none;border-radius:0;color:var(--tc,var(--c));font:800 clamp(44px,6vw,64px)/.85 var(--f-d);letter-spacing:-.04em;font-variant-numeric:tabular-nums;padding-top:4px;place-items:start}
+.tema.ok .thead .bn{color:var(--ok)}
+.tema .num{font:600 11.5px var(--f-m);letter-spacing:.08em;color:color-mix(in srgb,var(--tc,var(--c)) 75%,var(--ink))}
+.tema h2{font:800 clamp(23px,3.4vw,30px)/1.12 var(--f-d);letter-spacing:-.015em}
+.tema .intro{font-size:16.5px}
+.schips a{border-radius:999px;font-weight:600;color:var(--ink);border-color:var(--line);background:var(--paper)}
+.schips a:hover{background:var(--tc,var(--c));border-color:var(--tc,var(--c));color:#fff}
+details.sub>summary .sn{background:var(--tc,var(--c));border-radius:7px;font:700 12.5px var(--f-m)}
+details.sub>summary h3{font:700 18.5px/1.25 var(--f-d)}
+details.sub>summary:hover h3{color:color-mix(in srgb,var(--tc,var(--c)) 75%,var(--ink))}
+.flow{background:var(--bg)}
+.fig{background:var(--paper)}
+@media (max-width:900px){header.hero .hgrid{grid-template-columns:minmax(0,1fr)}.cd-side{max-width:560px}}
+@media (max-width:640px){.mgrid{grid-template-columns:minmax(0,1fr)}.parc{padding:14px}.parc .pn{width:40px;height:40px}.parc .pn svg{width:24px;height:24px}
+  header.hero{padding-top:calc(20px + env(safe-area-inset-top,0px))}header.hero .lede{font-size:16.5px}header.hero .nota{font-size:13px}body{font-size:16px}}
+@media (max-width:560px){.sbox4{grid-template-columns:repeat(2,minmax(0,1fr))}.sbox4 div:nth-child(3){border-left:0;padding-left:0}.sbox4 div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* ============ tarjeta «Pruébalo» ============ */
+.cdw{--cd-a:var(--c);margin:20px 0 8px;border:1.5px solid color-mix(in srgb,var(--cd-lila) 38%,var(--line));border-radius:18px;background:linear-gradient(165deg,color-mix(in srgb,var(--cd-lila) 9%,var(--paper)),var(--paper) 60%);overflow:hidden;position:relative;font-size:.94rem;line-height:1.5;color:var(--ink);box-shadow:0 14px 30px -26px var(--cd-a)}
+.cdw *{box-sizing:border-box}
+.cdw .cd-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:10px 16px;background:linear-gradient(90deg,color-mix(in srgb,var(--cd-a) 15%,var(--paper)),color-mix(in srgb,var(--cd-lila) 10%,var(--paper)));border-bottom:1px dashed color-mix(in srgb,var(--cd-lila) 35%,var(--line))}
+.cdw .cd-bd{font:700 .72rem var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,var(--cd-a),color-mix(in srgb,var(--cd-lila) 70%,var(--cd-a)));border-radius:999px;padding:3px 11px}
+.cdw .cd-t{font:700 1rem var(--f-d);color:color-mix(in srgb,var(--cd-a) 70%,var(--ink))}
+.cdw .cd-b{padding:14px 16px 6px}
+.cdw .cd-in{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.cdw .cd-ft{margin:8px 16px 12px;font-size:.76rem;color:var(--muted)}
+.cd-dg{color:var(--hy);font-weight:800;cursor:help;margin-left:1px;font-size:.8em}
+.cdw b{color:inherit}
+.cd-two{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px 20px;align-items:start}
+.cd-two>*{min-width:0}
+@media (max-width:640px){.cd-two{grid-template-columns:minmax(0,1fr)}}
+.cd-fld{display:block;margin:0 0 12px}
+.cd-fld>label,.cd-lb{display:block;font:600 .8rem var(--f-b);color:var(--muted);margin:0 0 4px}
+.cd-rngw{position:relative}
+.cd-rngw>label{display:inline}
+.cd-rngw output.cd-out{float:right;font:700 1.05rem var(--f-d);color:color-mix(in srgb,var(--cd-a) 75%,var(--ink))}
+.cd-rngw::after{content:"";display:block;clear:both}
+input.cd-rng{display:block;width:100%;height:30px;margin:2px 0 0;background:transparent;accent-color:var(--cd-a);cursor:pointer;-webkit-appearance:none;appearance:none}
+input.cd-rng::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--cd-a) var(--p,0%),color-mix(in srgb,var(--cd-lila) 22%,var(--sunk)) var(--p,0%))}
+input.cd-rng::-moz-range-track{height:8px;border-radius:9px;background:color-mix(in srgb,var(--cd-lila) 22%,var(--sunk))}
+input.cd-rng::-moz-range-progress{height:8px;border-radius:9px;background:var(--cd-a)}
+input.cd-rng::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50% 50% 50% 18%;border:3px solid #fff;background:var(--cd-a);box-shadow:0 3px 10px -2px rgba(0,0,0,.45);transform:rotate(-45deg)}
+input.cd-rng::-moz-range-thumb{width:20px;height:20px;border-radius:50% 50% 50% 18%;border:3px solid #fff;background:var(--cd-a);box-shadow:0 3px 10px -2px rgba(0,0,0,.45);transform:rotate(-45deg)}
+.cdw input[type=number],.cdw input[type=date],.cdw select{width:100%;min-height:42px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;padding:6px 10px}
+.cdw input[type=number]:focus,.cdw input[type=date]:focus,.cdw select:focus{border-color:var(--cd-a)}
+.cdw input:invalid{border-color:var(--bad)}
+.cd-row{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0 0 10px}
+.cd-row>.cd-fld{flex:1 1 130px;margin:0}
+.cd-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.cd-chip{border:1.5px solid color-mix(in srgb,var(--cd-a) 32%,var(--line));background:var(--paper);color:color-mix(in srgb,var(--cd-a) 75%,var(--ink));border-radius:999px;padding:5px 12px;min-height:34px;font:600 .8rem var(--f-b);cursor:pointer;transition:background .18s,color .18s,transform .18s,border-color .18s}
+.cd-chip:hover{border-color:var(--cd-a);transform:translateY(-1px)}
+.cd-chip[aria-pressed="true"]{background:var(--cd-a);border-color:var(--cd-a);color:#fff}
+.cd-chip.ghost{border-style:dashed}
+.cd-btn{border:0;border-radius:12px;background:linear-gradient(135deg,var(--cd-a),color-mix(in srgb,var(--cd-lila) 60%,var(--cd-a)));color:#fff;font:700 .9rem var(--f-b);padding:10px 16px;min-height:42px;cursor:pointer;transition:transform .15s,filter .15s}
+.cd-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.cd-btn.alt{background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
+/* interruptores con casilla nativa */
+.cd-sw{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;font-size:.9rem;transition:border-color .2s,background .2s}
+.cd-sw:hover{border-color:color-mix(in srgb,var(--cd-a) 50%,var(--line))}
+.cd-sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.cd-tr{flex:none;width:40px;height:23px;border-radius:99px;background:color-mix(in srgb,var(--muted) 38%,var(--sunk));position:relative;transition:background .2s}
+.cd-tr::after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+.cd-sw input:checked~.cd-tr{background:var(--cd-a)}
+.cd-sw input:checked~.cd-tr::after{transform:translateX(17px)}
+.cd-sw input:focus-visible~.cd-tr{outline:2px solid var(--hy);outline-offset:2px}
+.cd-sw:has(input:checked){border-color:color-mix(in srgb,var(--cd-a) 60%,var(--line));background:color-mix(in srgb,var(--cd-a) 8%,var(--paper))}
+.cd-sw .cd-lt{flex:1;min-width:0;line-height:1.3}
+.cd-sw .cd-st{flex:none;font:700 .78rem var(--f-m);color:var(--muted)}
+.cd-sw.bad:has(input:checked){border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--paper))}
+.cd-sw.bad input:checked~.cd-tr{background:var(--bad)}
+.cd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:0 0 12px}
+.cd-grid.one{grid-template-columns:minmax(0,1fr)}
+.cd-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cd-grid.wide{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+@media (max-width:560px){.cd-grid.two{grid-template-columns:minmax(0,1fr)}}
+.cd-seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:var(--sunk);margin:0 0 12px}
+.cd-seg button{border:0;background:transparent;border-radius:10px;padding:7px 14px;min-height:38px;font:700 .84rem var(--f-b);color:var(--muted);cursor:pointer}
+.cd-seg button[aria-pressed="true"]{background:var(--paper);color:color-mix(in srgb,var(--cd-a) 80%,var(--ink));box-shadow:0 2px 8px -3px rgba(0,0,0,.35)}
+/* resultado */
+.cd-res{--st:var(--cd-info);border:1.5px solid var(--st);border-radius:14px;padding:12px 14px;margin:2px 0 12px;background:color-mix(in srgb,var(--st) 9%,var(--paper));transition:border-color .3s,background .3s}
+.cd-res[data-s="ok"]{--st:var(--ok)}.cd-res[data-s="warn"]{--st:var(--cd-warn)}.cd-res[data-s="bad"]{--st:var(--bad)}
+.cd-res .rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:700 1.12rem/1.25 var(--f-d);color:color-mix(in srgb,var(--st) 78%,var(--ink));margin:0 0 4px}
+.cd-res .rh .big{font:800 1.9rem/1 var(--f-d)}
+.cd-res p{margin:4px 0}
+.cd-res ul{margin:4px 0 2px;padding-left:1.15em}
+.cd-res li{margin:3px 0}
+.cd-res li::marker{color:var(--st)}
+.cd-res .sm{font-size:.84rem;color:var(--muted)}
+.cd-res.pop{animation:cdPop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes cdPop{0%{transform:scale(.97)}60%{transform:scale(1.015)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.cd-res.pop,.cdw *{animation:none!important;transition:none!important}}
+.cd-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font:700 .76rem var(--f-b);background:color-mix(in srgb,var(--st,var(--cd-info)) 15%,var(--paper));color:color-mix(in srgb,var(--st,var(--cd-info)) 80%,var(--ink));border:1px solid color-mix(in srgb,var(--st,var(--cd-info)) 40%,var(--line))}
+.cd-pill.ok{--st:var(--ok)}.cd-pill.warn{--st:var(--cd-warn)}.cd-pill.bad{--st:var(--bad)}
+.cd-box{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 10px;background:var(--paper)}
+.cd-box h5{margin:0 0 3px;font:700 .72rem var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--cd-a) 70%,var(--ink))}
+.cd-box ul{margin:2px 0;padding-left:1.1em}.cd-box li{margin:2px 0}
+.cd-box p{margin:2px 0}
+/* meter / barra */
+.cd-meter{position:relative;height:12px;border-radius:9px;background:color-mix(in srgb,var(--cd-lila) 18%,var(--sunk));overflow:hidden}
+.cd-meter>i{display:block;height:100%;width:0;border-radius:9px;background:var(--ok);transition:width .45s cubic-bezier(.2,.8,.2,1),background .3s}
+.cd-meter>i.warn{background:var(--cd-warn)}.cd-meter>i.bad{background:var(--bad)}
+.cd-meter>u{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink);opacity:.75;text-decoration:none}
+.cd-scale{display:flex;justify-content:space-between;font:600 .68rem var(--f-m);color:var(--muted);margin:3px 0 0}
+/* ---- portada: monitor de cabecera con el trazo de ECG y una «derivación» por parcial ---- */
+.cd-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cd-mon{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 12px 8px;box-shadow:var(--cd-sh);color:var(--ink)}
+.cd-mon .mtop{display:flex;justify-content:space-between;align-items:baseline;font:600 10.5px var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cd-mon svg{display:block;width:100%;height:auto;margin:4px 0 2px}
+.cd-mon .grid{stroke:color-mix(in srgb,var(--c) 11%,var(--paper));stroke-width:1}
+.cd-mon .tr{fill:none;stroke:#f26b21;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.cd-mon .cur{fill:var(--paper)}
+.cd-leads{display:grid;gap:2px;margin:6px 0 0;padding:0;list-style:none}
+.cd-leads li{margin:0;padding:0}
+.cd-leads .nm{display:block}
+.cd-leads button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:6px 8px;border-radius:9px;cursor:pointer;font:500 13px var(--f-b);color:var(--ink)}
+.cd-leads button:hover,.cd-leads button:focus-visible{background:var(--sunk)}
+.cd-leads button:focus-visible{outline:2px solid var(--c)}
+.cd-leads .ld{font:700 11px var(--f-m);letter-spacing:.06em;color:var(--lc);text-transform:uppercase}
+.cd-leads .bar{display:block;height:6px;border-radius:9px;background:var(--sunk);overflow:hidden;margin:4px 0 0}
+.cd-leads .bar i{display:block;height:100%;width:0;background:var(--lc);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.cd-leads .ct{font:600 11px var(--f-m);color:var(--muted);white-space:nowrap}
+.cd-mon figcaption{font:600 10px var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding:6px 0 0}
+@media (prefers-reduced-motion:reduce){.cd-leads .bar i{transition:none}}
+/* figura de ECG de los bloqueos */
+.cd-ecg{border-radius:14px;background:#fffaf6;border:1px solid var(--line);padding:6px 4px;margin:0 0 12px;overflow:hidden}
+.cd-ecg svg{display:block;width:100%;height:auto}
+.cd-ecg .g1{stroke:#f6d7c6;stroke-width:.6}.cd-ecg .g5{stroke:#efbda4;stroke-width:1}
+.cd-ecg .tr{fill:none;stroke:#3b2a22;stroke-width:1.8;stroke-linejoin:round}
+.cd-ecg .pm{font:700 9px var(--f-m);fill:var(--cd-a)}
+.cd-ecg .pw{fill:var(--cd-a);opacity:.85}
+:root[data-theme="dark"] .cd-ecg{background:#241c19}:root[data-theme="dark"] .cd-ecg .tr{stroke:#f3e6dc}
+:root[data-theme="dark"] .cd-ecg .g1{stroke:#3a2c26}:root[data-theme="dark"] .cd-ecg .g5{stroke:#4a3830}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cd-ecg{background:#241c19}:root:not([data-theme="light"]) .cd-ecg .tr{stroke:#f3e6dc}
+ :root:not([data-theme="light"]) .cd-ecg .g1{stroke:#3a2c26}:root:not([data-theme="light"]) .cd-ecg .g5{stroke:#4a3830}}
+@media print{.cdw,.cd-mon{display:none}}
+.cd-mon.nef text{font:600 8.5px var(--f-m);letter-spacing:.08em;fill:var(--muted)}.cd-mon.nef .med{fill:color-mix(in srgb,#c2611f 9%,var(--paper))}
+.cd-mon.nef .tb0{fill:none;stroke:var(--c);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}.cd-mon.nef .tb{fill:none;stroke:color-mix(in srgb,var(--c) 22%,var(--paper));stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.cd-mon.nef .gl{fill:var(--paper);stroke:var(--c);stroke-width:4}.cd-mon.nef .cap{fill:none;stroke:var(--cd-p1);stroke-width:3;stroke-linecap:round}.cd-mon.nef .gota{fill:#f2b32c;stroke:var(--paper);stroke-width:1.5}
+</style>
+<script>
+(function(){
+"use strict";
+if(window.__cdw)return;window.__cdw=1;
+var RM=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
+var N=0;function uid(p){return(p||"ob")+"-"+(++N)}
+function el(t,a,k){var e=document.createElement(t);
+ if(a)for(var n in a){var v=a[n];if(v==null||v===false)continue;
+  if(n==="class")e.className=v;else if(n==="html")e.innerHTML=v;else if(n==="text")e.textContent=v;
+  else if(n==="value")e.value=v;else if(n==="checked")e.checked=!!v;
+  else if(n.slice(0,2)==="on")e.addEventListener(n.slice(2),v);else e.setAttribute(n,v===true?"":v)}
+ if(k)(Array.isArray(k)?k:[k]).forEach(function(c){if(c==null)return;e.appendChild(typeof c==="string"?document.createTextNode(c):c)});
+ return e}
+function $$(r,s){return[].slice.call(r.querySelectorAll(s))}
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+function md(s){return s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}
+function fmt(n,d){return(+n).toLocaleString("es-MX",{maximumFractionDigits:d==null?1:d})}
+var DG='<sup class="cd-dg" title="&#8224; Dato agregado para completar la guía (no venía en tus apuntes)">&#8224;</sup>';
+function dg(s){return s.replace(/†/g,DG)}
+function H(s){return dg(md(s))}
+function list(a){return"<ul>"+a.map(function(x){return"<li>"+H(x)+"</li>"}).join("")+"</ul>"}
+function tween(o,to,ms,fn){if(o.raf)cancelAnimationFrame(o.raf);var from=o.v;
+ if(RM.matches||from===to||!ms){o.v=to;fn(to);return}
+ var t0=performance.now();(function st(t){var k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);o.v=from+(to-from)*e;fn(o.v);o.raf=k<1?requestAnimationFrame(st):0})(t0)}
+function pop(e){if(RM.matches)return;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")}
+function mkRes(){return el("div",{class:"cd-res",role:"status","aria-live":"polite","aria-atomic":"true"})}
+function setRes(r,s,html){var ch=r.dataset.s!==s;r.dataset.s=s;r.innerHTML=html;if(ch)pop(r)}
+function rng(o){var id=uid("rg"),out=el("output",{class:"cd-out","for":id}),inp=el("input",{type:"range",id:id,min:o.min,max:o.max,step:o.step||1,value:o.value,class:"cd-rng"});
+ function upd(){var v=+inp.value,t=o.fmt?o.fmt(v):String(v);out.textContent=t;inp.setAttribute("aria-valuetext",t);inp.style.setProperty("--p",((v-o.min)/(o.max-o.min)*100)+"%");if(o.on)o.on(v)}
+ inp.addEventListener("input",upd);
+ var w=el("div",{class:"cd-fld cd-rngw"},[el("label",{for:id,html:o.label}),out,inp]);
+ return{w:w,inp:inp,get:function(){return+inp.value},set:function(v){inp.value=v;upd()},upd:upd}}
+function num(o){var id=uid("nm"),inp=el("input",{type:"number",id:id,min:o.min,max:o.max,step:o.step||"any",value:o.value==null?"":o.value,inputmode:"decimal",placeholder:o.ph||""});
+ if(o.on)inp.addEventListener("input",o.on);
+ return{w:el("div",{class:"cd-fld"},[el("label",{for:id,html:o.label}),inp]),inp:inp,get:function(){var v=parseFloat(inp.value);return isNaN(v)?null:v}}}
+function sel(o){var id=uid("sl"),s=el("select",{id:id});o.opts.forEach(function(x,i){s.appendChild(el("option",{value:i,text:x.t}))});s.value=o.value||0;if(o.on)s.addEventListener("change",o.on);
+ return{w:el("div",{class:"cd-fld"},[el("label",{for:id,html:o.label}),s]),s:s,get:function(){return+s.value}}}
+function sw(text,o){o=o||{};var id=uid("sw"),i=el("input",{type:"checkbox",id:id,checked:o.on}),st=el("span",{class:"cd-st","aria-hidden":"true"});
+ var l=el("label",{class:"cd-sw"+(o.cls?" "+o.cls:""),for:id},[i,el("span",{class:"cd-tr","aria-hidden":"true"}),el("span",{class:"cd-lt",html:H(text)}),o.st?st:null]);
+ if(o.on_)i.addEventListener("change",o.on_);return{l:l,i:i,st:st}}
+function chips(items,cur,on){var box=el("div",{class:"cd-chips",role:"group"});var bs=items.map(function(it){var b=el("button",{type:"button",class:"cd-chip","aria-pressed":"false",text:it.t,onclick:function(){on(it.v)}});box.appendChild(b);return{b:b,v:it.v}});
+ box.mark=function(v){bs.forEach(function(x){x.b.setAttribute("aria-pressed",x.v===v?"true":"false")})};return box}
+function card(key,title,intro,acc){var root=el("div",{class:"cdw","data-cdw":key,role:"group","aria-label":"Pruébalo: "+title});
+ if(acc)root.style.setProperty("--cd-a",acc);
+ root.addEventListener("click",function(e){e.stopPropagation()});
+ var b=el("div",{class:"cd-b"});if(intro)b.appendChild(el("p",{class:"cd-in",html:H(intro)}));
+ root.append(el("div",{class:"cd-h"},[el("span",{class:"cd-bd",text:"🧪 Pruébalo"}),el("span",{class:"cd-t",text:title})]),b,
+  el("p",{class:"cd-ft",html:DG+" = dato agregado. Es una ayuda para estudiar, no sustituye el juicio clínico."}));
+ return{root:root,b:b}}
+
+var ID="nefrologia";
+/* ============ 1. FENa ============ */
+function wFENa(){
+ var C=card("fena","¿Prerrenal o necrosis tubular?","Escribe los valores de sangre y orina.","#0f7c86"),res=mkRes();
+ var a=num({label:"Na en orina (mEq/L)",min:1,max:300,value:12,on:calc}),b=num({label:"Na en sangre (mEq/L)",min:90,max:190,value:138,on:calc}),c=num({label:"Creatinina en orina (mg/dL)",min:1,max:500,value:110,on:calc}),d=num({label:"Creatinina en sangre (mg/dL)",min:.1,max:30,value:2.4,on:calc});
+ var u=num({label:"Urea o BUN en orina (opcional)",min:0,max:5000,on:calc}),v=num({label:"Urea o BUN en sangre (opcional)",min:0,max:500,on:calc}),di=sw("Tomó **diurético**",{on_:calc});
+ function calc(){var A=a.get(),B=b.get(),K=c.get(),D=d.get();if(!(A>0&&B>0&&K>0&&D>0)){setRes(res,"info",'<p class="rh">Faltan datos</p><p class="sm">Se necesitan los cuatro primeros.</p>');return}
+  var f=A*D/(B*K)*100,U=u.get(),V=v.get(),fu=U>0&&V>0?U*D/(V*K)*100:null,use=di.i.checked;
+  var s,t;if(use){if(fu==null){s="warn";t="Con diurético usa la urea"}else{s=fu<35?"ok":"bad";t=fu<35?"Orienta a prerrenal":"Orienta a daño tubular"}}
+  else{s=f<1?"ok":f>2?"bad":"warn";t=f<1?"Orienta a prerrenal":f>2?"Orienta a necrosis tubular":"Zona gris (1-2 %)"}
+  setRes(res,s,'<p class="rh"><span class="big">'+fmt(f,2)+' %</span> '+t+'</p>'+(fu!=null?'<p>Fracción excretada de urea: <b>'+fmt(fu,1)+' %</b> (&lt;35 % = prerrenal).</p>':"")+(use&&fu==null?"<p>La FENa sube con furosemida o tiazida. Llena urea o BUN de orina y sangre, las dos en la misma unidad.</p>":"")+'<p class="sm">También sale &lt;1 % con contraste, rabdomiólisis y glomerulonefritis: siempre ve el sedimento.</p>')}
+ C.b.append(el("div",{class:"cd-row"},[a.w,b.w]),el("div",{class:"cd-row"},[c.w,d.w]),el("div",{class:"cd-row"},[u.w,v.w]),el("div",{class:"cd-grid one"},[di.l]),res);calc();return C.root}
+
+/* ============ 2. Hiponatremia en tres pasos ============ */
+function wHipoNa(){
+ var C=card("hipona","Tres pasos de la hiponatremia","Corrige por glucosa y sigue la orina.","#2f6db0"),res=mkRes();
+ var n=rng({label:"Sodio sérico",min:105,max:134,value:122,fmt:function(v){return v+" mEq/L"},on:function(){calc()}}),g=rng({label:"Glucosa",min:70,max:900,step:10,value:100,fmt:function(v){return v+" mg/dL"},on:function(){calc()}});
+ var o=rng({label:"Osmolaridad urinaria",min:50,max:900,step:10,value:450,fmt:function(v){return v+" mOsm/kg"},on:function(){calc()}}),u=rng({label:"Sodio urinario",min:5,max:120,value:55,fmt:function(v){return v+" mEq/L"},on:function(){calc()}});
+ var e=sw("Tiene **edema**",{on_:calc}),gr=sw("**Convulsiona** o está en coma",{on_:calc,cls:"bad"});
+ function calc(){var N=n.get(),G=g.get(),cor=G>100?N+1.6*(G-100)/100:N,h="";
+  if(gr.i.checked){setRes(res,"bad",'<p class="rh">Salina al 3 % ya</p><p>Bolo de <b>100-150 mL</b> en 10-20 min; se repite hasta 3 veces. Meta: subir <b>4-6 mEq/L</b> en las primeras horas y no más de <b>8-10 en 24 h</b>. La causa se busca después.</p>');return}
+  if(cor>=135){setRes(res,"info",'<p class="rh">Es por la glucosa</p><p>Sodio corregido: <b>'+fmt(cor)+'</b>. Trata la hiperglucemia.</p>');return}
+  if(o.get()<=100)h='<p class="rh">Vasopresina apagada</p><p>Orina diluida: <b>polidipsia</b> o pocos solutos («té y pan», cerveza). Menos agua y mejor dieta.</p>';
+  else if(u.get()<30)h=e.i.checked?'<p class="rh">Hipervolémica</p><p>Insuficiencia cardiaca, cirrosis o nefrótico: restringir agua y sal, diurético.</p>':'<p class="rh">Hipovolémica</p><p>Vómito, diarrea, sudor: <b>solución salina 0.9 %</b>. Vigila que no suba de golpe.</p>';
+  else h=e.i.checked?'<p class="rh">Edema con sodio urinario alto</p><p>Diurético o enfermedad renal.</p>':'<p class="rh">SIADH, si está euvolémico</p><p>Descarta <b>tiazidas</b>, hipotiroidismo y falta de cortisol. <b>Restringe agua</b>; la salina 0.9 % puede empeorarlo.</p>';
+  setRes(res,"warn",h+(G>100?'<p class="sm">Sodio corregido por glucosa: '+fmt(cor)+' mEq/L.</p>':""))}
+ C.b.append(el("div",{class:"cd-two"},[el("div",{},[n.w,g.w]),el("div",{},[o.w,u.w])]),el("div",{class:"cd-grid wide"},[e.l,gr.l]),res);[n,g,o,u].forEach(function(x){x.upd()});return C.root}
+
+/* ============ 3. Déficit de agua libre ============ */
+function wAgua(){
+ var C=card("agua","Cuánta agua le falta","Para hipernatremia, ya sin choque.","#2f6db0"),res=mkRes();
+ var n=rng({label:"Sodio sérico",min:146,max:185,value:160,fmt:function(v){return v+" mEq/L"},on:function(){calc()}}),p=rng({label:"Peso",min:35,max:140,value:70,fmt:function(v){return v+" kg"},on:function(){calc()}});
+ var q=sel({label:"Agua corporal",opts:[{t:"Hombre · 60 %"},{t:"Mujer u hombre mayor · 50 %"},{t:"Mujer mayor · 45 %"}],on:function(){calc()}});
+ function calc(){var N=n.get(),k=[.6,.5,.45][q.get()],d=p.get()*k*(N/140-1),dias=Math.max(1,Math.ceil((N-140)/10));
+  setRes(res,N>=160?"bad":"warn",'<p class="rh"><span class="big">'+fmt(d)+' L</span> de déficit</p><p>Repártelo en unos <b>'+dias+' día'+(dias>1?"s":"")+'</b> (bajar máximo 10 mEq/L por día) y <b>súmale</b> lo que sigue perdiendo en orina, evacuaciones y piel.</p><p class="sm">Se da como agua por boca o sonda, o glucosa al 5 %. Revisa el sodio cada 4-6 h.</p>')}
+ C.b.append(el("div",{class:"cd-two"},[el("div",{},[n.w,p.w]),el("div",{},[q.w])]),res);n.upd();p.upd();return C.root}
+
+/* ============ 4. Potasio y ECG ============ */
+function wK(){
+ var C=card("k","Mueve el potasio y mira el corazón","Es un trazo de estudio: en la vida real el ECG puede salir normal con potasio muy alto.","#c2611f"),res=mkRes(),fig=el("div",{class:"cd-ecg"});
+ var k=rng({label:"Potasio sérico",min:2,max:9,step:.1,value:4.2,fmt:function(v){return fmt(v)+" mEq/L"},on:function(){draw()}});
+ function g(x,m,s){return Math.exp(-((x-m)*(x-m))/(2*s*s))}
+ function draw(){var K=k.get(),W=600,H=130,B=84,d="",sen=clamp((K-7.6)/1,0,1),hi=clamp((K-5.4)/1.6,0,1),lo=clamp((3.6-K)/1.2,0,1),an=1+clamp((K-6.5)/1.3,0,1)*2.2;
+  for(var i=0;i<=W;i++){var x=(i%150)/150,v=7*(1-clamp((K-5.8)/1.4,0,1))*g(x,.16,.032)-7*g(x,.33,.012*an)+56*(1-.3*sen)*g(x,.37,.014*an)-15*g(x,.41,.014*an)+(15*(1-.75*lo)+34*hi)*g(x,.66,.055-.022*hi)+14*lo*g(x,.82,.04)-5*lo*g(x,.52,.05);
+   v=v*(1-sen)+34*Math.sin(i/150*2*Math.PI-1.2)*sen;d+=(i?"L":"M")+i+" "+(B-v).toFixed(1)}
+  var s="";for(var gx=0;gx<=W;gx+=10)s+='<line class="'+(gx%50?"g1":"g5")+'" x1="'+gx+'" y1="0" x2="'+gx+'" y2="'+H+'"/>';for(var gy=0;gy<=H;gy+=10)s+='<line class="'+(gy%50?"g1":"g5")+'" x1="0" y1="'+gy+'" x2="'+W+'" y2="'+gy+'"/>';
+  fig.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Trazo de ECG con potasio de '+fmt(K)+'">'+s+'<path class="tr" d="'+d+'"/></svg>';
+  var t,x2,st;
+  if(K<2.5){st="bad";t="Hipopotasemia grave";x2="T aplanada y <b>onda U</b>. Potasio IV con monitor (10 mEq/h periférico) y mide <b>magnesio</b>."}
+  else if(K<3.5){st="warn";t="Hipopotasemia";x2="Cloruro de potasio oral. Busca diarrea, vómito o diurético."}
+  else if(K<5.5){st="ok";t=K>5?"Límite alto":"Normal";x2="T asimétrica y sin onda U."}
+  else if(K<6){st="warn";t="Hiperpotasemia leve";x2="Repite la muestra, revisa fármacos y dieta."}
+  else if(K<6.5){st="warn";t="Hiperpotasemia moderada";x2="<b>ECG urgente.</b> Si cambió: calcio IV. Valora insulina con glucosa y quelante."}
+  else{st="bad";t="Hiperpotasemia grave";x2="<b>Calcio IV</b> si el ECG cambió → <b>insulina 10 U + glucosa 25 g</b> ± salbutamol → sacarlo: quelante, furosemida si orina o <b>diálisis</b>."}
+  setRes(res,st,'<p class="rh">'+t+'</p><p>'+x2+'</p>')}
+ C.b.append(k.w,fig,res);k.upd();return C.root}
+
+/* ============ 5. Gasometría ============ */
+function wGaso(){
+ var C=card("gaso","Brecha aniónica y Winter","Para una acidosis metabólica (bicarbonato bajo).","#6a4c9c"),res=mkRes();
+ var na=num({label:"Na",min:100,max:180,value:140,on:calc}),cl=num({label:"Cl",min:60,max:150,value:100,on:calc}),h=num({label:"HCO₃⁻",min:1,max:50,value:10,on:calc}),p=num({label:"PCO₂ (mmHg)",min:5,max:120,value:23,on:calc}),al=num({label:"Albúmina (g/dL)",min:.5,max:6,step:.1,value:4,on:calc});
+ function calc(){var N=na.get(),K=cl.get(),H=h.get(),P=p.get(),A=al.get();if([N,K,H,P].some(function(x){return x==null})){setRes(res,"info",'<p class="rh">Faltan datos</p>');return}
+  var b=N-K-H,bc=b+(A!=null&&A<4?2.5*(4-A):0),w=1.5*H+8;
+  if(H>=22){setRes(res,"info",'<p class="rh">No hay acidosis metabólica evidente</p><p>Brecha: <b>'+fmt(bc)+'</b>.'+(bc>12?" Está alta: puede haber una acidosis escondida por una alcalosis.":"")+'</p>');return}
+  setRes(res,bc>12?"bad":"warn",'<p class="rh"><span class="big">'+fmt(bc)+'</span> Brecha '+(bc>12?"alta":"normal")+'</p><p>'+(bc>12?"Lactato, cetoacidosis, uremia o tóxicos.":"Diarrea, acidosis tubular renal, acetazolamida o mucha salina.")+'</p><p>PCO₂ esperada: <b>'+fmt(w-2)+'-'+fmt(w+2)+'</b>. '+(P>w+2?"La tuya es más alta: se suma una <b>acidosis respiratoria</b>.":P<w-2?"La tuya es más baja: se suma una <b>alcalosis respiratoria</b>.":"Compensa bien.")+'</p>'+(bc!==b?'<p class="sm">Corregida por albúmina (sin corregir: '+fmt(b)+').</p>':""))}
+ C.b.append(el("div",{class:"cd-row"},[na.w,cl.w,h.w]),el("div",{class:"cd-row"},[p.w,al.w]),res);calc();return C.root}
+
+/* ============ 6. Calcio, fósforo y PTH ============ */
+function wCa(){
+ var C=card("ca","Lee calcio, fósforo y PTH","Corrige el calcio por albúmina y mira el patrón.","#9a6200"),res=mkRes();
+ var c=rng({label:"Calcio total",min:5,max:17,step:.1,value:11.6,fmt:function(v){return fmt(v)+" mg/dL"},on:function(){calc()}}),a=rng({label:"Albúmina",min:1,max:5,step:.1,value:4,fmt:function(v){return fmt(v)+" g/dL"},on:function(){calc()}}),f=rng({label:"Fósforo",min:1,max:9,step:.1,value:2.2,fmt:function(v){return fmt(v)+" mg/dL"},on:function(){calc()}});
+ var p=sel({label:"PTH",value:2,opts:[{t:"Baja"},{t:"Normal"},{t:"Alta"}],on:function(){calc()}});
+ function calc(){var k=c.get()+.8*(4-a.get()),F=f.get(),P=p.get(),t,x,s="warn";
+  if(k>10.5){if(P>0){t="Hiperparatiroidismo primario";x="Calcio alto con PTH que no se apaga. Mide calcio en orina de 24 h y busca litiasis y osteoporosis: son razones para operar."}
+   else{t="Hipercalcemia sin PTH";x=F>4.5?"Exceso de vitamina D, sarcoidosis u otro granuloma.":"Piensa en <b>cáncer</b> (PTHrP o metástasis)."}if(k>=14){s="bad";x+=" <b>Urgente: solución salina IV</b>, calcitonina y ácido zoledrónico."}}
+  else if(k<8.5){if(P===2){t="Hiperparatiroidismo secundario";x=F>4.5?"Con fósforo alto: <b>enfermedad renal crónica</b>.":"Con fósforo bajo o normal: <b>falta de vitamina D</b>. Pide 25(OH)D."}else{t="Hipoparatiroidismo";x="La PTH debería estar alta. Revisa cirugía de cuello y <b>magnesio</b>."}}
+  else if(P===2){t="PTH alta con calcio normal";x="Casi siempre secundario: revisa <b>25(OH)D</b> y función renal."}
+  else{t="Sin patrón anormal";x="Calcio dentro de lo normal.";s="ok"}
+  setRes(res,s,'<p class="rh">'+t+'</p><p>'+x+'</p><p class="sm">Calcio corregido: <b>'+fmt(k)+' mg/dL</b>.</p>')}
+ C.b.append(el("div",{class:"cd-two"},[el("div",{},[c.w,a.w]),el("div",{},[f.w,p.w])]),res);[c,a,f].forEach(function(x){x.upd()});return C.root}
+
+var W={"Prerrenal o necrosis tubular: índices urinarios":["fena",wFENa],"Hiponatremia: cómo se estudia":["hipona",wHipoNa],"Hipernatremia":["agua",wAgua],"El ECG del potasio":["k",wK],"Acidosis metabólica y brecha aniónica":["gaso",wGaso],"Qué hace cada hormona":["ca",wCa]};
+
+/* ---- portada: una nefrona con una gota que la recorre; cada parcial es un segmento ---- */
+var PARC=[{k:"den",n:"El riñón por dentro",c:"--cd-p0",ld:"Glom."},{k:"lra",n:"El riñón que falla de golpe",c:"--cd-p1",ld:"Prox."},{k:"ele",n:"Agua, sodio y potasio",c:"--cd-p2",ld:"Asa"},{k:"cal",n:"Calcio, vitamina D y piedras",c:"--cd-p3",ld:"Distal"}];
+var RIN='<path d="M15.5 3.6c4 .4 5.6 4.4 5 8.6-.7 4.6-4 8.4-8 8.2-3.4-.2-4.6-3-3-5.2 1-1.4 1.2-2 .2-3.6C8 8.8 10 3 15.5 3.6z"/><path d="M8.8 13.4c-2.6.2-4 2.4-4.2 7"/>';
+var ICO={den:RIN,lra:'<path d="M12 3s-6.4 7-6.4 11.4a6.4 6.4 0 0 0 12.8 0C18.4 10 12 3 12 3z"/><path d="M12 9.6v4.6"/><circle class="f" cx="12" cy="17" r="1.2"/>',
+ ele:'<path d="M2.6 14h4l1.8-3 2.6 8 3-14 2.2 9h5.2"/>',cal:'<path d="M7 4.4l7-1.2 5.6 5-1.2 7.6-7.2 4.8-6.8-4.4.4-7z"/><path d="M7 4.4l4.4 6 8.2-2.2M11.4 10.4l-.2 10.2M11.4 10.4L4.4 16.2"/>'};
+var TUB="M74 46C92 14 108 24 116 42S140 58 142 36S164 20 164 44S146 66 150 82V136C150 156 178 156 178 136V72C178 52 190 44 198 52S212 66 220 46S242 34 246 54S258 60 264 60V158";
+function monitor(){var f=el("figure",{class:"cd-mon nef"});
+ f.innerHTML='<div class="mtop"><span>Nefrona</span><span>180 L filtrados · 1.5 L de orina</span></div><svg viewBox="0 0 320 168" aria-hidden="true"><rect class="med" x="0" y="86" width="320" height="82" rx="8"/><text x="8" y="80">CORTEZA</text><text x="8" y="100">MÉDULA</text><path class="tb0" d="'+TUB+'"/><path class="tb" d="'+TUB+'"/>'+
+  '<circle class="gl" cx="54" cy="46" r="21"/><path class="cap" d="M42 40q6-12 12 0t12 0M42 50q6 12 12 0t12 0M26 26L42 40M26 66L42 50"/><circle class="gota" r="5" cx="74" cy="46"/></svg>';
+ var tb=f.querySelector(".tb"),go=f.querySelector(".gota"),L=0;
+ f.append(canales(),el("figcaption",{text:"Un segmento por parcial · toca para ir"}));
+ anima(f,function(t){if(!L)L=tb.getTotalLength();var p=tb.getPointAtLength(t/1000*46%L);go.setAttribute("cx",p.x.toFixed(1));go.setAttribute("cy",p.y.toFixed(1))},function(){go.setAttribute("cx",74);go.setAttribute("cy",46)});
+ return f}
+var TXT={k:"Nefrología · 6.º semestre",h:"El riñón, <em>gota a gota</em>",l:"Los temas de tu examen de Nefrología en una guía: nefrona, lesión renal aguda, nefritis intersticial, sodio, potasio, ácido-base, calcio, vitamina D y litiasis, con calculadoras, tarjetas y preguntas tipo examen."};
+var PAL=[["#0f7c86","#5fd0da"],["#b3392f","#f29a90"],["#a8325e","#f08ab8"],["#2f6db0","#8ab8ef"],["#c2611f","#f2a36b"],["#6a4c9c","#b9a2e6"],["#5b54a8","#aaa4ee"],["#9a6200","#ebc066"],["#4b6b2f","#a9cf86"]];
+
+/* ============ lo común: canales de la portada, animación y pegado en el DOM ============ */
+function canales(){var ul=el("ul",{class:"cd-leads"});
+ PARC.forEach(function(P,i){var b=el("button",{type:"button",style:"--lc:var("+P.c+")",html:'<span class="ld">'+P.ld+'</span><span><span class="nm">'+P.n+'</span><span class="bar"><i></i></span></span><span class="ct"></span>'});
+  b.addEventListener("click",function(){var d=document.getElementById("parcial-"+(i+1));if(d)d.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"})});
+  ul.appendChild(el("li",{},[b]))});return ul}
+function anima(f,paso,quieto){var vis=true,raf=0,t0=0;
+ function step(t){if(!t0)t0=t;paso(t-t0);raf=requestAnimationFrame(step)}
+ function go(){cancelAnimationFrame(raf);raf=0;if(!RM.matches&&vis&&!document.hidden)raf=requestAnimationFrame(step);else if(RM.matches)quieto()}
+ if("IntersectionObserver"in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;go()}).observe(f);
+ document.addEventListener("visibilitychange",go);if(RM.addEventListener)RM.addEventListener("change",go);go()}
+var fallo=typeof WeakSet==="function"?new WeakSet():null;
+function scan(){$$(document,"details.sub").forEach(function(d){var h=d.querySelector("summary h3"),def=h&&W[h.textContent.replace(/\s+/g," ").trim()];if(!def)return;
+  if(d.querySelector('[data-cdw="'+def[0]+'"]')||(fallo&&fallo.has(d)))return;
+  try{d.appendChild(def[1]())}catch(e){if(fallo)fallo.add(d);console.error("["+ID+"] "+def[0],e)}})}
+function parcInfo(){var g=document.getElementById("mgrid"),R=PARC.map(function(){return{n:0,d:0}}),p=-1;if(!g)return R;
+ [].forEach.call(g.children,function(c){if(c.classList.contains("mparc"))p=+c.dataset.p;else if(c.classList.contains("mc")&&R[p]){R[p].n++;if(c.classList.contains("ok"))R[p].d++}});return R}
+function upMon(){var I=parcInfo();$$(document,".cd-leads button").forEach(function(b,i){var x=I[i];if(!x)return;var t=x.n+(x.n===1?" tema · ":" temas · ")+x.d+" ✓",ct=b.querySelector(".ct");if(ct.textContent!==t)ct.textContent=t;
+  b.querySelector(".bar i").style.width=(x.n?x.d/x.n*100:0)+"%";b.setAttribute("aria-label",PARC[i].n+": "+x.n+" temas, "+x.d+" dominados")})}
+function hero(){var av=document.querySelector(".hgrid>.avance");if(!av||document.querySelector(".cd-side"))return;
+ var k=document.getElementById("kick"),h=document.getElementById("ttl"),l=document.getElementById("lede");
+ if(k)k.textContent=TXT.k;if(h)h.innerHTML=TXT.h;if(l)l.textContent=TXT.l;
+ var w=el("div",{class:"cd-side"});av.before(w);w.append(monitor(),av);upMon()}
+function iconos(){$$(document,".parc").forEach(function(p){var pn=p.querySelector(".pn"),P=PARC[+p.dataset.p];if(!pn||!P||pn.querySelector("svg"))return;
+  pn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[P.k]+'</svg>'});
+ $$(document,".mparc,.toc .tparc").forEach(function(m){var P=PARC[+m.dataset.p];if(P&&!m.style.getPropertyValue("--cd-pc"))m.style.setProperty("--cd-pc","var("+P.c+")")})}
+function paleta(){$$(document,".tema,.mc").forEach(function(a){var i=+a.dataset.i;if(isNaN(i)||a.__cd)return;a.__cd=1;var c=PAL[i%PAL.length];a.style.setProperty("--tc",c[0]);a.style.setProperty("--tcd",c[1])})}
+var q=0;function sched(){if(q)return;q=requestAnimationFrame(function(){q=0;scan();iconos();upMon()})}
+function init(){hero();paleta();iconos();scan();
+ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target,e=t.nodeType===1?t:t.parentElement;if(e&&e.closest&&(e.closest(".cdw")||e.closest(".cd-mon")))continue;sched();break}}).observe(document.body,{childList:true,subtree:true});
+ var g=document.getElementById("mgrid");if(g)new MutationObserver(sched).observe(g,{attributes:true,subtree:true,attributeFilter:["class"]})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+addEventListener("load",function(){hero();paleta();iconos();scan();upMon()});
+})();
+</script>

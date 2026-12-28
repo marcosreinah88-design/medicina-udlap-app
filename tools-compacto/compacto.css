@@ -1,0 +1,20 @@
+/* ===== visor compacto: una sola barra arriba y menos alto en el cel (tools-compacto) ===== */
+#viewer .cx{display:none}
+#viewer.cx-m .vbar .cx{display:inline-flex}
+#viewer.cx-m .vbar .vtitle b.cx{display:block}
+#viewer.cx-m #vBack .lbl,#viewer.cx-m #vTitle,#viewer.cx-m #vSem,#viewer.cx-m #vPrev,#viewer.cx-m #vNext,#viewer.cx-m #vTab{display:none!important}
+#viewer.cx-m .vbar .cx[hidden]{display:none!important}
+#viewer .vtitle b.cx{font-weight:800;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;font-stretch:85%;letter-spacing:.02em;min-width:0}
+/* se esconde al bajar y regresa al subir (cel y tableta) */
+#viewer>.vbar{transition:margin-top .22s ease,visibility 0s linear 0s}
+#viewer.cx-up>.vbar{margin-top:calc(-1 * var(--cxh,52px));visibility:hidden;transition:margin-top .22s ease,visibility 0s linear .22s}
+@media (max-width:560px){
+  #viewer>.vbar{min-height:44px;padding-block:4px;gap:6px}
+  #viewer .vtitle{gap:8px}
+  #viewer .vtitle img{width:24px;height:24px}
+  #viewer .vtitle b{font-size:.95rem}
+  #viewer.cx-m .vbar .cx-l,#viewer.cx-m .vbar .cx-o{display:none!important}
+  #viewer .vbtn{padding:6px 9px}
+}
+@media (pointer:coarse) and (max-width:560px){#viewer .vbtn{min-height:34px;min-width:34px}}
+@media (prefers-reduced-motion:reduce){#viewer>.vbar,#viewer.cx-up>.vbar{transition:none!important}}

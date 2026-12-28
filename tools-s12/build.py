@@ -1,5 +1,5 @@
 # Arma las guías y las páginas de 1º y 2º semestre a partir de tools-s12/guias/*.txt
-# Uso: python3 tools-s12/build.py            → escribe site/s1/, site/s2/, las guías nuevas de site/s3/<id>/ y tools-s12/hub.json
+# Uso: python3 tools-s12/build.py            → escribe site/s1/, site/s2/, las guías nuevas de site/s3/<id>/ y s6/<id>/ y tools-s12/hub.json
 # Después: python3 tools-s12/patch_hub.py (conecta los semestres al hub), node tools-estudio/banco.js y firmar.
 #
 # Formato de cada guía (una línea por dato):
@@ -17,6 +17,13 @@
 #                                                          varias seguidas = galería; toca para ampliar)
 #   ^^ x,y :: etiqueta         (marcador numerado en la imagen anterior; x,y en % del ancho/alto; activa "Ponme a prueba")
 #   **negritas**; † marca lo que se agregó para completar el tema.
+# Tema visual opcional por guía: tools-s12/temas/<id>.html (bloque <style>/<script> que se mete antes de </head>).
+# Opcionales (las guías que no los usan quedan idénticas):
+#   # Parcial: Primer parcial :: descripción   (antes de un grupo de temas: separadores por parcial en el mapa, el temario
+#                                             y el contenido, filtro «ver por parcial» y tarjetas/examen por parcial)
+#   @plegado si                               (subtemas que se pliegan y despliegan con estado guardado, resumen corto
+#                                             y botones «Abrir todo / Cerrar todo» general, por parcial y por tema)
+#   Su código vive en tools-s12/modulos/<nombre>.html: lo de antes de <!--cuerpo--> va antes de </head> y lo demás antes de </body>.
 import os, re, json, glob, html, random, unicodedata, base64
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -65,12 +72,20 @@ def parse(path):
             x, y = (float(v) for v in pos.split(','))
             sub['b'][-1]['x'][-1]['p'].append({'x': x, 'y': y, 'l': inline(lab)})
             continue
+        if line.startswith('# Parcial:'):
+            # separador opcional de parcial: los temas que siguen quedan en ese parcial
+            nom, _, desc = line[len('# Parcial:'):].partition('::')
+            g.setdefault('parciales', []).append({'t': nom.strip(), 'd': inline(desc) if desc.strip() else ''})
+            t = sub = None
+            continue
         k, rest = line[0], line[1:].strip()
         if k == '@':
             key, _, val = rest.partition(' ')
             g[key] = val.strip()
         elif k == '#':
             t = {'t': rest, 'subs': [], 'cards': [], 'quiz': []}
+            if g.get('parciales'):
+                t['p'] = len(g['parciales']) - 1
             sub = None
             g['temas'].append(t)
         elif t is None:
@@ -134,6 +149,8 @@ def parse(path):
         for key in ('cards', 'quiz'):
             if not t[key]:
                 del t[key]
+    if g.get('parciales') and any('p' not in t for t in g['temas']):
+        raise SystemExit(f'{path}: con «# Parcial:» todos los temas deben ir después de un parcial')
     g['sem'] = int(g['sem'])
     g['orden'] = int(g.get('orden', 50))
     return g
@@ -168,6 +185,27 @@ def words(g):
     plain = re.sub(r'<[^>]+>', ' ', ' '.join(txt))
     return ' '.join(sorted({w for w in re.findall(r'[a-z0-9]+', fold(html.unescape(plain))) if len(w) >= 3 and not w.isdigit()}))
 
+# Ganchos de los módulos opcionales en el código de guia.html: solo se aplican a las guías que usan el módulo,
+# así las demás salen idénticas. Si cambia guia.html y un gancho ya no aparece, build.py avisa.
+GANCHOS = {
+    'parciales': [('(v==="all"||c.ti==+v)', '(v==="all"||__enSel(c.ti,v))'),
+                  ('allQ.filter(q=>v==="all"||q.ti==+v)', 'allQ.filter(q=>v==="all"||__enSel(q.ti,v))')],
+}
+
+def modular(tpl, mods):
+    for m in mods:
+        for a, b in GANCHOS.get(m, []):
+            if a not in tpl:
+                raise SystemExit(f'guia.html cambió: no encuentro el gancho del módulo {m}: {a}')
+            tpl = tpl.replace(a, b)
+        cab, _, cuerpo = open(os.path.join(HERE, 'modulos', m + '.html'), encoding='utf-8').read().partition('<!--cuerpo-->')
+        if cab.strip():
+            tpl = tpl.replace('</head>', cab.strip('\n') + '\n</head>', 1)
+        if cuerpo.strip():
+            i = tpl.rfind('</body>')
+            tpl = tpl[:i] + cuerpo.strip('\n') + '\n' + tpl[i:]
+    return tpl
+
 SEMS = {
     1: dict(title='1er semestre', kicker='Primer semestre', back='Mesa', bodyclass='slides',
             layout='Layout: mesa de laboratorio. Cada guía es un portaobjetos (etiqueta de color + muestra); al abrir una, ocupa toda la pantalla.',
@@ -182,6 +220,10 @@ SEMS = {
     # 3º conserva su página original (archivero, site/s3/index.html): aquí solo se arman sus guías nuevas,
     # cada una en site/s3/<id>/index.html; tools-s12/patch_s3.py las agrega al archivero.
     3: dict(kicker='Tercer semestre', page=False),
+    # 6º también conserva su anaquel (site/s6/index.html): su guía nueva (Dermatología) va en site/s6/<id>/index.html
+    # y tools-s12/patch_s6.py la agrega al anaquel.
+    6: dict(kicker='Sexto semestre', page=False),
+    7: dict(kicker='Séptimo semestre', page=False),
 }
 
 def main():
@@ -192,9 +234,22 @@ def main():
         sem = g['sem']
         data = {'id': g['id'], 'title': g['title'], 'kicker': f"{SEMS[sem]['kicker']} · {g['materia']}",
                 'desc': g.get('desc', ''), 'nota': inline(g['nota']) if g.get('nota') else '', 'temas': g['temas']}
-        out = (tpl.replace('__TITLE__', html.escape(g['title']))
+        mods = []
+        if g.get('parciales'):
+            data['parciales'] = g['parciales']
+            mods.append('parciales')
+        if g.get('plegado', '').lower() in ('si', 'sí', '1'):
+            data['plegado'] = 1
+            mods.append('plegado')
+        out = (modular(tpl, mods)
+                  .replace('__TITLE__', html.escape(g['title']))
                   .replace('__COLOR__', g['color']).replace('__CODE__', html.escape(g['codigo']))
                   .replace('__DATA__', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')))
+        # tema visual propio y opcional de una guía: tools-s12/temas/<id>.html (CSS/JS extra) se mete antes de </head>;
+        # las guías sin ese archivo quedan idénticas.
+        tema = os.path.join(HERE, 'temas', g['id'] + '.html')
+        if os.path.isfile(tema):
+            out = out.replace('</head>', open(tema, encoding='utf-8').read().rstrip('\n') + '\n</head>', 1)
         if SEMS[sem].get('page', True):
             d, fn = os.path.join(SITE, f's{sem}', 'guias'), g['id'] + '.html'
         else:

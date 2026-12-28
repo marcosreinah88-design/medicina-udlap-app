@@ -1,0 +1,325 @@
+@m paro | Paro cardiaco | paro, sin pulso, no respira, reanimación, RCP, colapso, desfibrilación
+@g adulto | Emergencias
+@f aha-paro-alg, aha-posparo-alg, aha-acls-2025, msd-hipoglucemia, nom-004
+@a urg-paro
+! Sin pulso y sin respiración normal | RCP ya, monitor y desfibrilador. Compresiones de 5 cm o más, a 100-120 por minuto.
+! Fibrilación o taquicardia ventricular sin pulso | Descarga de inmediato: bifásica de 120 a 200 J o la del fabricante.
+! Asistolia o actividad eléctrica sin pulso | No se descarga. RCP y adrenalina cuanto antes.
+! Pulso de nuevo tras la RCP | Cuidados posparo: ECG de 12 derivaciones, oxígeno y temperatura de 32 a 37.5 °C si no obedece órdenes.
+! Pausas largas en las compresiones | Cambiar al compresor cada 2 min. Sin vía aérea avanzada, 30 compresiones por 2 ventilaciones.
+! Causa reversible probable | Hipoxia, hipovolemia, potasio alto o bajo, taponamiento, neumotórax a tensión, intoxicación o embolia: buscarla y tratarla mientras sigue la RCP.
+? ¿Colapsó de golpe, sin aviso? | colapso súbito
+? ¿Alguien lo vio caer o estaba acompañado? | testigos presenciales
+? ¿Tuvo dolor de pecho antes? | dolor torácico previo
+? ¿Tiene cardiopatía o arritmia previa? | cardiopatía o arritmia previa
+? ¿Tiene desfibrilador implantado? | desfibrilador implantado
+? ¿Hubo golpe, caída o ahogamiento? | trauma, caída o ahogamiento
+? ¿Sangró mucho o vomitó sangre? | hemorragia importante
+? ¿Tomó drogas o un medicamento en exceso? | intoxicación o sobredosis
+? ¿Tiene insuficiencia renal o diálisis? | enfermedad renal o diálisis
+? ¿Está embarazada o en posparto? | embarazo o puerperio
+? ¿Usa insulina? | diabetes con insulina
+? ¿Tuvo falta de aire antes del colapso? | dificultad respiratoria previa
+E Pulso carotídeo | pulso carotídeo
+E Jadeos o boqueadas | respiración agónica
+E Ritmo desfibrilable en el monitor | ritmo desfibrilable
+E Pupilas fijas y dilatadas | pupilas fijas y dilatadas
+E Yugulares llenas | ingurgitación yugular
+E Lesiones de trauma visibles | lesiones de trauma visibles
+P Monitor y ECG continuo | Ritmo en cada revisión de 2 min.
+P Glucosa capilar | La hipoglucemia es causa reversible.
+P Gasometría con potasio, calcio y lactato | Hiperpotasemia o acidosis.
+P Ecografía a pie de cama | Taponamiento, neumotórax o volumen bajo, en menos de 10 s sin interrumpir la RCP.
+P Electrolitos completos | Potasio, magnesio y calcio.
+S Fibrilación o taquicardia ventricular | Descarga y RCP; luego amiodarona.
+S Asistolia o disociación electromecánica | Buscar causa reversible y dar adrenalina.
+S Embolia pulmonar o taponamiento | Ecografía a pie de cama y tratamiento de la causa.
+S Causa coronaria | Hemodinamia si hay retorno de la circulación y sospecha de infarto.
+D Adrenalina | Paro sin ritmo desfibrilable y tras el segundo choque | 1 mg IV o intraóseo cada 3-5 min | No retrasa la RCP ni la descarga. En ritmo desfibrilable, primero el choque.
+D Amiodarona | Fibrilación o taquicardia ventricular que no responde al tercer choque | 300 mg IV o intraóseo; la segunda dosis es de 150 mg | Los fármacos acompañan a la descarga, no la sustituyen.
+D Dextrosa al 50 % | Paro con glucosa menor de 60 mg/dL | 50 mL IV (25 g) | Repetir la glucosa capilar a los 15 min.
+N1 Colapsó a las ___ (testigos: ___), ritmo inicial ___, RCP desde las ___, descargas ___, adrenalina a las ___ (dosis: ___).
+N2 Paro cardiaco por ___ (causa probable o reversible: ___).
+N3 Continuar RCP y tratamiento según ritmo, buscar y corregir causa reversible, cuidados posparo si hay retorno de circulación. Interconsulta a Cardiología: ___.
+
+@m choque | Presión muy baja o choque | presión baja, choque, hipotensión, shock, sepsis con presión baja, piel fría, sangrado con presión baja
+@g adulto | Emergencias
+@f ssc-2026, sepsis3, pmc-vasopresores, msd-trauma, msd-anafilaxia, pmc-anafilaxia-2014, wao-2020, nom-004
+@a inf-sepsis
+@c indice-choque, choque-atls, qsofa, pam
+! PAS menor de 90 o PAM menor de 65 con piel fría o confusión | Choque: dos vías gruesas, cristaloide y avisar a Terapia Intensiva.
+! Sangre en el vómito, heces negras o sangrado vaginal con presión baja | Choque hemorrágico: dos vías gruesas, cruce de sangre y avisar a Cirugía.
+! Confusión, FR de 22 o más o piel moteada | Sepsis hasta demostrar lo contrario: cultivos y antibiótico en 1 h.
+! Ronchas, hinchazón o dificultad para respirar tras picadura o alimento | Anafilaxia: adrenalina IM en el muslo ya.
+! Dolor de pecho, yugulares llenas y ruidos apagados | Pensar en taponamiento: ecocardiograma a pie de cama y avisar a Cardiología.
+! Pulso débil, llenado lento o somnolencia tras vómito o diarrea | Choque por pérdida de líquidos: líquidos ya y revalorar.
+? ¿Tuvo fiebre o escalofríos? | fiebre o escalofríos
+? ¿Tuvo sangrado por vómito, heces negras o vagina? | sangrado visible
+? ¿Tuvo vómito o diarrea con poca orina? | vómito o diarrea con poca orina
+? ¿Se desmayó o está confundido? | pérdida de conciencia o confusión
+? ¿Tiene dolor de pecho o falta de aire? | dolor torácico o disnea
+? ¿Tuvo picadura, alimento nuevo o alergia? | reacción alérgica reciente
+? ¿Tomó antihipertensivos, diuréticos o sedantes? | medicamentos que bajan la presión
+? ¿Tiene una infección urinaria, herida o neumonía? | infección conocida
+? ¿Está embarazada o en posparto? | embarazo o puerperio
+? ¿Tiene cirrosis o enfermedad renal? | cirrosis o enfermedad renal
+? ¿Tiene orina escasa en las últimas horas? | disminución de la orina
+? ¿Ha tenido infarto o falla cardiaca antes? | cardiopatía previa
+E Piel fría, pálida o moteada | piel fría, pálida o moteada
+E Llenado capilar lento | llenado capilar lento
+E Pulsos débiles o filiformes | pulsos débiles o filiformes
+E Yugulares ingurgitadas | ingurgitación yugular
+E Ruidos cardiacos apagados | ruidos cardiacos apagados
+E Estertores pulmonares | estertores pulmonares
+E Sangrado activo o hematoma | sangrado activo o hematoma
+P Lactato | Mayor de 2 mmol/L sugiere hipoperfusión.
+P Biometría, creatinina, electrolitos y glucosa | Anemia, función renal y potasio.
+P Gasometría | pH, bicarbonato y lactato.
+P Hemocultivos y urocultivo | Antes del antibiótico, sin retrasarlo.
+P Tipo y cruce de sangre | Si hay sangrado.
+P ECG y ecocardiograma | Función del corazón e isquemia.
+S Sepsis | Cultivos, lactato y antibiótico en 1 h, con cristaloide.
+S Choque hemorrágico | Tipo y cruce, hemoglobina seriada y ultrasonido FAST.
+S Choque cardiogénico | ECG, troponina y ecocardiograma.
+S Anafilaxia | Adrenalina primero y vigilar la vía aérea.
+D Cristaloide balanceado | Hipotensión o lactato alto | 30 mL/kg IV en las primeras 3 h | En bolos, revalorando. Con falla cardiaca o renal, bolos chicos.
+C 30 | 30 | 0 | mL
+D Norepinefrina | PAM menor de 65 a pesar de líquidos | 0.05-0.1 µg/kg/min IV, titular a PAM de 65 mmHg | Puede iniciarse por vena periférica buena mientras hay catéter. Con extravasación daña el tejido.
+D Adrenalina IM | Anafilaxia, primer fármaco | 0.01 mg/kg de 1 mg/mL en la cara lateral del muslo. Máximo 0.5 mg; repetir cada 5-15 min | No dar en bolo IV si tiene pulso.
+C 0.01 | 0.01 | 0.5 | mg
+N1 Acude por presión de ___/___ mmHg, con ___ (hace ___ h). Causa probable: ___. Lactato: ___.
+N2 Choque ___ (séptico, hemorrágico, cardiogénico, anafiláctico o hipovolémico) por ___.
+N3 Dos vías gruesas, líquidos o vasopresor según respuesta, control de la causa, meta de PAM de 65 mmHg e interconsulta a Terapia Intensiva: ___.
+
+@m palpitaciones | Palpitaciones o taquicardia | palpitaciones, taquicardia, latidos rápidos, corazón acelerado, fibrilación auricular, arritmia, taquiarritmia
+@g adulto | Corazón y pulmón
+@f aha-taqui-2025, aha-acls-2025, esc-fa-2024, esc-tsv-2019, pmc-control-fa, nom-004
+@a car-taqui
+@c cha2ds2-vasc, has-bled, qtc
+! Presión baja, confusión, dolor de pecho o falta de aire con la taquicardia | Inestable: cardioversión sincronizada ya. Energía de 100 J en QRS estrecho regular y de 200 J en fibrilación o aleteo.
+! QRS ancho y regular con pulso, FC de más de 150 | Sospechar taquicardia ventricular: no verapamilo. Amiodarona si está estable.
+! Ritmo irregular sin ondas P | Fibrilación auricular: no adenosina; controlar la frecuencia y valorar anticoagulación.
+! QT largo o pausas con palpitaciones y desmayo | Riesgo de torsión de punta: no dar fármacos que alarguen el QT y consultar con experto.
+! FEVI de 40 % o menos con taquicardia | No diltiazem ni verapamilo. Consulta con Cardiología.
+! Pulso que desaparece o no hay pulso | Paro cardiaco: ir al algoritmo de paro.
+? ¿Empezó de golpe? | inicio súbito
+? ¿Dura más de un día? | duración de más de un día
+? ¿Se siente mareo o desmayo? | mareo o desmayo
+? ¿Tiene dolor de pecho o falta de aire? | dolor torácico o disnea
+? ¿Consume cafeína, alcohol, cocaína o anfetaminas? | consumo de cafeína, alcohol, cocaína o anfetaminas
+? ¿Tiene problemas de tiroides? | enfermedad de tiroides
+? ¿Tiene fiebre, sudoración o pérdida de peso? | fiebre, sudoración o pérdida de peso
+? ¿Tiene insuficiencia cardiaca o infarto antes? | cardiopatía previa
+? ¿Toma digoxina, amiodarona u otro antiarrítmico? | uso de antiarrítmicos o digoxina
+? ¿Ya tuvo episodios parecidos? | episodios previos de palpitaciones
+? ¿Toma anticoagulante o tiene sangrado? | anticoagulación o sangrado reciente
+? ¿Hay muerte súbita en la familia? | antecedente familiar de muerte súbita
+E Pulso irregular | pulso irregular
+E Presión arterial baja | presión arterial baja
+E Estertores | estertores
+E Soplo cardiaco | soplo cardiaco
+E Tiroides aumentada o con nódulos | tiroides aumentada o con nódulos
+E Temblor o sudoración excesiva | temblor o sudoración excesiva
+P ECG de 12 derivaciones | Ritmo, QRS, QTc e isquemia. Es el estudio que decide.
+P Electrolitos, potasio, magnesio y calcio | Causas que alargan el QT o provocan arritmia.
+P Biometría, química, TSH y tiroxina libre | Anemia, infección y tiroides.
+P Troponina | Si hay dolor torácico o cardiopatía.
+P Ecocardiograma | Función del ventrículo y de las válvulas.
+S Fibrilación auricular | Anticoagulación según CHA2DS2-VASc y HAS-BLED; ecocardiograma.
+S Taquicardia supraventricular | ECG; maniobras vagales y adenosina si es QRS estrecho regular.
+S Taquicardia ventricular | ECG; amiodarona si es estable y consulta a experto.
+S Tirotoxicosis | TSH y tiroxina libre.
+D Adenosina | Taquicardia supraventricular de QRS estrecho regular | 6 mg IV rápido; si no cede, 12 mg | No en fibrilación auricular, ritmo irregular, preexcitación ni asma.
+D Diltiazem | Controlar la frecuencia en fibrilación auricular estable | 0.25 mg/kg IV en 2 min; puede repetirse con 0.35 mg/kg. Luego 5-15 mg/h | No dar con fracción de expulsión baja, preexcitación, presión baja ni junto con betabloqueador IV.
+C 0.25 | 0.25 | 0 | mg | Primera dosis
+D Metoprolol | Controlar la frecuencia en fibrilación auricular estable | 2.5-5 mg IV en 2 min, hasta 3 dosis | No dar con asma, bloqueo AV, presión baja, preexcitación o falla cardiaca descompensada.
+D Amiodarona | Taquicardia ventricular monomórfica estable o QRS ancho con pulso | 150 mg IV en 10 min | Tener el desfibrilador al lado y consultar con experto. Alarga el QT.
+D Procainamida | Taquicardia ventricular de QRS ancho estable, si no hay amiodarona | 20-50 mg/min IV; máximo 17 mg/kg | No si hay QT largo ni insuficiencia cardiaca.
+N1 Inicia hace ___ con palpitaciones de ___ (regulares/irregulares), FC de ___/min, PA de ___/___ mmHg. Síntomas: ___.
+N2 Taquicardia de QRS ___ (estrecho/ancho), ___ (estable/inestable), probable ___.
+N3 Tratamiento según estabilidad y ECG, control de frecuencia o ritmo, anticoagulación según CHA2DS2-VASc: ___. Interconsulta a Cardiología: ___.
+
+@m sincope | Desmayo | desmayo, síncope, pérdida de conciencia, se cayó, perdió el conocimiento, mareo con caída, pulso lento, lipotimia
+@g adulto | Corazón y pulmón
+@f esc-av-2022, esc-marcapasos-2021, msd-hipoglucemia, msf-colera, aha-bradi-2025, nom-004
+@c qtc, glasgow
+! Desmayo con dolor de pecho o falta de aire | ECG en 10 min o menos. Pensar en infarto, embolia o arritmia.
+! Pulso lento con mareo o desmayo | Bradicardia sintomática: atropina y marcapasos transcutáneo si no responde.
+! Desmayo al esfuerzo, sin aviso o con antecedente de muerte súbita | Riesgo alto: ECG, ecocardiograma y valoración por Cardiología antes de dar de alta.
+! Desmayo con glucosa menor de 60 mg/dL | Hipoglucemia: dextrosa al 50 % y repetir la glucosa.
+! Desmayo con cefalea súbita, debilidad o habla rara | Pensar en evento vascular cerebral: tomografía de cráneo.
+! Desmayo con sangre en el vómito, heces o vagina | Hemorragia: dos vías gruesas y cruce de sangre.
+? ¿Se desmayó al ponerse de pie? | desmayo al ponerse de pie
+? ¿Fue durante un esfuerzo o al hacer fuerza? | desmayo con esfuerzo
+? ¿Sintió palpitaciones antes? | palpitaciones previas
+? ¿Tuvo dolor de pecho antes? | dolor torácico previo
+? ¿Sintió náusea, sudor o vista borrosa antes? | prodromo vagal
+? ¿Hubo movimientos o mordedura de lengua? | movimientos o mordedura de lengua
+? ¿Usa insulina o sulfonilureas? | uso de insulina o sulfonilureas
+? ¿Toma medicamentos para la presión, el corazón o el ánimo? | medicamentos que bajan la presión o el ritmo
+? ¿Tiene cardiopatía, arritmia o marcapasos? | cardiopatía, arritmia o marcapasos
+? ¿Tuvo sangrado, vómito o diarrea? | sangrado, vómito o diarrea
+? ¿Algún familiar murió joven de repente? | antecedente familiar de muerte súbita
+? ¿Tuvo cefalea o debilidad después del desmayo? | cefalea o debilidad después del desmayo
+E Pulso lento | pulso lento
+E Soplo cardiaco | soplo cardiaco
+E Caída de la presión al ponerse de pie | caída de la presión al ponerse de pie
+E Palidez de piel y mucosas | palidez de piel y mucosas
+E Déficit neurológico focal | déficit neurológico focal
+E Ingurgitación yugular | ingurgitación yugular
+P ECG de 12 derivaciones | Bradicardia, bloqueos, pausas, QT e isquemia.
+P Glucosa capilar | Hipoglucemia como causa.
+P Biometría, química y electrolitos | Anemia, potasio y creatinina.
+P Troponina | Si hay dolor torácico o cardiopatía.
+P Monitor de ritmo | Pausas o arritmias. Si no se capta, monitor ambulatorio.
+S Síncope ortostático | Presión de pie y volumen; hidratación.
+S Síncope arrítmico | ECG, monitor y consulta con Cardiología.
+S Síncope cardiogénico | Ecocardiograma y troponina.
+S Reflejo vasovagal | Diagnóstico clínico; sin estudios de urgencia si no hay alarmas.
+D Atropina | Pulso lento con desmayo, presión baja o confusión | 1 mg IV; repetir cada 3-5 min. Máximo 3 mg | Si no responde: marcapasos transcutáneo, dopamina o adrenalina. Sirve poco en bloqueo AV de tercer grado con QRS ancho.
+D Dopamina en infusión | Bradicardia que no responde a atropina | 5-20 µg/kg/min IV y titular | Solo con monitor, mientras llega el marcapasos.
+D Adrenalina en infusión | Bradicardia que no responde a atropina | 2-10 µg/min IV y titular | Solo con monitor. No es la dosis de paro.
+D Dextrosa al 50 % | Desmayo con glucosa menor de 60 mg/dL | 50 mL IV (25 g) | Repetir la glucosa a los 15 min y seguir con dextrosa al 5-10 %. Con sulfonilurea, vigilar 24 h.
+D Ringer lactato | Desmayo con deshidratación grave o presión baja | Bolos de 500 mL IV y revalorar después de cada uno | Con falla cardiaca o renal, bolos de 250 mL. Con deshidratación grave ver el motivo de diarrea.
+N1 Pérdida de conciencia de ___ min, ___ (de pie, con esfuerzo o sin aviso), recuperación ___. Glucosa ___ mg/dL, FC ___.
+N2 Síncope ___ (vasovagal, ortostático, arrítmico o cardiogénico), riesgo ___.
+N3 ECG y monitor, ___, hidratación o tratamiento de la causa. Alta solo con valoración de riesgo. Interconsulta a Cardiología: ___.
+
+@m pierna | Pierna hinchada o dolorosa | pierna hinchada, pantorrilla dolorosa, trombosis, TVP, celulitis, pierna fría, isquemia, síndrome compartimental, dolor de pierna
+@g adulto | Corazón y pulmón
+@f msd-compartimental, ficha-enoxaparina, ficha-morfina, esc-tep-2019, aha-tep-2026, ficha-paracetamol, msd-tvp-farmacos, nom-004
+@a car-tep
+@c wells-tvp, wells-tep
+! Pierna fría, pálida, sin pulso o con adormecimiento | Isquemia aguda: avisar a Cirugía vascular de urgencia.
+! Dolor que aumenta al estirar los dedos, piel tensa o brillante | Síndrome compartimental: medir la presión y avisar a Ortopedia o Cirugía de urgencia.
+! Pierna hinchada con falta de aire o dolor de pecho | Pensar en embolia pulmonar: Wells y angiotomografía.
+! Enrojecimiento que avanza con fiebre o ampollas | Celulitis complicada o fascitis necrosante: Cirugía si el dolor es desproporcionado.
+! Sangrado o hematoma que crece en el muslo o la ingle | Hemorragia en expansión: presión directa y avisar a Cirugía.
+! Crepitación o piel oscura con dolor desproporcionado | Fascitis necrosante: Cirugía urgente, sin esperar estudios.
+? ¿Empezó de golpe? | inicio súbito
+? ¿Hizo un viaje largo, tuvo cirugía o inmovilidad reciente? | viaje, cirugía o inmovilidad reciente
+? ¿Tiene cáncer o toma anticonceptivos hormonales? | cáncer o anticonceptivos hormonales
+? ¿Tuvo trombosis antes? | trombosis previa
+? ¿Hubo golpe, caída o fractura en la pierna? | trauma reciente en la pierna
+? ¿Tiene fiebre o la pierna roja y caliente? | fiebre o pierna roja y caliente
+? ¿Tuvo dolor de pecho o falta de aire? | dolor torácico o disnea
+? ¿Tiene diabetes o heridas que no cierran? | diabetes o heridas que no cierran
+? ¿Tiene enfermedad arterial o cardiaca? | enfermedad arterial o cardiaca
+? ¿Toma anticoagulante o tiene sangrado? | anticoagulación o sangrado reciente
+? ¿Hay dolor que no cede con analgésicos? | dolor que no cede con analgésicos
+? ¿Tiene orina oscura o dolor muscular intenso? | orina oscura o dolor muscular intenso
+E Edema de una pierna | edema de una pierna
+E Pulsos pedio o tibial | pulsos pedio o tibial
+E Pierna fría o pálida | pierna fría o pálida
+E Dolor a la palpación de la pantorrilla | dolor a la palpación de la pantorrilla
+E Piel tensa y brillante | piel tensa y brillante
+E Parestesias o pérdida de fuerza | parestesias o pérdida de fuerza
+E Cambio de color en la pierna | cambio de color en la pierna
+P Ultrasonido venoso de la pierna | Confirma o descarta trombosis venosa profunda.
+P Dímero D | Si Wells es bajo, un resultado negativo descarta trombosis o embolia.
+P Biometría, creatinina y electrolitos | Antes de anticoagulante y para la función renal.
+P CPK | Lesión muscular o síndrome compartimental.
+P Medición de presión compartimental | Si se sospecha síndrome compartimental.
+S Trombosis venosa profunda | Wells y ultrasonido; anticoagular si no hay contraindicación.
+S Embolia pulmonar | Wells, dímero D o angiotomografía.
+S Isquemia aguda | Doppler y Cirugía vascular de urgencia.
+S Síndrome compartimental | Presión intracompartimental y Ortopedia.
+D Enoxaparina | Trombosis venosa profunda o embolia pulmonar confirmadas o muy probables | 1 mg/kg SC cada 12 h | Con sangrado activo, no dar. Depuración menor de 30 mL/min: 1 mg/kg cada 24 h.
+C 1 | 1 | 0 | mg
+D Apixabán | Trombosis venosa confirmada, paciente estable | 10 mg VO cada 12 h por 7 días; luego 5 mg cada 12 h | No dar con sangrado activo, embarazo, síndrome antifosfolípido ni depuración menor de 30 mL/min.
+D Rivaroxabán | Alternativa a apixabán | 15 mg VO cada 12 h con alimento por 21 días; luego 20 mg al día | Mismas precauciones que apixabán.
+D Morfina | Dolor que no cede | 2 a 4 mg IV lento; repetir cada 5-15 min | Puede bajar la presión y deprimir la respiración.
+D Paracetamol | Dolor de la pierna | 1 g IV en 15 min cada 6 h. Máximo 4 g al día | Con daño hepático, máximo 3 g; en falla hepática grave, no dar.
+N1 Inicia hace ___ con dolor, edema o palidez de la pierna ___ (derecha/izquierda), de inicio ___, con ___. Factores de riesgo: ___.
+N2 Pierna dolorosa a descartar ___ (TVP, TEP, isquemia aguda, síndrome compartimental o celulitis). Wells de TVP de ___ puntos.
+N3 Ultrasonido, anticoagulación según Wells, control del dolor y revaloración en ___ h. Interconsulta a ___: ___.
+
+@m hemoptisis | Tos con sangre | tos con sangre, hemoptisis, esputo con sangre, escupe sangre, tos hemoptoica
+@g adulto | Corazón y pulmón
+@f esc-tep-2019, aafp-nac-2020, bts-oxigeno, msd-neumotorax, pmc-hemoptisis, nom-004
+@a car-tep, neu-nac
+@c wells-tep, perc, curb-65
+! Sangre en gran cantidad o que no para | Hemoptisis masiva: vía aérea protegida, posición de lado y avisar a Terapia Intensiva.
+! Sangre que ahoga o impide respirar | Proteger la vía aérea ya y avisar a Terapia Intensiva.
+! Hipoxia, taquicardia o presión baja | Pensar en embolia pulmonar o sangrado masivo: oxígeno, monitor y Wells.
+! Dolor de pecho súbito con falta de aire | Pensar en embolia pulmonar: angiotomografía si la probabilidad es alta.
+! Un pulmón sin ruidos, presión baja y distensión de yugulares | Neumotórax a tensión: descomprimir sin esperar la radiografía.
+! Vómito con sangre roja o café | Es sangrado digestivo, no pulmonar: abrir el motivo «Sangrado digestivo».
+? ¿La sangre sale con la tos? | sangre expulsada con la tos
+? ¿La sangre es roja, brillante y espumosa? | sangre roja, brillante y espumosa
+? ¿Tiene fiebre o flema con mal olor? | fiebre o esputo purulento
+? ¿Fuma o consume cocaína? | tabaquismo o cocaína
+? ¿Tiene tuberculosis o contacto con alguien con tuberculosis? | tuberculosis o contacto con tuberculosis
+? ¿Tiene cáncer o ha perdido peso sin razón? | cáncer o pérdida de peso
+? ¿Toma anticoagulante o tiene sangrado? | anticoagulación o sangrado
+? ¿Se le hinchó una pierna o hizo un viaje largo? | pierna hinchada o viaje largo
+? ¿Tuvo cirugía o inmovilidad reciente? | cirugía o inmovilidad reciente
+? ¿Tiene falta de aire o dolor de pecho? | disnea o dolor torácico
+? ¿Tiene insuficiencia cardiaca o válvula enferma? | enfermedad cardiaca
+? ¿Ya había tenido sangre al toser? | hemoptisis previa
+E Estertores localizados | estertores localizados
+E Matidez en un lado del tórax | matidez en un lado del tórax
+E Soplo cardiaco | soplo cardiaco
+E Estridor o ruido al respirar | estridor o ruido al respirar
+E Edema de una pierna | edema de una pierna
+E Saturación de oxígeno baja | saturación de oxígeno baja
+E Ingurgitación yugular | ingurgitación yugular
+P Radiografía de tórax | Masas, infiltrados, neumotórax o derrame.
+P Angiotomografía de tórax | Sangrado, embolia, bronquiectasias o tumor.
+P Biometría, coagulación y plaquetas | Anemia, sangrado y tiempos de coagulación.
+P Gasometría | Oxigenación y CO2.
+P Oximetría continua | Saturación de oxígeno.
+S Neumonía | CURB-65, cultivo y antibiótico.
+S Tuberculosis | Baciloscopía y PCR; aislamiento respiratorio.
+S Embolia pulmonar | Wells, dímero D o angiotomografía.
+S Neoplasia | Angiotomografía y broncoscopía.
+S Bronquiectasias | Tomografía de tórax.
+D Oxígeno | Hipoxia | Titular a 94-98 %; en EPOC, 88-92 % con Venturi o puntas | El exceso de oxígeno puede elevar el CO2 en EPOC.
+D Ácido tranexámico nebulizado | Sangrado que no pone en riesgo la vida | 500 mg nebulizados, 1 a 3 veces al día | Sale de una revisión, no de una guía: decidir con el adscrito. Puede dar broncoespasmo. En sangrado masivo lo primero es la vía aérea y la embolización o broncoscopia.
+D Ceftriaxona + azitromicina | Neumonía como causa | Ceftriaxona 1-2 g IV cada 24 h + azitromicina 500 mg al día | La azitromicina alarga el QT. Preguntar alergia. Tomar baciloscopía antes si se sospecha tuberculosis.
+D Suspender anticoagulante o antiagregante | Sangrado activo | Suspenderlo y anotar la hora de la última dosis | Revertir solo si el sangrado pone en riesgo la vida, con el adscrito.
+N1 Inicia hace ___ con tos y sangre en cantidad ___ (poca, moderada o abundante), de color ___, con ___. Fuma: ___.
+N2 Hemoptisis ___ (masiva o no masiva) por probable ___.
+N3 Oxígeno con meta de ___ %, vía aérea según el sangrado, estudios de imagen y ___. Interconsulta a Neumología: ___.
+
+@m nariz | Sangrado de nariz | sangrado de nariz, epistaxis, sangra la nariz, nariz sangrando, hemorragia nasal
+@g adulto | Ojos, oído y nariz
+@f aafp-epistaxis-2018, bc-epistaxis, ficha-paracetamol, nom-004
+! Sangrado que no para con presión firme | Compresión sin soltar la nariz; si sigue, valorar taponamiento y avisar a Otorrinolaringología.
+! Sangre que baja a la garganta y da vómito o tos | Pasa a la vía digestiva o respiratoria: revisar la faringe y avisar a Otorrinolaringología.
+! Sangrado con mareo, presión baja o palidez | Pérdida importante: revisar la presión; si está baja, seguir la ruta de presión muy baja.
+! Sangrado tras golpe en la cara o con fractura | Descartar fractura nasal o de base de cráneo: tomografía si hay alarma neurológica.
+! Sangrado con cefalea intensa o presión muy alta | Revisar la presión y tratar la crisis hipertensiva si está muy alta.
+! Sangrado en quien toma anticoagulante o tiene plaquetas bajas | Riesgo alto de sangrado: revisar biometría y coagulación.
+? ¿Sangra de un solo lado? | sangrado de un solo lado
+? ¿Se metió algo o se rascó la nariz? | cuerpo extraño o rascado nasal
+? ¿Tuvo golpe en la cara o la nariz? | trauma nasal reciente
+? ¿Toma anticoagulante, aspirina o antiagregante? | anticoagulantes o antiagregantes
+? ¿Tiene problemas de sangrado o moretones fáciles? | trastornos de sangrado
+? ¿Tiene hipertensión? | hipertensión
+? ¿Ya había tenido sangrados nasales? | epistaxis previa
+? ¿Usa cocaína o aspirina en exceso? | consumo de cocaína o aspirina en exceso
+? ¿Tiene congestión o infección nasal? | congestión o infección nasal
+? ¿Tiene enfermedad del hígado o de los riñones? | enfermedad hepática o renal
+? ¿Vomitó o tragó sangre? | sangre tragada o vomitada
+E Sangrado de la parte delantera de la nariz | sangrado de la parte delantera de la nariz
+E Vasos visibles en el septo | vasos visibles en el septo
+E Desviación o fractura del tabique | desviación o fractura del tabique
+E Cuerpo extraño en la nariz | cuerpo extraño en la nariz
+E Presión arterial alta al tomarla | presión arterial alta
+E Moretones o petequias | moretones o petequias
+P Biometría, plaquetas y coagulación | Anemia, plaquetas y tiempos de coagulación.
+P Presión arterial | Repetir la toma antes de tratar.
+P Tomografía de cráneo o cara | Si hay fractura o golpe fuerte.
+P Creatinina y función hepática | Si se sospecha enfermedad de base.
+S Sangrado anterior | Compresión y revisión de la nariz.
+S Sangrado posterior | Revisión de la faringe y valoración por Otorrinolaringología.
+S Trastorno de la coagulación | Biometría, tiempos y pruebas específicas.
+S Fractura nasal | Valoración por Otorrinolaringología.
+D Oximetazolina al 0.05 % | Sangrado anterior | 2 atomizaciones en la fosa que sangra, luego de limpiar los coágulos, y presionar 10-15 min | Cuidado con hipertensión sin control y cardiopatía isquémica. No usar varios días seguidos.
+D Taponamiento anterior | Sigue sangrando con presión y vasoconstrictor | Tapón o esponja nasal; retirar en unas 48 h | Requiere cita de retiro. El antibiótico no es de rutina.
+D Taponamiento posterior con sonda Foley | Sangre que baja a la garganta a pesar del tapón anterior | Inflar el globo con menos de 10 mL y dar tracción suave | Es un puente mientras llega Otorrinolaringología. Se hospitaliza con vigilancia de oxígeno.
+D Paracetamol | Dolor por el taponamiento | 1 g VO o IV cada 6 h. Máximo 4 g al día | Evitar ácido acetilsalicílico y antiinflamatorios. Con daño hepático, máximo 3 g.
+N1 Inicia hace ___ con sangrado de la nariz del lado ___, cantidad ___, ___ (espontáneo o tras golpe). Medicamentos: ___.
+N2 Epistaxis ___ (anterior o posterior) por ___.
+N3 Compresión y control del sangrado, valorar taponamiento, revisión por Otorrinolaringología en ___: ___.

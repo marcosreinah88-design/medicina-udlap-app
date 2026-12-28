@@ -5,7 +5,7 @@
 import sys,os,re
 here=os.path.dirname(os.path.abspath(__file__))
 HEAD_A='<script>try{var t=localStorage.getItem("carrera-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>'
-HEAD='<!--portadas--><script>try{var p=localStorage.getItem("carrera-portada");if(p&&p!=="original")document.documentElement.classList.add("pt-on")}catch(e){}</script><style>html.pt-on body>header.hero,html.pt-on body>section.band,html.pt-on body>main,html.pt-on body>#extra,html.pt-on body>footer{display:none!important}</style><!--/portadas-->'
+HEAD='<!--portadas--><script>try{var p=localStorage.getItem("carrera-portada");if(p&&p!=="original"&&p!=="clasica")document.documentElement.classList.add("pt-on")}catch(e){}</script><style>html.pt-on body>header.hero,html.pt-on body>section.band,html.pt-on body>main,html.pt-on body>#extra,html.pt-on body>footer{display:none!important}</style><!--/portadas-->'
 def head(s,f):
     s=re.sub(r'<!--portadas-->.*?<!--/portadas-->','',s,flags=re.S)
     if s.count(HEAD_A)!=1:sys.exit(f'{f}: no encuentro el script del tema')

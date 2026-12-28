@@ -1,0 +1,171 @@
+# id_calculadora	página	tema	subtema   (tema y subtema tal cual salen en tools-amboss/harvest.js)
+# cha2ds2-vasc (sin tema)
+# has-bled (sin tema)
+# heart
+heart	s3/fisiologia-clinica/index.html	Cardiopatía isquémica e insuficiencia cardiaca	Angina de pecho
+# timi-sest
+timi-sest	s3/fisiologia-clinica/index.html	Cardiopatía isquémica e insuficiencia cardiaca	Angina de pecho
+timi-sest	s3/fisiologia-clinica/index.html	Cardiopatía isquémica e insuficiencia cardiaca	Infarto agudo de miocardio
+# wells-tvp
+wells-tvp	s7/cardiologia/index.html	Tromboembolia pulmonar (TEP)	Clínica, ECG y TVP
+# wells-tep
+wells-tep	s7/cardiologia/index.html	Tromboembolia pulmonar (TEP)	Probabilidad clínica: Wells, Ginebra, PERC y YEARS
+wells-tep	s7/cardiologia/index.html	Tromboembolia pulmonar (TEP)	Dímero D e imagen
+# ginebra
+ginebra	s7/cardiologia/index.html	Tromboembolia pulmonar (TEP)	Probabilidad clínica: Wells, Ginebra, PERC y YEARS
+ginebra	s7/cardiologia/index.html	Tromboembolia pulmonar (TEP)	Dímero D e imagen
+# perc
+perc	s7/cardiologia/index.html	Tromboembolia pulmonar (TEP)	Probabilidad clínica: Wells, Ginebra, PERC y YEARS
+perc	s7/cardiologia/index.html	Tromboembolia pulmonar (TEP)	Dímero D e imagen
+# qtc
+qtc	s3/fisiologia-clinica/index.html	Electrocardiograma: cómo leerlo	Ondas, segmentos e intervalos
+qtc	s3/fisiologia-clinica/index.html	Electrocardiograma: cómo leerlo	Ritmo e intervalos
+# pam
+pam	s3/simulacion-iii/index.html	Choque y paro: las H y las T	PAM y metabolismo
+pam	s7/cardiologia/index.html	Choque cardiogénico	Fármacos vasoactivos
+# killip
+killip	s3/fisiologia-clinica/index.html	Cardiopatía isquémica e insuficiencia cardiaca	Infarto agudo de miocardio
+# curb-65
+curb-65	s5/imagenologia/index.html	Tórax	Neumonía
+# crb-65
+crb-65	s5/imagenologia/index.html	Tórax	Neumonía
+# gradiente-aa
+gradiente-aa	s3/simulacion-iii/index.html	Gasometría arterial	Valores normales
+gradiente-aa	s3/simulacion-iii/index.html	Gasometría arterial	Método paso a paso
+# pafi
+pafi	s3/fisiologia-clinica/index.html	Sistema respiratorio	Lesión pulmonar aguda y SDRA
+# centor
+centor	s5/otorrino/index.html	Infecciones de faringe	Viral vs. bacteriana
+centor	s5/otorrino/index.html	Infecciones de faringe	Estreptococo grupo A
+# 4ts (sin tema)
+# khorana (sin tema)
+# neutrofilos-abs
+neutrofilos-abs	s4/apps/hematologia.html	Citometría hemática (biometría)	Serie blanca
+neutrofilos-abs	s4/apps/hematologia.html	Citometría hemática (biometría)	Neutropenia (cuenta absoluta = leucocitos × (% neutrófilos + % bandas))
+# mentzer
+mentzer	s4/apps/hematologia.html	Citometría hemática (biometría)	Los tres “apellidos” de la anemia
+mentzer	s4/apps/hematologia.html	Metabolismo del hierro y anemia ferropénica	Laboratorio
+mentzer	s4/apps/hematologia.html	Hemólisis intracorpuscular	Talasemias (defecto de cantidad)
+# ipr
+ipr	s4/apps/hematologia.html	Citometría hemática (biometría)	Serie roja
+ipr	s4/apps/hematologia.html	Anemias hemolíticas: generalidades	Pruebas de hemólisis
+# child-pugh
+child-pugh	s5/gastro/index.html	Cirrosis: prevenir la descompensación y la muerte	Historia natural y estadios
+child-pugh	s5/gastro/index.html	Cirrosis: prevenir la descompensación y la muerte	Descompensación: definición y pronóstico
+child-pugh	s5/gastro/index.html	Hipertensión portal y cirrosis descompensada: Baveno VIII	Modificadores: alcohol, MASLD y factores pronósticos
+child-pugh	s5/hepatobiliar/index.html	Cirrosis: prevenir la descompensación y la muerte	Historia natural y estadios
+child-pugh	s5/hepatobiliar/index.html	Cirrosis: prevenir la descompensación y la muerte	Descompensación: definición y pronóstico
+child-pugh	s5/hepatobiliar/index.html	Hipertensión portal y cirrosis descompensada: Baveno VIII	Modificadores: alcohol, MASLD y factores pronósticos
+# meld-na
+meld-na	s5/gastro/index.html	Cirrosis: prevenir la descompensación y la muerte	Descompensación: definición y pronóstico
+meld-na	s5/hepatobiliar/index.html	Cirrosis: prevenir la descompensación y la muerte	Descompensación: definición y pronóstico
+# glasgow-blatchford
+glasgow-blatchford	s5/cirugia/index.html	Sangrado de tubo digestivo alto y bajo	Abordaje inicial del STDA
+glasgow-blatchford	s5/esofago/index.html	Sangrado de tubo digestivo alto	Estratificación y momento de la endoscopía
+glasgow-blatchford	s5/gastro/index.html	Sangrado de tubo digestivo alto	Estratificación y momento de la endoscopía
+# rockall
+rockall	s5/cirugia/index.html	Sangrado de tubo digestivo alto y bajo	Factores predictores de muerte y resangrado (STDA)
+rockall	s5/esofago/index.html	Sangrado de tubo digestivo alto	Después de la endoscopía y resangrado
+rockall	s5/gastro/index.html	Sangrado de tubo digestivo alto	Después de la endoscopía y resangrado
+# bisap
+bisap	s5/gastro/index.html	Pancreatitis aguda	Gravedad: Atlanta revisada y colecciones
+bisap	s5/hepatobiliar/index.html	Pancreatitis aguda	Gravedad: Atlanta revisada y colecciones
+# ranson
+ranson	s5/gastro/index.html	Pancreatitis aguda	Gravedad: Atlanta revisada y colecciones
+ranson	s5/hepatobiliar/index.html	Pancreatitis aguda	Gravedad: Atlanta revisada y colecciones
+# maddrey (sin tema)
+# alvarado
+alvarado	s5/imagenologia/index.html	Abdomen e hígado	Apendicitis
+# apri
+apri	s5/gastro/index.html	Pruebas de función hepática alteradas	Pruebas no invasivas de fibrosis
+apri	s5/hepatobiliar/index.html	Pruebas de función hepática alteradas	Pruebas no invasivas de fibrosis
+# fib-4
+fib-4	s5/gastro/index.html	Pruebas de función hepática alteradas	Pruebas no invasivas de fibrosis
+fib-4	s5/gastro/index.html	Enfermedad hepática esteatósica asociada a disfunción metabólica (MASLD)	Cómo encontrar la MASH en riesgo: FIB-4, VCTE y ELF
+fib-4	s5/hepatobiliar/index.html	Pruebas de función hepática alteradas	Pruebas no invasivas de fibrosis
+fib-4	s5/hepatobiliar/index.html	Enfermedad hepática esteatósica asociada a disfunción metabólica (MASLD)	Cómo encontrar la MASH en riesgo: FIB-4, VCTE y ELF
+# parkland
+parkland	s1/guias/simulacion-i.html	Trauma prehospitalario: hemorragia, choque, columna y fracturas	Fracturas y quemaduras
+# indice-choque
+indice-choque	s1/guias/simulacion-i.html	Trauma prehospitalario: hemorragia, choque, columna y fracturas	Choque
+indice-choque	x/signos/index.html	Escalas que combinan signos	Índice de choque
+# rcri
+rcri	s4/apps/cirugia.html	Intervención quirúrgica y valoración preoperatoria	Índice de Lee (riesgo cardiaco revisado)
+rcri	s4/apps/cirugia.html	Intervención quirúrgica y valoración preoperatoria	Otras escalas preoperatorias
+# choque-atls
+choque-atls	s1/guias/simulacion-i.html	Trauma prehospitalario: hemorragia, choque, columna y fracturas	Choque
+choque-atls	s4/apps/cirugia.html	Hemostasia, hemorragia y transfusión	Choque hemorrágico (ATLS)
+choque-atls	s4/apps/simulacion-iv.html		Clasificación del choque hemorrágico
+# cockcroft-gault
+cockcroft-gault	s2/guias/fisiologia.html	Fisiología renal	Depuración (clearance)
+cockcroft-gault	s3/propedeutica/index.html	Química sanguínea y función renal	Función renal †
+# ckd-epi
+ckd-epi	s3/fisiologia-clinica/index.html	Nefrología	Lesión renal aguda y crónica
+ckd-epi	s3/propedeutica/index.html	Química sanguínea y función renal	Función renal †
+# fena
+fena	s3/fisiologia-clinica/index.html	Nefrología	Lesión renal aguda y crónica
+# feurea
+feurea	s2/guias/fisiologia.html	Fisiología renal	Diuréticos
+feurea	s3/fisiologia-clinica/index.html	Nefrología	Lesión renal aguda y crónica
+# brecha-anionica
+brecha-anionica	s1/guias/bioquimica.html	Agua, pH y amortiguadores	Brecha aniónica
+brecha-anionica	s3/simulacion-iii/index.html	Gasometría arterial	Anion gap
+# delta-ratio
+delta-ratio	s3/simulacion-iii/index.html	Gasometría arterial	Anion gap
+delta-ratio	s3/simulacion-iii/index.html	Gasometría arterial	Ejemplos de clase
+# osmolaridad
+osmolaridad	s2/guias/fisiologia.html	Membrana, transporte y potencial de reposo	Osmolalidad
+# calcio-corregido
+calcio-corregido	s3/propedeutica/index.html	Electrolitos séricos	Calcio, magnesio y fósforo †
+# sodio-corregido
+sodio-corregido	s3/propedeutica/index.html	Electrolitos séricos	Sodio, potasio y cloro †
+# deficit-agua
+deficit-agua	s3/simulacion-iii/index.html	Líquidos y soluciones intravenosas	Agua corporal
+deficit-agua	s4/apps/nutricion.html	Compartimentos corporales e hidratación	Agua corporal
+# adrogue-madias
+adrogue-madias	s3/simulacion-iii/index.html	Líquidos y soluciones intravenosas	Las soluciones, una por una
+# homa-ir
+homa-ir	s4/apps/nutricion.html	Enfermedades relacionadas con la alimentación	Dislipidemia y diabetes
+# winter
+winter	s2/guias/fisiologia.html	Equilibrio ácido-base	Abordaje de la gasometría
+winter	s3/simulacion-iii/index.html	Gasometría arterial	Fórmula de Winter
+# imc
+imc	s4/apps/nutricion.html	Compartimentos corporales e hidratación	Composición corporal
+imc	s4/apps/nutricion.html	Enfermedades relacionadas con la alimentación	Obesidad
+# sc-mosteller (sin tema)
+# peso-ideal
+peso-ideal	s4/apps/nutricion.html	Requerimientos por etapa de la vida y cálculo energético	Fórmulas y factores
+peso-ideal	s4/apps/nutricion.html	Enfermedades relacionadas con la alimentación	Obesidad
+# ldl-friedewald
+ldl-friedewald	s1/guias/bioquimica.html	Lípidos: síntesis, oxidación, cetonas, colesterol y lipoproteínas	Lipoproteínas
+ldl-friedewald	s3/propedeutica/index.html	Química sanguínea y función renal	Perfil de lípidos †
+ldl-friedewald	s4/apps/nutricion.html	Enfermedades relacionadas con la alimentación	Dislipidemia y diabetes
+# glasgow
+glasgow	s1/guias/simulacion-i.html	Evaluación del paciente: primaria y secundaria	Nivel de conciencia
+glasgow	s4/apps/simulacion-iv.html		Escala de Glasgow
+# abcd2 (sin tema)
+# nihss
+nihss	s4/apps/simulacion-iv.html		EVC agudo
+nihss	s5/imagenologia/index.html	Neurorradiología	Evento vascular cerebral (EVC)
+nihss	s5/imagenologia/index.html	Neurorradiología	Código ictus: perfusión, ASPECTS y transformación hemorrágica
+# qsofa (sin tema)
+# sirs
+sirs	s4/apps/inmunologia.html	Sistema inmune innato	SIRS → muerte
+# sofa (sin tema)
+# bishop
+bishop	s6/obstetricia/index.html	Control prenatal	Resolución del embarazo e inducción
+# apgar (sin tema)
+# silverman
+silverman	s5/imagenologia/index.html	Pediatría	Dificultad respiratoria neonatal
+# holliday-segar
+holliday-segar	s4/apps/nutricion.html	Requerimientos por etapa de la vida y cálculo energético	Niñez y adolescencia
+holliday-segar	s5/gastro/index.html	Diarrea aguda	Tratamiento: rehidratación, sintomáticos y antibióticos
+holliday-segar	s6/artefactos/infectologia.html	Infecciones gastrointestinales virales	Planes de hidratación
+# phq-9
+phq-9	s5/psiquiatria/index.html	Trastorno bipolar I y II	Episodio de depresión mayor
+# gad-7
+gad-7	s5/psiquiatria/index.html	Trastorno de ansiedad generalizada	Criterios DSM‑5
+# cage
+cage	s5/psiquiatria/index.html	Patologías en las adicciones: alcohol y cannabis	Trastorno por consumo de alcohol
+# audit-c
+audit-c	s5/psiquiatria/index.html	Patologías en las adicciones: alcohol y cannabis	Trastorno por consumo de alcohol

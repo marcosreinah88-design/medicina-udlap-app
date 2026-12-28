@@ -1,0 +1,195 @@
+@id ecg
+@n Electrocardiogramas
+
+#P fa | enarm | Fibrilación auricular
+V Mujer de 68 años con hipertensión y diabetes que acude por palpitaciones de cuatro días. Está consciente, con presión arterial de 134/82 mmHg y sin datos de insuficiencia cardiaca. No tiene prótesis valvulares ni estenosis mitral.
+Q Además de controlar la frecuencia, ¿qué tratamiento reduce más su riesgo de evento vascular cerebral?
++ Anticoagulante oral directo | Tiene fibrilación auricular y riesgo embólico alto (65 años o más, hipertensión y diabetes). Sin prótesis mecánica ni estenosis mitral moderada o grave, se prefiere un anticoagulante directo.
+- Ácido acetilsalicílico | Los antiagregantes no son una alternativa a la anticoagulación en la fibrilación auricular: protegen poco y también causan sangrado.
+- Digoxina | Ayuda a controlar la frecuencia, pero no previene embolias.
+- Amiodarona | Sirve para el control del ritmo. No sustituye a la anticoagulación, que se decide por el riesgo embólico.
+I Intervalos R-R irregulares y ausencia de ondas P; la línea de base tiene una actividad auricular desorganizada. Se nota mejor en las derivaciones de las extremidades.
+E Ritmo irregularmente irregular y sin ondas P es fibrilación auricular hasta demostrar lo contrario. La anticoagulación depende del riesgo embólico, no de si el ritmo es paroxístico o permanente.
+F esc-fa-2024
+
+#P flutter | usmle | Flutter auricular típico
+V Hombre de 63 años con palpitaciones desde ayer. Está estable. La frecuencia ventricular es regular, cercana a 75 por minuto.
+Q ¿Cuál es el mecanismo más probable de esta arritmia?
++ Macrorreentrada alrededor del anillo tricuspídeo | Es el circuito del flutter típico. Pasa por el istmo cavotricuspídeo, y por eso la ablación de ese istmo suele ser curativa.
+- Reentrada dentro del nodo auriculoventricular | Produce taquicardia regular con ondas P ocultas o pegadas al QRS, no ondas en dientes de sierra.
+- Focos ectópicos múltiples en las venas pulmonares | Es el disparador habitual de la fibrilación auricular, que tiene un ritmo irregular y sin ondas auriculares organizadas.
+- Automatismo aumentado del nodo sinusal | Daría taquicardia sinusal, con una onda P normal antes de cada QRS.
+- Reentrada por una vía accesoria auriculoventricular | Causa taquicardia por reentrada auriculoventricular. En ritmo sinusal puede dejar PR corto y onda delta.
+I Ondas auriculares en dientes de sierra en II, III y aVF, sin línea isoeléctrica entre ellas (los recuadros las señalan en la tira de II). Hay cuatro ondas por cada QRS: conducción 4:1.
+E En el flutter típico las aurículas van cerca de 300 por minuto. La frecuencia ventricular depende del bloqueo: 150 con 2:1 y 75 con 4:1.
+F esc-tsv-2019
+
+#P iam-inferior | mir | Infarto inferior con posible afectación del ventrículo derecho
+V Hombre de 59 años con dolor torácico opresivo de una hora. Presión arterial de 86/54 mmHg, ingurgitación yugular y campos pulmonares limpios.
+Q Además de activar la reperfusión inmediata, ¿qué conducta es la más adecuada?
++ Registrar derivaciones derechas y evitar los nitratos | Hipotensión, yugulares ingurgitadas y pulmones limpios en un infarto inferior sugieren infarto del ventrículo derecho. V4R lo confirma. Ese ventrículo depende de la precarga y los nitratos pueden causar hipotensión grave.
+- Administrar nitroglicerina para aliviar el dolor | Baja la precarga y puede precipitar choque si está afectado el ventrículo derecho. Además ya está hipotenso.
+- Administrar furosemida intravenosa | No hay congestión pulmonar. Quitar volumen empeora el gasto del ventrículo derecho.
+- Esperar la troponina antes de reperfundir | La elevación del ST con cuadro típico basta para decidir. Esperar el resultado retrasa la reperfusión.
+I Elevación marcada del ST en II, III y aVF, con descenso recíproco en I y aVL.
+E En todo infarto inferior se registran derivaciones derechas. Elevación en III mayor que en II, con descenso en I y aVL, orienta a la coronaria derecha.
+F aha-sca-2025, esc-sca-2023
+
+#P iam-anterior | enarm | Infarto anteroseptal
+V Hombre de 54 años, fumador, con dolor retroesternal opresivo y diaforesis de 90 minutos de evolución.
+Q ¿Qué arteria es la que con mayor probabilidad está ocluida?
++ Descendente anterior | Irriga el tabique y la cara anterior del ventrículo izquierdo, que se exploran en V1 a V4.
+- Coronaria derecha | Su oclusión eleva el ST en II, III y aVF, la cara inferior.
+- Circunfleja | Suele afectar la cara lateral (I, aVL, V5 y V6) o la posterior, con descenso del ST en V1 a V3.
+- Marginal obtusa | Es rama de la circunfleja y da cambios laterales, no anteroseptales.
+I Elevación del ST en V1, V2 y V3. Las derivaciones inferiores y V5 y V6 no muestran una elevación comparable.
+E Cara y arteria: V1 a V4, descendente anterior; II, III y aVF, coronaria derecha en la mayoría; I, aVL, V5 y V6, circunfleja.
+F esc-sca-2023, gpc-iam
+
+#P pericarditis | enarm | Pericarditis aguda
+V Hombre de 27 años con dolor torácico punzante que empeora al acostarse y mejora al inclinarse hacia adelante. Tuvo un cuadro gripal hace diez días.
+Q ¿Cuál es el tratamiento inicial de elección?
++ Antiinflamatorio no esteroideo más colchicina | Es la primera línea en la pericarditis aguda. La colchicina reduce las recurrencias.
+- Prednisona a dosis altas | Los corticoides de entrada se asocian a más recurrencias. Se reservan para contraindicación o falla de la primera línea y causas específicas.
+- Trombólisis intravenosa | No es un infarto: la elevación del ST es difusa y no respeta un territorio coronario. Trombolizar expone a hemopericardio.
+- Pericardiocentesis | Se indica en taponamiento o sospecha de derrame purulento o neoplásico, no en una pericarditis sin complicaciones.
+I Elevación del ST difusa y cóncava en varias derivaciones de territorios distintos, con descenso del segmento PR; aVR muestra lo contrario.
+E ST elevado en casi todas las derivaciones más PR descendido orienta a pericarditis. En el infarto la elevación respeta un territorio y hay cambios recíprocos.
+F esc-peri-2025, gpc-pericarditis
+
+#P wpw | usmle | Síndrome de Wolff-Parkinson-White
+V Mujer de 24 años con episodios de palpitaciones súbitas. El electrocardiograma se tomó sin síntomas.
+Q Si llega a urgencias con fibrilación auricular rápida, irregular y de QRS ancho, estable, ¿qué fármaco está contraindicado?
++ Verapamilo | Frena el nodo auriculoventricular y favorece el paso por la vía accesoria. La respuesta ventricular puede acelerarse hasta fibrilación ventricular. Lo mismo aplica a diltiazem, betabloqueadores, digoxina y adenosina.
+- Procainamida | Es una de las opciones en la fibrilación auricular preexcitada estable, porque retrasa la conducción por la vía accesoria.
+- Ibutilida | También se acepta para restaurar el ritmo sinusal en la fibrilación auricular preexcitada.
+- Cardioversión eléctrica sincronizada | No está contraindicada: es de elección si hay inestabilidad y una alternativa si los fármacos fallan.
+- Heparina | No modifica la conducción. Se indica según el riesgo embólico y la duración de la arritmia.
+I Intervalo PR corto, inicio empastado del QRS (onda delta) y QRS algo ancho. Se ve bien en I, II y V4 a V6.
+E PR corto, onda delta y QRS ancho en ritmo sinusal es preexcitación. El tratamiento definitivo en sintomáticos es la ablación de la vía accesoria.
+F esc-tsv-2019
+
+#P tsv | enarm | Taquicardia supraventricular
+V Mujer de 31 años con palpitaciones de inicio súbito hace 40 minutos. Está consciente, sin dolor torácico, con presión arterial de 118/76 mmHg.
+Q ¿Cuál es la primera medida?
++ Maniobra de Valsalva modificada | En una taquicardia regular de QRS angosto y estable se empieza con maniobras vagales. La forma modificada, con elevación de piernas, revierte más episodios.
+- Adenosina intravenosa | Es el paso siguiente si fallan las maniobras vagales.
+- Cardioversión eléctrica sincronizada | Se reserva para inestabilidad hemodinámica o falla del tratamiento farmacológico.
+- Amiodarona intravenosa | Es una opción tardía; no es la primera medida en una paciente estable con QRS angosto.
+I Taquicardia regular, muy rápida, de QRS angosto y sin ondas P claras antes de cada complejo. Las flechas señalan un descenso del ST relacionado con la frecuencia.
+E Estable con QRS angosto y regular: maniobra vagal, después adenosina, después calcioantagonista o betabloqueador. Inestable: cardioversión sincronizada.
+F esc-tsv-2019, aha-acls-2025
+
+#P bav3 | mir | Bloqueo auriculoventricular completo
+V Mujer de 77 años con dos síncopes en la última semana. No toma fármacos que frenen el nodo auriculoventricular. Potasio y función tiroidea normales.
+Q ¿Cuál es el tratamiento definitivo?
++ Marcapasos permanente | Bloqueo de tercer grado sin causa reversible: el marcapasos está indicado, y más si hay síncope.
+- Atropina oral de mantenimiento | La atropina es una medida temporal en bradicardia sintomática, no un tratamiento a largo plazo.
+- Desfibrilador automático implantable | Previene la muerte por arritmias ventriculares. Aquí el problema es la falta de conducción.
+- Ablación del nodo auriculoventricular | Produce justamente un bloqueo completo. Se usa en arritmias auriculares no controladas junto con marcapasos.
+I Las ondas P siguen su propio ritmo y no guardan relación con los QRS, que van lentos y regulares, cerca de 40 por minuto. El QRS angosto indica un escape de la unión.
+E Aurículas y ventrículos por su lado, con P-P y R-R regulares y PR que cambia sin patrón: bloqueo de tercer grado.
+F esc-marcapasos-2021
+
+#P hiperk | enarm | Hiperpotasemia
+V Hombre de 58 años con enfermedad renal crónica en hemodiálisis que faltó a dos sesiones. Refiere debilidad.
+Q ¿Qué se administra primero?
++ Gluconato de calcio intravenoso | Estabiliza la membrana del miocardio en minutos. Con cambios en el electrocardiograma va antes que cualquier medida para bajar el potasio.
+- Insulina rápida con glucosa | Mete potasio a la célula y es el paso siguiente, pero no protege el corazón de inmediato.
+- Resina de intercambio oral | Elimina potasio en horas. No sirve como tratamiento urgente.
+- Furosemida intravenosa | Con función renal muy reducida su efecto es escaso; este paciente necesitará hemodiálisis.
+I Ondas T altas, picudas y de base estrecha, más notorias en V2 y V3 (recuadro). No se distinguen bien las ondas P y el QRS está ensanchado.
+E Orden en la hiperpotasemia con cambios eléctricos: calcio para proteger, insulina con glucosa y salbutamol para redistribuir, y diálisis o diurético para eliminar.
+F msd-hiperk
+
+#P torsades | usmle | Taquicardia ventricular polimorfa (torsades de pointes)
+V Mujer de 46 años hospitalizada que recibe metadona y levofloxacino. El monitor registra episodios como este, que ceden solos. Entre ellos tiene pulso y está consciente. QT corregido previo de 580 ms.
+Q ¿Cuál es el tratamiento farmacológico inicial?
++ Sulfato de magnesio intravenoso | Es la primera línea en torsades de pointes, aun con magnesio sérico normal. También se suspenden los fármacos que alargan el QT y se corrige el potasio.
+- Amiodarona | Prolonga el QT y puede perpetuar la arritmia.
+- Procainamida | Es antiarrítmico de clase IA: también prolonga el QT.
+- Adenosina | Sirve en taquicardias supraventriculares por reentrada nodal. No actúa en esta arritmia.
+- Verapamilo | Puede causar colapso en taquicardias de QRS ancho y no corrige la causa.
+I QRS anchos cuya amplitud y dirección cambian de forma progresiva, como si giraran alrededor de la línea de base (recuadro). Al final vuelve el ritmo previo.
+E QT largo más taquicardia polimorfa es torsades. Si no hay pulso o no cede, desfibrilación. Si recurre pese al magnesio, se acelera el ritmo con marcapasos o isoproterenol.
+F aha-acls-2025, esc-av-2022
+
+#P qt-largo | usmle | Síndrome de QT largo
+V Mujer de 19 años con síncope al sonar el despertador. Una prima murió de forma súbita a los 20 años. QT corregido de 559 ms con electrolitos normales. En urgencias tiene náusea.
+Q ¿Cuál de estos fármacos se debe evitar?
++ Ondansetrón | Prolonga el QT y puede desencadenar torsades de pointes en quien ya lo tiene muy largo.
+- Sulfato de magnesio | No prolonga el QT. Es, de hecho, el tratamiento de torsades.
+- Cloruro de potasio oral | Mantener el potasio en el rango normal alto ayuda en el QT largo.
+- Propranolol | Los betabloqueadores no selectivos son la primera línea en el QT largo congénito.
+- Paracetamol | No tiene un efecto relevante sobre el QT.
+I El intervalo QT es largo para la frecuencia: la onda T termina más allá de la mitad del R-R. Además hay ondas T invertidas en precordiales.
+E Síncope con sobresalto auditivo o esfuerzo más muerte súbita familiar obliga a medir el QT. Regla rápida: a frecuencia normal, el QT no debe pasar de la mitad del R-R.
+F esc-av-2022
+
+#P brugada | mir | Síndrome de Brugada
+V Hombre de 38 años recuperado de un paro por fibrilación ventricular mientras dormía. Está afebril, sin fármacos y con ecocardiograma y coronarias normales.
+Q ¿Qué tratamiento reduce su riesgo de muerte súbita?
++ Desfibrilador automático implantable | Es la indicación clara en Brugada con paro cardiaco recuperado o taquicardia ventricular sostenida.
+- Flecainida | Bloquea canales de sodio: acentúa el patrón y puede provocar arritmias. Se usa como prueba de provocación, no como tratamiento.
+- Metoprolol | Los betabloqueadores no previenen las arritmias del Brugada.
+- Marcapasos bicameral | Trata bradicardias; no termina una fibrilación ventricular.
+I Elevación del ST descendente «en bóveda» de 2 mm o más, seguida de T negativa, en V1 y V2 (flechas). Es el patrón tipo 1.
+E El tipo 1 es el único diagnóstico. La fiebre lo desenmascara: hay que tratarla pronto y evitar los bloqueadores de sodio.
+F esc-av-2022
+
+#P wellens | usmle | Síndrome de Wellens
+V Hombre de 61 años que tuvo dolor torácico opresivo esta mañana. Ya no tiene dolor y la primera troponina es normal. Este trazo se tomó sin dolor.
+Q ¿Cuál es la conducta más adecuada?
++ Hospitalizar y programar coronariografía temprana | El patrón indica estenosis crítica de la descendente anterior proximal, con riesgo de un infarto anterior extenso en los días siguientes.
+- Prueba de esfuerzo antes del alta | Está contraindicada en la práctica: puede precipitar la oclusión y un infarto.
+- Alta con cita en cardiología en un mes | La troponina normal y la ausencia de dolor no descartan el riesgo. El patrón aparece justo cuando el dolor ya cedió.
+- Trombólisis intravenosa | No hay elevación del ST con dolor en curso. Los trombolíticos no se indican en este contexto.
+- Antiinflamatorio y colchicina | Serían para pericarditis, que muestra elevación difusa del ST.
+I Ondas T bifásicas, primero positivas y luego negativas, en V2, V3 y V4 (flechas), sin elevación importante del ST ni ondas Q.
+E Wellens: dolor que ya cedió, T bifásica (tipo A) o T muy invertida (tipo B) en V2 y V3, enzimas casi normales. Significa descendente anterior a punto de cerrarse.
+F sp-wellens, aha-sca-2025
+
+#P tv | enarm | Taquicardia ventricular monomorfa
+V Hombre de 66 años con infarto previo que presenta palpitaciones, diaforesis y somnolencia. Presión arterial de 78/46 mmHg, con pulso.
+Q ¿Cuál es el tratamiento inmediato?
++ Cardioversión eléctrica sincronizada | Taquicardia de QRS ancho con pulso e inestabilidad: hipotensión y alteración del estado de alerta. La descarga va sincronizada.
+- Desfibrilación no sincronizada | Es para la taquicardia ventricular sin pulso y la fibrilación ventricular.
+- Amiodarona en infusión | Es una opción si está estable. En un paciente inestable retrasa el tratamiento eficaz.
+- Verapamilo intravenoso | Puede provocar colapso y paro en una taquicardia ventricular.
+I Taquicardia regular de QRS ancho, con todos los complejos iguales entre sí en cada derivación.
+E Taquicardia de QRS ancho en alguien con cardiopatía estructural se trata como ventricular hasta demostrar lo contrario. Con pulso e inestable, sincronizar; sin pulso, desfibrilar.
+F aha-acls-2025, esc-av-2022
+
+#P tep-ecg | enarm | Tromboembolia pulmonar
+V Mujer de 42 años con disnea súbita y dolor pleurítico seis días después de una cirugía de rodilla. Presión arterial de 122/78 mmHg, frecuencia cardiaca de 118 y saturación de 90 %. La pantorrilla derecha está aumentada de volumen. Función renal normal.
+Q ¿Qué estudio confirma el diagnóstico?
++ Angiotomografía de arterias pulmonares | Es la prueba de elección en una paciente estable con probabilidad alta. No debe retrasar el inicio de la anticoagulación.
+- Dímero D | Sirve para descartar cuando la probabilidad es baja o intermedia. Aquí es alta y además saldría elevado por la cirugía.
+- Ecocardiograma transtorácico | Valora el ventrículo derecho y ayuda en pacientes inestables. Si es normal no descarta embolia.
+- Troponina | Estratifica el riesgo una vez hecho el diagnóstico. No lo confirma.
+I Taquicardia sinusal con onda S en I, onda Q en III y T invertida en III: el patrón S1Q3T3, que viene señalado en el trazo.
+E El hallazgo más frecuente en la embolia pulmonar es la taquicardia sinusal. El S1Q3T3 orienta a sobrecarga derecha, pero ni es sensible ni es específico.
+F aha-tep-2026, esc-tep-2019
+
+#P bri | mir | Bloqueo de rama izquierda
+V Mujer de 71 años con hipertensión, asintomática, en valoración preoperatoria.
+Q ¿Qué trastorno de la conducción muestra el trazo?
++ Bloqueo completo de rama izquierda | QRS ancho con complejos negativos profundos en V1 y R ancha sin onda Q en I, aVL y V6. El ST y la T van en sentido opuesto al QRS.
+- Bloqueo completo de rama derecha | Daría rSR' en V1 y una S ancha en I y V6.
+- Preexcitación por vía accesoria | El PR sería corto y habría onda delta al inicio del QRS.
+- Hemibloqueo anterior izquierdo aislado | Desvía el eje a la izquierda, pero no ensancha el QRS de esta forma.
+I QRS ancho, rS o QS profunda en V1 a V3, y R ancha y mellada en I, aVL y V6 con T invertida discordante.
+E En el bloqueo de rama izquierda la elevación del ST en V1 a V3 es esperable. Con dolor torácico se usan los criterios de Sgarbossa: importa la elevación concordante con el QRS.
+F sp-bri, esc-marcapasos-2021
+
+#P hipok | usmle | Hipopotasemia
+V Mujer de 57 años que toma hidroclorotiazida y tiene vómito desde hace cinco días. Presenta debilidad muscular. El potasio sigue en 2.6 mEq/L después de dos días de reposición adecuada.
+Q ¿Qué alteración explica mejor que no corrija?
++ Hipomagnesemia | La falta de magnesio aumenta la pérdida renal de potasio. Mientras no se corrija, la reposición de potasio no funciona. Las tiazidas causan las dos.
+- Hiponatremia | Puede coexistir por la tiazida, pero no impide corregir el potasio.
+- Hipocalcemia | Alarga el QT a expensas del ST. No causa pérdida renal de potasio.
+- Hiperfosfatemia | No interviene en el manejo renal del potasio.
+- Hiperuricemia | Es un efecto frecuente de las tiazidas, sin relación con la refractariedad.
+I Descenso del ST en las derivaciones inferiores (flechas) y ondas U prominentes después de la T en V3 a V5 (puntas de flecha).
+E Hipopotasemia que no corrige: medir y reponer magnesio. En el trazo se busca T aplanada, ST descendido y onda U.
+F msd-hipok

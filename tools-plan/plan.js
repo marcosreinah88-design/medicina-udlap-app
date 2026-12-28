@@ -2,7 +2,7 @@
   /* ---------- el plan de estudio por examen (v2) ----------
      Reparte los temas de cada examen entre los días que faltan según el tiempo que de verdad tienes:
      horas por día (entre semana, sábado, domingo), Mi horario (días con muchas clases = menos tiempo),
-     el tiempo de tus pendientes, días sin clases UDLAP y días que marcas como "no puedo estudiar".
+     el tiempo de tus pendientes, días sin clases y días que marcas como "no puedo estudiar".
      Los exámenes más cercanos se acomodan primero; el siguiente usa lo que queda. Si te atrasas,
      los temas que no hiciste se vuelven a repartir solos y te aviso. Todo vive en state.plan (se sincroniza). */
   const PL_DIF={1:{l:"Fácil",f:.6},2:{l:"Normal",f:1},3:{l:"Difícil",f:1.6}};
@@ -157,7 +157,7 @@
     h+=det("cfg",`Ajustar mi plan <small>${plDur(c.wd)} entre semana · ${plDur(c.sa)} sáb · ${plDur(c.su)} dom</small>`,
       `<div class="pl-cfg"><label>Lunes a viernes<select data-plc="wd">${opt(c.wd,H)}</select></label><label>Sábado<select data-plc="sa">${opt(c.sa,H)}</select></label><label>Domingo<select data-plc="su">${opt(c.su,H)}</select></label><label>Un tema normal<select data-plc="tm">${opt(c.tm,TM)}</select></label></div>`+
       sw("hor","Usar Mi horario","Los días con más de 4 h de clase te dejo menos tiempo")+sw("pen","Contar mis pendientes","Resto el tiempo de tareas, proyectos y lecturas antes de su entrega")+sw("rev","Repaso general un día antes","El día antes del examen solo repasas")+
-      `<p class="pl-hint">Días sin clases UDLAP cuentan como sábado. Para un día en que no puedas estudiar, tócalo en el calendario de «Mis exámenes».</p>`+
+      `<p class="pl-hint">Días sin clases cuentan como sábado. Para un día en que no puedas estudiar, tócalo en el calendario de «Mis exámenes».</p>`+
       (offs.length?`<div class="pl-offs">${offs.map(d=>`<button type="button" class="mini" data-ploff="${d}" title="Quitar">${esc(nice(d))} ✕</button>`).join("")}</div>`:"")+
       (Object.keys(P.pin).length?`<button type="button" class="linkbtn" data-plact="unpin">Quitar los temas que moví a mano (${Object.keys(P.pin).length})</button>`:""),"pl-det pl-cfgd");
     return `<div class="pl-top">${h}</div>`;
@@ -181,7 +181,7 @@
   async function planAI(id){
     const e=state.exams.find(x=>x.id===id),key=plKey();if(!e||!key||!e.topics.length)return;
     plAiMsg[id]="…";render();
-    const prompt=`Eres tutor de un estudiante de Medicina (UDLAP, México) que prepara el examen "${e.name}". Para cada tema estima cuánto cuesta estudiarlo comparado con un tema típico de esa materia: 1 = corto o fácil, 2 = normal, 3 = largo o difícil (mucha fisiopatología, clasificaciones, fármacos o dosis). Temas:\n`+e.topics.map((x,i)=>i+". "+x).join("\n");
+    const prompt=`Eres tutor de un estudiante de Medicina (México) que prepara el examen "${e.name}". Para cada tema estima cuánto cuesta estudiarlo comparado con un tema típico de esa materia: 1 = corto o fácil, 2 = normal, 3 = largo o difícil (mucha fisiopatología, clasificaciones, fármacos o dosis). Temas:\n`+e.topics.map((x,i)=>i+". "+x).join("\n");
     const S=(type,x)=>Object.assign({type},x||{});
     const body=JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{responseMimeType:"application/json",temperature:.2,
       responseSchema:S("OBJECT",{properties:{temas:S("ARRAY",{items:S("OBJECT",{properties:{i:S("INTEGER"),d:S("INTEGER")},required:["i","d"]})})},required:["temas"]})}});
@@ -190,11 +190,11 @@
       let r;for(const m of ["gemini-flash-latest","gemini-3.8-flash","gemini-2.5-flash"]){r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":key},body});if(r.status!==404)break}
       if(r.status===429)throw new Error("Llegaste al límite gratis de Gemini por ahora; intenta en un rato.");
       if(!r.ok)throw new Error("Gemini respondió con error "+r.status+".");
-      const j=await r.json(),tx=(((j.candidates||[])[0]||{}).content||{}).parts;const x=JSON.parse((tx||[]).map(p=>p.text||"").join("").replace(/^```(json)?|```$/g,"").trim());
+      const j=await r.json(),tx=(((j.candidates||[])[0]||{}).content||{}).parts;const x=JSON.parse((tx||[]).map(p=>p.text||"").join("").replace(/^```(json)?|```$/g,"").trim())||{};
       let n=0;const P=state.plan;
       for(const o of x.temas||[]){const i=+o.i,d=+o.d;if(!(i>=0&&i<e.topics.length)||![1,2,3].includes(d))continue;const k=e.id+"|"+e.topics[i];if(d===2)delete P.dif[k];else P.dif[k]=d;n++}
       msg=n?"Listo: Gemini calificó "+n+" temas. Puedes cambiar cualquiera tocándolo.":"Gemini no regresó temas; intenta otra vez.";
-    }catch(err){msg=err&&err.message&&!/JSON|Unexpected/.test(err.message)?err.message:(navigator.onLine===false?"Sin conexión: esto necesita internet.":"No entendí la respuesta de Gemini; intenta otra vez.")}
+    }catch(err){msg=navigator.onLine===false||err instanceof TypeError?"Sin conexión: esto necesita internet.":err&&err.message&&!/JSON|Unexpected/.test(err.message)?err.message:"No entendí la respuesta de Gemini; intenta otra vez."}/* «Failed to fetch» = sin red */
     plAiMsg[id]=msg;save();
   }
   (()=>{

@@ -1,11 +1,11 @@
 <section class="op o2" id="op-monitor" hidden>
   <div class="m-room gut">
     <div class="m-dev">
-      <div class="m-brand"><span><i></i>MONITOR UDLAP · MED-{{SEMN}}</span><span id="mMode">MODO ESTUDIO</span></div>
+      <div class="m-brand"><span><i></i>MONITOR · MED-{{SEMN}}</span><span id="mMode">MODO ESTUDIO</span></div>
       <div class="m-scr">
         <div class="m-top">
-          <img class="esc" alt="Escudo UDLAP">
-          <div class="pt"><span>CAMA 0{{SEMN}} · ESTUDIANTE DE MEDICINA · {{SEM}} SEMESTRE</span><b><span class="pt-name"></span></b></div>
+          <img class="esc" alt="Logo">
+          <div class="pt"><span>CAMA 0{{SEMN}} · {{SEM}} SEMESTRE</span><b><span class="pt-name"></span></b></div>
           <span class="m-live">EN VIVO</span>
           <span class="m-clock" id="mClock">--:--:--</span>
         </div>
@@ -17,17 +17,18 @@
           </div>
           <div class="m-par">
             <div class="m-p hr"><small>RACHA <em>récord {{BEST}}</em></small><b><svg class="hrt" id="mHrt" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg><span data-count="{{STREAK}}">{{STREAK}}</span><sub>días</sub></b><p>días seguidos estudiando</p></div>
-            <div class="m-p sp"><small>AVANCE <em>meta 100</em></small><b><span data-count="{{PCT}}">{{PCT}}</span><sub>%</sub></b><div class="m-bar"><i style="width:{{PCT}}%"></i></div><p>{{STAGE}} de 10 etapas de la carrera</p></div>
-            <div class="m-p bp"><small>GUÍAS / TEMAS <em>({{SEMG}} sem)</em></small><b><span data-count="{{GUIAS}}">{{GUIAS}}</span>/<span data-count="{{TEMAS}}">{{TEMAS}}</span></b><p>en tu repositorio</p></div>
-            <div class="m-p rr"><small>META DE HOY <em id="mGoalL">temas</em></small><b id="mGoal">2/3</b><p id="mGoalP">Falta 1 tema: delirium</p><button type="button" id="mStep">+1 TEMA</button></div>
+            <div class="m-p sp"><small>AVANCE <em>{{SEM}} semestre</em></small><b><span data-count="{{PCT}}">{{PCT}}</span><sub>%</sub></b><div class="m-bar"><i style="width:{{PCT}}%"></i></div><p>de tus subtemas de {{SEM}} ya vistos</p></div>
+            <div class="m-p bp"><small>GUÍAS / TEMAS</small><b><span data-count="{{GUIAS}}">{{GUIAS}}</span>/<span data-count="{{TEMAS}}">{{TEMAS}}</span></b><p>en tu repositorio</p></div>
+            <div class="m-p rr"><small>META DE HOY <em id="mGoalL">temas</em></small><b id="mGoal"></b><p id="mGoalP"></p><button type="button" id="mStep">+1 TEMA</button></div>
           </div>
         </div>
-        <div class="m-alarm on" id="mAlarm"><svg class="tri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></svg><span id="mAlT">ALARMA MEDIA · Pendiente urgente: Entregar caso clínico de Gastro</span><button type="button" id="mSil">Silenciar 2 min</button><button type="button" class="ok" id="mOk">Hecho</button></div>
-        <div class="m-tick"><div id="mTick"></div></div>
+        <div class="m-alarm on" id="mAlarm"><svg class="tri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></svg><span id="mAlT"></span><button type="button" id="mSil">Silenciar 2 min</button><button type="button" class="ok" id="mOk">Ver</button></div>
+        <div class="m-tick"><div id="mTick" data-no-i18n></div></div>
       </div>
       <div class="m-keys" id="mKeys"></div>
     </div>
   </div>
+  <div class="gut m-sec"><div class="wrap"><div class="pt-hoy m-hoy dos" data-hoy="Plan de hoy"></div></div></div>
   <div class="gut m-sec"><div class="wrap">
     <div class="m-q pt-q dk"><slot name="q-monitor"></slot></div>
   </div></div>

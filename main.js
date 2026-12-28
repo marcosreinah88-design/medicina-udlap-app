@@ -1,4 +1,4 @@
-// Medicina UDLAP (Marcos David Reinah Guzmán)
+// Carrera de Medicina (Marcos David Reinah Guzmán)
 // Todo el contenido viene dentro de la app (carpeta site/) y funciona sin internet.
 // Cuando hay internet, la app revisa UPDATE_URL y baja solo los archivos que cambiaron.
 // Seguridad: solo acepta actualizaciones firmadas (manifest.sig, Ed25519), revisa la huella de cada archivo
@@ -37,6 +37,11 @@ function inside(root, rel) {
   return p.startsWith(root + path.sep) ? p : null;
 }
 
+/* Sin avisos del llavero (1.5.1): Chromium pedía cada vez la clave «… Safe Storage» del llavero de macOS
+   para cifrar sus cookies. La app no guarda nada en el llavero ni usa cookies (la clave de sincronización vive en el
+   almacenamiento de la página y viaja cifrada con su propia llave AES), así que se usa el llavero de prueba de Chromium
+   y macOS ya no pregunta. No cambia ningún dato guardado. */
+app.commandLine.appendSwitch("use-mock-keychain");
 app.enableSandbox();
 if (!app.requestSingleInstanceLock()) app.exit(0);
 
@@ -54,7 +59,7 @@ let SEED = "[]"; try { SEED = fs.readFileSync(path.join(__dirname, "seed-cto.jso
 
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; " +
   "font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com " +
-  "https://generativelanguage.googleapis.com; frame-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; " +
+  "https://generativelanguage.googleapis.com https://guardia-equipo.vercel.app; frame-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; " +
   "base-uri 'self'; form-action 'none'";
 const SEC_HEADERS = { "content-security-policy": CSP, "x-content-type-options": "nosniff", "referrer-policy": "no-referrer",
   "cross-origin-opener-policy": "same-origin", "permissions-policy": "camera=(), microphone=(), geolocation=(), usb=(), serial=(), hid=(), payment=()" };
@@ -74,6 +79,12 @@ function adaptIndex(html) {
 const sha = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
 const verified = new Map();
 function resolveFile(rel) {
+  /* manifest.json no viene en su propia lista: si hay una versión descargada (ya verificada por firma), se usa esa
+     (antes Ajustes siempre mostraba la fecha de la versión que trae la app) */
+  if (rel === "manifest.json" && activeMan && activeMan !== bundledMan) {
+    const m = inside(CACHE, "manifest.json");
+    if (m && fs.existsSync(m)) return m;
+  }
   const want = activeMan && activeMan !== bundledMan && activeMan.files[rel];
   const inCache = want && inside(CACHE, rel);
   if (inCache && fs.existsSync(inCache)) {
@@ -112,34 +123,47 @@ async function checkForUpdate(win) {
   updating = true;
   try {
     const t = Date.now();
-    const res = await net.fetch(UPDATE_URL + "/manifest.json?t=" + t, { cache: "no-store" });
-    const sres = await net.fetch(UPDATE_URL + "/manifest.sig?t=" + t, { cache: "no-store" });
+    /* con tope de tiempo: una conexión colgada ya no deja las actualizaciones trabadas hasta reiniciar */
+    const res = await net.fetch(UPDATE_URL + "/manifest.json?t=" + t, { cache: "no-store", signal: AbortSignal.timeout(30000) });
+    const sres = await net.fetch(UPDATE_URL + "/manifest.sig?t=" + t, { cache: "no-store", signal: AbortSignal.timeout(30000) });
     if (!res.ok || !sres.ok) return;
     const raw = Buffer.from(await res.arrayBuffer());
     const sigText = (await sres.text()).trim();
     if (!signatureOk(raw, sigText)) { console.log("Actualización rechazada: la firma no es válida"); return; }
     let remote; try { remote = JSON.parse(raw.toString("utf8")); } catch (e) { return; }
     if (!validManifest(remote) || (activeMan && remote.version <= activeMan.version)) return;
-    let changed = 0;
+    /* En dos fases: 1) todo lo nuevo se baja y verifica aparte (STAGE), sin tocar la copia que se está usando;
+       2) solo si TODO llegó bien, se pasa a la copia activa de golpe. Si se corta a la mitad, la app sigue entera
+       con la versión anterior y lo ya bajado se reutiliza en el siguiente intento. */
+    const STAGE = path.join(CACHE, ".nuevo");
+    const plan = [];
     for (const [rel, h] of Object.entries(remote.files)) {
-      const target = inside(CACHE, rel);
-      if (!target) continue;
-      if (bundledMan.files[rel] === h) { if (fs.existsSync(target)) fs.unlinkSync(target); continue; }
+      const target = inside(CACHE, rel), staged = inside(STAGE, rel);
+      if (!target || !staged) continue;
+      if (bundledMan.files[rel] === h) { plan.push([target, null]); continue; }
       if (fs.existsSync(target) && sha(fs.readFileSync(target)) === h) continue;
-      const r = await net.fetch(UPDATE_URL + "/" + rel.split("/").map(encodeURIComponent).join("/"), { cache: "no-store" });
-      if (!r.ok) throw new Error("descarga " + rel);
-      const buf = Buffer.from(await r.arrayBuffer());
-      if (sha(buf) !== h) throw new Error("archivo alterado o incompleto " + rel);
-      fs.mkdirSync(path.dirname(target), { recursive: true });
-      fs.writeFileSync(target + ".tmp", buf);
-      fs.renameSync(target + ".tmp", target);
-      changed++;
+      if (!(fs.existsSync(staged) && sha(fs.readFileSync(staged)) === h)) {
+        const r = await net.fetch(UPDATE_URL + "/" + rel.split("/").map(encodeURIComponent).join("/"), { cache: "no-store", signal: AbortSignal.timeout(60000) });
+        if (!r.ok) throw new Error("descarga " + rel);
+        const buf = Buffer.from(await r.arrayBuffer());
+        if (sha(buf) !== h) throw new Error("archivo alterado o incompleto " + rel);
+        fs.mkdirSync(path.dirname(staged), { recursive: true });
+        fs.writeFileSync(staged + ".tmp", buf);
+        fs.renameSync(staged + ".tmp", staged);
+      }
+      plan.push([target, staged]);
     }
+    let changed = 0;
+    for (const [target, staged] of plan) {
+      if (staged) { fs.mkdirSync(path.dirname(target), { recursive: true }); fs.renameSync(staged, target); changed++; }
+      else if (fs.existsSync(target)) fs.unlinkSync(target);
+    }
+    try { fs.rmSync(STAGE, { recursive: true, force: true }); } catch (e) {}
     fs.writeFileSync(path.join(CACHE, "manifest.json"), raw);
     fs.writeFileSync(path.join(CACHE, "manifest.sig"), sigText);
     activeMan = remote;
     verified.clear();
-    if (changed) fire("Medicina UDLAP se actualizó", "Hay contenido nuevo en tu repositorio. Abre la app para verlo.", "");
+    if (changed) fire("Carrera de Medicina se actualizó", "Hay contenido nuevo en tu repositorio. Abre la app para verlo.", "");
     if (win && !win.isDestroyed()) {
       win.webContents.session.clearCache();
       win.webContents.executeJavaScript(`(()=>{if(document.getElementById("appUpd"))return;const d=document.createElement("div");d.id="appUpd";
@@ -222,7 +246,7 @@ function createWindow(hidden) {
   const win = new BrowserWindow({
     show: !hidden,
     width: 1320, height: 900, minWidth: 380, minHeight: 500,
-    title: "Medicina UDLAP", backgroundColor: "#003b2a",
+    title: "Carrera de Medicina", backgroundColor: "#003b2a",
     webPreferences: {
       contextIsolation: true, sandbox: true, nodeIntegration: false, nodeIntegrationInSubFrames: false,
       webSecurity: true, allowRunningInsecureContent: false, webviewTag: false, navigateOnDragDrop: false,
@@ -264,7 +288,7 @@ app.whenReady().then(() => {
       { label: "Recibir notificaciones", type: "checkbox", checked: notif.enabled !== false, click: (mi) => { notif.enabled = mi.checked; saveNotif(); } },
       { label: "Abrir al iniciar sesión (para avisar aunque no la abras)", type: "checkbox", checked: app.getLoginItemSettings().openAtLogin, click: (mi) => app.setLoginItemSettings({ openAtLogin: mi.checked, openAsHidden: true }) },
       { type: "separator" },
-      { label: "Probar una notificación", click: () => fire("Medicina UDLAP", "Así te van a llegar los avisos de exámenes, plan de estudio, fechas UDLAP y partidos.", "calendario") }
+      { label: "Probar una notificación", click: () => fire("Carrera de Medicina", "Así te van a llegar los avisos de exámenes, plan de estudio, fechas escolares y partidos.", "calendario") }
     ] },
     { role: "windowMenu" }
   ]));

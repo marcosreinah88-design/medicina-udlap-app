@@ -1,4 +1,4 @@
-/* Medicina UDLAP · asistente con IA: lee una foto, PDF o texto y propone pendientes y exámenes para el calendario.
+/* Carrera de Medicina · asistente con IA: lee una foto, PDF o texto y propone pendientes y exámenes para el calendario.
    Usa Gemini de Google con la clave gratis de Marcos (Google AI Studio), guardada solo en este aparato. */
 (()=>{
   const okHost=location.protocol==="app:"||/github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -97,7 +97,7 @@ ${msg?`<p class="err">${esc(msg)}</p>`:""}
   function context(){
     const now=new Date(),t=ymd(now);
     const mats=(typeof CURSO!=="undefined"?CURSO.materias:[]).map(m=>"- "+m.n+(m.g?" (guía: "+m.g+")":"")).join("\n");
-    return `Eres el asistente del calendario de estudio de Marcos, estudiante de Medicina en la UDLAP (${typeof CURSO!=="undefined"?CURSO.sem:5}º semestre).
+    return `Eres el asistente del calendario de estudio de Marcos, estudiante de Medicina (${typeof CURSO!=="undefined"?CURSO.sem:5}º semestre).
 Hoy es ${DIAS[now.getDay()]} ${t}. Zona horaria de Puebla, México.
 Tu trabajo: leer lo que Marcos escribe o adjunta (fotos o PDF de calendarios de materias, programas, avisos) y proponer qué agregar.
 - "examenes": exámenes, parciales, finales, quizzes con fecha. name = "Materia · qué examen" (ej. "Cirugía · 2º parcial"). Si hay temas, ponlos en topics (uno por elemento). guide = id de guía de la materia si existe.

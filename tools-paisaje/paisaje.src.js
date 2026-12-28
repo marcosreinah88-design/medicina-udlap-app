@@ -8,6 +8,8 @@
      que faltan de esa materia (subtemas.json, tools-progreso/indice.py). No guarda nada: lo hecho sale de tu avance.
    - Nieve: baja desde las cumbres según los subtemas vistos del semestre actual; al completarlo hay una erupción especial (carrera-cumbre).
    - Temporadas: lluvia por la tarde de junio a septiembre, cempasúchil del 25 oct al 3 nov, más estrellas y fugaces en diciembre.
+   - Un paisaje por estado (Configuración → Portada, carrera-portada-estado; vacío = Puebla): datos en estados.js, imágenes en
+     img/estados/<id>-A|M.webp con las 4 horas apiladas (tools-paisaje/estados). Ahí no hay nieve de avance ni erupción (salvo Colima).
    - Anillos por semestre: subtemas vistos (Progreso.porSemestre). */
 (()=>{
   if(window.Paisaje)return;
@@ -32,19 +34,38 @@
   /* per: silueta de los volcanes, 61 puntos en milésimas del alto del dibujo (de A-night.webp y M-night.webp) */
   let tT=0;
   const DIB={A:{a:790/2400,popo:[.5597,.066],izta:.8485,e:1,n:.36,per:[723,737,729,741,761,771,772,761,759,746,746,730,719,714,710,692,665,648,628,600,577,567,557,548,522,492,463,423,376,322,267,203,114,58,75,106,134,191,282,338,354,394,419,395,365,318,297,296,304,295,243,210,251,309,290,278,337,418,487,567,641]},M:{a:560/1170,popo:[.322,.195],izta:.7944,e:1.18,n:.24,per:[650,646,643,632,616,596,586,566,541,521,496,466,434,404,371,334,293,239,186,189,200,205,232,246,264,302,357,404,439,448,459,482,504,520,505,495,482,454,427,405,405,404,409,412,405,395,364,336,329,352,386,418,418,391,384,412,448,498,534,577,621]}};
-  let W=0,H=0,g=null,dpr=1;
+  /* paisaje elegido: null es Puebla */
+  const LSE="carrera-portada-estado",capa0=p1.innerHTML;
+  const cualEst=()=>{let k="";try{k=localStorage.getItem(LSE)||""}catch(e){}const E=window.ESTADOS;return E&&Object.prototype.hasOwnProperty.call(E,k)&&E[k].A?k:""};
+  let W=0,H=0,g=null,dpr=1,est0="";
+  function vistePor(k,mob){
+    if(k){root.dataset.est=k;const v=`url(img/estados/${k}-${mob?"M":"A"}.webp)`;if(root.style.getPropertyValue("--est")!==v)root.style.setProperty("--est",v)}
+    else{delete root.dataset.est;root.style.removeProperty("--est")}
+    if(k===est0)return;est0=k;
+    if(k){p1.textContent=ESTADOS[k].l;const b=document.createElement("small");b.textContent=ESTADOS[k].n;p1.appendChild(b)}else p1.innerHTML=capa0;
+  }
   function acomodo(){
     if(!on())return;
     W=cap.clientWidth;H=cap.clientHeight;if(!W||!H)return;
-    const mob=innerWidth<=700,D=mob?DIB.M:DIB.A;
+    const mob=innerWidth<=700,k=cualEst(),E=k&&ESTADOS[k][mob?"M":"A"];vistePor(k,mob);if(E)return acomodoEst(k,E,mob);const D=mob?DIB.M:DIB.A;
     /* computadora: el paisaje entero cabe a lo ancho (el Izta no se corta) y nada se estira */
     let w=mob?W*1.04:Math.max(W,900),h=w*D.a*D.e,x=mob?-W*.02:W-w;
     if(!mob){const m=1-D.popo[1];h=Math.min(h,(H-200)/m)}
-    tierra.style.setProperty("--pjx",x+"px");tierra.style.setProperty("--pjw",w+"px");tierra.style.setProperty("--pjh",h+"px");
-    g={x:x+w*D.popo[0],y:H-h+h*D.popo[1],h,S:mob?.62:Math.min(1.35,h/450),mob,n:D.n,x0:x,w,y0:H-h,per:D.per};
+    tierra.style.setProperty("--pjx",x+"px");tierra.style.setProperty("--pjw",w+"px");tierra.style.setProperty("--pjh",h+"px");tierra.style.removeProperty("bottom");
+    g={v:1,k:"",x:x+w*D.popo[0],y:H-h+h*D.popo[1],h,S:mob?.62:Math.min(1.35,h/450),mob,n:D.n,x0:x,w,y0:H-h,per:D.per};
     g.top=D.popo[1];nieve();flores=null;p1.style.left=g.x+"px";p2.style.left=Math.min(W-58,x+w*D.izta)+"px";
-    dpr=Math.min(devicePixelRatio||1,mob?1.5:1.5);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
-    puffs=[];bombs=[];brasas=[];flows=[];ash=lava=0;cielo();
+    lienzo();
+  }
+  /* los demás estados: nada se estira; si la ventana es muy baja, lo que sobra se esconde por abajo */
+  function acomodoEst(k,D,mob){
+    const w=mob?W*1.04:Math.max(W,900),h=w*D.a,x=mob?-W*.02:W-w,baja=mob?0:Math.min(h*.24,Math.max(0,h-(H-100))),y0=H-h+baja,c=D.v||[D.u,.1];
+    tierra.style.setProperty("--pjx",x+"px");tierra.style.setProperty("--pjw",w+"px");tierra.style.setProperty("--pjh",h+"px");tierra.style.bottom=-baja-2+"px";
+    g={v:D.v?1:0,k,x:x+w*c[0],y:y0+h*c[1],h,S:(mob?.62:Math.min(1.35,h/450))*(D.v?.8:1),mob,n:0,top:c[1],x0:x,w,y0,per:D.per,f:D.f&&[x+w*D.f[0],y0+h*D.f[1]]};
+    flores=null;p1.style.left=Math.min(W-90,Math.max(90,x+w*D.u))+"px";lienzo();
+  }
+  function lienzo(){
+    const mob=g.mob;dpr=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    puffs=[];bombs=[];brasas=[];flows=[];ash=lava=glow=0;nubesC=[];cielo();
     if(RM.matches){for(let i=0;i<240;i++)paso(.05);pinta()}
   }
 
@@ -56,7 +77,7 @@
   const semAct=()=>{try{return SEM_ACTUAL}catch(e){return 5}};
   function avance(){try{const d=Progreso.porSemestre()[semAct()];return d&&d.n?d.v/d.n:0}catch(e){return 0}}
   function nieve(){
-    const p=avance(),nv=tierra.querySelector(".pj-nieve");if(!nv||!g)return;nv.hidden=!p;if(!p)return;
+    const p=avance(),nv=tierra.querySelector(".pj-nieve");if(!nv||!g||g.k)return;nv.hidden=!p;if(!p)return;
     /* sin avance la nieve está donde siempre; de ahí baja hasta el pie de los volcanes */
     const y=100*(g.top+g.n+(.95-g.top-g.n)*Math.pow(p,1.1)),m=`linear-gradient(180deg,#000 ${(y-9).toFixed(1)}%,transparent ${(y+2).toFixed(1)}%)`;
     nv.style.webkitMaskImage=m;nv.style.maskImage=m;
@@ -111,7 +132,7 @@
   function brillo(col){const c=document.createElement("canvas");c.width=c.height=64;const q=c.getContext("2d"),d=q.createRadialGradient(32,32,0,32,32,32);
     d.addColorStop(0,"#fff");d.addColorStop(.07,"#fff");d.addColorStop(.14,col+"88");d.addColorStop(.4,col+"1c");d.addColorStop(1,col+"00");q.fillStyle=d;q.fillRect(0,0,64,64);return c}
   function cielo(){
-    if(!g||esc4()==="day")return;const dic=temporada()==="estrellas",k=[W,H,dic,g.mob].join();if(k===cieloK)return;cieloK=k;
+    if(!g||esc4()==="day")return;const dic=temporada()==="estrellas",k=[W,H,dic,g.mob,g.k].join();if(k===cieloK)return;cieloK=k;
     brillos=brillos||TONO.map(brillo);if(viaK!==g.mob){viaK=g.mob;via=lechosa()}
     est.width=Math.round(W*dpr);est.height=Math.round(H*dpr);const q=est.getContext("2d"),rn=azar(4211);for(let i=0;i<9;i++)rn();q.setTransform(dpr,0,0,dpr,0,0);
     q.imageSmoothingQuality="high";q.globalAlpha=g.mob?.8:1;q.drawImage(via,0,0,W,H);
@@ -129,18 +150,32 @@
       cx.save();silueta(cx,1);cx.clip();const d=cx.createLinearGradient(fugaz.x,fugaz.y,x2,y2);d.addColorStop(0,`rgba(255,252,240,${.95*a})`);d.addColorStop(.25,`rgba(206,222,255,${.5*a})`);d.addColorStop(1,"rgba(180,200,255,0)");
       cx.globalAlpha=1;cx.fillStyle=d;cx.beginPath();cx.moveTo(fugaz.x+px,fugaz.y+py);cx.lineTo(x2,y2);cx.lineTo(fugaz.x-px,fugaz.y-py);cx.fill();cx.globalAlpha=a;cx.drawImage(brillos[1],fugaz.x-8,fugaz.y-8,16,16);cx.restore()}
     cx.globalAlpha=1}
-  let spr=null,sprK="",puffs=[],bombs=[],brasas=[],flows=[],acc=0,ash=0,lava=0,lt=0,glow=0,edad=0;
+  let nubesC=[],spr=null,sprK="",puffs=[],bombs=[],brasas=[],flows=[],acc=0,ash=0,lava=0,lt=0,glow=0,edad=0;
   /* bocanadas dibujadas una sola vez por escena: lóbulos con luz arriba y sombra abajo */
   function nubes(pal){return [3,17,29,41].map(sd=>{const c=document.createElement("canvas");c.width=c.height=192;const q=c.getContext("2d");q.scale(1.5,1.5);let s=sd;
     const rnd=()=>(s=s*16807%2147483647)/2147483647,mx=(k,a)=>`rgba(${pal[0].map((v,i)=>Math.round(v+(pal[1][i]-v)*k))},${a})`;for(let i=0;i<5;i++)rnd();
     const L=Array.from({length:46},()=>{const a=rnd()*6.28,d=Math.sqrt(rnd())*41;return[64+Math.cos(a)*d,64+Math.sin(a)*d*.88,7+rnd()*13]}).sort((a,b)=>b[1]-a[1]);
     for(const[x,y,r]of L){const k=cl((92-y)/60-(x-64)/140),d=q.createRadialGradient(x-r*.2,y-r*.3,0,x,y,r);d.addColorStop(0,mx(.15+.85*k,.62));d.addColorStop(.6,mx(.6*k,.34));d.addColorStop(1,mx(.4*k,0));q.fillStyle=d;q.fillRect(x-r,y-r,2*r,2*r)}
     return c})}
+  /* estados: nubes tenues que cruzan despacio por detrás del paisaje, y el haz del faro de Mazatlán */
+  function nubesPaso(dt){
+    if(!nubesC.length){const n=g.mob?3:5;for(let i=0;i<n;i++){const y=H*R(.10,.34)*(g.mob?.8:1)+(g.mob?H*.28:0),r=(g.mob?26:58)*R(.8,1.3);nubesC.push({x:W*(i+R(.1,.9))/n,y,v:R(2.5,5)*(g.mob?.6:1),a:R(.10,.2)*(g.mob?.55:1),L:Array.from({length:9},(_,j)=>[(j-4)*r*.62+R(-.2,.2)*r,R(-.22,.16)*r*(1-Math.abs(j-4)/6),r*(1.15-Math.abs(j-4)*.17)*R(.8,1.1),Math.random()*4|0]),w:r*4})}}
+    for(const n of nubesC){n.x+=n.v*dt;if(n.x-n.w>W)n.x=-n.w}
+  }
+  function pintaNubes(){
+    if(!nubesC.length||!spr)return;const k={day:1,dawn:1,dusk:.9,night:.5}[esc4()];cx.save();silueta(cx,1);cx.clip();
+    for(const n of nubesC){cx.globalAlpha=n.a*k;for(const[x,y,r,i]of n.L)cx.drawImage(spr.s[i],n.x+x-r,n.y+y-r*.55,2*r,1.1*r)}
+    cx.restore();cx.globalAlpha=1}
+  function pintaFaro(){
+    if(!g.f)return;const e=esc4();if(e==="day")return;const k=e==="night"?1:.55,[x,y]=g.f,s=g.mob?.55:1,t=RM.matches?.6:lt*.5,c=Math.cos(t),l=(120+300*Math.abs(c))*s,an=15*s;
+    cx.globalCompositeOperation="lighter";
+    for(const d of [1,-1]){const X=x+d*Math.sign(c||1)*l,q=cx.createLinearGradient(x,y,X,y);q.addColorStop(0,`rgba(255,240,200,${(d>0?.5:.28)*k*(.35+.65*Math.abs(c))})`);q.addColorStop(1,"rgba(255,240,200,0)");cx.fillStyle=q;cx.beginPath();cx.moveTo(x,y-1.5);cx.lineTo(X,y-an);cx.lineTo(X,y+an*.7);cx.lineTo(x,y+1.5);cx.fill()}
+    const b=(9+16*Math.pow(Math.abs(Math.sin(t)),6))*s;cx.globalAlpha=k;if(brillos)cx.drawImage(brillos[2],x-b,y-b,2*b,2*b);cx.globalAlpha=1;cx.globalCompositeOperation="source-over"}
   /* fuerza de la erupción (0 a 1): arranca, late como fuente y se va apagando */
   const fuerza=()=>lava>0?sm(edad/1.1)*sm(lava/3)*(.7+.3*Math.sin(edad*2.1)*Math.sin(edad*.83+1)):0;
   function paso(dt){
     const S=g.S,sc=esc4();if(sprK!==sc){sprK=sc;spr={s:nubes(PAL[sc]),a:nubes(CEN[sc])};cielo()}
-    lt+=dt;edad+=dt;tiempo(dt);ash-=dt;lava-=dt;const F=fuerza(),A=ash>0?sm(ash/1.5):0,b=A>0||F>.15,m=g.mob;
+    lt+=dt;edad+=dt;tiempo(dt);if(g.k)nubesPaso(dt);if(!g.v)return;ash-=dt;lava-=dt;const F=fuerza(),A=ash>0?sm(ash/1.5):0,b=A>0||F>.15,m=g.mob;
     acc+=dt*(b?(m?9:17)*Math.max(A,.45+.4*F):4.5);
     /* columna: sale rápido, se frena, se ensancha y el viento la recuesta al subir */
     while(acc>1){acc--;const z=b&&(A||Math.random()<.8);puffs.push({x:g.x+R(-7,7)*S,y:g.y+R(0,5)*S,vx:R(-5,6)*S,vy:-(z?R(95,165)*(m?.62:1)*(.7+.3*Math.max(A,F)):R(20,30))*S,r:(z?R(8,14):R(6,10))*S,gr:(z?R(10,17):R(5,8))*S,a:z?.92:.5,l:z?R(8,12):R(8,11),t:0,b:z,i:Math.random()*4|0,rot:R(0,6)})}
@@ -172,7 +207,7 @@
         cx.globalAlpha=vida*(paso?.95:.6);cx.strokeStyle=`rgb(${paso?calor(k+.12):calor(k*.42)})`;cx.lineWidth=Math.max(.7,an(i)*(paso?.62:1.7));cx.beginPath();cx.moveTo(X[i-1],Y[i-1]);cx.lineTo(X[i],Y[i]);cx.stroke()}
     });cx.globalAlpha=1}
   function pinta(){
-    cx.setTransform(dpr,0,0,dpr,0,0);cx.globalAlpha=1;cx.clearRect(0,0,W,H);const S=g.S,b=(H-g.y)*.6;pintaNoche();luz=luz||mancha();cx.lineCap="round";
+    cx.setTransform(dpr,0,0,dpr,0,0);cx.globalAlpha=1;cx.clearRect(0,0,W,H);const S=g.S,b=(H-g.y)*.6;pintaNoche();luz=luz||mancha();cx.lineCap="round";if(g.k){pintaNubes();pintaFaro();if(!g.v){if(tmp&&tmp!=="estrellas")pintaTiempo();return}}
     const viva=glow*(RM.matches?1:.9+.1*Math.sin(lt*5)*Math.sin(lt*2.3)),fz=cl((glow-.45)/.55);
     if(glow>.02){cx.globalCompositeOperation="lighter";
       cx.save();silueta(cx,1);cx.clip();alumbra(g.x,g.y-8*S,(95+170*fz)*S,(85+150*fz)*S,(.5+.35*fz)*viva);cx.restore();
@@ -195,11 +230,11 @@
   const puede=()=>on()&&g&&vista&&!document.hidden&&!RM.matches&&(typeof current==="undefined"||current===null)&&!document.querySelector(".cal:not([hidden])");
   function cuadro(t){raf=0;if(!puede()){return}
     const dt=(t-last)/1000,q=g.mob&&!(lava>0||ash>0||flows.length||brasas.length||bombs.length||tmp==="lluvia"||fugaz);
-    if(g.mob&&t-desl<160)last=t;else if(dt>=(q?.048:.031)){last=t;paso(Math.min(.07,dt));pinta();if(!sig)sig=lt+9;if(lt>sig){sig=lt+R(25,40);erupcion()}}
+    if(g.mob&&t-desl<160)last=t;else if(dt>=(q?.048:.031)){last=t;paso(Math.min(.07,dt));pinta();if(!sig)sig=lt+9;if(lt>sig){sig=lt+R(25,40);if(g.v)erupcion()}}
     /* en el cel el siguiente cuadro se pide con reloj: pedirlo en cada refresco de pantalla gastaba batería aunque no se dibujara */
     if(g.mob)raf=setTimeout(()=>{raf=requestAnimationFrame(cuadro)},q?30:14);else raf=requestAnimationFrame(cuadro)}
   function arranca(){if(!raf&&puede()){last=performance.now();raf=requestAnimationFrame(cuadro)}}
-  function erupcion(tipo){if(RM.matches||!g)return;
+  function erupcion(tipo){if(RM.matches||!g||!g.v)return;
     if(tipo==="cumbre"){edad=0;lava=22;ash=5;flows.push({t:0});setTimeout(()=>flows.push({t:0}),9000);return}
     if((tipo||(esc4()==="day"?"ceniza":"lava"))==="ceniza")ash=6;else{edad=0;lava=12;if(!flows.length)flows.push({t:-.6})}}
   if("IntersectionObserver" in window)new IntersectionObserver(es=>{vista=es[0].isIntersecting;arranca()}).observe(hero);
@@ -340,15 +375,17 @@
       const c=r.lastElementChild;c.setAttribute("stroke-dasharray",(p*2.827).toFixed(1)+" 999");c.style.opacity=p?1:0;l.textContent=p+"%";
       if(!n.dataset.t0)n.dataset.t0=n.title;n.title=n.dataset.t0+` · ${d.v} de ${d.n} subtemas vistos`;n.setAttribute("aria-label",n.title)});
     if(!t.querySelector(".pj-ley"))t.insertAdjacentHTML("beforeend",'<p class="pj-ley">El anillo de cada semestre muestra los subtemas que ya viste en sus guías. <span></span></p>');
-    const a=avance();t.querySelector(".pj-ley span").textContent=`La nieve de los volcanes baja con tu avance de ${semAct()}º semestre: llevas ${a>0&&a<.01?1:Math.floor(a*100)} %.`;
+    const a=avance();t.querySelector(".pj-ley span").textContent=cualEst()?"":`La nieve de los volcanes baja con tu avance de ${semAct()}º semestre: llevas ${a>0&&a<.01?1:Math.floor(a*100)} %.`;
   }
 
   /* ---------- Original (paisaje) o Clásica ---------- */
   function modo(clasica){root.classList.toggle("pj",!clasica);mover();if(clasica){cancelAnimationFrame(raf);raf=0}else{W=0;acomodo();arranca()}
     if(window.__skyTick)__skyTick()}
-  window.Paisaje={modo,erupcion,refresh:()=>todo(),seguir,abrir,planHoy:()=>subtemas().then(d=>d&&window.Progreso&&Progreso.vistos?armaPlan():[])};
+  /* cambia el paisaje de estado ("" o "pue" = Puebla) sin recargar */
+  function estado(){if(!on()){vistePor(cualEst(),innerWidth<=700);return}W=0;acomodo();anillos();nieve();arranca()}
+  window.Paisaje={modo,estado,erupcion,refresh:()=>todo(),seguir,abrir,planHoy:()=>subtemas().then(d=>d&&window.Progreso&&Progreso.vistos?armaPlan():[])};
   const todo=()=>{hoy();plan();anillos();nieve();cumbre()};
   const listo=()=>{mover();acomodo();todo();arranca()};
   if(document.readyState==="complete")listo();else{mover();acomodo();addEventListener("load",listo)}
-  addEventListener("storage",e=>{if(!e.key||/^carrera-(ultimo|vistos|last-sem|calendario|plan-hist|banco-casos|plan-casos|algoritmos)$/.test(e.key)){clearTimeout(tT);tT=setTimeout(todo,150)}if(e.key==="carrera-portada")setTimeout(()=>modo(e.newValue==="clasica"),0)});
+  addEventListener("storage",e=>{if(!e.key||/^carrera-(ultimo|vistos|last-sem|calendario|plan-hist|banco-casos|plan-casos|algoritmos)$/.test(e.key)){clearTimeout(tT);tT=setTimeout(todo,150)}if(!e.key||e.key===LSE)setTimeout(estado,0);if(e.key==="carrera-portada")setTimeout(()=>modo(e.newValue==="clasica"),0)});
 })();

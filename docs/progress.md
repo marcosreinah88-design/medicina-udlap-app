@@ -202,3 +202,8 @@
 ## 27 dic 2026 · Volcanes más grandes en la portada
 - [x] Relieve de computadora redibujado (2400 × 790) con el Izta completo; la portada llena la ventana. El cel no cambia.
 - [x] Noche con Vía Láctea y erupción nueva (columna de ceniza, fuente de lava, brasas y coladas).
+
+## 28 dic 2026 · Un paisaje por cada estado
+- [x] Marcos aprobó la lista («va, ármalos igual de bonitos que el de Puebla»). 31 escenas nuevas en `tools-paisaje/estados/` (Puebla no cambia y sigue siendo la predeterminada).
+- [x] Selector «Estado del paisaje» en Configuración → Portada (diseño Original).
+- [ ] El artefacto «Repositorio principal» no los lleva: ya está en su tope de 512 archivos.

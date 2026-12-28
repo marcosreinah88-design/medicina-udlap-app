@@ -206,7 +206,8 @@
 ## 28 dic 2026 · Recargar sin parar no agota la guardia
 - [x] Revisado: GitHub Pages y Actions, Vercel Hobby y Supabase Free no cobran por pasarse; cortan el servicio. Lo más frágil era el cupo de Vercel Blob de Pendientes del equipo.
 - [x] Recargar respeta el ritmo de consulta (40 recargas en 22 s: de 40 lecturas a 3) y el servidor frena por minuto, por día y por intento de crear.
-- [ ] Decide Marcos: regla de límite en el firewall de `guardia-equipo` y cerrar al público `carrera-de-medicina` en Vercel.
+- [x] Marcos aprobó cerrar al público `carrera-de-medicina` en Vercel: ya pide su cuenta (Vercel Authentication en todas las publicaciones).
+- [ ] Marcos crea en el panel de Vercel la regla de límite de `guardia-equipo` (300 por minuto a `/api/`): el conector no tiene permiso.
 
 ## 28 dic 2026 · Un paisaje por cada estado
 - [x] Marcos aprobó la lista («va, ármalos igual de bonitos que el de Puebla»). 31 escenas nuevas en `tools-paisaje/estados/` (Puebla no cambia y sigue siendo la predeterminada).

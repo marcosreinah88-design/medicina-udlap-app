@@ -20,13 +20,24 @@ const MIN = 60000;
 const HORA = 3600000;
 const DIA = 24 * HORA;
 
+// Ids inventados (no existen): hex válido, distintos de ID e ID2.
+const inv = (i) => i.toString(16).padStart(32, "c");
+const idN = (i) => idDe(i.toString(16).padStart(32, "0"));
+
 function entorno() {
   let now = 1_000_000_000_000;
   const reloj = () => now;
   const almacen = almacenMemoria({ ahora: reloj });
+  // Cuenta los viajes reales al almacén envolviendo sus métodos (local.mjs no se toca).
+  const ops = { lee: 0, escribe: 0, limpia: 0 };
+  for (const m of Object.keys(ops)) {
+    const original = almacen[m];
+    almacen[m] = (...a) => { ops[m]++; return original(...a); };
+  }
   const manejar = crear(almacen, { ahora: reloj });
   return {
     almacen,
+    ops,
     manejar,
     avanza: (ms) => { now += ms; },
     pide: (metodo, q = "", { cuerpo, ip = "10.0.0.1" } = {}) => {
@@ -160,17 +171,19 @@ test("cabeceras de todas las respuestas", async () => {
 
 test("límite por minuto: 600 pasan, la 601 da 429", async () => {
   const t = entorno();
+  // un id que existe: la memoria lo sirve sin gastar el cupo del almacén
+  await t.pide("POST", "", { cuerpo: crearBody(ID) });
   for (let i = 0; i < 600; i++) {
     const r = await t.pide("GET", `?id=${ID}`, { ip: "1.1.1.1" });
-    assert.equal(r.status, 404);
+    assert.equal(r.status, 200);
   }
   const bloqueada = await t.pide("GET", `?id=${ID}`, { ip: "1.1.1.1" });
   assert.equal(bloqueada.status, 429);
   // otra IP no se ve afectada
-  assert.equal((await t.pide("GET", `?id=${ID}`, { ip: "2.2.2.2" })).status, 404);
+  assert.equal((await t.pide("GET", `?id=${ID}`, { ip: "2.2.2.2" })).status, 200);
   // al pasar el minuto vuelve
   t.avanza(MIN);
-  assert.equal((await t.pide("GET", `?id=${ID}`, { ip: "1.1.1.1" })).status, 404);
+  assert.equal((await t.pide("GET", `?id=${ID}`, { ip: "1.1.1.1" })).status, 200);
 });
 
 test("límite de creaciones: 20 por hora, la 21 da 429", async () => {
@@ -278,4 +291,111 @@ test("toda respuesta lleva la hora del servidor", async () => {
   for (const r of [await t.pide("GET", `?id=${ID}`), await t.pide("POST", "", { cuerpo: crearBody(ID) })]) {
     assert.ok(Math.abs((await r.json()).t - Date.now()) < 5000);
   }
+});
+
+test("ids inventados: 120 viajes al almacén por minuto, luego 429; con el tope diario, 503", async () => {
+  const t = entorno();
+  const ip = "3.3.3.3";
+  let n = 0;
+  for (; n < 120; n++) assert.equal((await t.pide("GET", `?id=${inv(n)}`, { ip })).status, 404);
+  assert.equal(t.ops.lee, 120);
+  const bloqueada = await t.pide("GET", `?id=${inv(n)}`, { ip });
+  assert.equal(bloqueada.status, 429);
+  assert.equal(bloqueada.headers.get("retry-after"), "60");
+  assert.equal(t.ops.lee, 120); // lo rechazado no llega al almacén
+  // cada minuto otros 120, hasta el tope diario de 2000 por IP
+  while (n < 2000) {
+    t.avanza(MIN);
+    for (let k = 0; k < 120 && n < 2000; k++, n++) {
+      assert.equal((await t.pide("GET", `?id=${inv(n)}`, { ip })).status, 404);
+    }
+  }
+  assert.equal(t.ops.lee, 2000);
+  const tope = await t.pide("GET", `?id=${inv(n)}`, { ip });
+  assert.equal(tope.status, 503);
+  assert.equal(tope.headers.get("retry-after"), "3600");
+  assert.match((await tope.json()).error, /tope de hoy/);
+  assert.equal(t.ops.lee, 2000);
+});
+
+test("repetir la creación de un id existente se frena a los 20 intentos", async () => {
+  const t = entorno();
+  assert.equal((await t.pide("POST", "", { cuerpo: crearBody(ID, "UNO") })).status, 200);
+  // 19 repeticiones más: intentos 2 a 20, cada una 409
+  for (let i = 0; i < 19; i++) {
+    assert.equal((await t.pide("POST", "", { cuerpo: crearBody(ID, "DOS") })).status, 409);
+  }
+  const frenada = await t.pide("POST", "", { cuerpo: crearBody(ID, "DOS") });
+  assert.equal(frenada.status, 429);
+  assert.equal(frenada.headers.get("retry-after"), "3600");
+  // una hora después vuelve a contar desde cero
+  t.avanza(HORA);
+  assert.equal((await t.pide("POST", "", { cuerpo: crearBody(ID, "DOS") })).status, 409);
+  assert.equal((await (await t.pide("GET", `?id=${ID}`)).json()).d, "UNO");
+});
+
+test("limpia: una vez en 20 creaciones seguidas y otra tras 10 min", async () => {
+  const t = entorno();
+  for (let i = 0; i < 20; i++) {
+    assert.equal((await t.pide("POST", "", { cuerpo: crearBody(idN(i + 1)) })).status, 200);
+  }
+  assert.equal(t.ops.limpia, 1);
+  // otra IP para no pegar en su límite horario
+  t.avanza(9 * MIN);
+  assert.equal((await t.pide("POST", "", { cuerpo: crearBody(idN(21)), ip: "10.0.0.2" })).status, 200);
+  assert.equal(t.ops.limpia, 1);
+  t.avanza(MIN);
+  assert.equal((await t.pide("POST", "", { cuerpo: crearBody(idN(22)), ip: "10.0.0.2" })).status, 200);
+  assert.equal(t.ops.limpia, 2);
+});
+
+test("tope diario total con muchas IP, y se restablece al día siguiente", async () => {
+  const t = entorno();
+  // 25 IP de 120 lecturas agotan las 3000 del día de esta instancia
+  for (let ip = 0; ip < 25; ip++) {
+    for (let k = 0; k < 120; k++) {
+      assert.equal((await t.pide("GET", `?id=${inv(ip * 120 + k)}`, { ip: `4.4.${ip}.1` })).status, 404);
+    }
+  }
+  assert.equal(t.ops.lee, 3000);
+  const otra = await t.pide("GET", `?id=${inv(9999)}`, { ip: "5.5.5.5" });
+  assert.equal(otra.status, 503);
+  assert.equal(t.ops.lee, 3000);
+  t.avanza(DIA);
+  assert.equal((await t.pide("GET", `?id=${inv(9999)}`, { ip: "5.5.5.5" })).status, 404);
+  assert.equal(t.ops.lee, 3001);
+});
+
+test("tope diario de escrituras: la creación cuesta 2 (limpia y escribe); luego 503", async () => {
+  // Se usan actualizaciones de una misma guardia: crear 600 toparía antes con LISTAS_MAX.
+  const t = entorno();
+  let { e } = await (await t.pide("POST", "", { cuerpo: crearBody(ID, "UNO") })).json();
+  let ok = 0, r = null;
+  for (let i = 0; i < 600; i++) {
+    r = await t.pide("POST", "", { cuerpo: actualizarBody(ID, "DOS", e), ip: `6.6.${Math.floor(i / 250)}.${i % 250}` });
+    if (r.status !== 200) break;
+    e = (await r.json()).e;
+    ok++;
+  }
+  // 600 en total: 2 de la creación (limpia y escribe) y 598 actualizaciones
+  assert.equal(ok, 598);
+  assert.equal(r.status, 503);
+  assert.match((await r.json()).error, /tope de hoy/);
+  assert.equal(t.ops.escribe, 599);
+  assert.equal(t.ops.limpia, 1);
+});
+
+test("una lectura servida por la memoria sigue funcionando aunque el tope esté gastado", async () => {
+  const t = entorno();
+  await t.pide("POST", "", { cuerpo: crearBody(ID, "UNO") });
+  // sin mover el reloj: 25 IP agotan las 3000 lecturas del día; la memoria de ID sigue viva
+  for (let ip = 0; ip < 25; ip++) {
+    for (let k = 0; k < 120; k++) await t.pide("GET", `?id=${inv(ip * 120 + k)}`, { ip: `7.7.${ip}.1` });
+  }
+  assert.equal((await t.pide("GET", `?id=${inv(9999)}`, { ip: "8.8.8.8" })).status, 503);
+  const antes = t.ops.lee;
+  const g = await t.pide("GET", `?id=${ID}`, { ip: "8.8.8.8" });
+  assert.equal(g.status, 200);
+  assert.equal((await g.json()).d, "UNO");
+  assert.equal(t.ops.lee, antes); // la memoria no gasta
 });

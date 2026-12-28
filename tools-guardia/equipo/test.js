@@ -106,7 +106,7 @@ function servidor() {
   const docs = new Map();
   const respuesta = (status, json) => ({ status, ok: status < 300, json: async () => ({ ...json, t: S.hora() }) });
   const S = {
-    hora: () => Date.now(), gets: 0, posts: 0, n409: 0, gate: null, abre: null,
+    hora: () => Date.now(), gets: 0, urls: [], posts: 0, n409: 0, gate: null, abre: null,
     doc: (id) => docs.get(id),
     borra: (id) => docs.delete(id),
     retiene() { S.gate = new Promise((r) => (S.abre = r)); },
@@ -125,6 +125,7 @@ function servidor() {
     const u = new URL(url);
     if (op.method === "GET") {
       S.gets++;
+      S.urls.push(url);
       const doc = docs.get(u.searchParams.get("id"));
       if (!doc) return respuesta(404, { error: "no existe" });
       if (u.searchParams.get("e") === String(doc.e)) return respuesta(200, { e: doc.e, igual: 1 });
@@ -165,11 +166,23 @@ function cliente(R, Z, sec, opc = {}) {
   const red = Z.cliente();
   if (!opc.ahora) Z.hora = R.ahora;
   const s = (opc.G || G).sincro({
-    url: URL_API, secreto: sec, estado: opc.estado, nueva: !!opc.nueva,
-    guarda: () => {}, avisa: () => {}, fetch: red.fetch, ahora: opc.ahora || R.ahora, tiempo: R.tiempo,
+    url: URL_API, secreto: sec, estado: opc.estado, nueva: !!opc.nueva, e: opc.e, ultimo: opc.ultimo,
+    guarda: opc.guarda || (() => {}), avisa: () => {}, fetch: red.fetch, ahora: opc.ahora || R.ahora, tiempo: R.tiempo,
   });
   s.red = red;
   return s;
+}
+// Crea la guardia en el servidor falso y devuelve la copia que guardaría la app (estado, etag, última lectura).
+async function creaGuardia(R, Z, sec) {
+  const c = { est: G.vacio("Guardia 1", "ana", R.ahora()), e: null, ult: 0 };
+  const A = cliente(R, Z, sec, {
+    estado: c.est, nueva: true,
+    guarda: (x, m) => { c.est = x; if (m.e != null) c.e = m.e; if (m.ultimo) c.ult = m.ultimo; },
+  });
+  A.arranca();
+  await R.avanza(10000);
+  A.para();
+  return c;
 }
 // Lo que hay en el servidor, descifrado.
 async function enServidor(Z, sec) {
@@ -561,6 +574,61 @@ async function enServidor(Z, sec) {
     await R.avanza(3 * 60000);
     revisar("pantalla apagada: sin consultas", Z.gets === g0);
     A.para();
+  });
+
+  // ---- recargas: no leer de inmediato si se leyó hace poco (ritmo de 8 s)
+  await prueba("recarga con e y ultimo de hace 1 s: no pide hasta 8 s y luego pide con &e=", async () => {
+    const R = reloj(), Z = servidor(), sec = G.nuevoSecreto();
+    const c = await creaGuardia(R, Z, sec);
+    const g0 = Z.gets;
+    const B = cliente(R, Z, sec, { estado: c.est, e: c.e, ultimo: R.ahora() - 1000 });
+    B.arranca();
+    await R.avanza(6900); // 7,9 s desde la última lectura
+    revisar("recarga: no pide antes de 8 s", Z.gets === g0);
+    await R.avanza(200); // 8,1 s
+    revisar("recarga: pide a los 8 s, con &e=", Z.gets === g0 + 1 && Z.urls[Z.urls.length - 1].includes("&e="));
+    B.para();
+  });
+
+  await prueba("30 recargas seguidas (cada 1 s) hacen como mucho 5 lecturas", async () => {
+    const R = reloj(), Z = servidor(), sec = G.nuevoSecreto();
+    const c = await creaGuardia(R, Z, sec);
+    const g0 = Z.gets;
+    // cada recarga es una copia nueva que recuerda lo que guardó la anterior
+    for (let k = 0; k < 30; k++) {
+      const r = cliente(R, Z, sec, {
+        estado: c.est, e: c.e, ultimo: c.ult,
+        guarda: (x, m) => { c.est = x; if (m.e != null) c.e = m.e; if (m.ultimo) c.ult = m.ultimo; },
+      });
+      r.arranca();
+      await R.avanza(1000);
+      r.para();
+    }
+    const lecturas = Z.gets - g0;
+    revisar("30 recargas: como mucho 5 lecturas", lecturas <= 5);
+    revisar("30 recargas: alguna lee cuando pasan 8 s", lecturas >= 1);
+  });
+
+  await prueba("con ultimo de hace 2 min lee de inmediato", async () => {
+    const R = reloj(), Z = servidor(), sec = G.nuevoSecreto();
+    const c = await creaGuardia(R, Z, sec);
+    const g0 = Z.gets;
+    const B = cliente(R, Z, sec, { estado: c.est, e: c.e, ultimo: R.ahora() - 2 * 60000 });
+    B.arranca();
+    await R.avanza(500);
+    revisar("ultimo de hace 2 min: lee de inmediato", Z.gets === g0 + 1);
+    B.para();
+  });
+
+  await prueba("sin e lee de inmediato", async () => {
+    const R = reloj(), Z = servidor(), sec = G.nuevoSecreto();
+    const c = await creaGuardia(R, Z, sec);
+    const g0 = Z.gets;
+    const B = cliente(R, Z, sec, { estado: c.est, ultimo: R.ahora() - 1000 });
+    B.arranca();
+    await R.avanza(500);
+    revisar("sin e: lee de inmediato", Z.gets === g0 + 1);
+    B.para();
   });
 
   console.log(`${total - fallas}/${total} pruebas bien: junta, cifrado, lista, textos y sincro`);

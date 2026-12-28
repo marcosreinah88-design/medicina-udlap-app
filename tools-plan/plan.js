@@ -133,7 +133,7 @@
   const plKey=()=>{try{return localStorage.getItem("__medsync_gemkey")}catch(e){return null}};
   function planTop(t){
     const P=state.plan,c=P.cfg,up=state.exams.filter(e=>e.date>=t).sort((a,b)=>a.date.localeCompare(b.date));
-    const det=(id,sum,body,cls)=>`<details class="${cls||"pl-det"}" data-plo="${id}"${plOpen.has(id)?" open":""}><summary>${sum}</summary>${body}</details>`;
+    const det=(id,sum,body,cls)=>`<details class="${cls||"pl-det"}" data-plo="${esc(id)}"${plOpen.has(id)?" open":""}><summary>${sum}</summary>${body}</details>`;
     let h="";
     const lateIt=[...PL.late];
     if(lateIt.length)h+=`<div class="pl-note late"><b>Te ${lateIt.length===1?"quedó 1 tema":"quedaron "+lateIt.length+" temas"} sin hacer de días pasados.</b> Ya ${lateIt.length===1?"lo reacomodé":"los reacomodé"} en los días que quedan antes del examen.<span class="pl-btns"><button type="button" class="mini" data-plact="hoy">Ponerlos hoy</button><button type="button" class="mini" data-plact="ok">Entendido</button></span></div>`;

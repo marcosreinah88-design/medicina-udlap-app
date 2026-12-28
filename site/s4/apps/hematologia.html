@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Hematología: atlas de estudio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="../../fonts/g0ecd9eb689.css">
@@ -1712,7 +1712,7 @@ function renderQuizStart(){
   let o=`<option value="all">Todo el curso</option>`;BLOCKS.forEach(b=>o+=`<option value="b${b.id}">Bloque ${b.id}: ${b.name}</option>`);
   const best=store.get("best",null);
   $("#p-quiz").innerHTML=`<div class="quiz-box"><span class="eyebrow">Examen de práctica</span><h2 style="font-size:1.8rem">Pon a prueba lo que sabes</h2>
-  <p class="muted" style="margin:0">Preguntas de opción múltiple estilo ENARM con explicación inmediata. ${best!==null?`Tu mejor resultado: <strong>${best}%</strong>.`:""}</p>
+  <p class="muted" style="margin:0">Preguntas de opción múltiple estilo ENARM con explicación inmediata. ${best!==null?`Tu mejor resultado: <strong>${+best||0}%</strong>.`:""}</p>
   <div class="field-row"><label class="f">Contenido<select id="qz-scope">${o}</select></label><label class="f">Número de preguntas<select id="qz-n"><option>10</option><option selected>20</option><option value="999">Todas</option></select></label></div>
   <button class="btn primary" id="qz-go" style="justify-self:start">Comenzar</button></div>`;
   $("#qz-go").onclick=()=>{const sc=$("#qz-scope").value,n=+$("#qz-n").value;

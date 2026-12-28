@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Repaso de Salud Pública</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="../../fonts/g457e47a285.css">
@@ -663,7 +663,7 @@ function render(){
   document.querySelectorAll("#modes button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===S.view);b.disabled=(S.mod==="mix"&&b.dataset.v==="res")});
   app.style.setProperty("--mc",`var(${colorOf(S.mod)})`);
   const cardsAll=allCards(S.mod),k=cardsAll.filter(c=>known[c.id]).length,pk=Math.round(k/cardsAll.length*100);
-  const nQ=poolFor(S.mod).length,bs=best[S.mod];
+  const nQ=poolFor(S.mod).length,bs=best[S.mod]===undefined?undefined:+best[S.mod]||0;
   const isMix=S.mod==="mix";
   const head=`<section class="hero" data-num="${isMix?"∑":S.mod.slice(1).padStart(2,"0")}"><div class="txt">
      <span class="eyebrow">${isMix?"Todos los módulos":MODS[S.mod].tag}</span>

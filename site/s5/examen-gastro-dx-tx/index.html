@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* memoria-egx */
 .mine { display: grid; gap: 14px; }
 .mine .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -633,7 +633,7 @@ const PREGUNTAS = [
   function tagPrev(i) {
     const r = MEM.p[QID[i]];
     if (!r) return "";
-    return r.l ? `<span class="tag prev-ok" title="${r.a} de ${r.n} bien">Ya la tuviste bien</span>` : `<span class="tag prev-bad" title="${r.a} de ${r.n} bien">La fallaste antes</span>`;
+    return r.l ? `<span class="tag prev-ok" title="${+r.a||0} de ${+r.n||0} bien">Ya la tuviste bien</span>` : `<span class="tag prev-bad" title="${+r.a||0} de ${+r.n||0} bien">La fallaste antes</span>`;
   }
   function tarjetaProgreso() {
     const N = PREGUNTAS.length, c = cuentaEst(PREGUNTAS.map((_, i) => i));

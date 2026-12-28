@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Simulador de Casos Gastro</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="../../fonts/g75b1652d7a.css" rel="stylesheet">
@@ -773,7 +773,7 @@ function resultBox(c) {
     <div><div class="kind" style="color:var(--acc);font-weight:600;font-size:13px">Caso cerrado</div>
       <h2 style="font-size:32px;margin:2px 0 4px">${sc >= 85 ? 'Excelente manejo' : sc >= 60 ? 'Buen manejo, con detalles' : 'Repasa este caso'}</h2>
       <div class="stars" aria-label="${stars(sc)} de 3 estrellas">${'★'.repeat(stars(sc))}${'☆'.repeat(3 - stars(sc))}</div>
-      ${mem.p[c.id] ? `<div style="color:var(--mute);font-size:14px">Intentos: ${mem.p[c.id].n} · sin errores: ${mem.p[c.id].a} · mejor: ${mem.best[c.id]}</div>` : ''}</div>
+      ${mem.p[c.id] ? `<div style="color:var(--mute);font-size:14px">Intentos: ${+mem.p[c.id].n||0} · sin errores: ${+mem.p[c.id].a||0} · mejor: ${+mem.best[c.id]||0}</div>` : ''}</div>
     <div class="brk">${brk}</div>
     ${analisis(c)}
     <div class="perla"><b class="k">Perla para el examen</b>${md(c.perla)}</div>

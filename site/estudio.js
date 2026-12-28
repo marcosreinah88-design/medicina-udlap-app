@@ -27,7 +27,7 @@
 
   const K={cards:"carrera-tarjetas",prog:"carrera-repaso",qs:"carrera-preguntas",qprog:"carrera-preguntas-prog",sims:"carrera-simulacros",time:"carrera-estudio-tiempo",notes:"carrera-notas",parc:"carrera-parciales",cfg:"carrera-estudio-ajustes",tab:"carrera-fold-estudio-tab"};
   const POMO="__medsync_pomo"; /* contador en marcha: solo en este aparato */
-  const cfg=()=>Object.assign({nuevas:20,repasos:200,foco:25,descanso:5},J(K.cfg,{}));
+  const cfg=()=>{const c=Object.assign({nuevas:20,repasos:200,foco:25,descanso:5},J(K.cfg,{}));c.foco=+c.foco||25;c.descanso=+c.descanso||5;return c};
 
   /* ===== materias ===== */
   const CUR=()=>typeof CURSO!=="undefined"?CURSO.materias.map(m=>m.n):[];
@@ -414,10 +414,10 @@ const ARTE=(()=>{
     if(!BANK||!window.SRS){h.innerHTML=`<div><p class="es-hoy-k">Hoy</p><h2>Cargando tus tarjetas…</h2></div>`;return}
     const s=sugerido(),t=today(),min=list(K.time).filter(x=>x.d===t).reduce((a,x)=>a+x.m,0),hechas=SRS.today(null).n;
     const pie=[hechas?`${hechas} tarjeta${hechas===1?"":"s"} hechas hoy`.replace("tarjeta hechas","tarjeta hecha"):"",min?`${hm(min)} de estudio`:""].filter(Boolean).join(" · ");
-    if(!s){h.innerHTML=`<div><p class="es-hoy-k">Hoy</p><h2>Vas al día</h2><p class="es-hoy-s">${pie||"No tienes tarjetas pendientes."}</p></div>${ARTE.svg("birrete")}`;return}
+    if(!s){h.innerHTML=`<div><p class="es-hoy-k">Hoy</p><h2>Vas al día</h2><p class="es-hoy-s">${esc(pie)||"No tienes tarjetas pendientes."}</p></div>${ARTE.svg("birrete")}`;return}
     const n=ctas(s.d).hoy;
     h.innerHTML=`<div><p class="es-hoy-k">${s.por}</p><h2>${esc(s.d.name)}</h2><p class="es-hoy-s">${n} tarjeta${n===1?"":"s"} para hoy</p>
-      <button class="cbtn" type="button" data-ir="${esc(s.d.id)}">Estudiar</button>${pie?`<p class="es-hoy-p">${pie}</p>`:""}</div>${ARTE.svg(s.d.name)}`;
+      <button class="cbtn" type="button" data-ir="${esc(s.d.id)}">Estudiar</button>${pie?`<p class="es-hoy-p">${esc(pie)}</p>`:""}</div>${ARTE.svg(s.d.name)}`;
   }
   /* mosaico de materias: dibujo, nombre y cuántas tocan hoy */
   function mosaico(ds){
@@ -796,12 +796,12 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[da
   }
   function drawStats(){
     const sims=list(K.sims),by=new Map();
-    for(const s of sims){const k=norm(s.mat);const o=by.get(k)||{mat:s.mat,n:0,ok:0,last:""};o.n+=s.n;o.ok+=s.ok;if(s.d>o.last)o.last=s.d;by.set(k,o)}
+    for(const s of sims){const k=norm(s.mat);const o=by.get(k)||{mat:s.mat,n:0,ok:0,last:""};o.n+=+s.n||0;o.ok+=+s.ok||0;if(s.d>o.last)o.last=s.d;by.set(k,o)}
     const rows=[...by.values()].sort((a,b)=>b.n-a.n),col=p=>p>=80?"#1f9d6b":p>=60?"#c9a24a":"#c0392b";
     const last=sims.slice(-6).reverse();
     $("#esExStats").hidden=!rows.length;
     $("#esExStats").innerHTML=`<h3>Tus aciertos <small>por materia</small></h3>${rows.length?`<div class="es-bars">${rows.slice(0,5).map(r=>{const p=pct(r.ok,r.n);return `<div><span>${esc(r.mat)}</span><b style="color:${col(p)}">${p}%</b><em><i style="width:${p}%;background:${col(p)}"></i></em></div>`}).join("")}</div>
-      <details class="es-aj"><summary>Últimos exámenes</summary>${last.map(s=>`<p class="es-help" style="margin:4px 0">${nice(s.d)} · ${esc(s.mat)}${s.tema?" · "+esc(s.tema):""} · <b>${pct(s.ok,s.n)}%</b> (${s.ok}/${s.n})</p>`).join("")}</details>`:""}`;
+      <details class="es-aj"><summary>Últimos exámenes</summary>${last.map(s=>`<p class="es-help" style="margin:4px 0">${nice(s.d)} · ${esc(s.mat)}${s.tema?" · "+esc(s.tema):""} · <b>${pct(+s.ok,+s.n)}%</b> (${+s.ok||0}/${+s.n||0})</p>`).join("")}</details>`:""}`;
   }
   function bindExam(){
     $("#esExam").addEventListener("toggle",ev=>{if(ev.target.matches&&ev.target.matches(".es-aj"))exAb=ev.target.open},true);
@@ -876,8 +876,8 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[da
     drawRing();renderTime();
   }
   function renderTime(){
-    const t=today(),tm=list(K.time),sum=l=>l.reduce((a,s)=>a+s.m,0);
-    const by=new Map();for(const s of tm.filter(s=>diffD(s.d,t)<30)){const k=norm(s.mat);const o=by.get(k)||{mat:s.mat,m:0,w:0};o.m+=s.m;if(diffD(s.d,t)<7)o.w+=s.m;by.set(k,o)}
+    const t=today(),tm=list(K.time),sum=l=>l.reduce((a,s)=>a+(+s.m||0),0);
+    const by=new Map();for(const s of tm.filter(s=>diffD(s.d,t)<30)){const k=norm(s.mat);const o=by.get(k)||{mat:s.mat,m:0,w:0};o.m+=+s.m||0;if(diffD(s.d,t)<7)o.w+=+s.m||0;by.set(k,o)}
     const rows=[...by.values()].sort((a,b)=>b.m-a.m),mx=Math.max(1,...rows.map(r=>r.m));
     const exs=upcoming().filter(e=>diffD(t,e.date)<=21).slice(0,4).map(e=>{const m=examMat(e),from=addD(e.date,-Math.max(7,+e.lead||7));return {e,m,min:sum(tm.filter(s=>s.d>=from&&sameMat(s.mat,m)))}});
     const days=[...Array(7)].map((_,i)=>addD(t,i-6)),dm=days.map(d=>sum(tm.filter(s=>s.d===d))),dx=Math.max(1,...dm);
@@ -932,7 +932,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[da
     const keep=$("#esNForm").querySelector("#esNX");if(keep&&!n&&keep.value&&document.activeElement===keep)return;
     $("#esNForm").innerHTML=`<h3>${n?"Editar nota":"Nueva nota"}${cls&&!n?` <small>en clase de ${esc(cls)}</small>`:""}</h3>
       <form class="cform" id="esNF" autocomplete="off">
-        <div class="row2"><label>Materia<input id="esNM" list="esMatList" maxlength="80" value="${esc(n?n.mat:(cls||mat))}" required></label><label>Fecha<input id="esND" type="date" value="${n?n.f:today()}" required></label></div>
+        <div class="row2"><label>Materia<input id="esNM" list="esMatList" maxlength="80" value="${esc(n?n.mat:(cls||mat))}" required></label><label>Fecha<input id="esND" type="date" value="${esc(n?n.f:today())}" required></label></div>
         <label>Título<input id="esNT" maxlength="120" value="${esc(n?n.t:"Clase del "+d.getDate()+" de "+["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][d.getMonth()])}" required></label>
         <label>Nota<textarea class="es-ta" id="esNX" maxlength="40000" placeholder="Lo que dijo el profe, lo que viene en el examen, dudas…" required>${esc(n?n.x:(get("__medsync_notadraft")||""))}</textarea></label>
         <div class="btns"><button class="cbtn" type="submit">${n?"Guardar cambios":"Guardar nota"}</button> <button class="cbtn sec" type="button" id="esNCancel">${n?"Cancelar":"Cerrar"}</button></div></form>`;
@@ -962,7 +962,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[da
   function calcMount(){
     const anchor=document.querySelector('#grades details[data-fold="gr-set"]');if(!anchor||document.getElementById("gpCalc"))return;
     anchor.insertAdjacentHTML("beforebegin",`<details class="ccard udet fold" data-fold="gr-parc" id="gpCalc"><summary><h3>¿Cuánto necesito sacar? <small>por materia</small></h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <form class="cform" autocomplete="off" onsubmit="return false"><div class="row2"><label>Materia<input id="gpMat" list="gpMats" maxlength="80" placeholder="Ej. Psiquiatría"><datalist id="gpMats"></datalist></label>
+      <form class="cform" autocomplete="off"><div class="row2"><label>Materia<input id="gpMat" list="gpMats" maxlength="80" placeholder="Ej. Psiquiatría"><datalist id="gpMats"></datalist></label>
       <label>Tu meta<input id="gpMeta" type="number" min="0" max="10" step="0.1" inputmode="decimal" value="9"></label></div></form>
       <p class="gr-help">Pon el peso de cada evaluación (como viene en tu programa) y lo que sacaste. Deja vacía la calificación de lo que aún no presentas.</p>
       <table><thead><tr><th>Evaluación</th><th>Peso %</th><th>Calif.</th><th></th></tr></thead><tbody id="gpRows"></tbody></table>

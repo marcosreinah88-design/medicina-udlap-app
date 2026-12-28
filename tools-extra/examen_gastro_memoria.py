@@ -94,7 +94,7 @@ JS = MARCA + r"""
   function tagPrev(i) {
     const r = MEM.p[QID[i]];
     if (!r) return "";
-    return r.l ? `<span class="tag prev-ok" title="${r.a} de ${r.n} bien">Ya la tuviste bien</span>` : `<span class="tag prev-bad" title="${r.a} de ${r.n} bien">La fallaste antes</span>`;
+    return r.l ? `<span class="tag prev-ok" title="${+r.a||0} de ${+r.n||0} bien">Ya la tuviste bien</span>` : `<span class="tag prev-bad" title="${+r.a||0} de ${+r.n||0} bien">La fallaste antes</span>`;
   }
   function tarjetaProgreso() {
     const N = PREGUNTAS.length, c = cuentaEst(PREGUNTAS.map((_, i) => i));

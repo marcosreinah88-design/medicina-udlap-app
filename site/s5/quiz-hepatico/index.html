@@ -295,7 +295,7 @@ const Pomodoro = (() => {
   const TITULO = document.title;
   let P = null;
   try { P = JSON.parse(lsGet(KEY)); } catch (e) {}
-  if (!P || !MIN[P.mode]) P = { mode: "focus", running: false, remain: MIN.focus * 60000, endAt: 0, count: 0 };
+  if (!P || !MIN[P.mode]) P = { mode: "focus", running: false, remain: MIN.focus * 60000, endAt: 0, count: 0 }; P.count = +P.count || 0;
   let el = null, aviso = "";
 
   const save = () => lsSet(KEY, JSON.stringify(P));
@@ -1033,7 +1033,7 @@ const PREGUNTAS = [
     document.getElementById("temas").onclick = () => nuevo(todos, false);
     document.getElementById("jugar").onclick = iniciarJuego;
     const s = document.getElementById("seguir");
-    if (s) s.onclick = () => { S = prev; render(); };
+    if (s) s.onclick = () => { S = prev; S.perms = S.perms.map((p) => p.map((x) => +x || 0)); render(); };
   }
 
   function renderPregunta() {

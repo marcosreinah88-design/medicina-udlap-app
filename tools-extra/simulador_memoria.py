@@ -8,14 +8,36 @@ en el mismo turno. Todo va en la misma llave de localStorage (sim-gastro-final-v
 ya sincroniza entre Mac y cel; sync.js junta esta llave caso por caso.
 """
 
-JS = r"""if (!mem.p) mem.p = {};
+# lo guardado siempre se lee como números (también lo usa tools-seguridad/patch_datos.py)
+NUMEROS = [
+    ("if (!mem.p) mem.p = {};\n", '''const numeros = m => {
+  const obj = x => x && typeof x === 'object' ? x : {};
+  m.best = obj(m.best); m.p = obj(m.p); m.z = +m.z || 0;
+  for (const k in m.best) m.best[k] = +m.best[k] || 0;
+  for (const k in m.p) { const p = m.p[k] = obj(m.p[k]); for (const c of ['n', 'a', 'r', 'u']) p[c] = +p[c] || 0; p.l = p.l == null ? null : +p.l || 0; }
+  return m;
+};
+numeros(mem);
+'''),
+    ("mem = Object.assign({best:{}, p:{}, snd:true}, m); limpiar();",
+     'mem = numeros(Object.assign({best:{}, p:{}, snd:true}, m)); limpiar();'),
+]
+
+JS = r"""const numeros = m => {
+  const obj = x => x && typeof x === 'object' ? x : {};
+  m.best = obj(m.best); m.p = obj(m.p); m.z = +m.z || 0;
+  for (const k in m.best) m.best[k] = +m.best[k] || 0;
+  for (const k in m.p) { const p = m.p[k] = obj(m.p[k]); for (const c of ['n', 'a', 'r', 'u']) p[c] = +p[c] || 0; p.l = p.l == null ? null : +p.l || 0; }
+  return m;
+};
+numeros(mem);
 for (const k in mem.best) if (!mem.p[k]) mem.p[k] = {n:1, a:mem.best[k] >= 85 ? 1 : 0, l:mem.best[k], r:mem.best[k] >= 85 ? 1 : 0, u:0};
 const limpiar = () => { if (mem.z) for (const k in mem.p) if ((mem.p[k].u || 0) < mem.z) { delete mem.p[k]; delete mem.best[k]; } };
 limpiar();
 /* la app sincroniza desde la página principal: si cambia la llave, se vuelve a leer */
 addEventListener('storage', e => {
   if (e.key !== KEY) return;
-  try { const m = JSON.parse(e.newValue || 'null'); if (m && m.best) { mem = Object.assign({best:{}, p:{}, snd:true}, m); limpiar(); if (S.view === 'home') render(); else topStat(); } } catch(err) {}
+  try { const m = JSON.parse(e.newValue || 'null'); if (m && m.best) { mem = numeros(Object.assign({best:{}, p:{}, snd:true}, m)); limpiar(); if (S.view === 'home') render(); else topStat(); } } catch(err) {}
 });
 const est = id => { const p = mem.p[id]; return !p ? 'nuevo' : p.l >= 85 ? 'dom' : 'fal'; };
 const EST = {nuevo:'Sin contestar', fal:'Fallados', dom:'Dominados'};

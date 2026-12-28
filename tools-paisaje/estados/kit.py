@@ -41,7 +41,7 @@ def nueva(H=20,fov=50,hz=.62,mob=(.7,.42),bruma=(3000,.75,400),semilla=7):
     global rng
     rng=np.random.default_rng(semilla)
     bpy.ops.wm.read_factory_settings(use_empty=True);MAT.clear()
-    s=bpy.context.scene;s.render.engine='CYCLES';s.render.film_transparent=True;s.cycles.use_denoising=True;s.cycles.use_adaptive_sampling=True
+    s=bpy.context.scene;s.render.engine='CYCLES';s.render.film_transparent=True;s.render.use_persistent_data=True;s.cycles.use_denoising=True;s.cycles.use_adaptive_sampling=True
     s.cycles.max_bounces=5;s.cycles.diffuse_bounces=2;s.cycles.glossy_bounces=3;s.cycles.transparent_max_bounces=40;s.cycles.transmission_bounces=2
     s.cycles.caustics_reflective=s.cycles.caustics_refractive=False;s.cycles.sample_clamp_indirect=4
     s.view_settings.view_transform='Khronos PBR Neutral';s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGBA'

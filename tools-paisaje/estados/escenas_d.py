@@ -109,6 +109,10 @@ def gto():  # callejones y casas de colores
     P=rejado(58,600,8.6,8.8,f);u=P[:,0]/(P[:,1]*2*kit.E.t)+.5;k=~((np.abs(P[:,0]-xb)<27)&(P[:,1]>yb-62)&(P[:,1]<yb+40))&~((np.abs(P[:,0]-xu)<32)&(np.abs(P[:,1]-yu)<32))&(P[:,2]<Z(.17,620)+20*kit.rng.normal(0,1,len(P)))&(kit.rng.random(len(P))<np.clip(1.06-P[:,1]/1500,.3,.97));P=P[k]
     pueblo(P,['#c2583a','#d9a84a','#4f8580','#b04a58','#e3d6b8','#c98a94','#6f88a8','#cf8244','#8a4a3c','#84a070','#dcbc72','#a8664a','#cfc6b0','#935f7c','#d9c9a0','#b87850'],0,1.,'mixto',(2,2,3,3),luz=.5,var=.16)
     coloca(iglesia('#e6ab35','#c8643a',(14,34,12),2,(13,6,5),5,5.6,True,'#f3dfae'),xb,yb,en(f,xb,yb)+2,-.22,1.75)
+    # atrio de cantera con escalinata: sostiene la fachada en la ladera
+    at=lambda G,m:coloca(pon(G,m,False),xb,yb,en(f,xb,yb)+2,-.22,1.75)
+    at([caja(-14,14,-27,16,-30,.15),caja(-14,14,-27,-26.4,.15,1.1)]+[caja(k-.5,k+.5,-27.2,-26.2,.15,1.9) for k in np.arange(-14,14.1,4)],mat('atrio','#cbb898',.92,.16,3,.3))
+    esparce(ARB(alto=7,copa=3.2,hojas=1300,tam=.3),np.array([(xb+c*1.75*np.cos(.22)+d*1.75*np.sin(.22),yb-c*1.75*np.sin(.22)+d*1.75*np.cos(.22),en(f,xb,yb)+2.2) for c,d in ((-12,-24),(-12,-20),(12,-24),(12,-20),(-8,-24.5),(8,-24.5))]),.85)
     # Universidad: cantera clara con almenas y escalinata
     z=en(f,xu,yu);G=[caja(-22,22,-8,8,-12,17),caja(-7,7,-9,8,17,22),caja(-3.4,3.4,-9.2,-4,22,25)]+[caja(k,k+1.1,-8.3,-7,17,18.8) for k in np.arange(-21.6,21,2.3) if abs(k)>7]+escalera(22,8,12,-21,16,-8);V=[cuadro(k,zz,1.5,2.6,-8,.1) for k in np.arange(-19,20,3.8) if abs(k)>5 for zz in (2,7,12)];o=multi([G,V[::2],V[1::2]],[mat('uni','#d9d6c4',.88,.08,3),vidrio(1),vidrio(0)],'uni',True);coloca(o,xu,yu,z+1,-.3,1.25)
     esparce(ARB(alto=8,copa=3.4,hojas=1300,tam=.32),siembra(4200,52,640,peso=lambda x,y,z,p:.5*(np.hypot(x-xb,y-yb+14)>40)*(np.hypot(x-xu,y-yu)>28)),kit.rng.uniform(.6,1.));esparce(ARB(alto=6,copa=3,hojas=400,tam=.5),siembra(2600,520,900,peso=lambda x,y,z,p:sm(.42,.6,fbm(x/70,y/70,3))),1.)
@@ -287,7 +291,7 @@ def ver():  # El Tajín: Pirámide de los Nichos y voladores
     ro=mat('rojo','#c8322a',.7);bl=mat('blanco','#f2ecdf',.8);pl=mat('penacho','#e8a02c',.6);pc=mat('piel','#8a5a3c')
     for i,(an,dz) in enumerate(((.25,11.),(1.85,11.4),(3.4,11.2),(4.95,10.8))):
         R=8.2;px,py,pz=x+R*np.cos(an),y+R*np.sin(an)*.9,H_-dz;d=np.array([np.cos(an),np.sin(an)*.6,0]);c=np.array([px,py,pz]);k=2.1
-        pon(tubo([q[i],(q[i][0]*.45+px*.55,q[i][1]*.45+py*.55,H_-dz*.52),(px,py,pz+1.*k)],.022,5),bl,False)
+        pon(tubo([tuple(np.array(q[i])*(1-t)+np.array((px,py,pz+1.*k))*t-np.array((0,0,1.1*t*(1-t)))) for t in np.linspace(0,1,14)],.022,5),bl,True)
         pon([tubo([c+[0,0,1.*k],c+d*.10*k+[0,0,.5*k],c+d*.16*k+[0,0,.12*k]],np.array([.06,.09,.13])*k,8)],ro,True);pon([tubo([c+d*.16*k+[0,0,.12*k],c+d*.24*k+[0,0,-.2*k],c+d*.28*k+[0,0,-.42*k]],np.array([.14,.16,.10])*k,10)],bl,True)
         l=np.array([-np.sin(an),np.cos(an),0]);sh=c+d*.26*k+np.array([0,0,-.34*k]);pon([tubo([sh+l*g*.12*k,sh+l*g*.45*k+[0,0,.05*k],sh+l*g*.8*k+[0,0,-.02*k]],np.array([.055,.045,.035])*k,7) for g in (-1,1)],pc,True);he=c+d*.32*k+np.array([0,0,-.6*k]);pon([torno([(.11*k*max(.03,np.cos(t)),.13*k*np.sin(t)) for t in np.linspace(-1.5,1.5,8)],10,he)],pc,True);pon([tubo([he+[0,0,-.02],he+d*.05*k+l*g*k+[0,0,-.34*k]],[.06*k,.03*k],6) for g in (-.2,-.1,0,.1,.2)],pl,True)
     A_=ARB(('#2f5f2b','#437030','#275028','#5a7c34'),alto=15,copa=6,hojas=2400,tam=.5,bolas=12);lib=lambda x,y,z,p:(np.hypot(x-x0,y-y0)>32)*1.

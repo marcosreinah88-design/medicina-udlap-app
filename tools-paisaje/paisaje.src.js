@@ -58,7 +58,7 @@
   }
   /* los demás estados: nada se estira; si la ventana es muy baja, lo que sobra se esconde por abajo */
   function acomodoEst(k,D,mob){
-    const w=mob?W*1.04:Math.max(W,900),h=w*D.a,x=mob?-W*.02:W-w,baja=mob?0:Math.min(h*.24,Math.max(0,h-(H-190))),y0=H-h+baja,c=D.v||[D.u,.1];
+    const w=mob?W*1.04:Math.max(W,900),h=w*D.a,x=mob?-W*.02:W-w,baja=mob?0:Math.min(h*.24,Math.max(0,h-(H-100))),y0=H-h+baja,c=D.v||[D.u,.1];
     tierra.style.setProperty("--pjx",x+"px");tierra.style.setProperty("--pjw",w+"px");tierra.style.setProperty("--pjh",h+"px");tierra.style.bottom=-baja-2+"px";
     g={v:D.v?1:0,k,x:x+w*c[0],y:y0+h*c[1],h,S:(mob?.62:Math.min(1.35,h/450))*(D.v?.8:1),mob,n:0,top:c[1],x0:x,w,y0,per:D.per,f:D.f&&[x+w*D.f[0],y0+h*D.f[1]]};
     flores=null;p1.style.left=Math.min(W-90,Math.max(90,x+w*D.u))+"px";lienzo();

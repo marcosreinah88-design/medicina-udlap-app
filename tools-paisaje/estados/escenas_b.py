@@ -32,7 +32,7 @@ def nl():  # Cerro de la Silla sobre las luces de Monterrey
         r=np.random.default_rng(s);n=int(h/3.6);k=int(w/3.2);a=[];b=[];l=[]
         for i in range(n):
             for j in range(k):
-                x=-w/2+w*(j+.5)/k;(a if r.random()<.5 else b).append(cuadro(x,i*3.6+.9,2.5,2.1,-d/2,.05))
+                x=-w/2+w*(j+.5)/k;(a if r.random()<.22 else b).append(cuadro(x,i*3.6+.9,2.1,1.7,-d/2,.05))
             for j in range(int(d/3.2)):
                 y=-d/2+d*(j+.5)/int(d/3.2)
                 for sx in (-1,1):l.append((np.array([(sx*(w/2+.05),y-1.2*sx,i*3.6+.9),(sx*(w/2+.05),y+1.2*sx,i*3.6+.9),(sx*(w/2+.05),y+1.2*sx,i*3.6+3),(sx*(w/2+.05),y-1.2*sx,i*3.6+3)]),np.array([(0,1,2,3)])))

@@ -62,11 +62,23 @@ def gro():  # clavadista en La Quebrada
     def o(x,y):
         a=T(.41)-(y-Y0)*.15;b=T(.665)+(y-Y0)*.2;d=np.minimum(x-a,b-x);d=np.where((y>Y0-24)&(y<Y0+46),np.maximum(d,0),40);return np.exp(-d/10)+sm(3.6,.6,d+6*(fbm(x/3,y/3,4)-.42))*.95+sm(.60,.67,fbm(x/22,y/6,4))*.8*sm(700,150,y)+sm(.5,.62,fbm(x/2.4+3,y/2.4,4))*np.exp(-((x-T(.53))/9)**2-((y-Y0)/26)**2)*1.3
     o_=mar(ma,14,60000,'#0b5268',2.6,.5,.08,o,'#25a3a6')
-    # clavadista: arco de espaldas con los brazos abiertos
-    P=np.array([X(.60,Y0-15),Y0-15,Z(.30,Y0-15)]);s=3.7
-    a=lambda *q:np.array([(x,0,z) for x,z in q],'f8')*s+P
-    pi=mat('piel2','#9a6038',.55,.05);pon([tubo(a((.62,.28),(.38,.20),(.1,.06),(-.05,-.05)),np.array([.03,.045,.07,.085])*s,10),tubo(a((.60,.33),(.37,.25),(.1,.09),(-.05,-.05)),np.array([.03,.045,.07,.085])*s,10),tubo(a((-.05,-.05),(-.22,-.13),(-.42,-.24),(-.5,-.29)),np.array([.09,.10,.12,.06])*s,12),torno([(.085*s*max(.03,np.cos(t)),.10*s*np.sin(t)) for t in np.linspace(-1.57,1.57,8)],12,P+np.array([-.60,0,-.35])*s)],pi,True)
-    pon([tubo(np.array([(-.42,0,-.22),(-.45,-.25,-.16),(-.56,-.62,-.14)])*s+P,np.array([.045,.035,.025])*s,8),tubo(np.array([(-.42,0,-.22),(-.42,.25,-.14),(-.50,.62,-.08)])*s+P,np.array([.045,.035,.025])*s,8)],pi,True);pon(tubo(a((.06,.03),(-.06,-.06)),np.array([.10,.105])*s,10),mat('short','#d9481f'),True)
+    # clavadista en salto de ángel: brazos abiertos, espalda arqueada y piernas juntas; un solo cuerpo liso
+    P=np.array([X(.60,Y0-15),Y0-15,Z(.30,Y0-15)]);s=2.75;D=np.array([-.80,0,-.60]);N=np.array([-.60,0,.80]);La=np.array([.25,.72,.0])+N*.62;La/=np.linalg.norm(La)
+    pt=lambda d,n=0,l=0:D*d+N*n+La*l      # d a lo largo (cabeza +), n hacia arriba, l a los lados
+    def cap(p,a,b,ra,rb):
+        ab=b-a;t=np.clip(((p-a)@ab)/(ab@ab),0,1);return np.sqrt((((p-a)-t[...,None]*ab)**2).sum(-1))-(ra+(rb-ra)*t)
+    def sm_(a,b,k):h=np.clip(.5+.5*(b-a)/k,0,1);return b*(1-h)+a*h-k*h*(1-h)
+    def cuerpo(x,y,z):
+        p=np.stack([x,y,z],-1).astype('f8');h=lambda *q:cap(p,*q)
+        d=h(pt(.42,.05),pt(.08,-.02),.150,.115);d=sm_(d,h(pt(.44,.06,-.15),pt(.44,.06,.15),.085,.085),.09);d=sm_(d,h(pt(.08,-.02),pt(-.10,.0),.115,.135),.08)      # pecho, hombros, cintura y cadera
+        d=sm_(d,h(pt(.50,.07),pt(.66,.13),.058,.055),.05);d=sm_(d,h(pt(.72,.16),pt(.78,.19),.098,.090),.03)                                                       # cuello y cabeza
+        for g in (-1,1):
+            d=sm_(d,h(pt(.45,.07,g*.18),pt(.52,.12,g*.48),.060,.044),.05);d=sm_(d,h(pt(.52,.12,g*.48),pt(.62,.15,g*.76),.044,.030),.02);d=sm_(d,h(pt(.62,.15,g*.76),pt(.67,.16,g*.86),.034,.022),.02)   # brazos y manos
+            d=sm_(d,h(pt(-.10,.0,g*.065),pt(-.55,.07,g*.055),.088,.060),.05);d=sm_(d,h(pt(-.55,.07,g*.055),pt(-.98,.20,g*.045),.058,.036),.025);d=sm_(d,h(pt(-.98,.20,g*.045),pt(-1.16,.26,g*.045),.036,.020),.02)   # piernas y pies en punta
+        return d
+    def tinte(x,y,z):
+        p=np.stack([x,y,z],-1)@D;k=((p<.03)&(p>-.27))[...,None];ca=((np.stack([x,y,z],-1)@D>.70)&(np.stack([x,y,z],-1)@N>.155))[...,None];return np.where(k,np.array(C('#d9481f')),np.where(ca,np.array(C('#241a14')),np.array(C('#a5693f'))))
+    o=implicita(cuerpo,((-1.15,1.25),(-1.,1.),(-1.05,1.15)),.014,mat('piel3',rug=.5,var=.03,attr=True,esp=.35),tinte);o.scale=(s,s,s);o.location=P
     # vegetación arriba, capilla y luces
     for pf,yc in ((dr,Y0+6),(iz,Y0+4)):
         u=kit.rng.uniform(-.1,1.1,700);y=yc+kit.rng.uniform(-18,26,700);z=Z(np.interp(u,pf[:,0],pf[:,1]),Y0);k=(z>G(.55))&(z>G(.52) if pf is iz else z>G(.2));k&=kit.rng.random(700)<.30;esparce([mata(1.3,360,'#4d6b30',.2,s) for s in (1,2)],(q:=(q:=caer(np.c_[X(u,Y0),y,z][k]))[q[:,2]>G(.60)]),kit.rng.uniform(.7,1.2,len(q)))
@@ -81,17 +93,18 @@ def slp():  # cascada de Tamul
         u=x/(2*kit.E.t*Y0)+.5;w=(x>a0-6)&(x<a1+6);n=9*(fbm3(x/17,y/17,z/26,5,True)-.62)+1.6*(fbm3(x/4,y/4,z/5,3)-.5);tz=Z(np.interp(u,top[:,0],top[:,1]),Y0);est=2.2*(np.abs((z/15+.3*fbm3(x/40,y/40,z/40,2))%1-.5)-.25)
         return np.maximum(par(x,z)-y+n+est-3.5*sm(0,1,1-z/np.maximum(tz,1)),(z-tz)+n*.35)
     implicita(f,((T(-.14),T(1.14)),(60,Y0+44),(-3,G(.02))),1.15,m,c)
-    # agua que cae: listones blancos
-    V=[];F=[];n=0;r=kit.rng
-    for k in range(1500):
-        x=r.uniform(a0,a1);p=.5+.5*np.sin(x*.55)+.35*np.sin(x*1.7+1);w=r.uniform(.06,.38);t=np.linspace(0,1,16);z0=G(.137)+r.uniform(-1.5,.2);l=1 if r.random()<.55 else r.uniform(.3,.9);s=r.uniform(0,1-l) if l<1 else 0
-        if r.random()>p*.8+.25:continue
-        zz=z0*(1-(s+t*l)**1.05);y=Y0+3-3.2*np.sqrt(np.maximum(1-zz/z0,0))*2.4-r.uniform(0,2.5);xx=x+.6*np.sin(t*5+k)*t;ww=w*(.6+t*1.1);P=np.c_[xx,y,zz];V.append(np.stack([P-np.c_[ww,0*t,0*t],P+np.c_[ww,0*t,0*t]],1).reshape(-1,3));F+= [(n+2*i,n+2*i+1,n+2*i+3,n+2*i+2) for i in range(15)];n+=32
-    malla(np.concatenate(V),np.array(F),mat('cae','#eef6f6',.45,0,trans=.45),None,True)
-    # bruma de la caída
-    P=np.c_[r.uniform(a0-3,a1+3,60),r.uniform(Y0-22,Y0-8,60),np.abs(r.normal(0,5,60))]
-    def bola(s):v,f_=torno([(max(.02,np.cos(t)),np.sin(t)) for t in np.linspace(-1.57,1.57,10)],16);return malla(v,f_,nieblam(),None,True,'b',False)
-    pass
+    # agua que cae: tres hojas con hilos, partidas donde asoma la roca, y bruma al pie
+    r=kit.rng;zt=G(.128);bor=lambda u:sm(0,.035,u)*sm(1,.965,u)
+    for j in range(3):
+        c=aguablanca('cae%d'%j,(1.5,.8,2.6)[j],(.05,.035,.09)[j],.36,(.58,.62,.70)[j])
+        def hoja(x,t,j=j):
+            q=fbm(x/5+j*9,x*0+j,3);s_=t**1.02;return Y0+2.5-(5.5+5*q)*np.sqrt(t)-j*1.3,zt*(1-s_)+.4*(fbm(x/2+j,x*0,3)-.5)*(1-t),(x-(a0+a1)/2)*.03*t
+        def den(u,t,x,j=j):
+            v=sm(.30,.50,fbm(x/4.6+3+t*.25,t*.5+7,3));return bor(u)*(.25+.95*v)*(1-.25*j),bor(u)*v*(.42-.2*j)*(1-.35*t)
+        cortina(a0,a1,zt,hoja,den,c)
+    for j in range(5):
+        h=G(.52-.05*j)*.8;c=aguablanca('bruma%d'%j,.10+.04*j,.13,.30,.72)
+        cortina(a0-9,a1+9,h,lambda x,t,j=j:(par(x*0+(a0+a1)/2,0)-9-5*j+0*x,h*(1-t)-.5,0*x),lambda u,t,x:(.50*np.exp(-((u-.5)/.27)**2)*sm(0,.75,t)*1.,0*u),c,90,40)
     def o(x,y):
         d=par(x,0)-6-y;e=((x>a0-4)&(x<a1+4));return .55+np.exp(-np.maximum(d,0)/9)*.4+e*(sm(26,3,d)*(.5+.9*fbm(x/3,y/3,4)))+sm(3.,.5,d+4*(fbm(x/2.5,y/2.5,4)-.45))*.8+sm(.6,.68,fbm(x/9,y/3,4))*.35
     mar(0,8,Y0+20,'#0a6470',1.5,.5,.07,o,'#1fa9a4')
@@ -99,6 +112,19 @@ def slp():  # cascada de Tamul
     # matas colgadas en la pared
     N=1700;u=r.uniform(-.13,1.13,N);z=r.uniform(1,3,N)+r.random(N)*G(.16);x=X(u,Y0);y=par(x,0)-r.uniform(-2,3.5,N);k=((x<a0-3)|(x>a1+3))&(fbm(x/16,z/11,3)>.5);esparce([mata(1.9,420,'#4f7431',.26,s) for s in (1,2,3)],np.c_[x,y,z][k],r.uniform(.6,1.5,k.sum()))
     barca(X(.48,62),62,0,.25,8,'#c9a06a','#8a5a34',3)
+def aguablanca(nom='cascada',fx=2.2,fz=.10,lo=.36,hi=.62):
+    """agua que cae o bruma: blanco con hilos verticales; la densidad va en el color por vértice"""
+    if nom in MAT:return MAT[nom]
+    m=bpy.data.materials.new(nom);m.use_nodes=True;n=m.node_tree.nodes;L=m.node_tree.links.new;n.clear();o=n.new('ShaderNodeOutputMaterial');g=n.new('ShaderNodeNewGeometry')
+    mp=n.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(fx,.35,fz);L(g.outputs['Position'],mp.inputs[0]);t=n.new('ShaderNodeTexNoise');t.inputs['Detail'].default_value=6;t.inputs['Roughness'].default_value=.62;t.inputs['Scale'].default_value=1;L(mp.outputs[0],t.inputs['Vector'])
+    r=n.new('ShaderNodeMapRange');r.interpolation_type='SMOOTHSTEP';r.inputs[1].default_value=lo;r.inputs[2].default_value=hi;L(t.outputs[0],r.inputs[0]);a=n.new('ShaderNodeVertexColor');a.layer_name='col';sp=n.new('ShaderNodeSeparateColor');L(a.outputs[0],sp.inputs[0])
+    k=n.new('ShaderNodeMath');k.operation='MULTIPLY';L(r.outputs[0],k.inputs[0]);L(sp.outputs[0],k.inputs[1]);k2=n.new('ShaderNodeMath');k2.operation='ADD';k2.use_clamp=True;k3=n.new('ShaderNodeMath');k3.operation='MULTIPLY';L(sp.outputs[1],k3.inputs[0]);k3.inputs[1].default_value=1;L(k.outputs[0],k2.inputs[0]);L(k3.outputs[0],k2.inputs[1])
+    d=n.new('ShaderNodeBsdfDiffuse');d.inputs[0].default_value=(.86,.93,.94,1);l=n.new('ShaderNodeBsdfTranslucent');l.inputs[0].default_value=(.86,.94,.95,1);x=n.new('ShaderNodeMixShader');x.inputs[0].default_value=.4;L(d.outputs[0],x.inputs[1]);L(l.outputs[0],x.inputs[2])
+    tr=n.new('ShaderNodeBsdfTransparent');y=n.new('ShaderNodeMixShader');L(k2.outputs[0],y.inputs[0]);L(tr.outputs[0],y.inputs[1]);L(x.outputs[0],y.inputs[2]);L(y.outputs[0],o.inputs[0]);MAT[nom]=m;return m
+def cortina(x0,x1,zt,f,dens,m,nx=220,nz=80):
+    """hoja de agua entre x0 y x1: f(x,t) da y,z,dx; dens(u,t,x) da (hilos, fondo) de 0 a 1"""
+    u,t=np.meshgrid(np.linspace(0,1,nx),np.linspace(0,1,nz));x=x0+(x1-x0)*u;y,z,dx=f(x,t);P=np.stack([x+dx,y,z],-1).reshape(-1,3);i=np.arange(nx*nz).reshape(nz,nx);F=np.stack([i[:-1,:-1],i[:-1,1:],i[1:,1:],i[1:,:-1]],-1).reshape(-1,4)
+    a,b=dens(u,t,x);malla(P,F,m,np.clip(np.stack([a+0*u,b+0*u,0*u],-1),0,1).reshape(-1,3),True)
 def nieblam():
     if 'niebla' in MAT:return MAT['niebla']
     m=bpy.data.materials.new('niebla');m.use_nodes=True;n=m.node_tree.nodes;L=m.node_tree.links.new;n.clear();o=n.new('ShaderNodeOutputMaterial');lw=n.new('ShaderNodeLayerWeight');lw.inputs[0].default_value=.5
@@ -123,10 +149,15 @@ def hgo():  # Prismas Basálticos
             b=np.array(C('#8a7462'))*tono;g=np.array(C('#5e7038'));cc=np.repeat(b[None],len(P),0);cc[-7:]=cc[-7:]*(1-mu)+g*mu;w=sm(2.4,.2,P[:,2])[:,None]*.6;cc=cc*(1-w)+np.array(C('#3a3a30'))*w;col.append(cc)
     v,f=junta(pa);malla(v,f,mat('basalto',rug=.8,var=.24,esc=.9,rel=.45,attr=True,esp=.3,escz=2.5),np.concatenate(col),False)
     # cascada
-    x0=X(.665,Y0);zt=Z(.30,Y0);V=[];F=[];n=0
-    for k in range(330):
-        x=x0+np.clip(r.normal(0,.62),-1.15,1.15);t=np.linspace(0,1,18);y=Y0-3-4.4*np.floor(t*5+r.uniform(0,.5))/5-2.*np.sqrt(t);z=zt*(1-t**1.1);w=r.uniform(.015,.09);P=np.c_[x+.16*np.sin(t*6+k)+(x-x0)*t*.9,y-r.uniform(0,.8),z];V.append(np.stack([P-[w,0,0],P+[w,0,0]],1).reshape(-1,3));F+=[(n+2*i,n+2*i+1,n+2*i+3,n+2*i+2) for i in range(17)];n+=36
-    malla(np.concatenate(V),np.array(F),mat('cae','#eef6f6',.45,0,trans=.45),None,True)
+    x0=X(.665,Y0);zt=Z(.295,Y0);ct=lambda x,t:x0+(x-x0)
+    for j in range(3):
+        c=aguablanca('cae%d'%j,(7,4,11)[j],(.20,.13,.30)[j],.36,(.58,.64,.70)[j])
+        def hoja(x,t,j=j):e=t*5+.35*fbm(x*1.2+j,x*0,2);k=np.floor(e)+sm(0,.45,e-np.floor(e));return Y0-3.2-1.0*k-.35*j-1.4*np.sqrt(t),zt*(1-t),(x-x0)*(.55*t+.10*np.sin(e*6.283)*t)
+        def den(u,t,x,j=j):v=sm(.28,.48,fbm(x*1.1+3+t*.8,t*2+7,3));w=sm(0,.14,u)*sm(1,.86,u);return w*(.35+.9*v)*(1-.25*j),w*v*(.40-.18*j)
+        cortina(x0-1.25,x0+1.25,zt,hoja,den,c,110,120)
+    for j in range(4):
+        c=aguablanca('bruma%d'%j,.35,.45,.30,.72);h=5.5-j*.6
+        cortina(x0-6.5,x0+6.5,h,lambda x,t,j=j:(Y0-10.5-1.6*j+0*x,h*(1-t)-.2,0*x),lambda u,t,x:(.45*np.exp(-((u-.5)/.23)**2)*sm(0,.8,t),0*u),c,70,30)
     def o(x,y):d=np.hypot((x-x0)/1.4,y-(Y0-11));return .25+sm(13,2,d+7*(fbm(x/2,y/2,4)-.45))*1.5
     mar(0,7,Y0+30,'#1c4a40',.9,.35,.06,o,'#4f9a86')
     # rocas de la orilla

@@ -4,7 +4,7 @@ import sys,json,os,re
 import numpy as np
 from PIL import Image
 from lista import ESTADOS
-FUNDE={'nay':(.20,.36),'gro':(.44,.50),'bcs':(.70,.74),'sin':(.66,.70),'qroo':(.60,.64)}   # en fracción de los 790 px de base
+FUNDE={'nay':(.20,.36),'gro':(.44,.50),'bcs':(.70,.74)}   # en fracción de los 790 px de base
 HORAS=('day','dawn','dusk','night');BASE=790/2400
 AQUI=os.path.dirname(os.path.abspath(__file__));MOB={}
 for f in sorted(os.listdir(AQUI)):
@@ -19,7 +19,7 @@ def una(p):
     a[...,:3]*=(1-.42*np.clip((v-.80)/.20,0,1)**1.3)[:,None,None];return a
 def marca(a,v0):
     """1 donde arriba no hay nada (mar o laguna contra el cielo); 0 donde hay cerro"""
-    h=a.shape[0];y=max(1,int(v0*h)-4);s=(a[:y,:,3]>40).any(0).astype('f4');k=np.ones(41)/41;s=np.convolve(np.pad(s,20,'edge'),k,'valid');return 1-np.clip(s*2,0,1)[None]
+    h=a.shape[0];y=max(1,int(v0*h)-4);s=(a[max(0,y-4):y,:,3]>40).any(0).astype('f4');k=np.ones(5)/5;s=np.convolve(np.pad(s,2,'edge'),k,'valid');return 1-np.clip(s*2,0,1)[None]
 def franja(i,al):
     """la misma cuenta que kit.encuadre: qué parte del ancho se ve en el cel"""
     u,k=MOB[i];k=max(k,al/.62);u=min(u,1-k/2);return u,k
@@ -42,7 +42,7 @@ def main(src,sitio,ids):
             if m=='A':al=h/w;aire=al/BASE-1;ux,kx=franja(i,al);x=lambda u:u
             else:x=lambda u:(u-ux)/kx+.5
             if i in FUNDE:
-                v0,v1=[(v+aire)/(1+aire) for v in FUNDE[i]];t=np.clip(((np.arange(h)+.5)/h-v0)/(v1-v0),0,1);t=(t*t*(3-2*t))[:,None];mk=marca(L[0],v0)
+                v0,v1=[(v+aire)/(1+aire) for v in FUNDE[i]];t=np.clip(((np.arange(h)+.5)/h-v0)/(v1-v0),0,1);t=t*t*(3-2*t);t[:max(0,int(v0*h)-3)]=1;t=t[:,None];mk=marca(L[0],v0)   # arriba del horizonte no se toca nada
                 for a in L:a[...,3]*=1-(1-t)*mk
             top=np.where((L[0][...,3]>128).any(0),(L[0][...,3]>128).argmax(0),h);pt=np.linspace(0,w-1,61);per=[int(1000*top[max(0,int(c-w/140)):int(c+w/140)+1].min()/h) for c in pt]
             D=R[i][m]={'a':round(h/w,4),'u':round(min(.9,max(.1,x(ul))),4),'per':per}

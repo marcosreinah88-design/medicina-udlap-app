@@ -45,3 +45,4 @@
 - 25 dic 2026 · App personal: el iPhone ignora `user-scalable=no` en una página abierta en Safari. Hay que cancelar los gestos de dos dedos en el código (`tools-movil/movil.js`, `web/app.js`).
 - 24 dic 2026 · Comunidad: romper el hielo a toques seguidos podía contestar por accidente la opción de abajo (lo vio Marcos). Lección: lo que se quita tocando no puede dejar un botón activo en el mismo punto; hay que esperar a que el dedo pare, y probarlo con toques táctiles de más.
 - 27 dic 2026 · Las pruebas de Comunidad fallaban a veces: corren en paralelo y cada una reescribía `semilla.sql`, así que otra la leía a medias. Ahora `semilla.py` la cambia de golpe.
+- 28 dic 2026 · Varios datos guardados se pintaban sin `esc()` o sin convertir a número. Lección: un dato guardado puede venir de un archivo ajeno, así que se limpia siempre al pintarlo, también los que «siempre son números» (puntajes, marcas, días).

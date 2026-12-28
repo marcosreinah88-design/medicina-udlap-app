@@ -57,7 +57,7 @@ let bundledMan, activeMan;
 const isInternal = (u) => /^app:\/\/medicina\//.test(u);
 let SEED = "[]"; try { SEED = fs.readFileSync(path.join(__dirname, "seed-cto.json"), "utf8"); } catch (e) {}
 
-const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; " +
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; " +
   "font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com " +
   "https://generativelanguage.googleapis.com https://guardia-equipo.vercel.app; frame-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; " +
   "base-uri 'self'; form-action 'none'";

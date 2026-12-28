@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Principios de cirugía</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="../../fonts/g1b4e8438b2.css">
@@ -1144,7 +1144,7 @@ let qs=[],qi=0,ans=[],lastF="all",lastN=20;
 function qzSetup(pre){
   const best=store.get("best",null);
   $("#qz").innerHTML=`<div class="qbox"><h2 style="margin:0 0 6px;font-size:1.6rem">Quiz de opción múltiple</h2>
-  <p class="muted" style="margin:0 0 16px">${Q.length} preguntas en el banco. Cada respuesta muestra la explicación al momento.${best?` Tu mejor resultado: <b>${best}%</b>.`:""}</p>
+  <p class="muted" style="margin:0 0 16px">${Q.length} preguntas en el banco. Cada respuesta muestra la explicación al momento.${best?` Tu mejor resultado: <b>${+best||0}%</b>.`:""}</p>
   <div class="filters"><label for="qzTopic">Tema <select id="qzTopic"></select></label>
   <label for="qzN">Preguntas <select id="qzN"><option value="10">10</option><option value="20" selected>20</option><option value="40">40</option><option value="999">Todas</option></select></label></div>
   <button class="btn primary" id="qzStart">Empezar quiz</button></div>`;

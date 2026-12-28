@@ -202,3 +202,8 @@
 ## 27 dic 2026 · Volcanes más grandes en la portada
 - [x] Relieve de computadora redibujado (2400 × 790) con el Izta completo; la portada llena la ventana. El cel no cambia.
 - [x] Noche con Vía Láctea y erupción nueva (columna de ceniza, fuente de lava, brasas y coladas).
+
+## 28 dic 2026 · Datos guardados más seguros
+- [x] Datos guardados e importados siempre se pintan como texto o número (portada, Estudio, Progreso, tarjetas y guías).
+- [x] `tools-seguridad/patch_politica.py`: política de contenido en todas las páginas, revisada en cada PR.
+- [ ] Pendiente: pasarlo al artefacto «Repositorio principal» cuando se fusione.

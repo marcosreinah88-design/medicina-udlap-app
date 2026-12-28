@@ -1,4 +1,4 @@
-<!--i18n--><script src="i18n.js"></script><!--/i18n--><style id="aireTop">@media (min-width:901px){header.hero.gut{padding-top:92px}}header.hero h1>span:last-child{margin-top:.36em}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://www.googleapis.com https://guardia-equipo.vercel.app; frame-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!--i18n--><script src="i18n.js"></script><!--/i18n--><style id="aireTop">@media (min-width:901px){header.hero.gut{padding-top:92px}}header.hero h1>span:last-child{margin-top:.36em}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://www.googleapis.com https://guardia-equipo.vercel.app; frame-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>/* no dejar que otra página meta esta app dentro de un marco para engañar al tocar (clickjacking) */if(window.top!==window.self){try{void window.top.location.href}catch(e){try{window.stop()}catch(_){}location.replace("about:blank")}}</script>
 <title>Carrera de Medicina</title>
@@ -2461,7 +2461,7 @@ const Cal=(()=>{
   const plKey=()=>{try{return localStorage.getItem("__medsync_gemkey")}catch(e){return null}};
   function planTop(t){
     const P=state.plan,c=P.cfg,up=state.exams.filter(e=>e.date>=t).sort((a,b)=>a.date.localeCompare(b.date));
-    const det=(id,sum,body,cls)=>`<details class="${cls||"pl-det"}" data-plo="${id}"${plOpen.has(id)?" open":""}><summary>${sum}</summary>${body}</details>`;
+    const det=(id,sum,body,cls)=>`<details class="${cls||"pl-det"}" data-plo="${esc(id)}"${plOpen.has(id)?" open":""}><summary>${sum}</summary>${body}</details>`;
     let h="";
     const lateIt=[...PL.late];
     if(lateIt.length)h+=`<div class="pl-note late"><b>Te ${lateIt.length===1?"quedó 1 tema":"quedaron "+lateIt.length+" temas"} sin hacer de días pasados.</b> Ya ${lateIt.length===1?"lo reacomodé":"los reacomodé"} en los días que quedan antes del examen.<span class="pl-btns"><button type="button" class="mini" data-plact="hoy">Ponerlos hoy</button><button type="button" class="mini" data-plact="ok">Entendido</button></span></div>`;

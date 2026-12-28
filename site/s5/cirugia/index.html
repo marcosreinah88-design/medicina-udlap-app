@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Repaso de Cirugía</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="../../fonts/g57b4f0aefa.css">
@@ -1053,7 +1053,7 @@ function renderHome(){
   <p class="lede">Siete temas de tus clases con resumen, imágenes, tarjetas, quiz, casos clínicos, decisiones de tratamiento y ejercicios de TNM.</p>
   <div class="stats"><span class="stat"><b>${T.length}</b><span>temas</span></span><span class="stat"><b>${nQ}</b><span>preguntas</span></span><span class="stat"><b>${nCase}</b><span>casos</span></span><span class="stat"><b>${nCard}</b><span>tarjetas</span></span><span class="stat"><b>${ALLFIGS.length}</b><span>imágenes</span></span></div></div>
   <div class="mosaic">${mos.map(f=>`<img src="${img(f)}" alt="">`).join("")}</div></section>
-  ${GROUPS.slice(1,4).map(([g,list])=>`<h2 class="sec">${g}</h2><div class="overview">${list.map(id=>{const t=T.find(x=>x.id===id),n=Object.values(FIGS[id]).flat().length;return `<button class="ov" data-go="${id}" data-topic="${id}"><span class="im"><img src="${img(COVER[id])}" alt=""></span><span class="tx"><b>${t.name}</b><span>${t.lede}</span><span class="chips" style="margin-top:4px"><span class="tag">${t.sections.length} secciones</span><span class="tag">${n} imágenes</span><span class="tag">${best[id]!=null?`Quiz ${best[id]}/${t.quiz.length}`:`${t.quiz.length} preguntas`}</span></span></span></button>`}).join("")}</div>`).join("")}
+  ${GROUPS.slice(1,4).map(([g,list])=>`<h2 class="sec">${g}</h2><div class="overview">${list.map(id=>{const t=T.find(x=>x.id===id),n=Object.values(FIGS[id]).flat().length;return `<button class="ov" data-go="${id}" data-topic="${id}"><span class="im"><img src="${img(COVER[id])}" alt=""></span><span class="tx"><b>${t.name}</b><span>${t.lede}</span><span class="chips" style="margin-top:4px"><span class="tag">${t.sections.length} secciones</span><span class="tag">${n} imágenes</span><span class="tag">${best[id]!=null?`Quiz ${+best[id]||0}/${t.quiz.length}`:`${t.quiz.length} preguntas`}</span></span></span></button>`}).join("")}</div>`).join("")}
   <h2 class="sec">Práctica</h2><div class="practice">${Object.entries(PR).map(([id,[n,d]])=>`<button class="pc" data-go="${id}"><b>${n}</b><span><strong>${LBL[id]}</strong>${d}</span></button>`).join("")}</div>
   <h2 class="sec">Diferenciales rápidos de patología anal</h2>
   <div class="tbl"><table><tr><th></th><th>Hemorroide interna</th><th>Fisura</th><th>Fístula</th></tr>
@@ -1534,7 +1534,7 @@ const POMO = (()=>{
 /* Juego: Contrarreloj quirúrgico. 60 s, preguntas de todos los temas; acierto +3 s, error −5 s; rachas multiplican puntos. */
 function renderGame(){
   let pick=store.get("juego-temas")||T.map(t=>t.id);
-  const best=()=>store.get("juego-record")||0;
+  const best=()=>+store.get("juego-record")||0;
   view.innerHTML=`<div class="phead"><span class="kicker">Práctica</span><h1>Contrarreloj quirúrgico</h1><p class="lede">Contesta todas las preguntas que puedas antes de que se acabe el tiempo. Cada acierto suma 3 segundos y cada error resta 5. Las rachas multiplican los puntos.</p></div>
   <section class="game" id="game"><div class="gstart">
    <div class="grec">Récord: <b>${best()}</b> puntos</div>

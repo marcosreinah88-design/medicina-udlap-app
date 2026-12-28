@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Repaso Esófago y Estómago</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="../../fonts/gd3a0505237.css">
@@ -279,7 +279,7 @@ function home() {
     '<h1>Esófago, estómago y sangrado alto en una sola pasada</h1>' +
     '<p>Ocho temas destilados de los 8 artículos de clase: lo esencial, las cifras que se preguntan, criterios y escalas, perlas, comparativas y algoritmos. Al final de cada tema hay preguntas tipo examen, y arriba un simulacro de 20 reactivos.</p>' +
     '<div class="prog"><span>' + nDone + ' de ' + T.length + ' temas repasados</span><div class="prog-bar"><i style="width:' + (100 * nDone / T.length) + '%"></i></div>' +
-    (S.best ? '<span>Mejor simulacro: <b>' + S.best + '%</b></span>' : '') + '</div>');
+    (S.best ? '<span>Mejor simulacro: <b>' + (+S.best || 0) + '%</b></span>' : '') + '</div>');
   app.appendChild(hero);
   var groups = [];
   T.forEach(function (t) { if (groups.indexOf(t.group) < 0) groups.push(t.group); });

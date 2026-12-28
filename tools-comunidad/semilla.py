@@ -78,8 +78,11 @@ def main():
                   ' opciones = excluded.opciones, correcta = excluded.correcta, porque = excluded.porque;')
     lineas.append('')
 
-    with open(SALIDA, 'w', encoding='utf-8') as f:
+    # Las pruebas corren en paralelo y cada una la genera: se cambia de golpe para que nadie la lea a medias.
+    tmp = '%s.%d.tmp' % (SALIDA, os.getpid())
+    with open(tmp, 'w', encoding='utf-8') as f:
         f.write('\n'.join(lineas))
+    os.replace(tmp, SALIDA)
     print('semilla.sql: %d temas, %d preguntas' % (len(temas), len(qs)))
 
 

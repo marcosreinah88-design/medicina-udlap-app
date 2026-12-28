@@ -63,6 +63,13 @@ html.pj .hero .resume{display:none}
   html.pj .hero.night .pj-tierra .n{background-image:url(img/paisaje/M-night.webp)}
 }
 @media(max-width:560px){html.pj .hero>.in{padding-top:46px}}
+/* los demás estados: una sola imagen con las 4 horas apiladas (día, amanecer, atardecer, noche); --est la pone el <head> y paisaje.js */
+html.pj[data-est] .pj-cap .pj-tierra i{background-image:var(--est)!important;background-size:100% 400%;clip-path:inset(1px 0 1.5px)}
+html[data-est] .pj-tierra .d{background-position:0 0}html[data-est] .pj-tierra .a{background-position:0 33.3333%}html[data-est] .pj-tierra .t{background-position:0 66.6667%}html[data-est] .pj-tierra .n{background-position:0 100%}
+/* sombra suave al pie: el letrero se lee sobre cualquier paisaje */
+html.pj[data-est] .pj-cap::before{content:"";position:absolute;inset:auto 0 0;height:104px;z-index:1;background:linear-gradient(180deg,transparent,rgba(2,20,15,.62))}
+html[data-est] .pj-cap canvas,html[data-est] .pj-pico{z-index:2}html[data-est] #pjEst{z-index:auto}
+html.pj[data-est] .pj-cap .pj-tierra .pj-nieve,html[data-est] #pjIzta{display:none}
 html:not(.pj) .pj-tierra i{background-image:none!important}
 /* en el cel el botón Calendario ya no se sale por la izquierda */
 @media(max-width:480px){.topbtns .calbtn span{display:none}.topbtns .calbtn{padding:7px}}

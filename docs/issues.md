@@ -49,3 +49,4 @@
 - 2026-12-28 · Al dibujar los estados, la versión del cel recortaba las cumbres (Bernal, Colima, el faro) porque usaba menos alto que la de compu. Lección: el cel lleva todo el alto y solo se recorta a lo ancho; revisar siempre las dos.
 
 - 28 dic 2026 · Avisos: cron-job.org llevaba 10 días sin disparar y nadie lo notó, porque el respaldo de GitHub seguía en verde cada 3 a 7 horas. Lección: un respaldo que tapa la falla también debe avisar que el principal murió.
+- 2026-12-28 · `site/index.html` y `site/app.html` cargaban `portadas.js` cuatro veces: `patch_portadas.py` lo buscaba pegado a `assistant.js`, pero en medio va el bloque de paisaje, y cada corrida agregaba otra etiqueta. Lección: un parche repetible busca su marca en toda la página; ahora lo revisa `node tools-portadas/test.js` en cada PR.

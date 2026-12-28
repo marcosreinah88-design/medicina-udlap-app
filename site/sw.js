@@ -139,13 +139,25 @@ self.addEventListener("fetch",ev=>{
     }
   })());
 });
-/* avisos que manda GitHub (exámenes, plan, fechas escolares, partidos) */
+/* avisos (Web Push). La nube (Supabase) manda solo {k}: un código y la hora; el texto está en este celular
+   (IndexedDB "med-avisos", almacén "t", lo guarda avisos.js). El formato viejo {id,title,body,route} sigue sirviendo.
+   Safari exige mostrar SIEMPRE un aviso por cada push: si el texto no aparece en 3 s, sale uno genérico. */
 /* sello propio: vibración "ta-ta-taaa" (Android), siempre con sonido, y si la app está abierta suena su campanita (pwa.js) */
 const VIBRA=[90,60,90,60,260];
+function avTexto(k){return Promise.race([new Promise(ok=>{try{const r=indexedDB.open("med-avisos",1);
+  r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains("t"))r.result.createObjectStore("t");};
+  r.onsuccess=()=>{const db=r.result;try{const q=db.transaction("t").objectStore("t").get(k);q.onsuccess=()=>{db.close();ok(q.result||null)};q.onerror=()=>{db.close();ok(null)};}catch(x){db.close();ok(null)}};
+  r.onerror=()=>ok(null);}catch(x){ok(null)}}),new Promise(ok=>setTimeout(()=>ok(null),3000))]);}
 self.addEventListener("push",ev=>{
   let d={};try{d=ev.data?ev.data.json():{}}catch(e){d={title:"Carrera de Medicina",body:ev.data?ev.data.text():""}}
   ev.waitUntil((async()=>{
-    await self.registration.showNotification(d.title||"Aviso",{body:d.body||"",icon:"icon-192.png",badge:"icon-192.png",tag:d.id||undefined,renotify:!!d.id,silent:false,vibrate:VIBRA,timestamp:Date.now(),data:{route:d.route||"calendario"}});
+    let t=d.title,b=d.body,route=d.route,id=d.id;
+    if(typeof d.k==="string"){
+      const x=await avTexto(d.k);
+      if(x&&x.title){t=x.title;b=x.body;route=x.route;id=x.id||d.k}
+      else{t="Carrera de Medicina";b="Tienes un aviso. Toca para verlo.";id=d.k}
+    }
+    await self.registration.showNotification(t||"Aviso",{body:b||"",icon:"icon-192.png",badge:"icon-192.png",tag:id||undefined,renotify:!!id,silent:false,vibrate:VIBRA,timestamp:Date.now(),data:{route:route||"calendario"}});
     const cs=await self.clients.matchAll({type:"window"});
     for(const c of cs)c.postMessage({type:"med-aviso"});
   })());

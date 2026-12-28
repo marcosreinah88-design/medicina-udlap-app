@@ -46,3 +46,5 @@
 - 24 dic 2026 · Comunidad: romper el hielo a toques seguidos podía contestar por accidente la opción de abajo (lo vio Marcos). Lección: lo que se quita tocando no puede dejar un botón activo en el mismo punto; hay que esperar a que el dedo pare, y probarlo con toques táctiles de más.
 - 27 dic 2026 · Las pruebas de Comunidad fallaban a veces: corren en paralelo y cada una reescribía `semilla.sql`, así que otra la leía a medias. Ahora `semilla.py` la cambia de golpe.
 - 2026-12-28 · Al dibujar los estados, la versión del cel recortaba las cumbres (Bernal, Colima, el faro) porque usaba menos alto que la de compu. Lección: el cel lleva todo el alto y solo se recorta a lo ancho; revisar siempre las dos.
+
+- 28 dic 2026 · Avisos: cron-job.org llevaba 10 días sin disparar y nadie lo notó, porque el respaldo de GitHub seguía en verde cada 3 a 7 horas. Lección: un respaldo que tapa la falla también debe avisar que el principal murió.

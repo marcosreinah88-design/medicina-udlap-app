@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 20
+          node-version: 22
       - name: Calculadoras
         run: node tools-calc/test.js
       - name: Casos clínicos
@@ -39,6 +39,11 @@ jobs:
           node --test tools-comunidad/test-base.mjs tools-comunidad/test-migraciones.mjs tools-comunidad/test-juego.mjs
       - name: Comunidad (lectura de Gizmo, Anki, Quizlet, Kahoot y demás)
         run: node --test tools-comunidad/test-gizmo.mjs tools-comunidad/test-importar.mjs tools-comunidad/test-reloj.mjs tools-comunidad/test-pagina.mjs
+      - name: Avisos al cel (base de datos y cifrado del envío)
+        run: |
+          export PATH="$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1):$PATH"
+          node --test tools-avisos/test-base.mjs
+          node --experimental-strip-types tools-avisos/test-webpush.mjs
       - name: Sincronización
         run: node tools-dev/test-sync.js
       - name: Práctica por subtema

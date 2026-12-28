@@ -75,7 +75,7 @@ Resumen corto del proyecto para no re-explorar el repo en cada pedido. Autor de 
 | `build_site.py` | `hub/` → `site/`, tipografías locales y manifest **sin firmar** (borra `site/` antes: luego re-aplicar los parches y firmar con `tools-subrayar/firmar.py`). |
 | `pack.py` | Arma los zips con el instalador `.command`. |
 | `.github/workflows/pages.yml` | Publica `site/` en GitHub Pages (cel) al cambiar `site/**` en `main`. |
-| `.github/workflows/avisos.yml` + `tools-push/` | Avisos push al cel (secreto `MED_SYNC`). Los dispara cron-job.org cada 5 min vía workflow_dispatch; el cron de GitHub (2 veces por hora) es solo respaldo. Guía: `docs/avisos-cron-job.md`. Sonido propio: vibración y campanita en `pwa/sw.js`/`pwa.js`; en iPhone vía Bark (secreto opcional `MED_BARK`, guía `docs/avisos-sonido.md`). |
+| `site/avisos.js` + `tools-avisos/` | **Avisos push al cel** (28 dic 2026): el cel sube a Supabase su suscripción y la hora de cada aviso con un código (el texto no sale del cel); un reloj de la base (pg_cron, cada minuto) llama a la función `med-avisos`, que los manda. Funciones SQL `med_avisos_*`. `patch_avisos.py` (idempotente) lo conecta a `index.html` y `app.html`; re-aplicarlo si se rearma el hub. Guía y pruebas: `docs/avisos.md`. El sistema viejo (`.github/workflows/avisos.yml` + `tools-push/`, secreto `MED_SYNC`) queda solo para un cel que no se haya cambiado. Sonido: vibración y campanita en `pwa/sw.js`/`pwa.js` (`docs/avisos-sonido.md`; Bark solo existía en el sistema viejo). |
 
 ## Flujo de un cambio en la página
 1. Editar y republicar el artefacto hub (las fuentes del hub se concatenan: head.html, data.js, ft.js, tail.js, cal.js, grades.js, horario.js, ajustes.js, ctolib.js, otroslib.js, material.js).

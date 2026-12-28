@@ -9,7 +9,9 @@ El sonido de los avisos es una campanita de tres notas (Mi–Sol#–Si). Los arc
 - **iPhone (app web en la pantalla de inicio):** Apple no deja que una app web elija su sonido; usa el sonido normal de iOS.
   Para un sonido propio en iPhone, usar Bark (abajo).
 
-## iPhone: sonido propio con Bark (gratis)
+## iPhone: sonido propio con Bark (gratis; solo en el sistema viejo de avisos)
+Desde el 28 dic 2026 los avisos salen de Supabase (`docs/avisos.md`) y no pasan por Bark: en iPhone suenan con el tono normal de iOS.
+
 [Bark](https://apps.apple.com/app/id1403753865) es una app gratis y de código abierto que recibe avisos y sí deja poner sonido propio.
 1. Instala Bark en el iPhone y ábrela; acepta las notificaciones.
 2. Pasa `aviso-medicina.caf` al iPhone (AirDrop o Archivos). En Bark ve a **Sonidos** → **Subir sonido** y elígelo.

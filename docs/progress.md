@@ -207,3 +207,8 @@
 - [x] Marcos aprobó la lista («va, ármalos igual de bonitos que el de Puebla»). 31 escenas nuevas en `tools-paisaje/estados/` (Puebla no cambia y sigue siendo la predeterminada).
 - [x] Selector «Estado del paisaje» en Configuración → Portada (diseño Original).
 - [ ] El artefacto «Repositorio principal» no los lleva: ya está en su tope de 512 archivos.
+
+## 28 dic 2026 · Avisos al cel sin cron-job.org
+- [x] Copiado de Fitness: reloj en Supabase, cola y función `med-avisos` (`tools-avisos/`, guía `docs/avisos.md`). 16 pruebas de base y 45 del cel.
+- [ ] Marcos pega el SQL en Supabase, se fusiona, toca «Activar avisos» y se confirma el aviso de prueba.
+- [ ] Después: borrar `avisos.yml`, `tools-push/` y el trabajo de cron-job.org.

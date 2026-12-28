@@ -20,7 +20,7 @@ Además, este mismo PR agrega `tools-dev/` al repo: los parches que hasta hoy vi
 
 - **App de Mac y app del cel (PWA)**: se actualizan desde GitHub (`marcosreinah88-design/medicina-udlap-app`) y GitHub Pages. No usan tu cuenta de Claude.
 - **Sincronización Mac ↔ cel**: gist cifrado en tu GitHub (clave de GitHub pegada en cada aparato). No cambia.
-- **Avisos al cel**: GitHub Actions + cron-job.org. No cambian.
+- **Avisos al cel**: desde el 28 dic 2026 los manda un reloj en Supabase (ver `docs/avisos.md`).
 - **Manuales CTO**: links a tu Google Drive. No cambian.
 - **Plan de Volumen** (app de Mac/cel): vive en el repo `plan-volumen` y GitHub Pages.
 

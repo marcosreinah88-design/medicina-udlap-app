@@ -3811,6 +3811,8 @@ html.pj .hero h1{grid-column:1/-1;margin-top:14px;font-size:clamp(46px,6.2vw,92p
 html.pj header.hero h1>span:last-child{margin-top:.2em}
 html.pj .hero .resume{display:none}
 @media(min-width:901px){html.pj header.hero.gut{padding-top:28px}}
+/* computadora y tableta: la portada llena la ventana y deja a la vista la franja naranja (78 px); en ventanas angostas y altas no pasa del 62 % del ancho */
+@media(min-width:701px){html.pj .hero{min-height:max(560px,min(100vh - 78px,62vw))}}
 @media(max-width:900px){html.pj .hero{padding-top:calc(24px + var(--mv-top,0px))}}
 @media(max-width:700px){
   html.pj .hero{min-height:0;padding-bottom:260px!important}

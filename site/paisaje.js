@@ -29,16 +29,17 @@
 
   /* ---------- acomodo: dónde quedan las cumbres (medidas por terreno/luz.py) ---------- */
   let tT=0;
-  const DIB={A:{a:520/1920,popo:[.5782,.318],izta:.8875,e:1.12},M:{a:560/1170,popo:[.322,.195],izta:.7944,e:1.18}};
+  const DIB={A:{a:790/2400,popo:[.5597,.066],izta:.8485,e:1,n:.36},M:{a:560/1170,popo:[.322,.195],izta:.7944,e:1.18,n:.24}};
   let W=0,H=0,g=null,dpr=1;
   function acomodo(){
     if(!on())return;
     W=cap.clientWidth;H=cap.clientHeight;if(!W||!H)return;
     const mob=innerWidth<=700,D=mob?DIB.M:DIB.A;
-    let w=mob?W*1.04:Math.max(W*1.06,1040),h=w*D.a*D.e,x=mob?-W*.02:W*.605-w*D.popo[0];
-    if(!mob){x=Math.min(0,x);if(x+w<W)x=W-w;const lim=(H-150)/(1-D.popo[1]);h=Math.min(h,lim)}
+    /* computadora: el paisaje entero cabe a lo ancho (el Izta no se corta) y nada se estira */
+    let w=mob?W*1.04:Math.max(W,900),h=w*D.a*D.e,x=mob?-W*.02:W-w;
+    if(!mob){const m=1-D.popo[1];h=Math.min(h,(H-200)/m)}
     tierra.style.setProperty("--pjx",x+"px");tierra.style.setProperty("--pjw",w+"px");tierra.style.setProperty("--pjh",h+"px");
-    g={x:x+w*D.popo[0],y:H-h+h*D.popo[1],h,S:mob?.62:Math.min(1.1,h/470),mob};
+    g={x:x+w*D.popo[0],y:H-h+h*D.popo[1],h,S:mob?.62:Math.min(1.35,h/450),mob,n:D.n};
     g.top=D.popo[1];nieve();flores=null;p1.style.left=g.x+"px";p2.style.left=Math.min(W-58,x+w*D.izta)+"px";
     dpr=Math.min(devicePixelRatio||1,mob?1.5:1.5);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
     puffs=[];bombs=[];flows=[];ash=lava=0;
@@ -55,7 +56,7 @@
   function nieve(){
     const p=avance(),nv=tierra.querySelector(".pj-nieve");if(!nv||!g)return;nv.hidden=!p;if(!p)return;
     /* sin avance la nieve está donde siempre; de ahí baja hasta el pie de los volcanes */
-    const y=100*(g.top+.24+(.95-g.top-.24)*Math.pow(p,1.1)),m=`linear-gradient(180deg,#000 ${(y-9).toFixed(1)}%,transparent ${(y+2).toFixed(1)}%)`;
+    const y=100*(g.top+g.n+(.95-g.top-g.n)*Math.pow(p,1.1)),m=`linear-gradient(180deg,#000 ${(y-9).toFixed(1)}%,transparent ${(y+2).toFixed(1)}%)`;
     nv.style.webkitMaskImage=m;nv.style.maskImage=m;
   }
   /* ---------- temporadas ---------- */

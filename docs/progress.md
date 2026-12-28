@@ -198,3 +198,6 @@
 
 ## 26 dic 2026 · Menú «Más»
 - [x] `tools-menu/`: de 10 botones arriba a 3; la barra fija también. En tableta los botones ya no se salen de la pantalla ni tapan el sello.
+
+## 27 dic 2026 · Volcanes más grandes en la portada
+- [x] Relieve de computadora redibujado (2400 × 790) con el Izta completo; la portada llena la ventana. El cel no cambia.

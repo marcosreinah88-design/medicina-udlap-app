@@ -206,7 +206,9 @@
 ## 28 dic 2026 · Datos guardados más seguros
 - [x] Datos guardados e importados siempre se pintan como texto o número (portada, Estudio, Progreso, tarjetas y guías).
 - [x] `tools-seguridad/patch_politica.py`: política de contenido en todas las páginas, revisada en cada PR.
-- [ ] Pendiente: pasarlo al artefacto «Repositorio principal» cuando se fusione.
+- [x] Pasado al artefacto «Repositorio principal».
+- [x] `tools-seguridad/patch_datos.py`: exámenes y simulador de 5º y `respaldo.js` limpian lo guardado al leerlo.
+- [ ] Pasar ese segundo cambio al artefacto cuando se fusione.
 
 ## 28 dic 2026 · Recargar sin parar no agota la guardia
 - [x] Revisado: GitHub Pages y Actions, Vercel Hobby y Supabase Free no cobran por pasarse; cortan el servicio. Lo más frágil era el cupo de Vercel Blob de Pendientes del equipo.

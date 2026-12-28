@@ -41,6 +41,15 @@ function descargar(msg){
 }
 function kb(n){return n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
 /* ===== validar ===== */
+function limpio(v){
+  if(!/<|\\u003c/i.test(v))return v;
+  var t=function(s){return s.replace(/<(?=[a-z\/!?])/gi,"‹")},j;
+  try{j=JSON.parse(v)}catch(e){return t(v)}
+  return JSON.stringify(j,function(k,x){
+    if(typeof x==="string")return t(x);
+    if(!isO(x))return x;
+    var o={};Object.keys(x).forEach(function(q){if(q!=="__proto__")o[t(q)]=x[q]});return o})
+}
 function leer(txt){
   if(typeof txt!=="string"||!txt.trim())throw new Error("El archivo está vacío.");
   if(txt.length>MAXB)throw new Error("El archivo es demasiado grande para ser un respaldo.");
@@ -52,7 +61,7 @@ function leer(txt){
   for(var k in j.data){if(!Object.prototype.hasOwnProperty.call(j.data,k))continue;var v=j.data[k];
     if(SECRET.test(k)||typeof v!=="string"||k.length>200){bad++;continue}
     /* v1 solo guardaba carrera-/medicina-; aceptar el resto si parece de la página */
-    out[k]=v}
+    out[k]=limpio(v)}
   if(!Object.keys(out).length)throw new Error("El respaldo no trae nada que se pueda restaurar.");
   return {data:out,saved:j.saved,bad:bad}
 }

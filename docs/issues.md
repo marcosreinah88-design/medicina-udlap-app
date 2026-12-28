@@ -46,3 +46,4 @@
 - 24 dic 2026 · Comunidad: romper el hielo a toques seguidos podía contestar por accidente la opción de abajo (lo vio Marcos). Lección: lo que se quita tocando no puede dejar un botón activo en el mismo punto; hay que esperar a que el dedo pare, y probarlo con toques táctiles de más.
 - 27 dic 2026 · Las pruebas de Comunidad fallaban a veces: corren en paralelo y cada una reescribía `semilla.sql`, así que otra la leía a medias. Ahora `semilla.py` la cambia de golpe.
 - 28 dic 2026 · Pendientes del equipo: crear dos veces el mismo id gastaba dos operaciones de Blob y no contaba para el límite, porque solo se contaban los éxitos. Lección: los límites cuentan intentos, y se cuentan antes de gastar.
+- 2026-12-28 · Al dibujar los estados, la versión del cel recortaba las cumbres (Bernal, Colima, el faro) porque usaba menos alto que la de compu. Lección: el cel lleva todo el alto y solo se recorta a lo ancho; revisar siempre las dos.

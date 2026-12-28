@@ -882,8 +882,7 @@ footer p{margin:0;max-width:70ch}
 .gr-row.gx .gm{opacity:.75}.gx-tag{font-style:normal;font-size:.72em;font-weight:600;padding:1px 7px;border-radius:999px;background:rgba(242,107,33,.14);color:#f26b21;margin-left:6px;white-space:nowrap}.gx-b{opacity:.55;text-decoration:line-through dotted}
 </style>
 
-<script>try{var t=localStorage.getItem("carrera-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script><!--paisaje-modo--><script>try{if(localStorage.getItem("carrera-portada")!=="clasica")document.documentElement.classList.add("pj")}catch(e){document.documentElement.classList.add("pj")}</script><!--/paisaje-modo--><!--portadas--><script>try{var p=localStorage.getItem("carrera-portada");if(p&&p!=="original"&&p!=="clasica")document.documentElement.classList.add("pt-on")}catch(e){}</script><style>html.pt-on body>header.hero,html.pt-on body>section.band,html.pt-on body>main,html.pt-on body>#extra,html.pt-on body>footer{display:none!important}</style><!--/portadas-->
-<!--carga-->
+<script>try{var t=localStorage.getItem("carrera-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script><!--paisaje-modo--><script>try{if(localStorage.getItem("carrera-portada")!=="clasica")document.documentElement.classList.add("pj")}catch(e){document.documentElement.classList.add("pj")}try{var e=localStorage.getItem("carrera-portada-estado");if(/^[a-z]{2,5}$/.test(e||"")&&e!=="pue"){var r=document.documentElement;r.dataset.est=e;r.style.setProperty("--est","url(img/estados/"+e+"-"+(innerWidth<=700?"M":"A")+".webp)")}}catch(e){}</script><!--/paisaje-modo--><!--portadas--><script>try{var p=localStorage.getItem("carrera-portada");if(p&&p!=="original"&&p!=="clasica")document.documentElement.classList.add("pt-on")}catch(e){}</script><style>html.pt-on body>header.hero,html.pt-on body>section.band,html.pt-on body>main,html.pt-on body>#extra,html.pt-on body>footer{display:none!important}</style><!--/portadas--><!--carga-->
 <style id="cargaCss">
 /* ===== pantalla de carga: tapa el negro mientras la portada termina de cargar (tools-carga) ===== */
 #carga{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
@@ -3832,6 +3831,13 @@ html.pj .hero .resume{display:none}
   html.pj .hero.night .pj-tierra .n{background-image:url(img/paisaje/M-night.webp)}
 }
 @media(max-width:560px){html.pj .hero>.in{padding-top:46px}}
+/* los demás estados: una sola imagen con las 4 horas apiladas (día, amanecer, atardecer, noche); --est la pone el <head> y paisaje.js */
+html.pj[data-est] .pj-cap .pj-tierra i{background-image:var(--est)!important;background-size:100% 400%;clip-path:inset(1px 0 1.5px)}
+html[data-est] .pj-tierra .d{background-position:0 0}html[data-est] .pj-tierra .a{background-position:0 33.3333%}html[data-est] .pj-tierra .t{background-position:0 66.6667%}html[data-est] .pj-tierra .n{background-position:0 100%}
+/* sombra suave al pie: el letrero se lee sobre cualquier paisaje */
+html.pj[data-est] .pj-cap::before{content:"";position:absolute;inset:auto 0 0;height:104px;z-index:1;background:linear-gradient(180deg,transparent,rgba(2,20,15,.62))}
+html[data-est] .pj-cap canvas,html[data-est] .pj-pico{z-index:2}html[data-est] #pjEst{z-index:auto}
+html.pj[data-est] .pj-cap .pj-tierra .pj-nieve,html[data-est] #pjIzta{display:none}
 html:not(.pj) .pj-tierra i{background-image:none!important}
 /* en el cel el botón Calendario ya no se sale por la izquierda */
 @media(max-width:480px){.topbtns .calbtn span{display:none}.topbtns .calbtn{padding:7px}}
@@ -3888,7 +3894,7 @@ html.pj-alto body::before{background:transparent}
 @media(max-width:560px){.tnode.pj-an .dot{margin:4px}.tnode .dot .pj-r{inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px)}.tnode .pj-p{font-size:.66rem}.pj-tl .tline::before,.pj-tl .tline::after{top:15px}.pj-sig{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.pj-cielo i,.pj-tierra i{transition:none}}
 /* ===== /paisaje ===== */
-</style><script src="paisaje.js"></script><!--/paisaje-->
+</style><script src="estados.js"></script><script src="paisaje.js"></script><!--/paisaje-->
 <script src="portadas.js"></script>
 <style id="inter">
 /* Efectos interactivos de la portada (tools-interaccion). Colores de la marca; sirven en modo claro y oscuro. */

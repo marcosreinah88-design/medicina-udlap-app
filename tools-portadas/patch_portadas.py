@@ -23,10 +23,14 @@ if args and args[0]=='--artefacto':
     s=s[:i]+'<script id="portadasJs">'+js+'</script>\n'+s[i:]
     open(f,'w',encoding='utf-8').write(s);print('ok (artefacto)',f)
 else:
-    A='<script src="assistant.js"></script>';B=A+'\n<script src="portadas.js"></script>'
+    A='<script src="assistant.js"></script>';T='<script src="portadas.js"></script>'
     for f in args:
         s=open(f,encoding='utf-8').read();s=head(s,f)
-        if B not in s:
+        # una sola etiqueta: entre assistant.js y portadas.js va el bloque de paisaje, así que se busca en toda la página
+        n=s.count(T)
+        if n>1:s=s.replace(T+'\n','',n-1)
+        elif not n:
             if s.count(A)!=1:sys.exit(f'{f}: falta {A}')
-            s=s.replace(A,B)
+            s=s.replace(A,A+'\n'+T)
+        if s.count(T)!=1:sys.exit(f'{f}: portadas.js quedó {s.count(T)} veces')
         open(f,'w',encoding='utf-8').write(s);print('ok',f)

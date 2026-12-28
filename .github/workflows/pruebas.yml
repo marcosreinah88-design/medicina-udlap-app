@@ -13,10 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 20
       - name: Calculadoras
@@ -47,6 +47,8 @@ jobs:
         run: node tools-dev/test-revision-anki.js
       - name: Política de contenido en todas las páginas
         run: python3 tools-seguridad/patch_politica.py --revisar
+      - name: Portadas (cada script se carga una sola vez)
+        run: node tools-portadas/test.js
       - name: Sin menciones de la universidad
         run: python3 tools-venta/revisar.py
       - name: Sintaxis del JS de la página y de la app

@@ -1,6 +1,6 @@
 /* ===== arranque: host, selector en Ajustes, nombre y corona ===== */
 const META=[
- {id:"original",name:"Original",d:"Paisaje de Puebla: el Popo con humo y lava, el Izta nevado y el cielo según la hora."},
+ {id:"original",name:"Original",d:"Un paisaje de México con el cielo según la hora. Empieza con Puebla y puedes cambiar de estado."},
  {id:"clasica",name:"Clásica",d:"La portada anterior: el trazo de ECG que dibuja los volcanes y el sello grande."},
  {id:"ascenso",name:"Ascenso al volcán",d:"Escalas el Popocatépetl: cada semestre es un campamento y tu meta del día te hace subir."},
  {id:"monitor",name:"Monitor de UCI",d:"Signos vitales en vivo: tu racha es el pulso y los pendientes suenan como alarma."},
@@ -75,11 +75,19 @@ function swapNameText(){const n=nameGet();if(n===lastName)return;
 function applyName(){heroName();swapNameText();if(SR){fillName(SR);$$(".pt-name[data-fit]").forEach(e=>fit(e,1))}}
 
 /* ---- Ajustes: sección «Portada» ---- */
+/* paisajes por estado (estados.js; el artefacto no los lleva). Las miniaturas van en una sola hoja de 8 por 4 */
+const LSE="carrera-portada-estado",EDOS=window.ESTADOS?Object.entries(ESTADOS):null,edoPos=i=>`background-position:${(i%8*100/7).toFixed(3)}% ${((i/8|0)*100/3).toFixed(3)}%`;
+const curEdo=()=>{const v=rd(LSE);return EDOS&&EDOS.some(e=>e[0]===v)?v:"pue"};
+function pintaEdo(sec){const d=sec.querySelector("#ptEdo");if(!d)return;const k=curEdo(),i=EDOS.findIndex(e=>e[0]===k),o=EDOS[i][1];d.hidden=curDesign()!=="original";
+ d.querySelector("summary>i").style.cssText=edoPos(i);d.querySelector("summary b").textContent=o.n;d.querySelector("summary em").textContent=o.l;
+ d.querySelectorAll("[data-edo]").forEach(b=>{const on=b.dataset.edo===k;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)})}
 function ajustes(){const grid=document.querySelector("#ajustes .aj-grid");if(!grid||document.getElementById("ptAj"))return;
  const first=grid.querySelector("section");
  const html=`<section class="ccard aj pt-aj" id="ptAj"><h3><span class="aj-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8.5" r="1.5"/></svg></span>Portada</h3>
-  <p class="aj-help">Elige cómo se ve tu página de inicio. La Original es el paisaje de Puebla; las demás usan tus mismos semestres, buscador, calendario y pendientes.</p>
+  <p class="aj-help">Elige cómo se ve tu página de inicio. La Original es un paisaje de México y puedes elegir el estado; las demás usan tus mismos semestres, buscador, calendario y pendientes.</p>
   <div class="pt-choices" role="radiogroup" aria-label="Diseño de la portada">${META.map(m=>`<button type="button" role="radio" class="pt-ch" data-pt="${m.id}" aria-checked="false"><svg viewBox="0 0 120 70" aria-hidden="true">${THUMB[m.id]}</svg><b>${esc(m.name)}</b><small>${esc(m.d)}</small></button>`).join("")}</div>
+  ${EDOS?`<details class="pt-edo" id="ptEdo"><summary><i aria-hidden="true"></i><span><small>Estado del paisaje</small><b></b><em></em></span><span class="v">Cambiar</span></summary>
+   <div class="pt-edos" role="radiogroup" aria-label="Estado del paisaje">${EDOS.map(([k,o],i)=>`<button type="button" role="radio" data-edo="${k}" aria-checked="false"><i style="${edoPos(i)}" aria-hidden="true"></i><b>${esc(o.n)}</b><small>${esc(o.l)}</small></button>`).join("")}</div></details>`:""}
   <p class="aj-msg ok" id="ptMsg" hidden></p>
   <div class="pt-who">
    <label class="pt-nm"><span><b>Nombre en la portada</b><small>Hasta 40 letras. Se acomoda solo para que siempre quepa.</small></span><input type="text" id="ptName" maxlength="40" autocomplete="name" spellcheck="false" placeholder="${esc(NAME_DEF)}"></label>
@@ -88,9 +96,11 @@ function ajustes(){const grid=document.querySelector("#ajustes .aj-grid");if(!gr
   </div></section>`;
  if(first)first.insertAdjacentHTML("afterend",html);else grid.insertAdjacentHTML("afterbegin",html);
  const sec=document.getElementById("ptAj"),inp=document.getElementById("ptName"),cr=document.getElementById("ptCrown"),vc=document.getElementById("ptVac"),msg=document.getElementById("ptMsg");
- const paint=()=>{const d=curDesign();sec.querySelectorAll("[data-pt]").forEach(b=>{const on=b.dataset.pt===d;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});
+ const paint=()=>{const d=curDesign();sec.querySelectorAll("[data-pt]").forEach(b=>{const on=b.dataset.pt===d;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});pintaEdo(sec);
   if(document.activeElement!==inp)inp.value=nameGet()===NAME_DEF&&!rd("carrera-nombre")?"":nameGet();cr.checked=crownOn();vc.checked=VAC};
- sec.addEventListener("click",e=>{const b=e.target.closest("[data-pt]");if(!b)return;const id=b.dataset.pt;wr(LSD,id==="original"?"":id);paint();apply(id);
+ sec.addEventListener("click",e=>{const z=e.target.closest("[data-edo]");
+  if(z){const k=z.dataset.edo;wr(LSE,k==="pue"?"":k);paint();if(window.Paisaje&&Paisaje.estado)Paisaje.estado();msg.textContent="Listo: ya cambió el paisaje de tu portada.";msg.hidden=false;return}
+  const b=e.target.closest("[data-pt]");if(!b)return;const id=b.dataset.pt;wr(LSD,id==="original"?"":id);paint();apply(id);
   msg.textContent=id==="original"?"Listo: volviste a la portada Original.":`Listo: al volver a Inicio verás «${META.find(m=>m.id===id).name}».`;msg.hidden=false});
  let tm=0;inp.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{const v=inp.value.replace(/\s+/g," ").trim().slice(0,40);if(v&&v!==NAME_DEF)wr("carrera-nombre",v);else{try{localStorage.removeItem("carrera-nombre")}catch(e){}}applyName()},250)});
  cr.addEventListener("change",()=>{wr("carrera-corona",cr.checked?"1":"0");applyName()});
@@ -122,7 +132,7 @@ function init(){
  {const h=()=>{if(CUR)hoyFill($("#op-"+CUR))};window.addEventListener("carrera-repaso-listo",h);if(document.readyState!=="complete")window.addEventListener("load",h)}
  ajustes();applyName();
  apply(curDesign(),true);
- window.addEventListener("storage",e=>{if(e.key===LSD)apply(curDesign(),true);if(e.key==="carrera-nombre"||e.key==="carrera-corona")applyName()});
+ window.addEventListener("storage",e=>{if(e.key===LSD)apply(curDesign(),true);if(e.key===LSE||e.key===LSD){const q=document.getElementById("ptAj");if(q)pintaEdo(q)}if(e.key==="carrera-nombre"||e.key==="carrera-corona")applyName()});
  if(!RM)requestAnimationFrame(frame);
  window.__portadas={apply,list:META.map(m=>m.id)}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();

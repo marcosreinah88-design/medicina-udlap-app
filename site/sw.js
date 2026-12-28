@@ -7,7 +7,7 @@ const C="med-offline",H="__hashes";
 const scope=()=>self.registration.scope;
 const urlOf=f=>new URL(f.split("/").map(encodeURIComponent).join("/"),scope()).href;
 const skip=f=>f==="_headers"||f==="sw.js"||f==="manifest.json"||f==="manifest.sig";
-const basic=f=>!f.includes("/")||f.startsWith("fonts/")||f.startsWith("img/");
+const basic=f=>!f.includes("/")||f.startsWith("fonts/")||(f.startsWith("img/")&&!f.startsWith("img/estados/"));/* los paisajes de los estados bajan después, con las guías */
 
 async function getManifest(){
   const r=await fetch(new URL("manifest.json",scope()).href+"?t="+Date.now(),{cache:"no-store"});

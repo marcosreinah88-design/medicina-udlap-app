@@ -166,3 +166,12 @@
 
 ## 26 dic 2026 · Menos botones arriba
 - Marcos vio la portada saturada de botones. Arriba quedan Calendario, Estudio y «Más»; lo demás va en el menú. Un botón nuevo entra al menú, no a la fila.
+
+## 28 dic 2026 · Cupos gratis
+- Los cinco proyectos de Vercel comparten un solo cupo (100 GB y 1 millón de peticiones al mes). Quedarse en planes gratis es el freno contra cobros: antes de pasar a uno de pago hay que poner tope de gasto.
+- Los topes de `nucleo.js` viven en la memoria de cada instancia: alargan de minutos a días lo que tarda un abusador en agotar Blob, no lo impiden. Se dejaron por encima del uso de una guardia pesada para no frenar a un hospital que sale por una sola IP.
+
+## 28 dic 2026 · Paisajes por estado
+- El estado se elige a mano en Configuración (`carrera-portada-estado`, se sincroniza; vacío = Puebla). No se usa la ubicación: pediría permiso y cambiaría la portada sin avisar.
+- Cada estado es una imagen con las 4 horas apiladas, una para compu y otra para cel: 62 archivos en vez de 248 y solo se carga la elegida. En el cel bajan después de la portada, con las guías (`basic` en `pwa/sw.js`).
+- Los letreros llevan lugar y estado, sin alturas ni cifras, porque no se verificaron. La nieve de avance y las erupciones quedan solo en Puebla (Colima sí tiene humo y erupción).

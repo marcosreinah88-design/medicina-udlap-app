@@ -3790,7 +3790,7 @@ html.pj .hero>.sky{display:none}
 .pj-cielo .d{background:linear-gradient(180deg,#003d2b 0,#00573c 48%,#2f8a6b 82%,#8cc0a4 100%)}
 .pj-cielo .a{opacity:var(--wd,0);background:linear-gradient(180deg,#16294f 0,#33406f 36%,#7d6286 58%,#dc9a86 78%,#fbdcae 100%)}
 .pj-cielo .t{opacity:var(--wk,0);background:linear-gradient(180deg,#141a3c 0,#3d2850 34%,#8a3f57 58%,#d9743f 78%,#f3b877 100%)}
-.pj-cielo .n{opacity:var(--wn,0);background:linear-gradient(180deg,#04081a 0,#0a1734 55%,#1b3358 100%)}
+.pj-cielo .n{opacity:var(--wn,0);background:linear-gradient(180deg,#03061a 0,#081330 42%,#152a52 74%,#2c4a72 100%)}
 .pj-tierra{position:absolute;left:var(--pjx,0);bottom:-1px;width:var(--pjw,100%);height:var(--pjh,60%)}
 .pj-tierra i{background-size:100% 100%;opacity:0;transition:opacity 2.5s ease}
 .pj-tierra .d{background-image:url(img/paisaje/A-day.webp)}
@@ -3804,9 +3804,10 @@ html.pj .hero.dawn .pj-tierra .pj-nieve{background-image:url(img/paisaje/A-dawn-
 html.pj .hero.dusk .pj-tierra .pj-nieve{background-image:url(img/paisaje/A-dusk-nieve.webp)}
 html.pj .hero.night .pj-tierra .pj-nieve{background-image:url(img/paisaje/A-night-nieve.webp)}
 .pj-cap canvas{position:absolute;inset:0;width:100%;height:100%}
+#pjEst{opacity:var(--wn,0);transition:opacity 2.5s ease}
 .pj-pico{position:absolute;bottom:14px;transform:translateX(-50%);text-align:center;font:700 .86rem/1.2 var(--f-display);color:#f3f8f5;text-shadow:0 1px 8px rgba(0,0,0,.8);white-space:nowrap}
 .pj-pico small{display:block;font-weight:500;font-size:.8rem;opacity:.9}
-html.pj .hero .sky-stars{z-index:auto}
+html.pj .pj-cap .sky-stars{display:none}
 html.pj .pj-cap .luna{left:44%;top:74px}
 html.pj .hero>.horizon{display:none}
 /* encabezado: sello chico con el subtítulo y la hora; el nombre a todo lo ancho */

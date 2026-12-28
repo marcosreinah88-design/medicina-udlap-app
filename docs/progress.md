@@ -202,3 +202,8 @@
 ## 27 dic 2026 · Volcanes más grandes en la portada
 - [x] Relieve de computadora redibujado (2400 × 790) con el Izta completo; la portada llena la ventana. El cel no cambia.
 - [x] Noche con Vía Láctea y erupción nueva (columna de ceniza, fuente de lava, brasas y coladas).
+
+## 28 dic 2026 · Recargar sin parar no agota la guardia
+- [x] Revisado: GitHub Pages y Actions, Vercel Hobby y Supabase Free no cobran por pasarse; cortan el servicio. Lo más frágil era el cupo de Vercel Blob de Pendientes del equipo.
+- [x] Recargar respeta el ritmo de consulta (40 recargas en 22 s: de 40 lecturas a 3) y el servidor frena por minuto, por día y por intento de crear.
+- [ ] Decide Marcos: regla de límite en el firewall de `guardia-equipo` y cerrar al público `carrera-de-medicina` en Vercel.

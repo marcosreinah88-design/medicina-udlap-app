@@ -831,6 +831,9 @@
       await listo;
       if (!valido) { base = "sin-red"; notifica(); return; }
       ultimaAct = ahora();
+      // Recargar la página respeta el ritmo: si se leyó hace menos de 1 min, no lee de inmediato.
+      const hace = ahora() - ultimo;
+      if (e !== null && !sucio && hace >= 0 && hace < 60000) ultimaLectura = ultimo;
       cierraSi();
       persiste();
       notifica();

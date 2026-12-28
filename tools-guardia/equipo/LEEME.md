@@ -56,6 +56,9 @@ Al terminar, quien cierra trae primero lo último del servidor y deja `z:[marcad
 - `api/limpia.js`: cron diario que borra listas sin cambios en 4 días. Pide `CRON_SECRET` (vive solo en Vercel).
 - `id`: 32 hexadecimales. `d`: base64url. Va con CORS `*` (no hay cookies ni sesión) y `text/plain` para no gastar una petición previa.
 - Límites gratis de Vercel Blob al mes: 10 000 lecturas y 2 000 escrituras. Pasarse lo apaga 30 días; por eso el ritmo de consulta baja cuando nadie toca la pantalla y se detiene con la pantalla apagada.
+- Frenos de `nucleo.js` (en memoria de cada instancia: reducen el daño, no son garantía): 120 viajes al almacén por minuto e IP (429, `retry-after` 60); por día, 2000 lecturas y 400 escrituras por IP y 3000 y 600 en la instancia (503 «Se alcanzó el tope de hoy», `retry-after` 3600). Lo rechazado no cuenta; la memoria de 4 s y los vuelos en curso no gastan.
+- Creaciones: cada intento cuenta aunque el id ya exista (20 por hora e IP). `limpia()` corre como mucho cada 10 min por instancia y entre una y otra se usa el conteo guardado más las creaciones con éxito.
+- Recargar: si la copia guardada tiene etag y se leyó hace menos de 1 min, la primera lectura espera el ritmo de 8 s. Con cambios sin enviar no se manda el etag, para que el servidor no diga «igual».
 
 ## Rearmar y probar
 `python3 tools-guardia/build.py` → `node tools-guardia/equipo/test.js` → `node --test tools-guardia/equipo/test-servidor.mjs tools-guardia/equipo/test-carpeta.mjs` → firmar `site/`.

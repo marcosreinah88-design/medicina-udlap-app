@@ -13,7 +13,7 @@ var ESTADOS=[["estable","Estable"],["vigilar","Vigilar"],["grave","Grave"]];
 var MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 var PIE="Usa solo el número de cama. No escribas nombres ni expedientes.";
 
-var G=null;                       /* {yo:{id,n}, sec, e, sucio, st} */
+var G=null;                       /* {yo:{id,n}, sec, e, sucio, ult, st} */
 var SINC=null,ARR=false,OP={},URL=URL_DEF,CAJA=null,ROOT=null;
 var LIS=[],TICK=null,BORR={},DET={},MSG="",ANUNC="",PREV=null,FOCO="",ASEG=false,OCUP=false,PEND=false;
 var T_OC=null,T_AV=null,T_AN=null,T_ED={};
@@ -83,7 +83,7 @@ function ficha(e,k){return e&&e.c&&hasOwn(e.c,k)&&e.c[k]?e.c[k]:{}}
 function fv(f,c){return f&&f[c]?f[c][0]:""}
 function leer(){try{var x=JSON.parse(localStorage.getItem(CLAVE));if(x&&typeof x==="object")return x}catch(e){}return {}}
 function persiste(){
-  try{localStorage.setItem(CLAVE,JSON.stringify({v:1,yo:G.yo,sec:G.sec||"",e:G.e||"",sucio:!!G.sucio,st:G.st||null,res:G.res||null}))}catch(e){}
+  try{localStorage.setItem(CLAVE,JSON.stringify({v:1,yo:G.yo,sec:G.sec||"",e:G.e||"",sucio:!!G.sucio,ult:G.ult||0,st:G.st||null,res:G.res||null}))}catch(e){}
 }
 function aleat(){
   var a=new Uint8Array(8),s="",i,ab="abcdefghijklmnopqrstuvwxyz0123456789";
@@ -95,7 +95,7 @@ function carga(){
   var x=leer(),yo=null;
   if(x.yo&&typeof x.yo.id==="string"&&/^[a-z0-9]{4,16}$/.test(x.yo.id))yo={id:x.yo.id,n:typeof x.yo.n==="string"?x.yo.n.slice(0,24):""};
   if(!yo)yo={id:aleat(),n:""};
-  G={yo:yo,sec:"",e:typeof x.e==="string"?x.e:"",sucio:!!x.sucio,st:null,res:null};
+  G={yo:yo,sec:"",e:typeof x.e==="string"?x.e:"",sucio:!!x.sucio,ult:typeof x.ult==="number"?x.ult:0,st:null,res:null};
   var fin=x.res&&window.GuardiaDatos?GuardiaDatos.marcadorLimpio(x.res.m):null;
   if(fin&&Date.now()-x.res.t<7*86400000)G.res={m:fin,t:x.res.t};
   if(typeof x.sec==="string"&&/^[A-Za-z0-9_-]{22}$/.test(x.sec)&&x.st&&typeof x.st==="object"){G.sec=x.sec;G.st=x.st}
@@ -139,7 +139,7 @@ function estadoTexto(){
   if(!SINC)return "";
   var i=SINC.info()||{};
   if(i.estatus==="sin-red")return "Sin conexión, se guarda aquí";
-  if(i.estatus==="llena")return "Se llenó el límite gratis del mes: sigue en este aparato, comparte la lista por WhatsApp";
+  if(i.estatus==="llena")return "Se llenó el límite gratis por ahora: sigue en este aparato, comparte la lista por WhatsApp";
   if(i.estatus==="muy-grande")return "La lista ya es muy larga. Termina esta guardia y empieza otra";
   if(i.estatus==="no-existe")return "No está en el servidor";
   if(i.sucio)return "Guardando…";
@@ -337,12 +337,15 @@ function sinEnviar(){return !G.e&&!!(G.st&&G.st.n&&G.st.n[0])}
 function crea(nueva){
   if(SINC){try{SINC.para()}catch(e){}}
   ARR=false;
+  /* con cambios sin enviar no se pasan e ni ult: con el mismo etag el servidor diría «igual» y no se mandarían */
+  var con=!nueva&&G.sucio!==true&&typeof G.e==="string"&&G.e!=="";
   SINC=GuardiaDatos.sincro({
     url:URL+"/api/g",secreto:G.sec,estado:G.st,autor:G.yo.id,nueva:!!nueva,
+    e:con?G.e:undefined,ultimo:con?G.ult:undefined,
     guarda:function(e2,meta){
       if(!G)return;
       G.st=e2;
-      if(meta){if(typeof meta.e==="string")G.e=meta.e;if(typeof meta.sucio==="boolean")G.sucio=meta.sucio}
+      if(meta){if(typeof meta.e==="string")G.e=meta.e;if(typeof meta.sucio==="boolean")G.sucio=meta.sucio;if(typeof meta.ultimo==="number")G.ult=meta.ultimo}
       persiste();alGuardar(e2);
     },
     avisa:function(info){alAvisar(info||{})},
@@ -431,7 +434,7 @@ function borraLocal(msg,conRes){
   fin=fin?GuardiaDatos.marcadorLimpio(fin):null;
   if(fin&&fin.total)G.res={m:fin,t:Date.now()};
   ULT=null;if(conRes)OP.secreto="";
-  G.sec="";G.st=null;G.e="";G.sucio=false;persiste();
+  G.sec="";G.st=null;G.e="";G.sucio=false;G.ult=0;persiste();
   PREV=null;ANUNC="";MSG=msg||"";
   UI.edita="";UI.menu="";UI.aviso="";UI.invita=false;UI.uniendo=false;UI.conf="";UI.tab="pendientes";UI.cerrando="";UI.terminando=false;UI.pico="";clearTimeout(T_FIN);
   clearTimeout(T_AV);limpiaEd();
@@ -451,7 +454,7 @@ function crearGuardia(){
   if(!gn){showMsg("Escribe el nombre de la guardia.");return}
   var sec=GuardiaDatos.nuevoSecreto(),st=GuardiaDatos.vacio(gn,G.yo.id,Date.now());
   GuardiaDatos.pon(st,G.yo.id,["p",G.yo.id,"n"],nombre);
-  G.res=null;ULT=null;UI.pico="";G.yo.n=nombre;G.sec=sec;G.st=st;G.e="";G.sucio=true;
+  G.res=null;ULT=null;UI.pico="";G.yo.n=nombre;G.sec=sec;G.st=st;G.e="";G.sucio=true;G.ult=0;
   MSG="";ANUNC="";UI.tab="pendientes";UI.uniendo=false;UI.cierraYo=false;PREV=null;
   persiste();
   crea(true);arranca();SINC.cambia(function(){});SINC.ya();
@@ -461,7 +464,7 @@ function unirEnlace(sec,nombre){
   /* nombre de la guardia a 0 y fin a 0 con ts viejo: lo que hay en el servidor gana */
   var st=GuardiaDatos.vacio("",G.yo.id,Date.now());
   st.n=["",0,G.yo.id];st.fin=[0,0,G.yo.id];
-  G.res=null;ULT=null;UI.pico="";G.yo.n=nombre;G.sec=sec;G.st=st;G.e="";G.sucio=false;
+  G.res=null;ULT=null;UI.pico="";G.yo.n=nombre;G.sec=sec;G.st=st;G.e="";G.sucio=false;G.ult=0;
   MSG="";ANUNC="";UI.uniendo=true;UI.cierraYo=false;UI.tab="pendientes";PREV=null;
   persiste();
   crea(false);arranca();SINC.ya();

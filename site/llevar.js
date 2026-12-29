@@ -341,7 +341,7 @@ var CSS="#llv{box-sizing:border-box;width:min(620px,calc(100vw - 20px));max-widt
 "#llv[open]{display:flex;flex-direction:column}#llv::backdrop{background:rgba(4,20,14,.62)}#llv *{box-sizing:border-box}"+
 "#llv header{display:flex;align-items:flex-start;gap:12px;padding:20px 20px 12px}#llv h2{margin:0;font-size:1.55rem;line-height:1.1;font-weight:900}#llv header p{margin:6px 0 0;color:var(--muted);font-size:.95rem}#llv header div{flex:1}"+
 "#llv .x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;font-size:1.1rem;cursor:pointer}"+
-"#llv .l{overflow:auto;padding:0 20px 8px;display:grid;gap:10px;overscroll-behavior:contain}"+
+"#llv .l{overflow:auto;padding:0 20px 8px;display:grid;grid-auto-rows:max-content;gap:10px;overscroll-behavior:contain}"+
 "#llv input[type=checkbox]{flex:none;width:24px;height:24px;margin:0;accent-color:var(--green-3);cursor:pointer}"+
 "#llv .s{border:1px solid var(--line);border-radius:16px;overflow:hidden}#llv .sh{display:flex;align-items:center;gap:12px;padding:0 14px;min-height:54px;background:color-mix(in srgb,var(--go) 7%,transparent)}#llv .sh label{display:flex;align-items:center;gap:12px;flex:1;min-height:54px;font-weight:800;font-size:1.08rem;cursor:pointer}"+
 "#llv .sh button{border:0;background:none;color:var(--go);font:700 .92rem var(--f-display);min-height:44px;padding:0 4px;cursor:pointer}"+

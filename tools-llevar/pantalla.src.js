@@ -10,7 +10,7 @@ var CSS="#llv{box-sizing:border-box;width:min(620px,calc(100vw - 20px));max-widt
 "#llv .m{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));padding:6px 14px 10px}#llv .m[hidden]{display:none}#llv .m label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}#llv .m i{flex:none;width:10px;height:10px;border-radius:50%}"+
 "#llv footer{padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}"+
 "#llv .b{width:100%;min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:none;color:inherit;font:800 1.08rem var(--f-display);cursor:pointer}#llv .b.p{background:var(--orange);border-color:var(--orange);color:#fff}#llv .b:disabled{opacity:.5;cursor:default}#llv .bs{display:flex;gap:10px;width:100%}"+
-"#llv .c{display:grid;justify-items:center;gap:12px;padding:26px 22px 24px;text-align:center;overflow:auto}#llv .c p{margin:0}#llv .c .g{color:var(--muted)}#llv .c h2{overflow-wrap:anywhere}"+
+"#llv .c{display:grid;justify-items:center;gap:12px;padding:26px 22px 24px;text-align:center;overflow:auto}#llv .c p{margin:0}#llv .c .g{color:var(--muted)}#llv .c h2{overflow-wrap:anywhere;outline:0}"+
 "#llv .ok{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--green-3);color:#fff;font-size:2.4rem;font-weight:900}"+
 "#llv .br{width:100%;height:14px;border-radius:99px;background:var(--line);overflow:hidden}#llv .br i{display:block;height:100%;width:0;background:var(--orange);border-radius:99px;transition:width .25s}"+
 "#llv .oj{width:100%;padding:11px 14px;border-radius:12px;background:color-mix(in srgb,var(--orange) 13%,transparent);text-align:left}#llv details{width:100%;text-align:left;color:var(--muted);font-size:.95rem}#llv summary{cursor:pointer;min-height:36px}#llv details ul{margin:4px 0 0;padding-left:20px}";
@@ -40,7 +40,7 @@ window.Llevar.pantalla=function(){
     centro([el("h2",{},"Preparando tu archivo"),el("div",{"class":"br"},i),q,el("p",{"class":"g"},"No cierres esta ventana.")]);
     try{
       var r=await arma(ids,function(n,t,nom){i.style.width=Math.round((n+(nom?.3:0))/t*100)+"%";q.textContent=nom?nom+" · "+(n+1)+" de "+t:"Guardando…"});trabaja=false;listo(r)
-    }catch(e){console.error(e);trabaja=false;centro([el("h2",{},"No se pudo preparar"),el("p",{"class":"g"},"Revisa tu conexión y vuelve a intentar con menos materias."),el("button",{type:"button","class":"b",on:{click:function(){d.close();window.Llevar.pantalla()}}},"Volver a intentar")])}
+    }catch(e){console.error(e);trabaja=false;centro([el("h2",{},"No se pudo preparar"),el("p",{"class":"g"},"Revisa tu conexión y vuelve a intentar con menos materias."),el("button",{type:"button","class":"b",on:{click:function(){d.close();d.remove();window.Llevar.pantalla()}}},"Volver a intentar")])}
   }
   function listo(r){
     var f=new File([r.blob],r.nombre,{type:"application/octet-stream"}),q=el("p",{"class":"g",role:"status"}),puede=false;try{puede=!!navigator.canShare&&navigator.canShare({files:[f]})}catch(e){}

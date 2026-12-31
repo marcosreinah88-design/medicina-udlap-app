@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arma site/llevar.js (llevar.src.js + la lista de guías de la portada) y conecta el botón «Descargar mis apuntes» en la portada.
+"""Arma site/llevar.js (llevar.src.js + la lista de guías de la portada) y copia tarjetas.src.js a site/llevar-tarjetas.js.
 Uso: python3 tools-llevar/build.py            escribe site/llevar.js
      python3 tools-llevar/build.py --revisar  falla si site/llevar.js no está al día o falta una guía (sin escribir)"""
 import json, re, sys
@@ -41,10 +41,15 @@ def arma():
 if __name__ == '__main__':
     t, n = arma()
     p = SITE / 'llevar.js'
+    tj = (Path(__file__).parent / 'tarjetas.src.js').read_text(encoding='utf-8')
+    ptj = SITE / 'llevar-tarjetas.js'
     if '--revisar' in sys.argv:
         if not p.exists() or p.read_text(encoding='utf-8') != t:
             sys.exit('site/llevar.js no está al día: corre python3 tools-llevar/build.py')
+        if not ptj.exists() or ptj.read_text(encoding='utf-8') != tj:
+            sys.exit('site/llevar-tarjetas.js no está al día: corre python3 tools-llevar/build.py')
         print(f'llevar.js al día: {n} guías')
     else:
         p.write_text(t, encoding='utf-8')
+        ptj.write_text(tj, encoding='utf-8')
         print(f'site/llevar.js: {n} guías')

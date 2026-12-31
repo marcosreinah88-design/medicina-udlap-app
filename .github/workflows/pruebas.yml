@@ -58,6 +58,8 @@ jobs:
         run: node tools-portadas/test.js
       - name: Descargar mis apuntes (al día con las guías)
         run: python3 tools-llevar/build.py --revisar
+      - name: Descargar tarjetas
+        run: node tools-llevar/test-tarjetas.js
       - name: Sin menciones de la universidad
         run: python3 tools-venta/revisar.py
       - name: Sintaxis del JS de la página y de la app

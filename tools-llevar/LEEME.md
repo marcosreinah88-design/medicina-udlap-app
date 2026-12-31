@@ -13,3 +13,11 @@ Botón **«Descargar mis apuntes»** en la portada (en «Semestre por semestre»
 3. `python3 tools-llevar/patch_llevar.py` si se rearmó la portada, y luego firmar como siempre.
 
 `llevar.src.js` = exportador · `pantalla.src.js` = la ventana · `patch_llevar.py` = el botón.
+
+# Descargar tarjetas (`site/llevar-tarjetas.js`)
+
+Botón **«Descargar tarjetas»** en Estudio → Tarjetas. Arma un archivo `.tarjetas` con los grupos y mazos elegidos (Mis materias, AnKing, Dr. Leal), cada uno aparte, y con el avance si se quiere. Se sube en APP-MED: Estudio → Subir tarjetas.
+
+- **AnKing y Dr. Leal** van cifrados aquí: se abren en el aparato con la clave de siempre (`carrera-anking-clave`). La clave nunca va en el archivo. Son material de terceros: el archivo es para uso propio.
+- **Formato**: al inicio de `tarjetas.src.js`. Lo lee `grupos.js` de APP-MED; si cambia aquí, cambiar allá.
+- Fuente `tarjetas.src.js` → `python3 tools-llevar/build.py`. El botón lo pone `patch_llevar.py`. Prueba: `node tools-llevar/test-tarjetas.js`.
